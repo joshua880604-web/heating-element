@@ -237,7 +237,7 @@ function salesContacts() {
   </address>`;
 }
 
-function searchMetadata({ path, title, description, trail, type, article, image, photos, items, terms, faq, product }) {
+function searchMetadata({ path, title, description, trail, type, article, image, photos, items, terms, faq }) {
   if (!origin) return '';
 
   const url = origin + path;
@@ -328,21 +328,6 @@ function searchMetadata({ path, title, description, trail, type, article, image,
       } } : {}),
     });
   }
-  if (product) {
-    const productId = url + '#product';
-    webPage.mainEntity = { '@id': productId };
-    graph.push({
-      '@type': 'Product',
-      '@id': productId,
-      name: product.name,
-      description: product.intro,
-      url,
-      category: groups[product.group],
-      brand: { '@id': organizationId },
-      mainEntityOfPage: { '@id': webPage['@id'] },
-      ...(image ? { image: origin + image } : {}),
-    });
-  }
   if (items.length) {
     webPage.mainEntity = { '@id': url + '#items' };
     graph.push({
@@ -413,7 +398,7 @@ if (location.origin === '${analyticsOrigin}') {
 }
 </script>` : '';
 
-function layout({ path, title, description, body, trail, type, article, image, photos, items, terms, faq, product, quoteProduct }) {
+function layout({ path, title, description, body, trail, type, article, image, photos, items, terms, faq, quoteProduct }) {
   const navigation = nav.map(([href, name, active]) => `<a href="${href}"${active(path) ? ' aria-current="page"' : ''}>${name}</a>`).join('');
   const quoteHref = quoteLink(quoteProduct);
   return `<!doctype html>
@@ -426,7 +411,7 @@ function layout({ path, title, description, body, trail, type, article, image, p
 <title>${escape(title)} | ${escape(brand)}</title>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
-${searchMetadata({ path, title, description, trail, type, article, image, photos, items, terms, faq, product })}
+${searchMetadata({ path, title, description, trail, type, article, image, photos, items, terms, faq })}
 ${path === '/' ? '<link rel="preload" as="image" href="/assets/industrial-heating.webp">' : ''}
 ${analyticsTag}
 <script type="module" src="/site.js"></script>
@@ -459,12 +444,12 @@ ${photoFilters}
 }
 
 async function page(path, title, description, body, {
-  trail = [], type = 'WebPage', article, image, photos = [], items = [], terms = [], faq = [], product, quoteProduct,
+  trail = [], type = 'WebPage', article, image, photos = [], items = [], terms = [], faq = [], quoteProduct,
 } = {}) {
   pageDescriptions.set(path, description);
   const destination = resolve(dist, '.' + path, 'index.html');
   await mkdir(dirname(destination), { recursive: true });
-  await writeFile(destination, layout({ path, title, description, body, trail, type, article, image, photos, items, terms, faq, product, quoteProduct }));
+  await writeFile(destination, layout({ path, title, description, body, trail, type, article, image, photos, items, terms, faq, quoteProduct }));
 }
 
 function crumb(items) {
@@ -696,9 +681,10 @@ for (const product of products) {
   trail.push([product.name]);
   const children = products.filter(item => item.parent === product.id);
   const relatedProducts = [...new Set([...children, ...product.related.map(id => lookup.get(id))])];
+  // Quote-only details use ItemPage. Product snippets require published offer or review data.
   const listing = children.length
     ? { type: 'CollectionPage', items: catalogOrder(relatedProducts) }
-    : { type: 'ItemPage', product };
+    : { type: 'ItemPage' };
   const image = photo(product) ? `/assets/${product.image}.webp` : undefined;
   const imageAlt = product.imageAlt || `${product.name} configuration illustration`;
   const imageCaption = product.imageCaption ?? 'Illustrative configuration';
