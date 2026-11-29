@@ -12,6 +12,7 @@ import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount
 const root = fileURLToPath(new URL('../', import.meta.url));
 const staticRoot = resolve(root, 'public');
 const dist = resolve(root, 'dist');
+const homeImage = '/assets/industrial-heating.webp';
 const symbols = await readFile(new URL('symbols.svg', import.meta.url), 'utf8');
 const brand = process.env.SITE_NAME?.trim() || 'Lichengda';
 const companyName = 'Xiamen Lichengda Precision Manufacturing Co., Ltd.';
@@ -374,7 +375,7 @@ function searchMetadata({ path, title, description, trail, type, article, image,
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${escape(url)}">
-<meta property="og:image" content="${escape(origin + (image || '/assets/industrial-heating.webp'))}">
+<meta property="og:image" content="${escape(origin + (image || homeImage))}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${json}</script>`;
 }
@@ -412,7 +413,7 @@ function layout({ path, title, description, body, trail, type, article, image, p
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 ${searchMetadata({ path, title, description, trail, type, article, image, photos, items, terms, faq })}
-${path === '/' ? '<link rel="preload" as="image" href="/assets/industrial-heating.webp">' : ''}
+${path === '/' ? `<link rel="preload" as="image" href="${homeImage}">` : ''}
 ${analyticsTag}
 <script type="module" src="/site.js"></script>
 </head>
@@ -577,6 +578,7 @@ const home = `
     <p class="hero-copy">Custom <a href="/thermocouples/">industrial thermocouples</a>, <a href="/heating-elements/tubular-heaters/">tubular heaters</a> and heating elements for OEM equipment and process applications.</p>
     <div class="actions">${btn('Request a Quote', quoteLink(), 'primary', '')}${btn('Explore Products', '#products', 'outline')}</div>
   </div>
+  <img class="hero-image" src="${homeImage}" width="2172" height="724" fetchpriority="high" alt="Industrial thermocouples, tubular and immersion heaters, cartridge heaters, flexible pads and temperature controllers">
 </section>
 ${capabilities()}
 <section class="section catalog-section" id="products"><div class="container">
@@ -601,7 +603,7 @@ ${callout('Have a drawing or a part to replace?', 'Share the operating condition
 await rm(dist, { recursive: true, force: true });
 await cp(staticRoot, dist, { recursive: true });
 await page('/', 'Custom Thermocouples & Industrial Heating Elements', 'Lichengda supplies made-to-spec industrial thermocouples, tubular heaters and heating elements for OEM equipment. Review configurations and request a quote.', home,
-  { image: '/assets/industrial-heating.webp', items: homeProducts });
+  { image: homeImage, items: homeProducts });
 
 const orderedCatalog = catalogOrder(products);
 const catalogCards = orderedCatalog.map(product => ({

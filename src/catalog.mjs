@@ -235,6 +235,7 @@ export const products = [
   },
   {
     id: 'finned-tubular-heaters', path: tubular + 'finned/', parent: 'tubular-heaters', group: 'tubular', name: 'Finned Tubular Heaters', image: 'finned-tubular-heaters',
+    imageAlt: 'U-shaped tubular heater with helical fins along both legs and threaded terminals',
     title: 'Custom Finned Tubular Heaters for Air & Ducts',
     description: 'Specify a custom U-shaped, W-shaped or flange-mounted finned tubular heater by minimum airflow, fin diameter, tube profile and mounting dimensions.',
     text: 'Finned tubular elements for forced-air heating, duct assemblies and industrial ovens.',
@@ -934,6 +935,7 @@ export const products = [
   },
   {
     id: 'cartridge-heaters', path: cartridge, group: 'specialty', name: 'Cartridge Heaters', image: 'cartridge-heaters',
+    imageAlt: 'Three cylindrical cartridge heaters with metal sheaths and pairs of red leads',
     title: 'Custom Cartridge Heaters for Molds, Dies & Tooling',
     description: 'Specify custom cartridge heaters for molds and dies. Compare bore tolerance, heated and cold lengths, lead exit and integrated thermocouple requirements.',
     text: 'Compact cylindrical heaters for dies, molds, sealing jaws and other heated tooling.',
@@ -1308,6 +1310,7 @@ export const products = [
   },
   {
     id: 'band-heaters', path: band, group: 'specialty', name: 'Band Heaters', image: 'band-heaters',
+    imageAlt: 'Ceramic-lined band heater with a split metal shell, bolt clamp and red leads',
     photographs: [compactBandHeaterPhoto, ceramicBandHeaterPhoto],
     title: 'Custom Band Heaters for Injection Molding & Extrusion',
     description: 'Compare mica and ceramic band heater configurations for barrels and nozzles. Specify diameter, width, clamp style and electrical connections.',
@@ -1586,6 +1589,7 @@ export const products = [
   },
   {
     id: 'type-k', path: thermo + 'type-k/', parent: 'thermocouples', group: 'sensing', name: 'Type K Thermocouples', image: 'thermocouples',
+    imageAlt: 'Three threaded thermocouple probes with hex fittings, braided cables and color-marked wire ends',
     title: 'Custom Type K Thermocouple Probes & Assemblies',
     description: 'Specify a custom Type K thermocouple probe by operating temperature, sheath diameter, installation depth, junction and K-type connection.',
     text: 'Type K probes and assemblies with application-specific connections and mounting.',
@@ -2339,6 +2343,7 @@ export const products = [
   },
   {
     id: 'mineral-insulated', path: thermo + 'mineral-insulated/', parent: 'thermocouples', group: 'sensing', name: 'Mineral Insulated Thermocouples', image: 'mineral-insulated',
+    imageAlt: 'Straight metal-sheathed thermocouple probe with a braided cable and a yellow two-pin connector',
     photographs: [
       {
         image: 'coiled-metal-sheathed-probes-photo', width: 750, height: 1000,
@@ -2622,6 +2627,7 @@ export const products = [
   },
   {
     id: 'high-temperature', path: thermo + 'high-temperature/', parent: 'thermocouples', group: 'sensing', name: 'High Temperature Thermocouples', image: 'high-temperature',
+    imageAlt: 'High-temperature thermocouple with a white ceramic protection tube and a metal connection head',
     photographs: [
       ceramicTerminalProbePhoto,
       ceramicProbePhoto,
@@ -2706,6 +2712,7 @@ export const products = [
   },
   {
     id: 'rtd', path: rtd, group: 'sensing', name: 'RTD & Pt100 Sensors', image: 'rtd',
+    imageAlt: 'RTD probe with a threaded hex fitting, straight metal stem and braided lead cable',
     title: 'Custom Pt100 & Industrial RTD Temperature Sensors',
     description: 'Configure Pt100 and Pt1000 RTD temperature sensors by input curve, wiring, tolerance class, sheath dimensions and mount for industrial equipment.',
     text: 'Pt100 and Pt1000 sensor assemblies configured for your instrument and installation.',
@@ -3610,6 +3617,7 @@ export const products = [
   },
   {
     id: 'flanged-immersion', path: immersion + 'flanged/', parent: 'immersion-heaters', group: 'tubular', name: 'Flanged Immersion Heaters', image: 'immersion-heaters',
+    imageAlt: 'Flanged immersion heater with a circular bolt pattern, looped tubular elements and a terminal housing',
     title: 'Flanged Immersion Heaters for Industrial Tanks',
     description: 'Compare round and square flange immersion heaters. Specify the vessel connection, bolt pattern, fluid, installed depth and electrical load.',
     text: 'Flange-mounted immersion assemblies for process vessels and tanks.',
@@ -4086,6 +4094,7 @@ export const products = [
   },
   {
     id: 'flexible-heaters', path: flexible, group: 'specialty', name: 'Flexible Heaters', image: 'flexible-heaters',
+    imageAlt: 'Rectangular orange flexible heater pad with a reinforced tab and two leads',
     title: 'Custom Flexible Heaters for Industrial Equipment',
     description: 'Compare flexible heater materials for OEM equipment by outline, active area, attachment, lead exit and electrical load. See silicone rubber and polyimide options.',
     text: 'Low-profile heating pads shaped to fit equipment surfaces and enclosures.',
@@ -4363,6 +4372,7 @@ export const products = [
   },
   {
     id: 'strip-heaters', path: strip, group: 'specialty', name: 'Strip Heaters', image: 'strip-heaters',
+    imageAlt: 'Two flat metal strip heaters with slotted mounting holes and screw terminals',
     title: 'Custom Strip Heaters for Contact & Air Heating',
     description: 'Specify flat, mica, ceramic or finned strip heaters by mounting length, width, voltage, wattage, terminal location and contact surface or airflow.',
     text: 'Flat or finned heating strips for solid surfaces and air heating assemblies.',
@@ -4518,6 +4528,7 @@ export const products = [
   },
   {
     id: 'coil-heaters', path: '/heating-elements/coil-heaters/', group: 'specialty', name: 'Coil & Hot Runner Heaters', image: 'coil-heaters',
+    imageAlt: 'Compact hot runner heater with a cylindrical coil and red insulated leads',
     title: 'Coil & Hot Runner Heaters for Mold Nozzles',
     description: 'Specify a custom nozzle coil or hot runner heater by nozzle diameter, heated length, pitch, voltage, wattage, lead exit and sensing requirements.',
     text: 'Coiled heating elements specified around hot runner nozzles and compact tooling.',

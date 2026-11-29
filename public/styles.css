@@ -281,15 +281,16 @@ svg:not(.symbols) {
   overflow: clip;
   background: #10171d;
 }
-.hero::after {
-  content: "";
+.hero-image {
   position: absolute;
   right: 0;
   bottom: 0;
   z-index: -2;
   width: min(100%, 1536px);
+  max-width: none;
+  height: auto;
   aspect-ratio: 3;
-  background: url("/assets/industrial-heating.webp") center / cover no-repeat;
+  pointer-events: none;
   mask-image: linear-gradient(transparent, #000 7%);
 }
 .hero::before {
@@ -1518,7 +1519,7 @@ html:has([data-glossary]) {
   .hero {
     min-height: 435px;
   }
-  .hero::after {
+  .hero-image {
     width: 128%;
   }
   .hero::before {
@@ -1643,7 +1644,7 @@ html:has([data-glossary]) {
   .hero {
     min-height: 425px;
   }
-  .hero::after {
+  .hero-image {
     width: 146%;
   }
   .hero::before {
