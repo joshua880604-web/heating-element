@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { applicationPhotoExamples, applications, groups, guides, heaterAmpsCalculatorPath, products, thermocoupleCalculatorPath, typeKMillivoltChart } from './catalog.mjs';
 import { glossary } from './glossary.mjs';
 import { productModelRecords } from './product-order-records.mjs';
-import { productReferences, pt100ResistanceChart } from './product-references.mjs';
+import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -331,6 +331,27 @@ function searchMetadata({ path, title, description, trail, type, article, image,
         encodingFormat: 'application/pdf',
       } } : {}),
     });
+    for (const { chart, anchor, download } of article.datasets) {
+      const dataUrl = url + '#' + anchor + '-dataset';
+      const [source, sourceUrl] = chart.citation;
+      graph.push({
+        '@type': 'Dataset',
+        '@id': dataUrl,
+        url: dataUrl,
+        name: chart.name,
+        description: chart.description,
+        inLanguage: 'en',
+        creator: { '@id': organizationId },
+        isPartOf: { '@id': articleId },
+        citation: { '@type': 'CreativeWork', name: source, ...(sourceUrl ? { url: sourceUrl } : {}) },
+        variableMeasured: chart.columns.map(([name, unitText]) => ({ '@type': 'PropertyValue', name, unitText })),
+        ...(download ? { distribution: {
+          '@type': 'DataDownload',
+          contentUrl: origin + download[1],
+          encodingFormat: 'application/pdf',
+        } } : {}),
+      });
+    }
   }
   if (items.length) {
     webPage.mainEntity = { '@id': url + '#items' };
@@ -487,25 +508,58 @@ function selectionGuides(references) {
   }).join('')}</ul>`;
 }
 
-function referenceSection([title, copy, { table, tableNote, diagram, drawing, anchor, links, download } = {}], className = '') {
-  const textOrLink = value => Array.isArray(value) ? `<a href="${escape(value[1])}">${escape(value[0])}</a>` : escape(value);
-  const paragraph = Array.isArray(copy) ? copy.map(textOrLink).join('') : escape(copy);
+const referenceText = value => Array.isArray(value) ? `<a href="${escape(value[1])}">${escape(value[0])}</a>` : escape(value);
+
+function referenceTable(table, title, scrollable = false) {
+  const region = scrollable ? ` role="region" aria-label="${escape(title)}" tabindex="0"` : '';
+  return `<div class="reference-table"${region}><table>
+      <caption class="sr-only">${escape(title)}</caption>
+      <thead><tr>${table[0].map(column => `<th scope="col">${escape(column)}</th>`).join('')}</tr></thead>
+      <tbody>${table.slice(1).map(([row, ...cells]) => `<tr><th scope="row">${referenceText(row)}</th>${cells.map(value => `<td>${referenceText(value)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>`;
+}
+
+function referenceLookup(chart, anchor) {
+  const id = anchor + '-dataset';
+  const [minimum, maximum] = chart.range;
+  const columns = chart.columns.map(([name, unit]) => `${name} (${unit})`);
+  const groups = [];
+  for (let first = minimum; first <= maximum;) {
+    const last = Math.min(maximum, Math.floor(first / 200) * 200 + 199);
+    const label = `${first} to ${last} °C`;
+    const readings = Array.from({ length: last - first + 1 }, (_, offset) => {
+      const temperature = first + offset;
+      return [temperature, chart.valueAt(temperature)];
+    });
+    groups.push(`<details name="${escape(id)}"${first === 0 ? ' open' : ''}>
+      <summary>${label}</summary>
+      ${referenceTable([columns, ...readings], `${chart.name}, ${label}`, true)}
+    </details>`);
+    first = last + 1;
+  }
+  const source = chart.citation.length === 2 ? referenceText(chart.citation) : escape(chart.citation[0]);
+  return `<section class="reference-lookup" id="${escape(id)}">
+    <h3>${escape(chart.name)}</h3>
+    <p>${escape(chart.description)}</p>
+    <p>Based on ${source}.</p>
+    ${groups.join('\n')}
+  </section>`;
+}
+
+function referenceSection([title, copy, { table, tableNote, diagram, drawing, anchor, links, download, chart } = {}], className = '') {
+  const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}><h2>${escape(title)}</h2><p>${paragraph}</p>
     ${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a></figcaption>
     </figure>
-    ` : ''}${table ? `<div class="reference-table"><table>
-      <caption class="sr-only">${escape(title)}</caption>
-      <thead><tr>${table[0].map(column => `<th scope="col">${escape(column)}</th>`).join('')}</tr></thead>
-      <tbody>${table.slice(1).map(([row, ...cells]) => `<tr><th scope="row">${textOrLink(row)}</th>${cells.map(value => `<td>${textOrLink(value)}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table></div>` : ''}${tableNote ? `
+    ` : ''}${table ? referenceTable(table, title) : ''}${tableNote ? `
     <p class="reference-note">${escape(tableNote)}</p>` : ''}
     ${diagram ? `<figure class="reference-diagram">
       <pre aria-hidden="true">${escape(diagram[1].join('\n'))}</pre>
       <figcaption>${escape(diagram[0])}</figcaption>
     </figure>` : ''}${links ? `
-    <ul class="link-list">${links.map(link => `<li>${textOrLink(link)}</li>`).join('')}</ul>` : ''}${download ? `
+    <ul class="link-list">${links.map(link => `<li>${referenceText(link)}</li>`).join('')}</ul>` : ''}${chart ? referenceLookup(chart, anchor) : ''}${download ? `
     <div class="actions"><a class="button button-secondary" href="${escape(download[1])}" download>${escape(download[0])}</a></div>` : ''}
   </section>`;
 }
@@ -904,6 +958,10 @@ const calculatorIndex = [
     path: `/guides/${slug}/#${anchor}`, name, description: guideLookup.get(slug).description,
   })),
 ];
+const sensorReferenceCharts = [
+  { name: 'Type K Thermocouple Millivolt Chart', path: typeKMillivoltChart, description: typeKReferenceChart.description },
+  { name: 'Pt100 Resistance Chart', path: pt100ResistanceChart, description: pt100ReferenceChart.description },
+];
 
 function calculatorGrid(items, heading = 'h3') {
   return `<div class="resource-grid">${items.map(({ path, name, description }) => `<article class="resource-card"><a href="${escape(path)}"><${heading}>${escape(name)}</${heading}><p>${escape(description)}</p><span class="card-action">Open calculator ${icon('arrow')}</span></a></article>`).join('')}</div>`;
@@ -916,8 +974,7 @@ ${pageIntro('Engineering tools', 'Engineering Calculators', 'Calculate thermocou
   <section class="spec-card" aria-labelledby="reference-charts">
     <h2 id="reference-charts">Sensor Reference Charts</h2>
     <ul class="link-list">
-      <li><a href="${typeKMillivoltChart}">Type K Thermocouple Millivolt Chart ${icon('arrow')}</a></li>
-      <li><a href="${pt100ResistanceChart}">Pt100 Resistance Chart ${icon('arrow')}</a></li>
+      ${sensorReferenceCharts.map(({ name, path }) => `<li><a href="${escape(path)}">${escape(name)} ${icon('arrow')}</a></li>`).join('\n      ')}
     </ul>
   </section>
 </div></div>
@@ -985,10 +1042,12 @@ for (const guide of guides) {
   const trail = [...guidesTrail, [guide.name]];
   const terms = (guide.terms || []).map(id => termLookup.get(id));
   const contents = [];
+  const datasets = [];
   if (guide.calculator) contents.push([guideCalculators[guide.calculator].title, `${guide.calculator}-calculator`]);
   const sections = guide.sections.map(([title, copy, options = {}]) => {
     const anchor = options.anchor ?? title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
     contents.push([title, anchor]);
+    if (options.chart) datasets.push({ chart: options.chart, anchor, download: options.download });
     const content = referenceSection([title, copy, { ...options, anchor }]);
     if (!guide.inlineQuote || anchor !== guide.inlineQuote.after) return content;
     return content + `
@@ -1031,7 +1090,7 @@ ${pageIntro('Selection guide', guide.name, guide.description, trail)}
 ${callout('Have a specification to review?', 'Share your equipment, operating conditions and dimensions in a custom RFQ.', 'Request a Quote', quoteLink(guide.quoteProduct))}
 `, {
   trail,
-  article: { section: guideSection, download: checklist?.[2].download },
+  article: { section: guideSection, download: checklist?.[2].download, datasets },
   faq: guide.faq,
   quoteProduct: guide.quoteProduct,
 });
@@ -1251,6 +1310,7 @@ if (origin) {
       ...guides.map(guide => ({ name: guide.name, path: `/guides/${guide.slug}/` })),
       { name: 'Industrial Heating & Thermocouple Glossary', path: '/glossary/' },
     ]],
+    ['Sensor reference data', sensorReferenceCharts],
     ['Applications and inquiries', [
       { name: 'Industrial Applications', path: '/applications/' },
       { name: 'About Lichengda', path: '/about-us/' },
@@ -1260,7 +1320,7 @@ if (origin) {
   const lists = sections.map(([heading, links]) => [
     `## ${heading}`,
     '',
-    ...links.map(({ name, path }) => `- [${name}](${origin}${path}): ${pageDescriptions.get(path)}`),
+    ...links.map(({ name, path, description }) => `- [${name}](${origin}${path}): ${pageDescriptions.get(path) ?? description}`),
   ].join('\n'));
   const llms = [
     `# ${brand} Industrial Heating`,

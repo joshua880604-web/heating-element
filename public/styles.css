@@ -1024,6 +1024,26 @@ svg.photo-filters {
 .reference-table tbody tr {
   border-top: 1px solid var(--line);
 }
+.reference-lookup {
+  margin-top: 24px;
+}
+.reference-lookup details {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.reference-lookup summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.reference-lookup .reference-table {
+  max-height: 23rem;
+}
+.reference-lookup thead {
+  position: sticky;
+  top: 0;
+}
 .reference-table a,
 .guide-grid > article.prose section > p > a {
   color: var(--accent-dark);

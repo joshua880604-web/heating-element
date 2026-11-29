@@ -1,4 +1,4 @@
-import { awgSolidConductorTable, platinumRtdResistanceTable, pt100ResistanceChart } from './product-references.mjs';
+import { awgSolidConductorTable, platinumRtdResistanceTable, pt100ReferenceChart, pt100ResistanceChart, typeKReferenceChart } from './product-references.mjs';
 
 const tubular = '/heating-elements/tubular-heaters/';
 const immersion = '/heating-elements/immersion-heaters/';
@@ -10584,7 +10584,7 @@ export const guides = [
           [['Drift or a persistent offset', '/guides/temperature-sensor-calibration/'], 'Confirm the input type, extension cable, cold-junction compensation and installed tip position. Compare with a suitable reference at defined test points to separate probe drift from a circuit or installation issue.'],
         ],
       }],
-      ['Type K Thermocouple Millivolt Chart', 'These selected NIST ITS-90 values use a 0 °C (32 °F) reference junction. For a DC millivolt reading at another known terminal temperature, subtract the chart value for the reference junction from the chart value for the sensing tip. The printable chart covers −270 to 1,372 °C in 1 °C steps.', {
+      ['Type K Thermocouple Millivolt Chart', 'A Type K thermocouple produces a nominal 4.096 mV at a 100 °C sensing tip with a 0 °C reference junction. For an uncompensated reading at another reference temperature, subtract the chart voltage at the reference junction from the chart voltage at the sensing tip. With a 25 °C reference junction, the same tip produces about 3.096 mV.', {
         anchor: 'type-k-millivolt-chart',
         table: [
           ['Sensing tip (°C)', 'Sensing tip (°F)', 'Voltage relative to 0 °C'],
@@ -10607,10 +10607,10 @@ export const guides = [
         ],
         links: [
           ['Convert thermocouple millivolts and temperature', thermocoupleCalculatorPath],
-          ['Full NIST ITS-90 reference tables', nistThermocoupleReference],
           ['View Type K thermocouple specifications', thermo + 'type-k/#temperature-range'],
           ['Request a quote for a Type K probe', '/request-a-quote/?product=type-k'],
         ],
+        chart: typeKReferenceChart,
         download: ['Download Type K Millivolt Chart (PDF)', '/assets/type-k-thermocouple-millivolt-chart.pdf'],
       }],
       ['Check the controller if the probe responds', 'Suppose a Type K probe gives about +3.10 mV on the bench with a 100 °C tip and 25 °C reference connections, yet the installed channel reads low. Check the receiving input separately using a compatible simulator and its specified reference-junction setup. Then review the extension circuit and probe installation.', {
@@ -11221,11 +11221,12 @@ export const guides = [
       ['RTD Resistance Chart for Pt100 and Pt1000', [
         'Look up the nominal element resistance at a known temperature. The values follow the ',
         ['IEC 60751', '/glossary/#iec-60751'],
-        ' platinum curve. The printable Pt100 chart covers −200 to 660 °C in 1 °C steps for a 100 Ω element at 0 °C. When checking a measured value, account for the element’s tolerance and any lead resistance included in the reading.',
+        ' platinum curve. A Pt100 element has a nominal resistance of 100.00 Ω at 0 °C and 138.51 Ω at 100 °C. When comparing a measured value, account for the element’s tolerance and any lead resistance included in the reading.',
       ], {
         anchor: 'compare-resistance-and-wiring',
         table: platinumRtdResistanceTable,
         links: [['Identify 2-, 3- and 4-wire Pt100 connections', '/guides/pt100-wiring-diagram/']],
+        chart: pt100ReferenceChart,
         download: ['Download Pt100 Resistance Chart (PDF)', '/assets/pt100-resistance-chart.pdf'],
       }],
       ['Estimate lead-wire error for Pt100 and Pt1000', 'For a two-wire connection, estimate the temperature error by dividing the resistance of both leads by the element sensitivity near the measurement temperature. From 0 to 100 °C, the average sensitivities are 0.385 Ω/°C for Pt100 and 3.85 Ω/°C for Pt1000. With 2 Ω of total lead resistance, they give estimated errors of +5.2 °C and +0.52 °C respectively. Allow for changes in lead resistance over the cable’s operating temperature.', {

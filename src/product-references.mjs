@@ -1,4 +1,28 @@
+import { referenceMillivolts, thermocoupleRangesC } from '../public/thermocouple-reference.js';
+
 const nistReference = 'https://doi.org/10.6028/NIST.MONO.175';
+export const typeKReferenceChart = {
+  name: 'Type K Thermocouple Reference Data',
+  description: 'Nominal Type K thermocouple output from −270 to 1,372 °C in 1 °C steps, with a 0 °C reference junction. Voltages are rounded to 0.001 mV.',
+  range: thermocoupleRangesC.K,
+  columns: [['Sensing tip temperature', '°C'], ['Output at a 0 °C reference junction', 'mV']],
+  valueAt: temperature => referenceMillivolts('K', temperature).toFixed(3),
+  citation: ['NIST Monograph 175, ITS-90 Type K reference function', nistReference],
+};
+
+export const pt100ReferenceChart = {
+  name: 'Pt100 Resistance Reference Data',
+  description: 'Nominal resistance of an IEC 60751 Pt100 element, 100 Ω at 0 °C, from −200 to 660 °C in 1 °C steps. Resistance is rounded to 0.01 Ω.',
+  range: [-200, 660],
+  columns: [['Element temperature', '°C'], ['Pt100 resistance', 'Ω']],
+  valueAt(temperature) {
+    // Callendar–Van Dusen equation for the nominal IEC 60751 platinum curve.
+    const correction = temperature < 0 ? -4.183e-12 * (temperature - 100) * temperature ** 3 : 0;
+    return (100 * (1 + 3.9083e-3 * temperature - 5.775e-7 * temperature ** 2 + correction)).toFixed(2);
+  },
+  citation: ['IEC 60751:2022, Industrial platinum resistance thermometers and platinum temperature sensors'],
+};
+
 const thermocoupleCurves = {
   K: ['−270 to 1,372 °C', [[-40, '−1.527'], [0, '0.000'], [100, '+4.096'], [600, '+24.905']]],
   J: ['−210 to 1,200 °C', [[-40, '−1.961'], [0, '0.000'], [100, '+5.269'], [400, '+21.848']]],
