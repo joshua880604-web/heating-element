@@ -3,10 +3,10 @@ import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applicationPhotoExamples, applications, groups, guides, heaterAmpsCalculatorPath, products, thermocoupleCalculatorPath } from './catalog.mjs';
+import { applicationPhotoExamples, applications, groups, guides, heaterAmpsCalculatorPath, products, thermocoupleCalculatorPath, typeKMillivoltChart } from './catalog.mjs';
 import { glossary } from './glossary.mjs';
 import { productModelRecords } from './product-order-records.mjs';
-import { productReferences } from './product-references.mjs';
+import { productReferences, pt100ResistanceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -909,11 +909,18 @@ function calculatorGrid(items, heading = 'h3') {
   return `<div class="resource-grid">${items.map(({ path, name, description }) => `<article class="resource-card"><a href="${escape(path)}"><${heading}>${escape(name)}</${heading}><p>${escape(description)}</p><span class="card-action">Open calculator ${icon('arrow')}</span></a></article>`).join('')}</div>`;
 }
 
-await page(calculatorsPath, 'Engineering Calculators for Heaters & Thermocouples', 'Convert thermocouple voltage and temperature, calculate heater current and resistance, and estimate watt density or water heat-up requirements.', `
-${pageIntro('Engineering tools', 'Engineering Calculators', 'Find a calculator for thermocouple measurements, heater electrical ratings or water heat-up.', calculatorsTrail)}
-<section class="section"><div class="container">
+await page(calculatorsPath, 'Engineering Calculators for Heaters & Thermocouples', 'Calculate thermocouple output, heater current, resistance, watt density or water heat-up time. Find printable Type K and Pt100 reference charts.', `
+${pageIntro('Engineering tools', 'Engineering Calculators', 'Calculate thermocouple output, heater electrical ratings or water heat-up, and look up nominal sensor readings.', calculatorsTrail)}
+<div class="section"><div class="container guide-library">
   ${calculatorGrid(calculatorIndex, 'h2')}
-</div></section>
+  <section class="spec-card" aria-labelledby="reference-charts">
+    <h2 id="reference-charts">Sensor Reference Charts</h2>
+    <ul class="link-list">
+      <li><a href="${typeKMillivoltChart}">Type K Thermocouple Millivolt Chart ${icon('arrow')}</a></li>
+      <li><a href="${pt100ResistanceChart}">Pt100 Resistance Chart ${icon('arrow')}</a></li>
+    </ul>
+  </section>
+</div></div>
 `, { trail: calculatorsTrail, type: 'CollectionPage', items: calculatorIndex });
 
 for (const tool of calculatorPages) {

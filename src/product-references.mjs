@@ -53,6 +53,7 @@ export const platinumRtdResistanceTable = [
   ['100 °C', '138.51', '1,385.1'],
   ['200 °C', '175.86', '1,758.6'],
 ];
+export const pt100ResistanceChart = '/guides/pt100-vs-pt1000/#compare-resistance-and-wiring';
 
 const platinumRtdReference = [
   'IEC 60751 Nominal Resistance for Pt100 and Pt1000',
@@ -65,7 +66,7 @@ const platinumRtdReference = [
     anchor: 'reference-resistance',
     table: platinumRtdResistanceTable,
     links: [
-      ['Compare Pt100 and Pt1000 input curves', '/guides/pt100-vs-pt1000/'],
+      ['View the Pt100 and Pt1000 resistance chart', pt100ResistanceChart],
       ['Check 2-, 3- and 4-wire RTD connections', '/guides/pt100-wiring-diagram/'],
     ],
   },
