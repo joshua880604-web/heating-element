@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applicationPhotoExamples, applications, groups, guides, products } from './catalog.mjs';
+import { applicationPhotoExamples, applications, groups, guides, heaterAmpsCalculatorPath, products, thermocoupleCalculatorPath } from './catalog.mjs';
 import { glossary } from './glossary.mjs';
 import { productModelRecords } from './product-order-records.mjs';
 import { productReferences } from './product-references.mjs';
@@ -66,7 +66,7 @@ const nav = [
   ['/', 'Home', navPath => navPath === '/'],
   ['/products/', 'Products', navPath => /^\/(products|heating-elements|thermocouples|temperature-sensors|temperature-controls)\//.test(navPath)],
   ['/applications/', 'Applications', navPath => navPath === '/applications/'],
-  ['/guides/', 'Guides', navPath => navPath.startsWith('/guides/')],
+  ['/guides/', 'Guides', navPath => navPath.startsWith('/guides/') || navPath.startsWith('/calculators/')],
   ['/glossary/', 'Glossary', navPath => navPath === '/glossary/'],
   ['/about-us/', 'About Us', navPath => navPath === '/about-us/'],
 ];
@@ -768,6 +768,27 @@ ${callout('Working on an OEM project?', 'Share the equipment and operating condi
 `, { trail: applicationsTrail, type: 'CollectionPage', image: applications[0].scene.src, items: applications.map(app => ({ name: app.name, path: `/applications/#${app.id}` })) });
 
 const guideCalculators = {
+  thermocouple: {
+    title: 'Convert Millivolts and Temperature',
+    instructions: 'Choose Type K or J and a conversion direction. Enter the temperature where the thermocouple wires meet the measuring circuit as the reference junction. Use 0 °C for a voltage already referenced to 0 °C.',
+    quoteHint: 'Add the insertion length, sheath, mounting and instrument input to the conversion details before sending your inquiry.',
+    fields: `
+      <label>Thermocouple type<select name="thermocoupleType"><option value="K">Type K</option><option value="J">Type J</option></select></label>
+      <label>Convert<select name="mode"><option value="voltage">Temperature to millivolts</option><option value="temperature">Millivolts to temperature</option></select></label>
+      <label class="full">Temperature units<select name="temperatureUnit"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option></select></label>
+      <label><span data-amount-label>Sensing tip temperature (°C)</span><input name="amount" type="number" inputmode="decimal" step="any" required></label>
+      <label><span data-reference-label>Reference junction temperature (°C)</span><input name="referenceTemperature" type="number" inputmode="decimal" step="any" value="0" required></label>`,
+  },
+  'heater-amps': {
+    title: 'Calculate Heater Line Current',
+    instructions: 'Enter the rated RMS supply voltage and total watts or kilowatts energized together. For three-phase heating, enter the voltage between two lines. The calculation assumes a resistive load and balanced phases.',
+    quoteHint: 'Add the circuit or wiring drawing, watts per stage, mounting dimensions and operating conditions before sending your inquiry.',
+    fields: `
+      <label>AC supply<select name="phase"><option value="three">Balanced three-phase</option><option value="single">Single-phase</option></select></label>
+      <label><span data-voltage-label>Line-to-line supply voltage (V RMS)</span><input name="voltage" type="number" inputmode="decimal" min="0" step="any" required></label>
+      <label>Total heater power<input name="power" type="number" inputmode="decimal" min="0" step="any" required></label>
+      <label>Power units<select name="powerUnit"><option value="kw">Kilowatts (kW)</option><option value="w">Watts (W)</option></select></label>`,
+  },
   'heater-resistance': {
     title: 'Heating Element Resistance Calculator',
     instructions: 'Enter the rated voltage and power for one resistive circuit. For AC, use the rated RMS voltage across that circuit. Convert kilowatts to watts before entering the power.',
@@ -819,6 +840,72 @@ function guideCalculator(kind, quoteProduct) {
   <script type="module" src="/calculators.js"></script>`;
 }
 
+const calculatorPages = [
+  {
+    path: thermocoupleCalculatorPath, kind: 'thermocouple', quoteProduct: 'thermocouples',
+    name: 'Thermocouple Calculator', title: 'Thermocouple Calculator | Type K & J mV to Temperature',
+    description: 'Convert Type K and Type J thermocouple millivolts to temperature or temperature to mV using NIST ITS-90 curves and an adjustable reference junction.',
+    related: ['type-k', 'type-j', 'thermocouple-temperature-transmitters'],
+    guides: [
+      ['how-to-test-a-thermocouple', 'type-k-millivolt-chart', 'Look up the Type K millivolt chart'],
+      ['type-k-vs-type-j-thermocouple', 'type-k-type-j-comparison', 'Compare Type K and Type J'],
+      ['temperature-sensor-calibration', 'verify-a-transmitter-or-controller-input', 'Verify a thermocouple input'],
+    ],
+    sections: [
+      ['How Reference Junction Temperature Changes the Output', [
+        'The ', ['NIST ITS-90 reference functions', 'https://doi.org/10.6028/NIST.MONO.175'],
+        ' tabulate voltage relative to 0 °C. For temperature to voltage, subtract the reference-junction voltage from the sensing-tip voltage. For voltage to temperature, add the reference-junction voltage to the measured millivolts and look up the resulting value on the selected curve. See ',
+        ['cold-junction compensation', '/glossary/#cold-junction-compensation'], ' for the role of the instrument connection.',
+      ], {
+        table: [
+          ['Type and sensing tip', '0 °C reference junction', '25 °C reference junction'],
+          ['Type K at 100 °C', '4.096 mV', '3.096 mV'],
+          ['Type J at 100 °C', '5.269 mV', '3.992 mV'],
+        ],
+      }],
+      ['Check the Reference Function and Probe Limits', 'The reference functions cover −270 to 1,372 °C for Type K and −210 to 1,200 °C for Type J. Use the assembled probe specification to confirm its working temperature, tolerance and installation limits. The displayed precision is for reference conversion.'],
+    ],
+  },
+  {
+    path: heaterAmpsCalculatorPath, kind: 'heater-amps', quoteProduct: 'tubular-heaters',
+    name: 'Single- and Three-Phase Heater Amps Calculator', title: '3 Phase Heater Amps Calculator | Single & Three Phase',
+    description: 'Calculate the nominal line current of a single-phase or balanced three-phase electric heater from its rated AC supply voltage and total power in W or kW.',
+    related: ['tubular-heaters', 'cartridge-heaters', 'immersion-heaters'],
+    guides: [
+      ['heating-element-resistance', 'heater-resistance-calculator', 'Calculate heating element resistance'],
+      ['heating-element-watt-density', 'watt-density-calculator', 'Calculate tubular heater watt density'],
+    ],
+    sections: [
+      ['How to Calculate Heater Amps From Watts', 'For a resistive single-phase heater, divide total power in watts by the voltage across the load. For a balanced resistive three-phase heater, divide total power in watts by √3 times the line-to-line voltage. Use 1,000 W per kilowatt.', {
+        table: [
+          ['AC load', 'Rated supply', 'Total power', 'Nominal line current'],
+          ['Single-phase', '240 V', '3 kW', '12.50 A'],
+          ['Balanced three-phase', '480 V line-to-line', '24 kW', '28.87 A per line'],
+          ['Balanced three-phase', '400 V line-to-line', '18 kW', '25.98 A per line'],
+        ],
+      }],
+      ['Match the Calculation to the Heater Wiring', 'Use the nameplate power of the stages energized together. For a balanced three-phase bank, the result is the current in each supply line. Use the wiring drawing and the rated voltage and power of each individual element to check branch current and resistance. Review the actual equipment ratings and installation requirements for circuit design.'],
+    ],
+  },
+];
+
+for (const tool of calculatorPages) {
+  const trail = [...guidesTrail, [tool.name]];
+  await page(tool.path, tool.title, tool.description, `
+${pageIntro('Engineering calculator', tool.name, tool.description, trail)}
+<section class="section"><div class="container guide-grid">
+  <article class="prose">
+    ${guideCalculator(tool.kind, tool.quoteProduct)}
+    ${tool.sections.map(section => referenceSection(section)).join('')}
+  </article>
+  <aside class="spec-card">
+    <h2>Related Products</h2>${related(tool.related)}
+    <h2 class="read-next">Selection Guides</h2>${selectionGuides(tool.guides)}
+  </aside>
+</div></section>
+`, { trail, quoteProduct: tool.quoteProduct });
+}
+
 const guideGroups = [
   ['Temperature Measurement', guides.filter(guide => guide.group === 'sensing')],
   ['Electric Heating', guides.filter(guide => guide.group === 'heating')],
@@ -850,13 +937,18 @@ ${pageIntro('Engineering guides', 'Heating & Temperature Sensor Guides', 'Test a
     <div class="resource-grid">${guideTasks.map(([heading, references]) =>
       `<section class="spec-card"><h3>${escape(heading)}</h3>${selectionGuides(references)}</section>`).join('')}</div>
   </section>
+  <section><h2>Engineering Calculators</h2><div class="resource-grid">
+    ${calculatorPages.map(tool => `<article class="resource-card"><a href="${tool.path}"><h3>${escape(tool.name)}</h3><p>${escape(tool.description)}</p><span class="card-action">Open calculator ${icon('arrow')}</span></a></article>`).join('')}
+  </div></section>
   ${guideGroups.map(([heading, entries]) => `<section><h2>${heading}</h2><div class="resource-grid">
     ${entries.map(guide => `<article class="resource-card"><a href="/guides/${guide.slug}/"><h3>${escape(guide.name)}</h3><p>${escape(guide.description)}</p><span class="card-action">Read the guide ${icon('arrow')}</span></a></article>`).join('')}
   </div></section>`).join('')}
   ${btn('Browse the Glossary', '/glossary/', 'secondary')}
 </div></div>
-`, { trail: guidesTrail, type: 'CollectionPage', items: guideGroups.flatMap(([, entries]) =>
-  entries.map(guide => ({ name: guide.name, path: `/guides/${guide.slug}/` }))) });
+`, { trail: guidesTrail, type: 'CollectionPage', items: [
+  ...calculatorPages,
+  ...guideGroups.flatMap(([, entries]) => entries.map(guide => ({ name: guide.name, path: `/guides/${guide.slug}/` }))),
+] });
 for (const guide of guides) {
   const trail = [...guidesTrail, [guide.name]];
   const terms = (guide.terms || []).map(id => termLookup.get(id));
@@ -1122,6 +1214,7 @@ if (origin) {
     ]),
     ['Engineering guides and glossary', [
       { name: 'Selection Guides', path: '/guides/' },
+      ...calculatorPages,
       ...guides.map(guide => ({ name: guide.name, path: `/guides/${guide.slug}/` })),
       { name: 'Industrial Heating & Thermocouple Glossary', path: '/glossary/' },
     ]],

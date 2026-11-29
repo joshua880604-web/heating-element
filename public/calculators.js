@@ -1,3 +1,5 @@
+import { referenceMillivolts, referenceTemperatureC, thermocoupleRangesC } from './thermocouple-reference.js';
+
 const form = document.querySelector('[data-calculator]');
 const output = form.querySelector('output');
 const quoteLink = form.querySelector('[data-calculator-quote]');
@@ -5,6 +7,64 @@ const quoteHint = form.querySelector('[data-calculator-quote-hint]');
 const quoteUrl = new URL(quoteLink.href);
 const inputs = form.elements;
 const number = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 4 });
+const millivoltFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
+const temperatureFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+
+const toCelsius = value => (value - 32) * 5 / 9;
+const toFahrenheit = value => value * 9 / 5 + 32;
+
+function thermocoupleConversion() {
+  const type = inputs.namedItem('thermocoupleType').value;
+  const reading = inputs.namedItem('amount').valueAsNumber;
+  const cold = inputs.namedItem('referenceTemperature').valueAsNumber;
+  const fahrenheit = inputs.namedItem('temperatureUnit').value === 'f';
+  const millivoltsToTemperature = inputs.namedItem('mode').value === 'temperature';
+  const unit = fahrenheit ? '°F' : '°C';
+  const fromCelsius = fahrenheit ? toFahrenheit : value => value;
+  const coldMv = referenceMillivolts(type, fahrenheit ? toCelsius(cold) : cold);
+  const [min, max] = thermocoupleRangesC[type];
+  const temperatureRange = `${temperatureFormat.format(fromCelsius(min))} to ${temperatureFormat.format(fromCelsius(max))} ${unit}`;
+  if (!Number.isFinite(coldMv)) return { message: `Enter a reference junction temperature within ${temperatureRange} for Type ${type}.` };
+
+  let message;
+  if (millivoltsToTemperature) {
+    const tipC = referenceTemperatureC(type, reading + coldMv);
+    if (!Number.isFinite(tipC)) return { message: `This measured voltage is outside the Type ${type} reference curve for the entered cold-junction temperature. Check the value and polarity.` };
+    message = `Nominal Type ${type} tip temperature: ${temperatureFormat.format(fromCelsius(tipC))} ${unit}.`;
+  } else {
+    const hotMv = referenceMillivolts(type, fahrenheit ? toCelsius(reading) : reading);
+    if (!Number.isFinite(hotMv)) return { message: `Enter a Type ${type} tip temperature within ${temperatureRange}.` };
+    message = `Nominal Type ${type} voltage: ${millivoltFormat.format(hotMv - coldMv)} mV.`;
+  }
+  return { message, details: [
+    'Thermocouple conversion using NIST ITS-90 reference functions',
+    `Thermocouple: Type ${type}`,
+    `Reference junction: ${cold} ${unit}`,
+    millivoltsToTemperature ? `Measured voltage: ${reading} mV` : `Sensing tip: ${reading} ${unit}`,
+  ] };
+}
+
+function heaterAmps() {
+  const voltage = inputs.namedItem('voltage').valueAsNumber;
+  const power = inputs.namedItem('power').valueAsNumber;
+  const unit = inputs.namedItem('powerUnit').value === 'kw' ? 'kW' : 'W';
+  const threePhase = inputs.namedItem('phase').value === 'three';
+  if (![voltage, power].every(value => Number.isFinite(value) && value > 0)) {
+    return { message: 'Enter a positive supply voltage and total heater power.' };
+  }
+  const watts = unit === 'kW' ? power * 1000 : power;
+  const current = watts / voltage / (threePhase ? Math.sqrt(3) : 1);
+  if (!Number.isFinite(current) || current <= 0) return { message: 'Check the scale and units of the entered values.' };
+  return {
+    message: `Nominal ${threePhase ? 'current per line' : 'line current'}: ${number.format(current)} A.`,
+    details: [
+      'Preliminary heater current for a resistive load',
+      `Supply: ${threePhase ? 'Balanced three-phase' : 'Single-phase'}`,
+      `${threePhase ? 'Line-to-line supply voltage' : 'Voltage across the load'}: ${voltage} V RMS`,
+      `Total heater power: ${power} ${unit}`,
+    ],
+  };
+}
 
 function heaterResistance() {
   const voltage = inputs.namedItem('voltage').valueAsNumber;
@@ -92,10 +152,49 @@ function waterHeating() {
 }
 
 const calculate = {
+  thermocouple: thermocoupleConversion,
+  'heater-amps': heaterAmps,
   'heater-resistance': heaterResistance,
   'watt-density': wattDensity,
   'water-heating': waterHeating,
 }[form.dataset.calculator];
+if (calculate === thermocoupleConversion) {
+  const mode = inputs.namedItem('mode');
+  const unit = inputs.namedItem('temperatureUnit');
+  const amount = inputs.namedItem('amount');
+  const reference = inputs.namedItem('referenceTemperature');
+  const amountLabel = form.querySelector('[data-amount-label]');
+  const referenceLabel = form.querySelector('[data-reference-label]');
+  function setLabels() {
+    const symbol = unit.value === 'f' ? '°F' : '°C';
+    amountLabel.textContent = mode.value === 'temperature' ? 'Measured voltage (mV)' : `Sensing tip temperature (${symbol})`;
+    referenceLabel.textContent = `Reference junction temperature (${symbol})`;
+  }
+  mode.addEventListener('change', () => {
+    amount.value = '';
+    setLabels();
+  });
+  unit.addEventListener('change', () => {
+    const convert = unit.value === 'f' ? toFahrenheit : toCelsius;
+    if (Number.isFinite(reference.valueAsNumber)) reference.value = Number(convert(reference.valueAsNumber).toFixed(6));
+    if (mode.value === 'voltage' && Number.isFinite(amount.valueAsNumber)) {
+      amount.value = Number(convert(amount.valueAsNumber).toFixed(6));
+    }
+    setLabels();
+  });
+  setLabels();
+}
+if (calculate === heaterAmps) {
+  const phase = inputs.namedItem('phase');
+  const voltageLabel = form.querySelector('[data-voltage-label]');
+  function setVoltageLabel() {
+    voltageLabel.textContent = phase.value === 'three'
+      ? 'Line-to-line supply voltage (V RMS)'
+      : 'Voltage across the load (V RMS)';
+  }
+  setVoltageLabel();
+  phase.addEventListener('change', setVoltageLabel);
+}
 if (calculate === waterHeating) {
   const mode = inputs.namedItem('mode');
   const label = form.querySelector('[data-amount-label]');

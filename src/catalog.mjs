@@ -14,6 +14,8 @@ const heatingCables = '/heating-elements/heating-cables/';
 const circulation = '/heating-elements/circulation-heaters/';
 const nistThermocoupleReference = 'https://doi.org/10.6028/NIST.MONO.175';
 const typeKMillivoltChart = '/guides/how-to-test-a-thermocouple/#type-k-millivolt-chart';
+export const thermocoupleCalculatorPath = '/calculators/thermocouple/';
+export const heaterAmpsCalculatorPath = '/calculators/heater-amps/';
 const typeKInconelDrawing = 'One Type K design specifies an Inconel 600 sheath with an outside diameter of 2.0 ± 0.1 mm and a tip-to-transition dimension of 232 mm (+2/0 mm).';
 const contactHeaterMounting = '/guides/choose-a-heating-element/#mount-contact-heaters';
 
@@ -489,7 +491,7 @@ export const products = [
         [['Electroplating tanks', immersion + 'plating-tanks/'], 'State the bath chemistry, working temperature, tank lining and clearance to racks or anodes.', 'Review wetted materials, surface loading, clearance and submergence together.'],
         [['Titanium-sheathed immersion heaters', immersion + 'titanium/'], 'Bath constituents, concentration, temperature, specified titanium grade and tank drawing.', 'Review wetted parts, exposed metals, submergence and surface loading for the bath.'],
         [['Circulating liquid', '/heating-elements/circulation-heaters/'], 'Minimum and normal flow, inlet and target outlet temperatures, pressure and port sizes.', 'Verify heat removal across the flow range and the equipment’s temperature and flow protection.'],
-      ] },
+      ], links: [['Calculate single-phase or three-phase heater current', heaterAmpsCalculatorPath]] },
     ],
     use: 'Typical projects include water tanks, oil reservoirs and process vessels where the elements can remain submerged during operation.',
     questions: [
@@ -954,6 +956,7 @@ export const products = [
           [['Nominal electrical resistance', '/guides/heating-element-resistance/#heater-resistance-calculator'], 'At a rating of 24 V and 40 W, V² ÷ P gives 14.4 Ω at rated conditions. Compare a cold meter reading with the specified cold resistance.'],
           [['Surface watt density', '/guides/heating-element-watt-density/#watt-density-calculator'], 'A 5.95 mm sheath with 30 mm of active length has about 5.61 cm² of active cylindrical surface. At 40 W, that gives about 7.13 W/cm².'],
         ],
+        links: [['Calculate supply current for a cartridge heater or bank', heaterAmpsCalculatorPath]],
       },
     ],
     selection: [
@@ -1602,6 +1605,7 @@ export const products = [
       { anchor: 'temperature-range', table: [
         ['Temperature or accuracy check', 'What it tells you'],
         [['Type K thermocouple millivolt chart', typeKMillivoltChart], 'Look up selected thermoelectric voltages with a 0 °C reference junction and see how to compare readings taken at room temperature.'],
+        [['Thermocouple voltage and temperature calculator', thermocoupleCalculatorPath], 'Convert between sensing temperature and measured voltage with the reference junction at the entered temperature.'],
         [['Raw millivolts with a warm reference', '/glossary/#cold-junction-compensation'], 'With the tip at 100 °C, Type K gives about +4.096 mV at a 0 °C reference and +3.096 mV at a 25 °C reference. Compare an uncompensated meter reading using the temperature at the reference connections.'],
         ['Probe assembly working range', 'Confirm continuous and peak exposure at the tip, process atmosphere, sheath and insulation, plus operating temperatures at the cable transition and connector.'],
         [['Installed accuracy and troubleshooting', '/guides/how-to-test-a-thermocouple/#thermocouple-troubleshooting'], 'Check probe tolerance, insertion and the instrument input, reference junction compensation and wiring. Include the required accuracy over your working interval.'],
@@ -1761,6 +1765,7 @@ export const products = [
           [['Instrument input and polarity', '/guides/thermocouple-wire-color-code/#thermocouple-wire-colors'], 'Confirm the Type J setting and compatible extension cable. US Type J conductor colors are white positive and red negative. IEC colors are black positive and white negative. Verify the convention and terminal markings for the actual assembly.'],
           [['Millivolt check under known conditions', '/guides/type-k-vs-type-j-thermocouple/#type-k-type-j-comparison'], 'For a 100 °C sensing tip, the Type J reference voltage is about +5.269 mV with a 0 °C reference junction, or about +3.992 mV with a 25 °C reference junction. Use the applicable reference temperature when comparing a raw voltage reading.'],
         ],
+        links: [['Convert Type J voltage or temperature', thermocoupleCalculatorPath]],
       },
     ],
     selection: [
@@ -10601,6 +10606,7 @@ export const guides = [
           ['1200 °C', '2192 °F', '48.838 mV'],
         ],
         links: [
+          ['Convert thermocouple millivolts and temperature', thermocoupleCalculatorPath],
           ['Full NIST ITS-90 reference tables', nistThermocoupleReference],
           ['View Type K thermocouple specifications', thermo + 'type-k/#temperature-range'],
           ['Request a quote for a Type K probe', '/request-a-quote/?product=type-k'],
@@ -11034,6 +11040,7 @@ export const guides = [
           ['230 V', '2,000 W', '26.45 Ω'],
           ['240 V', '1,000 W', '57.6 Ω'],
         ],
+        links: [['Calculate line current for a single-phase or three-phase heater', heaterAmpsCalculatorPath]],
       }],
       ['Example resistance for a parallel heater bank', 'Each of three identical 240 V, 1,200 W elements has a calculated resistance of 48 Ω at rated conditions. If all three elements are wired in parallel across the same two terminals, the nominal bank resistance is 16 Ω. If one branch is open, the two remaining 48 Ω branches give a nominal equivalent of 24 Ω.', {
         anchor: 'parallel-heater-bank-resistance',
