@@ -36,6 +36,8 @@ const productsTrail = [['Products', '/products/']];
 const heatingTrail = [...productsTrail, ['Heating Elements', '/heating-elements/']];
 const applicationsTrail = [['Applications', '/applications/']];
 const guidesTrail = [['Guides', '/guides/']];
+const calculatorsPath = '/calculators/';
+const calculatorsTrail = [['Calculators', calculatorsPath]];
 const glossaryTrail = [['Glossary', '/glossary/']];
 const aboutTrail = [['About Us', '/about-us/']];
 const quoteTrail = [['Request a Quote', '/request-a-quote/']];
@@ -869,6 +871,7 @@ const calculatorPages = [
   {
     path: heaterAmpsCalculatorPath, kind: 'heater-amps', quoteProduct: 'tubular-heaters',
     name: 'Single- and Three-Phase Heater Amps Calculator', title: '3 Phase Heater Amps Calculator | Single & Three Phase',
+    breadcrumb: 'Heater Amps Calculator',
     description: 'Calculate the nominal line current of a single-phase or balanced three-phase electric heater from its rated AC supply voltage and total power in W or kW.',
     related: ['tubular-heaters', 'cartridge-heaters', 'immersion-heaters'],
     guides: [
@@ -889,8 +892,31 @@ const calculatorPages = [
   },
 ];
 
+const heaterCalculatorGuides = [
+  ['immersion-heater-sizing', 'water-heating-calculator', 'Water heat-up power or time'],
+  ['heating-element-watt-density', 'watt-density-calculator', 'Tubular heater watt density'],
+  ['heating-element-resistance', 'heater-resistance-calculator', 'Heating element resistance'],
+];
+const calculatorIndex = [
+  ...calculatorPages,
+  ...heaterCalculatorGuides.map(([slug, anchor, name]) => ({
+    path: `/guides/${slug}/#${anchor}`, name, description: guideLookup.get(slug).description,
+  })),
+];
+
+function calculatorGrid(items, heading = 'h3') {
+  return `<div class="resource-grid">${items.map(({ path, name, description }) => `<article class="resource-card"><a href="${escape(path)}"><${heading}>${escape(name)}</${heading}><p>${escape(description)}</p><span class="card-action">Open calculator ${icon('arrow')}</span></a></article>`).join('')}</div>`;
+}
+
+await page(calculatorsPath, 'Engineering Calculators for Heaters & Thermocouples', 'Convert thermocouple voltage and temperature, calculate heater current and resistance, and estimate watt density or water heat-up requirements.', `
+${pageIntro('Engineering tools', 'Engineering Calculators', 'Find a calculator for thermocouple measurements, heater electrical ratings or water heat-up.', calculatorsTrail)}
+<section class="section"><div class="container">
+  ${calculatorGrid(calculatorIndex, 'h2')}
+</div></section>
+`, { trail: calculatorsTrail, type: 'CollectionPage', items: calculatorIndex });
+
 for (const tool of calculatorPages) {
-  const trail = [...guidesTrail, [tool.name]];
+  const trail = [...calculatorsTrail, [tool.breadcrumb ?? tool.name]];
   await page(tool.path, tool.title, tool.description, `
 ${pageIntro('Engineering calculator', tool.name, tool.description, trail)}
 <section class="section"><div class="container guide-grid">
@@ -923,11 +949,7 @@ const guideTasks = [
     ['thermowell-selection-guide', 'thermowell-insertion', 'Measure thermowell insertion length'],
     ['choose-a-heating-element', 'start-with-heat-transfer', 'Match a heating element to the application'],
   ]],
-  ['Calculate Heater Requirements', [
-    ['immersion-heater-sizing', 'water-heating-calculator', 'Water heat-up power or time'],
-    ['heating-element-watt-density', 'watt-density-calculator', 'Tubular heater watt density'],
-    ['heating-element-resistance', 'heater-resistance-calculator', 'Heating element resistance'],
-  ]],
+  ['Calculate Heater Requirements', heaterCalculatorGuides],
 ];
 await page('/guides/', 'Thermocouple, RTD & Heating Element Guides', 'Find thermocouple testing steps, Pt100 wiring diagrams, thermowell selection and calculators for immersion heater sizing and watt density.', `
 ${pageIntro('Engineering guides', 'Heating & Temperature Sensor Guides', 'Test a thermocouple, find wiring diagrams, compare sensors, and calculate heat-up power and heater watt density.', guidesTrail)}
@@ -937,15 +959,17 @@ ${pageIntro('Engineering guides', 'Heating & Temperature Sensor Guides', 'Test a
     <div class="resource-grid">${guideTasks.map(([heading, references]) =>
       `<section class="spec-card"><h3>${escape(heading)}</h3>${selectionGuides(references)}</section>`).join('')}</div>
   </section>
-  <section><h2>Engineering Calculators</h2><div class="resource-grid">
-    ${calculatorPages.map(tool => `<article class="resource-card"><a href="${tool.path}"><h3>${escape(tool.name)}</h3><p>${escape(tool.description)}</p><span class="card-action">Open calculator ${icon('arrow')}</span></a></article>`).join('')}
-  </div></section>
+  <section><h2>Engineering Calculators</h2>
+    ${calculatorGrid(calculatorPages)}
+    <div class="actions">${btn('Browse all calculators', calculatorsPath, 'secondary')}</div>
+  </section>
   ${guideGroups.map(([heading, entries]) => `<section><h2>${heading}</h2><div class="resource-grid">
     ${entries.map(guide => `<article class="resource-card"><a href="/guides/${guide.slug}/"><h3>${escape(guide.name)}</h3><p>${escape(guide.description)}</p><span class="card-action">Read the guide ${icon('arrow')}</span></a></article>`).join('')}
   </div></section>`).join('')}
   ${btn('Browse the Glossary', '/glossary/', 'secondary')}
 </div></div>
 `, { trail: guidesTrail, type: 'CollectionPage', items: [
+  { path: calculatorsPath, name: 'Engineering Calculators' },
   ...calculatorPages,
   ...guideGroups.flatMap(([, entries]) => entries.map(guide => ({ name: guide.name, path: `/guides/${guide.slug}/` }))),
 ] });
@@ -1214,6 +1238,7 @@ if (origin) {
     ]),
     ['Engineering guides and glossary', [
       { name: 'Selection Guides', path: '/guides/' },
+      { name: 'Engineering Calculators', path: calculatorsPath },
       ...calculatorPages,
       ...guides.map(guide => ({ name: guide.name, path: `/guides/${guide.slug}/` })),
       { name: 'Industrial Heating & Thermocouple Glossary', path: '/glossary/' },

@@ -979,6 +979,7 @@ svg.photo-filters {
   display: flex;
   flex-direction: column;
 }
+.resource-card h2,
 .resource-card h3 {
   font-size: 1.28rem;
   margin-bottom: 8px;
