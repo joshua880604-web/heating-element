@@ -1,3 +1,5 @@
+import { pt100ResistanceChart, typeKMillivoltChart } from './product-references.mjs';
+
 export const glossary = [
   {
     id: 'air-fryer-heating-element', name: 'Air Fryer Heating Element',
@@ -197,7 +199,7 @@ export const glossary = [
   {
     id: 'cold-junction-compensation', name: 'Cold-Junction Compensation',
     definition: 'A correction an instrument applies for the temperature at the thermocouple reference connection so it can convert measured voltage into the temperature at the sensing junction.',
-    related: ['What Is a Thermocouple and How Does It Work?', '/guides/how-thermocouples-work/'],
+    related: ['How to Use the Type K mV Chart', typeKMillivoltChart + '#how-to-read-type-k-chart'],
   },
   {
     id: 'compressed-air-heater', name: 'Compressed Air Heater',
@@ -562,7 +564,7 @@ export const glossary = [
   {
     id: 'iec-60751', name: 'IEC 60751',
     definition: 'The IEC standard for industrial platinum resistance thermometers and temperature sensors. It specifies the nominal temperature–resistance relationship and tolerance classes for covered platinum RTDs.',
-    related: ['Pt100 vs. Pt1000 RTD Sensors', '/guides/pt100-vs-pt1000/'],
+    related: ['IEC 60751 Pt100 Resistance Chart', pt100ResistanceChart],
   },
   {
     id: 'hot-runner-temperature-controller', name: 'Hot Runner Temperature Controller',

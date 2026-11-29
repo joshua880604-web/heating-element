@@ -3,10 +3,10 @@ import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { applicationPhotoExamples, applications, groups, guides, heaterAmpsCalculatorPath, products, thermocoupleCalculatorPath, typeKMillivoltChart } from './catalog.mjs';
+import { applicationPhotoExamples, applications, groups, guides, heaterAmpsCalculatorPath, products, thermocoupleCalculatorPath } from './catalog.mjs';
 import { glossary } from './glossary.mjs';
 import { productModelRecords } from './product-order-records.mjs';
-import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKReferenceChart } from './product-references.mjs';
+import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -546,14 +546,15 @@ function referenceLookup(chart, anchor) {
   </section>`;
 }
 
-function referenceSection([title, copy, { table, tableNote, diagram, drawing, anchor, links, download, chart } = {}], className = '') {
+function referenceSection([title, copy, { table, tableNote, diagram, drawing, anchor, links, download, chart, chartLink } = {}], className = '') {
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}><h2>${escape(title)}</h2><p>${paragraph}</p>
     ${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a></figcaption>
     </figure>
-    ` : ''}${table ? referenceTable(table, title) : ''}${tableNote ? `
+    ` : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
+    <div class="actions" id="${escape(anchor)}-dataset">${btn(chartLink[0], chartLink[1], 'secondary')}</div>` : ''}${tableNote ? `
     <p class="reference-note">${escape(tableNote)}</p>` : ''}
     ${diagram ? `<figure class="reference-diagram">
       <pre aria-hidden="true">${escape(diagram[1].join('\n'))}</pre>
@@ -904,7 +905,7 @@ const calculatorPages = [
     description: 'Convert Type K and Type J thermocouple millivolts to temperature or temperature to mV using NIST ITS-90 curves and an adjustable reference junction.',
     related: ['type-k', 'type-j', 'thermocouple-temperature-transmitters'],
     guides: [
-      ['how-to-test-a-thermocouple', 'type-k-millivolt-chart', 'Look up the Type K millivolt chart'],
+      [typeKReferenceChart.slug, '', 'Look up the Type K millivolt chart'],
       ['type-k-vs-type-j-thermocouple', 'type-k-type-j-comparison', 'Compare Type K and Type J'],
       ['temperature-sensor-calibration', 'verify-a-transmitter-or-controller-input', 'Verify a thermocouple input'],
     ],

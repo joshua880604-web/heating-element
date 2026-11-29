@@ -2,6 +2,7 @@ import { referenceMillivolts, thermocoupleRangesC } from '../public/thermocouple
 
 const nistReference = 'https://doi.org/10.6028/NIST.MONO.175';
 export const typeKReferenceChart = {
+  slug: 'type-k-thermocouple-chart',
   name: 'Type K Thermocouple Reference Data',
   description: 'Nominal Type K thermocouple output from −270 to 1,372 °C in 1 °C steps, with a 0 °C reference junction. Voltages are rounded to 0.001 mV.',
   range: thermocoupleRangesC.K,
@@ -11,6 +12,7 @@ export const typeKReferenceChart = {
 };
 
 export const pt100ReferenceChart = {
+  slug: 'pt100-resistance-chart',
   name: 'Pt100 Resistance Reference Data',
   description: 'Nominal resistance of an IEC 60751 Pt100 element, 100 Ω at 0 °C, from −200 to 660 °C in 1 °C steps. Resistance is rounded to 0.01 Ω.',
   range: [-200, 660],
@@ -22,6 +24,9 @@ export const pt100ReferenceChart = {
   },
   citation: ['IEC 60751:2022, Industrial platinum resistance thermometers and platinum temperature sensors'],
 };
+
+export const typeKMillivoltChart = `/guides/${typeKReferenceChart.slug}/`;
+export const pt100ResistanceChart = `/guides/${pt100ReferenceChart.slug}/`;
 
 const thermocoupleCurves = {
   K: ['−270 to 1,372 °C', [[-40, '−1.527'], [0, '0.000'], [100, '+4.096'], [600, '+24.905']]],
@@ -77,8 +82,6 @@ export const platinumRtdResistanceTable = [
   ['100 °C', '138.51', '1,385.1'],
   ['200 °C', '175.86', '1,758.6'],
 ];
-export const pt100ResistanceChart = '/guides/pt100-vs-pt1000/#compare-resistance-and-wiring';
-
 const platinumRtdReference = [
   'IEC 60751 Nominal Resistance for Pt100 and Pt1000',
   [
@@ -90,7 +93,7 @@ const platinumRtdReference = [
     anchor: 'reference-resistance',
     table: platinumRtdResistanceTable,
     links: [
-      ['View the Pt100 and Pt1000 resistance chart', pt100ResistanceChart],
+      ['Look up nominal Pt100 resistance by temperature', pt100ResistanceChart],
       ['Check 2-, 3- and 4-wire RTD connections', '/guides/pt100-wiring-diagram/'],
     ],
   },

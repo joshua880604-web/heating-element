@@ -1,4 +1,4 @@
-import { awgSolidConductorTable, platinumRtdResistanceTable, pt100ReferenceChart, pt100ResistanceChart, typeKReferenceChart } from './product-references.mjs';
+import { awgSolidConductorTable, platinumRtdResistanceTable, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 
 const tubular = '/heating-elements/tubular-heaters/';
 const immersion = '/heating-elements/immersion-heaters/';
@@ -13,11 +13,18 @@ const infrared = '/heating-elements/infrared-heaters/';
 const heatingCables = '/heating-elements/heating-cables/';
 const circulation = '/heating-elements/circulation-heaters/';
 const nistThermocoupleReference = 'https://doi.org/10.6028/NIST.MONO.175';
-export const typeKMillivoltChart = '/guides/how-to-test-a-thermocouple/#type-k-millivolt-chart';
 export const thermocoupleCalculatorPath = '/calculators/thermocouple/';
 export const heaterAmpsCalculatorPath = '/calculators/heater-amps/';
 const typeKInconelDrawing = 'One Type K design specifies an Inconel 600 sheath with an outside diameter of 2.0 ± 0.1 mm and a tip-to-transition dimension of 232 mm (+2/0 mm).';
 const contactHeaterMounting = '/guides/choose-a-heating-element/#mount-contact-heaters';
+
+function chartReadings(chart, temperatures) {
+  const [temperature, reading] = chart.columns;
+  return [
+    [`${temperature[0]} (°C)`, `${temperature[0]} (°F)`, `${reading[0]} (${reading[1]})`],
+    ...temperatures.map(celsius => [celsius, (celsius * 9 / 5 + 32).toFixed(1).replace(/\.0$/, ''), chart.valueAt(celsius)]),
+  ];
+}
 
 const connectionHeadPhoto = {
   image: 'industrial-temperature-probes-photo', width: 750, height: 1000,
@@ -1604,7 +1611,7 @@ export const products = [
       'The NIST ITS-90 Type K reference function covers −270 to 1,372 °C. The usable range and measurement accuracy of an installed probe depend on its materials, the process and the input instrument.',
       { anchor: 'temperature-range', table: [
         ['Temperature or accuracy check', 'What it tells you'],
-        [['Type K thermocouple millivolt chart', typeKMillivoltChart], 'Look up selected thermoelectric voltages with a 0 °C reference junction and see how to compare readings taken at room temperature.'],
+        [['Type K thermocouple millivolt chart', typeKMillivoltChart], 'Look up nominal voltages with a 0 °C reference junction and see how to compare readings taken at room temperature.'],
         [['Thermocouple voltage and temperature calculator', thermocoupleCalculatorPath], 'Convert between sensing temperature and measured voltage with the reference junction at the entered temperature.'],
         [['Raw millivolts with a warm reference', '/glossary/#cold-junction-compensation'], 'With the tip at 100 °C, Type K gives about +4.096 mV at a 0 °C reference and +3.096 mV at a 25 °C reference. Compare an uncompensated meter reading using the temperature at the reference connections.'],
         ['Probe assembly working range', 'Confirm continuous and peak exposure at the tip, process atmosphere, sheath and insulation, plus operating temperatures at the cable transition and connector.'],
@@ -1640,7 +1647,7 @@ export const products = [
     related: ['type-j', 'threaded-thermocouple', 'mineral-insulated', 'waterproof-thermocouples', 'high-temperature', 'sensor-accessories', 'thermocouple-temperature-transmitters', 'pid-temperature-controllers', 'type-k-thermocouple-wire'],
     guides: [
       ['type-k-vs-type-j-thermocouple', 'type-k-type-j-comparison', 'Compare Type K and Type J'],
-      ['how-to-test-a-thermocouple', 'type-k-millivolt-chart', 'Look up Type K millivolt values'],
+      [typeKReferenceChart.slug, '', 'Look up Type K millivolt values'],
       ['thermocouple-wire-color-code', 'thermocouple-wire-colors', 'Look up thermocouple wire colors'],
       'thermocouple-types',
       'grounded-vs-ungrounded-thermocouples',
@@ -10363,7 +10370,10 @@ export const guides = [
           ['25 °C', '1.000 mV', '3.096 mV'],
           ['50 °C', '2.023 mV', '2.073 mV'],
         ],
-        links: [['Type K millivolt chart and multimeter test', typeKMillivoltChart]],
+        links: [
+          ['Type K thermocouple millivolt chart', typeKMillivoltChart],
+          ['How to test a thermocouple with a multimeter', '/guides/how-to-test-a-thermocouple/'],
+        ],
       }],
       ['What changes when the junction is built into a probe?', 'A probe adds mechanical protection, mounting and a wiring connection around the sensing junction. Those choices affect where the probe measures, how fast it responds and what environments it can tolerate.', {
         table: [
@@ -10539,6 +10549,35 @@ export const guides = [
     }],
   },
   {
+    slug: typeKReferenceChart.slug, group: 'sensing', name: 'Type K Thermocouple Chart (°C to mV)',
+    description: 'Look up Type K thermocouple voltage from −270 to 1,372 °C in 1 °C steps. NIST ITS-90 values use a 0 °C reference junction.',
+    quoteProduct: 'type-k',
+    related: ['type-k', 'thermocouple-calibrators', 'thermocouple-temperature-transmitters'],
+    readNext: ['how-to-test-a-thermocouple', 'thermocouple-types', 'temperature-sensor-calibration'],
+    terms: ['cold-junction-compensation', 'thermocouple-polarity'],
+    answer: ['What voltage does a Type K thermocouple produce at 100 °C?', 'The NIST ITS-90 Type K reference value is 4.096 mV at a 100 °C sensing tip with the reference junction at 0 °C (32 °F). With a 25 °C reference junction, the uncompensated voltage for the same tip temperature is about 3.096 mV.'],
+    sections: [
+      ['Type K Millivolt Table', 'The quick table gives Celsius and equivalent Fahrenheit points. The complete millivolt table below lists each whole degree Celsius with a 0 °C reference junction. Confirm the working temperature range and tolerance of your actual probe assembly.', {
+        anchor: 'type-k-millivolt-chart',
+        table: chartReadings(typeKReferenceChart, [-200, -50, 0, 25, 50, 100, 200, 400, 600, 800, 1000, 1200]),
+        chart: typeKReferenceChart,
+        download: ['Download Type K Millivolt Chart (PDF)', '/assets/type-k-thermocouple-millivolt-chart.pdf'],
+      }],
+      ['How to Use the Type K mV Chart', [
+        'For an uncompensated reading, first find the voltage for the measured reference-junction temperature in the table. Add it to the meter reading, then look up the corrected voltage. For example, at a 25 °C reference junction, add 1.000 mV to a reading of 3.096 mV. The corrected voltage of 4.096 mV corresponds to about 100 °C. The ',
+        ['thermocouple calculator', thermocoupleCalculatorPath],
+        ' handles this correction and converts between mV and °C or °F.',
+      ], {
+        anchor: 'how-to-read-type-k-chart',
+        links: [['How to measure thermocouple voltage with a multimeter', '/guides/how-to-test-a-thermocouple/']],
+      }],
+    ],
+    faq: [
+      ['Is the Type K temperature-to-voltage relationship linear?', 'Use the Type K ITS-90 curve over the working interval. The voltage change per degree varies with temperature, so a constant millivolts-per-degree factor introduces error.'],
+      ['Can I use this chart for a Type J thermocouple?', 'Select the reference curve that matches the thermocouple type. Type J and Type K produce different voltages at the same tip and reference temperatures.'],
+    ],
+  },
+  {
     slug: 'how-to-test-a-thermocouple', group: 'sensing', name: 'How to Test an Industrial Thermocouple',
     inlineQuote: {
       after: 'thermocouple-troubleshooting',
@@ -10586,32 +10625,13 @@ export const guides = [
       }],
       ['Type K Thermocouple Millivolt Chart', 'A Type K thermocouple produces a nominal 4.096 mV at a 100 °C sensing tip with a 0 °C reference junction. For an uncompensated reading at another reference temperature, subtract the chart voltage at the reference junction from the chart voltage at the sensing tip. With a 25 °C reference junction, the same tip produces about 3.096 mV.', {
         anchor: 'type-k-millivolt-chart',
-        table: [
-          ['Sensing tip (°C)', 'Sensing tip (°F)', 'Voltage relative to 0 °C'],
-          ['−200 °C', '−328 °F', '−5.891 mV'],
-          ['−100 °C', '−148 °F', '−3.554 mV'],
-          ['−50 °C', '−58 °F', '−1.889 mV'],
-          ['0 °C', '32 °F', '0.000 mV'],
-          ['25 °C', '77 °F', '1.000 mV'],
-          ['50 °C', '122 °F', '2.023 mV'],
-          ['100 °C', '212 °F', '4.096 mV'],
-          ['150 °C', '302 °F', '6.138 mV'],
-          ['200 °C', '392 °F', '8.138 mV'],
-          ['300 °C', '572 °F', '12.209 mV'],
-          ['400 °C', '752 °F', '16.397 mV'],
-          ['500 °C', '932 °F', '20.644 mV'],
-          ['600 °C', '1112 °F', '24.905 mV'],
-          ['800 °C', '1472 °F', '33.275 mV'],
-          ['1000 °C', '1832 °F', '41.276 mV'],
-          ['1200 °C', '2192 °F', '48.838 mV'],
-        ],
+        table: chartReadings(typeKReferenceChart, [0, 25, 100, 200, 600]),
+        chartLink: ['View the full Type K thermocouple chart', typeKMillivoltChart],
         links: [
           ['Convert thermocouple millivolts and temperature', thermocoupleCalculatorPath],
           ['View Type K thermocouple specifications', thermo + 'type-k/#temperature-range'],
           ['Request a quote for a Type K probe', '/request-a-quote/?product=type-k'],
         ],
-        chart: typeKReferenceChart,
-        download: ['Download Type K Millivolt Chart (PDF)', '/assets/type-k-thermocouple-millivolt-chart.pdf'],
       }],
       ['Check the controller if the probe responds', 'Suppose a Type K probe gives about +3.10 mV on the bench with a 100 °C tip and 25 °C reference connections, yet the installed channel reads low. Check the receiving input separately using a compatible simulator and its specified reference-junction setup. Then review the extension circuit and probe installation.', {
         table: [
@@ -11205,6 +11225,39 @@ export const guides = [
     }],
   },
   {
+    slug: pt100ReferenceChart.slug, group: 'sensing', name: 'Pt100 Resistance Chart (IEC 60751)',
+    description: 'Look up nominal Pt100 RTD resistance in ohms from −200 to 660 °C in 1 °C steps, based on the IEC 60751 platinum curve.',
+    quoteProduct: 'rtd',
+    related: ['rtd', 'thin-film-rtd-elements', 'rtd-temperature-transmitters'],
+    readNext: ['pt100-vs-pt1000', 'pt100-wiring-diagram', 'temperature-sensor-calibration'],
+    terms: ['iec-60751', 'pt100-tolerance-class', 'rtd-self-heating'],
+    answer: ['What is the resistance of a Pt100 at 0 °C, 25 °C and 100 °C?', 'An IEC 60751 Pt100 element has a nominal resistance of 100.00 Ω at 0 °C, 109.73 Ω at 25 °C and 138.51 Ω at 100 °C. These values describe the platinum element. Lead resistance and the element tolerance affect a meter reading.'],
+    sections: [
+      ['Pt100 RTD Resistance Table', [
+        'The quick table shows Celsius and equivalent Fahrenheit points. The complete table lists nominal element resistance in 1 °C increments calculated using the Callendar–Van Dusen relationship for the ',
+        ['IEC 60751 platinum curve', '/glossary/#iec-60751'],
+        '. Check the specification of the assembled probe for its working temperature range and tolerance.',
+      ], {
+        anchor: 'pt100-resistance-table',
+        table: chartReadings(pt100ReferenceChart, [-200, -100, -50, 0, 20, 25, 50, 100, 200, 400, 600, 660]),
+        chart: pt100ReferenceChart,
+        download: ['Download Pt100 Resistance Chart (PDF)', '/assets/pt100-resistance-chart.pdf'],
+      }],
+      ['How to Read the Pt100 Resistance Chart', [
+        'Use the stabilized element temperature to look up its nominal resistance. For a two-wire reading, subtract any known total lead resistance before comparing it with the table. A nominal Pt100 at 100 °C with 2.00 Ω total lead resistance would read about 140.51 Ω at the meter. See the ',
+        ['Pt100 wiring guide', '/guides/pt100-wiring-diagram/#check-rtd-sensor'],
+        ' for measuring across the correct element leads.',
+      ], {
+        anchor: 'how-to-read-pt100-chart',
+        links: [['Compare Pt100 and Pt1000 curves and wiring', '/guides/pt100-vs-pt1000/']],
+      }],
+    ],
+    faq: [
+      ['How do I find temperature from Pt100 resistance?', 'Look up the element resistance in the Pt100 table and read the temperature on the same row. Between two rows, an interpolation gives an approximate temperature. Use a configured RTD instrument for precise conversion and the appropriate lead compensation.'],
+      ['Does the Pt100 chart apply to a Pt1000?', 'On the same IEC 60751 nominal curve, a Pt1000 has ten times the Pt100 resistance at a given temperature. Configure the instrument for the correct sensor type and lead count.'],
+    ],
+  },
+  {
     slug: 'pt100-vs-pt1000', group: 'sensing', name: 'Pt100 vs. Pt1000 RTD Sensors',
     quoteProduct: 'rtd',
     inlineQuote: {
@@ -11225,9 +11278,8 @@ export const guides = [
       ], {
         anchor: 'compare-resistance-and-wiring',
         table: platinumRtdResistanceTable,
+        chartLink: ['View the full Pt100 resistance chart', pt100ResistanceChart],
         links: [['Identify 2-, 3- and 4-wire Pt100 connections', '/guides/pt100-wiring-diagram/']],
-        chart: pt100ReferenceChart,
-        download: ['Download Pt100 Resistance Chart (PDF)', '/assets/pt100-resistance-chart.pdf'],
       }],
       ['Estimate lead-wire error for Pt100 and Pt1000', 'For a two-wire connection, estimate the temperature error by dividing the resistance of both leads by the element sensitivity near the measurement temperature. From 0 to 100 °C, the average sensitivities are 0.385 Ω/°C for Pt100 and 3.85 Ω/°C for Pt1000. With 2 Ω of total lead resistance, they give estimated errors of +5.2 °C and +0.52 °C respectively. Allow for changes in lead resistance over the cable’s operating temperature.', {
         anchor: 'lead-resistance-and-accuracy',
