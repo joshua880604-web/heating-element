@@ -68,7 +68,8 @@ const nav = [
   ['/', 'Home', navPath => navPath === '/'],
   ['/products/', 'Products', navPath => /^\/(products|heating-elements|thermocouples|temperature-sensors|temperature-controls)\//.test(navPath)],
   ['/applications/', 'Applications', navPath => navPath === '/applications/'],
-  ['/guides/', 'Guides', navPath => navPath.startsWith('/guides/') || navPath.startsWith('/calculators/')],
+  ['/guides/', 'Guides', navPath => navPath.startsWith('/guides/')],
+  [calculatorsPath, 'Calculators', navPath => navPath.startsWith(calculatorsPath)],
   ['/glossary/', 'Glossary', navPath => navPath === '/glossary/'],
   ['/about-us/', 'About Us', navPath => navPath === '/about-us/'],
 ];
@@ -436,7 +437,7 @@ ${photoFilters}
   <div class="container footer-grid">
     <div>${brandMark()}<p>${escape(companyName)}<br><span lang="zh-CN">${escape(chineseCompanyName)}</span></p></div>
     <nav aria-label="Product families"><strong>Products</strong><a href="/thermocouples/">Industrial Thermocouples</a><a href="/heating-elements/tubular-heaters/">Tubular Heaters</a><a href="/heating-elements/">Heating Elements</a></nav>
-    <nav aria-label="Footer navigation"><strong>Explore</strong><a href="/applications/">Applications</a><a href="/guides/">Guides</a><a href="/glossary/">Glossary</a><a href="/about-us/">About Us</a><a href="${escape(quoteHref)}">Request a Quote</a></nav>
+    <nav aria-label="Footer navigation"><strong>Explore</strong><a href="/applications/">Applications</a><a href="/guides/">Guides</a><a href="${calculatorsPath}">Calculators</a><a href="/glossary/">Glossary</a><a href="/about-us/">About Us</a><a href="${escape(quoteHref)}">Request a Quote</a></nav>
     <div class="footer-contact"><strong>Contact Sales</strong>${salesContacts()}</div>
   </div>
   <div class="container footer-bottom"><small>© ${new Date().getUTCFullYear()} ${escape(brand)}</small><small>Made to specification</small></div>
