@@ -10031,7 +10031,7 @@ export const products = [
       { anchor: 'thermocouple-multiplexer-channel-and-scan', table: [
         ['Measurement input', 'What to verify'],
         [['Probe and terminal assignments', '/temperature-controls/thermocouple-selector-switches/'], 'Map each positive and negative pair from the probe to the input. State each thermocouple type and identify any spare channels and required input configuration.'],
-        [['Full-scan versus per-channel time', '/temperature-controls/thermocouple-data-loggers/'], 'At an illustrative 50 ms per channel, eight sequential channels take 0.40 s before any additional overhead. Include required settling time and the actual repeat interval for each channel.'],
+        [['Full-scan time and per-channel interval', '#thermocouple-multiplexer-model-comparison'], 'Give the maximum interval between readings of one probe. Include the number of enabled channels, integration settings, settling delays and the required trigger period.'],
         [['Compensation and isolation', '/glossary/#cold-junction-compensation'], 'Locate the reference-junction measurement and identify required channel or system isolation. Provide the grounding and shielding arrangement and expected common-mode conditions.'],
         ['Interface and recording', 'Provide the readout or logger interface, channel identification, triggering and required timestamp handling. Include mounting and power details for the installed module.'],
       ] },
@@ -10487,7 +10487,7 @@ export const guides = [
           ['Compare RTD transmitter inputs and loop loads', '/temperature-controls/rtd-transmitters/#rtd-transmitter-wiring-and-loop-load'],
           ['Thermocouple transmitter selection', '/temperature-controls/thermocouple-transmitters/'],
           ['Check the input and analog output of a thermocouple signal conditioner', '/temperature-controls/thermocouple-signal-conditioners/#thermocouple-signal-conditioner-input-and-output'],
-          ['Verify the channel mapping and full-scan time of a thermocouple multiplexer', '/temperature-controls/thermocouple-multiplexers/#thermocouple-multiplexer-channel-and-scan'],
+          ['Compare thermocouple multiplexer scan rates and full-scan timing', '/temperature-controls/thermocouple-multiplexers/#thermocouple-multiplexer-model-comparison'],
         ],
       }],
       ['Record the as-found results and pass criteria', 'Record the reference and device identifiers, test conditions, points, deviations, uncertainty and acceptance limits. Calibration establishes the measurement relationship. If adjustment is authorized, document it and repeat the checks to record the as-left condition.'],

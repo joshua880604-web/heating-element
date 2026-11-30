@@ -232,6 +232,25 @@ const thermocoupleLoggerCatalogReference = [
   },
 ];
 
+const thermocoupleMultiplexerReference = [
+  'Thermocouple Multiplexer Examples and Full-Scan Timing',
+  'Both Keysight modules fit the DAQ970A and DAQ973A mainframes and have built-in thermocouple reference junctions. Use the temperature scan rate when estimating how often each probe will be read.',
+  {
+    anchor: 'thermocouple-multiplexer-model-comparison',
+    table: [
+      ['Keysight module', 'Thermocouple channels and relays', 'Nominal scan rates'],
+      ['DAQM901A', '20 thermocouple-capable channels switched by armature relays. Two additional inputs are dedicated to current measurements.', '50 channels/s in temperature mode and 80 channels/s for DC voltage or resistance.'],
+      ['DAQM902A', '16 thermocouple-capable channels switched by reed relays.', '150 channels/s in temperature mode and 250 channels/s for DC voltage or resistance.'],
+    ],
+    tableNote: 'At the listed temperature rates, a scan of 16 thermocouple inputs takes about 0.32 s on the DAQM901A or 0.11 s on the DAQM902A. These estimates use channel count divided by the nominal rate. To verify the actual revisit interval, compare consecutive timestamps for the same channel with the intended scan list, integration settings, triggers and delays enabled.',
+    links: [
+      ['Compare portable thermocouple logger intervals', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-catalog-comparison'],
+      ['Verify the instrument input during calibration', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
+      ['View the Keysight DAQ970A and DAQ973A technical overview (pp. 12 and 21)', 'https://www.keysight.com/content/dam/keysight/en/doc/ungate/technical-overviews/5992-3168.pdf'],
+    ],
+  },
+];
+
 const thermocoupleSelectorOemReference = [
   'Catalog Examples of Two-Pole Thermocouple Selector Switches',
   'Use these Omega catalog examples to compare channel count, contact action and panel fit. Both switches select a thermocouple pair and include a separate off position.',
@@ -609,6 +628,7 @@ const referenceEntries = [
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
+  ['thermocouple-multiplexers', thermocoupleMultiplexerReference],
   ['thermocouple-selector-switches', thermocoupleSelectorOemReference],
   ['thermocouple-temperature-transmitters', thermocoupleTransmitterMountReference],
   ['thermocouple-signal-conditioners', thermocoupleConditionerInputReference],
