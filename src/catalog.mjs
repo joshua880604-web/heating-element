@@ -1008,6 +1008,7 @@ export const products = [
     related: ['type-k', 'strip-heaters', 'coil-heaters'],
     guides: [
       ['choose-a-heating-element', 'cartridge-heater-installation', 'Check bore fit and cartridge heater installation'],
+      ['choose-a-heating-element', 'stuck-cartridge-heater-replacement', 'Measure the bore and removal clearance for a replacement'],
       'heating-element-watt-density',
       'heating-element-resistance',
     ],
@@ -10916,13 +10917,27 @@ export const guides = [
           ['Check', 'What to verify'],
           [['Bore and heater fit', cartridge + '#custom-cartridge-heater-rfq'], 'Measure the actual bore diameter and usable depth. Check straightness, surface condition and the clearance required by the heater and tool specifications.'],
           [['Miniature cartridge heater bore fit', cartridge + 'miniature/#miniature-cartridge-heater-bore-fit'], 'Calculate the clearance range from the finished bore and heater diameter limits. Verify the usable depth, cold end and lead exit separately.'],
-          ['Insertion and retention', 'Align the active length with the area to be heated. Verify the specified retention method, any expansion clearance and space to remove the heater later.'],
+          [['Insertion and retention', '#stuck-cartridge-heater-replacement'], 'Align the active length with the area to be heated. Verify the specified retention method, any expansion clearance and space to remove the heater later.'],
           [['Lead routing and sensing', cartridge + 'with-thermocouple/'], 'Keep wiring clear of pinch points and within its rated temperature. Identify power leads and any separate sensor pair, and confirm that the sensor measures the intended control location.'],
           [['Electrical rating', '/guides/heating-element-resistance/'], 'Match voltage and power per circuit to the drawing before energizing. For a resistance check, compare a cold reading from the specified isolated circuit with the heater specification.'],
           [['DC cartridge heater circuits', cartridge + 'low-voltage-dc/#dc-cartridge-heater-electrical-load'], 'Use the voltage at the heater and the available current. Include harness voltage drop and the switching requirements.'],
           [['High-temperature cartridge heater installation', cartridge + 'high-temperature/#high-temperature-cartridge-heater-zones'], 'Check bore and surface loading, continuous and peak tool temperature, and the temperature at the lead transition.'],
           [['Low density cartridge heater sizing', cartridge + 'low-density/#low-density-cartridge-heater-loading'], 'Compare heater power over the available active area, then verify the bore and required heat-up time.'],
           [['Match a cartridge heater with a controller', cartridge + 'with-controller/#cartridge-heater-controller-matching'], 'Give the sensor input and position, electrical load per zone, controller output and requested kit contents.'],
+        ],
+      }],
+      ['What Should You Measure Before Replacing a Stuck Cartridge Heater?', 'Use the original heater drawing and the cleaned bore measurements to size the replacement. Record dimensions from a common point such as the face at the bore opening. Isolate power and let the tool cool before service. Follow the equipment’s approved removal procedure.', {
+        anchor: 'stuck-cartridge-heater-replacement',
+        table: [
+          ['Replacement check', 'What to measure or mark'],
+          ['Bore and cold fit', 'Measure the clean bore diameter at several depths and check for damage. Diametral clearance equals bore inside diameter minus heater outside diameter. For a centered heater, the radial clearance is half that difference. Check the bore and new heater diameter limits at the same reference temperature.'],
+          ['Body length and heated zones', 'Mark the usable bore depth, the installed insertion and the overall heater body length. Locate each heated and cold section from the same face. Verify that the active span sits within the intended heat-transfer area and that the tip has the specified clearance.'],
+          ['Straight withdrawal path', 'Measure how far the heater can move along the bore axis before it reaches a frame, cover or other obstruction. Check that the inserted body can clear the bore and that the removal tool has room to grip and travel.'],
+          ['Retainers and leads', 'Mark set screws, plates or collars and the access needed to release them. Give any collar dimensions, the lead exit direction and the space for bends and terminations.'],
+        ],
+        links: [
+          ['Check a worked example of diametral clearance', cartridge + '#cartridge-heater-fit-and-power'],
+          ['Review the custom cartridge heater quote checklist', cartridge + '#custom-cartridge-heater-rfq'],
         ],
       }],
       ['Compare installation options for air and liquid heating', 'For moving air, check whether the equipment supports a flat finned strip or a round finned tubular element and give the minimum airflow. For a liquid tank, start with the available flange, threaded port or top access. A top-entry design needs room for installation and enough liquid to cover the heated section.', {
