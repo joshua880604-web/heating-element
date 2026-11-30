@@ -2058,7 +2058,19 @@ export const products = [
         ['       Face                 Tip', '        │                    │', '[Hex]───┼────────────────────●', '        └─ Insertion length ─┘'],
       ], download: ['Download fillable RFQ worksheet (PDF)', '/assets/threaded-thermocouple-rfq-worksheet.pdf'] },
     ],
-    use: 'Typical inquiries include probes for threaded ports on plastic processing equipment, heated tooling and process equipment. For a replacement, include the mating-port drawing or existing part photo and the room available for lead exit.',
+    use: 'Threaded probes fit equipment ports on extruder barrels, heated tooling and process equipment. Mark the intended sensing point and the installed reference face on the equipment drawing.',
+    applicationDetails: {
+      scenarios: [
+        ['Extruder barrel zones', ['For barrel metal temperature, mark the threaded pocket depth and its position relative to the heater band. Check wrench access and lead clearance. For direct measurement of the polymer melt, specify a ', ['melt bolt probe', thermo + 'melt-bolt/'], ' by the channel drawing, seat and required tip position.']],
+        ['Molds and heated platens', ['Locate the probe hole relative to the working face and heating elements. Give the probe diameter, usable hole depth and any required tip contact or clearance at the bottom. Check the ', ['installed probe dimensions', '#threaded-probe-measurements'], ' against the pocket drawing before ordering.']],
+        ['Process pipes and vessels', ['For a directly immersed probe, show where its tip sits relative to the inner pipe or vessel wall. With a ', ['thermowell', '/guides/thermowell-selection-guide/#thermowell-insertion'], ', give the well projection into the fluid and the probe seating depth inside the well separately. Include the medium, pressure, temperature and flow conditions.']],
+      ],
+      photograph: {
+        image: 'twin-screw-extruder-barrel-fittings', width: 599, height: 647,
+        alt: 'Twin-screw extruder barrel section with two overlapping bores and a row of hex fittings on top',
+        caption: 'Twin-screw extruder barrel section with a row of hex fittings.',
+      },
+    },
     related: ['thermocouples', 'type-k', 'type-j', 'mineral-insulated', 'sensor-accessories'],
     guides: ['thermowell-selection-guide', 'thermocouple-types', 'grounded-vs-ungrounded-thermocouples'],
     questions: [

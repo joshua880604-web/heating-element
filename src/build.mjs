@@ -752,6 +752,14 @@ for (const product of products) {
   const technicalReferences = productReferences.get(product.id) ?? [];
   const capacity = productionCapacity.find(([category]) => category === productCapacityCategories.get(product.id));
   const comparison = product.comparison ? referenceSection(product.comparison, 'product-selection') : '';
+  const applicationDetails = product.applicationDetails;
+  const applicationScenarios = applicationDetails ? `
+    <div class="product-application-details">
+      <dl class="ordering-questions">${applicationDetails.scenarios.map(([scenario, copy]) =>
+        `<dt>${escape(scenario)}</dt><dd>${copy.map(referenceText).join('')}</dd>`).join('')}</dl>
+      ${photoFigure(applicationDetails.photograph)}
+    </div>` : '';
+  const typicalApplications = `<section class="use-case"${applicationDetails ? ' id="typical-applications"' : ''}><h2>Typical Applications</h2><p>${escape(product.use)}</p>${applicationScenarios}</section>`;
   const usesSensorChecklist = product.path.startsWith(lookup.get('thermocouples').path)
     || (product.path.startsWith(lookup.get('rtd').path) && product.id !== 'rtd-connectors');
   await page(product.path, product.title, product.description, `
@@ -770,6 +778,7 @@ for (const product of products) {
     <article class="spec-card"><h3>Include in Your RFQ</h3><ul>${product.specs.map(item => `<li>${escape(item)}</li>`).join('')}</ul>${usesSensorChecklist ? `
       <ul class="link-list"><li><a href="${escape(`${quoteLink(product.id)}#${sensorRfqChecklistAnchor}`)}">View the sensor RFQ checklist ${icon('arrow')}</a></li></ul>` : ''}</article>
   </div>
+  ${applicationDetails ? typicalApplications : ''}
   ${technicalReferences.map(reference => `${referenceSection(reference, 'product-selection')}\n  `).join('')}${referenceSection([
     'Model and Verification Records',
     'Use the drawing revision and specification for the same configuration to check model fit and rated conditions.',
@@ -794,7 +803,7 @@ for (const product of products) {
       table: [['Order detail', 'Typical family figure'], ...capacityColumns.map((label, index) => [label, capacity[index + 1]])],
       links: [['View production capacity across product families', capacityPath]],
     },
-  ], 'product-selection')}\n  ` : ''}<section class="use-case"><h2>Typical Applications</h2><p>${escape(product.use)}</p></section>
+  ], 'product-selection')}\n  ` : ''}${applicationDetails ? '' : typicalApplications}
   ${product.photographs?.length ? `<section class="product-photos" aria-labelledby="product-photos-heading">
     <h2 id="product-photos-heading">Product Photos</h2>
     <div class="product-photos-grid">${product.photographs.map(photoFigure).join('')}</div>

@@ -965,6 +965,28 @@ svg.photo-filters {
 .ordering-questions dd + dt {
   margin-top: 15px;
 }
+.product-application-details {
+  display: grid;
+  align-items: start;
+  gap: 20px;
+  margin-top: 15px;
+}
+.product-application-details .ordering-questions {
+  margin-top: 0;
+}
+.product-application-details a {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+.product-application-details figure {
+  width: min(100%, 300px);
+}
+@media (min-width: 740px) {
+  .product-application-details {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  }
+}
 .resource-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1219,6 +1241,7 @@ html:has([data-glossary]) {
 .about-photo img,
 .business-license img,
 .workshop-gallery img,
+.product-application-details img,
 .product-photos-grid img {
   display: block;
   width: 100%;
@@ -1228,6 +1251,7 @@ html:has([data-glossary]) {
 .about-photo figcaption,
 .business-license figcaption,
 .workshop-gallery figcaption,
+.product-application-details figcaption,
 .product-photos-grid figcaption {
   color: var(--muted);
   font-size: 0.85rem;
