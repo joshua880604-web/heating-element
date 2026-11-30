@@ -232,6 +232,21 @@ const thermocoupleLoggerCatalogReference = [
   },
 ];
 
+const thermocoupleSelectorOemReference = [
+  'Catalog Examples of Two-Pole Thermocouple Selector Switches',
+  'Use these Omega catalog examples to compare channel count, contact action and panel fit. Both switches select a thermocouple pair and include a separate off position.',
+  {
+    anchor: 'thermocouple-selector-switch-catalog-comparison',
+    table: [
+      ['Omega model', 'Channels and contacts', 'Mount and terminals'],
+      ['OSW3-12', '12 positions plus off, two poles, silver-plated contacts and make-before-break action.', '76 mm (3 in) size with screw terminals. Use the model mounting template to mark the panel opening.'],
+      ['SW142G-6-B', '6 positions plus off, two poles, gold-plated contacts and break-before-make action.', '¼ DIN, 96 mm square bezel, 92 mm diameter panel cutout and 63 mm panel depth. Push-in terminals.'],
+    ],
+    tableNote: 'Use the mounting template for the exact opening and allow rear clearance for the wires. Check how the shared readout should behave between positions before selecting a contact action.',
+    links: [['View the Omega OSW and SW14 catalog specification', 'https://assets.omega.com/pdf/process-switches/selector-switch/OSW_SW14.pdf']],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -438,6 +453,7 @@ const referenceEntries = [
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
+  ['thermocouple-selector-switches', thermocoupleSelectorOemReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],

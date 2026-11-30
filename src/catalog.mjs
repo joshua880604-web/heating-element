@@ -9856,7 +9856,7 @@ export const products = [
         ['Selection detail', 'What to provide'],
         ['Channel positions', 'Give the number of probes, sequence on the dial and any blank or off position. State which instrument reads the selected channel and how its input is configured.'],
         [['Contact materials and polarity', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'List the thermocouple type and positive and negative terminal assignments. Give the specified contact materials and expected temperatures near the switch connections.'],
-        ['Panel and rear clearance', 'Show the hole, panel thickness, knob clearance and available space for terminals, wire bends and panel fasteners.'],
+        [['Panel and rear clearance', '#thermocouple-selector-switch-catalog-comparison'], 'Show the hole, panel thickness, knob clearance and available space for terminals, wire bends and panel fasteners.'],
         [['Reading and recording needs', '/temperature-controls/thermocouple-data-loggers/'], 'Describe whether the operator reads one selected probe at a time or the equipment records several channels. Identify any settling time or recording interval required.'],
       ] },
     ],
