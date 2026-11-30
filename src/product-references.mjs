@@ -284,6 +284,26 @@ const thermocoupleConditionerInputReference = [
   },
 ];
 
+const thermocoupleCalibratorReference = [
+  'Thermocouple Calibrator Examples for Type K and 4–20 mA Checks',
+  'Both Fluke instruments can simulate a Type K input and measure the transmitter’s loop current. The listed source accuracies apply at 18–28 °C ambient after a five-minute warm-up, on a one-year calibration cycle.',
+  {
+    anchor: 'thermocouple-calibrator-type-k-comparison',
+    table: [
+      ['Fluke model', 'Source and loop functions', 'Type K source accuracy at 100–300 °C'],
+      ['714B thermocouple calibrator', 'Sources and measures 17 thermocouple types and −10 to +75 mV. Its separate current input measures 0–24 mA.', '±0.3 °C with an external reference junction. Add 0.2 °C to the limit when using internal compensation.'],
+      ['725 multifunction process calibrator', 'Sources and measures thermocouples, RTDs and DC current. Its 24 V loop supply can power a compatible two-wire transmitter and is rated up to 22 mA.', '±0.8 °C. The instrument uses automatic reference-junction compensation.'],
+    ],
+    tableNote: 'Select the same thermocouple type on the source and the instrument under test. Use matching thermocouple leads and follow the specified reference-junction setup. For a transmitter set to 100–300 °C with a linear 4–20 mA output, the nominal outputs are 4 mA at 100 °C, 12 mA at 200 °C and 20 mA at 300 °C. For a display check, compare the indicated temperature with each simulated setpoint using the test plan’s acceptance limits.',
+    links: [
+      ['Verify a transmitter or controller input', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
+      ['Check the voltage budget for a loop-powered transmitter', '/temperature-controls/thermocouple-transmitters/#thermocouple-transmitter-loop-voltage'],
+      ['View the Fluke 714B manual', 'https://media.fluke.com/beab1716-14dd-40d8-977b-b10800c246d2_original%20file.pdf'],
+      ['View the Fluke 725 manual', 'https://media.fluke.com/01877c17-1269-4999-80f8-b10800c25a2d_original%20file.pdf'],
+    ],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -493,6 +513,7 @@ const referenceEntries = [
   ['thermocouple-selector-switches', thermocoupleSelectorOemReference],
   ['thermocouple-temperature-transmitters', thermocoupleTransmitterMountReference],
   ['thermocouple-signal-conditioners', thermocoupleConditionerInputReference],
+  ['thermocouple-calibrators', thermocoupleCalibratorReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],

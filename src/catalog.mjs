@@ -5793,7 +5793,7 @@ export const products = [
       'Send the test plan or instrument input specification. Identify which functions are needed and how each result will be verified.',
       { table: [
         ['Selection detail', 'Include in your inquiry'],
-        ['Signal source', 'Give the required thermocouple types, setpoints or millivolt outputs, and the controller or transmitter input and connector.'],
+        [['Signal source and Type K examples', '#thermocouple-calibrator-type-k-comparison'], 'Give the required thermocouple types, setpoints or millivolt outputs, and the controller or transmitter input and connector.'],
         [['Measurement and compensation', '/glossary/#cold-junction-compensation'], 'Specify the read mode and input range, accuracy and reference junction conditions. Include the required compensation method.'],
         ['Calibration and evidence', 'State the acceptance criteria, test points and any required uncertainty, traceability or documentation for the supplied instrument.'],
         [['Select the reference-junction mode for the test', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'], 'Specify whether the source simulates compensated thermocouple temperature or supplies raw millivolts. Give the expected reference condition and connector or lead arrangement at the device under test.'],
@@ -10482,7 +10482,7 @@ export const guides = [
       }],
       ['Verify a transmitter or controller input', 'Apply known inputs over the configured range. Match the input configuration and use the specified reference-junction arrangement for thermocouple simulation. For a linear 4–20 mA temperature span from 0 to 100 °C, the expected outputs are 4 mA at 0 °C, 12 mA at 50 °C and 20 mA at 100 °C. Use the actual configured span and transfer function for the equipment.', {
         links: [
-          ['Thermocouple signal calibrators', '/temperature-controls/thermocouple-calibrators/'],
+          ['Compare thermocouple calibrators for Type K and loop checks', '/temperature-controls/thermocouple-calibrators/#thermocouple-calibrator-type-k-comparison'],
           ['Pt100 and Pt1000 signal calibrators', '/temperature-controls/rtd-calibrators/'],
           ['RTD transmitter selection', '/temperature-controls/rtd-transmitters/'],
           ['Thermocouple transmitter selection', '/temperature-controls/thermocouple-transmitters/'],
