@@ -4271,6 +4271,13 @@ export const products = [
       ] },
     ],
     use: 'Consider flexible heaters for equipment surfaces, enclosures and compact assemblies with limited installation depth.',
+    applicationDetails: {
+      scenarios: [
+        ['Compact instrument and sensor assemblies', ['Check the full thickness at the heater body and at the reinforced lead tab, including the bond layer. Mark connector clearance, screw holes and areas around components that must stay unheated. Compare ', ['polyimide film heaters', flexible + 'polyimide/'], ' when the assembly leaves little room for the heater layer.']],
+        ['Fixed curved equipment surfaces', ['Give the smallest radius along the actual contact path and show any seams or steps that could lift the heater away from the surface. State whether the heater is formed at installation or flexes in service. Mark the lead transition and use the ', ['outline and attachment checklist', '#flexible-heater-drawing'], ' to show how contact will be maintained.']],
+        ['Panel warming for condensation control', ['For a panel that must stay above the surrounding dew point, give the expected air temperature and humidity together with the surface temperature target. Mark the cold areas, the sensing point and the airflow or insulation around the panel. Review ', ['foil heater mounting', flexible + 'aluminum-foil/'], ' along with moisture exposure at the pad edges and lead exit.']],
+      ],
+    },
     related: ['strip-heaters', 'heating-cables', 'band-heaters'],
     guides: [
       ['choose-a-heating-element', 'mount-contact-heaters', 'Check mounting and surface contact'],
@@ -4441,6 +4448,13 @@ export const products = [
       ] },
     ],
     use: 'Applications include platen surfaces, machine housings, enclosures and custom fixtures that transfer heat through contact.',
+    applicationDetails: {
+      scenarios: [
+        ['Heated platens and fixtures', ['Mark the available pad contact area on the back of the platen and the working area on the opposite face. Show screw holes, grooves and other breaks in contact. Give the target working-face temperature and any uniformity requirement under load. Use the ', ['active area example', '#silicone-heater-active-area-and-watt-density'], ' to check the effect of unheated margins and cutouts.']],
+        ['Removable heaters on drums and vessels', ['Measure the diameter and usable wrap height at the installation location. Mark the lowest fill while heating, along with seams, ribs, latches and insulation. If the heater is moved between vessels, give the range of actual vessel dimensions. Check the ', ['drum heater mounting details', flexible + 'silicone-rubber/drum-heaters/'], ' for closure and lead clearance.']],
+        ['Machine housings exposed to cleaning', ['Give the surface coating, temperature cycle and cleaning method. Mark whether liquid reaches the pad edges, bond line or lead transition, and give the cleaning chemicals where applicable. Show the point that needs temperature control and any separate limit sensing point on the ', ['mounting and sensor checklist', '#silicone-rubber-heater-mounting'], '.']],
+      ],
+    },
     questions: [
       ['How should a silicone rubber heater pad be attached?', 'The attachment depends on the surface material, temperature cycle and whether the pad must be removable. Describe the surface finish, bonding or clamping arrangement, and how contact is maintained across the active area.'],
       ['What limits the operating temperature of a silicone rubber heater?', 'Check the ratings of the complete pad, its adhesive or retention system and the lead exit. Specify the continuous and peak temperatures, wattage, mounting surface and expected exposure. A local gap can reduce heat transfer and raise the pad temperature.'],
