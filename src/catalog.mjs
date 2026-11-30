@@ -4362,7 +4362,7 @@ export const products = [
       'Mark where the heater contacts the equipment, where the load needs heat and where mounting hardware, sensors or wires need clearance.',
       { anchor: 'foil-heater-footprint-and-mounting', table: [
         ['Selection detail', 'What to provide'],
-        ['Outline and pattern', 'Give the pad dimensions and available thickness. Mark the active area, cutouts and areas to leave unheated.'],
+        [['Outline and pattern', '#foil-heater-refrigeration-catalog-reference'], 'Give the pad dimensions and available thickness. Mark the active area, cutouts and areas to leave unheated.'],
         ['Attachment', 'State the mating material, finish and curvature. Indicate the adhesive or mechanical retention method and the service temperatures at the joint.'],
         ['Condensation and exposure', 'Describe moisture, recurring condensation, cleaning and temperature cycling. Give the temperatures and expected exposure at the lead transition and edges.'],
         [['Power and control', '/guides/heating-element-watt-density/'], 'Give the voltage, watts per pad or zone, duty cycle and intended sensor position. Specify the heated footprint for the area-based loading review.'],

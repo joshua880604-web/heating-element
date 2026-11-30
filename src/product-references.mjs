@@ -203,6 +203,20 @@ const crankcaseBeltHeaterOemReference = [
   },
 ];
 
+const foilRefrigerationCatalogReference = [
+  'Catalog Examples of Aluminum Foil Heaters for Refrigeration',
+  'SUPCO lists both adhesive-backed foil heaters for drain pans, drain troughs and cabinet mullions. Compare the catalog pad sizes with the available mounting surface.',
+  {
+    anchor: 'foil-heater-refrigeration-catalog-reference',
+    table: [
+      ['SUPCO part number', 'Catalog pad size', 'Voltage and power'],
+      [['SH222', 'https://supco.com/web/supco_live/products/SH222.html'], '24 × 1¼ in (about 609.6 × 31.8 mm)', '115 V, 10 W'],
+      [['SH225', 'https://supco.com/web/supco_live/products/SH225.html'], '10½ × 10½ in (about 266.7 × 266.7 mm)', '115 V, 15 W'],
+    ],
+    tableNote: 'Keep the listed pads intact during installation. For a custom pad, mark any cutouts and unheated margins on the drawing. Use the specified active heating area to calculate watt density.',
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -407,6 +421,7 @@ const referenceEntries = [
   ['flanged-immersion', flangedHeaterFitExample],
   ['evaporator-defrost-heaters', evaporatorDefrostOemReference],
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
+  ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],
