@@ -6838,6 +6838,7 @@ export const products = [
       'Send the original heater and coil drawings or dimensioned photos. Mark the heated span, support points and space available for removal.',
       { anchor: 'evaporator-defrost-coil-and-circuit', table: [
         ['Selection input', 'What to provide'],
+        [['Original part identification', '#defrost-heater-818801-oem-reference'], 'Record the cabinet model, original heater part number and the markings for the individual heater circuit.'],
         ['Fin pack and mounting clips', 'Give the coil width, depth and element route, noting clearance to fins, tubing and nearby wiring.'],
         [['Defrost and drain layout', '/heating-elements/defrost-heaters/drain-pans/'], 'Indicate which element heats the evaporator and which heats the drain pan or line, if fitted. Mark the heated spans separately.'],
         [['Electrical rating and limits', '/guides/heating-element-resistance/'], 'Give original voltage, watts per circuit, terminal connections, defrost limit and maximum cycle requirements.'],

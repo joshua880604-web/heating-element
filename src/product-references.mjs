@@ -170,6 +170,25 @@ const flangedHeaterFitExample = [
   },
 ];
 
+const evaporatorDefrostOemReference = [
+  'OEM Defrost Heater Catalog Reference for P/N 818801',
+  'Use this True OEM catalog entry to cross-check the original heater details for a replacement inquiry.',
+  {
+    anchor: 'defrost-heater-818801-oem-reference',
+    table: [
+      ['Catalog field', 'Listed value'],
+      ['OEM part number', '818801'],
+      ['Voltage and power', '115 V, 450 W'],
+      ['Lead length', '18.5 in (about 470 mm)'],
+      ['Catalog size (L × W × H)', '627.1 × 82.6 × 93.7 mm'],
+      ['Catalog weight', '1.0 lb (about 0.45 kg)'],
+      ['Example cabinet model listed', 'GDM-35F-HC~FGD01'],
+    ],
+    tableNote: 'Confirm the cabinet model and serial number for the original part. Use the assembly drawing or a measured sample to check the tube layout, clip positions and termination for the installation.',
+    links: [['View the True OEM catalog entry', 'https://shoptrueoemparts.truemfg.com/products/heater-part-818801']],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -372,6 +391,7 @@ const referenceEntries = [
   ['threaded-thermowells', pipeThreadPitchReference],
   ['screw-plug-immersion', pipeThreadPitchReference],
   ['flanged-immersion', flangedHeaterFitExample],
+  ['evaporator-defrost-heaters', evaporatorDefrostOemReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],
