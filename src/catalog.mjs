@@ -995,7 +995,19 @@ export const products = [
         [['Immersion cartridge heaters', cartridge + 'immersion/'], 'For direct liquid contact, give the wetted sheath, mounting seal, active span and minimum operating liquid level.'],
       ] },
     ],
-    use: 'Common integration points include injection molds, extrusion dies, packaging sealing jaws and laboratory tooling.',
+    use: 'Cartridge heaters transfer heat through bores in injection molds, extrusion dies, packaging sealing jaws and laboratory tooling. Mark the bore opening, the area to be heated and the lead exit on the tool drawing.',
+    applicationDetails: {
+      scenarios: [
+        ['Injection molds', ['Mark the bore position relative to the mold cavity and any nearby cooling channels. Record the finished bore diameter and tolerance, usable depth and room to withdraw the heater. If an old cartridge is stuck, use the ', ['replacement measurement checklist', '/guides/choose-a-heating-element/#stuck-cartridge-heater-replacement'], ' to document the finished bore and retention before ordering.']],
+        ['Packaging sealing jaws', ['Mark the working seal length and the distance from the heater bore to the sealing face. Give the target jaw temperature, cycle rate and sealing dwell time so the active span and heat duty can be reviewed. Show the sensor position and clearance for wiring as the jaw moves. For a ', ['heater with a built-in thermocouple', cartridge + 'with-thermocouple/'], ', mark the junction position on the jaw drawing.']],
+        ['Extrusion dies', ['Show which bores heat each die zone and where the controller senses temperature. Give voltage and power per circuit, the location of each active and cold section, and the expected temperature at the lead exit. Use the ', ['fit and power example', '#cartridge-heater-fit-and-power'], ' to check how bore clearance and active sheath area are calculated.']],
+      ],
+      photograph: {
+        image: 'application-packaging', width: 960, height: 540,
+        alt: 'Illustration of a packaging sealing jaw above clear film with leads exiting one side of the jaw',
+        caption: 'Illustration of a packaging sealing jaw and its side-exit wiring.',
+      },
+    },
     variants: {
       title: 'Right-Angle Cartridge Heater Lead Exit',
       photos: [
