@@ -4360,7 +4360,7 @@ export const products = [
     selection: [
       'Define the Heated Footprint and Mounting Surface',
       'Mark where the heater contacts the equipment, where the load needs heat and where mounting hardware, sensors or wires need clearance.',
-      { table: [
+      { anchor: 'foil-heater-footprint-and-mounting', table: [
         ['Selection detail', 'What to provide'],
         ['Outline and pattern', 'Give the pad dimensions and available thickness. Mark the active area, cutouts and areas to leave unheated.'],
         ['Attachment', 'State the mating material, finish and curvature. Indicate the adhesive or mechanical retention method and the service temperatures at the joint.'],
@@ -4370,6 +4370,12 @@ export const products = [
       ] },
     ],
     use: 'Typical applications include equipment panel warming, condensation control and defrost systems that need a broad, low-profile heater bonded or secured to a surface.',
+    applicationDetails: {
+      scenarios: [
+        ['Refrigerated cabinet door frames', ['Mark where condensation forms around the gasket and frame. Give the ambient temperature and humidity and the required surface temperature. Overlay the ', ['heated footprint', '#foil-heater-footprint-and-mounting'], ' on the frame drawing. Show folded edges, hinge and screw positions, unheated gaps and a lead route with room at the door through its full travel.']],
+        ['Foil pads on defrost drain pans', ['Where the equipment specifies a pad on the pan, mark the contact area and heated path to the outlet. Show ribs, folds, fasteners and the location of the lead transition relative to meltwater. Give the original voltage, wattage and defrost cycle. Compare the pad with the ', ['drain pan heater layout', '/heating-elements/defrost-heaters/drain-pans/'], ' when the equipment has a separate drain heater.']],
+      ],
+    },
     questions: [
       ['What should I include in an aluminum foil heater drawing?', 'Send the pad outline and active area, including holes, keep-outs and the lead exit. Add the mating surface material, mounting method and electrical and environmental requirements.'],
       ['Can an aluminum foil heater be used for defrost?', 'Review the mounting surface, expected ice and condensation, defrost duty and conditions at the edges and lead exit. Send these details with the required power so the complete heater construction can be evaluated.'],
@@ -5342,7 +5348,7 @@ export const products = [
     selection: [
       'Compressor Crankcase Heater Fit and Wiring',
       'Use the compressor model and original part details to confirm the installation. Match the supply and control cycle specified for that compressor assembly.',
-      { table: [
+      { anchor: 'crankcase-heater-fit-and-wiring', table: [
         ['Installation detail', 'What to provide'],
         ['External band or strap', 'Shell diameter at the intended location, clear band width, clamp arrangement and clearance to nearby tubing or brackets.'],
         ['Inserted heater', 'Pocket diameter, usable depth, retention method and cable exit clearance. Use the compressor drawing for the insertion dimensions.'],
@@ -5352,6 +5358,12 @@ export const products = [
       ] },
     ],
     use: 'Crankcase heaters are used in refrigeration and air-conditioning compressor assemblies.',
+    applicationDetails: {
+      scenarios: [
+        ['External band heater on a compressor shell', ['Measure the shell diameter at the original heater seat and the usable band width between brackets, weld seams and tubing. Mark the clamp position and installed gap, including space to tighten the clamp and route the leads. Use the ', ['crankcase fit and wiring checklist', '#crankcase-heater-fit-and-wiring'], ' to match the compressor model, original heater reference and circuit rating.']],
+        ['Inserted heater in a compressor pocket', ['On the compressor drawing, confirm the specified heater pocket, usable diameter and depth. Mark the shoulder or stop that sets insertion, the retainer and where the cold end and lead transition sit. Give the original voltage, wattage and connector. Include the approved control sequence for standby or preheat so the element can be matched to the circuit.']],
+      ],
+    },
     related: ['band-heaters', 'defrost-heaters', 'heating-cables'],
     guides: ['choose-a-heating-element'],
     questions: [
@@ -6824,7 +6836,7 @@ export const products = [
     selection: [
       'Match the Coil Geometry and the Defrost Circuit',
       'Send the original heater and coil drawings or dimensioned photos. Mark the heated span, support points and space available for removal.',
-      { table: [
+      { anchor: 'evaporator-defrost-coil-and-circuit', table: [
         ['Selection input', 'What to provide'],
         ['Fin pack and mounting clips', 'Give the coil width, depth and element route, noting clearance to fins, tubing and nearby wiring.'],
         [['Defrost and drain layout', '/heating-elements/defrost-heaters/drain-pans/'], 'Indicate which element heats the evaporator and which heats the drain pan or line, if fitted. Mark the heated spans separately.'],
@@ -6833,6 +6845,12 @@ export const products = [
       ] },
     ],
     use: 'Typical inquiries include replacement or OEM evaporator elements for commercial refrigeration coils with defined heater supports.',
+    applicationDetails: {
+      scenarios: [
+        ['Replacing a heater clipped to an evaporator coil', ['Use a fixed clip or the coil frame as the reference for the tube profile, leg spacing and clip centers. Mark where each heated run sits relative to the fin pack, and show the cold ends and lead seals against the available withdrawal path. Include the defrost termination sensor position and the original voltage and power in the ', ['coil and circuit checklist', '#evaporator-defrost-coil-and-circuit'], '.']],
+        ['Evaporator with a separate drain pan heater', ['Mark the active runs for the coil and the ', ['drain pan', '/heating-elements/defrost-heaters/drain-pans/'], ' separately. Show the meltwater route to the outlet and where seals or connectors can get wet. Record the feed, original rating and cutout or sensor assigned to each circuit so a replacement can be matched to the equipment layout.']],
+      ],
+    },
     questions: [
       ['Which dimensions should I measure on an evaporator defrost heater?', 'Measure tube diameter, bend profile, leg spacing and clip locations from the installed reference. Include the active span, cold ends and lead and connector geometry.'],
       ['Can two defrost heaters of the same wattage be interchanged?', 'Match the voltage, mount, heat distribution, leads, seals and defrost control as well as the watts. Compare the proposed element with the equipment documentation.'],
