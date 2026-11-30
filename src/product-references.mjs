@@ -341,6 +341,26 @@ const calibrationBathReference = [
   },
 ];
 
+const rtdTransmitterModelReference = [
+  'Pt100 and Pt1000 Transmitter Examples by Wiring and Loop Load',
+  'Both WIKA series accept IEC 60751 Pt100 and Pt1000 inputs and provide 4–20 mA output. The H versions mount in a connection head and the R versions mount on a rail. The loop supply ratings below apply to the standard versions.',
+  {
+    anchor: 'rtd-transmitter-wiring-and-loop-load',
+    table: [
+      ['WIKA model', 'RTD wiring and measuring current', 'Loop supply and load'],
+      ['T15.H / T15.R', 'One RTD in a 2-, 3- or 4-wire connection. Maximum measuring current is 0.2 mA for Pt100 and Pt1000.', '8–35 V DC. At 24 V, the published load formula gives approximately 744 Ω maximum.'],
+      ['T38.H / T38.R', 'One RTD in a 2-, 3- or 4-wire connection, or two RTDs in 2- or 3-wire connections. WIKA lists a maximum measuring current of 0.33 mA for Pt100.', '10.5–42 V DC. The WIKA example gives 613 Ω maximum at 24 V. For HART communication, WIKA specifies a minimum load resistance of 230 Ω.'],
+    ],
+    tableNote: 'Use the lowest available supply voltage and the total series load, including the receiver and wiring. At 18 V and 350 Ω, the T15 load formula uses 21.5 mA, leaving about 10.48 V at the transmitter, above its 8 V minimum. The T38 formula uses 22 mA, leaving 10.30 V, below its 10.5 V minimum.',
+    links: [
+      ['Find the five RTD resistance and loop-current test points', '#rtd-loop-test-points'],
+      ['Check the calibrator’s excitation current limits', '/temperature-controls/rtd-calibrators/#rtd-calibrator-excitation-comparison'],
+      ['View WIKA T15 data sheet TE 15.01', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-transmitters/ds_te1501_en_co.pdf'],
+      ['View WIKA T38 data sheet TE 38.01', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-transmitters/ds_te3801_en_co.pdf'],
+    ],
+  },
+];
+
 const rtdCalibratorExcitationReference = [
   'Pt100 and Pt1000 Calibrator Examples by Wiring and Excitation Current',
   'Select the same RTD curve as the receiving instrument. Check the excitation current supplied by that instrument at each resistance you plan to simulate. For a pulsed input, include the pulse width and any separate sensor diagnostic pulses.',
@@ -574,6 +594,7 @@ const referenceEntries = [
   ['thermocouple-calibrators', thermocoupleCalibratorReference],
   ['dry-block-calibrators', dryBlockCalibratorReference],
   ['temperature-calibration-baths', calibrationBathReference],
+  ['rtd-temperature-transmitters', rtdTransmitterModelReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdCalibratorExcitationReference],
   ['rtd-calibrators', rtdLoopTestReference],
