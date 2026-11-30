@@ -10351,6 +10351,18 @@ export const guides = [
         ],
         tableNote: 'These readings illustrate the calculation. Use the acceptance limits, measurement uncertainty and decision rule specified for the equipment to determine whether it passes.',
       }],
+      ['Pt100 Calibration Record Template', 'Use one row per test point and sensing element. Match R1 and R2 to the probe wiring. The table shows example test points for a two-element probe. In each pair, enter the heating value first and the cooling value second.', {
+        anchor: 'pt100-calibration-record-template',
+        table: [
+          ['Test point and channel', 'Reference', 'Pt100 reading', 'Deviation'],
+          ['100 °C · R1', '— / —', '— / —', '— / —'],
+          ['100 °C · R2', '— / —', '— / —', '— / —'],
+          ['150 °C · R1', '— / —', '— / —', '— / —'],
+          ['150 °C · R2', '— / —', '— / —', '— / —'],
+        ],
+        tableNote: 'Record the reference at each stabilized point in both directions. Use matching units throughout each row. If recording in ohms, convert the measured reference temperature to nominal resistance using the applicable Pt100 curve. Subtract the corresponding reference from each reading. Record the wire count, immersion, uncertainty and acceptance limits with the table.',
+        links: [['Look up nominal Pt100 resistance', pt100ResistanceChart]],
+      }],
       ['Verify a transmitter or controller input', 'Apply known inputs over the configured range. Match the input configuration and use the specified reference-junction arrangement for thermocouple simulation. For a linear 4–20 mA temperature span from 0 to 100 °C, the expected outputs are 4 mA at 0 °C, 12 mA at 50 °C and 20 mA at 100 °C. Use the actual configured span and transfer function for the equipment.', {
         links: [
           ['Thermocouple signal calibrators', '/temperature-controls/thermocouple-calibrators/'],
