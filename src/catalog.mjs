@@ -10714,7 +10714,7 @@ export const guides = [
         ],
         tableNote: 'Keep protective earth connected and follow the equipment isolation procedure before handling signal wiring. A compatible simulator can help check the instrument input separately.',
         links: [
-          ['Check junction type and instrument input isolation', '/guides/grounded-vs-ungrounded-thermocouples/#choose-grounded-or-ungrounded-thermocouple'],
+          ['When an ungrounded thermocouple can help reduce noise', '/guides/grounded-vs-ungrounded-thermocouples/#ungrounded-thermocouple-noise'],
           ['Verify a transmitter or controller input', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
         ],
       }],
@@ -10795,10 +10795,11 @@ export const guides = [
           ['Are probes tied to different grounding points?', 'On a shared-input module, check isolation between channels and whether the inputs share a common return. Evaluate an ungrounded probe if the sensing circuit must be isolated from the sheath.'],
           [['Is the original junction type unknown?', '/guides/how-to-test-a-thermocouple/#check-conductor-continuity-and-sheath-isolation'], 'Look for the junction designation on the probe drawing or datasheet. A lead-to-sheath check on an isolated probe can help identify the connection. Compare unexpected results with the specified insulation test.'],
         ],
-        links: [
-          ['Troubleshoot a thermocouple reading that jumps', '/guides/how-to-test-a-thermocouple/#thermocouple-reading-jumping'],
-          ['Specify sheath and junction options for a mineral insulated probe', thermo + 'mineral-insulated/#mi-sheath-and-junction-selection'],
-        ],
+        links: [['Specify sheath and junction options for a mineral insulated probe', thermo + 'mineral-insulated/#mi-sheath-and-junction-selection']],
+      }],
+      ['When does an ungrounded thermocouple help reduce noise?', 'An ungrounded thermocouple can help when the junction-to-sheath bond in a grounded probe forms part of a ground loop between the equipment and the instrument. In an ungrounded probe, insulation separates the sensing junction from the sheath and removes that path. Before changing probes, check for a shared input reference or other signal ground paths. If the jumps follow equipment switching, review input isolation, cable routing and shield connections against the instrument wiring diagram. Keep protective earth connected.', {
+        anchor: 'ungrounded-thermocouple-noise',
+        links: [['Troubleshoot a thermocouple reading that jumps', '/guides/how-to-test-a-thermocouple/#thermocouple-reading-jumping']],
       }],
       ['Compare response in the actual assembly', [
         'Specify the fraction of a temperature step the sensor must indicate. In a step from 20 °C to 100 °C, the ',
@@ -10820,7 +10821,6 @@ export const guides = [
       }],
     ],
     faq: [
-      ['Which junction is better for an electrically noisy installation?', 'Review the instrument input, grounding and shielding together. An ungrounded junction separates the measuring junction electrically from the sheath. Confirm the required isolation for the actual circuit.'],
       ['Which junction responds fastest?', 'Direct thermal contact can improve response, but sheath dimensions and heat flow also matter. Compare candidates with the same measurement conditions, medium and response criterion.'],
       ['When is an exposed junction suitable?', 'Consider it where the medium and mechanical conditions suit direct exposure of the junction. Specify the conductor size, support and clearance as part of the assembly.'],
     ],
