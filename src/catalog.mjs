@@ -605,6 +605,13 @@ export const products = [
       ] },
     ],
     use: 'Applications include hydraulic reservoirs, lubrication oil tanks and heat-transfer oil systems with a compatible wetted assembly.',
+    applicationDetails: {
+      scenarios: [
+        ['Hydraulic power units before startup', ['State whether the pump is off or circulating during preheat. Give the oil grade, coldest start temperature and viscosity at that temperature. Show the lowest oil level while heat can be on, including changes as the actuators move. Use the ', ['hydraulic reservoir checklist', immersion + 'oil/hydraulic-tanks/'], ' to mark the intake, return and baffles around the heated section.']],
+        ['Lubrication oil sumps between runs', ['Give the holding temperature and expected heat loss separately from the required warm-up time. Identify when oil movement stops and where sludge or deposits collect. Review ', ['surface watt density', '/guides/heating-element-watt-density/#surface-watt-density'], ' using the heated sheath area and the oil supplier’s film temperature limit.']],
+        ['Heat-transfer oil reservoirs and circulation loops', ['For an element inside the reservoir, show oil movement at the sheath and the lowest energized liquid level. For a heater installed in the ', ['circulation line', circulation + 'inline-oil/'], ', give minimum and normal flow, inlet temperature, required outlet temperature and working pressure. Identify which duty the heater serves on the piping and tank layout.']],
+      ],
+    },
     questions: [
       ['What determines the watt density for an oil immersion heater?', 'Review the oil supplier’s temperature limits together with viscosity, motion around the element, deposits and active sheath area. A cold or stagnant oil can remove heat more slowly, so include the lowest starting temperature and minimum agitation.'],
       ['How does film temperature affect an oil heater design?', 'Film temperature describes the temperature of the oil close to the heater surface. It depends on heat transfer from the sheath into the oil. Give the oil supplier’s limits for both the bulk liquid and the film so the allowable surface loading can be reviewed.'],
@@ -4024,6 +4031,13 @@ export const products = [
       ] },
     ],
     use: 'Typical projects include water and oil heating through a threaded tank port.',
+    applicationDetails: {
+      scenarios: [
+        ['Replacing a screw plug in a tight equipment bay', ['Match the ', ['thread and pitch', '#pipe-thread-pitch'], ' to the port drawing. Show where the plug seats and how the bundle and enclosure sweep through the available space during installation. Include wrench access, the straight withdrawal path and the required final cable-entry position.']],
+        ['Water tanks with a deep threaded nozzle', ['Measure from the installed seating reference to the inner tank wall and to the ', ['first heated point', '#screw-plug-heater-insertion'], '. Compare the nozzle depth with the cold-end length. Check the required liquid cover over the entire active section at the lowest water level while heat is on. Give water chemistry and any scale on the original heater.']],
+        ['Shallow oil reservoirs', ['Check the active span against the lowest running oil level and the clearance to baffles, pickup lines and the opposite wall. Include the oil grade, viscosity at startup and whether the pump moves oil past the sheath during preheat. Use the ', ['oil heater selection checks', immersion + 'oil/#typical-applications'], ' to compare the load with the available heated surface.']],
+      ],
+    },
     related: ['immersion-heaters', 'thermostatic-immersion-heaters', 'flanged-immersion', 'over-the-side-immersion', 'circulation-heaters'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
     questions: [
