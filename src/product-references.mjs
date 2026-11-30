@@ -151,6 +151,25 @@ const screwInTypeKSelection = [
   },
 ];
 
+const flangedHeaterFitExample = [
+  '9 kW Flanged Immersion Heater Fit and Electrical Example',
+  'This worked example pairs a DN100 PN16 raised-face flange with a nine-tube heater bundle. Use it to see how the bundle, support plate and electrical load are checked against an installation drawing.',
+  {
+    anchor: 'flanged-heater-9kw-example',
+    table: [
+      ['Check', 'Worked example'],
+      ['Flange and passage', 'The example flange has a 220 mm outside diameter, a 180 mm bolt circle and eight 18 mm bolt holes for M16 bolts. The clear opening for the bundle is 100 mm in diameter.'],
+      ['Insertion and heated length', 'Measure 800 mm axially from the sealing face to the end of the bundle. The first 100 mm is unheated and the next 700 mm is heated. Overall length including the terminal enclosure is 940 mm.'],
+      ['Tube bundle envelope', 'Nine tubes of 12 mm outside diameter are arranged in a 3 × 3 grid on 24 mm centers. The width across one axis is 60 mm. The enclosing circle is 2 × 24 × √2 + 12 ≈ 79.9 mm, rounded to 80 mm on the drawing.'],
+      ['Support plate and clearance', 'The support plate is 84 mm in diameter. In the 100 mm opening, the centered radial clearances are about 10 mm for the tube bundle and 8 mm for the support plate. The support plate sets the smaller clearance.'],
+      [['Three-phase load', '/calculators/heater-amps/#heater-amps-calculator'], 'The example uses a balanced star connection at 380 V line to line, with three nominal 1 kW, 220 V elements in parallel per phase. Phase voltage is about 219 V. At 9 kW total, calculated line current is about 13.7 A.'],
+      [['Watt density per tube', '/guides/heating-element-watt-density/#watt-density-calculator'], 'A 12 mm tube with 700 mm of active length has about 264 cm² of cylindrical heated area. At 1 kW per tube the nominal surface watt density is about 3.8 W/cm². Review the actual duty and liquid conditions separately.'],
+    ],
+    tableNote: 'For a lined or reduced nozzle, use the smallest clear installed diameter anywhere along the insertion and withdrawal path. Subtract the diameter of the largest passing part and divide by two for centered radial clearance. Check tolerances, alignment and handling space on the assembly drawing.',
+    links: [['See what to mark on the installation drawing', '#flanged-heater-installation-drawing']],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -352,6 +371,7 @@ const referenceEntries = [
   ['threaded-rtd-probes', pipeThreadPitchReference],
   ['threaded-thermowells', pipeThreadPitchReference],
   ['screw-plug-immersion', pipeThreadPitchReference],
+  ['flanged-immersion', flangedHeaterFitExample],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],

@@ -3722,7 +3722,7 @@ export const products = [
         ['Round flange', 'Specify the outside diameter, bolt circle diameter and angular hole positions. Use the mating face as the depth reference.'],
         ['Square flange', 'Mark the outside width and length, hole spacing in both directions and the orientation of the bundle and terminals on the drawing.'],
         [['Inside the vessel', immersion + '#minimum-liquid-level-example'], 'Insertion length from the mating face, maximum bundle envelope, active section and the minimum liquid level in the installed orientation.'],
-        ['Clear passage through the nozzle', 'Check the bundle through the full opening, including spacers, support plates and any projecting sensor pocket. Dimension the narrowest opening and any obstructions along the installation path.'],
+        [['Clear passage through the nozzle', '#flanged-heater-9kw-example'], 'Check the bundle through the full opening, including spacers, support plates and any projecting sensor pocket. Dimension the narrowest opening and any obstructions along the installation path.'],
         ['Outside the vessel', 'Terminal box position, cable entry, access to the flange bolts and space to withdraw the assembly.'],
         ['Straight withdrawal example', 'If the furthest part of the heater extends 420 mm past the mating face and the assembly can travel only 390 mm before contacting an obstruction, the straight withdrawal path is at least 30 mm short. Check additional space for studs, handling and disconnection on the installed drawing.'],
         [['Heat-up and materials', '/guides/immersion-heater-sizing/'], 'Liquid and working volume, heat-up time or target power, fluid conditions and cleaning cycle.'],
