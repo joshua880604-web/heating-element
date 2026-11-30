@@ -341,6 +341,27 @@ const calibrationBathReference = [
   },
 ];
 
+const rtdCalibratorExcitationReference = [
+  'Pt100 and Pt1000 Calibrator Examples by Wiring and Excitation Current',
+  'Select the same RTD curve as the receiving instrument. Check the excitation current supplied by that instrument at each resistance you plan to simulate. For a pulsed input, include the pulse width and any separate sensor diagnostic pulses.',
+  {
+    anchor: 'rtd-calibrator-excitation-comparison',
+    table: [
+      ['Model', 'Pt100 and Pt1000 simulation wiring', 'Excitation limits in the Pt1000 resistance range'],
+      ['Fluke 712B', 'Supports Pt100 (385) and Pt1000 (385). Use the two source terminals and the stacking leads shown in the manual for three- or four-wire transmitter inputs.', 'Resistance source mode accepts 0.05–0.8 mA for 400–1,500 Ω and 0.05–0.4 mA for 1,500–4,000 Ω. Fluke specifies excitation pulses as short as 5 ms.'],
+      ['Beamex MC6', 'Supports Pt100 (385) and Pt1000 (385) simulation. Use the two leftmost R1 terminals and connect any extra sensing leads as shown in the manual.', 'From 650 to 4,000 Ω, excitation must exceed 0.1 mA and current × simulated resistance must stay below 3.25 V. Beamex lists a settling time below 1 ms with pulsed excitation.'],
+    ],
+    tableNote: 'At 200 °C, a nominal Pt1000 (385) is 1,758.6 Ω. With 0.6 mA continuous excitation, this point exceeds the 712B resistance source limit of 0.4 mA. On the MC6, 0.6 mA × 1,758.6 Ω is about 1.06 V, within the stated excitation limits at this point. Check the accuracy specification for your selected mode and test conditions.',
+    links: [
+      ['Look up the five resistance and loop test points', '#rtd-loop-test-points'],
+      ['Verify the receiving instrument input', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
+      ['View the Fluke 712B manual', 'https://media.fluke.com/b48e6a74-19c1-4faf-addf-b10800c24414_original%20file.pdf'],
+      ['View the Beamex MC6 specifications', 'https://www.beamex.com/app/uploads/2024/06/mc6-brochure.pdf'],
+      ['View the Beamex MC6 wiring manual', 'https://www.beamex.com/app/uploads/2026/06/mc6-user-manualeng.pdf'],
+    ],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -554,6 +575,7 @@ const referenceEntries = [
   ['dry-block-calibrators', dryBlockCalibratorReference],
   ['temperature-calibration-baths', calibrationBathReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
+  ['rtd-calibrators', rtdCalibratorExcitationReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],
   ['thermocouple-connectors', wireBenchReference],

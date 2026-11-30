@@ -6131,7 +6131,7 @@ export const products = [
       { table: [
         ['Selection detail', 'What to provide'],
         [['RTD curves and test points', '/glossary/#rtd-signal-calibrator'], 'Specify the sensor type, nominal resistance, curve and required resistance or temperature equivalents.'],
-        [['Wiring and excitation', '/guides/pt100-wiring-diagram/'], 'State the wiring configuration and instrument excitation current. Include pulse or switching details for an input that uses them.'],
+        [['Wiring and excitation', '#rtd-calibrator-excitation-comparison'], 'State the wiring configuration and instrument excitation current. Include pulse or switching details for an input that uses them.'],
         [['Transmitter test', '/temperature-controls/rtd-transmitters/'], 'Give the input-to-output scale and how the output will be measured during the test.'],
         [['Complete probe comparison', '/temperature-controls/calibration-baths/'], 'For a probe test, specify the temperature source, reference readout, immersion and acceptance criteria.'],
         [['Match simulated resistance to the instrument wiring', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'], 'Identify the Pt100 or Pt1000 curve, wire mode and excitation arrangement at the input under test. Record actual resistance settings and instrument readings at the planned points before testing the probe separately.'],
@@ -10483,7 +10483,7 @@ export const guides = [
       ['Verify a transmitter or controller input', 'Apply known inputs over the configured range. Match the input configuration and use the specified reference-junction arrangement for thermocouple simulation. For a linear 4–20 mA temperature span from 0 to 100 °C, the expected outputs are 4 mA at 0 °C, 12 mA at 50 °C and 20 mA at 100 °C. Use the actual configured span and transfer function for the equipment.', {
         links: [
           ['Compare thermocouple calibrators for Type K and loop checks', '/temperature-controls/thermocouple-calibrators/#thermocouple-calibrator-type-k-comparison'],
-          ['Pt100 and Pt1000 signal calibrators', '/temperature-controls/rtd-calibrators/'],
+          ['Compare Pt100 and Pt1000 calibrator excitation limits', '/temperature-controls/rtd-calibrators/#rtd-calibrator-excitation-comparison'],
           ['RTD transmitter selection', '/temperature-controls/rtd-transmitters/'],
           ['Thermocouple transmitter selection', '/temperature-controls/thermocouple-transmitters/'],
           ['Check the input and analog output of a thermocouple signal conditioner', '/temperature-controls/thermocouple-signal-conditioners/#thermocouple-signal-conditioner-input-and-output'],
