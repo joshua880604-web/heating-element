@@ -226,6 +226,18 @@ export const products = [
       ] },
     ],
     use: 'Tubular elements are considered for heated equipment including ovens, process air systems, tanks and defrost assemblies. The sheath and watt density need to suit the medium and conditions.',
+    applicationDetails: {
+      scenarios: [
+        ['Industrial ovens and dryers', ['On the chamber drawing, mark where the heated runs sit relative to shelves, the load and the oven wall. Show the supports, room for thermal expansion and where the cold ends pass through the wall. For an ', ['industrial oven element', tubular + 'industrial-oven/'], ', include the power per zone and the intended heat path, such as radiation to the load or recirculated air across the elements.']],
+        ['Forced-air ducts and process air', ['Give the duct opening, flow direction and the minimum airflow through the heater bank for each powered stage. Include the inlet temperature, required temperature rise and any pressure-drop limit. For ', ['finned tubular elements', tubular + 'finned/#finned-heater-drawing'], ', show the fin envelope and any gap where air bypasses the bank.']],
+        ['Process tanks and liquid heating', ['Identify the liquid, operating temperature, circulation and expected deposits. On the tank section, mark the ', ['lowest energized liquid level', immersion + '#minimum-liquid-level-example'], ' and the highest heated point in the installed orientation. Show the mount, seal and withdrawal clearance so sheath material and surface watt density can be reviewed with the actual heat-transfer conditions.']],
+      ],
+      photograph: {
+        image: 'application-process-air', width: 960, height: 540,
+        alt: 'Illustration of four finned tubular heaters across a process air duct with a separate temperature probe',
+        caption: 'Illustration of a finned tubular heater bank in a process air duct.',
+      },
+    },
     questions: [
       ['What is a tubular heater and how does it work?', 'A tubular heater encloses an electrically insulated resistance conductor in a metal sheath. Current heats the conductor, and heat travels through the insulation and sheath into the surrounding air, liquid or contact surface. The sheath shape, material and surface loading are selected for the installation.'],
       ['What temperature can a tubular heater reach?', 'The sheath temperature and the temperature reached by the process are separate limits to check. The sheath material and element construction set the allowable sheath temperature. Watt density, airflow or liquid movement, and deposits affect the actual sheath temperature. Share the target process temperature, medium and any temperature limits for the installation.'],
