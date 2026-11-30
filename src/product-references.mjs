@@ -322,6 +322,25 @@ const dryBlockCalibratorReference = [
   },
 ];
 
+const calibrationBathReference = [
+  'Liquid Calibration Bath Examples by Temperature Range and Probe Fit',
+  'A stirred calibration bath can hold short-stem probes or probes of different diameters in a common working zone. Check the opening with the holder fitted and measure the available immersion at the operating fill level.',
+  {
+    anchor: 'calibration-bath-model-comparison',
+    table: [
+      ['Model', 'Temperature range and published stability', 'Probe access and depth'],
+      ['Fluke 7102 Micro-Bath', '−5 to +125 °C at 23 °C ambient. With Fluke 5010 oil, stability is ±0.015 °C at −5 °C and ±0.03 °C at 121 °C.', 'Ø48 mm access opening. The well is 64 mm in diameter and 139 mm deep.'],
+      ['WIKA CTB9100-225 (255 °C version)', '+40 to +255 °C with a suitable fluid. WIKA lists ±0.05 K stability over 30 minutes at a stable temperature.', 'Ø60 mm working area with a listed insertion depth of 150 mm. Check access with the intended probe fixture fitted.'],
+    ],
+    tableNote: 'Place the reference and test sensing regions at the same depth in the verified working zone. For multiple probes, leave space for liquid circulation and wait for the loaded bath to stabilize. Check the manufacturer’s fluid limits for the test temperatures and allow for thermal expansion and probe displacement when setting the fill level.',
+    links: [
+      ['Check the calibration source and reference arrangement', '/guides/temperature-sensor-calibration/#calibration-reference-and-source'],
+      ['View the Fluke 7102 user guide', 'https://media.fluke.com/710d4a5d-e77f-4568-8148-b10800c24057_original%20file.pdf'],
+      ['View WIKA data sheet CT 46.30', 'https://www.wika.com/media/Data-sheets/Calibration/Calibration-baths/ds_ct4630_en_co.pdf'],
+    ],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -533,6 +552,7 @@ const referenceEntries = [
   ['thermocouple-signal-conditioners', thermocoupleConditionerInputReference],
   ['thermocouple-calibrators', thermocoupleCalibratorReference],
   ['dry-block-calibrators', dryBlockCalibratorReference],
+  ['temperature-calibration-baths', calibrationBathReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],

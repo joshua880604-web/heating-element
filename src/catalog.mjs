@@ -6100,7 +6100,7 @@ export const products = [
       { table: [
         ['Selection detail', 'What to provide'],
         [['Bath fluid and range', '/glossary/#temperature-calibration-bath'], 'Specify the test temperatures and permitted contact fluids for the probes. Include any restrictions on mixing or handling fluids at the site.'],
-        ['Usable depth and loading', 'Give the usable immersion length, probe dimensions, holders and total number of probes in each comparison.'],
+        [['Usable depth and loading', '#calibration-bath-model-comparison'], 'Give the usable immersion length, probe dimensions, holders and total number of probes in each comparison.'],
         ['Stability, uniformity and reference', 'Give the allowable temperature variation over time and across probe positions, the reference readout and any documentation requirements.'],
         [['Alternative probe fixture', '/temperature-controls/dry-block-calibrators/'], 'For an application using a solid insert, provide each probe diameter and how far it can enter the bore.'],
         [['Check the bath with the loaded fixture', '/guides/temperature-sensor-calibration/#calibration-reference-and-source'], 'Give the probe count, buffer between holders and usable depth at the operating fill level. Compare the reference and test probes after the loaded bath stabilizes at the required temperature.'],
@@ -10448,7 +10448,7 @@ export const guides = [
         table: [
           ['Source', 'What to check'],
           [['Dry block range and insert examples', '/temperature-controls/dry-block-calibrators/#dry-block-calibrator-model-comparison'], 'Check insert bore fit, usable depth, working zone and loading for the test and reference probes.'],
-          [['Liquid calibration bath', '/temperature-controls/calibration-baths/'], 'Check fluid compatibility, usable depth, probe holders and uniformity where the sensing regions are placed.'],
+          [['Liquid calibration bath range and depth examples', '/temperature-controls/calibration-baths/#calibration-bath-model-comparison'], 'Check fluid compatibility, usable depth, probe holders and uniformity where the sensing regions are placed.'],
         ],
       }],
       ['Compare readings at stable test points', 'Place the reference and test sensing regions in the verified working zone. Reach the intended immersion depth and let both readings stabilize. Record the reference temperature and the device reading at each point. Calculate the deviation by subtracting the reference reading from the device reading. For a dial thermometer, follow the stem immersion requirements.', {
