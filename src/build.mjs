@@ -757,7 +757,7 @@ for (const product of products) {
     <div class="product-application-details">
       <dl class="ordering-questions">${applicationDetails.scenarios.map(([scenario, copy]) =>
         `<dt>${escape(scenario)}</dt><dd>${copy.map(referenceText).join('')}</dd>`).join('')}</dl>
-      ${photoFigure(applicationDetails.photograph)}
+      ${applicationDetails.photograph ? photoFigure(applicationDetails.photograph) : ''}
     </div>` : '';
   const typicalApplications = `<section class="use-case"${applicationDetails ? ' id="typical-applications"' : ''}><h2>Typical Applications</h2><p>${escape(product.use)}</p>${applicationScenarios}</section>`;
   const usesSensorChecklist = product.path.startsWith(lookup.get('thermocouples').path)

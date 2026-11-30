@@ -983,7 +983,7 @@ svg.photo-filters {
   width: min(100%, 300px);
 }
 @media (min-width: 740px) {
-  .product-application-details {
+  .product-application-details:has(> figure) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
   }
 }

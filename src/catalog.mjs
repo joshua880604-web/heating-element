@@ -295,6 +295,17 @@ export const products = [
       ] },
     ],
     use: 'Applications include process-air heating, drying equipment and duct assemblies with defined airflow.',
+    applicationDetails: {
+      scenarios: [
+        ['Process ducts with staged heat', ['Give the lowest airflow through the bank at each power stage. Include any low fan speed, damper position or loaded filter that reduces flow while heat is on. Show bypass gaps around the bank and use the ', ['air temperature rise example', strip + 'finned/#finned-strip-duct-airflow'], ' to check the duty at those operating points.']],
+        ['Recirculating dryer air', ['Give the maximum return-air temperature and describe any moisture, lint or deposits that affect the fins. Show the baffles and access for cleaning. When replacing a bank, compare the largest fin or bend envelope with the narrowest installed opening, including the liner and supports. Use the ', ['fin clearance check', '#finned-tubular-heater-clearance'], ' to record those dimensions.']],
+      ],
+      photograph: {
+        image: 'application-process-air', width: 960, height: 540,
+        alt: 'Illustration of four finned tubular heating elements spanning a process air duct',
+        caption: 'Illustration of a finned tubular heater bank in a process air duct.',
+      },
+    },
     variants: {
       title: 'U-Shaped, W-Shaped and Flange-Mounted Finned Heaters',
       photos: [
@@ -337,7 +348,7 @@ export const products = [
     selection: [
       'Specify the Oven Heating Zone and Mounting',
       'Use the oven wall or mounting plate as the reference for the installed tube dimensions. Show the space to install or withdraw the element and any nearby sheet metal or airflow baffles.',
-      { table: [
+      { anchor: 'oven-heater-zone-and-mounting', table: [
         ['Drawing detail', 'What to provide'],
         ['Tube profile and supports', 'Show bend centerlines, active length, cold ends, mounting hole centers and support points. Include space for expansion along the hot span.'],
         ['Forced convection zone', 'Give the minimum and normal airflow across the element, air direction, inlet and target temperatures, and any airflow baffles.'],
@@ -350,6 +361,13 @@ export const products = [
       ] },
     ],
     use: 'Custom elements are considered for industrial batch ovens, drying chambers and conveyor ovens. Provide an equipment drawing or an existing part reference for a replacement.',
+    applicationDetails: {
+      scenarios: [
+        ['Batch ovens with trays or racks', ['Give the typical and largest batch, the loading temperature, and the allowed heat-up or recovery time. Mark the load outline at full capacity, its distance from exposed heated runs and the temperature sensor location. For forced convection, give the minimum airflow across the elements with the racks loaded.']],
+        ['Conveyor ovens and drying lines', ['Give the belt width, belt speed and heated length per zone. At constant speed, zone length divided by belt speed gives the time in that zone. Show the required heat coverage across the belt. Use the ', ['zone and mounting checklist', '#oven-heater-zone-and-mounting'], ' to label voltage and power for each circuit.']],
+        ['Replacement through an insulated wall', ['Use the mounting face as the common reference for wall thickness, the first heated point and terminal projection. Check the opening through both the outer panel and inner liner. Show the route to remove the original tube and include its circuit ratings. If you have resistance readings, identify whether they cover an ', ['individual element or the heater bank', '/guides/heating-element-resistance/#parallel-heater-bank-resistance'], '.']],
+      ],
+    },
     variants: {
       title: 'Straight Tubular Oven Elements',
       photos: [
