@@ -16,6 +16,7 @@ const nistThermocoupleReference = 'https://doi.org/10.6028/NIST.MONO.175';
 export const thermocoupleCalculatorPath = '/calculators/thermocouple/';
 export const heaterAmpsCalculatorPath = '/calculators/heater-amps/';
 const typeKInconelDrawing = 'One Type K design specifies an Inconel 600 sheath with an outside diameter of 2.0 ± 0.1 mm and a tip-to-transition dimension of 232 mm (+2/0 mm).';
+const typeKLongInsertionDrawingPath = thermo + 'connection-head/#type-k-long-insertion-drawing';
 const contactHeaterMounting = '/guides/choose-a-heating-element/#mount-contact-heaters';
 
 function chartReadings(chart, temperatures) {
@@ -1623,6 +1624,7 @@ export const products = [
       'Mark where the junction must measure temperature and which surface locates the probe after installation. Give dimensions from that reference and specify separate temperatures for the tip and lead transition.',
       { anchor: 'type-k-probe-drawing', table: [
         ['Assembly decision', 'What to specify'],
+        [['Long-insertion probe with a connection head', typeKLongInsertionDrawingPath], 'See a Type K drawing with 1,600 mm insertion, a 20 mm outside diameter AISI 310 protection tube and an ungrounded measuring junction.'],
         ['Sheath and protection', 'Process atmosphere, exposure time at peak temperature, diameter, and whether the probe needs a protection tube.'],
         [['Sensing junction', '/guides/grounded-vs-ungrounded-thermocouples/'], 'Grounded, ungrounded or exposed construction, plus response-time and electrical isolation requirements.'],
         [['Threaded probe', thermo + 'threaded-probes/'], 'Specify the mating thread standard and size, sealing face and tip depth from the installed reference.'],
@@ -2551,6 +2553,24 @@ export const products = [
     intro: 'A thermocouple with a connection head combines the sensing probe with a terminal enclosure for field wiring. Show the process mounting, installed insertion length, head orientation and available service clearance in the equipment drawing.',
     options: ['Threaded or flanged installation by the mating drawing', 'Direct process insertion or matched thermowell configuration by application', 'Terminal, cable entry and head clearance to suit the installation'],
     specs: ['Sensor type, junction, process medium and continuous and peak temperatures', 'Mating thread or flange, installed insertion length and sheath dimensions', 'Head size, orientation, cable entry size and thread, and working temperature at the head', 'Terminal layout and instrument input, with thermowell bore and depth for thermowell installations'],
+    comparison: [
+      'Long-Insertion Type K Thermocouple Drawing',
+      'This Type K assembly drawing specifies a 1,600 mm insertion length, a 20 mm outside diameter AISI 310 stainless steel protection tube and an ungrounded measuring junction. Use the indicated reference face to read the insertion dimension and confirm the final seating position on the equipment drawing.',
+      { anchor: 'type-k-long-insertion-drawing', drawing: {
+        src: '/assets/type-k-long-insertion-thermocouple-drawing.webp',
+        width: 1536, height: 1024,
+        alt: 'Type K connection-head thermocouple drawing with a 1,600 mm insertion length, 20 mm protection tube diameter and terminal wiring detail',
+        caption: 'Side and front views of the connection head, protection tube cross-section and Type K terminal layout. The drawing dimensions are in millimeters.',
+      }, table: [
+        ['Drawing feature', 'Example specification'],
+        ['Insertion length', '1,600 mm from the indicated reference face to the probe tip.'],
+        ['Protection tube', 'AISI 310 stainless steel, 20 mm outside diameter.'],
+        [['Measuring junction', '/guides/grounded-vs-ungrounded-thermocouples/'], 'Type K with an ungrounded measuring junction.'],
+        ['Connection head', 'General-purpose aluminum alloy head. Approximate head dimensions of 100 mm and 110 mm are marked in the drawing views.'],
+        ['Cable gland', 'Specified for a cable outside diameter of 6–12 mm. Confirm cable diameter and entry orientation for access and service clearance.'],
+        [['Terminal markings', '/guides/thermocouple-wire-color-code/#thermocouple-wire-colors'], 'The drawing shows yellow at K+ and red at K−. Confirm the cable standard, polarity and terminal markings when wiring the assembly.'],
+      ] },
+    ],
     selection: [
       'Specify the Process Mount and Connection Head',
       'Locate the sensing tip, seating face and head on a section drawing. Include space for cable routing and service access at the top.',
