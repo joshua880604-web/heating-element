@@ -10697,10 +10697,27 @@ export const guides = [
         anchor: 'thermocouple-troubleshooting',
         table: [
           ['Observed symptom', 'What to check'],
-          ['Open-input alarm or loss of signal', 'Confirm the configured input and trace continuity through the probe and extension leads. Check accessible terminals to locate an open section.'],
+          [['Open-input alarm or loss of signal', '#thermocouple-reading-too-low'], 'Record the alarm or limit indication. Check the instrument’s configured open-sensor response before testing the probe and wiring.'],
+          [['Persistently low reading or slow response', '#thermocouple-reading-too-low'], 'Compare the probe and reference during a change and after both readings stabilize. Use the pattern to choose the first check.'],
           [['Reading falls when the tip is warmed', '/guides/thermocouple-wire-color-code/'], 'With the reference connections at a stable temperature, compare lead polarity at the probe, connector and instrument.'],
           [['Intermittent jumps during operation', '#thermocouple-reading-jumping'], 'Compare the reading with an independent reference and note whether the jump occurs with switching or vibration.'],
-          [['Drift or a persistent offset', '/guides/temperature-sensor-calibration/'], 'Confirm the input type, extension cable, cold-junction compensation and installed tip position. Compare with a suitable reference at defined test points to separate probe drift from a circuit or installation issue.'],
+          [['Drift over time', '/guides/temperature-sensor-calibration/'], 'Repeat the reference comparison at defined test points with the same setup. Confirm the input type and installed tip position when reviewing a change from previous results.'],
+        ],
+      }],
+      ['Thermocouple Reading Too Low or No Reading?', 'If a thermocouple reads low, compare it with an independent reference at the same measuring point. Record both readings after they stabilize. If both fall, investigate the process temperature. If only the thermocouple stays low or the display shows a fault, use the symptom below to choose the first check.', {
+        anchor: 'thermocouple-reading-too-low',
+        table: [
+          ['What you observe', 'What to check first'],
+          ['Low only when installed', 'Check the sensing position and insertion depth from the installed reference face. A tip near a cooler wall or heat loss along a shallow probe can lower the reading.'],
+          ['Slow response', 'If the reading eventually agrees with the reference, check for deposits, poor thermal contact or a change in the protection tube. Compare the response under the same heating or cooling conditions.'],
+          ['Offset changes with cabinet temperature', 'Check the thermocouple type setting, extension wire and cold-junction compensation. Confirm the instrument senses the temperature of the terminals where the thermocouple circuit transitions to copper.'],
+          ['Reading stays near ambient', 'Verify that the probe still reaches the intended point. A short between the conductors in a cooler part of the cable can create a measuring junction there.'],
+          ['No reading or an alarm', 'If the display is blank, check the readout’s power and status. For an input fault, record the fault code or limit indication and check the configured open-sensor response. Follow the equipment isolation procedure before checking continuity through the probe and extension cable separately.'],
+        ],
+        links: [
+          ['Check installed insertion depth on a threaded probe', thermo + 'threaded-probes/#threaded-probe-measurements'],
+          ['Compare readings at stable calibration points', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'],
+          ['Verify the instrument input with a signal simulator', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
         ],
       }],
       ['Why Is My Thermocouple Reading Jumping?', 'A thermocouple reading can jump when the process changes, a connection opens intermittently, or electrical noise or a ground potential difference affects the input. Compare with a suitable independent sensor at the same measuring point and time. Record which equipment starts or stops when the jump occurs.', {
