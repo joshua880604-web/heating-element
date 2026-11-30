@@ -10699,14 +10699,29 @@ export const guides = [
           ['Observed symptom', 'What to check'],
           ['Open-input alarm or loss of signal', 'Confirm the configured input and trace continuity through the probe and extension leads. Check accessible terminals to locate an open section.'],
           [['Reading falls when the tip is warmed', '/guides/thermocouple-wire-color-code/'], 'With the reference connections at a stable temperature, compare lead polarity at the probe, connector and instrument.'],
-          ['Intermittent jumps during operation', 'Look for loose terminals and damage at flex points. Note vibration, switching loads and cable routing when the fault occurs.'],
+          [['Intermittent jumps during operation', '#thermocouple-reading-jumping'], 'Compare the reading with an independent reference and note whether the jump occurs with switching or vibration.'],
           [['Drift or a persistent offset', '/guides/temperature-sensor-calibration/'], 'Confirm the input type, extension cable, cold-junction compensation and installed tip position. Compare with a suitable reference at defined test points to separate probe drift from a circuit or installation issue.'],
+        ],
+      }],
+      ['Why Is My Thermocouple Reading Jumping?', 'A thermocouple reading can jump when the process changes, a connection opens intermittently, or electrical noise or a ground potential difference affects the input. Compare with a suitable independent sensor at the same measuring point and time. Record which equipment starts or stops when the jump occurs.', {
+        anchor: 'thermocouple-reading-jumping',
+        table: [
+          ['What you observe', 'Possible cause', 'What to check'],
+          ['Reference changes too', 'A process change or a shift in the tip’s exposure.', 'Compare the timing, sensing locations and response times. Check for changes in flow, heat input or tip position.'],
+          ['Jumps track switching', 'Noise from a motor drive, contactor or heater circuit.', 'Compare fault times with switching events. Check signal cable routing, separation from power cables and shield connections against the instrument wiring diagram.'],
+          ['Stable on the bench, jumps when installed', 'An unintended signal ground path or a ground potential difference at the instrument.', 'Check the junction-to-sheath connection, signal ground and any shared return. Compare the input-to-ground voltage and channel isolation with the input manual.'],
+          ['Jumps follow vibration', 'A loose terminal or a break that opens when the lead moves.', 'With the circuit isolated, inspect terminals and flex points. Check continuity through the probe and extension cable separately.'],
+        ],
+        tableNote: 'Keep protective earth connected and follow the equipment isolation procedure before handling signal wiring. A compatible simulator can help check the instrument input separately.',
+        links: [
+          ['Check junction type and instrument input isolation', '/guides/grounded-vs-ungrounded-thermocouples/#choose-grounded-or-ungrounded-thermocouple'],
+          ['Verify a transmitter or controller input', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
         ],
       }],
       ['Type K Thermocouple Millivolt Chart', 'A Type K thermocouple produces a nominal 4.096 mV at a 100 °C sensing tip with a 0 °C reference junction. For an uncompensated reading at another reference temperature, subtract the chart voltage at the reference junction from the chart voltage at the sensing tip. With a 25 °C reference junction, the same tip produces about 3.096 mV.', {
         anchor: 'type-k-millivolt-chart',
         table: chartReadings(typeKReferenceChart, [0, 25, 100, 200, 600]),
-        chartLink: ['View the full Type K thermocouple chart', typeKMillivoltChart],
+        chartLink: ['View full Type K mV chart', typeKMillivoltChart],
         links: [
           ['Convert thermocouple millivolts and temperature', thermocoupleCalculatorPath],
           ['View Type K thermocouple specifications', thermo + 'type-k/#temperature-range'],
@@ -10780,7 +10795,10 @@ export const guides = [
           ['Are probes tied to different grounding points?', 'On a shared-input module, check isolation between channels and whether the inputs share a common return. Evaluate an ungrounded probe if the sensing circuit must be isolated from the sheath.'],
           [['Is the original junction type unknown?', '/guides/how-to-test-a-thermocouple/#check-conductor-continuity-and-sheath-isolation'], 'Look for the junction designation on the probe drawing or datasheet. A lead-to-sheath check on an isolated probe can help identify the connection. Compare unexpected results with the specified insulation test.'],
         ],
-        links: [['Specify sheath and junction options for a mineral insulated probe', thermo + 'mineral-insulated/#mi-sheath-and-junction-selection']],
+        links: [
+          ['Troubleshoot a thermocouple reading that jumps', '/guides/how-to-test-a-thermocouple/#thermocouple-reading-jumping'],
+          ['Specify sheath and junction options for a mineral insulated probe', thermo + 'mineral-insulated/#mi-sheath-and-junction-selection'],
+        ],
       }],
       ['Compare response in the actual assembly', [
         'Specify the fraction of a temperature step the sensor must indicate. In a step from 20 °C to 100 °C, the ',
