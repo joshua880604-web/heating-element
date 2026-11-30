@@ -2043,7 +2043,7 @@ export const products = [
       { anchor: 'threaded-probe-measurements', drawing: {
         src: '/assets/pt-threaded-thermocouple-drawing.png', width: 1020, height: 343,
         alt: 'Dimensioned drawing of a thermocouple probe with a PT 3/8 thread and attached lead',
-        caption: 'This drawing shows a PT 3/8 thread, a 6 mm probe diameter, 100 mm from the fitting face to the tip and a 5 m lead. Confirm the mating thread and installed reference face for your probe.',
+        caption: 'This drawing shows a PT 3/8 thread, a 6 mm probe diameter, 100 mm from the probe-side end of the thread to the tip and a 5 m lead. Use the mating-port drawing to determine the installed tip position.',
       }, table: [
         ['Dimension or feature', 'Where to measure or specify'],
         ['Threaded body', 'Give the thread standard, size, pitch and usable length. Show the matching port and sealing method.'],
@@ -10494,6 +10494,20 @@ export const guides = [
         tableNote: 'These are reference function intervals. Use the specified working limits of the complete probe, cable and instrument when selecting an assembly.',
       }],
       ['Define the complete assembly', 'The alloy type is only one input. Sheath, insulation, junction, connector and extension wire can impose their own limits. Include expected peak temperature, probe depth, vibration and the mounting interface in a request.'],
+      ['Compare fixed threads, compression fittings and flanges', 'Choose the mount by the mating port, how the assembly seals and whether the sensing depth needs to be set during installation. For a replacement, use the same installed reference face on both drawings.', {
+        anchor: 'compare-thermocouple-mounts',
+        table: [
+          ['Mount', 'How insertion is set', 'Check before ordering'],
+          [['Fixed thread', thermo + 'threaded-probes/#threaded-probe-measurements'], 'The installed thread engagement or seated shoulder sets the probe position.', 'Match the thread form, size and pitch. Locate the seal and dimension to the tip from the installed reference face.'],
+          [['Adjustable compression fitting', thermo + 'threaded-probes/compression-fitting/#compression-fitting-thermocouple-drawing'], 'Slide the sheath to the required depth before securing it. Later adjustment depends on the ferrule design.', 'Check the sheath outside diameter, ferrule, straight gripping length and sealing method. Show the intended locked position.'],
+          [['Fixed flange', thermo + 'flanged/#flanged-thermocouple-drawing'], 'The installed mating flange face sets the reference for measuring to the tip.', 'Match the flange standard or drawing, facing, bolt pattern and seal. Verify nozzle depth and clearance to remove the probe.'],
+        ],
+        drawing: {
+          src: '/assets/pt-threaded-thermocouple-drawing.png', width: 1020, height: 343,
+          alt: 'PT 3/8 threaded thermocouple drawing with a 6 mm probe and a 100 mm dimension from the probe-side end of the thread to the tip',
+          caption: 'The 100 mm dimension starts at the probe-side end of the PT 3/8 thread. To locate the tip after installation, transfer that dimension to the mating-port drawing using the specified engagement and sealing position.',
+        },
+      }],
       ['Match the mounting to the sensing point', 'For a threaded port, specify the thread and measure the desired insertion from the installed reference face. For spring-loaded contact, describe the mating feature and installed travel. A drawing that identifies the sensing point helps connect these dimensions to the probe design.', {
         links: [
           ['Type K probe drawing checklist', thermo + 'type-k/#type-k-probe-drawing'],
@@ -11535,20 +11549,30 @@ export const guides = [
           ['Weld-in', 'Pipe or vessel geometry, weld preparation and material compatibility'],
         ],
       }],
+      ['Compare drilled and fabricated thermowells', 'Check how the stem, tip and process connection are made when replacing a well or specifying the pressure boundary. Ask for a section drawing and review the proposed construction for the service conditions.', {
+        anchor: 'thermowell-construction',
+        table: [
+          ['Stem construction', 'How it is made', 'What to verify on the drawing'],
+          ['Solid drilled stem', 'A blind bore is machined into a solid bar or forging, leaving integral material at the tip.', 'Material grade, bore depth, remaining tip wall and outside profile. If a flange is attached separately, verify that joint.'],
+          ['Fabricated tube stem', 'A tube forms the stem, with a closed end and a connection built into the assembly.', 'Tube wall, end closure, joint details and any inspection or test requirements for the proposed assembly.'],
+        ],
+      }],
       ['How far should a thermowell protrude into a pipe?', [
         'Mark the ',
         ['thermowell insertion length', '/glossary/#thermowell-insertion-length'],
         ' from the specified mounting reference to the tip. Record the actual projection beyond the inside pipe wall separately. Put the tip where it can sample representative flow and confirm that the proposed projection is mechanically suitable for that flow. Check bore diameter, depth and sensing-tip seating separately, and leave room for removal.',
       ], {
         anchor: 'thermowell-insertion',
-        diagram: [
-          'Example along the well axis. The face-to-tip insertion length is 150 mm. The inner pipe wall is 40 mm from that face, giving 110 mm of projection into the process. Use the actual mounting references and flow conditions to review the proposed length.',
-          [
-            'Face   Inner wall          Tip',
-            ' |─────────|────────────────|',
-            ' |  40 mm  |     110 mm     |',
-            ' |          150 mm          |',
-          ],
+        drawing: {
+          src: '/assets/thermowell-insertion-cross-section.png', width: 1440, height: 672,
+          alt: 'Flanged thermowell in section, with 150 mm insertion from the mounting face, 110 mm projection past the inner pipe wall and 190 mm usable bore depth from the instrument seat',
+          caption: 'Illustrative dimensions for a flanged thermowell. The inner pipe wall is 40 mm past the mounting face along the well axis, so 150 mm of insertion gives 110 mm of projection into the process.',
+        },
+        table: [
+          ['Dimension', 'Measure along the well axis', 'Example'],
+          ['A. Insertion length', 'From the process mounting face to the outside tip of the thermowell.', '150 mm'],
+          ['B. Projection into the process', 'From the inner pipe wall to the outside tip of the thermowell.', '110 mm'],
+          ['C. Usable bore depth', 'From the instrument seating face to the usable bottom of the bore. Check where the actual probe tip can seat.', '190 mm'],
         ],
       }],
       ['Fit a local dial thermometer', 'With a bimetal dial thermometer, verify both the thermowell connection to the process and the thermometer connection at the top of the well. Measure the usable bore from the instrument seating reference. Show where the sensing section will sit and confirm that the dial faces the operator when installed.', {

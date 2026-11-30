@@ -1024,6 +1024,17 @@ svg.photo-filters {
 .reference-table tbody tr {
   border-top: 1px solid var(--line);
 }
+@media (max-width: 600px) {
+  :is(#compare-thermocouple-mounts, #thermowell-construction, #thermowell-insertion, #sensor-rfq-checklist) .reference-table :is(th, td) {
+    overflow-wrap: normal;
+  }
+  :is(#compare-thermocouple-mounts, #thermowell-insertion, #sensor-rfq-checklist) .reference-table thead th:first-child {
+    width: 34%;
+  }
+  #thermowell-insertion .reference-table td:last-child {
+    white-space: nowrap;
+  }
+}
 .reference-lookup {
   margin-top: 24px;
 }

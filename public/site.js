@@ -101,6 +101,23 @@ if (glossary) {
   filterTerms();
 }
 
+const checklist = document.querySelector('[data-sensor-rfq-checklist]');
+if (checklist && navigator.clipboard?.writeText) {
+  const copyChecklist = checklist.querySelector('[data-copy-checklist]');
+  const checklistStatus = checklist.querySelector('[data-checklist-status]');
+  copyChecklist.hidden = false;
+  copyChecklist.addEventListener('click', async () => {
+    const rows = Array.from(checklist.querySelectorAll('tbody tr'), row =>
+      Array.from(row.cells, cell => cell.textContent.trim()).join('\n'));
+    try {
+      await navigator.clipboard.writeText(rows.join('\n\n'));
+      checklistStatus.textContent = 'Checklist copied. Paste it into Technical requirements or your email.';
+    } catch {
+      checklistStatus.textContent = 'Select and copy the checklist text from the table.';
+    }
+  });
+}
+
 const quote = document.querySelector('.quote-form');
 if (quote) {
   const product = quote.querySelector('#quote-product');

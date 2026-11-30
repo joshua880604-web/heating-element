@@ -41,6 +41,7 @@ const calculatorsTrail = [['Calculators', calculatorsPath]];
 const glossaryTrail = [['Glossary', '/glossary/']];
 const aboutTrail = [['About Us', '/about-us/']];
 const quoteTrail = [['Request a Quote', '/request-a-quote/']];
+const sensorRfqChecklistAnchor = 'sensor-rfq-checklist';
 const capacityAnchor = 'production-capacity';
 const capacityPath = aboutTrail[0][1] + '#' + capacityAnchor;
 const capacityColumns = ['Sample lead time', 'Bulk lead time', 'Monthly capacity', 'MOQ'];
@@ -751,6 +752,8 @@ for (const product of products) {
   const technicalReferences = productReferences.get(product.id) ?? [];
   const capacity = productionCapacity.find(([category]) => category === productCapacityCategories.get(product.id));
   const comparison = product.comparison ? referenceSection(product.comparison, 'product-selection') : '';
+  const usesSensorChecklist = product.path.startsWith(lookup.get('thermocouples').path)
+    || (product.path.startsWith(lookup.get('rtd').path) && product.id !== 'rtd-connectors');
   await page(product.path, product.title, product.description, `
 <section class="detail-hero"><div class="container">
   ${crumb(trail)}
@@ -764,7 +767,8 @@ for (const product of products) {
   ${sectionHead('', 'Specifications and Ordering', 'For a replacement, include the original part number or a label photo. For a new design, share the installation drawing and intended operating conditions.')}
   ${product.comparisonBeforeSpecs ? `${comparison}\n  ` : ''}<div class="spec-grid">
     <article class="spec-card"><h3>Configuration Options</h3><ul>${product.options.map(item => `<li>${escape(item)}</li>`).join('')}</ul></article>
-    <article class="spec-card"><h3>Include in Your RFQ</h3><ul>${product.specs.map(item => `<li>${escape(item)}</li>`).join('')}</ul></article>
+    <article class="spec-card"><h3>Include in Your RFQ</h3><ul>${product.specs.map(item => `<li>${escape(item)}</li>`).join('')}</ul>${usesSensorChecklist ? `
+      <ul class="link-list"><li><a href="${escape(`${quoteLink(product.id)}#${sensorRfqChecklistAnchor}`)}">View the sensor RFQ checklist ${icon('arrow')}</a></li></ul>` : ''}</article>
   </div>
   ${technicalReferences.map(reference => `${referenceSection(reference, 'product-selection')}\n  `).join('')}${referenceSection([
     'Model and Verification Records',
@@ -1257,7 +1261,7 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
     <p class="form-hint">Fields marked * are required.</p><noscript><p>Use the email or WhatsApp link under Contact Sales to send your specifications.</p></noscript>
     <div class="form-grid">
       <label class="full">Product family *<select name="product" id="quote-product" required><option value="">Select a product family</option>${productOptions}<option value="other">Other custom product</option></select></label>
-      <div class="full"><label>Technical requirements *<textarea name="requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><p class="form-hint" id="calculation-hint" hidden>Review the calculator estimate and add any installation and operating details.</p><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p></div>
+      <div class="full"><label>Technical requirements *<textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><p class="form-hint" id="calculation-hint" hidden>Review the calculator estimate and add any installation and operating details.</p><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p></div>
       <label>Your name *<input name="name" autocomplete="name" required maxlength="120"></label>
       <label>Work email<input name="email" type="email" autocomplete="email" maxlength="160"></label>
       <details class="quote-details full">
@@ -1280,8 +1284,24 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
       <p class="form-hint" id="quote-feedback" role="status" aria-live="polite"></p>
     </div>
   </form>
-  <aside class="spec-card quote-aside"><h2>What to Include</h2><h3>Thermocouples</h3><p>Sensor type, working temperature, probe dimensions, sheath, junction and termination.</p><h3>Heating elements</h3><p>Voltage, wattage, heating medium, installation geometry and mounting.</p><h3>Temperature controls</h3><p>Sensor input, control output, controller supply and panel cutout.</p><p class="capacity-jump"><a class="capacity-link" href="${capacityPath}">Check lead times and minimum order quantities</a></p><div class="quote-contact"><h3>Contact Sales</h3>${salesContacts()}</div></aside>
+  <aside class="spec-card quote-aside"><h2>What to Include</h2><h3>Thermocouples &amp; RTDs</h3><p>Sensor type, working temperature, probe dimensions, sheath and termination.</p><p><a class="capacity-link" href="#${sensorRfqChecklistAnchor}">View the sensor RFQ checklist</a></p><h3>Heating elements</h3><p>Voltage, wattage, heating medium, installation geometry and mounting.</p><h3>Temperature controls</h3><p>Sensor input, control output, controller supply and panel cutout.</p><p class="capacity-jump"><a class="capacity-link" href="${capacityPath}">Check lead times and minimum order quantities</a></p><div class="quote-contact"><h3>Contact Sales</h3>${salesContacts()}</div></aside>
 </div><div class="container">
+  <section class="use-case" id="${sensorRfqChecklistAnchor}" data-sensor-rfq-checklist>
+    <h2>Thermocouple &amp; RTD RFQ Checklist</h2>
+    <p>Copy the checklist into Technical requirements or an email and fill in the details that apply. For a replacement, attach the original drawing or a photo of the part and its markings.</p>
+    ${referenceTable([
+      ['Group', 'Details to provide'],
+      ['Operating conditions', 'List the equipment, measurement point, process medium or atmosphere, and normal and peak temperatures. Include pressure, flow or vibration where applicable.'],
+      ['Measurement requirements', 'Give the thermocouple type and junction style or the RTD type, such as Pt100 or Pt1000. Include tolerance class and response time if specified.'],
+      ['Mounting and dimensions', 'List the connection standard, size and seal or seating face. Give the probe diameter, sheath material and insertion depth from the installed reference face. Include thermowell bore diameter and usable depth if applicable.'],
+      ['Electrical connection', 'Give the instrument model or input setting, plus the RTD wire count (2, 3 or 4) or thermocouple polarity and cable type. Specify lead length, termination, and any transmitter output and span requirements.'],
+    ], 'Thermocouple & RTD RFQ Checklist')}
+    <div class="actions">
+      <button class="button button-primary" type="button" data-copy-checklist hidden>Copy checklist</button>
+      ${btn('Back to technical requirements', '#technical-requirements', 'secondary', '')}
+    </div>
+    <p class="form-hint" data-checklist-status role="status"></p>
+  </section>
   ${questionsSection('Preparing and Sending Your RFQ', [
     ['How do I send my RFQ?', 'Open the prefilled message in WhatsApp or your email app and send it there. Add files in the chat, or use Download RFQ to save an email draft with the selected files. Open that draft in your email app to review and send it.'],
     ['Can I request a quote without a finished drawing?', 'Yes. Include the equipment model or part number if known, the installed dimensions, the application, and any photos of markings or mounting. State the required operating conditions and which dimensions are still to be confirmed.'],
