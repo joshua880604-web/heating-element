@@ -3723,12 +3723,25 @@ export const products = [
         ['Square flange', 'Mark the outside width and length, hole spacing in both directions and the orientation of the bundle and terminals on the drawing.'],
         [['Inside the vessel', immersion + '#minimum-liquid-level-example'], 'Insertion length from the mating face, maximum bundle envelope, active section and the minimum liquid level in the installed orientation.'],
         [['Clear passage through the nozzle', '#flanged-heater-9kw-example'], 'Check the bundle through the full opening, including spacers, support plates and any projecting sensor pocket. Dimension the narrowest opening and any obstructions along the installation path.'],
-        ['Outside the vessel', 'Terminal box position, cable entry, access to the flange bolts and space to withdraw the assembly.'],
+        ['Top-mounted heater', 'Measure the available upward travel along the bundle axis from the installed position. Include overhead obstructions, the terminal enclosure, lifting gear and the route to move the bundle once it clears the opening.'],
+        ['Side-mounted heater', 'Show the horizontal withdrawal path past platforms, guards and piping. Mark the terminal enclosure, bolt and wiring access, and any internal supports that affect how the bundle can be removed.'],
         ['Straight withdrawal example', 'If the furthest part of the heater extends 420 mm past the mating face and the assembly can travel only 390 mm before contacting an obstruction, the straight withdrawal path is at least 30 mm short. Check additional space for studs, handling and disconnection on the installed drawing.'],
         [['Heat-up and materials', '/guides/immersion-heater-sizing/'], 'Liquid and working volume, heat-up time or target power, fluid conditions and cleaning cycle.'],
       ] },
     ],
-    use: 'Used for tanks and vessels where the heater is installed through a flanged connection.',
+    use: 'Specify a flanged heater for the tank duty, liquid and mounting position. Show the highest heated point and the lowest liquid level while the heater can be energized in the intended orientation.',
+    applicationDetails: {
+      scenarios: [
+        ['Process water tanks and wash baths', ['For ', ['batch heat-up', '/guides/immersion-heater-sizing/#water-heating-calculator'], ', give the working volume, starting and target temperatures, and allowed heat-up time. For temperature holding, include tank heat losses and cold makeup water. Note water chemistry, expected scale and any drop in level during draining or circulation.']],
+        ['Hydraulic and heat-transfer oil tanks', ['Give the oil grade, lowest start temperature and viscosity at that temperature. Include the minimum circulation or agitation and any oil supplier limits for bulk and film temperature. These inputs guide the ', ['watt-density review for oil service', immersion + 'oil/'], '.']],
+        ['Chemical and plating baths', ['Give the bath and cleaning chemistry, concentrations and temperature range. Identify the sheath, flange, gasket and other surfaces exposed to liquid or vapor. For a lined tank or specified ', ['PTFE coverage', immersion + 'flanged/ptfe/#ptfe-flanged-heater-wetted-construction'], ', show how the liner and coating affect the opening and which surfaces remain exposed.']],
+      ],
+      photograph: {
+        image: 'application-liquid-heating', width: 960, height: 540,
+        alt: 'Illustration of a side-mounted flanged immersion heater on a process tank with a separate sensor connection above it',
+        caption: 'Illustration of a side-mounted heater and a separate temperature sensor connection.',
+      },
+    },
     variants: {
       title: 'Round and Square Flange Heater Configurations',
       photos: [
@@ -10121,7 +10134,7 @@ export const applications = [
     },
     description: 'Use an immersion configuration inside the tank, or a circulation heater where liquid flows through a chamber. Choose the temperature probe for the process and instrument.',
     specification: 'Share the liquid composition and vessel connection. For a tank give liquid levels, working volume and heat-up time. For circulation give the flow range, pressure and required temperature rise.',
-    ids: ['immersion-heaters', 'tri-clamp-immersion-heaters', 'over-the-side-immersion', 'circulation-heaters', 'rtd'],
+    ids: ['immersion-heaters', 'flanged-immersion', 'tri-clamp-immersion-heaters', 'over-the-side-immersion', 'circulation-heaters', 'rtd'],
     guides: ['immersion-heater-sizing', 'thermowell-selection-guide'],
   },
   {
