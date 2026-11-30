@@ -304,6 +304,24 @@ const thermocoupleCalibratorReference = [
   },
 ];
 
+const dryBlockCalibratorReference = [
+  'Dry Block Calibrator Examples by Temperature Range and Insert Fit',
+  'Choose a dry well that covers the required test points, then check whether both the test probe and reference can reach its working zone. WIKA specifies stability over 30 minutes at a steady temperature in a standard insert.',
+  {
+    anchor: 'dry-block-calibrator-model-comparison',
+    table: [
+      ['WIKA model', 'Temperature range and stability', 'Insert size and material'],
+      ['CTD9100-COOL', '−50 to +200 °C, with ±0.05 K stability. Active cooling supports test points below ambient.', 'Ø28 × 150 mm aluminum insert.'],
+      ['CTD9100-650', '+40 to +650 °C. Stability is ±0.05 K up to 100 °C, and WIKA lists ±0.10 K at 600 °C.', 'Ø28 × 150 mm brass insert.'],
+    ],
+    tableNote: 'For the drilled inserts on both models, WIKA lists a 150 mm insert length and a 145 mm bore depth. One two-bore option pairs a 5.0 mm bore with a 6.5 mm bore. Check the actual sheath diameters and how far each probe can enter, then place both sensing regions at the same depth in the verified working zone. Include temperature gradients and reference uncertainty when assessing the probe comparison.',
+    links: [
+      ['Check the source and reference arrangement', '/guides/temperature-sensor-calibration/#calibration-reference-and-source'],
+      ['View WIKA data sheet CT 41.28 (pp. 3, 8 and 10)', 'https://www.wika.com/media/Data-sheets/Calibration/Portable-temperature-calibrators/ds_ct4128_en_co.pdf'],
+    ],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -514,6 +532,7 @@ const referenceEntries = [
   ['thermocouple-temperature-transmitters', thermocoupleTransmitterMountReference],
   ['thermocouple-signal-conditioners', thermocoupleConditionerInputReference],
   ['thermocouple-calibrators', thermocoupleCalibratorReference],
+  ['dry-block-calibrators', dryBlockCalibratorReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],

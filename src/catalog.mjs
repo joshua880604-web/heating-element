@@ -5916,7 +5916,7 @@ export const products = [
       { table: [
         ['Selection detail', 'What to provide'],
         [['Dry block calibrator', '/glossary/#dry-block-calibrator'], 'State the required setpoints and whether any are below room temperature. Include the expected ambient conditions and time at each point.'],
-        ['Removable insert', 'List bore diameters, immersion depths and the number of probes to test together. Include any stepped sheaths or mounting fittings that limit insertion.'],
+        [['Removable insert and bore dimensions', '#dry-block-calibrator-model-comparison'], 'List bore diameters, immersion depths and the number of probes to test together. Include any stepped sheaths or mounting fittings that limit insertion.'],
         ['Temperature reference', 'Specify the reference probe, readout, target uncertainty and any traceability or documentation required by your procedure.'],
         [['Readout input verification', '/temperature-controls/thermocouple-calibrators/'], 'For an instrument input check, specify the thermocouple type and the signal the readout must accept.'],
         [['Compare sensor tips within the same stable zone', '/guides/temperature-sensor-calibration/#calibration-reference-and-source'], 'Show the reference and test-probe sensing positions in the insert. Give probe diameters, available immersion and the maximum mismatch in tip height allowed by your procedure.'],
@@ -10447,7 +10447,7 @@ export const guides = [
         anchor: 'calibration-reference-and-source',
         table: [
           ['Source', 'What to check'],
-          [['Dry block', '/temperature-controls/dry-block-calibrators/'], 'Check insert bore fit, usable depth, working zone and loading for the test and reference probes.'],
+          [['Dry block range and insert examples', '/temperature-controls/dry-block-calibrators/#dry-block-calibrator-model-comparison'], 'Check insert bore fit, usable depth, working zone and loading for the test and reference probes.'],
           [['Liquid calibration bath', '/temperature-controls/calibration-baths/'], 'Check fluid compatibility, usable depth, probe holders and uniformity where the sensing regions are placed.'],
         ],
       }],
