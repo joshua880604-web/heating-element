@@ -237,6 +237,26 @@ const handheldThermocoupleReaderReference = [
   },
 ];
 
+const wirelessThermocoupleSystemReference = [
+  'Wireless Thermocouple Examples by Receiver and Recording Interval',
+  'Specify how often the logger must record a temperature and how soon that reading must reach the receiving system. Check both intervals with the receiver, network and alarm settings you intend to use.',
+  {
+    anchor: 'wireless-thermocouple-receiver-and-reporting',
+    table: [
+      ['Manufacturer model', 'Thermocouple input and receiving system', 'Recording and reporting settings'],
+      ['MadgeTech RFTCTemp2000A', 'One external thermocouple input plus an internal ambient channel. The local PC setup uses a separate RFC1000 transceiver connected by USB to a Windows PC running MadgeTech 4.', 'The listed measurement interval is 1 second to 24 hours, with 16,128 stored readings per channel. Verify the update time at the PC during the site trial.'],
+      ['Testo Saveris 2-T3 (0572 2033)', 'Two external J, K or T thermocouple inputs. The logger sends readings to the Testo Cloud over Wi-Fi.', 'Measurement and communication intervals are configured separately. Testo lists 15 minutes to 24 hours for each interval on Basic and 1 minute to 24 hours on Advanced.'],
+    ],
+    tableNote: 'On Testo Advanced, a 5-minute measuring interval and a 15-minute communication interval schedule three measurements per channel in each upload period. Record both the measurement times and when the data becomes available. In a test setup, interrupt the link briefly and check which readings are available after reconnection.',
+    links: [
+      ['Compare thermocouple logger recording intervals', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-catalog-comparison'],
+      ['View the MadgeTech RFTCTemp2000A specifications', 'https://www.madgetech.com/download/rftctemp2000a-specification-sheet/?wpdmdl=201638'],
+      ['View the MadgeTech RFTCTemp2000A receiver setup', 'https://www.madgetech.com/download/rftctemp2000a-product-user-guide/?wpdmdl=201634'],
+      ['View the Testo Saveris 2 data sheet', 'https://static.testo.com/image/upload/US/testo-saveris-2-datasheet-us.pdf'],
+    ],
+  },
+];
+
 const thermocoupleLoggerCatalogReference = [
   'Manufacturer Examples of Multi-Channel Thermocouple Logging',
   'Compare how each manufacturer specifies timing and data storage. For a test plan, give the required interval between readings on the same channel with all intended channels enabled.',
@@ -648,6 +668,7 @@ const referenceEntries = [
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
   ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
+  ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
   ['thermocouple-multiplexers', thermocoupleMultiplexerReference],
   ['thermocouple-selector-switches', thermocoupleSelectorOemReference],
