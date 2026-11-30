@@ -5729,12 +5729,12 @@ export const products = [
     selection: [
       'Specify the Channels, Recording Interval and Data Export',
       'Send a channel list and a sample of the required report or export file format. State which points must be recorded during the same test.',
-      { table: [
+      { anchor: 'thermocouple-logger-recording-requirements', table: [
         ['Selection detail', 'Include in your inquiry'],
         [['Inputs and channels', '/guides/thermocouple-types/'], 'Give the count and thermocouple type for each point, sensor junction and connection. Identify any need for isolation between channels or from the system.'],
         [['Thermocouple selector switches', '/temperature-controls/thermocouple-selector-switches/'], 'For manual selection on a shared readout, identify the switch positions, contact materials, pole assignments and readout configuration.'],
         [['Thermocouple multiplexers', '/temperature-controls/thermocouple-multiplexers/'], 'For automatic scanning, give channel sequence, per-channel settling, full-scan time and the measurement or recording interface.'],
-        ['Recording and timing', 'State the fastest required interval per channel, total run time, triggering or alarm requirements and expected time-stamp precision.'],
+        [['Recording and timing', '#thermocouple-logger-catalog-comparison'], 'State the fastest required interval per channel, total run time, triggering or alarm requirements and expected time-stamp precision.'],
         ['Storage and export', 'Give the amount of history to retain, required file format or communication interface and whether the unit will record with a computer connected.'],
         [['Set the logging interval around the shortest event', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'], 'For example, a 5-second interval yields about 12 intervals during a 1-minute hold. Check whether that sampling rate, the probe response and any channel scan delays can capture the event you need to compare.'],
       ] },

@@ -217,6 +217,21 @@ const foilRefrigerationCatalogReference = [
   },
 ];
 
+const thermocoupleLoggerCatalogReference = [
+  'Manufacturer Examples of Multi-Channel Thermocouple Logging',
+  'Compare how each manufacturer specifies timing and data storage. For a test plan, give the required interval between readings on the same channel with all intended channels enabled.',
+  {
+    anchor: 'thermocouple-logger-catalog-comparison',
+    table: [
+      ['Manufacturer model', 'Inputs and timing', 'Recording and retrieval'],
+      [['PicoLog USB TC-08', 'https://www.picotech.com/data-logger/picolog-tc-08-thermocouple-data-logger'], '8 thermocouple inputs. The specified conversion time adds 100 ms per channel and 100 ms for cold-junction compensation. That totals about 0.9 s for a scan of all eight inputs with compensation enabled.', 'USB connection and power. PicoLog 6 supports CSV export.'],
+      [['Testo 176 T3', 'https://www.testo.com/en-UK/testo-176-t3/p/0572-1763'], '4 external thermocouple inputs. The specified interval is 1 s to 24 h for logging and 2 s to 24 h for online measurement.', 'Battery-powered with memory for up to 2 million measurement values. Transfer readings by USB or an optional SD card.'],
+    ],
+    tableNote: 'Check the recorded interval in the intended mode. For an unattended test, specify how long the run lasts, which channels record together and the required export format.',
+    links: [['View the Testo 176 T3 data sheet', 'https://static.testo.com/image/upload/HQ/testo-176-t3-t4-data-sheet.pdf']],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -422,6 +437,7 @@ const referenceEntries = [
   ['evaporator-defrost-heaters', evaporatorDefrostOemReference],
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
+  ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],
