@@ -2263,7 +2263,7 @@ export const products = [
         ['Probe selection', 'Include in your inquiry'],
         [['Surface contact tip', thermo + 'surface-mount/'], 'Give the accessible contact area, curvature, surface finish, temperature and clearance for the stem and handle.'],
         [['Insertion stem', thermo + 'needle-probes/'], 'Identify the medium, required insertion length, tip shape and usable approach space. Include cleaning conditions and grip clearance.'],
-        [['Meter or input', accessories + 'connectors/'], 'Give the instrument model or input type, connector format and polarity convention, plus lead length and routing requirements.'],
+        [['Handheld meter input', '/temperature-controls/handheld-thermocouple-readers/#handheld-type-k-reader-comparison'], 'Give the instrument model or input type, connector format and polarity convention, plus lead length and routing requirements.'],
         [['Define a repeatable comparison method', '/guides/how-to-test-a-thermocouple/#check-millivolt-polarity-and-response'], 'For a contact tip, record the target surface, pressure and placement. For an insertion probe, specify depth and medium. Compare readings after the same stabilization time at each point.'],
       ] },
     ],
@@ -5765,7 +5765,7 @@ export const products = [
       { table: [
         ['Selection detail', 'Include in your inquiry'],
         [['Probe and connector', accessories + 'connectors/'], 'Give the thermocouple type, plug size and polarity, and confirm which probes are already in use.'],
-        ['Readout and environment', 'Specify temperature units, display or hold functions, allowed measurement error and the ambient conditions at the meter.'],
+        [['Readout channels and range', '#handheld-type-k-reader-comparison'], 'Specify the number of inputs, temperature units, display or hold functions, allowed measurement error and ambient conditions at the meter.'],
         [['Matched probe or accessory', thermo + 'handheld-probes/'], 'For a meter and probe package, give the contact surface or insertion depth, temperature range and required cable route.'],
         [['Check the reader with its actual probe attached', '/guides/how-to-test-a-thermocouple/#check-millivolt-polarity-and-response'], 'Match the input type and connector, then compare at a repeatable reference point. For surface probes, specify the contact pressure, placement and time before reading so field comparisons can be repeated.'],
       ] },

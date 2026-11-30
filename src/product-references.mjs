@@ -217,6 +217,26 @@ const foilRefrigerationCatalogReference = [
   },
 ];
 
+const handheldThermocoupleReaderReference = [
+  'Single- and Dual-Channel Handheld Type K Thermometer Examples',
+  'Testo lists a Type K instrument range of −50 to +1,000 °C for both readers. Check the probe’s temperature limits, contact geometry and connector separately before choosing the complete measurement setup.',
+  {
+    anchor: 'handheld-type-k-reader-comparison',
+    table: [
+      ['Testo model', 'Channels and display', 'Probes listed in the kit'],
+      [['testo 925 (0563 0925)', 'https://www.testo.com/en-US/testo-925/p/0563-0925'], 'One Type K input for spot readings at one location.', 'One Class 1 Type K probe, part 0602 4093.'],
+      [['testo 922 (0563 0922)', 'https://www.testo.com/en-US/testo-922/p/0563-0922'], 'Two Type K inputs with a differential temperature display for comparing two points.', 'Two Class 1 Type K probes, part 0602 4093.'],
+    ],
+    tableNote: 'For a supply and return check, readings of 80 °C and 65 °C give a difference of 15 K. Use probes suited to both measurement points. The optional Testo 0602 0393 surface probe has a listed range of −60 to +300 °C. For a sustained 350 °C surface check, select a probe rated for that duty.',
+    links: [
+      ['Compare surface and insertion probe designs', '/thermocouples/handheld-probes/'],
+      ['View the Testo 925 data sheet', 'https://static.testo.com/image/upload/US/testo-925-datasheet-198x-231x-us.pdf'],
+      ['View the Testo 922 data sheet', 'https://static.testo.com/image/upload/US/testo-922-datasheet-198x-229x-us.pdf'],
+      ['View the Testo 0602 0393 surface probe specifications', 'https://www.testo.com/en-US/fast-action-surface-probe-with-spring-thermocouple-for-une/p/0602-0393'],
+    ],
+  },
+];
+
 const thermocoupleLoggerCatalogReference = [
   'Manufacturer Examples of Multi-Channel Thermocouple Logging',
   'Compare how each manufacturer specifies timing and data storage. For a test plan, give the required interval between readings on the same channel with all intended channels enabled.',
@@ -627,6 +647,7 @@ const referenceEntries = [
   ['evaporator-defrost-heaters', evaporatorDefrostOemReference],
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
+  ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
   ['thermocouple-multiplexers', thermocoupleMultiplexerReference],
   ['thermocouple-selector-switches', thermocoupleSelectorOemReference],
