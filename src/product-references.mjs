@@ -133,6 +133,24 @@ const pipeThreadPitchReference = [
   },
 ];
 
+const screwInTypeKSelection = [
+  'Specify a Screw-In Type K Thermocouple',
+  'Start with the mating port and the required tip position. Record the temperatures at the measuring tip and at the cable exit separately so the probe and lead can be reviewed for the conditions at each location.',
+  {
+    anchor: 'screw-in-type-k-thermocouple',
+    table: [
+      ['Ordering detail', 'What to specify'],
+      [['Process thread', '#pipe-thread-pitch'], 'Give the complete port thread designation and nominal size. For a BSPP (G) connection, show the specified sealing face and seal. For NPT, show the intended installed engagement and sealing method.'],
+      [['Probe fit', '#threaded-probe-measurements'], 'Give the sheath material and outside diameter. On the installed drawing, measure from the seating or sealing reference to the probe tip and mark the intended sensing location.'],
+      [['Tip temperature', '/thermocouples/type-k/#temperature-range'], 'Give the normal and peak temperatures at the tip, time at peak, process medium and pressure where applicable.'],
+      [['Lead exit temperature', '/guides/thermocouple-wire-color-code/#thermocouple-wire-insulation-types'], 'Give the expected temperature where the cable joins the probe and the highest temperature along its route. Specify any insulation requirements for oil, washdown or repeated flexing.'],
+      [['Junction and tolerance', '/thermocouples/type-k/#iec-thermocouple-tolerance'], 'Specify the junction construction, required tolerance class and temperature interval for acceptance.'],
+      [['Type K wiring', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Give the instrument input, lead length and polarity. Specify stripped leads or the connector to match.'],
+    ],
+    links: [['Request a quote for a threaded probe', '/request-a-quote/?product=threaded-thermocouple']],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -329,6 +347,7 @@ const referenceEntries = [
   ['rtd', platinumRtdReference],
   ['pt1000-sensors', platinumRtdReference],
   ['ds18b20-sensors', ds18b20Reference],
+  ['threaded-thermocouple', screwInTypeKSelection],
   ['threaded-thermocouple', pipeThreadPitchReference],
   ['threaded-rtd-probes', pipeThreadPitchReference],
   ['threaded-thermowells', pipeThreadPitchReference],

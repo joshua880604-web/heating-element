@@ -1627,7 +1627,7 @@ export const products = [
         [['Long-insertion probe with a connection head', typeKLongInsertionDrawingPath], 'See a Type K drawing with 1,600 mm insertion, a 20 mm outside diameter AISI 310 protection tube and an ungrounded measuring junction.'],
         ['Sheath and protection', 'Process atmosphere, exposure time at peak temperature, diameter, and whether the probe needs a protection tube.'],
         [['Sensing junction', '/guides/grounded-vs-ungrounded-thermocouples/'], 'Grounded, ungrounded or exposed construction, plus response-time and electrical isolation requirements.'],
-        [['Threaded probe', thermo + 'threaded-probes/'], 'Specify the mating thread standard and size, sealing face and tip depth from the installed reference.'],
+        [['Screw-in Type K probe', thermo + 'threaded-probes/#screw-in-type-k-thermocouple'], 'Specify the mating thread and seal, installed tip depth, and the temperature at the cable exit.'],
         [['Flanged probe', thermo + 'flanged/'], 'Give the flange standard, bolt pattern and sealing face. Measure the installed depth from the flange face to the probe tip.'],
         [['Surface contact probe', thermo + 'surface-mount/'], 'Show the sensing contact point, pad or lug footprint, fastening and lead exit. Specify the surface temperature at that point.'],
         [['Needle insertion probe', thermo + 'needle-probes/'], 'For a pointed Type K probe, specify the needle diameter, tip shape and usable insertion depth.'],
