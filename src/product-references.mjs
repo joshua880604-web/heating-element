@@ -247,6 +247,24 @@ const thermocoupleSelectorOemReference = [
   },
 ];
 
+const thermocoupleTransmitterMountReference = [
+  'Head-Mount vs. DIN-Rail Thermocouple Transmitters',
+  'Both WIKA T16 models use a 4–20 mA output. The standard versions use a 10–35 V DC loop supply. The listed Type K factory setting assigns 0 °C to 4 mA and 600 °C to 20 mA.',
+  {
+    anchor: 'thermocouple-transmitter-mounting-reference',
+    table: [
+      ['WIKA model', 'Mounting and dimensions', 'What to check before installation'],
+      ['T16.H', 'DIN Form B connection head with extended mounting space. Ø44 × 24.5 mm module with 33 mm between mounting-hole centers.', 'Check the head drawing for mounting-hole spacing, lid clearance and room to route the sensor leads.'],
+      ['T16.R', 'Rail mounting per IEC 60715. Module is 17.5 mm wide, 113.5 mm high and 99 mm deep.', 'Allow space on the rail and clearance for terminal wiring. Check where the thermocouple or matching extension cable terminates.'],
+    ],
+    tableNote: 'Use the actual configured input and span when setting up the receiver. At the listed factory scaling, 12 mA corresponds to 300 °C. Verify the loop voltage at the highest specified current.',
+    links: [
+      ['Check the 4–20 mA loop voltage budget', '#thermocouple-transmitter-loop-voltage'],
+      ['View WIKA data sheet TE 16.01 (pp. 5 and 11)', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-transmitters/ds_te1601_en_co.pdf'],
+    ],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -454,6 +472,7 @@ const referenceEntries = [
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
   ['thermocouple-selector-switches', thermocoupleSelectorOemReference],
+  ['thermocouple-temperature-transmitters', thermocoupleTransmitterMountReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],

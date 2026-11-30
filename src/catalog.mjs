@@ -5662,6 +5662,7 @@ export const products = [
         ['4–20 mA loop', 'State temperature values at 4 mA and 20 mA, supply voltage, receiver load and any fault indication requirement.'],
         [['Thermocouple signal conditioners', '/temperature-controls/thermocouple-signal-conditioners/'], 'If the receiver needs a specified voltage or another output range, give the receiving input and desired span, load and isolation requirements.'],
         [['Connection head and clearance', thermo + 'connection-head/'], 'Share the inside diameter, mounting-hole spacing, lid clearance, cable entry and access to the terminals.'],
+        [['Head or DIN-rail mounting', '#thermocouple-transmitter-mounting-reference'], 'Identify where the transmitter will sit. For cabinet mounting, include the available rail space, wiring clearance and cable route from the probe.'],
         [['Check millivolt simulation and compensation together', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'], 'Set the same thermocouple type and reference-junction mode on the test source and transmitter. Record the simulated temperature, indicated current and receiver value at the same point to locate any scaling mismatch.'],
       ] },
     ],
