@@ -5352,7 +5352,7 @@ export const products = [
         ['Installation detail', 'What to provide'],
         ['External band or strap', 'Shell diameter at the intended location, clear band width, clamp arrangement and clearance to nearby tubing or brackets.'],
         ['Inserted heater', 'Pocket diameter, usable depth, retention method and cable exit clearance. Use the compressor drawing for the insertion dimensions.'],
-        ['Electrical rating and cycle', 'Rated voltage and power, and when the refrigeration controls energize the heater. Include ambient and operating conditions.'],
+        [['Electrical rating and cycle', '#crankcase-heater-oem-voltage-reference'], 'Rated voltage and power, and when the refrigeration controls energize the heater. Include ambient and operating conditions.'],
         ['Wiring and replacement reference', 'Lead length and insulation, connector type, mounting photo and any readable part label.'],
         [['Locate the heated surface using the original equipment layout', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Show the compressor seating area or heater pocket, insulated leads and cable routing. Include the original electrical rating and the conditions in which the controller energizes the heater.'],
       ] },

@@ -189,6 +189,20 @@ const evaporatorDefrostOemReference = [
   },
 ];
 
+const crankcaseBeltHeaterOemReference = [
+  'OEM Catalog Comparison for 40 W Crankcase Belt Heaters',
+  'Danfoss lists both belt heaters for the HHP015, HHP019, HHP021 and HHP026 compressor models, among others. Match the original part number and check the voltage specified for the heater circuit on the equipment wiring diagram.',
+  {
+    anchor: 'crankcase-heater-oem-voltage-reference',
+    table: [
+      ['Danfoss part number', 'Rated heater voltage', 'Rated heater power'],
+      [['120Z0055', 'https://store.danfoss.com/en/p/120Z0055'], '230 V', '40 W'],
+      [['120Z0056', 'https://store.danfoss.com/en/p/120Z0056'], '400 V', '40 W'],
+    ],
+    tableNote: 'Use the original drawing or a measured sample to check the shell diameter at the heater seat, usable band width, clamp position and lead exit before specifying a replacement.',
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -392,6 +406,7 @@ const referenceEntries = [
   ['screw-plug-immersion', pipeThreadPitchReference],
   ['flanged-immersion', flangedHeaterFitExample],
   ['evaporator-defrost-heaters', evaporatorDefrostOemReference],
+  ['crankcase-heaters', crankcaseBeltHeaterOemReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],
