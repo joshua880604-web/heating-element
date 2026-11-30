@@ -174,7 +174,7 @@ export const glossary = [
   {
     id: 'ceramic-thermocouple-protection-tube', name: 'Ceramic Thermocouple Protection Tube',
     definition: 'A ceramic tube that shields a thermocouple sensing element during furnace or kiln service. Its material, bore, wall thickness and supports depend on the installed geometry, atmosphere and thermal cycle.',
-    related: ['Ceramic Thermocouple Protection Tubes', '/temperature-sensors/accessories/ceramic-protection-tubes/'],
+    related: ['Compare Ceramic Protection Tube Materials', '/temperature-sensors/accessories/ceramic-protection-tubes/#alumina-vs-silicon-carbide'],
   },
   {
     id: 'cf-thermocouple-feedthrough', name: 'CF Thermocouple Feedthrough',
@@ -774,7 +774,7 @@ export const glossary = [
   {
     id: 'multipoint-thermocouple', name: 'Multipoint Thermocouple',
     definition: 'A thermocouple assembly with sensing junctions at several defined locations and a common mounting interface. Each junction position is mapped to its readout channel.',
-    related: ['Multipoint Thermocouples', '/thermocouples/multipoint/'],
+    related: ['Compare Multipoint Thermocouple Layouts', '/thermocouples/multipoint/#multipoint-thermocouple-layout'],
   },
   {
     id: 'natural-convection-heater', name: 'Natural Convection Heater',
@@ -1119,7 +1119,7 @@ export const glossary = [
   {
     id: 'surface-mount-thermocouple', name: 'Surface-Mount Thermocouple',
     definition: 'A contact temperature sensor fixed against an equipment surface at the measurement point. The mounting interface, surface shape and contact conditions affect the reading.',
-    related: ['Surface-Mount Thermocouples', '/thermocouples/surface-mount/'],
+    related: ['Check Surface-Mount Thermocouple Contact', '/thermocouples/surface-mount/#surface-contact-and-service'],
   },
   {
     id: 'tankless-water-heater-element', name: 'Tankless Water Heater Element',

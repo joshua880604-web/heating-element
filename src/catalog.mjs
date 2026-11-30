@@ -2143,6 +2143,20 @@ export const products = [
     intro: 'A surface-mount thermocouple measures temperature at the point where its sensing pad or lug contacts the equipment. Mark that point on the drawing and give the available mounting area, surface shape and lead direction.',
     options: ['Ring lug or contact pad geometry by drawing', 'Screw, clamp or other specified retention method', 'Sensor type, junction and lead insulation by application'],
     specs: ['Measurement point, mating surface material and flat or curved profile', 'Ring or pad dimensions, mounting hole and available clearance', 'Surface temperature range, exposure and adjacent heat sources or airflow', 'Thermocouple type, lead exit direction, length and termination'],
+    comparison: [
+      'Check Surface Contact and Replacement Access',
+      'Mark the actual sensing point on the equipment drawing, especially when the fastener or clamp sits beside it. For a replacement, show which parts stay on the equipment and how the sensing element seats against the surface or mounting block.',
+      { anchor: 'surface-contact-and-service', table: [
+        ['Installation check', 'What to verify'],
+        ['Flat pad on a curved pipe', 'Check that the contact face matches the pipe profile. A flat pad can rock or leave an air gap on a curved wall. Give the pipe outside diameter and the required position around the pipe.'],
+        ['Contact after refitting', 'Show the retaining hardware, the pad or shoe footprint, and the direction of contact force. If the sensor slides into an existing block, give the seat dimensions, stop position and access to remove it.'],
+        ['Airflow, radiation and insulation', 'Compare readings at the same surface location with the same contact and insulation in place. Document cooling airflow or nearby radiant heat since both can change the installed reading.'],
+        ['Pipe wall or fluid temperature', 'A clamp or contact shoe senses the pipe wall. If the control point is in the flowing liquid or gas, specify that location and check whether an insertion assembly is required.'],
+      ], links: [
+        ['Specify a Pt100 or Pt1000 surface-mount RTD', rtd + 'surface-mount/#surface-rtd-mounting'],
+        ['Check probe insertion when measuring the fluid', '/guides/thermowell-selection-guide/#thermowell-insertion'],
+      ] },
+    ],
     selection: [
       'Specify the Surface Contact and Mount',
       'Show the relationship between the sensing point, mounting hardware and lead exit. Stable contact at the intended point is important for repeatable readings.',
@@ -2694,6 +2708,7 @@ export const products = [
         [['Tube projection into the chamber', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'], 'For example, if the distance from the mounting face to the outer tube tip is 250 mm and the refractory hot face is 170 mm from that reference, the tube projects 80 mm into the chamber. Mark the support position and clearance to the load.'],
         ['Sensing junction inside the tube', 'In the same example, a sensing junction 15 mm back from the outer tube tip sits 65 mm beyond the hot face. Give the intended sensing position and verify the actual junction location on the assembly drawing.'],
         [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/'], 'Give the furnace atmosphere, supported length, orientation and exposure to thermal shock or impact. The photos below show examples of ceramic-tube construction.'],
+        [['Alumina and silicon carbide tube selection', accessories + 'ceramic-protection-tubes/#alumina-vs-silicon-carbide'], 'Confirm which material forms the inner barrier or outer shield. Check the exact grade, sensor clearance and support for the furnace cycle.'],
         [['Complete ceramic-sheathed assembly', thermo + 'high-temperature/ceramic-sheathed/'], 'Give the ceramic tube and support drawing, sensing element, junction position and cold-end connection.'],
         [['Silicon carbide protection tube', accessories + 'ceramic-protection-tubes/silicon-carbide/'], 'Give the material grade, furnace conditions, tube drawing and sensor assembly requirements.'],
         [['Kiln thermocouple assembly', thermo + 'high-temperature/kiln/'], 'Show the hot face of the kiln wall, probe projection into the chamber, controller input and firing cycle.'],
@@ -2998,7 +3013,7 @@ export const products = [
         ['Installed conditions', 'Give normal and peak temperatures at the contact point and lead transition. Describe any airflow or radiant heat and the response time required at the installed point.'],
         [['Pt100 or Pt1000 wiring', '/guides/pt100-wiring-diagram/'], 'Confirm the instrument model and input curve, supported wire count, tolerance requirement, lead length and connector pinout.'],
         [['Measure at the contact surface used by the controller', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Show pad location and how the mounting force or adhesive is applied. Give the local finish, pipe curvature or panel thickness and any insulation covering the pad during operation.'],
-      ] },
+      ], links: [['Check surface contact, insulation and replacement access', thermo + 'surface-mount/#surface-contact-and-service']] },
     ],
     use: 'Common applications include monitoring tooling, heated plates, enclosure walls and the outside of accessible pipes. For fluid or core temperature, define the measurement point within the process when selecting the probe.',
     questions: [
@@ -3448,6 +3463,16 @@ export const products = [
     intro: 'A ceramic thermocouple protection tube surrounds a sensing element in a furnace or kiln. For a tube inquiry, send the tube and installed assembly drawings so the ceramic grade, wall dimensions, unsupported length and fit around the sensor can be reviewed together.',
     options: ['Ceramic grade reviewed against the furnace atmosphere and thermal cycle', 'Outer diameter, bore and closed-tip geometry by drawing', 'Mounting and support matched to the probe assembly'],
     specs: ['Required ceramic grade if specified, outside and inside diameters, wall thickness and tip form', 'Overall and usable bore lengths, insertion depth and probe clearance at the closed end', 'Furnace gas, deposits, continuous and peak temperatures, and heat-up and cool-down cycles', 'Orientation, support and mounting positions, unsupported span and possible impact'],
+    comparison: [
+      'Compare Alumina and Silicon Carbide Protection Tubes',
+      'Identify what each tube does in the assembly. The inner tube may provide an insulating barrier around the sensing element. A separate outer tube may face the furnace gas or deposits. The material grade and operating cycle determine which construction can be used.',
+      { anchor: 'alumina-vs-silicon-carbide', table: [
+        ['Tube or assembly', 'What to verify before replacing it'],
+        ['Alumina (Al₂O₃)', 'Confirm the specified purity and grade, especially where the tube surrounds a platinum-based sensing element. Check the required electrical insulation, usable bore, furnace chemistry and heat-up or cool-down conditions.'],
+        [['Silicon carbide (SiC)', accessories + 'ceramic-protection-tubes/silicon-carbide/'], 'Confirm the exact grade and how the tube is bonded or densified. Check compatibility with the atmosphere and deposits. If the assembly needs an atmosphere barrier, verify the grade’s gas permeability and the closure details.'],
+        ['Inner tube and outer shield', 'Dimension each tube separately. Show both wall thicknesses, clearance between the tubes, the support and the junction position. Review the installed response if the tube stack changes.'],
+      ], links: [['Check furnace wall projection and sensing position', thermo + 'high-temperature/#furnace-thermocouple-installation']] },
+    ],
     selection: [
       'Match Ceramic Tube Fit, Support and Furnace Exposure',
       'Provide a section drawing through the furnace wall and the protection tube. Mark the sensor tip position, insertion datum and exposed tube length.',
@@ -3467,6 +3492,7 @@ export const products = [
     use: 'Typical inquiries include furnace and kiln assemblies or replacement ceramic tubes for protected Type S, R and B thermocouples.',
     questions: [
       ['How do I specify a replacement ceramic thermocouple tube?', 'Send the original drawing or dimensions, including outside and inside diameters, overall length, usable bore depth and tip shape. Include the probe fit, mounting and furnace conditions.'],
+      ['Can I replace alumina with silicon carbide if the tube dimensions match?', 'Compare the specific grades, furnace atmosphere, heating and cooling cycle, and mechanical support before approving the change. Check whether the tube provides electrical insulation or gas isolation for the sensor. Review the sensing point and response for the new assembly.'],
       ['How does thermal cycling affect protection tube selection?', 'Temperature gradients across a ceramic tube can create thermal stress. Include heating and cooling rates, insertion conditions, exposure cycle and installed supports when requesting a material and geometry review.'],
     ],
     related: ['high-temperature', 'kiln-thermocouples', 'type-s', 'type-r', 'type-b', 'sensor-accessories'],
@@ -6020,27 +6046,31 @@ export const products = [
     intro: 'A multipoint thermocouple assembly measures temperature at several defined locations through a common mount. It can use staggered probes or a specified common-sheath layout. Show each junction position and its instrument channel on the drawing.',
     options: ['Sensing point count and spacing by vessel or equipment drawing', 'Probe construction and support layout reviewed for the process and available clearance', 'Mount, terminal head and channel identification by wiring plan'],
     specs: ['Number of junctions, thermocouple type, sensing tip positions and input channel map', 'Process medium, operating temperature and pressure, flow or movement and sheath requirements', 'Mounting connection, insertion envelope, internal supports and removal clearance', 'Junction style, terminal head, extension leads and channel identification'],
+    comparison: [
+      'Choose a Multipoint Thermocouple Layout',
+      'Start with the positions that need separate readings. Mark each junction from one installed reference face and check the available space to install, support and withdraw the chosen assembly.',
+      { anchor: 'multipoint-thermocouple-layout', drawing: {
+        src: '/assets/multipoint-thermocouple-layouts.png', width: 1440, height: 744,
+        alt: 'Two multipoint thermocouple layouts with three separate sensing junctions at 150, 300 and 450 mm from a common mounting face',
+        caption: 'Both sample layouts place three junctions at the same axial positions. The upper layout uses three separate stems. The lower layout places the junctions in one sheath. The dimensions illustrate a channel schedule for an RFQ.',
+      }, table: [
+        ['Layout', 'What to show on the drawing'],
+        ['Separate staggered stems', 'Draw the position, reach and support for each stem. Give the space needed to pass the bundle through the opening and identify which parts can be replaced individually.'],
+        ['Multiple points in one sheath', 'Show the axial location of each junction, the sheath profile and any required electrical isolation between channels. Give the insertion and withdrawal envelope for the full assembly.'],
+        [['Dual element at one point', thermo + 'dual-element/'], 'For two signals from the same measuring location, mark the common sensing zone and tag both outputs. Use separate positions when the goal is to measure a temperature profile.'],
+      ] },
+    ],
     selection: [
       'Map Every Junction to a Location and Channel',
       'Reference each sensing point to the same mounting face. Number the points on the process drawing and use those numbers in the wiring schedule.',
-      { table: [
+      { anchor: 'multipoint-channel-schedule', table: [
         ['Selection detail', 'What to provide'],
         [['Temperature profile', '/glossary/#multipoint-thermocouple'], 'Mark the number, position and target response of the sensing points and give the range expected at each one.'],
         [['Sensing construction', thermo + 'mineral-insulated/'], 'Identify the preferred probe layout, sheath material and junction arrangement. Give the environment and mechanical loads at the sensing points.'],
         [['Mount and clearance', thermo + 'flanged/'], 'Provide the nozzle or flange drawing, insertion envelope and support positions. Indicate the space needed to install and remove the assembly.'],
         [['Channel wiring', '/guides/thermocouple-wire-color-code/'], 'Give the type and polarity of each input, channel tags, termination style and the extension cable arrangement.'],
         [['Map the junctions and channels to a single reference', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Dimension each junction from the same mounting face and state whether spacing is measured along the sheath or axially. Label terminal pairs by the intended channel order.'],
-      ], diagram: [
-        'Example with three junctions. A, B and C sit at increasing depths from the mounting face and connect to the matching readout channels.',
-        [
-          'Mounting face      Process side',
-          '    │',
-          '    ├──────● A',
-          '    ├───────────● B',
-          '    ├──────────────────● C',
-          '    │',
-        ],
-      ] },
+      ], tableNote: 'Example channel schedule measured from the face in the drawing above. CH1 is 150 mm, CH2 is 300 mm and CH3 is 450 mm. Keep each channel tag consistent on the assembly drawing, terminals and readout.' },
     ],
     use: 'Typical applications include temperature profiling across zones or depths in tanks, process vessels and industrial equipment.',
     questions: [
@@ -10493,7 +10523,9 @@ export const guides = [
         ],
         tableNote: 'These are reference function intervals. Use the specified working limits of the complete probe, cable and instrument when selecting an assembly.',
       }],
-      ['Define the complete assembly', 'The alloy type is only one input. Sheath, insulation, junction, connector and extension wire can impose their own limits. Include expected peak temperature, probe depth, vibration and the mounting interface in a request.'],
+      ['Define the complete assembly', 'The alloy type is only one input. Sheath, insulation, junction, connector and extension wire can impose their own limits. Include expected peak temperature, probe depth, vibration and the mounting interface in a request.', {
+        links: [['Compare alumina and silicon carbide protection tubes', accessories + 'ceramic-protection-tubes/#alumina-vs-silicon-carbide']],
+      }],
       ['Compare fixed threads, compression fittings and flanges', 'Choose the mount by the mating port, how the assembly seals and whether the sensing depth needs to be set during installation. For a replacement, use the same installed reference face on both drawings.', {
         anchor: 'compare-thermocouple-mounts',
         table: [
@@ -10511,6 +10543,8 @@ export const guides = [
       ['Match the mounting to the sensing point', 'For a threaded port, specify the thread and measure the desired insertion from the installed reference face. For spring-loaded contact, describe the mating feature and installed travel. A drawing that identifies the sensing point helps connect these dimensions to the probe design.', {
         links: [
           ['Type K probe drawing checklist', thermo + 'type-k/#type-k-probe-drawing'],
+          ['Check the sensing point and contact on a surface-mount probe', thermo + 'surface-mount/#surface-contact-and-service'],
+          ['Compare multipoint layouts and mark each sensing depth', thermo + 'multipoint/#multipoint-thermocouple-layout'],
           ['Specify an Inconel-sheathed probe by alloy and atmosphere', thermo + 'mineral-insulated/inconel/#inconel-probe-sheath-selection'],
           ['Bayonet adapter fit for spring-loaded probes', accessories + 'bayonet-adapters/'],
           ['Kiln thermocouples and wall mounting', thermo + 'high-temperature/kiln/'],
