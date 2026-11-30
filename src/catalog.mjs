@@ -5660,7 +5660,7 @@ export const products = [
         [['Type K or other thermocouple input', thermo + 'type-k/'], 'Confirm the sensor type, cable polarity and junction grounding. Specify operating temperatures at both the sensing junction and the transmitter terminals.'],
         [['Cold-junction compensation', '/glossary/#cold-junction-compensation'], 'Show where the thermocouple or matching extension wires terminate. Include expected ambient temperatures at the module.'],
         ['4–20 mA loop', 'State temperature values at 4 mA and 20 mA, supply voltage, receiver load and any fault indication requirement.'],
-        [['Thermocouple signal conditioners', '/temperature-controls/thermocouple-signal-conditioners/'], 'If the receiver needs a specified voltage or another output range, give the receiving input and desired span, load and isolation requirements.'],
+        [['Thermocouple signal conditioners', '/temperature-controls/thermocouple-signal-conditioners/#thermocouple-conditioner-model-comparison'], 'If the receiver needs a specified voltage or another output range, give the receiving input and desired span, load and isolation requirements.'],
         [['Connection head and clearance', thermo + 'connection-head/'], 'Share the inside diameter, mounting-hole spacing, lid clearance, cable entry and access to the terminals.'],
         [['Head or DIN-rail mounting', '#thermocouple-transmitter-mounting-reference'], 'Identify where the transmitter will sit. For cabinet mounting, include the available rail space, wiring clearance and cable route from the probe.'],
         [['Check millivolt simulation and compensation together', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'], 'Set the same thermocouple type and reference-junction mode on the test source and transmitter. Record the simulated temperature, indicated current and receiver value at the same point to locate any scaling mismatch.'],
@@ -9914,6 +9914,7 @@ export const products = [
       { anchor: 'thermocouple-signal-conditioner-input-and-output', table: [
         ['Circuit detail', 'What to verify'],
         [['Thermocouple type and reference junction', '/glossary/#cold-junction-compensation'], 'Specify the sensor type, operating span and compensation requirement. Locate the thermocouple cable transitions and compare their conditions with the instrument limits.'],
+        [['Signal arriving at the module', '#thermocouple-conditioner-model-comparison'], 'Identify whether the cable comes from the thermocouple itself or carries a voltage or current signal from a transmitter. Include the range at the upstream device if one is fitted.'],
         [['Output range and load', '/temperature-controls/thermocouple-transmitters/'], 'Identify the receiving input and requested voltage or current span. A request for 0–10 V needs the receiving input impedance. A 4–20 mA request needs the loop supply and total load.'],
         ['Isolation and power', 'Mark grounds, shields, power and common connections. Specify which circuit boundaries require isolation and any acceptance requirements.'],
         [['Response and faults', '/guides/how-to-test-a-thermocouple/'], 'Give the time response and filtering needed for the process. Specify the required output on sensor break or out-of-range readings and how the receiving equipment handles that state.'],

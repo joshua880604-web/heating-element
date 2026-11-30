@@ -265,6 +265,25 @@ const thermocoupleTransmitterMountReference = [
   },
 ];
 
+const thermocoupleConditionerInputReference = [
+  'Thermocouple Signal Conditioner Examples for 0–10 V and 4–20 mA',
+  'Both PR electronics modules use a separate 16.8–31.2 V DC supply. For 0–10 V output, the manuals specify a receiving input impedance above 10 kΩ. For 4–20 mA output, the total load can be up to 600 Ω.',
+  {
+    anchor: 'thermocouple-conditioner-model-comparison',
+    table: [
+      ['PR electronics model', 'Signal at the input', 'What to set up'],
+      ['3114 universal converter', 'Accepts a direct thermocouple input, including Types K, J and T, with internal cold-junction compensation.', 'Select the thermocouple type and assign a temperature to each output endpoint. Verify the PLC response to an open sensor.'],
+      ['3104 isolated converter', 'Accepts standard analog signals such as 4–20 mA from an existing temperature transmitter or 0–10 V from another instrument.', 'Select the incoming and outgoing spans with the DIP switches. Match the PLC channel to the selected output.'],
+    ],
+    tableNote: 'With a 3104 set to convert 4–20 mA to 0–10 V, check for 0 V at 4 mA, 5 V at 12 mA and 10 V at 20 mA. Set the PLC analog channel to the selected output range and verify its temperature scaling.',
+    links: [
+      ['Check the voltage budget for a loop-powered transmitter', '/temperature-controls/thermocouple-transmitters/#thermocouple-transmitter-loop-voltage'],
+      ['View the PR 3114 manual', 'https://www.prelectronics.com/filearkiv/pdf-ftp/3100_series/3114/manual/3114v106_en.pdf'],
+      ['View the PR 3104 manual', 'https://www.prelectronics.com/filearkiv/pdf-ftp/3100_series/3104/manual/3104v112_en.pdf'],
+    ],
+  },
+];
+
 const rtdLoopTestReference = [
   'Five-Point Check for a 0–200 °C RTD Transmitter Span',
   'This commissioning example uses nominal IEC platinum RTD resistance and a transmitter configured for linear 4–20 mA output over 0–200 °C. Select the configured sensor curve and wire mode before simulating the input. Use the instrument specification to set acceptable deviations at each point.',
@@ -473,6 +492,7 @@ const referenceEntries = [
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
   ['thermocouple-selector-switches', thermocoupleSelectorOemReference],
   ['thermocouple-temperature-transmitters', thermocoupleTransmitterMountReference],
+  ['thermocouple-signal-conditioners', thermocoupleConditionerInputReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],
