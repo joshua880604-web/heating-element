@@ -361,6 +361,27 @@ const rtdTransmitterModelReference = [
   },
 ];
 
+const dinRailTransmitterReference = [
+  'DIN Rail Temperature Transmitter Examples by Width and Channel Count',
+  'Start with the number of independent analog values the PLC needs. Then check the rail profile, module depth and terminal clearance for the selected transmitter.',
+  {
+    anchor: 'din-rail-transmitter-width-and-channels',
+    table: [
+      ['Model', 'Cabinet fit', 'Sensor inputs and current output'],
+      ['PR electronics 3331', '6.1 mm wide and 115 mm deep. The manual specifies a 35 × 15 mm DIN rail per EN 60715.', 'One Pt100 or one type J or K thermocouple input. One isolated 4–20 mA output powered by the loop.'],
+      ['WIKA T38.R', '17.6 mm wide and 99 mm deep. Clips onto a 35 mm DIN rail per EN 60715.', 'Supports dual-sensor configurations, such as two 3-wire RTDs. Its single 4–20 mA output carries the configured process value. A compatible HART host can read the second sensor in digital mode.'],
+    ],
+    tableNote: 'For eight independently scaled 4–20 mA readings at the PLC, plan eight analog loops. Eight 3331 housings total 48.8 mm of rail width. Eight T38.R housings total 140.8 mm. Add end stops and any required spacing, and check terminal access and cable bend clearance on the cabinet drawing.',
+    links: [
+      ['Compare RTD transmitter inputs and loop load', '/temperature-controls/rtd-transmitters/#rtd-transmitter-wiring-and-loop-load'],
+      ['Review head-mount and rail-mount thermocouple examples', '/temperature-controls/thermocouple-transmitters/#thermocouple-transmitter-mounting-reference'],
+      ['View the PR electronics 3331 manual', 'https://www.prelectronics.com/filearkiv/pdf-ftp/3300_series/3331/manual/3331v107_en.pdf'],
+      ['View WIKA T38 data sheet TE 38.01', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-transmitters/ds_te3801_en_co.pdf'],
+      ['View the WIKA T38 installation instructions', 'https://www.wika.com/media/Operating-instructions/Operating-instructions/Temperature/Temperature-transmitters/oi_t38_en_de.pdf'],
+    ],
+  },
+];
+
 const rtdCalibratorExcitationReference = [
   'Pt100 and Pt1000 Calibrator Examples by Wiring and Excitation Current',
   'Select the same RTD curve as the receiving instrument. Check the excitation current supplied by that instrument at each resistance you plan to simulate. For a pulsed input, include the pulse width and any separate sensor diagnostic pulses.',
@@ -596,6 +617,7 @@ const referenceEntries = [
   ['temperature-calibration-baths', calibrationBathReference],
   ['rtd-temperature-transmitters', rtdTransmitterModelReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
+  ['din-rail-temperature-transmitters', dinRailTransmitterReference],
   ['rtd-calibrators', rtdCalibratorExcitationReference],
   ['rtd-calibrators', rtdLoopTestReference],
   ['thermocouple-extension-wire', wireBenchReference],
