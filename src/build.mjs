@@ -844,7 +844,7 @@ const guideCalculators = {
   'heater-amps': {
     title: 'Calculate Heater Line Current',
     instructions: 'Enter the rated RMS supply voltage and total watts or kilowatts energized together. For three-phase heating, enter the voltage between two lines. The calculation assumes a resistive load and balanced phases.',
-    quoteHint: 'Add the circuit or wiring drawing, watts per stage, mounting dimensions and operating conditions before sending your inquiry.',
+    quoteHint: 'Add the wiring drawing, watts per stage, mounting dimensions and operating conditions. If supply wiring is part of the inquiry, include the cable run, installation method and temperature at the terminals.',
     fields: `
       <label>AC supply<select name="phase"><option value="three">Balanced three-phase</option><option value="single">Single-phase</option></select></label>
       <label><span data-voltage-label>Line-to-line supply voltage (V RMS)</span><input name="voltage" type="number" inputmode="decimal" min="0" step="any" required></label>
@@ -948,6 +948,17 @@ const calculatorPages = [
         ],
       }],
       ['Match the Calculation to the Heater Wiring', 'Use the nameplate power of the stages energized together. For a balanced three-phase bank, the result is the current in each supply line. Use the wiring drawing and the rated voltage and power of each individual element to check branch current and resistance. Review the actual equipment ratings and installation requirements for circuit design.'],
+      ['How Many Amps Does a 12 kW, 380 V Three-Phase Heater Draw?', 'A balanced 12 kW resistive heater on a 380 V line-to-line supply draws about 18.23 A in each supply line at full power (12,000 ÷ (√3 × 380)). A heater rated 12 kW at 220 V single-phase draws about 54.55 A at its rated supply. Confirm the nameplate voltage, phase and which stages can run together before sizing the supply wiring.', {
+        anchor: 'heater-current-12kw-380v',
+        table: [
+          ['Supply wiring check', 'Information to confirm'],
+          ['Cable and terminals', 'Identify the conductor material, insulation rating and permitted temperature and conductor size at each termination. Verify the installed current-carrying capacity for the continuous or intermittent duty.'],
+          ['Routing and temperature', 'State how the cable is installed, such as in conduit or on a tray. Include the ambient temperature along the route and the number of loaded conductors grouped together. Apply the relevant correction factors.'],
+          ['Voltage drop', 'Give the one-way cable run and the allowable voltage drop at the heater terminals. Evaluate the drop under the specified load and cable conditions.'],
+          ['Circuit protection', 'Coordinate the protective device with the equipment ratings, wiring capacity and applicable electrical code. Use the heater wiring diagram and the installation conditions for the final selection.'],
+        ],
+        links: [['Calculate current for your heater supply', '#heater-amps-calculator']],
+      }],
     ],
   },
 ];

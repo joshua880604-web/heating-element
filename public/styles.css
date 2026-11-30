@@ -1025,10 +1025,17 @@ svg.photo-filters {
   border-top: 1px solid var(--line);
 }
 @media (max-width: 600px) {
-  :is(#compare-thermocouple-mounts, #thermowell-construction, #thermowell-insertion, #sensor-rfq-checklist, #thermocouple-reading-jumping, #thermocouple-reading-too-low) .reference-table :is(th, td) {
+  :is(
+    #compare-thermocouple-mounts, #thermowell-construction, #thermowell-insertion,
+    #sensor-rfq-checklist, #thermocouple-reading-jumping, #thermocouple-reading-too-low,
+    #heater-current-12kw-380v
+  ) .reference-table :is(th, td) {
     overflow-wrap: normal;
   }
-  :is(#compare-thermocouple-mounts, #thermowell-insertion, #sensor-rfq-checklist, #thermocouple-reading-jumping, #thermocouple-reading-too-low) .reference-table thead th:first-child {
+  :is(
+    #compare-thermocouple-mounts, #thermowell-insertion, #sensor-rfq-checklist,
+    #thermocouple-reading-jumping, #thermocouple-reading-too-low, #heater-current-12kw-380v
+  ) .reference-table thead th:first-child {
     width: 34%;
   }
   #thermowell-insertion .reference-table td:last-child {
