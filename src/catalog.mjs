@@ -4253,13 +4253,21 @@ export const products = [
       'Estimate power delivered to the fluid by multiplying mass flow in kg/s by specific heat in kJ/(kg·°C) and the required temperature rise. Use fluid properties for the operating conditions and account for system losses when reviewing electrical power.',
       {
         anchor: 'circulation-heater-flow-and-power',
+        drawing: {
+          src: '/assets/heatthermo-circulation-heater-flow-and-power.webp', width: 2304, height: 1776,
+          alt: 'Steady-flow water heater diagram comparing 12 and 6 litres per minute at the same delivered power and showing the reduced power needed to keep the outlet temperature fixed',
+          caption: 'At a 20 °C inlet and about 20.9 kW delivered to the water, the ideal steady outlet is 45 °C at 12 L/min and about 70 °C at 6 L/min. At 6 L/min, holding the same 45 °C target instead requires about 10.5 kW delivered to the water. These estimates use constant water properties and exclude heat losses.',
+        },
         table: [
           ['Flow-through check', 'Worked water example and selection detail'],
           ['Convert volume flow to mass flow', 'Using an approximate density of 1 kg/L, 12 L/min of water is 0.20 kg/s. Use the density at the stated inlet conditions for the actual fluid.'],
           ['Calculate power for the target rise', 'At 0.20 kg/s with a specific heat of 4.186 kJ/(kg·°C), a 25 °C rise requires about 20.9 kW delivered to the water before losses.'],
           ['Review the low-flow case', 'At half the flow and the same delivered power, the ideal temperature rise doubles to 50 °C. Use the specified minimum flow, outlet limit and approved protective controls for the actual equipment.'],
+          ['Check required power at the same outlet target', 'At 6 L/min, about 10.5 kW delivered to the water gives the original 25 °C rise. Specify the design minimum flow, staging or modulation requirements and independent flow and temperature protections for the actual equipment.'],
           [['Check sheath temperature and pressure drop', '/guides/heating-element-watt-density/#sheath-temperature-in-service'], 'Review heat transfer at the lowest flow and the highest expected viscosity or fouling. Specify the allowable pressure drop at the stated flow separately from the chamber design pressure.'],
         ],
+        tableNote: 'The drawing is a bulk-water energy balance at steady state. Check heat transfer at the element, allowable pressure drop and the manufacturer’s protective requirements separately.',
+        links: [['Check water density and heat capacity in the NIST Chemistry WebBook', 'https://webbook.nist.gov/cgi/fluid.cgi?TLow=20&THigh=70&TInc=5&Digits=5&ID=C7732185&Action=Data&Wide=on&Type=IsoBar&P=0.101325&TUnit=C&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF']],
       },
     ],
     selection: [
@@ -4360,7 +4368,7 @@ export const products = [
         table: [
           ['Heater construction', 'Application to evaluate', 'Installation check'],
           [['Silicone rubber pad', flexible + 'silicone-rubber/#silicone-rubber-heater-mounting'], 'Contact heating on a machine housing, tool surface or fixed contour.', 'Check the surface finish, contour and retention method. Verify that the pad maintains contact through the temperature cycle.'],
-          [['Polyimide film heater', flexible + 'polyimide/'], 'An instrument or compact assembly with limited space for the heating layer.', 'Give the maximum assembled thickness and clearance for the reinforced lead tab. Mark cutouts and unheated margins on the drawing.'],
+          [['Polyimide film heater', flexible + 'polyimide/#polyimide-heater-replacement-fit'], 'An instrument or compact assembly with limited space for the heating layer.', 'Give the maximum assembled thickness and clearance for the reinforced lead tab. Mark cutouts and unheated margins on the drawing.'],
           [['Aluminum foil heater', flexible + 'aluminum-foil/#foil-heater-footprint-and-mounting'], 'Broad surface warming, condensation control or defrost on a panel.', 'Check contact with the panel and verify electrical insulation and moisture exposure at the edges and lead exit.'],
         ],
       },
@@ -4504,7 +4512,7 @@ export const products = [
     image: 'polyimide-heaters',
     imageAlt: 'Illustration of an amber polyimide film heater with a visible etched foil pattern and two leads',
     title: 'Custom Polyimide Film Heaters for Compact Assemblies',
-    description: 'Specify a thin polyimide film heater by outline, etched foil pattern, mounting thickness, adhesive or retention, lead exit, voltage and wattage.',
+    description: 'Specify or replace a thin polyimide film heater. Check the outline, active foil pattern, mounting thickness, lead exit, voltage and wattage.',
     text: 'Low-profile polyimide film heaters patterned for confined spaces and defined heating zones.',
     intro: 'A polyimide film heater can fit a compact assembly with limited space for a heating layer. The film can carry an etched resistive foil pattern shaped to the required heating area. Send the available thickness, drawing of the contact surface, and position of the leads and cutouts.',
     options: ['Etched foil pattern and active area by drawing', 'Custom outline, holes and unheated keep-out areas', 'Lead tab, mounting and electrical connections specified for the assembly'],
@@ -4512,9 +4520,14 @@ export const products = [
     selection: [
       'Specify the Polyimide Film Heater and Active Pattern',
       'Provide the heater outline and mating surface in the same drawing. Mark the active area, cutouts, unheated margins and the location where the leads leave the film.',
-      { table: [
+      { anchor: 'polyimide-heater-replacement-fit', drawing: {
+        src: '/assets/heatthermo-polyimide-heater-replacement-fit.webp', width: 2304, height: 1776,
+        alt: 'Dimensioned two by four inch polyimide film heater outline with equivalent resistance checks for separate 120 and 240 volt 40 watt catalog heaters',
+        caption: 'Tempco lists a 2 × 4 in outline and 40 W for both catalog examples. SHK00004 is rated 120 V and SHK00024 is rated 240 V. Their nominal resistance calculated from rated voltage and power is 360 Ω and 1,440 Ω respectively. Confirm the label and supply, then check the installed fit against the drawing.',
+      }, table: [
         ['Design detail', 'What to send'],
         ['Film envelope', 'Outline dimensions and tolerances, maximum installed thickness, hole and slot dimensions, and clearances at nearby components.'],
+        [['Verify a replacement by rating and outline', '#polyimide-heater-catalog-same-size-ratings'], 'Record the voltage, wattage and part number from the original label, along with the film outline and lead exit. Identical outline dimensions and wattage can be listed for different supply voltages. Use the rated voltage and wattage to estimate nominal resistance. Compare cold resistance using the part supplier’s specified tolerance and test conditions.'],
         [['Foil pattern and electrical load', '/guides/heating-element-watt-density/'], 'Voltage, wattage and duty cycle. Mark separate heat zones and any areas that need to remain unheated.'],
         [['Bond and contour', contactHeaterMounting], 'Mating surface material and finish, installed bend radius, attachment method and thermal cycling. Describe any motion during use.'],
         ['Lead tab and sensing', 'Show the lead tab position, thickness clearance, lead length and bend space. Locate any specified temperature sensor on the assembly drawing.'],
@@ -4527,6 +4540,7 @@ export const products = [
       ['How should a polyimide film heater be mounted to a heated plate?', 'Specify the plate material and finish, heater outline and approved bonding or retention method. Keep the active area in uniform contact with the plate and provide enough clearance for the lead tab and strain relief. Show any edges or openings that interrupt contact.'],
       ['Can a polyimide film heater fit a curved surface?', 'Send the installed curvature and the assembly method. Distinguish a fixed contour from repeated movement during service, and identify the lead tab position relative to the bend.'],
       ['What should a drawing show around holes and cutouts?', 'Dimension the openings, required edge clearance and areas where heat is needed. Include the mounting orientation and lead tab location so the circuit can be laid out within the usable film.'],
+      ['Can I replace a polyimide film heater with one of the same size and wattage?', 'Match the supply voltage, wattage, lead position, cutouts and attachment shown in the equipment records. For example, the Tempco 2 × 4 in, 40 W outline is listed in distinct 120 V and 240 V versions with different rated resistance.'],
     ],
     related: ['flexible-heaters', 'silicone-rubber-heaters', 'strip-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
@@ -5840,25 +5854,31 @@ export const products = [
           ['Installation', 'Configuration to review', 'Acceptance check'],
           ['Moving equipment or a point with limited cable access', 'Wireless transmitter with a compatible receiver or gateway.', 'Check the required reporting interval, missed updates and time stamps during a trial with covers and machinery in normal positions.'],
           ['Fixed measurement point with a current input at the PLC', ['Wired 4–20 mA thermocouple transmitter', '/temperature-controls/thermocouple-transmitters/#thermocouple-transmitter-loop-voltage'], 'Check the loop voltage at maximum current and verify the receiver’s temperature scale and response to a sensor fault.'],
-          ['Temperature records from several channels', ['Thermocouple data logger or receiver with recording', '/temperature-controls/thermocouple-data-loggers/'], 'Define the time base, recording interval, handling of missing data and report format.'],
+          ['Temperature records from several channels', ['Thermocouple data logger or receiver with recording', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-recording-requirements'], 'Define the time base, recording interval, handling of missing data and report format.'],
         ],
       },
     ],
     selection: [
       'Match the Thermocouple, Wireless Link and Receiving System',
       'Send a point list and a site drawing showing where the probes, transmitters and receiver will be installed. Identify the receiving equipment or software.',
-      { table: [
+      { anchor: 'wireless-thermocouple-link-interruption', drawing: {
+        src: '/assets/heatthermo-wireless-thermocouple-link-interruption.webp', width: 2304, height: 1776,
+        alt: 'Wireless thermocouple timeline showing six expected five-minute measurement timestamps through a 30-minute link interruption and two scheduled reporting times in that window',
+        caption: 'In this test plan a continuously powered logger measures every 5 minutes and is scheduled to report every 15 minutes. A link interruption from minute 6 to minute 36 spans six expected readings per channel, at minutes 10, 15, 20, 25, 30 and 35. Compare those measurement timestamps with the data recovered at the receiver after reconnection.',
+      }, table: [
         ['Selection detail', 'Include in your inquiry'],
         [['Thermocouple and transmitter', '/guides/thermocouple-types/'], 'Give the input type, connector, measuring range, transmitter supply and conditions at the probe connection.'],
         ['Wireless layout', 'Show the installation distances, walls or metalwork, equipment movement and required reporting interval. Include any applicable radio or enclosure documentation.'],
         [['Receiving and reporting', '#wireless-thermocouple-receiver-and-reporting'], 'Specify the receiver or gateway, the intended data interface, and recording, alarm and missing-data behavior for the system.'],
         [['Test the link with the machine in service position', '/guides/temperature-sensor-calibration/#decide-which-part-of-the-measurement-chain-to-check'], 'Identify antenna and receiver positions with panels closed and moving equipment in its normal positions. Specify the expected update interval and how the receiver should report a missed or stale reading.'],
+        ['Verify records after a link interruption', 'In a controlled test with the logger left powered, record when the link becomes unavailable and when it returns. Export the records with their original measurement timestamps. Check for missing and duplicate readings per channel and record both the time of recovery and how the receiver displayed stale values.'],
       ] },
     ],
     use: 'Typical inquiries include remote monitoring of several temperature points on industrial equipment or production lines.',
     questions: [
       ['What determines wireless range in an industrial installation?', 'Range depends on the selected equipment and actual site layout, including metal obstructions and transmitter and receiver placement. Give the site drawing and intended locations for review.'],
       ['What should I specify for a replacement wireless thermocouple transmitter?', 'Send the original model, thermocouple input and existing receiver or gateway requirements. Identify how readings are reported and the applicable power and installation conditions.'],
+      ['How do I check whether a wireless thermocouple lost readings during a dropout?', 'Run a controlled link interruption and compare the per-channel measurement timestamps with the records available after reconnection. A receiver update time describes when data arrived. Use the original measurement times to check whether every expected reading was recovered.'],
     ],
     related: ['thermocouple-temperature-transmitters', 'thermocouple-data-loggers', 'thermocouples', 'thermocouple-connectors'],
     guides: ['thermocouple-types', 'thermocouple-wire-color-code'],
@@ -5876,14 +5896,19 @@ export const products = [
     selection: [
       'Specify the Channels, Recording Interval and Data Export',
       'Send a channel list and a sample of the required report or export file format. State which points must be recorded during the same test.',
-      { anchor: 'thermocouple-logger-recording-requirements', table: [
+      { anchor: 'thermocouple-logger-recording-requirements', drawing: {
+        src: '/assets/heatthermo-thermocouple-logger-sample-count.webp', width: 2304, height: 1776,
+        alt: 'Four-channel thermocouple logger record count diagram showing 5-second intervals and 23,040 temperature values over an 8-hour run',
+        caption: 'Four enabled channels sampled once every 5 seconds for 8 hours produce 5,760 values per channel and 23,040 temperature values total. This count assumes one value per channel per interval and ends before the sample at the 8-hour boundary. Include additional capacity for any extra channels and confirm how the logger counts stored readings.',
+      }, table: [
         ['Selection detail', 'Include in your inquiry'],
         [['Inputs and channels', '/guides/thermocouple-types/'], 'Give the count and thermocouple type for each point, sensor junction and connection. Identify any need for isolation between channels or from the system.'],
         [['Thermocouple selector switches', '/temperature-controls/thermocouple-selector-switches/'], 'For manual selection on a shared readout, identify the switch positions, contact materials, pole assignments and readout configuration.'],
         [['Thermocouple multiplexers', '/temperature-controls/thermocouple-multiplexers/'], 'For automatic scanning, give channel sequence, per-channel settling, full-scan time and the measurement or recording interface.'],
         [['Recording and timing', '#thermocouple-logger-catalog-comparison'], 'State the fastest required interval per channel, total run time, triggering or alarm requirements and expected time-stamp precision.'],
         ['Storage and export', 'Give the amount of history to retain, required file format or communication interface and whether the unit will record with a computer connected.'],
-        [['Wireless data delivery', '/temperature-controls/wireless-thermocouples/#wireless-thermocouple-receiver-and-reporting'], 'Give the maximum delay allowed before each new reading reaches the receiver and the records that must be recovered after a link interruption.'],
+        ['Estimate the required reading capacity', 'Multiply enabled channels by the run duration in seconds divided by the per-channel interval in seconds. For a run with both a start record and a record exactly at the end, allow one additional scan when the duration is an exact multiple of the interval. Compare a short trial export with the channel list, timestamps and planned record count.'],
+        [['Wireless data delivery', '/temperature-controls/wireless-thermocouples/#wireless-thermocouple-link-interruption'], 'Give the maximum delay allowed before each new reading reaches the receiver and the records that must be recovered after a link interruption.'],
         [['Set the logging interval around the shortest event', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'], 'For example, a 5-second interval yields about 12 intervals during a 1-minute hold. Check whether that sampling rate, the probe response and any channel scan delays can capture the event you need to compare.'],
       ] },
     ],
@@ -5892,6 +5917,7 @@ export const products = [
       ['How do I connect a thermocouple to a data logger?', 'Use a channel that supports the thermocouple type and cold-junction compensation. Match the connector, polarity and extension-wire type to the instrument drawing. Confirm the input setting and compare the logged value with a reference before recording the process.'],
       ['How do I select the channel count for a thermocouple data logger?', 'Count the inputs that must be recorded during the same test. Specify the thermocouple type at each point and any spare channels or isolation needed for the installation.'],
       ['What recording rate should I specify?', 'State how quickly the process changes and give the required interval for each channel. The time to scan all channels can differ from the time to convert one input.'],
+      ['How many temperature values will a four-channel logger store in an eight-hour test?', 'At one value per channel every 5 seconds, allow 5,760 values per channel or 23,040 values total, before extra channels or a separate end-of-run scan. Check the manufacturer’s stated memory units and the actual logging and export mode.'],
     ],
     related: ['wireless-thermocouple-systems', 'handheld-thermocouple-readers', 'thermocouple-temperature-transmitters', 'thermocouples', 'thermocouple-connectors'],
     guides: ['thermocouple-types', 'thermocouple-wire-color-code'],

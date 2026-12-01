@@ -68,6 +68,7 @@ const productCapacityCategories = new Map([
   ['flexible-heaters', 'Flexible Heaters'],
   ['aluminum-foil-heaters', 'Flexible Heaters'],
   ['silicone-rubber-heaters', 'Flexible Heaters'],
+  ['polyimide-heaters', 'Flexible Heaters'],
   ['thermocouples', 'Thermocouples & RTDs'],
   ['compression-fitting-thermocouples', 'Thermocouples & RTDs'],
   ['spring-loaded-thermocouple', 'Thermocouples & RTDs'],

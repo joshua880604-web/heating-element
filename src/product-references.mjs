@@ -354,6 +354,25 @@ const thinFilmRtd0805Reference = [
   },
 ];
 
+const polyimideHeaterCatalogReference = [
+  'Same-Size Polyimide Film Heaters With Different Voltage Ratings',
+  [
+    'Page 9-8 of the ',
+    ['Tempco flexible heater catalog', 'https://www.tempco.com/Tempco/Resources/09-Flexible-Resources/SiliRubberCatalogPages.pdf'],
+    ' lists these Kapton® film heater examples in its standard non-stock table. The resistance values below are derived from the rated voltage and watts.',
+  ],
+  {
+    anchor: 'polyimide-heater-catalog-same-size-ratings',
+    table: [
+      ['Tempco catalog part', 'Listed outline', 'Rated voltage and power', 'Nominal resistance from V²/P'],
+      ['SHK00004', '2 × 4 in', '120 V, 40 W', '360 Ω'],
+      ['SHK00024', '2 × 4 in', '240 V, 40 W', '1,440 Ω'],
+    ],
+    tableNote: 'Page 9-4 lists 0.008 in (0.20 mm) nominal thickness for the SHK heater construction. Confirm the installed thickness at the bond and lead termination from the selected part drawing. Use the nameplate and manufacturer’s resistance specification when verifying a replacement.',
+    links: [['Check heater voltage, wattage and resistance', '/guides/heating-element-resistance/']],
+  },
+];
+
 const handheldThermocoupleReaderReference = [
   'Single- and Dual-Channel Handheld Type K Thermometer Examples',
   'Testo lists a Type K instrument range of −50 to +1,000 °C for both readers. Check the probe’s temperature limits, contact geometry and connector separately before choosing the complete measurement setup.',
@@ -382,7 +401,7 @@ const wirelessThermocoupleSystemReference = [
     table: [
       ['Manufacturer model', 'Thermocouple input and receiving system', 'Recording and reporting settings'],
       ['MadgeTech RFTCTemp2000A', 'One external thermocouple input plus an internal ambient channel. The local PC setup uses a separate RFC1000 transceiver connected by USB to a Windows PC running MadgeTech 4.', 'The listed measurement interval is 1 second to 24 hours, with 16,128 stored readings per channel. Verify the update time at the PC during the site trial.'],
-      ['Testo Saveris 2-T3 (0572 2033)', 'Two external J, K or T thermocouple inputs. The logger sends readings to the Testo Cloud over Wi-Fi.', 'Measurement and communication intervals are configured separately. Testo lists 15 minutes to 24 hours for each interval on Basic and 1 minute to 24 hours on Advanced.'],
+      ['Testo Saveris 2-T3 (0572 2033)', 'Two external J, K or T thermocouple inputs. The logger sends readings to the Testo Cloud over Wi-Fi.', 'Measurement and communication intervals are configured separately. Testo lists 15 minutes to 24 hours for each interval on Basic and 1 minute to 24 hours on Advanced. The operating manual lists memory for 10,000 readings per channel.'],
     ],
     tableNote: 'On Testo Advanced, a 5-minute measuring interval and a 15-minute communication interval schedule three measurements per channel in each upload period. Record both the measurement times and when the data becomes available. In a test setup, interrupt the link briefly and check which readings are available after reconnection.',
     links: [
@@ -390,6 +409,7 @@ const wirelessThermocoupleSystemReference = [
       ['View the MadgeTech RFTCTemp2000A specifications', 'https://www.madgetech.com/download/rftctemp2000a-specification-sheet/?wpdmdl=201638'],
       ['View the MadgeTech RFTCTemp2000A receiver setup', 'https://www.madgetech.com/download/rftctemp2000a-product-user-guide/?wpdmdl=201634'],
       ['View the Testo Saveris 2 data sheet', 'https://static.testo.com/image/upload/US/testo-saveris-2-datasheet-us.pdf'],
+      ['View the Saveris 2 operating instructions', 'https://static.testo.com/image/upload/Instruction-manual-and-Software/Instruction-manuals/testo-saveris-2-instruction-manual-us.pdf'],
     ],
   },
 ];
@@ -831,6 +851,7 @@ const referenceEntries = [
   ['coil-heaters', hotRunnerCoilReference],
   ['duct-temperature-sensors', ductSensorLengthReference],
   ['silicone-rubber-heaters', siliconeHeaterMountingReference],
+  ['polyimide-heaters', polyimideHeaterCatalogReference],
   ['thin-film-rtd-elements', thinFilmRtd0805Reference],
   ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
   ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
