@@ -73,6 +73,7 @@ const productCapacityCategories = new Map([
   ['mineral-insulated', 'Thermocouples & RTDs'],
   ['type-k', 'Thermocouples & RTDs'],
   ['type-j', 'Thermocouples & RTDs'],
+  ['type-t', 'Thermocouples & RTDs'],
   ['rtd', 'Thermocouples & RTDs'],
   ['threaded-rtd-probes', 'Thermocouples & RTDs'],
   ['pt1000-sensors', 'Thermocouples & RTDs'],

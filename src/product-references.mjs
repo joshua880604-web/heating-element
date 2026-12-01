@@ -280,6 +280,24 @@ const finnedStripReplacementReference = [
   },
 ];
 
+const hotRunnerCoilReference = [
+  'Mini-Coil Catalog Example With and Without a Thermocouple',
+  [
+    'For the selected axial cam-clamp configuration, the ',
+    ['Tempco catalog', 'https://www.tempco.com/Tempco/Resources/05-Coil-And-Cable-Resources/MiniCoilBndHtrCatalogPages.pdf'],
+    ' lists the same 0.750 in inside diameter, 2.00 in length and 240 V, 323 W rating for these two part numbers on page 5-27.',
+  ],
+  {
+    anchor: 'hot-runner-coil-catalog-example',
+    table: [
+      ['Tempco part number', 'Sensor configuration'],
+      ['HRN00103', 'Heater only'],
+      ['HRY00113', 'With Type J thermocouple'],
+    ],
+    tableNote: 'Confirm clamping, terminal clearance and the sensor input on the actual nozzle assembly before selecting a replacement.',
+  },
+];
+
 const handheldThermocoupleReaderReference = [
   'Single- and Dual-Channel Handheld Type K Thermometer Examples',
   'Testo lists a Type K instrument range of −50 to +1,000 °C for both readers. Check the probe’s temperature limits, contact geometry and connector separately before choosing the complete measurement setup.',
@@ -754,6 +772,7 @@ const referenceEntries = [
   ['enclosure-heaters', enclosureHeaterThermostatReference],
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
   ['finned-strip-heaters', finnedStripReplacementReference],
+  ['coil-heaters', hotRunnerCoilReference],
   ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
   ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],

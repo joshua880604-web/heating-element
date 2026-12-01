@@ -1549,6 +1549,7 @@ export const products = [
         ['Lead route and jacket', 'Show the exit direction, nearby hot surfaces and exposure to resin or cleaning. State the lead insulation and protection required at the exit.'],
         [['Power and temperature', '/guides/heating-element-watt-density/'], 'Give the operating temperature and duty cycle, supply voltage and rated watts. Mark where the controlling sensor measures temperature.'],
         [['Check the clamp against the nozzle wrench flats', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Give the nozzle diameter at the actual heater seat and mark wrench flats, nearby supports and where the leads turn. Check access for tightening or replacing the band with the nozzle installed.'],
+        [['Helical coil for a hot runner nozzle', '/heating-elements/coil-heaters/#hot-runner-coil-fit-and-pitch'], 'If the original heater is a formed coil, check its pitch, axial envelope and lead transition on the nozzle drawing.'],
       ] },
     ],
     use: 'Common inquiries include compact band heaters for injection molding nozzles and extrusion outlets with a defined cylindrical contact surface.',
@@ -1935,20 +1936,25 @@ export const products = [
     selection: [
       'Specify a Type T Probe for Cold Service',
       'Identify the exact point to measure and route the lead on the equipment drawing. The probe, lead and connector can experience different temperatures and moisture exposure.',
-      { table: [
+      { anchor: 'type-t-cold-service-setup', drawing: {
+        src: '/assets/heatthermo-type-t-cold-service-setup.webp', width: 2304, height: 1776,
+        alt: 'Type T thermocouple signal path from a cold measuring junction through a chamber pass-through to the instrument terminals, with a raw voltage calculation',
+        caption: 'The cold chamber illustration separates the measuring junction, the cable pass-through and the reference junctions at the input terminals. In the NIST ITS-90 example, a −50 °C tip and 20 °C input terminals give about −2.609 mV before compensation.',
+      }, table: [
         ['Installation detail', 'What to specify'],
         ['Cold-process environment', 'Include the coldest temperature during operation, the warmest temperature during cleaning and any repeated freeze–thaw cycles.'],
         [['Probe placement', thermo + 'surface-mount/'], 'For surface sensing, show the contact area and fastening method. For insertion, give the medium and installed distance from the seating face to the tip.'],
         ['Lead and seal requirements', 'Locate condensation, hose spray and moving cable sections so the lead jacket and sealing arrangement can be reviewed.'],
         [['Type T wiring', '/guides/thermocouple-wire-color-code/'], 'Give the input model, required connector, polarity convention and any existing Type T extension wiring.'],
         [['Check the cable where the probe leaves a cold zone', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Give the transition temperature and likely condensation or ice exposure where the lead exits the chamber. Identify Type T and polarity from the actual input and lead markings.'],
-        [['Reference output at a cold test point', '/guides/thermocouple-types/#thermocouple-reference-intervals'], 'At a −50 °C sensing junction and 0 °C reference, the nominal Type T output is about −1.819 mV. Check the reference temperature and input compensation when interpreting a raw millivolt reading.'],
+        [['Raw signal for a cold test point (NIST ITS-90)', nistThermocoupleReference], 'Table B9.1.1 gives −1.819 mV at −50 °C and +0.790 mV at 20 °C, both with a 0 °C reference. With the tip at −50 °C and the input reference junctions at 20 °C, subtract the second value from the first to get about −2.609 mV before compensation.'],
       ] },
     ],
     use: 'Type T probes are considered for refrigerated equipment, cooling loops, environmental chambers and lower-temperature process measurements.',
     questions: [
       ['What is a Type T thermocouple used for?', 'Type T is commonly selected for lower-temperature measurements with a compatible input. The installed temperature limits depend on the probe, junction, lead insulation and termination.'],
       ['What should I send for a replacement Type T probe?', 'Send the sensor label or drawing, dimensions from the mounting face to the tip, minimum and maximum temperatures, moisture exposure and the instrument input. Include the lead length and connector polarity standard.'],
+      ['Why is the raw voltage more negative than the Type T table value?', 'When a cold probe connects to warmer reference junctions, the positive reference-junction value is subtracted from the cold tip value. Check the actual temperature at the input terminals and the instrument’s compensation setting.'],
     ],
     related: ['surface-mount-thermocouple', 'mineral-insulated', 'rtd', 'sensor-accessories', 'type-t-thermocouple-wire'],
     guides: ['thermocouple-types', 'thermocouple-wire-color-code', 'thermocouple-vs-rtd'],
@@ -4812,13 +4818,19 @@ export const products = [
       'Measure diameters and lengths on the nozzle drawing. Use a defined shoulder as the axial reference and a feature such as a flat or keyway to set the angular direction of the lead outlet.',
       {
         anchor: 'hot-runner-coil-fit-and-pitch',
+        drawing: {
+          src: '/assets/heatthermo-hot-runner-coil-fit-and-pitch.webp', width: 2304, height: 1776,
+          alt: 'Hot runner coil heater schematic showing the nozzle shoulder, lead transition, 4 mm pitch and 16 mm between the first and fifth turn centers in one axial section',
+          caption: 'The enlarged schematic marks five successive turn centers on one side of an axial section. Four 4 mm intervals give 16 mm from the first center to the fifth. Give the overall coil envelope, heated boundaries and cold lead transition as separate callouts on the actual drawing.',
+        },
         table: [
           ['Selection check', 'How to specify it'],
           ['Coil fit on the nozzle', 'Give the nozzle outside diameter and tolerance across the heated zone. Show shoulders or changes in diameter, the retaining method and the space available around the installed coil.'],
-          ['Turn pitch and heated span', 'Measure pitch axially between corresponding points on neighboring turns. In a drawing with five turn centers 4 mm apart, the first to fifth centers span four intervals, or 16 mm. Mark the overall coil length and the boundaries of the heated zone separately.'],
+          ['Turn pitch and heated span', 'Measure pitch parallel to the nozzle axis between corresponding points on neighboring turns. For five successive turn centers on the same side of the section, 4 mm pitch gives four intervals, or 16 mm from first center to fifth. Dimension overall length and the heated boundaries on the drawing.'],
           ['Lead outlet angle and clearance', 'State the viewing direction for the end view and mark the lead outlet angle relative to the chosen nozzle feature. Show the cold section, lead bend space and nearby tooling.'],
           [['Thermocouple and controller connection', '/temperature-controls/hot-runner-controllers/'], 'Locate the thermocouple in the heated zone on the drawing as required by the tool design. List sensor type and connector pinout separately from the heater supply and power leads.'],
         ],
+        links: [['Compare catalog heater-only and Type J versions', '#hot-runner-coil-catalog-example']],
       },
     ],
     selection: [
@@ -9496,7 +9508,7 @@ export const products = [
       'Show where the cable crosses the equipment wall, how it is restrained and where moisture can collect. Specify each section of the circuit on the wiring drawing.',
       { anchor: 'type-t-wire-for-cold-routing', table: [
         ['Location or detail', 'What to provide'],
-        [['Sensor end', thermo + 'type-t/'], 'Specify the Type T sensing-grade pair if the wire forms the measuring junction. For an assembled probe, give the junction or probe termination and its minimum operating temperature.'],
+        [['Sensor end', thermo + 'type-t/#type-t-cold-service-setup'], 'Specify the Type T sensing-grade pair if the wire forms the measuring junction. For an assembled probe, give the junction or probe termination and its minimum operating temperature.'],
         ['Cold-to-ambient transition', 'Give the temperature span at the pass-through and connector. Specify sealing or strain relief where the equipment drawing requires it and check whether condensate can collect at the connection.'],
         ['TX cable route', 'Provide the approved grade, bending or flexing requirements and the insulation temperature range. Include both the cold leg of the route and the warm instrument enclosure.'],
         [['Polarity and labeling', '/guides/thermocouple-wire-color-code/#thermocouple-wire-colors'], 'The usual US colors are blue positive and red negative. IEC uses brown positive and white negative. Record the cable designation and terminal marks before making connections.'],
