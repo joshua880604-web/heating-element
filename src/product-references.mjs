@@ -1498,6 +1498,76 @@ const robertshawBulbFitReference = [
   },
 ];
 
+const tempcoFinnedFormingReference = [
+  'Tempco 0.315 in Sheath Fin Diameters and Forming Limits',
+  [
+    'Page 10-16A of the ',
+    ['Tempco finned tubular heater specifications', 'https://www.tempco.com/Tempco/Resources/10-Tubular-Resources/FinnedTubularSpecsTolrncs.pdf'],
+    ' lists two fin widths over the same 0.315 in sheath diameter. It also lists the minimum centerline bend radius for each factory-formed option.',
+  ],
+  {
+    anchor: 'tempco-finned-tubular-forming-reference',
+    table: [
+      ['Sheath outside diameter', 'Fin strip width', 'Finned outside diameter', 'Minimum factory centerline bend radius'],
+      ['0.315 in', '5/16 in', '0.92 in', '3/4 in (0.750 in)'],
+      ['0.315 in', '3/8 in', '1.05 in', '7/8 in (0.875 in)'],
+    ],
+    tableNote: 'Check the actual fin envelope, finished dimensions and insertion path, including bends, brackets and terminals. Tempco calls for separate review of field bending limits. Verify airflow and heating duty for the specified fin construction.',
+  },
+];
+
+const wikaCeramicTubeStackReference = [
+  'WIKA TC80 AKK Ceramic Tube Dimensions and Material Options',
+  [
+    'Pages 7–8 of the ',
+    ['WIKA TC80 data sheet TE 65.80', 'https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6580_en_co.pdf'],
+    ' identify a 26 mm outer ceramic tube option with a 2–4 mm wall and a 15 or 16 mm inner tube outside diameter. For AKK with a porous C 530 outer tube, WIKA specifies pairing it with a gas-tight inner tube.',
+  ],
+  {
+    anchor: 'wika-tc80-ceramic-tube-reference',
+    table: [
+      ['WIKA ceramic grade', 'Described use or property', 'Published material temperature limit'],
+      ['C 530', 'Fine-pored outer protection tube in combination with a gas-tight inner tube', 'Up to 1,600 °C'],
+      ['C 610', 'Gas-tight ceramic option for the inner tube', 'Up to 1,500 °C'],
+      ['C 799', 'High-purity, gas-tight ceramic option for the inner tube', 'Up to 1,600 °C'],
+    ],
+    tableNote: 'Review the actual atmosphere, thermal cycle, sealing interface and unsupported length. WIKA identifies sensitivity to temperature shock for C 799 and gives installation guidance on preheating and supporting ceramic tubes.',
+  },
+];
+
+const briskHeatTapeControlReference = [
+  'BriskHeat 288 W Heating Tape Control Options',
+  'The two catalog parts below share a 120 V rating and a nominal tape size of 1 in × 4 ft.',
+  {
+    anchor: 'briskheat-heating-tape-control-reference',
+    table: [
+      ['BriskHeat part', 'Rated on-state power', 'Control function'],
+      [['BSAT101004', 'https://www.briskheat.com/cdn/shop/files/bsat_xtremeflex_silicone_rubber_heating_tapes_with_time_percentage_control-catalog.pdf?v=4765574062488506725'], '288 W', 'Time-percentage control adjusts the fraction of time energized.'],
+      [['HSTAT101004', 'https://www.briskheat.com/cdn/shop/files/hstat-mstat_xtremeflex_silicone_heating_tapes_with_adjustable_control-catalog_1.pdf?v=13789362063811809030'], '288 W', 'Adjustable thermostat, catalog range up to 425 °F (218 °C).'],
+    ],
+    tableNote: 'The HSTAT installation manual places the thermostat sensor under the control box and calls for good contact at the sensing location. Review the allowable surface temperature, ambient conditions, attachment and any additional control or limit requirements.',
+    links: [['View the BriskHeat HSTAT installation manual', 'https://www.briskheat.com/cdn/shop/files/11699-hstat-and-mstat-instructions-revf.pdf?v=4477514162025663761']],
+  },
+];
+
+const wikaConnectionHeadPortReference = [
+  'WIKA BSZ-H Connection Head Cable Inlets and Neck Tube Threads',
+  [
+    'Page 4 of the ',
+    ['WIKA TC10-B data sheet TE 65.02', 'https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6502_en_co.pdf'],
+    ' lists cable inlet threads separately from the connection to the neck tube.',
+  ],
+  {
+    anchor: 'wika-bsz-h-head-port-reference',
+    table: [
+      ['WIKA head option', 'Published cable inlet options', 'Published neck tube options'],
+      ['BSZ-H', '1 × M20 × 1.5 or 1 × ½ NPT', 'M24 × 1.5 or ½ NPT'],
+      ['BSZ-H, two cable outlets', '2 × M20 × 1.5 or 2 × ½ NPT', 'M24 × 1.5'],
+    ],
+    tableNote: 'Confirm the ordered configuration from the full part description. Record the thread, cable size and usable clearance at each cable entry, the neck tube connection and the space for the terminal insert and raised cover.',
+  },
+];
+
 const referenceEntries = [
   ...thermocoupleReferences,
   ['thermocouples', thermocoupleFamilyReference],
@@ -1555,6 +1625,10 @@ const referenceEntries = [
   ['sanitary-thermowells', wikaTw22SealReference],
   ['quartz-immersion-heaters', tempcoQuartzHotZoneReference],
   ['capillary-thermostats', robertshawBulbFitReference],
+  ['finned-tubular-heaters', tempcoFinnedFormingReference],
+  ['ceramic-thermocouple-protection-tubes', wikaCeramicTubeStackReference],
+  ['controlled-heating-tapes', briskHeatTapeControlReference],
+  ['thermocouple-connection-heads', wikaConnectionHeadPortReference],
   ['quartz-infrared-heating-elements', ceramicxQuartzEnvelopeReference],
   ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
   ['ceramic-infrared-heating-elements', ceramicxTroughReference],

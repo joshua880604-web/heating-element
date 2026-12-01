@@ -290,7 +290,11 @@ export const products = [
     selection: [
       'Finned Tubular Heater Geometry for Forced Air',
       'For a formed finned tubular heating element, show the tube centerline and the outside envelope of the fins. Mark which areas are heated and which areas carry fins so both clearances and heat transfer can be reviewed.',
-      { anchor: 'finned-heater-drawing', table: [
+      { anchor: 'finned-heater-drawing', drawing: {
+        src: '/assets/heatthermo-finned-tubular-fin-and-bend-options.webp', width: 2304, height: 1776,
+        alt: 'Tempco finned tube options comparing 0.92 and 1.05 inch fin diameters and 0.750 and 0.875 inch minimum factory bend radii on a 0.315 inch sheath',
+        caption: 'For Tempco’s 0.315 in sheath, 5/16 in fins give a 0.92 in outside diameter and a 0.750 in minimum factory centerline bend radius. With 3/8 in fins, those values rise to 1.05 in and 0.875 in. In the illustrated drawing with a 1.00 in clear opening and a 0.800 in centerline radius, the 3/8 in option exceeds both limits. Verify the complete part envelope and tolerances.',
+      }, table: [
         ['Design detail', 'What to provide'],
         ['Tube and fins', 'Specify sheath diameter, maximum fin outside diameter and the pitch between adjacent fins or turns. For formed tubing, show the bare sections near bends and supports.'],
         ['U-shaped finned tube', 'Mark the distance between the two legs, the return bend radius, the finned length and the terminal projection from the mounting face.'],
@@ -301,6 +305,7 @@ export const products = [
         ['Mount and terminals', 'Mounting and support locations, clearance around the fins and space to access the terminals.'],
         [['Finned baseboard heating elements', tubular + 'finned/baseboard/'], 'For a straight core, give the enclosure openings, fin envelope, end supports and room for expansion.'],
         [['Flat finned strip option', strip + 'finned/#compare-finned-strip-and-tubular'], 'Use strip width, fin height and mounting centers when the equipment drawing shows a flat strip body.'],
+        [['Compare factory bend limits and the fin envelope', '#tempco-finned-tubular-forming-reference'], 'Read the bend radius at the tube centerline and measure the narrowest clear opening along the installation path. Check both dimensions for the selected sheath and fin combination, including mounting hardware and tolerance.'],
       ] },
     ],
     use: 'Applications include process-air heating, drying equipment and duct assemblies with defined airflow.',
@@ -342,6 +347,7 @@ export const products = [
       ['Why does minimum airflow matter for a finned tubular heater?', 'At the same electrical power, less air moving across the fins can raise the sheath temperature. Provide the lowest airflow expected while the heater is powered, including conditions at startup or with a loaded filter.'],
       ['What do I send for a replacement finned tubular heater?', 'Send the voltage and wattage markings, photos of the finned tube and its terminals, and the duct dimensions. Include fin diameter and pitch, mounting hole spacing, cold ends, minimum airflow and terminal clearance.'],
       ['Which diameter is used for tubular sheath watt density?', 'For a round-sheath calculation, use the tube outside diameter and the heated centerline length. Record fin outside diameter and pitch separately for installation clearance and heat-transfer review.'],
+      ['Can two finned heaters with the same sheath diameter need different openings?', 'Yes. The fin width changes the outside envelope and can affect the minimum factory forming radius. Check both the fin outside diameter and the bend callout from the manufacturer’s drawing.'],
     ],
   },
   {
@@ -2002,7 +2008,7 @@ export const products = [
       { table: [
         ['Assembly decision', 'What to include'],
         ['Temperature profile', 'Give the normal setpoint, peak exposure, dwell time and heating and cooling cycle.'],
-        [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/'], 'Identify expected gases, vapors, deposits and contact materials so the protection tube and contamination risk can be reviewed.'],
+        [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/#ceramic-protection-tube-inner-and-outer-fit'], 'Identify expected gases, vapors, deposits and contact materials so the protection tube and contamination risk can be reviewed.'],
         ['Mount and support', 'Show the mounting plane, wall thickness, probe diameter, insertion depth and unsupported length. Specify whether the tube is horizontal or vertical.'],
         ['Wiring at the head', 'Give the expected connection temperature, the Type S instrument input and any specified extension or compensating cable designation.'],
         [['Specify which part of the assembly sees the hot zone', '/guides/thermocouple-types/#compare-type-r-and-type-s'], 'Give the duration at peak temperature, tube support and the location of the wire transition. Match the Type S input and document the extension or compensating cable and its allowable transition temperature.'],
@@ -2106,7 +2112,7 @@ export const products = [
       { table: [
         ['Assembly detail', 'What to specify'],
         ['Furnace exposure', 'Setpoint, peak temperature, time at peak, heating and cooling rates, and gases, dust or vapors around the probe.'],
-        [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/'], 'Material or compatibility requirements, diameter, insertion depth and any pilot hole or guide sleeve that the tube must pass through.'],
+        [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/#ceramic-protection-tube-inner-and-outer-fit'], 'Material or compatibility requirements, diameter, insertion depth and any pilot hole or guide sleeve that the tube must pass through.'],
         ['Mounting and support', 'Installed reference face, wall or nozzle thickness, tube orientation, support locations and removal clearance.'],
         [['Type R wire and instrument', '/guides/thermocouple-wire-color-code/'], 'Type R input, cable designation and color standard, expected termination temperature and connector or terminal layout.'],
         [['Confirm the transition from sensing wire to extension wiring', '/guides/thermocouple-wire-color-code/#type-r-and-type-b-cable-and-polarity'], 'Identify the Type R instrument input and the specified compatible cable and connector. Describe the terminal-head temperature across a firing cycle so the transition conditions can be reviewed.'],
@@ -2887,7 +2893,7 @@ export const products = [
         ['Continuous and peak temperature', 'Document the normal setpoint, maximum exposure, time at the peak and heating or cooling cycles.'],
         [['Tube projection into the chamber', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'], 'For example, if the distance from the mounting face to the outer tube tip is 250 mm and the refractory hot face is 170 mm from that reference, the tube projects 80 mm into the chamber. Mark the support position and clearance to the load.'],
         ['Sensing junction inside the tube', 'In the same example, a sensing junction 15 mm back from the outer tube tip sits 65 mm beyond the hot face. Give the intended sensing position and verify the actual junction location on the assembly drawing.'],
-        [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/'], 'Give the furnace atmosphere, supported length, orientation and exposure to thermal shock or impact. The photos below show examples of ceramic-tube construction.'],
+        [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/#ceramic-protection-tube-inner-and-outer-fit'], 'Give the furnace atmosphere, supported length, orientation and exposure to thermal shock or impact. The photos below show examples of ceramic-tube construction.'],
         [['Alumina and silicon carbide tube selection', accessories + 'ceramic-protection-tubes/#alumina-vs-silicon-carbide'], 'Confirm which material forms the inner barrier or outer shield. Check the exact grade, sensor clearance and support for the furnace cycle.'],
         [['Complete ceramic-sheathed assembly', thermo + 'high-temperature/ceramic-sheathed/'], 'Give the ceramic tube and support drawing, sensing element, junction position and cold-end connection.'],
         [['Silicon carbide protection tube', accessories + 'ceramic-protection-tubes/silicon-carbide/'], 'Give the material grade, furnace conditions, tube drawing and sensor assembly requirements.'],
@@ -3438,12 +3444,12 @@ export const products = [
         [['Extension or compensating cable', accessories + 'extension-wire/'], 'Thermocouple type, approved cable designation, length, color convention and temperature at both terminations.'],
         [['Thermocouple connector', accessories + 'connectors/'], 'Plug or socket, connector size, thermocouple type and polarity, cable entry and ambient temperature.'],
         [['Thermocouple terminal block', accessories + 'terminal-blocks/'], 'Head footprint, mounting hole spacing, isolated circuit count, conductor size and marking for each pair.'],
-        [['Standalone connection head housing', accessories + 'connection-heads/'], 'Probe-side thread, cable entry, insert dimensions, lid clearance and installed exposure.'],
+        [['Standalone connection head housing', accessories + 'connection-heads/#thermocouple-head-cable-and-neck-threads'], 'Probe-side thread, cable entry, insert dimensions, lid clearance and installed exposure.'],
         [['Thermocouple vacuum feedthrough', accessories + 'vacuum-feedthroughs/'], 'Chamber flange, requested seal performance, thermocouple pairs and pinout on both sides.'],
         [['Thermocouple vacuum gauge tube', accessories + 'vacuum-gauge-tubes/#thermocouple-vacuum-gauge-controller-range'], 'Original gauge and tube references, process gas, pressure range, port and instrument pinout.'],
         [['Connection head assembly', thermo + 'connection-head/'], 'Head mounting, terminal layout, cable entry and space to open the cover.'],
         [['Custom thermowell', accessories + 'thermowells/'], 'Process connection, insertion length, probe diameter and bore fit. Include fluid, pressure and flow when relevant.'],
-        [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/'], 'Required tube material, mounting, wall and probe dimensions, process atmosphere and temperature cycle.'],
+        [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/#ceramic-protection-tube-inner-and-outer-fit'], 'Required tube material, mounting, wall and probe dimensions, process atmosphere and temperature cycle.'],
         [['Mark each interface along the measurement path', '/guides/temperature-sensor-calibration/#decide-which-part-of-the-measurement-chain-to-check'], 'Draw the probe, connector, cable, any thermowell and the instrument input. Note type, polarity and service temperature at each transition so the accessory can be selected for its position.'],
       ] },
     ],
@@ -3535,12 +3541,17 @@ export const products = [
     selection: [
       'Dimension the Probe Port, Cable Entry and Internal Mount',
       'Provide views of the housing from the bottom, cable side and inside. Mark the threads and internal mounting points.',
-      { table: [
+      { anchor: 'thermocouple-head-cable-and-neck-threads', drawing: {
+        src: '/assets/heatthermo-thermocouple-head-cable-and-neck-threads.webp', width: 2304, height: 1776,
+        alt: 'Functional port map comparing one and two M20 by 1.5 cable inlets on WIKA BSZ-H variants with a selected M24 by 1.5 neck connection',
+        caption: 'WIKA lists BSZ-H heads with one or two cable outlets. In the illustrated metric options, each cable inlet is M20 × 1.5 and the neck connection is M24 × 1.5. Count the separate cable runs and identify both thread interfaces from the full head specification before ordering.',
+      }, table: [
         ['Housing detail', 'What to provide'],
         ['Probe and cable ports', 'Identify both connection standards and sizes, the entry orientation and clearance for the installed gland or conduit.'],
         [['Internal terminal insert', accessories + 'terminal-blocks/'], 'Give insert diameter or outline, mounting hole centers and height when the leads are terminated.'],
         ['Cover and environment', 'Show access to open the lid and the space around the head. Include the operating temperature, exposure, housing material and required seal.'],
         [['Check the insert with its cables and cover fitted', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Mark the insert or transmitter footprint, wire bend and closure clearance. Identify the terminal service temperature, cable gland and entry positions on the installed view.'],
+        [['Confirm cable inlet count and the separate neck connection', '#wika-bsz-h-head-port-reference'], 'Identify each gland and the neck tube thread by name and size. Show their installed positions, space to turn each gland and the lid opening path.'],
       ] },
     ],
     use: 'Typical inquiries include replacement connection head housings and enclosures for new probe assemblies with a specified wiring layout.',
@@ -3707,7 +3718,11 @@ export const products = [
     selection: [
       'Match Ceramic Tube Fit, Support and Furnace Exposure',
       'Provide a section drawing through the furnace wall and the protection tube. Mark the sensor tip position, insertion datum and exposed tube length.',
-      { table: [
+      { anchor: 'ceramic-protection-tube-inner-and-outer-fit', drawing: {
+        src: '/assets/heatthermo-ceramic-protection-tube-inner-and-outer-fit.webp', width: 2304, height: 1776,
+        alt: 'Nested WIKA TC80 ceramic tube section showing 26 millimetre outer diameter, 20 millimetre calculated bore and 16 millimetre inner tube',
+        caption: 'WIKA’s TC80 AKK example uses a gas-tight inner tube when the outer tube is porous C 530. In the illustrated stack, a 26 mm outer diameter and 3 mm wall give a 20 mm bore. With a 16 mm inner tube, nominal radial clearance is 2.0 mm when centered. Check actual tolerances, insertion depth and support.',
+      }, table: [
         ['Selection input', 'What to provide'],
         ['Bore and tip fit', 'Show the outside diameter, internal bore, tolerance, wall thickness, usable depth and sensor diameter. Give the required clearance to the closed tip.'],
         [['Ceramic wire insulators', accessories + 'ceramic-insulators/'], 'For the inner supports, give conductor sizes, bore spacing and fit within the protection tube.'],
@@ -3718,6 +3733,7 @@ export const products = [
         ['Mounting and supported length', 'Mark the support points, installed orientation, exposed span, wall or sleeve clearance and room to withdraw the tube.'],
         ['Tube or assembly scope', 'Identify whether the inquiry is for the ceramic tube alone or for a complete thermocouple assembly. For a complete assembly, include the sensor type and termination.'],
         [['Show changes in bore and support along the tube', '/thermocouples/high-temperature/#furnace-thermocouple-installation'], 'Give the usable inner depth, maximum sensor diameter and any shoulders, then show the tube support relative to the hot face. Include cycling and deposits that affect removal.'],
+        [['Verify the bore, inner tube and atmosphere barrier', '#wika-tc80-ceramic-tube-reference'], 'Use the minimum outer-tube bore and maximum inner-tube outside diameter to check the tightest fit. Identify which ceramic grade forms the gas-tight barrier, and confirm the installed joints and closure.'],
       ] },
     ],
     use: 'Typical inquiries include furnace and kiln assemblies or replacement ceramic tubes for protected Type S, R and B thermocouples.',
@@ -3725,6 +3741,7 @@ export const products = [
       ['How do I specify a replacement ceramic thermocouple tube?', 'Send the original drawing or dimensions, including outside and inside diameters, overall length, usable bore depth and tip shape. Include the probe fit, mounting and furnace conditions.'],
       ['Can I replace alumina with silicon carbide if the tube dimensions match?', 'Compare the specific grades, furnace atmosphere, heating and cooling cycle, and mechanical support before approving the change. Check whether the tube provides electrical insulation or gas isolation for the sensor. Review the sensing point and response for the new assembly.'],
       ['How does thermal cycling affect protection tube selection?', 'Temperature gradients across a ceramic tube can create thermal stress. Include heating and cooling rates, insertion conditions, exposure cycle and installed supports when requesting a material and geometry review.'],
+      ['Does a ceramic protection tube always provide a gas-tight barrier?', 'Gas tightness depends on the ceramic grade and installed joints. WIKA pairs a porous C 530 outer tube with a gas-tight inner tube in the TC80 AKK arrangement. Confirm the material and closure for each tube in the quoted assembly.'],
     ],
     related: ['high-temperature', 'kiln-thermocouples', 'type-s', 'type-r', 'type-b', 'sensor-accessories'],
     guides: ['thermocouple-types'],
@@ -4466,7 +4483,7 @@ export const products = [
         [['Polyimide film heaters', flexible + 'polyimide/'], 'Give the available thickness, the active pattern, the position of cutouts and the envelope for the reinforced lead tab.'],
         [['Aluminum foil heaters', flexible + 'aluminum-foil/'], 'Provide the contact outline, active area, lead exit, attachment and exposure to condensation.'],
         [['Electrically heated hoses', flexible + 'heated-hoses/'], 'For heated fluid transfer, give the medium, hose length, temperature, pressure and fittings. Include the installed bend and movement requirements.'],
-        [['Flexible heating tape with controller', flexible + 'heating-tapes-with-controller/'], 'For a controlled tape assembly, give the contact path, active width, sensor position and temperature limits.'],
+        [['Flexible heating tape with controller', flexible + 'heating-tapes-with-controller/#heating-tape-duty-and-thermostat'], 'For a controlled tape assembly, give the contact path, active width, sensor position and temperature limits.'],
         ['Outline and heated area', 'Dimension the outer shape, holes, cutouts and any separate heating zones. Identify sections that need to stay unheated.'],
         [['Active-area calculation', '/glossary/#watt-density'], 'In a 120 × 80 mm outline with a 20 × 30 mm cutout, the remaining area is 90 cm². If that entire area is heated, 18 W gives an average of 0.20 W/cm². Subtract any unheated margins when calculating the actual active area.'],
         ['Attachment', 'Describe the mating surface and any adhesive, clamp pressure or removable mounting requirement. State whether the heater flexes while installed.'],
@@ -4505,18 +4522,24 @@ export const products = [
     selection: [
       'Match Tape Coverage, Sensor Location and Controls',
       'Show where the tape contacts the surface and where the controller will measure temperature. Include any zones with extra heat loss or limited clearance.',
-      { table: [
+      { anchor: 'heating-tape-duty-and-thermostat', drawing: {
+        src: '/assets/heatthermo-heating-tape-duty-and-thermostat.webp', width: 2304, height: 1776,
+        alt: 'Two 288 watt BriskHeat heating tapes compared by time-percentage control and thermostat feedback at the surface',
+        caption: 'BriskHeat’s BSAT101004 and HSTAT101004 both list 288 W at 120 V. At an illustrative 50% energized time, the BSAT averages about 144 W at rated voltage. The HSTAT thermostat switches the tape in response to sensed temperature at the control box. Check the sensor contact and identify the surface temperature that must be controlled.',
+      }, table: [
         ['Selection detail', 'Include in your inquiry'],
         ['Contact path', 'Give the surface profile, usable length and width, attachment, bends and lead clearance. Mark the areas that need heat.'],
         ['Temperature and duty', 'Specify target and maximum temperatures, expected ambient, process cycle and conditions at the sensor.'],
         [['Controller package', '/temperature-controls/pid/'], 'Give voltage and load, sensor and output requirements, and any separate temperature limit specified for the equipment.'],
         [['Locate the sensor relative to tape crossings and cold points', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Show the tape route, heated length and sensing position. Give the approved spacing and bend limits for the installation and mark fittings or gaps that change contact or heat loss.'],
+        [['Choose how the controller governs heating', '#briskheat-heating-tape-control-reference'], 'Specify whether the application calls for manual duty adjustment or feedback at a defined sensing point. Give the target and allowed surface temperature and the conditions under which it must be maintained.'],
       ] },
     ],
     use: 'Typical inquiries include external surface heating for industrial fixtures and equipment with a prescribed contact path and temperature setpoint.',
     questions: [
       ['What determines the size of a flexible heater tape?', 'Give the available contact path and width, surface material, attachment and heating goal. Include the bend limits and room for the tape ends and leads.'],
       ['What should I specify for the controller?', 'Identify the temperature to control, sensor position and input type, available supply and heater load. Include any independent temperature limit required by the equipment.'],
+      ['Does 50% energized time on a heating tape specify a temperature?', 'It specifies how long the heater is energized during a period. The resulting temperature depends on contact, heat loss and the load. Select a feedback control arrangement and sensing location when the equipment needs a defined temperature.'],
     ],
     related: ['pvc-conduit-heaters', 'flexible-heaters', 'heating-cables', 'pid-temperature-controllers', 'temperature-limit-controllers'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
