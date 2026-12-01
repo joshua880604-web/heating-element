@@ -3575,7 +3575,7 @@ export const products = [
         [['Miniature flat-pin format', accessories + 'connectors/miniature/#miniature-connector-recess-fit'], 'Confirm blade size, spacing and orientation. Measure the socket setback and check where the plug shoulder stops.'],
         [['Direct plug on a rigid probe', thermo + 'quick-disconnect/'], 'Give the instrument socket drawing, probe support, withdrawal clearance and temperature at the plug.'],
         [['High temperature thermocouple connectors', accessories + 'connectors/high-temperature/'], 'Give continuous and peak exposure at the housing, contacts and lead entry, plus mating geometry and thermocouple type.'],
-        [['Panel jack for an enclosure', accessories + 'connectors/panel-jacks/'], 'Give the panel cutout, sheet thickness, mating plug format and clearance for rear terminations.'],
+        [['Panel jack for an enclosure', accessories + 'connectors/panel-jacks/#thermocouple-panel-jack-cutout-and-pitch'], 'Give the panel cutout, sheet thickness, mating plug format and clearance for rear terminations.'],
         [['PCB-mount thermocouple connectors', accessories + 'connectors/pcb/'], 'Give the board footprint, mating plug details, solder terminal orientation and reference-junction location.'],
         [['Permanent crimp splice', accessories + 'connectors/crimp-splices/'], 'Give the wire alloy, polarity and gauge on both sides of the joint. Specify insulation, strain relief and operating temperature.'],
         [['Thermocouple type and wiring colors', '/guides/thermocouple-wire-color-code/#thermocouple-wire-colors'], 'Specify the calibrated thermocouple type and wiring convention. Match the positive and negative markings through the connector.'],
@@ -4312,17 +4312,27 @@ export const products = [
     selection: [
       'Specify Air Flow, Temperature Rise and Pressure Requirements',
       'Send the line drawing and operating envelope. Include startup and reduced-flow conditions, where the heater may receive less cooling air.',
-      { table: [
+      { anchor: 'compressed-air-heater-reference-and-line-flow', drawing: {
+        src: '/assets/heatthermo-compressed-air-reference-and-line-flow.webp', width: 2304, height: 1776,
+        alt: 'Compressed air example comparing 120 reference cubic metres per hour with 17.4 actual cubic metres per hour at the heater inlet and 2.42 kilowatts delivered to the air',
+        caption: 'In the dry-air example, 120 m³/h referenced to 20 °C and 1.01325 bar absolute represents about 17.4 m³/h at a 20 °C heater inlet at 7.00 bar absolute. Both represent about 0.0401 kg/s. Heating that flow from 20 °C to 80 °C requires about 2.42 kW delivered to the air, before losses.',
+      }, table: [
         ['Review input', 'Include in your inquiry'],
         ['Air flow and temperature rise', 'Give mass flow or the reference pressure and temperature for a volumetric rate. State minimum and maximum flow, supply temperature and target outlet temperature.'],
         ['Chamber and connections', 'Give operating and design pressures, the allowable pressure drop, inlet and outlet connection sizes, air quality and space for the heater.'],
         [['Controls and documentation', '/temperature-controls/heater-control-panels/'], 'Specify voltage, phase, airflow and temperature sensing, required interlocks and limits, and project documentation and testing requirements.'],
         [['Provide airflow on a defined basis', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'State whether flow is quoted at standard conditions or at the heater inlet. Give the reference temperature and pressure for standard flow, or actual inlet temperature and pressure for volumetric flow at the heater.'],
+        ['Convert the flow before computing heat duty', 'For dry air approximated as an ideal gas, multiply the reference volume rate by the ratio of reference to inlet absolute pressure and by the ratio of inlet to reference absolute temperature. Use the resulting inlet volume for velocity checks and use mass flow to estimate power. If the flow is already an actual rate at the inlet, use the inlet density to obtain mass flow.'],
+        ['Estimate the heat delivered to the air', 'At 0.0401 kg/s, a 60 °C rise and an assumed specific heat of 1.005 kJ/(kg·K), the estimated heat rate is about 2.42 kW. Check the gas properties, heating losses, chamber pressure limits and allowable pressure drop for the actual installation.'],
+      ], links: [
+        ['Check the ideal-gas pressure, temperature and density relation', 'https://www.grc.nasa.gov/www/k-12/airplane/eqstat.html'],
+        ['Review the specific-heat assumptions for air', 'https://www.grc.nasa.gov/www/k-12/airplane/specheat.html'],
       ] },
     ],
     use: 'Typical inquiries include compressed air preheating and industrial equipment with a defined air flow and temperature requirement.',
     questions: [
       ['What flow value is needed for a compressed air heater?', 'Give minimum, normal and maximum flow. Specify the temperature and pressure if the rate is volumetric, and identify whether it is referenced to standard conditions or actual line conditions.'],
+      ['Do I use gauge pressure to convert a compressed-air volume rate?', 'Use absolute pressure and absolute temperature. Add the local atmospheric pressure to a gauge pressure before using it in the ideal-gas calculation. Record the reference conditions of the meter or compressor data.'],
       ['What else is needed for an in-line heater quote?', 'Provide the operating and design pressures, target outlet temperature, allowable pressure drop and connection drawings. Include the required flow proving, temperature limits and test documentation.'],
     ],
     related: ['circulation-heaters', 'duct-heaters', 'tubular-heaters', 'heater-control-panels'],
@@ -4903,9 +4913,14 @@ export const products = [
     selection: [
       'Match the SiC Rod, Terminal Ends and Furnace Conditions',
       'Dimension the rod and installed assembly from the same reference. Mark which part sits inside the hot chamber and where the ends connect.',
-      { table: [
+      { anchor: 'sic-rod-hot-zone-position', drawing: {
+        src: '/assets/heatthermo-sic-rod-hot-zone-position.webp', width: 2304, height: 1776,
+        alt: 'Two silicon carbide rods with the same diameter and overall length but different cold end lengths that shift the central hot zone by 50 millimetres',
+        caption: 'Two illustrative rods share a 20 mm diameter, 1,200 mm overall length and 700 mm hot zone. With 200 mm and 300 mm cold ends, the hot zone starts 200 mm from the left end. With two 250 mm cold ends, it starts 250 mm from the left end, shifting the hot zone 50 mm toward the right at the same installed datum.',
+      }, table: [
         ['Drawing detail', 'What to provide'],
         ['Hot section and ends', 'Give the specified rod form, hot and cold lengths and outside diameters. Mark terminals and available space around them.'],
+        [['Measure from the same marked end', '#sic-globar-sd-catalog-dimensions'], 'Record both cold-end lengths and the overall length. Check the hot-zone start and finish against the wall openings with the rod in its installed orientation. The Globar installation guide requires the hot zone to stay clear of the support holes.'],
         ['Furnace and supports', 'Show the wall openings and support arrangement. Describe the atmosphere, load or deposits, temperature profile and duty cycle.'],
         ['Electrical requirement', 'Give the original grade or markings, resistance and its measurement conditions, and the furnace’s existing circuit and control arrangement.'],
         [['Record startup and end-of-service resistance data', '/guides/choose-a-heating-element/#furnace-heater-materials'], 'Provide the original element rating and supply range along with measured cold resistance where available. Identify the power-control allowance for resistance change over service and the cold-end position at the wall.'],
@@ -4914,6 +4929,7 @@ export const products = [
     use: 'Typical inquiries include replacement or custom resistance elements for industrial furnaces and kilns with a specified SiC heater design.',
     questions: [
       ['What do I need to quote a replacement SiC heating element?', 'Send the original drawing or markings, rod dimensions, hot and cold lengths, terminals, furnace conditions and resistance specification. Include the installed circuit layout.'],
+      ['Can two SiC rods with the same overall length have different hot-zone positions?', 'Yes. Unequal cold-end lengths can shift the heated span along the rod. Record the two end lengths from a marked end and check the installed orientation, support holes and required heated area.'],
       ['Why does the resistance reference condition matter?', 'The electrical resistance of a SiC element depends on temperature and its condition in service. Provide the specified test condition or original data so the ratings can be compared consistently.'],
     ],
     related: ['ceramic-fiber-heaters', 'mosi2-heating-elements', 'kiln-thermocouples', 'high-temperature', 'high-temperature-lead-wire'],
@@ -4932,9 +4948,14 @@ export const products = [
     selection: [
       'Dimension the Hot Section and Cold Terminal Legs',
       'Show where the legs pass through the furnace lining and where the heated section sits. Use the assembly drawing for the support and terminal clearance.',
-      { table: [
+      { anchor: 'mosi2-terminal-diameter-and-passage-brick', drawing: {
+        src: '/assets/heatthermo-mosi2-terminal-and-passage-brick.webp', width: 2304, height: 1776,
+        alt: 'Kanthal Super 1700 U-shaped element showing 9 millimetre hot legs, 18 millimetre terminals and 2.5 millimetres nominal radial clearance in each 23 millimetre passage hole',
+        caption: 'The Kanthal Super 1700 9/18 example has 9 mm hot-section diameter, 18 mm terminal diameter and 60 mm center spacing. With the handbook’s 23 mm passage-brick hole for this size, a centered terminal has 2.5 mm nominal radial clearance in each hole. Confirm fit using the actual dimensions, tolerances, alignment and support.',
+      }, table: [
         ['Drawing detail', 'What to provide'],
         ['Element form', 'Dimension the hot-section diameter, bend and leg centers. Give terminal diameter and length and the required transition position.'],
+        [['Check cold-end passage and leg centers together', '#mosi2-kanthal-super-catalog-example'], 'Measure both hole diameters and the center spacing where the terminals pass through the lining. The nominal radial clearance for a centered terminal is half the difference between the hole diameter and terminal diameter. Confirm the approved support and actual alignment before checking the hot-section position.'],
         ['Mounting and atmosphere', 'Mark the wall or roof openings, supports and orientation. Provide the furnace atmosphere, temperature range and thermal cycle.'],
         [['Electrical inputs', '/guides/choose-a-heating-element/#furnace-heater-materials'], 'Include the original element grade or specification, terminal arrangement and available power and control data for the installed circuit.'],
         [['Show the heating legs and terminals at temperature', '/guides/choose-a-heating-element/#furnace-heater-materials'], 'Mark the hot-zone leg spacing and terminal support on the furnace section. Include atmosphere, cycle and clearance to adjacent parts across the operating range for the intended mounting.'],
@@ -4944,6 +4965,7 @@ export const products = [
     questions: [
       ['Can MoSi2 replace silicon carbide heating elements?', 'A change from SiC to MoSi2 requires a review of the furnace and power circuit. Compare the hot-zone geometry, supports, atmosphere and electrical behavior during startup and normal operation. Provide the original element grade and drawings so the supply and controller can be checked for the proposed element.'],
       ['What dimensions matter when replacing a U-shaped MoSi2 element?', 'Match the hot section, cold legs, bend outline and leg centers. Include lining thickness, support position, installed electrical specification and original material grade.'],
+      ['What does 9/18 mean on the Kanthal Super MoSi2 drawing?', 'It denotes a 9 mm hot-section diameter and an 18 mm terminal diameter. The center spacing and passage-brick holes are separate dimensions to check on the selected construction.'],
       ['Which operating conditions should go in the quote request?', 'Give the furnace atmosphere, operating and peak temperatures, cycle, support arrangement and electrical requirements. Include any known contamination at the element.'],
     ],
     related: ['ceramic-fiber-heaters', 'silicon-carbide-heating-elements', 'high-temperature', 'kiln-thermocouples', 'type-b'],
@@ -8341,10 +8363,15 @@ export const products = [
     selection: [
       'Match the Plug, Cutout and Rear Wiring',
       'Send the panel drawing and a front view of the mating plug. The cutout, retention method and wire-access depth are separate dimensions.',
-      { table: [
+      { anchor: 'thermocouple-panel-jack-cutout-and-pitch', drawing: {
+        src: '/assets/heatthermo-panel-jack-cutout-and-pitch.webp', width: 2304, height: 1776,
+        alt: 'Front-view panel layout for Omega MPJ thermocouple jacks showing an 8.1 by 16.7 millimetre cutout, 14.3 millimetres horizontal pitch and 23.8 millimetres minimum row pitch',
+        caption: 'Omega lists an 8.1 × 16.7 mm rectangular opening and a 14.3 mm horizontal center spacing for the MPJ miniature jack. At the listed 23.8 mm minimum row spacing, nominal edge-to-edge gaps are 6.2 mm between columns and 7.1 mm between rows. Check the selected jack, clip, actual panel thickness and rear wire access before cutting.',
+      }, table: [
         ['Interface', 'What to provide'],
         ['Front mating face', 'Identify pin shape, spacing and polarity. Allow room to insert and withdraw the plug beside adjacent jacks.'],
         ['Panel retention', 'Give the cutout outline, edge tolerance, sheet thickness and any fixing holes or snap-in features on the drawing.'],
+        [['Lay out a row of miniature jacks', '#thermocouple-panel-jack-omega-mpj-reference'], 'Use the front view to mark opening width and height, then dimension both center spacings. At the published spacings, subtract each opening dimension from its corresponding pitch to calculate the nominal metal left between openings. Review the clip and plug clearance at the actual enclosure.'],
         ['Rear clearance', 'Show the connection style, screwdriver or assembly access and wire bend space behind the jack.'],
         [['Signal contacts', '/guides/thermocouple-wire-color-code/'], 'Give the thermocouple alloy type, compatible internal wiring and polarity convention.'],
         [['Check mating and retention on both sides of the panel', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Give the cutout, panel thickness and protrusion of the plug out front. Measure room for rear terminal access and cable strain relief, and show polarity from the stated viewing side.'],
@@ -11293,7 +11320,7 @@ export const guides = [
           ['Choose an industrial immersion heater by liquid and duty', immersion + '#industrial-immersion-heater-liquid-and-duty'],
           ['Electrical enclosure heaters for condensation control', '/heating-elements/enclosure-heaters/#enclosure-heater-dew-point-and-controls'],
           ['Electric unit heaters for specified washdown areas', '/heating-elements/unit-heaters/washdown/'],
-          ['In-line compressed air heater selection', circulation + 'compressed-air/'],
+          ['Convert reference flow for an in-line compressed air heater', circulation + 'compressed-air/#compressed-air-heater-reference-and-line-flow'],
           ['Size an inline duct heater for airflow and duct connections', '/heating-elements/duct-heaters/inline/#inline-duct-heater-sizing-and-fit'],
           ['Select an inline duct heater and fan for the installed pressure drop', '/heating-elements/duct-heaters/inline/with-fan/#fan-assisted-duct-heater-operating-point'],
           ['Check airflow and startup load for a finned PTC core', '/heating-elements/ptc-ceramic-heaters/air-heating/#ptc-air-heater-startup-and-airflow'],
@@ -11376,11 +11403,11 @@ export const guides = [
         anchor: 'furnace-heater-materials',
         table: [
           ['Element', 'What to specify'],
-          [['Silicon carbide heating elements', '/heating-elements/silicon-carbide-heating-elements/'], 'Rod profile, hot and cold lengths, terminal clearance and resistance reference conditions.'],
+          [['Silicon carbide heating elements', '/heating-elements/silicon-carbide-heating-elements/#sic-rod-hot-zone-position'], 'Rod profile, hot and cold lengths, terminal clearance and resistance reference conditions.'],
           [['Nichrome heating elements', '/heating-elements/open-coil-heaters/nichrome/'], 'Specified alloy, finished coil geometry, support points and cold resistance reference temperature.'],
           [['Electric kiln heating elements', '/heating-elements/open-coil-heaters/kilns/#kiln-heating-element-coil-fit'], 'Installed coil length and pitch, refractory groove, terminal tails and circuit rating by kiln zone.'],
           [['Ceramic heating element insulators', '/heating-elements/open-coil-heaters/ceramic-insulators/#ceramic-heater-insulator-fit'], 'Groove or bore dimensions, mounting details, application temperature and conductor movement.'],
-          [['MoSi2 heating elements', '/heating-elements/mosi2-heating-elements/'], 'Hot and cold section diameters, leg centers, wall openings and terminal layout.'],
+          [['MoSi2 heating elements', '/heating-elements/mosi2-heating-elements/#mosi2-terminal-diameter-and-passage-brick'], 'Hot and cold section diameters, leg centers, wall openings and terminal layout.'],
           [['Ceramic fiber heater modules', '/heating-elements/ceramic-fiber-heaters/'], 'Module thickness, hot-face geometry, insulation seams, heat zones and support layout.'],
         ],
       }],

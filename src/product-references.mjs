@@ -298,6 +298,64 @@ const stripSlotReference = [
   },
 ];
 
+const omegaMpjPanelReference = [
+  'Omega MPJ Miniature Panel Cutout and Spacing',
+  [
+    'The ',
+    ['Omega MPJ Series data sheet', 'https://assets.dwyeromega.com/spec/MPJ.pdf'],
+    ' lists these dimensions for its miniature spring-clip panel jack. MPJ-K-F is the Type K example.',
+  ],
+  {
+    anchor: 'thermocouple-panel-jack-omega-mpj-reference',
+    table: [
+      ['Panel layout detail', 'Listed MPJ dimension', 'Nominal edge gap in the illustrated layout'],
+      ['Rectangular cutout width × height', '8.1 × 16.7 mm', ''],
+      ['Horizontal center spacing', '14.3 mm', '6.2 mm'],
+      ['Minimum row-to-row center spacing', '23.8 mm', '7.1 mm'],
+    ],
+    tableNote: 'The edge gaps are calculated from the listed dimensions and represent the nominal panel material between adjacent openings. Check the latest cutout drawing and tolerances, clip fit, rear terminals and plug access for the actual enclosure.',
+  },
+];
+
+const kanthalMosi2Reference = [
+  'Kanthal Super 1700 Two-Shank Element and Passage Dimensions',
+  [
+    'Pages 15–17 of the ',
+    ['Kanthal Super handbook', 'https://www.kanthal.com/globalassets/kanthal-global/downloads/super-handbook_b_eng.pdf'],
+    ' give a straight-terminal 9/18 ordering example and list a passage-brick hole diameter for this element size.',
+  ],
+  {
+    anchor: 'mosi2-kanthal-super-catalog-example',
+    table: [
+      ['Dimension', 'Kanthal handbook value'],
+      ['Heating-zone diameter / terminal diameter', '9 mm / 18 mm'],
+      ['Two-shank center spacing', '60 mm'],
+      ['Terminal length / heating-zone length in the ordering example', '450 mm / 560 mm'],
+      ['Passage-brick hole diameter for the 9/18 size', '23 mm'],
+    ],
+    tableNote: 'The centered-hole calculation uses nominal sizes. Actual fit also depends on tolerances, alignment and the approved holder and passage brick. Check the furnace lining and support drawing for the selected element.',
+  },
+];
+
+const kanthalGlobarSdReference = [
+  'Kanthal Globar SD Rod Dimensions and Resistance Reference',
+  [
+    'The ',
+    ['Kanthal Globar SD handbook', 'https://www.kanthal.com/globalassets/kanthal-global/downloads/silicon-carbide-heating-elements-globar-sd_b_eng_lr.pdf'],
+    ' lists standard maximum dimensions by diameter on page 5. Its ordering guidance separates overall length from the heated span.',
+  ],
+  {
+    anchor: 'sic-globar-sd-catalog-dimensions',
+    table: [
+      ['Globar SD rod diameter', 'Listed maximum hot-zone length', 'Listed maximum overall length'],
+      ['16 mm', '900 mm', '1,325 mm'],
+      ['20 mm', '1,000 mm', '1,800 mm'],
+      ['25 mm', '1,250 mm', '1,950 mm'],
+    ],
+    tableNote: 'Page 14 gives 1,000 °C element temperature as the reference for nominal resistance. Confirm the hot and cold lengths, end orientation and resistance data for the selected rod. The dimensional ceilings and the illustrated rods are separate reference data.',
+  },
+];
+
 const ptfeClearanceReference = [
   'PTFE Heater Installation Clearances and Catalog Example',
   [
@@ -940,6 +998,9 @@ const referenceEntries = [
   ['enclosure-heaters', enclosureHeaterThermostatReference],
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
   ['strip-heaters', stripSlotReference],
+  ['thermocouple-panel-jacks', omegaMpjPanelReference],
+  ['mosi2-heating-elements', kanthalMosi2Reference],
+  ['silicon-carbide-heating-elements', kanthalGlobarSdReference],
   ['ptfe-immersion-heaters', ptfeClearanceReference],
   ['cartridge-heaters-with-controllers', cartridgeControllerReference],
   ['finned-strip-heaters', finnedStripReplacementReference],
