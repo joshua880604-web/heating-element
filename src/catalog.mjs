@@ -1683,9 +1683,9 @@ export const products = [
       'Match a Type K Probe to the Installed Measurement Point',
       'Mark where the junction must measure and which surface locates the probe after installation. These drawing examples show the dimensions to verify for a compact sheathed probe and a long-insertion assembly.',
       { anchor: 'type-k-probe-drawing', drawing: {
-        src: '/assets/type-k-inconel-probe-drawing-excerpt.png', width: 773, height: 486,
-        alt: 'Type K Inconel 600 sheathed probe drawing excerpt showing a 2.0 mm outside diameter and a 232 mm tip-to-transition dimension',
-        caption: 'Type K drawing excerpt showing an Inconel 600 sheath of Ø2.0 ± 0.1 mm and a 232 mm (+2/0 mm) length from the tip to the transition. Confirm the installed insertion length from the equipment mounting reference.',
+        src: '/assets/type-k-inconel-probe-drawing.webp', width: 2304, height: 1251,
+        alt: 'Type K Inconel 600 probe drawing showing the sensing tip, 2.0 mm sheath diameter, hex crimp and 43 mm transition sleeve',
+        caption: 'The probe drawing specifies an Inconel 600 sheath of Ø2.0 ± 0.1 mm, a tip-to-transition length of 232 mm (+2/0 mm) and a 43 ± 0.3 mm transition. Confirm the installed insertion length from the equipment mounting reference.',
       }, table: [
         ['Assembly decision', 'What to specify'],
         [['Compact sheathed probe', thermo + 'mineral-insulated/inconel/#inconel-probe-sheath-selection'], 'Use the diameter tolerance to check the bore. Mark the installed tip dimension from the mounting face and confirm the available space at the transition.'],
