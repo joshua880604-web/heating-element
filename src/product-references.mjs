@@ -621,6 +621,81 @@ const tempcoCartridgeHeatedLengthReference = [
   },
 ];
 
+const tempcoCartridgeJunctionReference = [
+  'Tempco Built-In Type K Junction Options',
+  [
+    'Page 2-58 of the ',
+    ['Tempco cartridge heater catalog', 'https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityCartridgeCatalogPages.pdf'],
+    ' identifies these built-in Type K junctions. Each option has a different sensing position or sheath connection.',
+  ],
+  {
+    anchor: 'cartridge-heater-tempco-junction-reference',
+    table: [
+      ['Tempco option', 'Junction location', 'Sheath connection'],
+      ['TK1', 'At the disc end', 'Grounded'],
+      ['TK2', '1/8 in (3.175 mm) behind the end disc', 'Ungrounded'],
+      ['TK3', 'Center of the heater length and diameter', 'Ungrounded'],
+    ],
+    tableNote: 'Tempco describes TK3 as a heater-core measurement and advises against using it to control process temperature. Confirm the selected options, available diameter, minimum length and actual thermal contact with the tool.',
+  },
+];
+
+const omegaWasherSeatReference = [
+  'Omega WT Washer Thermocouple Hole and Body Dimensions',
+  [
+    'The ',
+    ['Omega WT data sheet', 'https://assets.dwyeromega.com/spec/WT.pdf'],
+    ' lists the fastener hole and complete washer body dimensions separately. These two ordering codes use Type K and the catalog 12 in lead option.',
+  ],
+  {
+    anchor: 'washer-thermocouple-omega-wt-reference',
+    table: [
+      ['Omega part', 'Nominal screw designation', 'Listed hole diameter', 'Listed body width × length'],
+      ['WTK-8-12', '#8 / M4', '4.32 mm', '6.5 × 22 mm'],
+      ['WTK-10-12', '#10 / M4.5', '4.95 mm', '9 × 25 mm'],
+    ],
+    tableNote: 'Both are catalog grounded-junction examples. Use the latest part drawing for hole and seat tolerances. Check the full fastening stack and access for the side-exit lead.',
+  },
+];
+
+const wikaFlangedRtdImmersionReference = [
+  'WIKA TR10-F Protection Tube and Immersion Reference',
+  [
+    'Pages 11, 13 and 16 of the ',
+    ['WIKA TR10-F data sheet TE 60.06', 'https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6006_en_co.pdf'],
+    ' locate the U1 datum and list the tube sizes and standard insertion lengths.',
+  ],
+  {
+    anchor: 'flanged-rtd-wika-tr10f-reference',
+    table: [
+      ['Check', 'WIKA reference or worked example'],
+      ['Straight protection tube, form 2F', '12 mm outside diameter with 2.5 mm wall is one listed option.'],
+      ['Standard U1 lengths for form 2F', '225, 315 and 465 mm'],
+      ['Immersion into the process medium', 'The data sheet calls for at least 10 times the protection tube outside diameter. For 12 mm OD this gives 120 mm.'],
+      ['Illustrated nozzle example', '225 mm flange-face insertion minus 115 mm to the process opening leaves 110 mm immersed.'],
+    ],
+    tableNote: 'The nozzle distance is illustrative. Use the actual installed flange assembly and application requirements to check insertion, mechanical loads and clearance inside the vessel.',
+  },
+];
+
+const ceramicxQuartzEnvelopeReference = [
+  'Ceramicx Single-Tube Quartz Body and Lead Dimensions',
+  [
+    'Pages 1 and 2 of the ',
+    ['Ceramicx STQH dimension drawings', 'https://www.ceramicx.com/download/18.3d9c369a19ed430dce8d7/1781683430089/STQH_drawings_25w50.pdf'],
+    ' show the two body sizes and identify the unheated region.',
+  ],
+  {
+    anchor: 'quartz-emitter-ceramicx-stqh-reference',
+    table: [
+      ['Ceramicx model', 'Listed body envelope', 'Separate lead dimension shown'],
+      ['STQH 100', '100 × 100 mm', '120 mm'],
+      ['STQH 112', '112 × 112 mm', '120 mm'],
+    ],
+    tableNote: 'The 105 mm reflector opening is an example. Use the current drawing and installed tolerances to check the tube body, support positions, leads and service access.',
+  },
+];
+
 const sanitaryWikaTr21Reference = [
   'WIKA TR21-A Insert Length With TW22 Protection Tube',
   [
@@ -1166,6 +1241,10 @@ const referenceEntries = [
   ['dual-element-thermocouples', dualThermocoupleWikaReference],
   ['ptc-ceramic-heaters', stegoPtcInrushReference],
   ['high-density-cartridge-heaters', tempcoCartridgeHeatedLengthReference],
+  ['cartridge-heaters-with-thermocouple', tempcoCartridgeJunctionReference],
+  ['washer-thermocouples', omegaWasherSeatReference],
+  ['flanged-rtd-probes', wikaFlangedRtdImmersionReference],
+  ['quartz-infrared-heating-elements', ceramicxQuartzEnvelopeReference],
   ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
   ['ceramic-infrared-heating-elements', ceramicxTroughReference],
   ['high-temperature-lead-wire', radixLeadWireReference],

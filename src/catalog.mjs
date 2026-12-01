@@ -1075,7 +1075,7 @@ export const products = [
     applicationDetails: {
       scenarios: [
         ['Injection molds', ['Mark the bore position relative to the mold cavity and any nearby cooling channels. Record the finished bore diameter and tolerance, usable depth and room to withdraw the heater. If an old cartridge is stuck, use the ', ['replacement measurement checklist', '/guides/choose-a-heating-element/#stuck-cartridge-heater-replacement'], ' to document the finished bore and retention before ordering.']],
-        ['Packaging sealing jaws', ['Mark the working seal length and the distance from the heater bore to the sealing face. Give the target jaw temperature, cycle rate and sealing dwell time so the active span and heat duty can be reviewed. Show the sensor position and clearance for wiring as the jaw moves. For a ', ['heater with a built-in thermocouple', cartridge + 'with-thermocouple/'], ', mark the junction position on the jaw drawing.']],
+        ['Packaging sealing jaws', ['Mark the working seal length and the distance from the heater bore to the sealing face. Give the target jaw temperature, cycle rate and sealing dwell time so the active span and heat duty can be reviewed. Show the sensor position and clearance for wiring as the jaw moves. For a ', ['heater with a built-in thermocouple', cartridge + 'with-thermocouple/#cartridge-heater-thermocouple-junction-location'], ', mark the junction position on the jaw drawing.']],
         ['Extrusion dies', ['Show which bores heat each die zone and where the controller senses temperature. Give voltage and power per circuit, the location of each active and cold section, and the expected temperature at the lead exit. Use the ', ['fit and power example', '#cartridge-heater-fit-and-power'], ' to check how bore clearance and active sheath area are calculated.']],
       ],
       photograph: {
@@ -1401,10 +1401,15 @@ export const products = [
     selection: [
       'Specify the Heater and Built-In Thermocouple Together',
       'Dimension the body and sensor junction from the same reference, such as the heater tip. Include the tool drawing so the measurable point can be reviewed in the installed position.',
-      { table: [
+      { anchor: 'cartridge-heater-thermocouple-junction-location', drawing: {
+        src: '/assets/heatthermo-cartridge-heater-thermocouple-junction-location.webp', width: 2304, height: 1776,
+        alt: 'Tempco Type K cartridge thermocouple junction comparison showing TK1 grounded at the disc, TK2 ungrounded 1/8 inch behind the disc and TK3 ungrounded at the heater core center',
+        caption: 'Tempco’s Type K examples have different sensing points. TK1 is grounded to the sheath at the disc end. TK2 is ungrounded 1/8 in behind the disc. TK3 is ungrounded at the center of the heater length and diameter and senses the heater core. Confirm where the process temperature must be measured.',
+      }, table: [
         ['Drawing detail', 'What to send'],
         [['Bore and active length', cartridge], 'Bore diameter and tolerance, usable depth, installed position, heated zone and clearance near the lead exit.'],
         [['Junction and sensing point', '/guides/grounded-vs-ungrounded-thermocouples/'], 'A length from the defined datum to the desired thermocouple junction. Include any grounded or ungrounded construction requirement.'],
+        [['Compare built-in junction positions', '#cartridge-heater-tempco-junction-reference'], 'Use the internal junction drawing to determine whether the sensor is at the disc, set back from it or at the heater core. Separate the junction location and isolation requirements from the sensing point needed for process control.'],
         [['Sensor input and wiring', '/guides/thermocouple-wire-color-code/'], 'Controller input type, thermocouple alloy type, polarity convention and the required extension cable or connector. Label the sensor pair on the wiring drawing.'],
         ['Power leads and routing', 'Supply voltage and wattage, lead insulation and length, connection method, expected temperature at the exit and space to bend and route the leads.'],
         [['Verify which point the built-in junction measures', '/guides/how-to-test-a-thermocouple/#check-millivolt-polarity-and-response'], 'Mark the junction relative to the heated zone and identify any separate tool sensor. Provide the power and sensor leads on the same connector drawing with distinct terminal pairs and sensor polarity.'],
@@ -2408,7 +2413,7 @@ export const products = [
       { table: [
         ['Drawing detail', 'What to provide'],
         ['Sensing bolt', 'Give the thread form, pitch, usable hole depth, seated length and location of the sensing face. Mark room to fit the head and route the lead.'],
-        [['Ring washer beneath a fastener', thermo + 'surface-mount/bolt-on/washer/'], 'Dimension the annular contact, full fastener stack and lead clearance. Show the surface on which the sensor seats.'],
+        [['Ring washer beneath a fastener', thermo + 'surface-mount/bolt-on/washer/#washer-thermocouple-hole-and-seat-width'], 'Dimension the annular contact, full fastener stack and lead clearance. Show the surface on which the sensor seats.'],
         ['Thermal contact and clearance', 'Describe the surface finish and temperature range, nearby heating zones, vibration and any required electrical isolation.'],
         [['Instrument connection', '/guides/thermocouple-wire-color-code/'], 'Confirm the thermocouple type, polarity convention, lead length, insulation and connector or bare-end termination.'],
         [['Dimension the sensor in the fastener stack', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'], 'Show the contact faces, screw or bolt length and remaining thread engagement with the sensor installed. Mark where the cable can exit clear of the tool and adjacent moving parts.'],
@@ -2957,7 +2962,7 @@ export const products = [
         [['Check the probe resistance', '/guides/pt100-wiring-diagram/#check-rtd-sensor'], 'Compare a reading at a known temperature with the Pt100 curve and the expected lead resistance.', 'Repeat the comparison using the configured Pt1000 curve.'],
         [['RTD connector and pinout', rtd + 'connectors/'], 'Show how the Pt100 leads map to the mating contacts and instrument input.', 'Include the Pt1000 lead configuration, mating connector and shielding requirements.'],
         [['Threaded process mounting', rtd + 'threaded-probes/#threaded-rtd-installed-projection'], 'Specify port threads, sealing face and insertion depth.', 'Specify the same mounting dimensions and confirm the Pt1000 instrument input.'],
-        [['Flanged process mounting', rtd + 'flanged-probes/'], 'Specify the mating flange, bolt pattern, sealing face and probe depth.', 'Confirm the mounting drawing and Pt1000 wiring for the receiving input.'],
+        [['Flanged process mounting', rtd + 'flanged-probes/#flanged-rtd-nozzle-and-immersion'], 'Specify the mating flange, bolt pattern, sealing face and probe depth.', 'Confirm the mounting drawing and Pt1000 wiring for the receiving input.'],
         [['Surface mounting', rtd + 'surface-mount/'], 'Show the sensing location, contact footprint, fastening and lead exit.', 'Specify the same contact geometry and confirm the Pt1000 input and wiring.'],
         [['Bearing embedment', rtd + 'bearing-probes/'], 'Dimension the bearing or housing pocket, sensing tip location and lead route.', 'Match the installed pocket and verify the Pt1000 input and wire count.'],
         [['Spring-loaded tip', rtd + 'spring-loaded/'], 'Show the installed travel, mounting seat and contact or thermowell bore.', 'Confirm the Pt1000 input and provide the same installed travel dimensions.'],
@@ -3152,10 +3157,15 @@ export const products = [
     selection: [
       'Match the Flange, Installed Depth and RTD Input',
       'Provide an installed section drawing that shows the mating flange, sensor tip and cable or connection head clearance.',
-      { table: [
+      { anchor: 'flanged-rtd-nozzle-and-immersion', drawing: {
+        src: '/assets/heatthermo-flanged-rtd-nozzle-and-immersion.webp', width: 2304, height: 1776,
+        alt: 'Flanged RTD section showing 225 millimetres from the sealing face to the tip, 115 millimetres to the vessel opening and 110 millimetres immersed into the process',
+        caption: 'In the example, a WIKA TR10-F straight protection tube has a 12 mm outside diameter and 225 mm flange-face insertion U1. A 115 mm installed distance from the face to the vessel interior leaves 110 mm of process immersion. That is 10 mm short of the 120 mm check obtained using WIKA’s guidance of ten tube diameters for this model.',
+      }, table: [
         ['Specification detail', 'What to provide'],
         ['Flange and mounting face', 'List flange dimensions, hole pattern and seating or gasket details. Give any specified pressure rating when the flange forms a process boundary.'],
         [['Insertion and thermowell fit', accessories + 'thermowells/'], 'Measure from the installed reference face to the tip. For a thermowell installation, include the usable bore depth, diameter and probe seating details.'],
+        [['Account for the nozzle before checking the process depth', '#flanged-rtd-wika-tr10f-reference'], 'Measure along the probe axis from the sealing face to the process opening. Subtract this installed distance from the full flange-face insertion to find the length in the process for this geometry. Verify the installed tip position against vessel clearance and the conditions at the measuring point.'],
         [['Resistance input and leads', '/guides/pt100-wiring-diagram/'], 'Confirm the platinum curve, including Pt100 or Pt1000, the wire count, tolerance and how lead wires connect to the instrument.'],
         [['Check tip depth and external withdrawal clearance', '/temperature-sensors/accessories/thermowells/#thermowell-projection-and-probe-fit'], 'Show the nozzle interior and flange face along with the probe insertion. Mark the outside dimensions of the transmitter or head so the assembly can clear nearby structures during withdrawal.'],
       ] },
@@ -3163,6 +3173,7 @@ export const products = [
     use: 'Typical inquiries include flanged RTD assemblies for process equipment, ducts, vessels and compatible thermowells.',
     questions: [
       ['Which dimensions are needed for a flanged RTD replacement?', 'Send the flange diameter, thickness, bolt pattern and sealing interface, plus the probe diameter and installed depth from the seating face. Include the original sensor and wiring specifications.'],
+      ['How does a longer nozzle affect the immersed length of a flanged RTD?', 'With the same probe insertion measured from the flange, a longer nozzle reduces the length extending into the process. Include both the face-to-tip dimension and the face-to-process-opening dimension in the installed section.'],
       ['How should I specify an adjustable flange?', 'Show the allowable insertion range and fastening detail and describe the medium, temperature and pressure. Specify any sealing or pressure-boundary requirements separately.'],
     ],
     related: ['rtd', 'threaded-rtd-probes', 'pt1000-sensors', 'thermowells', 'flanged-thermocouple'],
@@ -5024,7 +5035,7 @@ export const products = [
       { table: [
         ['Selection input', 'What to specify'],
         ['Target and exposure', 'Material, surface finish, heated area, starting and target temperatures, and line speed or dwell time.'],
-        [['Quartz infrared heating elements', infrared + 'quartz/'], 'For a quartz tube, give the active and overall lengths, support spacing, reflector shape and lead or terminal clearances.'],
+        [['Quartz infrared heating elements', infrared + 'quartz/#quartz-emitter-body-and-lead-envelope'], 'For a quartz tube, give the active and overall lengths, support spacing, reflector shape and lead or terminal clearances.'],
         [['Ceramic infrared heating elements', infrared + 'ceramic/#ceramic-ir-emitter-array-span'], 'For a ceramic emitter, give the face profile, mounting details, element spacing and distance to the target.'],
         [['Industrial infrared heating panels', infrared + 'panels/'], 'For a complete panel, give the available mounting envelope, workpiece path, working distance and zone layout.'],
         ['Emitter and reflector layout', 'Available distance to the target, element spacing, reflector outline and any nearby surfaces the radiant field should avoid.'],
@@ -5083,9 +5094,14 @@ export const products = [
     selection: [
       'Specify a Quartz Tube Emitter and Its Working Distance',
       'Provide a machine section drawing that shows the quartz emitter, its supports, the reflector and the target path. For a replacement, include the original element marking and connection drawing.',
-      { table: [
+      { anchor: 'quartz-emitter-body-and-lead-envelope', drawing: {
+        src: '/assets/heatthermo-quartz-emitter-body-and-lead-envelope.webp', width: 2304, height: 1776,
+        alt: 'Ceramicx square single-tube quartz heaters with 100 and 112 millimetre body envelopes compared with a 105 millimetre example reflector opening and a separate 120 millimetre catalog lead dimension',
+        caption: 'The Ceramicx STQH drawings show 100 × 100 mm and 112 × 112 mm body envelopes, with a separate 120 mm lead dimension on both models. At an illustrative 105 mm clear reflector width, the 100 mm body has 5 mm nominal total width clearance and the 112 mm body is 7 mm wider than the opening. Check supports, mounting tolerances and lead routing separately.',
+      }, table: [
         ['Design input', 'What to send'],
         ['Tube and heated span', 'Tube diameter, overall length, active length and position of unheated ends. Show which part of the emitter faces the work.'],
+        [['Check the body and lead envelope at the reflector', '#quartz-emitter-ceramicx-stqh-reference'], 'Compare the tube body with the clear opening. Use the side view and lead route to check terminals, reflectors and supports. Mark the unheated area on the emitter layout when reviewing exposure at the target.'],
         [['Carbon fiber quartz tubes', infrared + 'quartz/carbon-fiber/'], 'Specify the carbon filament, heated length, end supports and power distribution for the radiant zone.'],
         [['Quartz halogen heating tubes', infrared + 'quartz/halogen/'], 'Send the original lamp marking or drawing, rated voltage and power, filament span, tube and end dimensions, terminal layout and reflector. Include cycling and any inrush requirements specified by the equipment.'],
         ['Mount and reflector', 'End support dimensions, orientation, spacing between emitters, reflector shape and clearance for wiring and service.'],
@@ -8158,9 +8174,14 @@ export const products = [
     selection: [
       'Fit the Sensor into the Fastener Stack',
       'Show the washer beneath the fastener head in a section view. Include the existing hardware stack and flat area on the equipment that is available for contact.',
-      { table: [
+      { anchor: 'washer-thermocouple-hole-and-seat-width', drawing: {
+        src: '/assets/heatthermo-washer-thermocouple-hole-and-seat-width.webp', width: 2304, height: 1776,
+        alt: 'Omega WT Type K washer sensor silhouettes showing 4.32 and 4.95 millimetre screw holes and 6.5 and 9 millimetre body widths against an example 8 millimetre seating pocket',
+        caption: 'The Omega WTK-8-12 uses a 4.32 mm hole in a 6.5 × 22 mm body. The WTK-10-12 uses a 4.95 mm hole in a 9 × 25 mm body. In an example seat with 8.0 mm clear width, their nominal width differences are 1.5 mm clearance and 1.0 mm oversize respectively. Verify the screw and approved clamping stack as separate checks.',
+      }, table: [
         ['Fit check', 'What to show'],
         ['Mounting hole', 'Give the nominal fastener diameter and the required clearance through the sensing washer.'],
+        [['Check external body width at a recessed seat', '#washer-thermocouple-omega-wt-reference'], 'Measure the available flat seat or pocket width and length. Compare those values with the complete washer body, then check the hole, fastener stack and lead exit.'],
         ['Seating and stack height', 'Show the maximum ring outside diameter, allowed thickness and flat contact face. Include the equipment’s approved fastening requirements.'],
         ['Lead exit', 'Mark the lead direction from the rim, tool access and the routing space available beside the fastener.'],
         ['Measurement conditions', 'Mark the sensing face and specify thermal cycling, electrical isolation and the instrument input.'],
