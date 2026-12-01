@@ -59,11 +59,13 @@ const productCapacityCategories = new Map([
   ['cartridge-heaters', 'Cartridge Heaters'],
   ['miniature-cartridge-heaters', 'Cartridge Heaters'],
   ['tubular-heaters', 'Tubular Heaters'],
+  ['finned-tubular-heaters', 'Tubular Heaters'],
   ['immersion-heaters', 'Immersion Heaters'],
   ['oil-immersion-heaters', 'Immersion Heaters'],
   ['band-heaters', 'Band Heaters'],
   ['flexible-heaters', 'Flexible Heaters'],
   ['thermocouples', 'Thermocouples & RTDs'],
+  ['compression-fitting-thermocouples', 'Thermocouples & RTDs'],
   ['type-k', 'Thermocouples & RTDs'],
   ['rtd', 'Thermocouples & RTDs'],
 ]);
