@@ -1203,6 +1203,84 @@ const thermocoupleToleranceReferences = Object.entries(thermocoupleToleranceBand
   ],
 ]);
 
+const wikaSpringLoadedRtdReference = [
+  'WIKA TR10-A Insert Tolerance and Spring Travel',
+  [
+    'Page 6 of the ',
+    ['WIKA TR10-A data sheet TE 60.01', 'https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6001_en_co.pdf'],
+    ' gives insert tolerances and thermowell fit guidance for this model.',
+  ],
+  {
+    anchor: 'spring-loaded-rtd-wika-tr10a-reference',
+    table: [
+      ['Check', 'Published WIKA TR10-A values or guidance'],
+      ['Standard 6 mm insert', 'Diameter tolerance +0/−0.10 mm, giving 5.90–6.00 mm.'],
+      ['Thermowell bore relative to insert', 'Bore diameter no more than 1 mm larger than the insert diameter. WIKA notes that gaps above 0.5 mm reduce heat transfer and adversely affect response.'],
+      ['Spring-loaded tip', '10 mm maximum spring travel. Select the installed length so the insert presses against the thermowell bottom.'],
+    ],
+    tableNote: 'Use the specified tolerances for the actual bore and insert. Check for both a free fit at the tightest diameter combination and acceptable heat transfer at the largest gap.',
+  },
+];
+
+const moldMastersHotRunnerCardReference = [
+  'Mold-Masters TempMaster M2+ Control Card Ratings',
+  [
+    'The ',
+    ['Mold-Masters TempMaster M2+ specifications', 'https://www.moldmasters.com/products/controllers/tempmaster-m2-plus'],
+    ' list interchangeable cards with different zone counts and per-zone current ratings.',
+  ],
+  {
+    anchor: 'hot-runner-controller-mold-masters-card-reference',
+    table: [
+      ['Zones per card', 'Current per zone'],
+      ['6', '5 A'],
+      ['4', '15 A'],
+      ['2', '20 A'],
+      ['2', '30 A'],
+      ['1', '40 A'],
+    ],
+    tableNote: 'These ratings describe individual zones. Verify the power available to the populated rack, the expected simultaneous load, and the heater and sensor connections. The M2+ lists software-selectable Type J or K thermocouple inputs.',
+  },
+];
+
+const kanthalCeramicFiberPanelReference = [
+  'Kanthal Superthal Flat Ceramic Fiber Panel Specifications',
+  [
+    'The ',
+    ['Kanthal Superthal flat panel data sheet', 'https://www.kanthal.com/globalassets/kanthal-global/downloads/superthal-heating-modules-flat-panels_ts_eng_lr.pdf'],
+    ' describes panels designed for horizontal use with integrated MoSi₂ heating elements.',
+  ],
+  {
+    anchor: 'ceramic-fiber-heater-kanthal-flat-panel-reference',
+    table: [
+      ['Selection item', 'Published flat panel specification'],
+      ['Standard fiber thickness', '125 mm'],
+      ['Maximum panel length', '1,000 mm'],
+      ['Terminals', 'Straight or bent 90° with fixed contacts'],
+      ['Maximum continuous operating temperature', '1,600 °C in air'],
+    ],
+    tableNote: 'Kanthal designs the panel dimensions and element layout for the application. Confirm the unit drawing and mounting details for the specified furnace cycle, atmosphere and available installation space.',
+  },
+];
+
+const televacVacuumGaugeRangeReference = [
+  'Televac 2A Gauge Tube Range and Mounting Orientation',
+  [
+    'The ',
+    ['Televac 2A product specifications', 'https://www.frederickscompany.com/products/2a-thermocouple/'],
+    ' give the base range and the model-specific extension with the MX2A.',
+  ],
+  {
+    anchor: 'vacuum-gauge-televac-2a-reference',
+    table: [
+      ['Condition', 'Published value', 'Mounting orientation'],
+      ['Base range', '0.001–20 Torr', 'Any within the stated interval'],
+      ['With MX2A', '0.001–1,000 Torr', 'Vertical for the range above 20 Torr'],
+    ],
+    tableNote: 'The listed calibration medium is dry air or nitrogen. Confirm the required accuracy at the pressures of interest and check calibration for the actual process gas.',
+  },
+];
+
 const referenceEntries = [
   ...thermocoupleReferences,
   ['thermocouples', thermocoupleFamilyReference],
@@ -1244,6 +1322,10 @@ const referenceEntries = [
   ['cartridge-heaters-with-thermocouple', tempcoCartridgeJunctionReference],
   ['washer-thermocouples', omegaWasherSeatReference],
   ['flanged-rtd-probes', wikaFlangedRtdImmersionReference],
+  ['spring-loaded-rtd-probes', wikaSpringLoadedRtdReference],
+  ['hot-runner-temperature-controllers', moldMastersHotRunnerCardReference],
+  ['ceramic-fiber-heaters', kanthalCeramicFiberPanelReference],
+  ['thermocouple-vacuum-gauge-tubes', televacVacuumGaugeRangeReference],
   ['quartz-infrared-heating-elements', ceramicxQuartzEnvelopeReference],
   ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
   ['ceramic-infrared-heating-elements', ceramicxTroughReference],

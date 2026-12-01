@@ -2965,7 +2965,7 @@ export const products = [
         [['Flanged process mounting', rtd + 'flanged-probes/#flanged-rtd-nozzle-and-immersion'], 'Specify the mating flange, bolt pattern, sealing face and probe depth.', 'Confirm the mounting drawing and Pt1000 wiring for the receiving input.'],
         [['Surface mounting', rtd + 'surface-mount/'], 'Show the sensing location, contact footprint, fastening and lead exit.', 'Specify the same contact geometry and confirm the Pt1000 input and wiring.'],
         [['Bearing embedment', rtd + 'bearing-probes/'], 'Dimension the bearing or housing pocket, sensing tip location and lead route.', 'Match the installed pocket and verify the Pt1000 input and wire count.'],
-        [['Spring-loaded tip', rtd + 'spring-loaded/'], 'Show the installed travel, mounting seat and contact or thermowell bore.', 'Confirm the Pt1000 input and provide the same installed travel dimensions.'],
+        [['Spring-loaded tip', rtd + 'spring-loaded/#spring-loaded-rtd-insert-and-bore-fit'], 'Show the installed travel, mounting seat and contact or thermowell bore.', 'Confirm the Pt1000 input and provide the same installed travel dimensions.'],
         [['Dual-element probe', rtd + 'dual-element/'], 'Identify both Pt100 circuits, lead groups and instrument inputs.', 'Specify the element curve and wiring for each instrument.'],
         [['Sanitary process connection', rtd + 'sanitary/#sanitary-rtd-probe-insert-and-process-length'], 'Give the process fitting, insertion depth and cleaning cycle.', 'Match the process connection and confirm the Pt1000 input and wiring.'],
       ] },
@@ -3063,18 +3063,24 @@ export const products = [
     selection: [
       'Specify the Mounting Seat and Spring Travel',
       'Use a section through the installed assembly. Mark the tip contact point, the mounting reference and the available movement.',
-      { table: [
+      { anchor: 'spring-loaded-rtd-insert-and-bore-fit', drawing: {
+        src: '/assets/heatthermo-spring-loaded-rtd-insert-fit-drawing.webp', width: 2304, height: 1776,
+        alt: 'Spring-loaded RTD cross-sections of 6.00 and 5.90 millimetre inserts in a 7.00 millimetre bore, showing diametral and centered radial gaps',
+        caption: 'In an illustrative 7.00 mm thermowell bore, the 6.00 mm nominal WIKA TR10-A insert gives a 1.00 mm diametral gap. At its 5.90 mm lower tolerance limit, the difference is 1.10 mm, or 0.55 mm radially with the insert centered. That exceeds WIKA’s 1 mm diametral recommendation for this model. Check the working spring travel separately.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Tip and pocket fit', accessories + 'thermowells/'], 'Give bore diameter, usable depth, seating reference and tip geometry. Show the intended contact position.'],
         ['Spring and adapter', 'Give free and installed lengths, working travel and the adapter or thread dimensions. Include variation in the installed depth.'],
         [['Input and leads', '/guides/pt100-wiring-diagram/'], 'Confirm curve, wire count and pinout, and give the cable length, routing and temperature at the transition.'],
         [['Check tip seating through the available spring travel', '/temperature-sensors/accessories/thermowells/#thermowell-projection-and-probe-fit'], 'Show the usable pocket depth, probe free reach and adapter seating face. Verify working compression for the assembled dimensions and include any movement caused by service temperature.'],
+        [['Compare the bore with the smallest permitted insert', '#spring-loaded-rtd-wika-tr10a-reference'], 'Subtract the minimum insert diameter from the maximum bore diameter to find the largest diametral gap. Use the opposite limits to check that the insert still fits at the tightest combination.'],
       ] },
     ],
     use: 'Typical inquiries include removable probes for thermowells and spring-contact probes for machinery with a defined sensing point.',
     questions: [
       ['What is the purpose of the spring?', 'The spring maintains probe tip contact in the specified installed position. Provide the pocket depth, seating dimensions and range of travel so the contact can be reviewed.'],
       ['What dimensions identify a replacement spring-loaded RTD?', 'Confirm the mount, sheath diameter, seated tip position and working travel. Include the RTD type, wire count and lead termination.'],
+      ['Can a spring-loaded RTD fit in the thermowell and still respond slowly?', 'Yes. The spring can maintain tip contact while excessive clearance around the insert reduces heat transfer. Check the diameter tolerances and installed spring compression for the selected assembly.'],
     ],
     related: ['rtd', 'threaded-rtd-probes', 'thermowells', 'spring-loaded-thermocouple'],
     guides: ['pt100-wiring-diagram', 'pt100-vs-pt1000', 'thermowell-selection-guide'],
@@ -3418,7 +3424,7 @@ export const products = [
         [['Thermocouple terminal block', accessories + 'terminal-blocks/'], 'Head footprint, mounting hole spacing, isolated circuit count, conductor size and marking for each pair.'],
         [['Standalone connection head housing', accessories + 'connection-heads/'], 'Probe-side thread, cable entry, insert dimensions, lid clearance and installed exposure.'],
         [['Thermocouple vacuum feedthrough', accessories + 'vacuum-feedthroughs/'], 'Chamber flange, requested seal performance, thermocouple pairs and pinout on both sides.'],
-        [['Thermocouple vacuum gauge tube', accessories + 'vacuum-gauge-tubes/'], 'Original gauge and tube references, process gas, pressure range, port and instrument pinout.'],
+        [['Thermocouple vacuum gauge tube', accessories + 'vacuum-gauge-tubes/#thermocouple-vacuum-gauge-controller-range'], 'Original gauge and tube references, process gas, pressure range, port and instrument pinout.'],
         [['Connection head assembly', thermo + 'connection-head/'], 'Head mounting, terminal layout, cable entry and space to open the cover.'],
         [['Custom thermowell', accessories + 'thermowells/'], 'Process connection, insertion length, probe diameter and bore fit. Include fluid, pressure and flow when relevant.'],
         [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/'], 'Required tube material, mounting, wall and probe dimensions, process atmosphere and temperature cycle.'],
@@ -3478,18 +3484,24 @@ export const products = [
     selection: [
       'Verify the Instrument, Pressure Range and Vacuum Port',
       'Provide the original tube label and the gauge manual or specification. Identify the physical connection and the electrical mapping separately.',
-      { table: [
+      { anchor: 'thermocouple-vacuum-gauge-controller-range', drawing: {
+        src: '/assets/heatthermo-televac-2a-vacuum-pressure-range-drawing.webp', width: 2304, height: 1776,
+        alt: 'Logarithmic Torr scale comparing the Televac 2A base range from 0.001 to 20 Torr with the MX2A range to 1,000 Torr, with vertical mounting above 20 Torr',
+        caption: 'The Televac 2A base range is 0.001–20 Torr. With the MX2A, the published range extends to 1,000 Torr. Mount the gauge vertically for readings above 20 Torr. An illustrative 200 Torr reading falls outside the base range. Check accuracy and calibration conditions for the intended reading.',
+      }, table: [
         ['Review item', 'Include in your inquiry'],
         ['Gauge and tube pairing', 'Give the gauge model, original tube reference, pinout and the tube characteristics specified by the instrument manufacturer.'],
         ['Gas and pressure range', 'State the working gas, measuring interval and units, and any required calibration, acceptance tests or documentation.'],
         [['Vacuum connection', accessories + 'vacuum-feedthroughs/'], 'Specify the mating port, sealing interface, mounted clearance, exposure and leak-test criteria for the equipment.'],
         ['Separate vacuum indication from the chamber temperature circuit', 'Provide the vacuum readout model and its approved gauge tube reference. Include the process gas, expected pressure range and mechanical connection so the replacement can be checked against the readout characteristics.'],
+        [['Verify the upper pressure range by readout and orientation', '#vacuum-gauge-televac-2a-reference'], 'Record the highest and lowest pressures the instrument must indicate. Compare them with the range, mounting orientation and calibration conditions of the specified tube and readout pairing.'],
       ] },
     ],
     use: 'Typical inquiries include replacement vacuum gauge tubes and OEM designs with a specified thermocouple gauge instrument.',
     questions: [
       ['Is the port size enough to identify a replacement gauge tube?', 'Match the instrument model, tube characteristics and pinout as well as the process connection. Provide the original tube reference for compatibility review.'],
       ['Why does the process gas matter?', 'Gas composition affects heat transfer in the tube and the pressure indication. State the working gas and any indication or calibration requirements for the gauge.'],
+      ['Can changing the readout extend the pressure range of the same gauge tube?', 'It can where the manufacturer specifies that pairing. For the Televac 2A example, the MX2A extends the published upper limit from 20 Torr to 1,000 Torr, with vertical mounting above 20 Torr.'],
     ],
     related: ['thermocouple-feedthroughs', 'sensor-accessories', 'thermocouple-connectors'],
     guides: ['how-thermocouples-work'],
@@ -4909,7 +4921,7 @@ export const products = [
           ['Coil fit on the nozzle', 'Give the nozzle outside diameter and tolerance across the heated zone. Show shoulders or changes in diameter, the retaining method and the space available around the installed coil.'],
           ['Turn pitch and heated span', 'Measure pitch parallel to the nozzle axis between corresponding points on neighboring turns. For five successive turn centers on the same side of the section, 4 mm pitch gives four intervals, or 16 mm from first center to fifth. Dimension overall length and the heated boundaries on the drawing.'],
           ['Lead outlet angle and clearance', 'State the viewing direction for the end view and mark the lead outlet angle relative to the chosen nozzle feature. Show the cold section, lead bend space and nearby tooling.'],
-          [['Thermocouple and controller connection', '/temperature-controls/hot-runner-controllers/'], 'Locate the thermocouple in the heated zone on the drawing as required by the tool design. List sensor type and connector pinout separately from the heater supply and power leads.'],
+          [['Thermocouple input and controller load per zone', '/temperature-controls/hot-runner-controllers/#hot-runner-controller-zone-current'], 'Locate the thermocouple in the heated zone on the drawing as required by the tool design. List sensor type and connector pinout separately from the heater supply and power leads.'],
         ],
         links: [['Compare catalog heater-only and Type J versions', '#hot-runner-coil-catalog-example']],
       },
@@ -6612,13 +6624,18 @@ export const products = [
     selection: [
       'Map the Controller Channels to the Mold Zones',
       'List the nozzle and manifold zones with a unique tag for each one. Use the same tags on the controller schedule, heater drawing and connector pinout.',
-      { table: [
+      { anchor: 'hot-runner-controller-zone-current', drawing: {
+        src: '/assets/heatthermo-hot-runner-controller-zone-current-drawing.webp', width: 2304, height: 1776,
+        alt: 'Hot runner controller load chart comparing 10 A and 18 A example heater circuits with Mold-Masters TempMaster M2+ card ratings of 15 A and 20 A per zone',
+        caption: 'At 240 V across each illustrative resistive heater circuit, 2.40 kW draws 10 A and 4.32 kW draws 18 A at rated conditions. The 18 A circuit exceeds the 15 A per-zone rating of the four-zone TempMaster M2+ card by 3 A. The two-zone 20 A card clears the per-zone current comparison. Verify the rack supply, simultaneous loading and connector ratings for the complete system.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Zone schedule', '/glossary/#hot-runner-temperature-controller'], 'Identify each nozzle or manifold zone, its temperature range, controls and alarm requirements.'],
         [['Heater output', '/heating-elements/coil-heaters/'], 'Give the voltage, wattage and current per heater. Confirm the zone count and available supply.'],
         [['Sensor input', '/guides/thermocouple-wire-color-code/'], 'Specify the thermocouple type, polarity and zone mapping. Include the corresponding input pins at both ends of the cable.'],
         ['Mold connection', 'Provide the mating connector drawing and pinout for heater and sensor circuits. Include required cable length, routing and clearance.'],
         [['Cross-check heater and sensor channel numbers', '/guides/choose-a-heating-element/#pid-controller-setup'], 'On the mold connector drawing, map each power pair to its thermocouple pair and tool zone. During controlled commissioning, verify that the intended zone responds to the command and the matching channel reports the temperature rise.'],
+        [['Compare calculated current with the card rating', '#hot-runner-controller-mold-masters-card-reference'], 'Use the voltage across the complete resistive circuit connected to that zone and its total rated power at that voltage. Check the result against the rating for that zone. Verify the rack loading and connector configuration against the manufacturer’s documentation.'],
       ] },
     ],
     use: 'Typical inquiries include injection molds with coil heaters on the nozzles and separate heating zones in the manifold.',
@@ -6626,6 +6643,7 @@ export const products = [
       ['How does a hot runner temperature controller work?', 'Each channel compares its thermocouple reading with the setpoint and adjusts power to the assigned heater. Verify that each sensor input and heater output belong to the same mold zone. Use the wiring schedule and connector pinout to confirm that pairing.'],
       ['Can a hot runner controller be matched by the number of zones alone?', 'Provide the heater load, thermocouple type and full pinout for each zone in addition to the zone count. The controller output and cable must match the mold wiring.'],
       ['Which zones should be listed in the quote request?', 'List nozzle and manifold zones separately and include the heater load, sensor type and connector pins for each. Identify spare capacity or special startup requirements.'],
+      ['How do I check whether a 15 A hot runner zone can run my heater?', 'Divide the resistive circuit’s rated watts by the rated voltage across it to estimate the nominal full-output current. A 4.32 kW circuit rated at 240 V draws 18 A, above the 15 A zone rating. Confirm the actual load and any manufacturer limits before selecting the card.'],
     ],
     related: ['coil-heaters', 'pid-temperature-controllers', 'heater-control-panels', 'type-k', 'thermocouple-terminal-blocks'],
     guides: ['choose-a-heating-element', 'thermocouple-wire-color-code'],
@@ -6673,13 +6691,18 @@ export const products = [
     selection: [
       'Match the Furnace Geometry and Heat Zones',
       'Provide a chamber section showing the work zone, insulation and supports. Mark each heated zone, edge clearance and lead exit.',
-      { table: [
+      { anchor: 'ceramic-fiber-heater-roof-envelope', drawing: {
+        src: '/assets/heatthermo-ceramic-fiber-heater-roof-envelope-drawing.webp', width: 2304, height: 1776,
+        alt: 'Furnace roof section showing a 125 millimetre ceramic fiber panel body within a 150 millimetre envelope and 25 millimetres remaining behind the body before hardware',
+        caption: 'A Kanthal Superthal flat panel lists a standard 125 mm fiber body. In a furnace roof with an illustrative 150 mm from the chamber hot face to the nearest rear obstruction, 25 mm of depth remains before accounting for contacts, leads, supports and required clearances. Check the actual assembly drawing to verify fit and service access.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Hot-face and module dimensions', '/glossary/#ceramic-fiber-heater'], 'Show the flat or curved profile, module thickness and location of any seams, fasteners or sensors.'],
         ['Furnace atmosphere and cycle', 'State the atmosphere, vapors or deposits, operating temperature range, dwell and frequency of heating and cooling cycles.'],
         [['Circuit load and temperature sensing', thermo + 'high-temperature/'], 'Provide the supply, required load per zone and sensor positions. Include space for terminals and service access.'],
         [['Insulation and supports', '/guides/choose-a-heating-element/#furnace-heater-materials'], 'Identify the adjacent lining, installed supports, insulation requirements and how the module will be removed for service.'],
         [['Mark hot-face joints relative to element support', '/guides/choose-a-heating-element/#furnace-heater-materials'], 'Dimension joints, module anchors and electrical exits on the furnace drawing. Compare clearances and support for the element through the specified firing cycle and atmosphere.'],
+        [['Check the installed depth of a horizontal panel', '#ceramic-fiber-heater-kanthal-flat-panel-reference'], 'Mark the hot face and nearest obstruction on the furnace section. Fit the body, terminals, brackets and lead bends within the available depth, and show where the panel can be withdrawn for service.'],
       ] },
     ],
     use: 'Typical inquiries include thermal processing chambers and OEM furnace equipment that require the heat source and insulation in one module.',
@@ -6687,6 +6710,7 @@ export const products = [
       ['How does ceramic fiber insulation affect heat loss in a furnace heater module?', 'Ceramic fiber slows heat flow from the hot face toward the furnace shell. The resistance element supplies the heat. Share the insulation thickness, seam and support layout, and target cold-face temperature to review heat loss through the module.'],
       ['Can a ceramic fiber heater follow a curved chamber wall?', 'A curved module can be reviewed from a chamber drawing. Include inner and outer radii, heated length, panel gaps, mounting method and terminal locations.'],
       ['What determines the usable temperature of a module?', 'Review the specific element and insulation materials together with the atmosphere, heat cycling and required load. Provide normal and peak temperatures and dwell times so the assembly can be assessed.'],
+      ['Does the stated fiber thickness tell me how deep the furnace roof opening needs to be?', 'Use the body thickness as the starting dimension. Add the space needed for the terminal and support layout, electrical clearances and lead routing. Verify the dimensions and removal path on the installed section drawing.'],
     ],
     related: ['silicon-carbide-heating-elements', 'mosi2-heating-elements', 'ceramic-infrared-heating-elements', 'high-temperature', 'kiln-thermocouples'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
@@ -11474,7 +11498,7 @@ export const guides = [
           [['Electric kiln heating elements', '/heating-elements/open-coil-heaters/kilns/#kiln-heating-element-coil-fit'], 'Installed coil length and pitch, refractory groove, terminal tails and circuit rating by kiln zone.'],
           [['Ceramic heating element insulators', '/heating-elements/open-coil-heaters/ceramic-insulators/#ceramic-heater-insulator-fit'], 'Groove or bore dimensions, mounting details, application temperature and conductor movement.'],
           [['MoSi2 heating elements', '/heating-elements/mosi2-heating-elements/#mosi2-terminal-diameter-and-passage-brick'], 'Hot and cold section diameters, leg centers, wall openings and terminal layout.'],
-          [['Ceramic fiber heater modules', '/heating-elements/ceramic-fiber-heaters/'], 'Module thickness, hot-face geometry, insulation seams, heat zones and support layout.'],
+          [['Ceramic fiber heater modules', '/heating-elements/ceramic-fiber-heaters/#ceramic-fiber-heater-roof-envelope'], 'Module thickness, hot-face geometry, insulation seams, heat zones and support layout.'],
         ],
       }],
     ],
