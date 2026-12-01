@@ -1858,7 +1858,383 @@ const wikaTfs135ResetReference = [
   },
 ];
 
+const tempcoTubularElectricalByDiameterReference = [
+  'Tempco Tubular Element Electrical Limits by Sheath Diameter',
+  [
+    'The ',
+    ['Tempco tubular design specifications, p. 10-3, Table 1', 'https://www.tempco.com/Tempco/Resources/10-Tubular-Resources/TubularsSpecsTolrncs.pdf'],
+    ' list electrical limits and sheath lengths by diameter. Use the rows to screen a proposed envelope before requesting a specific element.',
+  ],
+  {
+    anchor: 'tempco-tubular-electrical-by-diameter',
+    table: [
+      ['Nominal sheath diameter', 'Listed maximum voltage', 'Listed maximum current', 'Listed range of sheath length'],
+      ['0.260 in (6.6 mm)', '250 V', '15 A', '11–200 in'],
+      ['0.315 in (8.0 mm)', '480 V', '30 A', '11–200 in'],
+      ['0.375 in (9.5 mm)', '600 V', '30 A', '11–200 in'],
+      ['0.430 in (10.9 mm)', '600 V', '40 A', '11–255 in'],
+    ],
+    tableNote: 'For a proposed 480 V circuit, the 0.260 in row does not meet the voltage requirement. The larger rows are catalog screening examples. Final circuit selection also depends on active length, resistance, surface loading, formation and terminations.',
+    links: [
+      ['Compare straight lengths and cold ends', '/heating-elements/tubular-heaters/straight/#tempco-straight-tubular-lengths'],
+      ['Check the U-bend envelope', '/heating-elements/tubular-heaters/u-shaped/#tempco-u-shaped-bend'],
+      ['Select the alloy by medium and sheath temperature', '/heating-elements/tubular-heaters/incoloy/#tempco-incoloy-800-and-840'],
+    ],
+  },
+];
+
+const tempcoStraightTubularLengthsReference = [
+  'Tempco Straight Sheath Length, Heated Length and Cold Ends',
+  [
+    'The ',
+    ['Tempco tubular design specifications, p. 10-3, Table 2', 'https://www.tempco.com/Tempco/Resources/10-Tubular-Resources/TubularsSpecsTolrncs.pdf'],
+    ' use separate tolerances for the sheath and active length. The minimum unheated section applies at each end.',
+  ],
+  {
+    anchor: 'tempco-straight-tubular-lengths',
+    drawing: {
+      src: '/assets/heatthermo-straight-tubular-heater-length-datums.webp', width: 2304, height: 1776,
+      alt: 'Straight tubular heater dimensional diagram showing a nominal 24 inch sheath, two minimum 1.25 inch cold ends and a 21.5 inch nominal balance.',
+      caption: 'The 24 in example falls in Tempco’s 20–50 in sheath band. At the nominal body length, allowing the minimum 1¼ in per cold end leaves 21.5 in between the two allowances.',
+    },
+    table: [
+      ['Nominal sheath length band', 'Sheath length tolerance', 'Heated length tolerance', 'Minimum unheated length at each end'],
+      ['11–20 in', '±3/32 in', '±1/4 in', '1 in'],
+      ['20–50 in', '±1/8 in', '±1/2 in', '1¼ in'],
+      ['50–80 in', '±5/32 in', '±7/8 in', '1½ in'],
+    ],
+    tableNote: 'For a straight 24 in nominal sheath in the second band, 24 − 2 × 1.25 = 21.5 in is the nominal length available between two minimum cold lengths. Use the approved drawing and tolerances to check actual active length and terminal clearance.',
+  },
+];
+
+const tempcoUShapedBendReference = [
+  'Tempco FT3 U-Shape and Published Bend Dimensions',
+  [
+    'The ',
+    ['Tempco tubular bend formations drawing, p. 10-9', 'https://www.tempco.com/Tempco/Resources/10-Tubular-Resources/TubularBendFormGuide.pdf'],
+    ' labels tube diameter, the radius R and the leg spacing H separately on its FT3 profile. The table publishes different minimum radii for factory and field bends.',
+  ],
+  {
+    anchor: 'tempco-u-shaped-bend',
+    table: [
+      ['Sheath diameter', 'Factory minimum R', 'Field minimum R'],
+      ['0.260 in', '3/8 in', '3/4 in'],
+      ['0.315 in', '1/2 in', '1 in'],
+      ['0.375 in', '9/16 in', '2 in'],
+    ],
+    tableNote: 'A drawing specifying R = 3/4 in for a 0.315 in sheath meets the tabulated factory minimum and falls below the field minimum. Review the finished U shape, pin-to-winding transitions and the supplier’s R dimension convention before releasing a drawing.',
+    links: [
+      ['Compare formed elements supplied straight for approved field forming', '/heating-elements/tubular-heaters/flexible/#tempco-tubular-field-forming'],
+    ],
+  },
+];
+
+const tempcoTubularFieldFormingReference = [
+  'What to Mark Before Forming a Tubular Element',
+  [
+    'For its conventional metal-sheathed tubular elements, ',
+    ['Tempco’s bend formation instructions, p. 10-9', 'https://www.tempco.com/Tempco/Resources/10-Tubular-Resources/TubularBendFormGuide.pdf'],
+    ' flag both bend radius and the location of the terminal pin-to-winding junction. Check the instructions for the exact forming-ready product ordered.',
+  ],
+  {
+    anchor: 'tempco-tubular-field-forming',
+    table: [
+      ['Feature on Tempco’s drawing', 'Catalog instruction'],
+      ['Pin-to-resistance-wire junction', 'Avoid bending within 1/2 in of the junction unless the bend radius is at least 3 in.'],
+      ['Field forming example, 0.375 in sheath', 'Minimum R of 2 in and minimum S of 5/8 in on the forming layout.'],
+      ['Tight factory bends', 'Some bends require recompaction to maintain insulation density and dielectric strength.'],
+    ],
+    tableNote: 'A centerline route alone leaves the pin-to-winding position unresolved. Mark the no-bend areas between the terminals and heated span, and have the manufacturer confirm the forming process for the selected construction.',
+    links: [
+      ['Review the fixed U-form and radius table', '/heating-elements/tubular-heaters/u-shaped/#tempco-u-shaped-bend'],
+    ],
+  },
+];
+
+const tempcoIncoloy800And840Reference = [
+  'Compare Alloy 800 and 840 by Sheath Specification',
+  [
+    'The ',
+    ['Tempco tubular sheath specifications, p. 10-3', 'https://www.tempco.com/Tempco/Resources/10-Tubular-Resources/TubularsSpecsTolrncs.pdf'],
+    ' list Alloy 800 and Alloy 840 separately. The ',
+    ['Special Metals Alloy 800 bulletin', 'https://www.specialmetals.com/documents/technical-bulletins/incoloy/incoloy-alloy-800.pdf'],
+    ' identifies Alloy 800 as UNS N08800.',
+  ],
+  {
+    anchor: 'tempco-incoloy-800-and-840',
+    table: [
+      ['Tempco sheath grade', 'Listed nickel', 'Listed chromium', 'Listed maximum sheath temperature'],
+      ['Alloy 800', '30–35%', '19–23%', '1,600 °F (871 °C)'],
+      ['Alloy 840', '18–20%', '18–22%', '1,600 °F (871 °C)'],
+    ],
+    tableNote: 'These are Tempco’s sheath specifications. Confirm the material designation on the heater drawing and material record. Evaluate the installed sheath temperature, medium, deposits and watt density separately.',
+  },
+];
+
+const tempcoTubularStainlessSheathReference = [
+  'Tempco Tubular Sheath Grade and Temperature Reference',
+  [
+    'The ',
+    ['Tempco tubular sheath specifications, p. 10-3', 'https://www.tempco.com/Tempco/Resources/10-Tubular-Resources/TubularsSpecsTolrncs.pdf'],
+    ' list three stainless sheath grades. Choose the grade with the actual liquid or atmosphere, contaminants and cleaning process in view.',
+  ],
+  {
+    anchor: 'tempco-tubular-stainless-sheath',
+    table: [
+      ['Listed grade', 'Distinguishing detail in the catalog', 'Listed maximum sheath temperature'],
+      ['304 stainless steel', '18–20% chromium and 8–11% nickel', '1,200 °F (649 °C)'],
+      ['316 stainless steel', '2–3% molybdenum in the listed composition', '1,200 °F (649 °C)'],
+      ['321 stainless steel', 'Titanium-modified composition', '1,200 °F (649 °C)'],
+    ],
+    tableNote: 'Check chemical compatibility separately. Confirm the exact grade and the maximum expected sheath temperature during operation, including the effects of flow, scale buildup and cleaning.',
+  },
+];
+
+const bandHeaterConstructionFitReference = [
+  'Choose the Band Construction From the Installed Access',
+  [
+    'A full ring can slide over an accessible barrel end. If the end is blocked, check an approved split or expandable construction and the clamp locations. The catalogs distinguish ',
+    ['Tempco mica Duraband', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/DurabandsCatalogPages.pdf'],
+    ' from ',
+    ['Tempco ceramic bands', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/CeramicBandsCatalogPages.pdf'],
+    ' and give separate limits by clamping style.',
+  ],
+  {
+    anchor: 'band-heater-construction-fit',
+    table: [
+      ['Installation decision', 'Check next'],
+      [['Small barrel or nozzle with a narrow land', '/heating-elements/band-heaters/mica/#tempco-mica-band-clamp-limits'], 'Compare the installed diameter and useful width with the minimum for the actual strap and terminal style.'],
+      [['Limited radial space around a band', '/heating-elements/band-heaters/ceramic/#tempco-ceramic-band-radial-build'], 'Compare body build per side with the available radial clearance. Include clamp and terminal projection separately.'],
+      [['Barrel end blocked by equipment', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Confirm the number of sections, the insertion path, clamp access and circuit ratings per section.'],
+    ],
+    tableNote: 'Show the barrel, heater and machine guard on one drawing. Mark any interruptions in the contact area and the available service path.',
+  },
+];
+
+const tempcoMicaBandClampLimitsReference = [
+  'Tempco Duraband Minimum Fit by Clamping Style',
+  [
+    'The ',
+    ['Tempco Duraband catalog, p. 1-26', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/DurabandsCatalogPages.pdf'],
+    ' sets different minimum inside diameters and widths for each construction and clamping style. These are three rows from that table.',
+  ],
+  {
+    anchor: 'tempco-mica-band-clamp-limits',
+    drawing: {
+      src: '/assets/heatthermo-mica-band-heater-clamp-envelope.webp', width: 2304, height: 1776,
+      alt: 'Comparison of Tempco Duraband SB, NB and NS minimum bore and width against an illustrative one and a half inch barrel land.',
+      caption: 'The example has a 1½ in diameter and 1 in of usable width. Of the three Tempco Duraband rows shown, SB is the only one whose diameter and width minima both fit.',
+    },
+    table: [
+      ['Duraband style', 'Minimum inside diameter', 'Minimum width'],
+      ['SB', '7/8 in', '3/4 in'],
+      ['NB', '2 in', '1¼ in'],
+      ['NS', '3 in', '1¼ in'],
+    ],
+    tableNote: 'For an illustrative mounting land of 1½ in diameter and 1 in usable width, SB meets both catalog minimums. NB fails both checks. Confirm the selected strap, termination and clearance before ordering.',
+  },
+];
+
+const tempcoCeramicBandRadialBuildReference = [
+  'Tempco Ceramic Band Radial Build and Guard Clearance',
+  [
+    'The ',
+    ['Tempco ceramic band catalog, p. 1-62', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/CeramicBandsCatalogPages.pdf'],
+    ' lists overall thickness by insulation type and inside diameter. Check the thickness per side, then add any projection for the clamp and terminals.',
+  ],
+  {
+    anchor: 'tempco-ceramic-band-radial-build',
+    drawing: {
+      src: '/assets/heatthermo-ceramic-band-heater-guard-clearance.webp', width: 2304, height: 1776,
+      alt: 'Concentric section showing a four inch barrel, five and one-quarter inch ceramic heater body and five and one-half inch guard opening.',
+      caption: 'Adding Tempco’s listed 5/8 in standard radial thickness on each side of a nominal 4 in barrel gives 5¼ in body outside diameter. The example 5½ in guard opening leaves 1/8 in radial clearance to that body.',
+    },
+    table: [
+      ['Inside diameter band', 'Standard insulation overall thickness', 'Double insulation overall thickness'],
+      ['Less than 4 in', '1/2 in', '11/16 in'],
+      ['4 in or greater, standard column', '5/8 in', '3/4 in'],
+    ],
+    tableNote: 'A standard 4 in inside diameter band with 5/8 in radial thickness has a nominal body outside diameter of 5¼ in. A concentric 5½ in opening leaves 1/8 in radial body clearance. Check clamp and terminal projection, tolerances and removal space separately.',
+  },
+];
+
+const tempcoFixedMeltBoltProjectionReference = [
+  'Tempco Fixed Melt Bolt Projection Versus Bolt Length',
+  [
+    'The ',
+    ['Tempco melt bolt catalog, Style R', 'https://www.tempco.com/Tempco/Resources/14-Temp-Sensors-Resources/MeltBoltTCsCatalogPages.pdf'],
+    ' separates the fixed tip projection A from the bolt length L. The two examples below are for the MgO-insulated Style R without extension.',
+  ],
+  {
+    anchor: 'tempco-fixed-melt-bolt-projection',
+    drawing: {
+      src: '/assets/heatthermo-fixed-melt-bolt-tip-projection.webp', width: 2304, height: 1776,
+      alt: 'Functional section comparing flush and half-inch tip projections on Tempco three-inch Style R melt bolts.',
+      caption: 'Tempco lists TMB00027 and TMB00029 with the same 3 in bolt length and different tip projections. Locate A from the installed port or tip reference shown on the approved drawing.',
+    },
+    table: [
+      ['Tempco part number', 'Projection A', 'Bolt length L'],
+      ['TMB00027', 'Flush', '3 in'],
+      ['TMB00029', '1/2 in', '3 in'],
+      ['TMB00034', '1/2 in', '6 in'],
+    ],
+    tableNote: 'At the same bolt length, the two tips reach different points in the melt channel. Confirm the mounted seat, tip location, mating thread and permissible service conditions on the equipment drawing.',
+    links: [
+      ['Check adjustable tip limits on the retractable melt bolt page', '/thermocouples/melt-bolt/retractable/#tempco-adjustable-melt-bolt-travel'],
+    ],
+  },
+];
+
+const tempcoAdjustableMeltBoltTravelReference = [
+  'Tempco Style A Adjustable Travel and the 1/8 in Probe Limit',
+  [
+    'The ',
+    ['Tempco melt bolt catalog, Style A', 'https://www.tempco.com/Tempco/Resources/14-Temp-Sensors-Resources/MeltBoltTCsCatalogPages.pdf'],
+    ' lists travel from flush to 2 in. Its note for the 1/8 in tip recommends immersion no greater than 1 in because of bending and breakage in melt flow.',
+  ],
+  {
+    anchor: 'tempco-adjustable-melt-bolt-travel',
+    drawing: {
+      src: '/assets/heatthermo-adjustable-melt-bolt-travel-limit.webp', width: 2304, height: 1776,
+      alt: 'Two tip projection scales comparing two inches of Tempco Style A mechanical travel with the one inch recommended boundary for a one-eighth inch tip.',
+      caption: 'For the Tempco Style A example, distinguish the 0–2 in mechanism travel from the recommendation for a 1/8 in tip in melt flow.',
+    },
+    table: [
+      ['Tempco Style A item', 'Published dimension'],
+      ['Mechanical travel', 'Flush to 2 in'],
+      ['1/8 in diameter tip', 'Tempco recommends no more than 1 in immersion'],
+      ['TMB00001, without tip insert', '1/8 in tip diameter, 3 in bolt length'],
+    ],
+    tableNote: 'A proposed 1½ in immersed position is within mechanical travel and exceeds the catalog recommendation for this tip diameter. Use the approved port drawing and service conditions to select the operating position.',
+  },
+];
+
+const omegaFastThermocoupleTimeConstantReference = [
+  'DwyerOmega Exposed-Wire Response Example and Its Test Basis',
+  [
+    'The ',
+    ['DwyerOmega thermocouple response application note', 'https://www.dwyeromega.com/en-us/resources/thermocouples-response-time'],
+    ' lists an approximate time constant of 0.003 s for exposed butt-welded 0.001 in wire. Its air comparison is for room temperature and atmospheric pressure with air moving at 65 ft/s.',
+  ],
+  {
+    anchor: 'omega-fast-thermocouple-time-constant',
+    table: [
+      ['Value in the example', 'Definition or condition'],
+      ['0.001 in (25.4 µm)', 'Wire diameter in the exposed butt-welded example'],
+      ['0.003 s', 'Approximate time constant to reach 63.2% of the temperature step'],
+      ['65 ft/s', 'Air velocity stated for the air comparison'],
+    ],
+    tableNote: 'The example helps compare construction and test conditions. Record sheath or bead diameter, test temperature step, medium, velocity or contact and the instrument sampling interval for any finished-probe response claim.',
+  },
+];
+
+const wikaBimetalDialRangeAndErrorReference = [
+  'WIKA Model 52 Dial Scale, Measuring Range and Error Limit',
+  [
+    'The ',
+    ['WIKA model 52 data sheet TM 52.01, p. 4', 'https://www.wika.com/media/Data-sheets/Temperature/Dial-thermometers/ds_tm5201_en_co.pdf'],
+    ' gives the scale and the accuracy-valid measuring range separately. In the range table the 0–100 °C dial uses 10–90 °C for the measuring range.',
+  ],
+  {
+    anchor: 'wika-bimetal-dial-range-and-error',
+    table: [
+      ['Nominal size for the 0–100 °C scale', 'Measuring range', 'Listed error limit'],
+      ['25 or 33 mm', '10–90 °C', '±5 °C'],
+      ['40 or 50 mm', '10–90 °C', '±2 °C'],
+      ['63 mm or larger', '10–90 °C', '±1 °C'],
+    ],
+    tableNote: 'If the point of interest is 95 °C, choose a configuration whose measuring range includes that point. Check the actual model, stem fit and stated test conditions.',
+  },
+];
+
+const wikaF73CapillaryBendReference = [
+  'WIKA F73 Capillary Length and Bend Radius',
+  [
+    'The ',
+    ['WIKA model F73 data sheet TM 73.01, p. 2', 'https://www.wika.com/media/Data-sheets/Temperature/Dial-thermometers/ds_tm7301_en_co.pdf'],
+    ' lists three capillary constructions with separate maximum lengths and minimum bend radii.',
+  ],
+  {
+    anchor: 'wika-f73-capillary-bend',
+    drawing: {
+      src: '/assets/heatthermo-gas-actuated-thermometer-capillary-selection.webp', width: 2304, height: 1776,
+      alt: 'WIKA F73 capillary routing comparison showing an illustrative 25 metre route and 18 millimetre bend against three catalog options.',
+      caption: 'The route is an example. WIKA gives separate length and radius limits for each F73 capillary construction.',
+    },
+    table: [
+      ['F73 capillary option', 'Published maximum length', 'Published minimum bend radius'],
+      ['Without spiral protective sleeve', '60 m', '6 mm'],
+      ['With spiral protective sleeve', '40 m', '20 mm'],
+      ['Spiral protective sleeve and PVC coating', '20 m', '30 mm'],
+    ],
+    tableNote: 'For a proposed route 25 m long with an 18 mm tightest bend, the unsleeved option meets these two limits. The spiral-only option fails the radius check and the PVC-coated option fails both. For lengths above 15 m, WIKA asks that the feasibility of the minimum insertion length be checked beforehand. Confirm the required physical protection and accuracy separately.',
+  },
+];
+
+const hakkoHeatingElementPartsReferenceReference = [
+  'Hakko Replacement Heater Part Numbers by Iron and Voltage',
+  [
+    'Hakko lists ',
+    ['A1560 for its FX-888DX station and FX-8801 iron', 'https://www.hakko.com/english/products/hakko_fx888dx_parts.html'],
+    ' and two supply variants for the ',
+    ['FX-600 iron', 'https://www.hakko.com/english/products/hakko_fx600_parts.html'],
+    '. Read the iron model and voltage before identifying the part.',
+  ],
+  {
+    anchor: 'hakko-heating-element-parts-reference',
+    table: [
+      ['Hakko equipment', 'Heater part number', 'Listed heater specification'],
+      ['FX-888DX with FX-8801 iron', 'A1560', '65 W (26 V)'],
+      ['FX-600, 100–120 V version', 'A1600', '100–120 V'],
+      ['FX-600, 220–240 V version', 'A1601', '220–240 V'],
+    ],
+    tableNote: 'For a custom core, verify the heater rating, temperature sensor circuit, connector pinout and installed dimensions separately. The table identifies the listed Hakko parts only.',
+  },
+];
+
+const tempcoHighTempCartridgeLeadLimitsReference = [
+  'Tempco Hi-Density Cartridge Sheath and Lead-End Temperature Limits',
+  [
+    'The ',
+    ['Tempco Hi-Density cartridge heater catalog', 'https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityCartridgeCatalogPages.pdf'],
+    ' treats sheath temperature, lead insulation and splice sleeving as separate checks. Apply each limit at the component location.',
+  ],
+  {
+    anchor: 'tempco-high-temp-cartridge-lead-limits',
+    drawing: {
+      src: '/assets/heatthermo-cartridge-heater-lead-temperature-zones.webp', width: 2304, height: 1776,
+      alt: 'Separate Type N cartridge heater thermal limits for the Tempco sheath, lead wires, and splice sleeve, with an illustrative hot splice.',
+      caption: 'A Type N splice at an illustrative 220 °C exceeds the Tempco sleeve rating of 200 °C. The Type N lead wire has a separate 250 °C rating.',
+    },
+    table: [
+      ['Catalog component', 'Temperature listed by Tempco'],
+      ['Hi-Density heater sheath, application guidance p. 2-7', 'Up to 760 °C (1,400 °F)'],
+      ['Type N standard fiberglass leads on HDC/HDM', '250 °C (482 °F)'],
+      ['Type N silicone-coated fiberglass splice sleeving', '200 °C (392 °F)'],
+      ['Type F standard lead wires on HDC/HDM', '450 °C (842 °F)'],
+    ],
+    tableNote: 'For an illustrative Type N splice position at 220 °C, the splice is above the listed 200 °C sleeving rating even though the wire is below its 250 °C rating. Confirm bore fit, duty, sheath temperature, cold-end projection and the temperature at each transition for the approved heater.',
+  },
+];
+
 const referenceEntries = [
+  ['tubular-heaters', tempcoTubularElectricalByDiameterReference],
+  ['straight-tubular-heating-elements', tempcoStraightTubularLengthsReference],
+  ['u-shaped-tubular-heating-elements', tempcoUShapedBendReference],
+  ['flexible-tubular-heaters', tempcoTubularFieldFormingReference],
+  ['incoloy-tubular-heating-elements', tempcoIncoloy800And840Reference],
+  ['stainless-steel-tubular-heaters', tempcoTubularStainlessSheathReference],
+  ['band-heaters', bandHeaterConstructionFitReference],
+  ['mica-band-heaters', tempcoMicaBandClampLimitsReference],
+  ['ceramic-band-heaters', tempcoCeramicBandRadialBuildReference],
+  ['melt-bolt-thermocouples', tempcoFixedMeltBoltProjectionReference],
+  ['retractable-melt-bolt-thermocouples', tempcoAdjustableMeltBoltTravelReference],
+  ['fast-response-thermocouples', omegaFastThermocoupleTimeConstantReference],
+  ['bimetal-thermometers', wikaBimetalDialRangeAndErrorReference],
+  ['gas-actuated-thermometers', wikaF73CapillaryBendReference],
+  ['soldering-iron-heating-elements', hakkoHeatingElementPartsReferenceReference],
+  ['high-temperature-cartridge-heaters', tempcoHighTempCartridgeLeadLimitsReference],
+
   ...thermocoupleReferences,
   ['thermocouples', thermocoupleFamilyReference],
   ['thermocouples', thermocoupleFamilyTolerance],

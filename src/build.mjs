@@ -752,10 +752,12 @@ ${callout('Specify a custom heating element', 'Include voltage, wattage, operati
 `, { trail: heatingTrail, type: 'CollectionPage', items: catalogOrder(heatingProducts) });
 
 for (const product of products) {
-  const parent = lookup.get(product.parent);
   const trail = [...(heatingProducts.includes(product) ? heatingTrail : productsTrail)];
-  if (parent) trail.push([parent.name, parent.path]);
-  trail.push([product.name]);
+  const productTrail = [[product.name]];
+  for (let parent = lookup.get(product.parent); parent; parent = lookup.get(parent.parent)) {
+    productTrail.unshift([parent.name, parent.path]);
+  }
+  trail.push(...productTrail);
   const children = products.filter(item => item.parent === product.id);
   const relatedProducts = [...new Set([...children, ...product.related.map(id => lookup.get(id))])];
   // Quote-only details use ItemPage. Product snippets require published offer or review data.
