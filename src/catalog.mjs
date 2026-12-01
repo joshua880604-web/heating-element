@@ -496,6 +496,7 @@ export const products = [
           ['Liquid cover over the active section', '150 mm − 110 mm leaves 40 mm of liquid cover at the highest heated point.'],
           [['Compare with the specified minimum', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'If the assembly drawing requires 50 mm of cover, the example falls short by 10 mm. Review the mounting or operating level, and confirm the required low-level protection.'],
         ],
+        links: [['See the over-the-side tank layout and lift-out drawing', immersion + 'over-the-side/#over-the-side-heater-tank-layout']],
       },
     ],
     selection: [
@@ -781,7 +782,7 @@ export const products = [
         [['PTFE-sheathed element', immersion + 'ptfe/'], 'Give the complete bath chemistry and cleaning cycle to review the fluoropolymer, seals and supports. Include agitation and any deposits.'],
         [['Titanium-sheathed element', immersion + 'titanium/'], 'Specify the bath formulation, temperature and any required titanium grade. Identify the materials of all wetted hardware.'],
         [['Quartz-sheathed element', immersion + 'quartz/'], 'Provide the full bath and cleaning chemistry, thermal cycle and clearances to moving fixtures.'],
-        [['Over-the-side mounting', immersion + 'over-the-side/'], 'Show the tank rim, heated span below the lowest liquid level, clearances to lining and racks, and room to remove the assembly.'],
+        [['Over-the-side mounting', immersion + 'over-the-side/#over-the-side-heater-tank-layout'], 'Show the tank rim, heated span below the lowest liquid level, clearances to lining and racks, and room to remove the assembly.'],
         [['Locate the heater among work racks and bath lines', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'Show the heater alongside parts racks, circulation flow and the tank liner. Mark the lowest working level, deposits or splash zones and available space to lift the heater for cleaning.'],
       ] },
     ],
@@ -4137,7 +4138,7 @@ export const products = [
           ['Fit check', 'How to read the installed drawing'],
           [['Liquid cover at the highest heated point', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'In a tank example, the lowest liquid surface while heating is 210 mm below the rim and the highest active sheath surface is 245 mm below it. The difference is 35 mm of liquid cover. Compare that value with the specified minimum.'],
           ['Clearance below the heater', 'If the lowest point of the sheath is 390 mm below the rim and a rack immediately beneath it is 420 mm below the rim, the vertical gap is 30 mm. Check the closest clearances to walls, racks and baskets in each operating position.'],
-          ['Lift-out path above the rim', 'Show how far the deepest part must rise to clear the tank opening. Include space for the terminal enclosure, lifting equipment and any cover or frame along the removal path.'],
+          ['Lift-out path above the rim', 'In the worked straight-lift example, the lowest sheath point is 390 mm below the rim and the top of the terminal enclosure starts 120 mm above it. The top reaches 510 mm above the rim when the lowest point reaches rim level. Check the opening and allow additional clearance for full withdrawal, handling and lifting equipment.'],
           ['Maximum fill and splashing', 'Check the highest liquid level and splash or cleaning exposure at the support, lead entry and terminal enclosure. Compare those conditions with the specified protection for the assembly.'],
         ],
       },
@@ -4145,7 +4146,11 @@ export const products = [
     selection: [
       'Measure From the Tank Rim to the Heated Section',
       'Show the mounting reference and the liquid levels on the same drawing. The unheated drop passes through the surface and the active section stays below the minimum operating level.',
-      { anchor: 'over-the-side-heater-tank-layout', table: [
+      { anchor: 'over-the-side-heater-tank-layout', drawing: {
+        src: '/assets/heatthermo-over-the-side-heater-tank-layout.webp', width: 2304, height: 1776,
+        alt: 'Over-the-side immersion heater section showing the tank rim datum, minimum liquid level, unheated drop, active sheath, clearance to the rack and straight lift-out height',
+        caption: 'This tank layout example uses the rim as the common reference. It shows 35 mm liquid cover at the highest heated point, 30 mm to the rack and a 510 mm terminal enclosure height at rim clearance. Compare actual minimum cover and service clearance with the approved heater and tank drawings.',
+      }, table: [
         ['Reference', 'What to mark'],
         ['Rim or independent support', 'Support height and profile, mounting holes, clamp clearance and available lifting space.'],
         ['Heater alongside the tank wall', 'Mark the wall and any lining, the usable width beside the load, and the clearances to baskets and moving equipment. Show the closest points when the tank is loaded and when it is serviced.'],
@@ -4154,9 +4159,6 @@ export const products = [
         [['Concrete curing tank installation', immersion + 'over-the-side/curing-tanks/'], 'Give the rim profile, bath fill range, specimen rack and loading path, and the heat-up and holding duty.'],
         [['Minimum liquid level', '/glossary/#minimum-submergence'], 'Lowest operating level, including drawdown and other normal level changes. Mark the clearance above the entire heated span.'],
         ['Heated section and bottom clearance', 'Start and end of the active zone, tank bottom, baskets, racks and any parts the heater must clear during use and removal.'],
-      ], diagram: [
-        'Side view of a rim-mounted arrangement. The single line shows the unheated drop, and the double line shows the heated section below the lowest liquid level.',
-        ['  ┌── Mount at rim', '  │', '~~│~~~~ Minimum liquid level', '  │', '  ║  Heated section', '  ╚═════'],
       ] },
     ],
     use: 'Typical projects involve open process tanks with overhead access for installation and service. Include the positions of racks, baskets, vessel walls, tank covers and other obstructions in the drawing.',
@@ -5392,12 +5394,17 @@ export const products = [
     specs: ['Cabinet dimensions, material, installation location, ventilation and insulation', 'Minimum outside temperature, humidity, target internal conditions and installed equipment heat load', 'Mounting orientation, clearance, permissible nearby component temperatures and cable routing', 'Supply voltage, wattage if known, control scheme and applicable project requirements'],
     selection: [
       'Size the Heater for the Cabinet and Control Conditions',
-      'Include the enclosure operating conditions during shutdown as well as normal equipment operation. Mark the available heater location and heat-sensitive components.',
-      { table: [
+      'Include the enclosure conditions during shutdown as well as normal operation. Compare the dew point of the air near the cold surface with the temperature of that surface. Mark the heater, air sensor, cold surface and any airflow restrictions on the cabinet drawing.',
+      { anchor: 'enclosure-heater-dew-point-and-controls', drawing: {
+        src: '/assets/heatthermo-enclosure-heater-dew-point.webp', width: 2304, height: 1776,
+        alt: 'Electrical cabinet diagram showing heater airflow, cabinet air temperature and humidity, and a cold panel surface compared against the calculated dew point',
+        caption: 'In the worked example, cabinet air at 20 °C and 70% relative humidity has a dew point of about 14.4 °C. A 12 °C panel surface is about 2.4 °C below that dew point, so condensation can form there.',
+      }, table: [
         ['Sizing input', 'Include in your inquiry'],
         ['Enclosure heat loss', 'Give the cabinet dimensions and construction, mounting exposure, ventilation and the minimum ambient and target internal conditions.'],
         ['Mount and clearance', 'Show the mounting points, orientation, airflow around the heater and clearance to wires, terminals and neighboring devices.'],
-        [['Supply and controls', '/temperature-controls/heater-control-panels/'], 'Specify the available supply and the control drawing. Identify required thermostat, humidity control or temperature limits.'],
+        [['Dew point and cold surfaces', 'https://www.weather.gov/epz/wxcalc_rh'], 'Use air temperature and relative humidity near the surface to calculate the dew point. Compare it with the coldest relevant panel or component surface through the full operating cycle, including shutdown.'],
+        [['Supply and controller thresholds', '#enclosure-heater-thermostat-catalog-examples'], 'Give the supply voltage, whether the heater has an integral thermostat and the required switch-on and switch-off temperatures. If using a humidity controller, specify its sensing location and switching threshold.'],
         [['Check free space with the cabinet fully populated', '/guides/choose-a-heating-element/#fit-the-available-space'], 'Show wiring ducts, terminals and equipment that could obstruct rising warm air. Mark the temperature or humidity sensing position so the control reads a representative cabinet condition.'],
         [['Show how shutdown changes the heat load', '/guides/choose-a-heating-element/#define-the-electrical-and-thermal-requirements'], 'Give the target cabinet temperature and available internal heat with the equipment running and shut down. If the enclosure loses 150 W at a stated condition and equipment provides 40 W in operation, the remaining load is 110 W in that case.'],
       ] },
@@ -5405,7 +5412,8 @@ export const products = [
     use: 'Typical inquiries include control panels, instrument cabinets and equipment enclosures with a defined condensation-control requirement.',
     questions: [
       ['How do I size an enclosure heater?', 'Estimate the heat loss at the lowest expected ambient temperature using the cabinet dimensions, construction and installation exposure. Include the target internal conditions, ventilation and heat from equipment, especially during shutdown.'],
-      ['Can an enclosure heater be controlled by a thermostat?', 'A thermostat can control operation based on temperature. Where humidity determines when heat is needed, specify the required humidity control. Provide the sensing location, circuit and switching requirements for review.'],
+      ['Can an enclosure heater be controlled by a thermostat?', 'Yes. Check the thermostat switch-on and switch-off values and where it senses temperature. Where the cabinet humidity varies, review whether humidity control is needed and verify cold surface temperatures under the expected conditions.'],
+      ['Can a cabinet still have condensation when the air sensor reads 20 °C?', 'Yes. At 20 °C and 70% relative humidity the dew point is about 14.4 °C, so a 12 °C surface may collect condensation. Check the coldest panel or component during the operating and shutdown cycles.'],
       ['What does an anti-condensation heater do?', 'It raises the temperature inside an enclosure to help keep exposed surfaces above the local dew point. Moisture entry, airflow and colder surfaces still affect condensation risk.'],
     ],
     related: ['industrial-convection-heaters', 'heater-control-panels', 'ceramic-power-terminal-blocks', 'capillary-thermostats', 'high-temperature-lead-wire'],
@@ -11153,7 +11161,7 @@ export const guides = [
           ['Compare flat finned strip and round finned tubular heater mounts', strip + 'finned/#compare-finned-strip-and-tubular'],
           ['Check finned strip heater airflow and estimated temperature rise', strip + 'finned/#finned-strip-duct-airflow'],
           ['Choose an industrial immersion heater by liquid and duty', immersion + '#industrial-immersion-heater-liquid-and-duty'],
-          ['Electrical enclosure heaters for condensation control', '/heating-elements/enclosure-heaters/'],
+          ['Electrical enclosure heaters for condensation control', '/heating-elements/enclosure-heaters/#enclosure-heater-dew-point-and-controls'],
           ['Electric unit heaters for specified washdown areas', '/heating-elements/unit-heaters/washdown/'],
           ['In-line compressed air heater selection', circulation + 'compressed-air/'],
           ['Size an inline duct heater for airflow and duct connections', '/heating-elements/duct-heaters/inline/#inline-duct-heater-sizing-and-fit'],

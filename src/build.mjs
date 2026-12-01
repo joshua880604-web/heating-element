@@ -63,6 +63,7 @@ const productCapacityCategories = new Map([
   ['evaporator-defrost-heaters', 'Tubular Heaters'],
   ['immersion-heaters', 'Immersion Heaters'],
   ['oil-immersion-heaters', 'Immersion Heaters'],
+  ['over-the-side-immersion', 'Immersion Heaters'],
   ['band-heaters', 'Band Heaters'],
   ['flexible-heaters', 'Flexible Heaters'],
   ['aluminum-foil-heaters', 'Flexible Heaters'],

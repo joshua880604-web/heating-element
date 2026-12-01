@@ -230,6 +230,24 @@ const crankcaseBeltHeaterOemReference = [
   },
 ];
 
+const enclosureHeaterThermostatReference = [
+  'Catalog Examples of Enclosure Heaters With Fixed Thermostats',
+  [
+    'Both ',
+    ['STEGO CSF 060 catalog variants', 'https://www.stego-group.com/products/csf-060'],
+    ' below are listed at 50 W and 120–240 V AC. Check the switching values and current part reference for the replacement.',
+  ],
+  {
+    anchor: 'enclosure-heater-thermostat-catalog-examples',
+    table: [
+      ['STEGO part number', 'Nominal switch-on', 'Nominal switch-off'],
+      ['06001.0-00', '5 °C', '15 °C'],
+      ['06002.0-00', '15 °C', '25 °C'],
+    ],
+    tableNote: 'Check the manufacturer’s switching tolerances and power curve. These temperatures refer to the thermostat sensing conditions. Compare the coldest cabinet surface with the actual dew point to confirm performance.',
+  },
+];
+
 const foilRefrigerationCatalogReference = [
   'Catalog Examples of Aluminum Foil Heaters for Refrigeration',
   'SUPCO lists both adhesive-backed foil heaters for drain pans, drain troughs and cabinet mullions. Compare the catalog pad sizes with the available mounting surface.',
@@ -715,6 +733,7 @@ const referenceEntries = [
   ['flanged-immersion', flangedHeaterFitExample],
   ['evaporator-defrost-heaters', evaporatorDefrostOemReference],
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
+  ['enclosure-heaters', enclosureHeaterThermostatReference],
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
   ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
   ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
