@@ -1790,6 +1790,7 @@ export const products = [
       }, table: [
         ['Assembly decision', 'What to specify'],
         [['Compact sheathed probe', thermo + 'mineral-insulated/inconel/#inconel-probe-sheath-selection'], 'Use the diameter tolerance to check the bore. Mark the installed tip dimension from the mounting face and confirm the available space at the transition.'],
+        [['Check the sheath and sleeve diameters', '#type-k-probe-sheath-and-transition-clearance'], 'Identify which part must pass through the opening. Compare the maximum outside diameter for that part with the minimum bore.'],
         [['Long-insertion probe with a connection head', typeKLongInsertionDrawingPath], 'The drawing specifies 1,600 mm insertion, a 20 mm outside diameter AISI 310 protection tube and an ungrounded junction. Check usable depth and the position of the head and cable entry.'],
         ['Sheath and protection', 'Process atmosphere, exposure time at peak temperature, diameter, and whether the probe needs a protection tube.'],
         [['Sensing junction', '/guides/grounded-vs-ungrounded-thermocouples/'], 'Grounded, ungrounded or exposed construction, plus response-time and electrical isolation requirements.'],
@@ -2238,6 +2239,7 @@ export const products = [
       }, table: [
         ['Dimension or feature', 'Where to measure or specify'],
         ['Threaded body', 'Give the thread standard, size, pitch and usable length. Show the matching port and sealing method.'],
+        [['Compare two PT 3/8 drawing lengths', '#pt-three-eighths-probe-drawing-comparison'], 'Check the distance from the threaded fitting front to the tip, then use the equipment port to establish where that datum sits after installation.'],
         [['Adjustable compression fitting', thermo + 'threaded-probes/compression-fitting/#compression-fitting-thermocouple-drawing'], 'Specify the sheath outside diameter, the mating thread, the fitting material and the required tip position after seating.'],
         [['High pressure process assembly', thermo + 'threaded-probes/high-pressure/'], 'Provide the approved process connection and pressure boundary, design conditions and probe or thermowell fit.'],
         ['Insertion length', 'Measure axially from the installed reference face to the far end of the probe tip.'],
@@ -3011,6 +3013,7 @@ export const products = [
         ['Specification', 'Pt100', 'Pt1000'],
         [['Nominal element resistance at 0 °C', '/guides/pt100-vs-pt1000/'], '100 Ω', '1,000 Ω'],
         [['Instrument input', '/guides/pt100-wiring-diagram/#connect-rtd-to-plc'], 'Confirm the Pt100 curve and supported wire count.', ['Check Pt1000 wiring and lead resistance', rtd + 'pt1000/#pt1000-resistance-and-lead-wire']],
+        [['Three-wire probe drawing', '/guides/pt100-wiring-diagram/#three-wire-rtd-probe-drawing'], 'Check the A/B/B grouping and confirm the Pt100 curve from the probe record.', 'Use the same lead-group check and confirm the Pt1000 curve separately.'],
         [['Four-wire terminal mapping', '/guides/pt100-wiring-diagram/#four-wire-pt100-wiring'], 'Map the current and sense terminals to the lead pair at each end of the element. Include the actual probe pinout.', 'Use a supported four-wire Pt1000 input and the documented lead pair at each element end.'],
         [['Thin-film element', rtd + 'thin-film-elements/#thin-film-rtd-element-and-reflow-footprint'], 'Give the chip dimensions, curve, tolerance and terminal layout for the assembly.', 'Specify the Pt1000 element curve and dimensions separately from the complete probe wiring.'],
         [['Two-wire lead error', '/guides/pt100-vs-pt1000/#lead-resistance-and-accuracy'], 'The same lead resistance causes a larger temperature error than with Pt1000.', 'The same lead resistance causes a smaller temperature error than with Pt100.'],
@@ -11918,6 +11921,21 @@ export const guides = [
       }],
       ['Three-wire Pt100 wiring', 'Two leads connect to the same end of the element. A compatible three-wire input estimates lead resistance and compensates for it when the relevant lead resistances match. Use matched wire lengths and gauges through cable extensions and terminations.', {
         diagram: ['A1 and A2 connect to the same end', ['A1 ────────┐', 'A2 ────────┴──[ Pt100 ]──────── B']],
+      }],
+      ['Three-Wire RTD Probe Drawing With A, B and B Terminals', 'The supplied dimensional drawing labels one lead A and the other two B. The B leads share one element end in this three-wire connection. Match the groups to the instrument terminal drawing and confirm the nominal element resistance separately.', {
+        anchor: 'three-wire-rtd-probe-drawing',
+        drawing: {
+          src: '/assets/heatthermo-three-wire-rtd-probe-and-terminal-groups.webp', width: 2304, height: 1776,
+          alt: 'Dimensioned three-wire RTD probe example with a 4 millimetre diameter, 30 millimetre probe body, 3000 millimetre marked lead span and terminals A, B and B',
+          caption: 'The supplied drawing shows a Ø4 mm body, a 30 mm body length and a 3,000 mm lead span. The terminal labels identify the lead groups. Confirm the resistance curve and component ratings from the probe specification.',
+        },
+        table: [
+          ['Pair on this drawing', 'Circuit measured with the probe isolated'],
+          ['B to B', 'The two leads connected to the same element end.'],
+          ['A to either B', 'The sensing element plus the resistance of the two leads being measured.'],
+        ],
+        tableNote: 'Use the labels on the drawing. A different probe can use different letters or lead colors. Confirm Pt100 or Pt1000, temperature tolerance and any required sealing rating from the corresponding specification.',
+        links: [['See the worked resistance checks for an isolated three-wire Pt100', '#pt100-three-wire-meter-readings']],
       }],
       ['Four-Wire Pt100 Wiring Diagram and Terminal Pairs', 'Each end of the element has a current lead and a voltage-sense lead. A compatible four-wire input measures the voltage at the element through the sense leads, reducing the effect of resistance in the current leads.', {
         anchor: 'four-wire-pt100-wiring',

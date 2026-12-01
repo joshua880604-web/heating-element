@@ -190,9 +190,72 @@ const flangedHeaterFitExample = [
     ],
     tableNote: 'For a lined or reduced nozzle, use the smallest clear installed diameter anywhere along the insertion and withdrawal path. Subtract the diameter of the largest passing part and divide by two for centered radial clearance. Check tolerances, alignment and handling space on the assembly drawing.',
     links: [
+      ['Check a lined or reduced nozzle against the support plate', '#flanged-heater-reduced-nozzle-clearance'],
       ['See what to mark on the installation drawing', '#flanged-heater-installation-drawing'],
       ['Compare flanged and screw plug mounting', '/heating-elements/immersion-heaters/#screw-plug-vs-flanged-immersion-heater'],
     ],
+  },
+];
+
+const flangedReducedNozzleCheck = [
+  'Flanged Heater Clearance at a Lined or Reduced Nozzle',
+  'Compare every restriction along the service path with the largest part that must pass through it. In the 9 kW drawing example, the Ø84 mm support plate sets the clearance before the approximately Ø80 mm tube bundle does.',
+  {
+    anchor: 'flanged-heater-reduced-nozzle-clearance',
+    drawing: {
+      src: '/assets/heatthermo-flanged-heater-reduced-nozzle-clearance.webp', width: 2304, height: 1776,
+      alt: 'Three circular nozzle openings compared with the same 84 millimetre flange heater support plate, showing nominal radial clearances of 8, 2 and minus 1 millimetres',
+      caption: 'The Ø100 mm opening and Ø84 mm plate come from the 9 kW configuration example. The Ø88 mm and Ø82 mm openings illustrate possible reductions. Calculated values assume centered, circular profiles without tolerances.',
+    },
+    table: [
+      ['Smallest clear circular opening', 'Nominal radial clearance around the Ø84 mm plate'],
+      ['Ø100 mm, configuration example', '(100 − 84) ÷ 2 = 8 mm'],
+      ['Ø88 mm, illustrative restriction', '(88 − 84) ÷ 2 = 2 mm'],
+      ['Ø82 mm, illustrative restriction', '(82 − 84) ÷ 2 = −1 mm. The plate cannot pass straight through.'],
+    ],
+    tableNote: 'For a real assembly, use the largest allowable plate and the smallest measured or specified opening through the lining, gasket, nozzle and vessel wall. Check alignment, ovality and handling space separately and verify the full withdrawal route.',
+    links: [['Return to the 9 kW configuration and bundle dimensions', '#flanged-heater-9kw-example']],
+  },
+];
+
+const threadedProbeDrawingLengthCheck = [
+  'Compare Two PT 3/8 Probe Drawings With Different Tip Reach',
+  'Both supplied component drawings specify PT 3/8 and a Ø6 mm sheath. The dimension from the probe-side end of the threaded fitting to the tip is 100 mm on the cable version and 400 mm on the connection-head version.',
+  {
+    anchor: 'pt-three-eighths-probe-drawing-comparison',
+    drawing: {
+      src: '/assets/heatthermo-pt-threaded-probe-length-comparison.webp', width: 2304, height: 1776,
+      alt: 'Aligned engineering comparison of two six millimetre PT 3/8 probes showing 100 and 400 millimetre dimensions measured from the probe-side end of the fitting',
+      caption: 'The 100 mm and 400 mm dimensions share the same type of component datum. Use the seated position of the fitting in the mating port to determine the actual installed tip location.',
+    },
+    table: [
+      ['Drawing dimension', 'Cable version', 'Connection-head version'],
+      ['Fitting callout', 'PT 3/8', 'PT 3/8'],
+      ['Sheath outside diameter', 'Ø6 mm', 'Ø6 mm'],
+      ['Fitting front to tip', '100 mm', '400 mm'],
+    ],
+    tableNote: 'Include the full thread designation and sealing arrangement. The longer drawing adds 300 mm beyond the same component datum. Verify the available bore, seating position and target sensing point on the equipment drawing.',
+    links: [['Find the installed measurement reference', '#threaded-probe-measurements']],
+  },
+];
+
+const typeKProbeClearanceCheck = [
+  'Check a Type K Probe Sheath and Transition Against the Opening',
+  'The compact Inconel 600 Type K drawing shows the sheath and the transition sleeve at different diameters. Check which part of the assembly must pass through the smallest opening.',
+  {
+    anchor: 'type-k-probe-sheath-and-transition-clearance',
+    drawing: {
+      src: '/assets/heatthermo-type-k-probe-passage-check.webp', width: 2304, height: 1776,
+      alt: 'Type K drawing limits of 2.10 millimetres for the Inconel sheath and 6.10 millimetres for the transition sleeve compared with an illustrative 2.20 millimetre bore',
+      caption: 'Use the upper limits on the component drawing. A Ø2.20 mm example bore gives 0.10 mm diametral clearance at the maximum sheath diameter. The transition sleeve stays outside this opening.',
+    },
+    table: [
+      ['Feature on the component drawing', 'Drawing dimension', 'Largest outside diameter from the callout'],
+      ['Inconel 600 sheath', 'Ø2.0 ± 0.1 mm', 'Ø2.10 mm'],
+      ['Transition sleeve', 'Ø6.0 ± 0.1 mm', 'Ø6.10 mm'],
+    ],
+    tableNote: 'The example assumes a Ø2.20 mm minimum bore and gives 0.05 mm centered radial clearance at the straight sheath. If the transition must pass through the opening, check its envelope and any crimp or cable features separately. Verify straightness, surface finish, alignment and fit at the operating temperature.',
+    links: [['See the Type K assembly drawing and axial dimensions', '#type-k-probe-drawing']],
   },
 ];
 
@@ -211,7 +274,7 @@ const evaporatorDefrostOemReference = [
       ['Catalog weight', '1.0 lb (about 0.45 kg)'],
       ['Example cabinet model listed', 'GDM-35F-HC~FGD01'],
     ],
-    tableNote: 'Confirm the cabinet model and serial number for the original part. Use the assembly drawing or a measured sample to check the tube layout, clip positions and termination for the installation.',
+    tableNote: 'Confirm the cabinet model and serial number for the original part. The catalog dimensions are useful for identification. Confirm installed dimensions, clip centers, the developed heated span and cold ends from a part drawing or a measured sample before specifying the replacement.',
     links: [['View the True OEM catalog entry', 'https://shoptrueoemparts.truemfg.com/products/heater-part-818801']],
   },
 ];
@@ -2244,11 +2307,14 @@ const referenceEntries = [
   ['ds18b20-sensors', ds18b20Reference],
   ['threaded-thermocouple', screwInTypeKSelection],
   ['threaded-thermocouple', pipeThreadPitchReference],
+  ['threaded-thermocouple', threadedProbeDrawingLengthCheck],
+  ['type-k', typeKProbeClearanceCheck],
   ['threaded-rtd-probes', pipeThreadPitchReference],
   ['threaded-thermowells', pipeThreadPitchReference],
   ['screw-plug-immersion', pipeThreadPitchReference],
   ['immersion-heaters', immersionHeaterMountingComparison],
   ['flanged-immersion', flangedHeaterFitExample],
+  ['flanged-immersion', flangedReducedNozzleCheck],
   ['evaporator-defrost-heaters', evaporatorDefrostOemReference],
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
   ['enclosure-heaters', enclosureHeaterThermostatReference],
