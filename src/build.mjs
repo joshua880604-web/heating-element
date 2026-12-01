@@ -65,11 +65,13 @@ const productCapacityCategories = new Map([
   ['oil-immersion-heaters', 'Immersion Heaters'],
   ['band-heaters', 'Band Heaters'],
   ['flexible-heaters', 'Flexible Heaters'],
+  ['aluminum-foil-heaters', 'Flexible Heaters'],
   ['thermocouples', 'Thermocouples & RTDs'],
   ['compression-fitting-thermocouples', 'Thermocouples & RTDs'],
   ['spring-loaded-thermocouple', 'Thermocouples & RTDs'],
   ['mineral-insulated', 'Thermocouples & RTDs'],
   ['type-k', 'Thermocouples & RTDs'],
+  ['type-j', 'Thermocouples & RTDs'],
   ['rtd', 'Thermocouples & RTDs'],
 ]);
 const pageDescriptions = new Map();

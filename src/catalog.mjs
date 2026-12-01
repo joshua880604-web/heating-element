@@ -1873,7 +1873,7 @@ export const products = [
           ['Continuous heat and short peaks', 'Give the continuous temperature, peak temperature and time at the peak. Include thermal cycling and the separate temperature at the connector or lead exit.'],
           ['Moisture and oxidation', 'The iron leg is susceptible to corrosion in damp conditions and oxidation when exposed at elevated temperature. Check the sheath and seal against the atmosphere, condensation and cleaning conditions.'],
           [['Instrument input and polarity', '/guides/thermocouple-wire-color-code/#thermocouple-wire-colors'], 'Confirm the Type J setting and compatible extension cable. US Type J conductor colors are white positive and red negative. IEC colors are black positive and white negative. Verify the convention and terminal markings for the actual assembly.'],
-          [['Millivolt check under known conditions', '/guides/type-k-vs-type-j-thermocouple/#type-k-type-j-comparison'], 'For a 100 °C sensing tip, the Type J reference voltage is about +5.269 mV with a 0 °C reference junction, or about +3.992 mV with a 25 °C reference junction. Use the applicable reference temperature when comparing a raw voltage reading.'],
+          [['Millivolt check under known conditions', '#type-j-probe-replacement'], 'Record the measuring junction and reference junction temperatures for a raw voltage check. Compare the voltage with the Type J reference for those two temperatures.'],
         ],
         links: [['Convert Type J voltage or temperature', thermocoupleCalculatorPath]],
       },
@@ -1881,12 +1881,17 @@ export const products = [
     selection: [
       'Match a Replacement Type J Thermocouple Probe',
       'Start with the original sensor drawing and the controller input. Mark the installed reference face, tip position and electrical connection. Include any changes to the process temperature or environment since the original probe was fitted.',
-      { anchor: 'type-j-probe-replacement', table: [
+      { anchor: 'type-j-probe-replacement', drawing: {
+        src: '/assets/heatthermo-type-j-thermocouple-replacement.webp', width: 2304, height: 1776,
+        alt: 'Type J replacement diagram with a threaded probe insertion dimension, iron positive and copper–nickel negative conductors, Type J instrument input and a reference-junction example',
+        caption: 'Check the installed probe projection and trace polarity through each connection to the Type J input. At a 100 °C tip, the raw Type J output is approximately +5.269 mV with a 0 °C reference junction or +3.992 mV with a 25 °C reference junction.',
+      }, table: [
         ['Installation factor', 'What to check'],
         [['Threaded mount and reference drawing', thermo + 'threaded-probes/#threaded-probe-measurements'], 'Give the thread standard and pitch, sealing face and insertion to the tip. Mark which face on the original drawing sets the installed position.'],
         [['Spring-loaded bayonet mount and reference drawing', thermo + 'spring-loaded/#bayonet-thermocouple-drawing'], 'Give the mating adapter and cap engagement, installed distance from the seat to the contact point, and working spring travel.'],
         ['Probe protection', 'Moisture, oxidation and exposure to cleaning or process media. Include the existing sheath and junction where known.'],
         [['Type J sensing wire and JX extension grade', accessories + 'extension-wire/type-j/#type-j-wire-grade-and-polarity'], 'Confirm the Type J input and the grade called out for the extension run. Give the approved connector and polarity convention, with the expected temperatures at the probe and instrument transitions.'],
+        [['Type J raw voltage example (NIST ITS-90)', nistThermocoupleReference], 'Subtract the Type J reference value at the reference junction from the value at the sensing tip. For a 100 °C tip and a 25 °C reference, that is about 5.269 − 1.277 = +3.992 mV. Use this reference condition for a raw reading before cold-junction compensation.'],
         [['Changing between Type J and Type K', '/guides/type-k-vs-type-j-thermocouple/#switching-thermocouple-types'], 'Verify that the receiving input supports the replacement’s reference curve. Review the wire, connector and cold-junction compensation with the new configuration.'],
       ] },
     ],
@@ -1902,6 +1907,7 @@ export const products = [
       ['Can a Type J thermocouple replace a Type K probe with the same mounting?', 'The external fit alone is insufficient. Type J and Type K produce different voltage-to-temperature relationships. The instrument input, extension wiring and connector must match the sensor type. Confirm the operating environment and probe construction before selecting a replacement.'],
       ['What determines the maximum working temperature of a Type J probe?', 'Check the approved limits for the assembled probe, including the sheath, junction, insulation and lead transition. Provide the continuous and peak tip temperatures, time at peak and process atmosphere to review the construction.'],
       ['What should I check when replacing a bayonet Type J probe in a heated tool?', 'Match the bayonet adapter, available spring travel and seated tip position. Confirm the junction, Type J input and connector pinout, then compare the complete channel against the equipment’s test requirements.'],
+      ['Why is my raw Type J voltage lower than the 0 °C table value?', 'If the reference junction is warmer than 0 °C, its Type J reference voltage is subtracted from the value at the tip. Use both junction temperatures when checking the raw voltage and confirm the instrument’s Type J cold-junction compensation settings.'],
     ],
   },
   {
@@ -4315,7 +4321,7 @@ export const products = [
           ['Heater construction', 'Application to evaluate', 'Installation check'],
           [['Silicone rubber pad', flexible + 'silicone-rubber/#silicone-rubber-heater-mounting'], 'Contact heating on a machine housing, tool surface or fixed contour.', 'Check the surface finish, contour and retention method. Verify that the pad maintains contact through the temperature cycle.'],
           [['Polyimide film heater', flexible + 'polyimide/'], 'An instrument or compact assembly with limited space for the heating layer.', 'Give the maximum assembled thickness and clearance for the reinforced lead tab. Mark cutouts and unheated margins on the drawing.'],
-          [['Aluminum foil heater', flexible + 'aluminum-foil/'], 'Broad surface warming, condensation control or defrost on a panel.', 'Check contact with the panel and verify electrical insulation and moisture exposure at the edges and lead exit.'],
+          [['Aluminum foil heater', flexible + 'aluminum-foil/#foil-heater-footprint-and-mounting'], 'Broad surface warming, condensation control or defrost on a panel.', 'Check contact with the panel and verify electrical insulation and moisture exposure at the edges and lead exit.'],
         ],
       },
     ],
@@ -4425,12 +4431,16 @@ export const products = [
     selection: [
       'Define the Heated Footprint and Mounting Surface',
       'Mark where the heater contacts the equipment, where the load needs heat and where mounting hardware, sensors or wires need clearance.',
-      { anchor: 'foil-heater-footprint-and-mounting', table: [
+      { anchor: 'foil-heater-footprint-and-mounting', drawing: {
+        src: '/assets/heatthermo-aluminum-foil-heater-footprint.webp', width: 2304, height: 1776,
+        alt: 'Aluminum foil heater plan view identifying the overall pad outline, active footprint, unheated mounting keep-out and lead exit, with an active-area calculation',
+        caption: 'In this layout example, a 150 × 70 mm foil pad has a 120 × 50 mm heated outline with a 20 × 10 mm mounting keep-out inside it. With 24 W over the remaining 58 cm², the average footprint loading is about 0.41 W/cm².',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Outline and pattern', '#foil-heater-refrigeration-catalog-reference'], 'Give the pad dimensions and available thickness. Mark the active area, cutouts and areas to leave unheated.'],
         ['Attachment', 'State the mating material, finish and curvature. Indicate the adhesive or mechanical retention method and the service temperatures at the joint.'],
         ['Condensation and exposure', 'Describe moisture, recurring condensation, cleaning and temperature cycling. Give the temperatures and expected exposure at the lead transition and edges.'],
-        [['Power and control', '/guides/heating-element-watt-density/'], 'Give the voltage, watts per pad or zone, duty cycle and intended sensor position. Specify the heated footprint for the area-based loading review.'],
+        [['Power per heated area', '/guides/heating-element-watt-density/#surface-watt-density'], 'Give voltage, watts per zone, duty cycle and sensor position. In the worked layout, (120 × 50 − 20 × 10) mm² leaves 58 cm². At 24 W the average is about 0.41 W/cm². Review allowable loading with the actual bond, surface and temperature limits.'],
         [['Mark the active foil next to seams and stamped features', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Show the heater outline and foil track zones relative to folds, fasteners and door openings. Note where bonding must survive expected moisture and cleaning exposure and where the lead strain relief attaches.'],
       ] },
     ],
@@ -4443,6 +4453,7 @@ export const products = [
     },
     questions: [
       ['What should I include in an aluminum foil heater drawing?', 'Send the pad outline and active area, including holes, keep-outs and the lead exit. Add the mating surface material, mounting method and electrical and environmental requirements.'],
+      ['Which area should I use to calculate foil heater watt density?', 'Use the specified heated footprint for the circuit. Exclude unheated borders, holes and keep-outs within that footprint. Divide the watts for that circuit by its active area. For separate zones, calculate each one with its own active area and power.'],
       ['Can an aluminum foil heater be used for defrost?', 'Review the mounting surface, expected ice and condensation, defrost duty and conditions at the edges and lead exit. Send these details with the required power so the complete heater construction can be evaluated.'],
     ],
     related: ['flexible-heaters', 'polyimide-heaters', 'silicone-rubber-heaters', 'defrost-heaters'],
