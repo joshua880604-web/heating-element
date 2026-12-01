@@ -18,6 +18,7 @@ export const heaterAmpsCalculatorPath = '/calculators/heater-amps/';
 const typeKInconelDrawing = 'One Type K design specifies an Inconel 600 sheath with an outside diameter of 2.0 ± 0.1 mm and a tip-to-transition dimension of 232 mm (+2/0 mm).';
 const typeKLongInsertionDrawingPath = thermo + 'connection-head/#type-k-long-insertion-drawing';
 const contactHeaterMounting = '/guides/choose-a-heating-element/#mount-contact-heaters';
+const installationDrawings = ['Download both installation drawings (PDF)', '/assets/heatthermo-installation-drawings.pdf'];
 
 function chartReadings(chart, temperatures) {
   const [temperature, reading] = chart.columns;
@@ -994,9 +995,15 @@ export const products = [
       'On a drawing, give the finished bore diameter and heater outside diameter with their tolerances. Mark the active length separately from the overall body length. Use those dimensions to calculate cold fit and surface watt density, then review the allowable fit and loading for the sheath, tool material and operating conditions.',
       {
         anchor: 'cartridge-heater-fit-and-power',
+        drawing: {
+          src: '/assets/heatthermo-cartridge-heater-bore-fit.webp', width: 2304, height: 1776,
+          alt: 'Cartridge heater in a blind tooling bore showing the heated and cold zones, withdrawal path and diametral clearance',
+          caption: 'Cartridge heater fit example showing a 40 mm body, a 30 mm heated span and 0.05 mm diametral clearance between a 6.00 mm bore and a 5.95 mm heater. Verify the bore depth and diameter limits against the tool and heater drawings.',
+          download: installationDrawings,
+        },
         table: [
-          ['Check', 'Example from a cylindrical heater drawing'],
-          ['Diametral clearance', 'A 6.00 mm bore and a 5.95 mm measured heater diameter give 0.05 mm of diametral clearance at the measurement temperature. Use the actual tolerances and operating temperatures to review the fit.'],
+          ['Check', 'Worked example'],
+          ['Diametral clearance', 'A 6.00 mm bore and a 5.95 mm heater diameter give 0.05 mm of diametral clearance at the measurement temperature. For minimum clearance, subtract the largest heater diameter from the smallest bore. For maximum clearance, subtract the smallest heater diameter from the largest bore. Review both limits with the tool material and operating temperature.'],
           ['Heated length', 'For a 40 mm body with a 30 mm active span, use the 30 mm span when calculating heated surface area. Show where the remaining cold length sits in the tool.'],
           [['Nominal electrical resistance', '/guides/heating-element-resistance/#heater-resistance-calculator'], 'At a rating of 24 V and 40 W, V² ÷ P gives 14.4 Ω at rated conditions. Compare a cold meter reading with the specified cold resistance.'],
           [['Surface watt density', '/guides/heating-element-watt-density/#watt-density-calculator'], 'A 5.95 mm sheath with 30 mm of active length has about 5.61 cm² of active cylindrical surface. At 40 W, that gives about 7.13 W/cm².'],
@@ -2091,9 +2098,10 @@ export const products = [
       'Measure From the Installed Reference Face',
       'On a shoulder-seated assembly, mark the seating face and measure along the probe axis to the tip. Use the mating-port drawing to confirm the corresponding reference for a tapered thread or adjustable fitting.',
       { anchor: 'threaded-probe-measurements', drawing: {
-        src: '/assets/pt-threaded-thermocouple-drawing.png', width: 1020, height: 343,
-        alt: 'Dimensioned drawing of a thermocouple probe with a PT 3/8 thread and attached lead',
-        caption: 'This drawing shows a PT 3/8 thread, a 6 mm probe diameter, 100 mm from the probe-side end of the thread to the tip and a 5 m lead. Use the mating-port drawing to determine the installed tip position.',
+        src: '/assets/heatthermo-threaded-thermocouple-installation.webp', width: 2304, height: 1776,
+        alt: 'PT 3/8 thermocouple probe dimensions and a separate shoulder-seated installation section showing the tip position and usable bore depth',
+        caption: 'The upper view shows the PT 3/8 probe with a 6 mm sheath and 100 mm from the probe-side end of the thread to the tip. The lower view shows a separate parallel-thread installation example with a gasket. Use the mating-port drawing to determine the installed tip position.',
+        download: installationDrawings,
       }, table: [
         ['Dimension or feature', 'Where to measure or specify'],
         ['Threaded body', 'Give the thread standard, size, pitch and usable length. Show the matching port and sealing method.'],
@@ -2102,10 +2110,8 @@ export const products = [
         ['Insertion length', 'Measure axially from the installed reference face to the far end of the probe tip.'],
         ['Sheath and sensing position', 'Mark the probe diameter and any steps, and locate the sensing zone if its position is defined separately from the tip.'],
         ['Wrench and wiring clearance', 'Show room to tighten the hex and the space required to route a lead or remove a connector.'],
-      ], diagram: [
-        'Shoulder-seated example. Insertion length runs along the axis from the seating face to the probe tip.',
-        ['       Face                 Tip', '        │                    │', '[Hex]───┼────────────────────●', '        └─ Insertion length ─┘'],
-      ], download: ['Download fillable RFQ worksheet (PDF)', '/assets/threaded-thermocouple-rfq-worksheet.pdf'] },
+      ], links: [['View the source PT 3/8 probe drawing', '/assets/pt-threaded-thermocouple-drawing.png']],
+      download: ['Download fillable RFQ worksheet (PDF)', '/assets/threaded-thermocouple-rfq-worksheet.pdf'] },
     ],
     use: 'Threaded probes fit equipment ports on extruder barrels, heated tooling and process equipment. Mark the intended sensing point and the installed reference face on the equipment drawing.',
     applicationDetails: {

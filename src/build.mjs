@@ -552,7 +552,7 @@ function referenceSection([title, copy, { table, tableNote, diagram, drawing, an
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}><h2>${escape(title)}</h2><p>${paragraph}</p>
     ${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
-      <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a></figcaption>
+      <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
     </figure>
     ` : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
     <div class="actions" id="${escape(anchor)}-dataset">${btn(chartLink[0], chartLink[1], 'secondary')}</div>` : ''}${tableNote ? `
