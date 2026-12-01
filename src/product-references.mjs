@@ -373,6 +373,42 @@ const polyimideHeaterCatalogReference = [
   },
 ];
 
+const scrPhaseConfigurationReference = [
+  'Manufacturer Example of Two-Leg and Three-Leg SCR Control',
+  [
+    'The ',
+    ['Eurotherm EPack catalog page', 'https://www.eurotherm.com/products/power-control/power-controllers/epack-compact-scr-power-controllers/'],
+    ' identifies separate 2PH and 3PH variants for three-phase systems. Specify the load connection and balance when selecting a model.',
+  ],
+  {
+    anchor: 'scr-power-controller-phase-configuration',
+    table: [
+      ['Eurotherm variant', 'Manufacturer description', 'What to confirm on the equipment drawing'],
+      ['EPack 2PH', 'Three-phase, two-leg control, described as suited to balanced loads.', 'Confirm the load balance during operation and that the proposed wiring and firing mode are supported.'],
+      ['EPack 3PH', 'Three-phase, three-leg control. Eurotherm describes control of each phase for unbalanced loads as well.', 'Provide current by line and the load arrangement. Confirm the actual model ratings, alarms and cooling.'],
+    ],
+  },
+];
+
+const heatTraceDeratingReference = [
+  'Rated Current at Controller Ambient for Raychem Elexant 4010i',
+  [
+    'Page 2 of the ',
+    ['Raychem Elexant 4010i data sheet H60447', 'https://cdn.chemelex.com/Product%20Documents/Data%20Sheets/RAYCHEM-DS-H60447-Elexant4010i-EN.pdf'],
+    ' lists the same three maximum-current values for its electromechanical relay (EMR) and solid-state relay (SSR) versions.',
+  ],
+  {
+    anchor: 'heat-trace-controller-raychem-catalog-ratings',
+    table: [
+      ['Controller ambient', '4010i EMR maximum', '4010i SSR maximum'],
+      ['40 °C', '32 A', '32 A'],
+      ['50 °C', '24 A', '24 A'],
+      ['60 °C', '16 A', '16 A'],
+    ],
+    tableNote: 'The catalog lists a maximum of 277 V AC nominal at 50/60 Hz. Check the selected variant and its mounting environment. Calculate the actual cable load with the cable manufacturer’s startup data and use the specified circuit protection.',
+  },
+];
+
 const handheldThermocoupleReaderReference = [
   'Single- and Dual-Channel Handheld Type K Thermometer Examples',
   'Testo lists a Type K instrument range of −50 to +1,000 °C for both readers. Check the probe’s temperature limits, contact geometry and connector separately before choosing the complete measurement setup.',
@@ -853,6 +889,8 @@ const referenceEntries = [
   ['silicone-rubber-heaters', siliconeHeaterMountingReference],
   ['polyimide-heaters', polyimideHeaterCatalogReference],
   ['thin-film-rtd-elements', thinFilmRtd0805Reference],
+  ['scr-power-controllers', scrPhaseConfigurationReference],
+  ['heat-trace-controllers', heatTraceDeratingReference],
   ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
   ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],

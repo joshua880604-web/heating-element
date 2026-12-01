@@ -5735,9 +5735,14 @@ export const products = [
     selection: [
       'Match the AC Load, Firing Mode and Cabinet',
       'Provide a circuit diagram and load schedule. Identify the controller output signal and the available cabinet space and cooling.',
-      { anchor: 'scr-power-controller-load-and-firing', table: [
+      { anchor: 'scr-power-controller-load-and-firing', drawing: {
+        src: '/assets/heatthermo-scr-controller-delta-line-current.webp', width: 2304, height: 1776,
+        alt: 'Balanced 400 volt delta heater diagram showing three 6 kilowatt branches at 15 amperes each and approximately 26 amperes on each supply line',
+        caption: 'In this ideal balanced delta example, an 18 kW heater bank at 400 V line to line has three 6 kW branches. At full conduction, each branch draws 15 A RMS and each supply line carries about 26.0 A RMS. Use the line current for the controller load review, then check the documented peak, cooling and load connection requirements.',
+      }, table: [
         ['Selection detail', 'Include in your inquiry'],
         ['Supply and load', 'Give phase, voltage, rated current, load connection and heater type. Include how the load changes from cold to hot and the switching requirements.'],
+        [['Verify line current and the number of controlled legs', '#scr-power-controller-phase-configuration'], 'For a balanced, fully conducting resistive bank, divide total watts by √3 times the line-to-line voltage to calculate RMS line current. For the 18 kW, 400 V delta example, 18,000 ÷ (√3 × 400) gives 26.0 A on each line. State whether the actual load stays balanced and how it is connected.'],
         [['Control input', '/temperature-controls/pid/#pid-controller-output-model-comparison'], 'Give the process controller model and command signal. Identify monitoring, alarms and interlocks.'],
         [['Phase-angle or burst firing', '/guides/solid-state-relay-heater-guide/#scr-firing-modes'], 'State the firing mode and the expected power response at the low end of the demand signal. For phase-fired operation, include cold and running current, any required current limit and applicable harmonic or electrical noise requirements.'],
         [['Cabinet and protection', '/temperature-controls/heater-control-panels/'], 'Show mounting, service access, ambient temperature and cooling. Include project protection and documentation requirements.'],
@@ -5748,6 +5753,7 @@ export const products = [
     questions: [
       ['How does an SCR power controller differ from a solid-state relay?', 'A typical heater SSR follows an on or off command from a temperature controller. An SCR power controller can take a power demand signal and apply its own firing strategy to the AC load. Some models add load monitoring or current limiting. Check the supported functions, input and load ratings for the model.'],
       ['Can one SCR controller be used for both single-phase and three-phase loads?', 'Use a controller designed for the supply and load connection. Provide the supply phases, wiring diagram and current per circuit. Confirm the applicable firing mode and sensing arrangement for that load.'],
+      ['Should I size a three-phase SCR controller from heater branch current?', 'Use current in each supply line and confirm the controller topology, startup behavior and derating. In the balanced 18 kW delta example, each branch carries 15 A and each supply line carries about 26.0 A at full conduction.'],
       ['What information is needed to select an SCR controller?', 'Provide the AC supply, load type and current per circuit, and the required command and firing mode. Include enclosure temperature, cooling and protective device requirements.'],
       ['When should I specify burst firing or phase-angle control?', 'Burst firing switches power over groups of AC cycles. Phase-angle control changes the conducting portion of the cycle. Select the method against the load, process response and applicable line and equipment requirements.'],
     ],
@@ -6437,9 +6443,14 @@ export const products = [
     selection: [
       'Match the Controller to the Cable and Sensing Layout',
       'Send the circuit schedule and insulated pipe drawing together. Identify the cable on each run and show where temperatures need to be sensed.',
-      { table: [
+      { anchor: 'heat-trace-controller-current-derating', drawing: {
+        src: '/assets/heatthermo-heat-trace-controller-current-derating.webp', width: 2304, height: 1776,
+        alt: 'Raychem Elexant 4010i rated current comparison showing 32 amperes at 40 degrees Celsius, 24 at 50 and 16 at 60, with a separate 18 ampere load example',
+        caption: 'The Raychem Elexant 4010i data sheet lists maximum current of 32 A at 40 °C, 24 A at 50 °C and 16 A at 60 °C for both the EMR and SSR versions. An illustrative 18 A running load is already 2 A above the published limit at 60 °C. Include cold-start current and the actual controller ambient in the equipment review.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Connected tracing circuits', heatingCables], 'List cable type, length, supply voltage, operating current and the cable manufacturer’s cold-start load at the design ambient temperature.'],
+        [['Maximum ambient at the load controller', '#heat-trace-controller-raychem-catalog-ratings'], 'Use the highest expected temperature at the controller for its published current derating. Evaluate operating and cold-start load separately under their respective conditions, using the controller and cable manufacturers’ specifications.'],
         [['Temperature measurement', '/glossary/#heat-trace-controller'], 'Identify whether each circuit should follow ambient or pipe temperature. Show sensor locations, setpoints and the required switching behavior.'],
         [['Switching and enclosure', '/temperature-controls/heater-control-panels/'], 'Provide the control and power drawings, panel environment and requirements for disconnect, circuit protection and load switching.'],
         ['Alarms and monitoring', 'List the alarm conditions and required indications or remote signals. State the expected response to a sensor or circuit fault.'],
@@ -6450,6 +6461,7 @@ export const products = [
     questions: [
       ['How do I choose between ambient and pipe sensing?', 'Specify the control objective and installation conditions. Ambient sensing reacts to the air temperature at its sensor. Pipe sensing measures a defined point on the traced pipe. Provide the circuit layout and required maintenance temperature.'],
       ['Why does cold-start current matter with self-regulating cable?', 'A cold self-regulating cable can draw more current at startup than during normal operation. Use the cable manufacturer’s startup data for the circuit length and design ambient when specifying the switching and protection requirements.'],
+      ['Can a heat trace controller marked 32 A carry that load at 60 °C?', 'Check the exact model’s maximum current at the controller ambient. For example, the Raychem Elexant 4010i is listed at 32 A at 40 °C and 16 A at 60 °C. Verify running current, startup conditions and the required protection for the actual circuit.'],
     ],
     related: ['heating-cables', 'self-regulating-heating-cables', 'constant-wattage-heating-cables', 'heater-control-panels', 'rtd'],
     guides: ['choose-a-heating-element'],
@@ -11329,7 +11341,7 @@ export const guides = [
           ['Step', 'What to confirm'],
           [['1. Select the cable and circuits', heatingCables], 'Estimate heat loss with the specified insulation. Confirm cable output at the maintenance temperature, exposure limits, circuit lengths and supply.'],
           [['2. Lay out the pipe run', heatingCables + 'self-regulating/'], 'Mark valves, supports and other heat sinks, plus cable routing and attachment. Verify bending, crossings and any overlap against the approved cable layout.'],
-          [['3. Define the sensors and controls', '/temperature-controls/heat-trace-controllers/'], 'Mark sensor positions and control setpoints. Check cold-start load, circuit protection and the approved termination kits and enclosures.'],
+          [['3. Define the sensors and controls', '/temperature-controls/heat-trace-controllers/#heat-trace-controller-current-derating'], 'Mark sensor positions and control setpoints. Check cold-start load, controller current derating, circuit protection and the approved termination kits and enclosures.'],
           ['4. Document the checks', 'Follow the cable and equipment procedure for electrical checks before and after insulation. Record circuit identification, test results and final insulation and sensor locations.'],
         ],
       }],
