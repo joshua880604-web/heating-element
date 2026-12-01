@@ -1052,11 +1052,11 @@ export const products = [
         [['Bore and fit', cartridge + 'miniature/#miniature-cartridge-heater-bore-fit'], 'Measured bore diameter and tolerance, usable depth, tool material and clearance for removal. For a small bore, check the full clearance range against the heater diameter tolerance.'],
         [['Installation checks', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Check the bore and heater fit, insertion depth, retention, wiring clearance and sensor position against the equipment drawing.'],
         ['Body and heating zone', 'Heater diameter and overall body length, locations of active and cold sections, and installed depth.'],
-        [['High temperature power leads', '/heating-elements/high-temperature-lead-wire/'], 'Include the current, lead insulation, lead exit temperature and equipment termination.'],
+        [['High temperature power leads', '/heating-elements/high-temperature-lead-wire/#high-temperature-wire-gauge-and-finished-od'], 'Include the current, lead insulation, lead exit temperature and equipment termination.'],
         ['Power and temperature', 'Give the supply voltage, power or heat-up target, operating cycle and tool temperature. Identify any separate temperature limits for the sheath and lead exit.'],
         [['Sample approval and repeat orders', '#production-and-ordering'], 'Give the sample and batch quantities and the drawing revision for each. State how fit, lead routing and heat-up will be checked on the sample, and identify any dimensions or acceptance records required with repeat orders.'],
         ['Sheath material', 'Identify the required alloy if specified. Include the tool material and exposure to moisture or chemicals around the heater body and lead end.'],
-        [['High watt density in a compact bore', cartridge + 'high-density/'], 'Include active surface area and bore tolerance so the power and heat transfer can be reviewed together.'],
+        [['High watt density in a compact bore', cartridge + 'high-density/#high-density-cartridge-heater-loading'], 'Include active surface area and bore tolerance so the power and heat transfer can be reviewed together.'],
         [['Split-sheath cartridge', cartridge + 'split-sheath/'], 'Send the finished bore tolerance and cold insertion envelope along with the tool temperature and removal access.'],
         [['3D printer hotend cartridge', cartridge + '3d-printer/'], 'Include the heater block drawing, per-cartridge electrical rating and hotend harness connection.'],
         [['Right-angle lead exit', cartridge + 'right-angle/'], 'Mark the bore entry, cold-end length and exit direction. Show the space for the elbow, wires and service access.'],
@@ -1243,10 +1243,15 @@ export const products = [
     comparison: [
       'Compare Cartridge Heater Watt Density at the Same Power',
       'In this example, two 8 mm diameter heaters deliver 240 W each. Calculate watt density from the heated length, excluding cold ends. Shortening the active section concentrates the same power on a smaller part of the sheath.',
-      { anchor: 'high-density-cartridge-heater-loading', table: [
+      { anchor: 'high-density-cartridge-heater-loading', drawing: {
+        src: '/assets/heatthermo-high-density-cartridge-heated-length.webp', width: 2304, height: 1776,
+        alt: 'Six-inch high-density cartridge heater diagram showing the 3/8-inch lead cold end, 1/4-inch disc cold end and 5-3/8-inch active sheath used to calculate surface watt density',
+        caption: 'Tempco’s standard Type N example has a 6 in body with a 3/8 in cold section at the lead end and a 1/4 in cold section at the disc end. Its effective heated length is 5-3/8 in. At an illustrative 1/2 in actual diameter and 300 W, the active sheath loading is about 35.53 W/in². Using the full body length would give 31.83 W/in².',
+      }, table: [
         ['Design check', 'Worked example or installation detail'],
         [['80 mm heated length', '/guides/heating-element-watt-density/#watt-density-calculator'], 'The active cylindrical area is about 20.11 cm². At 240 W, the surface watt density is about 11.94 W/cm².'],
         ['60 mm heated length', 'The active cylindrical area is about 15.08 cm². At 240 W, the surface watt density rises to about 15.92 W/cm².'],
+        [['Find the heated length from the termination drawing', '#high-density-cartridge-tempco-heated-length'], 'Subtract the cold section at each end from the overall body length. Check the heater’s actual diameter over the heated sheath and use that diameter to calculate area.'],
         [['Bore fit at operating temperature', '/glossary/#cartridge-heater-bore-clearance'], 'Check fit, bore wear and deposits. Poor contact reduces heat transfer into the tool and can raise the sheath temperature at the same power.'],
         ['Heated span and sensor location', 'Show where the active section sits in the tool and where the controller measures temperature. Check the temperature near the lead exit for the proposed heating cycle.'],
       ] },
@@ -2957,7 +2962,7 @@ export const products = [
         [['Bearing embedment', rtd + 'bearing-probes/'], 'Dimension the bearing or housing pocket, sensing tip location and lead route.', 'Match the installed pocket and verify the Pt1000 input and wire count.'],
         [['Spring-loaded tip', rtd + 'spring-loaded/'], 'Show the installed travel, mounting seat and contact or thermowell bore.', 'Confirm the Pt1000 input and provide the same installed travel dimensions.'],
         [['Dual-element probe', rtd + 'dual-element/'], 'Identify both Pt100 circuits, lead groups and instrument inputs.', 'Specify the element curve and wiring for each instrument.'],
-        [['Sanitary process connection', rtd + 'sanitary/'], 'Give the process fitting, insertion depth and cleaning cycle.', 'Match the process connection and confirm the Pt1000 input and wiring.'],
+        [['Sanitary process connection', rtd + 'sanitary/#sanitary-rtd-probe-insert-and-process-length'], 'Give the process fitting, insertion depth and cleaning cycle.', 'Match the process connection and confirm the Pt1000 input and wiring.'],
       ] },
     ],
     use: 'RTDs are frequently considered for process monitoring where measurement stability and repeatability are important.',
@@ -3238,10 +3243,15 @@ export const products = [
     selection: [
       'Match the Clamp Connection, Probe Depth and Cleaning Cycle',
       'Use the sealing face as the dimension reference. Show the position of the sensing point when the probe is installed and the room needed for the clamp and cable.',
-      { table: [
+      { anchor: 'sanitary-rtd-probe-insert-and-process-length', drawing: {
+        src: '/assets/heatthermo-sanitary-rtd-insert-and-process-length.webp', width: 2304, height: 1776,
+        alt: 'WIKA TR21-A and TW22 section showing the 50 millimetre process insertion, 20.35 millimetre neck tube length and 70.35 millimetre replacement insert length',
+        caption: 'WIKA uses U1 for insertion below the clamp sealing face and M for the neck tube length of the TW22. For the 1 to 1½ in ASME BPE Tri-Clamp configuration, M is 20.35 mm and the flange diameter is 50.5 mm. With a selected U1 of 50 mm, the TR21-A replacement probe insertion length l1 is 70.35 mm.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         ['Clamp and seal', 'Provide the exact clamp standard, mating ferrule dimensions, gasket interface and clearance around the connection.'],
         ['Sensing point', 'Give the probe diameter and depth from the sealing face to the tip. Include pipe bore or nozzle depth and mark the intended measurement point.'],
+        [['Separate process insertion from the replacement insert length', '#sanitary-rtd-wika-tr21a-dimensions'], 'For the illustrated WIKA assembly, add the protection tube insertion U1 and the neck tube length M to obtain the replacement probe insertion l1. Confirm the existing model, seating surface, spring travel and process connection on the current drawing.'],
         ['Wetted parts and cleaning', 'Specify the required alloy and surface finish, process medium and pressure, and the temperature, chemicals and duration of cleaning cycles.'],
         [['RTD input and leads', '/guides/pt100-wiring-diagram/'], 'Confirm the resistance curve, wire count and tolerance. Mark the connector pinout or terminal assignments and the route through the washdown area.'],
         [['Review the installed profile with the seal and cleaning path', '/temperature-sensors/accessories/thermowells/#thermowell-projection-and-probe-fit'], 'Show the ferrule and gasket in section, probe projection and flow direction. Include the specified wetted finish and the temperature and chemicals used in the cleaning cycle.'],
@@ -3250,6 +3260,7 @@ export const products = [
     use: 'Typical inquiries include temperature measurement in food and beverage process lines, mixing vessels and equipment with a specified hygienic fitting.',
     questions: [
       ['What clamp dimensions are needed for a sanitary RTD?', 'Give the fitting standard, actual ferrule diameter and sealing geometry, along with the probe depth from the sealing face. A dimensioned view of the mating connection is useful for replacement inquiries.'],
+      ['Which insertion length do I give for a sanitary RTD insert replacement?', 'Provide both the process insertion measured from the seal face and the existing insert’s seating dimensions. In the WIKA TR21-A example, the specified insert length equals process insertion U1 plus neck tube length M. Match the exact connection and sensor assembly drawing.'],
       ['What cleaning information should I include in a quote request?', 'Provide cleaning chemicals and concentrations, time and temperature, and any spray exposure at the cable or connector. Include material, finish and documentation requirements for the installation.'],
     ],
     related: ['sanitary-thermowells', 'rtd', 'flanged-rtd-probes', 'pt1000-sensors', 'tri-clamp-immersion-heaters'],
@@ -5014,7 +5025,7 @@ export const products = [
         ['Selection input', 'What to specify'],
         ['Target and exposure', 'Material, surface finish, heated area, starting and target temperatures, and line speed or dwell time.'],
         [['Quartz infrared heating elements', infrared + 'quartz/'], 'For a quartz tube, give the active and overall lengths, support spacing, reflector shape and lead or terminal clearances.'],
-        [['Ceramic infrared heating elements', infrared + 'ceramic/'], 'For a ceramic emitter, give the face profile, mounting details, element spacing and distance to the target.'],
+        [['Ceramic infrared heating elements', infrared + 'ceramic/#ceramic-ir-emitter-array-span'], 'For a ceramic emitter, give the face profile, mounting details, element spacing and distance to the target.'],
         [['Industrial infrared heating panels', infrared + 'panels/'], 'For a complete panel, give the available mounting envelope, workpiece path, working distance and zone layout.'],
         ['Emitter and reflector layout', 'Available distance to the target, element spacing, reflector outline and any nearby surfaces the radiant field should avoid.'],
         ['Mounting and environment', 'Element orientation, support spacing, terminal clearance, and dust, moisture or ventilation around the assembly.'],
@@ -5165,9 +5176,14 @@ export const products = [
     selection: [
       'Lay Out the Ceramic Emitter and Heating Zone',
       'Send a section view with the emitter face, part path and reflector position. Mark the available space at the rear for mounting and wiring.',
-      { table: [
+      { anchor: 'ceramic-ir-emitter-array-span', drawing: {
+        src: '/assets/heatthermo-ceramic-ir-emitter-array-span.webp', width: 2304, height: 1776,
+        alt: 'Ceramicx full trough emitter length of 245 millimetres compared with 249 millimetres for two 122 millimetre half trough emitters with the recommended 5 millimetre gap',
+        caption: 'Ceramicx lists a 245 mm length for its full trough element and 122 mm for its half trough element. Two half elements placed end to end with the manufacturer’s minimum recommended 5 mm gap span 249 mm, 4 mm more than the full element body. Check the rear mounts, reflectors, leads and heating pattern separately.',
+      }, table: [
         ['Selection input', 'What to provide'],
         ['Flat or trough face', 'Show the required emitter outline and profile and the area to be heated. For an array, mark the spacing between emitters and any gaps between zones.'],
+        [['Add the air gap to the total emitter layout', '#ceramic-ir-ceramicx-trough-catalog-dimensions'], 'Use each body length and every inter-element gap to check the available mounting span. Include clips, reflector flanges and rear wire space on the drawing. Confirm the heating pattern at the installed distance and operating conditions.'],
         ['Target and exposure', 'Provide surface material and finish, distance from the emitting face to the target, and line speed or dwell time. Include the desired surface temperature or process endpoint.'],
         ['Mount and reflector', 'Give mounting and clip dimensions, reflector depth and clearance around the ceramic body. For a replacement, include the original element marking and photos of both sides.'],
         ['Electrical and controls', 'Specify supply voltage, wattage per emitter and zone wiring. Show lead exit and any required temperature sensor location and termination.'],
@@ -5178,6 +5194,7 @@ export const products = [
     questions: [
       ['How do ceramic and quartz infrared heating elements differ?', 'A ceramic emitter radiates from a solid ceramic face. A quartz emitter uses a tube with an internal heating conductor. Compare mounting space, working distance, heat distribution and response to the control cycle for the installed design.'],
       ['What should I send to replace a ceramic infrared element?', 'Send the original markings, rated voltage and wattage, face dimensions and profile, rear mount and lead layout. Include the installed working distance and available clearance.'],
+      ['Can two half-length ceramic emitters fit in the space for one full unit?', 'Add the required gap to both body lengths. For the cited Ceramicx trough models, two 122 mm bodies and a 5 mm gap span 249 mm, compared with a 245 mm FTE body. Confirm the mounting layout and heating performance of the proposed assembly.'],
       ['How do I specify emitters for a conveyor dryer?', 'Provide the product width, material and target temperature, the line speed range, active zone length and distance to the emitters. Include the proposed reflector and zoning layout.'],
     ],
     related: ['infrared-heaters', 'quartz-infrared-heating-elements', 'ptc-ceramic-heaters'],
@@ -5447,11 +5464,16 @@ export const products = [
     selection: [
       'Choose the Conductor, Insulation and Lead Termination',
       'Show the connection between the heater and the enclosure terminal or harness. Identify the hot sections of the route and the temperature expected at each termination.',
-      { table: [
+      { anchor: 'high-temperature-wire-gauge-and-finished-od', drawing: {
+        src: '/assets/heatthermo-high-temperature-wire-gauge-and-finished-od.webp', width: 2304, height: 1776,
+        alt: 'Radix 14 AWG lead-wire cross sections showing nominal outside diameters of 3.07 and 3.53 millimetres against an example 3.40 millimetre pass-through',
+        caption: 'Radix lists two 14 AWG, 41-strand MGT-450 wires with nominal outside diameters of 3.07 mm and 3.53 mm. In a 3.40 mm example opening, the first has 0.33 mm nominal diametral clearance and the second exceeds the opening by 0.13 mm. Check the actual wire and opening tolerances and the approved retention method.',
+      }, table: [
         ['Selection input', 'What to specify'],
         ['Fiberglass-braided wire', 'Specify the complete construction, including primary insulation and protective braid, operating conditions, rubbing surfaces and bend clearance.'],
         ['PTFE-insulated wire', 'Specify conductor size, finished diameter, voltage, chemical exposure, flexing and temperature at the wire and terminal.'],
         ['Power circuit and ends', 'Provide current per conductor, required wire and terminal ratings, installed length, wire exit and connector or lug drawing.'],
+        [['Check finished wire diameter at the pass-through', '#high-temperature-wire-radix-mgt-reference'], 'Confirm the complete insulation diameter at the gland, grommet or channel. Use wire and opening tolerances for the actual fit. Verify conductor fit, voltage and temperature ratings for the installed terminal separately.'],
         [['Separate jacket exposure from conductor duty', '/guides/choose-a-heating-element/#define-the-electrical-and-thermal-requirements'], 'State cable temperature at the hot end and at the terminal, the current, and how the run is bundled. Indicate flexing, abrasion and required connector insulation along the route.'],
       ] },
     ],
@@ -5459,6 +5481,7 @@ export const products = [
     questions: [
       ['Which temperature should I specify for a heater lead wire?', 'Provide the continuous and peak temperatures along the wire path, especially near the heater and at connectors or lugs. Include enclosure heat, radiant exposure and current so the full wire construction can be reviewed.'],
       ['How do I specify wire ends for an existing heater?', 'Send the original wire dimensions and material requirements, plus the finished length, strip length and terminal or connector drawing. Include current, installation temperature and any repeated movement.'],
+      ['Does the same AWG wire have the same outside diameter?', 'AWG identifies conductor size. The finished diameter depends on insulation and braid, so compare the cable’s published or measured outside diameter with the approved pass-through and strain relief.'],
     ],
     related: ['cartridge-heaters', 'industrial-oven-heating-elements', 'heating-cables'],
     guides: ['choose-a-heating-element'],

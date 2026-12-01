@@ -601,6 +601,78 @@ const stegoPtcInrushReference = [
   },
 ];
 
+const tempcoCartridgeHeatedLengthReference = [
+  'Tempco Type N Cartridge Heater Cold-End Dimensions',
+  [
+    'Page 2-5 of the ',
+    ['Tempco Hi-Density Cartridge Heater catalog', 'https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityCartridgeCatalogPages.pdf'],
+    ' gives this example for a standard Type N termination. The dimensions can change with the termination style.',
+  ],
+  {
+    anchor: 'high-density-cartridge-tempco-heated-length',
+    table: [
+      ['Dimension', 'Catalog example'],
+      ['Overall heater body length', '6 in'],
+      ['Unheated lead end', '3/8 in'],
+      ['Unheated disc end', '1/4 in'],
+      ['Effective heated length', '5-3/8 in'],
+    ],
+    tableNote: 'The illustrated diameter and wattage are calculation inputs. The catalog’s maximum recommended watt density chart uses an oxidized mild steel block and a thermocouple 1/2 in from the heater. Review the actual bore fit, tool material, sensor placement and operating temperature for the proposed loading.',
+  },
+];
+
+const sanitaryWikaTr21Reference = [
+  'WIKA TR21-A Insert Length With TW22 Protection Tube',
+  [
+    'Pages 3 and 11–12 of the ',
+    ['WIKA TR21-A data sheet TE 60.26', 'https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6026_en_co.pdf'],
+    ' distinguish the process insertion and the replacement insert length. The table uses the 1 to 1½ in ASME BPE Tri-Clamp row.',
+  ],
+  {
+    anchor: 'sanitary-rtd-wika-tr21a-dimensions',
+    table: [
+      ['Dimension', 'Value for this example'],
+      ['Flange outside diameter D', '50.5 mm'],
+      ['Neck tube length M', '20.35 mm'],
+      ['Selected process insertion U1', '50 mm'],
+      ['Calculated replacement probe insertion l1', '70.35 mm'],
+    ],
+    tableNote: 'WIKA recommends face-sensitive measuring resistors for protection tube insertion lengths under 50 mm. Check the current tube drawing, spring travel and complete process connection for the selected assembly.',
+  },
+];
+
+const ceramicxTroughReference = [
+  'Ceramicx Trough Emitter Body Dimensions and Spacing',
+  'Ceramicx lists these body dimensions for its full and half trough models. Both product pages give a 5 mm minimum recommended gap between elements and a recommended radiation distance of 100–200 mm.',
+  {
+    anchor: 'ceramic-ir-ceramicx-trough-catalog-dimensions',
+    table: [
+      ['Ceramicx emitter', 'Listed body dimensions', 'Available catalog power range'],
+      [['Full trough element FTE', 'https://www.ceramicx.com/infrared-products/infrared-element/ceramic-element/ceramic-trough-element/full-trough-element-fte'], '245 × 60 × 35 mm', '150–1,000 W'],
+      [['Half trough element HTE', 'https://www.ceramicx.com/infrared-products/infrared-element/ceramic-element/ceramic-trough-element/half-trough-element-hte'], '122 × 60 × 35 mm', '125–500 W'],
+    ],
+    tableNote: 'The 249 mm layout includes two bodies and one nominal 5 mm gap. Use the specific mounting drawings and allow for the reflectors, enclosure and connections. Evaluate the installed heat distribution with the actual target and line speed.',
+  },
+];
+
+const radixLeadWireReference = [
+  'Radix MGT-450 Examples by Finished Wire Diameter',
+  [
+    'The ',
+    ['Radix MGT-450 catalog', 'https://www.radix-wire.com/products/high-temp/450c-550c/mgt-450/'],
+    ' lists both examples at 14 AWG with 41 strands and gives separate outside diameters and voltage ratings.',
+  ],
+  {
+    anchor: 'high-temperature-wire-radix-mgt-reference',
+    table: [
+      ['Radix part', 'Listed outside diameter', 'Listed rating and UL style'],
+      ['BDT14C041', '3.07 mm', '450 °C, 300 V, UL 5128'],
+      ['BFT14C041', '3.53 mm', '450 °C, 600 V, UL 5107'],
+    ],
+    tableNote: 'Check the part-specific finished diameter, bend radius and fit range of the approved grommet or gland. The wire temperature rating and the temperature rating of the termination are separate checks.',
+  },
+];
+
 const handheldThermocoupleReaderReference = [
   'Single- and Dual-Channel Handheld Type K Thermometer Examples',
   'Testo lists a Type K instrument range of −50 to +1,000 °C for both readers. Check the probe’s temperature limits, contact geometry and connector separately before choosing the complete measurement setup.',
@@ -1093,6 +1165,10 @@ const referenceEntries = [
   ['pipe-clamp-thermocouples', pipeClampDiameterReference],
   ['dual-element-thermocouples', dualThermocoupleWikaReference],
   ['ptc-ceramic-heaters', stegoPtcInrushReference],
+  ['high-density-cartridge-heaters', tempcoCartridgeHeatedLengthReference],
+  ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
+  ['ceramic-infrared-heating-elements', ceramicxTroughReference],
+  ['high-temperature-lead-wire', radixLeadWireReference],
   ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
   ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
