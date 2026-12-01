@@ -1720,6 +1720,70 @@ const skuttKm1027ElementPartsReference = [
   },
 ];
 
+const testoNeedleTipReference = [
+  'Testo Type K Needle Probe Shaft and Tip Dimensions',
+  'The two Testo catalog probes have the same 5 mm shaft diameter. Their reduced tip lengths and diameters differ.',
+  {
+    anchor: 'testo-needle-tip-dimensions-reference',
+    table: [
+      ['Testo model', 'Shaft diameter and catalog shaft length', 'Tip diameter and length', 'Listed reaction time'],
+      [['0602 1293', 'https://www.testo.com/en-US/waterproof-immersion-penetration-probe/p/0602-1293'], '5 mm × 114 mm', '3.7 mm × 50 mm', '7 s'],
+      [['0602 2693', 'https://www.testo.com/en-US/waterproof-immersion-penetration-probe/p/0602-2693'], '5 mm × 60 mm', '1.5 mm × 14 mm', '3 s'],
+    ],
+    tableNote: 'Use the dimensions for the exact probe. Review bore clearance, available length at the reduced diameter and the required junction position. Verify response under the intended insertion depth and measurement conditions.',
+  },
+];
+
+const omegaTerminalBlockRailReference = [
+  'Omega DRTB Installed Height by DIN Rail',
+  [
+    'The ',
+    ['Omega DRTB terminal block data sheet', 'https://assets.dwyeromega.com/spec/DRTB.pdf'],
+    ' lists the same terminal block with different installed heights for two 35 mm DIN rail profiles.',
+  ],
+  {
+    anchor: 'omega-drtb-din-rail-height-reference',
+    table: [
+      ['Rail profile', 'Listed installed height', 'Comparison with an illustrative 47.0 mm envelope'],
+      ['35 × 7.5 mm', '43.5 mm', '3.5 mm of nominal height remains'],
+      ['35 × 15 mm', '51.0 mm', 'Exceeds available height by 4.0 mm'],
+    ],
+    tableNote: 'The DRTB body is listed at 42.3 mm high and 10.7 mm nominal width. Measure available cabinet height from the same installed datum. Check the wire entry, insulation clearance and space for access to the miniature test connector.',
+  },
+];
+
+const boilCoilKettleEnvelopeReference = [
+  'Blichmann BoilCoil Insertion Reach and Transverse Width',
+  [
+    'The ',
+    ['Blichmann BoilCoil general dimension drawing', 'https://morebeer.com/cdn/shop/files/boilcoil_dimensional_drawing_v2_8a69f95f-27f7-4946-862b-b6044494d724.PDF?v=6666761576329324797'],
+    ' gives depth D from the illustrated mounting reference to the far edge, and transverse width d separately.',
+  ],
+  {
+    anchor: 'blichmann-boilcoil-envelope-reference',
+    table: [
+      ['Blichmann model', 'Listed power at 240 V AC', 'Reach D', 'Width d', 'Coil center CL from reference'],
+      [['BoilCoil 10', 'https://morebeer.com/products/blichmann-boilcoil-10-gallon-240v'], '3,750 W', '12.4 in', '11.4 in', '6.7 in'],
+      [['BoilCoil 30', 'https://morebeer.com/products/blichmann-boilcoil-30-gal-240'], '5,750 W', '18.4 in', '17.4 in', '9.7 in'],
+    ],
+    tableNote: 'Use the mounting reference on the manufacturer’s drawing. Check the reach, transverse clearance and path for insertion and removal with the actual vessel, fittings and internals. Verify minimum liquid coverage for the selected heater.',
+  },
+];
+
+const stegoPtcFanHeaterDepthReference = [
+  'STEGO PTC Fan Heater Depth and Rated Capacity',
+  'These two STEGO catalog assemblies use a PTC resistor and fan. The published body dimensions and rated capacities differ.',
+  {
+    anchor: 'stego-ptc-fan-heater-depth-reference',
+    table: [
+      ['STEGO catalog model', 'Voltage', 'Body dimensions (H × W × D)', 'Published heating capacity'],
+      [['CSL 028, 02810.0-00', 'https://www.stego-group.com/products/csl-028'], '230 V AC', '90 × 85 × 113 mm', '400 W at 20 °C ambient'],
+      [['CS 032, 03209.0-00', 'https://www.stego-group.com/products/cs-032'], '220–240 V AC', '88 × 66 × 152.5 mm', '1,000 W'],
+    ],
+    tableNote: 'Compare depth using the installed orientation specified for the model. Include mount, terminal, cable and airflow space. The data describe complete catalog fan heater assemblies. Confirm the performance requirements for the installed air path.',
+  },
+];
+
 const referenceEntries = [
   ...thermocoupleReferences,
   ['thermocouples', thermocoupleFamilyReference],
@@ -1789,6 +1853,10 @@ const referenceEntries = [
   ['tube-skin-thermocouples', wikaTubeSkinSheathBendReference],
   ['rtd-connectors', wikaRtdM12PinReference],
   ['kiln-heating-elements', skuttKm1027ElementPartsReference],
+  ['needle-thermocouples', testoNeedleTipReference],
+  ['thermocouple-terminal-blocks', omegaTerminalBlockRailReference],
+  ['brew-kettle-heating-elements', boilCoilKettleEnvelopeReference],
+  ['ptc-air-heating-elements', stegoPtcFanHeaterDepthReference],
   ['quartz-infrared-heating-elements', ceramicxQuartzEnvelopeReference],
   ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
   ['ceramic-infrared-heating-elements', ceramicxTroughReference],

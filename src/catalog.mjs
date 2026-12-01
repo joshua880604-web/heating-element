@@ -544,6 +544,7 @@ export const products = [
         [['IBC totes', immersion + 'ibc-tote/'], 'Give the tote opening and cage drawing, liquid, minimum operating fill and heater support.', 'Review container suitability, withdrawal path and clearance to the walls, liner and outlet.'],
         [['Hot tub and spa elements', immersion + 'hot-tub/'], 'Give the flow-through chamber, water chemistry, flow range and original element rating.', 'Match the terminal centers, seals and equipment flow and temperature limits.'],
         [['Clamp-mounted tank connection', immersion + 'tri-clamp/'], 'Mating ferrule drawing, clamp and gasket details, operating pressure and insertion depth.', 'Match the sealing geometry, confirm submergence and check withdrawal clearance.'],
+        [['Brew kettle heating elements', immersion + 'brew-kettle/#brew-kettle-element-reach-and-width'], 'Kettle and mounting drawing, batch volume and minimum fill, coil reach and transverse width.', 'Compare the coil envelope and available depth from the mounting reference, including vessel internals and service access.'],
         [['Oil reservoirs and thermal fluid tanks', immersion + 'oil/'], 'Oil grade, working temperature, available agitation or flow, viscosity data and fouling history.', 'Review the allowable film temperature and heating surface area with the oil supplier’s data.'],
         [['Bayonet tank heaters with removable inserts', immersion + 'bayonet/'], 'Give the protective sleeve and tank connection drawings, process conditions and usable withdrawal clearance.', 'Confirm the insert support, sleeve temperatures and lowest permitted liquid level.'],
         [['12 V DC immersion heaters', immersion + 'low-voltage-dc/'], 'Give the working voltage at the heater, available current, tank mount, liquid and target heat duty.', 'Review supply capacity, switching requirements, active depth and the lowest level.'],
@@ -1787,7 +1788,7 @@ export const products = [
         [['Screw-in Type K probe', thermo + 'threaded-probes/#screw-in-type-k-thermocouple'], 'Specify the mating thread and seal, installed tip depth, and the temperature at the cable exit.'],
         [['Flanged probe', thermo + 'flanged/'], 'Give the flange standard, bolt pattern and sealing face. Measure the installed depth from the flange face to the probe tip.'],
         [['Surface contact probe', thermo + 'surface-mount/'], 'Show the sensing contact point, pad or lug footprint, fastening and lead exit. Specify the surface temperature at that point.'],
-        [['Needle insertion probe', thermo + 'needle-probes/'], 'For a pointed Type K probe, specify the needle diameter, tip shape and usable insertion depth.'],
+        [['Needle insertion probe', thermo + 'needle-probes/#needle-thermocouple-tip-length-and-guide-fit'], 'For a pointed Type K probe, specify the needle diameter, tip shape and usable insertion depth.'],
         [['Exhaust gas temperature probe', thermo + 'exhaust-gas/'], 'Mark the sensing point in the exhaust stream, fitting dimensions, insertion depth and conditions at the lead transition.'],
         [['Electrical connection and connector fit', accessories + 'connectors/#thermocouple-connector-replacement-checks'], 'Specify the Type K input, matching extension cable and connector, and temperature at the termination. US Type K conductor colors are yellow positive and red negative. IEC colors are green positive and white negative. Confirm the wiring convention and terminal markings on the installed assembly.'],
         [['Changing from Type J to Type K', '/guides/type-k-vs-type-j-thermocouple/#switching-thermocouple-types'], 'Confirm that the instrument supports Type K and that the extension cable and connector can be matched to the new probe.'],
@@ -1898,7 +1899,11 @@ export const products = [
     selection: [
       'Specify the Needle Tip, Insertion and Sensing Location',
       'Describe what the probe will enter and where the material temperature needs to be measured. Mark the distance from the sensing point to the tip and the usable needle span on the drawing.',
-      { table: [
+      { anchor: 'needle-thermocouple-tip-length-and-guide-fit', drawing: {
+        src: '/assets/heatthermo-needle-thermocouple-tip-length-and-guide-fit.webp', width: 2304, height: 1776,
+        alt: 'Testo Type K probes compared with a 2 millimetre bore and a 20 millimetre guide depth, showing reduced tip diameters and lengths',
+        caption: 'Testo lists a 1.5 mm tip diameter and 14 mm reduced tip length for model 0602 2693. In an illustrative 2.0 mm bore, 20 mm deep, that tip section is 6 mm short of spanning the guide. The 0602 1293 has a 3.7 mm tip and exceeds the example bore diameter. Check the required sensing position and the complete profile of the selected probe.',
+      }, table: [
         ['Design input', 'What to provide'],
         ['Needle size and sensing depth', 'Specify the shaft diameter, taper length, straight insertion length and required depth of the measuring junction. Give the maximum shaft diameter at the insertion point and show where the handle or stop seats.'],
         ['Handheld insertion probe', 'Give the required grip length, usable needle span, handle clearance and temperature near the grip. Show where the cable exits while the probe is held.'],
@@ -1906,12 +1911,14 @@ export const products = [
         [['Junction and response', '/guides/grounded-vs-ungrounded-thermocouples/'], 'Provide the medium, measuring range, response target and any isolation requirement. Mark where the junction should sit relative to the tip.'],
         [['Type K configuration and operating range', thermo + 'type-k/'], 'Record the sensor type, sheath and tip construction, usable temperature range, lead insulation and connector for the same probe configuration. Include the allowable temperatures at the handle and cable transition.'],
         [['Match the junction to the required sampling depth', '/guides/grounded-vs-ungrounded-thermocouples/#compare-junction-response-time'], 'Show the minimum insertion and actual junction position for the target material. For repeated tests, give the probe angle, placement and time allowed before recording.'],
+        [['Check the reduced tip diameter and its available length', '#testo-needle-tip-dimensions-reference'], 'Measure both the clear bore and usable guide depth. Compare those dimensions with the tip transition and the required projection into the material. Include clearance for the shaft and handle.'],
       ] },
     ],
     use: 'Typical inquiries include insertion measurement in compatible soft materials, production samples and test fixtures.',
     questions: [
       ['How do I specify needle thermocouple insertion depth?', 'Mark the depth from the sample surface to the intended sensing point. Give the required shaft length and clearance, and show the junction position relative to the tip.'],
       ['What affects the response of a needle thermocouple?', 'The sheath diameter, junction construction, medium and insertion affect response. Include actual contact conditions and the response target so the assembly can be reviewed for the measurement.'],
+      ['Can a narrow needle tip pass through a deep guide?', 'Compare the maximum diameter and length of the reduced section with the clear guide bore and depth. Include the length needed beyond the guide to reach the intended sensing point.'],
     ],
     related: ['type-k', 'fine-wire-thermocouples', 'thermocouple-connectors'],
     guides: ['thermocouple-types', 'grounded-vs-ungrounded-thermocouples'],
@@ -3471,7 +3478,7 @@ export const products = [
         ['Accessory', 'What to specify'],
         [['Extension or compensating cable', accessories + 'extension-wire/'], 'Thermocouple type, approved cable designation, length, color convention and temperature at both terminations.'],
         [['Thermocouple connector', accessories + 'connectors/'], 'Plug or socket, connector size, thermocouple type and polarity, cable entry and ambient temperature.'],
-        [['Thermocouple terminal block', accessories + 'terminal-blocks/'], 'Head footprint, mounting hole spacing, isolated circuit count, conductor size and marking for each pair.'],
+        [['Thermocouple terminal block', accessories + 'terminal-blocks/#thermocouple-terminal-block-installed-height'], 'Head footprint, mounting hole spacing, isolated circuit count, conductor size and marking for each pair.'],
         [['Standalone connection head housing', accessories + 'connection-heads/#thermocouple-head-cable-and-neck-threads'], 'Probe-side thread, cable entry, insert dimensions, lid clearance and installed exposure.'],
         [['Thermocouple vacuum feedthrough', accessories + 'vacuum-feedthroughs/'], 'Chamber flange, requested seal performance, thermocouple pairs and pinout on both sides.'],
         [['Thermocouple vacuum gauge tube', accessories + 'vacuum-gauge-tubes/#thermocouple-vacuum-gauge-controller-range'], 'Original gauge and tube references, process gas, pressure range, port and instrument pinout.'],
@@ -3699,19 +3706,24 @@ export const products = [
     title: 'Custom Thermocouple Terminal Blocks for Connection Heads',
     description: 'Specify a thermocouple terminal block by head footprint, mounting holes, circuit count, polarity, contact material and conductor size.',
     text: 'Screw-terminal inserts for wiring thermocouple probes and compatible extension leads in connection heads.',
-    intro: 'A thermocouple terminal block joins probe leads to extension wiring inside a connection head. For a custom terminal block, specify the mounting dimensions, the number of independent sensing pairs and the thermocouple type and polarity at each terminal.',
+    intro: 'A thermocouple terminal block joins probe leads to extension wiring. Connection heads use compact terminal inserts, and control cabinets can use DIN-rail blocks. Specify the mounting dimensions, number of independent sensing pairs, thermocouple type and polarity.',
     options: ['Ceramic insert footprint, height and mounting pattern by drawing', 'Terminal count and circuit identification matched to the sensor', 'Screw terminals and conductor entry sized to the wiring'],
     specs: ['Head inside diameter, mounting hole spacing and cover clearance', 'Thermocouple type, number of sensing pairs, channel isolation and polarity markings', 'Allowed terminal materials, conductor size and lead entry direction', 'Temperature and exposure at the block, wiring diagram and quantity'],
     selection: [
       'Match the Head Dimensions, Contact Materials and Polarity',
       'Send a top and side view of the terminal insert and a wiring diagram. Mark the mounting screws, conductor entry and the positive and negative sides of each measurement circuit.',
-      { table: [
+      { anchor: 'thermocouple-terminal-block-installed-height', drawing: {
+        src: '/assets/heatthermo-thermocouple-terminal-block-installed-height.webp', width: 2304, height: 1776,
+        alt: 'Omega DRTB terminal block installed-height comparison of 43.5 millimetres on a 7.5 millimetre DIN rail and 51 millimetres on a 15 millimetre rail',
+        caption: 'Omega’s DRTB terminal block is listed at 43.5 mm installed height on a 35 × 7.5 mm DIN rail and 51.0 mm on a 35 × 15 mm rail. An illustrative 47.0 mm height envelope leaves 3.5 mm nominal space with the first rail. The taller rail exceeds the envelope by 4.0 mm. Verify the installed datum, wire bend clearance and access for the test connector.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Connection head fit', thermo + 'connection-head/'], 'Give the internal footprint, mounting hole locations, available height and cover clearance with the leads connected.'],
         ['Circuits and conductor fit', 'Specify single or duplex sensing, isolated circuits, conductor size and whether the wires use bare ends or specified lugs.'],
         [['Polarity and terminal materials', '/guides/thermocouple-wire-color-code/'], 'Mark the thermocouple type and polarity of each pair. Specify compatible terminal materials and the expected temperatures across the block.'],
         ['Installed temperature and clearance', 'Include the head temperature range, cable entry angle and access needed to tighten the screws after mounting.'],
         [['Verify terminal mapping from the wire entry side', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Label plus and minus for each pair, then show mating contact material, conductor size and room for a tool. Confirm the shell or head fitting and temperature at the terminals.'],
+        [['Verify the installed height for the rail profile', '#omega-drtb-din-rail-height-reference'], 'For a cabinet block, identify the rail height and available installed envelope. Show the wired assembly and the space required for a service connector and tools.'],
       ] },
     ],
     use: 'Typical applications include field wiring in industrial thermocouple heads with a replaceable insert and a specified wiring diagram.',
@@ -5339,7 +5351,7 @@ export const products = [
       { table: [
         ['Selection input', 'What to verify'],
         ['PTC operating conditions', 'Give supply voltage, the lowest starting temperature, cold-start current limit and target temperature under load.'],
-        [['Finned PTC air heating elements', '/heating-elements/ptc-ceramic-heaters/air-heating/'], 'Show the fin pack, airflow direction and clearance. Give the minimum flow, startup supply allowance and steady duty at operating flow.'],
+        [['Finned PTC air heating elements', '/heating-elements/ptc-ceramic-heaters/air-heating/#ptc-air-heater-startup-and-airflow'], 'Show the fin pack, airflow direction and clearance. Give the minimum flow, startup supply allowance and steady duty at operating flow.'],
         ['Resistive ceramic operating conditions', 'Give voltage, target wattage, duty cycle and how the equipment limits temperature during operation.'],
         [['Ceramic contact plate heaters', '/heating-elements/ptc-ceramic-heaters/contact-plates/'], 'Supply the plate and mating drawings, heating zones, mounting and required temperature uniformity under load.'],
         ['Contact or air heating', 'For contact give the mating surface, clamping and available contact area. For air give the opening, minimum airflow and temperature rise.'],
@@ -6772,19 +6784,25 @@ export const products = [
     selection: [
       'Size the Heated Surface and Check Kettle Fit',
       'Show the kettle connection and lowest fill line on the vessel drawing. Include the heating duty and provide the clearance to screens, baskets or other internals.',
-      { table: [
+      { anchor: 'brew-kettle-element-reach-and-width', drawing: {
+        src: '/assets/heatthermo-brew-kettle-element-reach-and-width.webp', width: 2304, height: 1776,
+        alt: 'Top-view Blichmann BoilCoil comparison showing 12.4 and 18.4 inch reach from the mounting reference and a 17 inch example obstruction distance',
+        caption: 'Blichmann’s drawing gives a 12.4 in reach and 11.4 in transverse width for BoilCoil 10, and an 18.4 in reach and 17.4 in width for BoilCoil 30. An illustrative obstruction 17.0 in from the mounting reference conflicts with the longer coil by 1.4 in along the insertion axis. Verify transverse clearance and the mounted water or wort level.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Vessel connection and seal', immersion + 'tri-clamp/'], 'Give the connection drawing, sealing dimensions and any stated pressure, temperature, finish or cleaning requirements.'],
         [['Wort duty and watt density', '/guides/heating-element-watt-density/'], 'Share the expected volume and heat-up time, boil duty, residue concerns and available sheath area.'],
         [['Heated length and minimum fill', '/glossary/#brew-kettle-heating-element'], 'Mark all heated sections and their position relative to the lowest permitted liquid level and internal clearances.'],
         [['Electrical and cleaning details', '/guides/immersion-heater-sizing/'], 'Give the voltage, phase, power, controls and exact cleaning method, including fluid and cleaning temperature if applicable.'],
         [['Review loading at the smallest brewing batch', '/guides/heating-element-watt-density/#surface-watt-density'], 'Give the smallest working volume and the liquid height at that volume. Include the active sheath area, wort circulation and cleaning method so the heating load and covered span can be reviewed together.'],
+        [['Check forward reach and width on the vessel drawing', '#blichmann-boilcoil-envelope-reference'], 'Measure from the selected heater’s mounting reference to the nearest obstruction in the direction of insertion. Compare the transverse width separately and verify space for the full installation and removal path.'],
       ] },
     ],
     use: 'Typical inquiries cover commercial breweries and brewing equipment OEMs specifying electric boil kettles or water vessels that use immersion heating.',
     questions: [
       ['Why specify watt density for a brew kettle element?', 'Watt density is power divided by the heated sheath area. It affects sheath temperature, together with liquid movement, composition and fouling. Provide the heat duty and available surface area when requesting a configuration.'],
       ['Can a fitting size identify a replacement element?', 'Match the connection and sealing face, insertion and heated lengths, bend envelope and electrical ratings. Include clearances and the lowest permitted liquid level from the approved vessel drawing.'],
+      ['Which dimensions show whether a round brew kettle coil fits?', 'Check its reach from the mounting reference, transverse width and position relative to vessel walls and internals. Include the clearance required for the seals and withdrawal path.'],
     ],
     related: ['tri-clamp-immersion-heaters', 'immersion-heaters', 'coil-immersion-heaters', 'water-boiler-heating-elements'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
@@ -10652,12 +10670,17 @@ export const products = [
     selection: [
       'Review Airflow and Startup Load for the Finned Core',
       'Use the air passage drawing and expected inlet conditions. Compare the core on the actual supply and airflow, and provide any lowest-flow or obstruction conditions to evaluate.',
-      { anchor: 'ptc-air-heater-startup-and-airflow', table: [
+      { anchor: 'ptc-air-heater-startup-and-airflow', drawing: {
+        src: '/assets/heatthermo-ptc-fan-heater-depth-clearance.webp', width: 2304, height: 1776,
+        alt: 'STEGO fan-assisted PTC heater bodies of 113 and 152.5 millimetres compared with an illustrative 130 millimetre depth envelope',
+        caption: 'STEGO lists a 113 mm body depth for the CSL 028 and 152.5 mm for the CS 032. In an illustrative 130 mm depth envelope, the smaller body leaves 17 mm nominal space before mount, cable and airflow allowances. The deeper body exceeds the example by 22.5 mm. Check the published mounting orientation and clearance for the complete fan heater.',
+      }, table: [
         ['Design input', 'What to confirm'],
         [['Airflow through the fins', '/heating-elements/duct-heaters/'], 'Give minimum and normal flow, direction and pressure-drop allowance. Show bypass gaps, the fan and any filters or shrouds around the core.'],
         [['Cold startup electrical load', '/heating-elements/ptc-ceramic-heaters/#ptc-heater-cold-start-and-power'], 'Provide operating voltage limits and the lowest starting temperature. Check the current-versus-time requirement against the power supply and switching components.'],
         ['Stabilized heating duty', 'Give the required air temperature rise at the actual flow and inlet temperature. Ask for the power behavior at those conditions and at any other required flow points.'],
         [['Support, terminals and controls', '/temperature-controls/temperature-limit-controllers/'], 'Show the installed orientation, fin and lead clearances, sensor location and specified flow and temperature protection.'],
+        [['Check body depth and installed allowances separately', '#stego-ptc-fan-heater-depth-reference'], 'Show the enclosure or air path in section. Include the mount position, usable depth, cable entry, fan intake and discharge clearances. Compare these with the specified heater outline and required operating airflow.'],
       ] },
     ],
     use: 'Typical inquiries include compact air paths in machine housings, process instruments and equipment warm-up assemblies with a specified fan or air source.',
