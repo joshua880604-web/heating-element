@@ -59,6 +59,7 @@ const productCapacityCategories = new Map([
   ['cartridge-heaters', 'Cartridge Heaters'],
   ['tubular-heaters', 'Tubular Heaters'],
   ['immersion-heaters', 'Immersion Heaters'],
+  ['oil-immersion-heaters', 'Immersion Heaters'],
   ['band-heaters', 'Band Heaters'],
   ['flexible-heaters', 'Flexible Heaters'],
   ['thermocouples', 'Thermocouples & RTDs'],
@@ -798,7 +799,7 @@ for (const product of products) {
     'Typical Production & Ordering',
     `${capacity[0] === 'Thermocouples & RTDs'
       ? 'These typical figures cover standard thermocouple and RTD configurations, with monthly capacity shared across both.'
-      : `These figures are typical for standard ${capacity[0].toLowerCase()} configurations.`} We confirm timing after reviewing specifications, materials and order quantity.`,
+      : `These figures are typical for standard configurations in the ${capacity[0]} family.`} We confirm timing after reviewing specifications, materials and order quantity.`,
     {
       anchor: 'production-and-ordering',
       table: [['Order detail', 'Typical family figure'], ...capacityColumns.map((label, index) => [label, capacity[index + 1]])],
