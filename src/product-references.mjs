@@ -1784,6 +1784,80 @@ const stegoPtcFanHeaterDepthReference = [
   },
 ];
 
+const gracoHeatedHoseBendReference = [
+  'Graco Power-Lock Heated Hose Bend Radius Around the Fluid Temperature Sensor',
+  [
+    'The ',
+    ['Graco Power-Lock heated hose instructions, 309572ZAV', 'https://www.graco.com/content/dam/graco/tech_documents/manuals/309/309572/309572EN-ZAV.pdf'],
+    ' list a minimum hose bend radius of 1.5 ft (18 in) in their fluid temperature sensor installation instructions.',
+  ],
+  {
+    anchor: 'graco-power-lock-fts-bend-reference',
+    table: [
+      ['Fluid temperature sensor installation in the manual', 'Listed minimum hose bend radius'],
+      ['With heated dual whip hose, p. 17', '1.5 ft (18 in)'],
+      ['With non-heated whip hose or remote mix manifold, p. 19', '1.5 ft (18 in)'],
+    ],
+    tableNote: 'Use the hose and sensor instructions for the exact assembly. Show the smallest bend in every operating position and allow room for the fittings, sensor lead, strain relief and hose body.',
+  },
+];
+
+const tempcoMiniatureColdEndReference = [
+  'Tempco 1/8 in Miniature Cartridge Lead-End Cold Length',
+  [
+    'The ',
+    ['Tempco miniature cartridge heater catalog', 'https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityMiniatureCartridgeCatalogPages.pdf'],
+    ' lists 1.25 in sheath examples and identifies separate lead-end unheated lengths for these terminations.',
+  ],
+  {
+    anchor: 'tempco-miniature-cartridge-cold-end-reference',
+    table: [
+      ['Termination for the 1/8 in series', 'Minimum lead-end unheated section', 'Remaining length on a 1.25 in body'],
+      ['Type M3, fluoropolymer end plug and leads', '0.50 in', '0.75 in before any other unheated length'],
+      ['Type W, stainless steel braid', '0.25 in', '1.00 in before any other unheated length'],
+    ],
+    tableNote: 'The remaining length is a dimensional upper bound before the tip and any other cold sections are allowed for. Verify the active length, lead clearance and surface loading of the approved configuration.',
+  },
+];
+
+const wikaTr33NeckReference = [
+  'WIKA TR33 Tapered-Thread Neck Length by Process Temperature',
+  [
+    'The ',
+    ['WIKA TR33 data sheet TE 60.33, p. 9', 'https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6033_en_co.pdf'],
+    ' lists a separate neck length N (MH) on its tapered-thread drawing. Choose the neck together with the actual probe variant, temperature range and process fitting.',
+  ],
+  {
+    anchor: 'wika-tr33-tapered-neck-reference',
+    table: [
+      ['Check on the TR33 drawing or specification', 'Published value'],
+      ['Neck length N (MH) with tapered thread above 150 °C process temperature', '70 mm required'],
+      ['Selectable neck lengths where the high-temperature requirement does not apply', '55 mm, 65 mm or 70 mm'],
+      ['Temperature at the connector, Pt100 or Pt1000 version', '85 °C maximum'],
+    ],
+    tableNote: 'Match the dimensions to the exact variant. Verify the local connector temperature, thread engagement and cable clearance. The FKM O-ring version has a separate published temperature limit.',
+  },
+];
+
+const wikaTfs135ResetReference = [
+  'WIKA TFS135 Normally Closed Switching and Reset',
+  [
+    'The ',
+    ['WIKA TFS135 data sheet TV 35.02', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-switches/ds_tv3502_en_co.pdf'],
+    ' describes the normally closed contact opening as temperature rises and returning to the closed state after cooling to the reset point.',
+  ],
+  {
+    anchor: 'wika-tfs135-switch-reset-reference',
+    table: [
+      ['Specification', 'WIKA published data'],
+      ['Nominal switching temperature choices', '50–130 °C, in 5 K steps'],
+      ['Switch point accuracy', '±5 K'],
+      ['Reset relative to the switching temperature', 'Typically 15–30 K lower'],
+    ],
+    tableNote: 'The example uses a measured switching temperature of 100 °C, giving a typical reset estimate of 70–85 °C. Verify actual opening and closing points, mounting, contact rating and required equipment reset behavior.',
+  },
+];
+
 const referenceEntries = [
   ...thermocoupleReferences,
   ['thermocouples', thermocoupleFamilyReference],
@@ -1857,6 +1931,10 @@ const referenceEntries = [
   ['thermocouple-terminal-blocks', omegaTerminalBlockRailReference],
   ['brew-kettle-heating-elements', boilCoilKettleEnvelopeReference],
   ['ptc-air-heating-elements', stegoPtcFanHeaterDepthReference],
+  ['heated-hoses', gracoHeatedHoseBendReference],
+  ['miniature-cartridge-heaters', tempcoMiniatureColdEndReference],
+  ['miniature-rtd-probes', wikaTr33NeckReference],
+  ['bimetal-temperature-switches', wikaTfs135ResetReference],
   ['quartz-infrared-heating-elements', ceramicxQuartzEnvelopeReference],
   ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
   ['ceramic-infrared-heating-elements', ceramicxTroughReference],

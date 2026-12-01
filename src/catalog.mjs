@@ -1057,6 +1057,7 @@ export const products = [
         ],
         links: [
           ['Check diameter limits for a miniature cartridge heater', cartridge + 'miniature/#miniature-cartridge-heater-bore-fit'],
+          ['Check lead-end cold lengths for miniature terminations', cartridge + 'miniature/#miniature-cartridge-heater-cold-end'],
           ['Calculate supply current for a cartridge heater or bank', heaterAmpsCalculatorPath],
         ],
       },
@@ -1370,13 +1371,18 @@ export const products = [
     selection: [
       'Specify a Small-Diameter Cartridge Heater',
       'Mark the bore entrance and the working zone on the tool drawing. Use the bore as the dimensional reference and locate the lead exit outside the working zone where the design permits.',
-      { table: [
+      { anchor: 'miniature-cartridge-heater-cold-end', drawing: {
+        src: '/assets/heatthermo-miniature-cartridge-heater-cold-end.webp', width: 2304, height: 1776,
+        alt: 'Tempco miniature cartridge heater lead ends comparing minimum unheated lengths of 0.50 inch and 0.25 inch on a 1.25 inch body',
+        caption: 'Tempco lists a 0.50 in minimum lead-end unheated section for Type M3 and a 0.25 in minimum for Type W on the 1/8 in series. On a nominal 1.25 in body, those allowances leave 0.75 in and 1.00 in respectively before accounting for any other cold length. Use the actual winding drawing to confirm the active heated span.',
+      }, table: [
         ['Drawing detail', 'What to check'],
         ['Bore fit and insertion', 'Give the measured bore diameter and tolerance, usable depth, actual installed depth and access to remove the heater.'],
         ['Active and unheated sections', 'Locate the heating zone and mark where the sheath leaves the bore. Show any minimum unheated length requested near the lead exit.'],
         [['Power and temperature', '/guides/heating-element-watt-density/'], 'Give the supply voltage, target power or heat-up requirement, tool material, operating temperature and duty cycle.'],
         ['Lead routing', 'Include lead length, nearby hot surfaces, exit clearance, required bend direction and the connection location.'],
         [['Locate the lead transition outside the hot pocket', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Give the offset from the bore mouth to the cold end and identify any restraint or sharp edge on the lead route. Include the planned lead temperature and space for the first bend.'],
+        [['Locate the lead-end cold length for the specified termination', '#tempco-miniature-cartridge-cold-end-reference'], 'Compare the minimum unheated section at the lead end with the available body length. Mark the tip cold length and active winding on the approved drawing before checking the heated area.'],
       ] },
     ],
     use: 'Typical inquiries include compact sealing tools, small dies, laboratory fixtures and OEM assemblies with limited space for an inserted heater.',
@@ -3008,6 +3014,7 @@ export const products = [
         [['Two-wire lead error', '/guides/pt100-vs-pt1000/#lead-resistance-and-accuracy'], 'The same lead resistance causes a larger temperature error than with Pt1000.', 'The same lead resistance causes a smaller temperature error than with Pt100.'],
         [['Check the probe resistance', '/guides/pt100-wiring-diagram/#check-rtd-sensor'], 'Compare a reading at a known temperature with the Pt100 curve and the expected lead resistance.', 'Repeat the comparison using the configured Pt1000 curve.'],
         [['RTD connector and pinout', rtd + 'connectors/#rtd-m12-output-and-pinout'], 'Show how the Pt100 leads map to the mating contacts and instrument input.', 'Include the Pt1000 lead configuration, mating connector and shielding requirements.'],
+        [['Compact RTD probe mounting', rtd + 'miniature/#miniature-rtd-probe-neck-and-clearance'], 'Give the insertion depth, connector clearance and required neck length at the process temperature.', 'Include the same installed dimensions and confirm the Pt1000 input.'],
         [['Threaded process mounting', rtd + 'threaded-probes/#threaded-rtd-installed-projection'], 'Specify port threads, sealing face and insertion depth.', 'Specify the same mounting dimensions and confirm the Pt1000 instrument input.'],
         [['Flanged process mounting', rtd + 'flanged-probes/#flanged-rtd-nozzle-and-immersion'], 'Specify the mating flange, bolt pattern, sealing face and probe depth.', 'Confirm the mounting drawing and Pt1000 wiring for the receiving input.'],
         [['Surface mounting', rtd + 'surface-mount/'], 'Show the sensing location, contact footprint, fastening and lead exit.', 'Specify the same contact geometry and confirm the Pt1000 input and wiring.'],
@@ -4522,7 +4529,7 @@ export const products = [
         [['Silicone rubber heater pads', flexible + 'silicone-rubber/#silicone-rubber-heater-mounting'], 'Specify the mating surface, any curvature, the required attachment and exposure to moisture or cleaning.'],
         [['Polyimide film heaters', flexible + 'polyimide/'], 'Give the available thickness, the active pattern, the position of cutouts and the envelope for the reinforced lead tab.'],
         [['Aluminum foil heaters', flexible + 'aluminum-foil/'], 'Provide the contact outline, active area, lead exit, attachment and exposure to condensation.'],
-        [['Electrically heated hoses', flexible + 'heated-hoses/'], 'For heated fluid transfer, give the medium, hose length, temperature, pressure and fittings. Include the installed bend and movement requirements.'],
+        [['Electrically heated hoses', flexible + 'heated-hoses/#heated-hose-route-and-bend-radius'], 'For heated fluid transfer, give the medium, hose length, temperature, pressure and fittings. Include the installed bend and movement requirements.'],
         [['Flexible heating tape with controller', flexible + 'heating-tapes-with-controller/#heating-tape-duty-and-thermostat'], 'For a controlled tape assembly, give the contact path, active width, sensor position and temperature limits.'],
         ['Outline and heated area', 'Dimension the outer shape, holes, cutouts and any separate heating zones. Identify sections that need to stay unheated.'],
         [['Active-area calculation', '/glossary/#watt-density'], 'In a 120 × 80 mm outline with a 20 × 30 mm cutout, the remaining area is 90 cm². If that entire area is heated, 18 W gives an average of 0.20 W/cm². Subtract any unheated margins when calculating the actual active area.'],
@@ -4597,18 +4604,24 @@ export const products = [
     selection: [
       'Specify the Fluid Path, Routing and Temperature Control',
       'Send a hose layout with the fittings, temperature zone and any movement shown. Include fluid and cleaning conditions and identify which end receives the electrical supply.',
-      { table: [
+      { anchor: 'heated-hose-route-and-bend-radius', drawing: {
+        src: '/assets/heatthermo-heated-hose-route-and-bend-radius.webp', width: 2304, height: 1776,
+        alt: 'Graco Power-Lock heated hose routing example comparing an 18 inch minimum bend radius with a 12 inch proposed turn',
+        caption: 'Graco’s Power-Lock fluid temperature sensor instructions list a 1.5 ft (18 in) minimum hose bend radius. An illustrative route with a 12 in radius is 6 in tighter than that requirement. Check the smallest bend in each operating position and leave room for the fittings and sensor connection.',
+      }, table: [
         ['Selection detail', 'Include in your inquiry'],
         ['Fluid and liner', 'Specify the medium, viscosity, normal and peak temperatures, cleaning chemicals and the required materials in contact with the fluid.'],
         ['Fittings and movement', 'Give internal diameter, usable length, working pressure at temperature, mating fittings and the space available for bending. Include expected cycles for a moving installation.'],
         [['Electrical and sensing requirements', '/temperature-controls/pid/'], 'Provide supply voltage, required maintained temperature, external controller or sensor input, electrical plug and any required limit interface.'],
         [['Dimension the moving hose in both end positions', '/guides/choose-a-heating-element/#heat-trace-installation'], 'Give the required sweep, tightest permitted bend and how the fittings and lead junction move. Specify the fluid and temperature at each end, plus the location of the hose sensor.'],
+        [['Compare the smallest bend in the installed route', '#graco-power-lock-fts-bend-reference'], 'Measure the radius in the tightest operating position. Show the support and fitting locations, and confirm which bend requirement applies to the hose, temperature sensor and motion of the selected assembly.'],
       ] },
     ],
     use: 'Typical inquiries include flexible transfer of compatible process fluids, adhesives or coatings that need temperature maintenance.',
     questions: [
       ['Which fittings do I need to specify for a heated hose?', 'Give the type, size, thread or sealing face, orientation and mating connection at both ends. Include wetted material requirements and the working temperature and pressure.'],
       ['Can a heated hose be used in a moving installation?', 'Provide the motion, bend envelope, cycling frequency and strain at the fittings. The appropriate assembly and bend limits depend on the hose, liner and heating construction.'],
+      ['Where should I check the bend radius of a moving heated hose?', 'Show the route at both ends of travel and wherever it bends most tightly during motion. Verify the relevant limit for the complete hose assembly and the clearance around the fittings and sensor.'],
     ],
     related: ['flexible-heaters', 'heating-cables', 'inline-oil-heaters', 'pid-temperature-controllers'],
     guides: ['choose-a-heating-element'],
@@ -6257,13 +6270,18 @@ export const products = [
     selection: [
       'Match the Switching Cycle, Load and Sensing Face',
       'Show where temperature is sensed and how the switch fits the equipment. Describe the intended contact state through a complete heating and cooling cycle.',
-      { table: [
+      { anchor: 'bimetal-switch-trip-and-reset', drawing: {
+        src: '/assets/heatthermo-bimetal-switch-trip-and-reset.webp', width: 2304, height: 1776,
+        alt: 'WIKA TFS135 normally closed switch example showing a measured open point of 100 degrees Celsius and a typical reset estimate of 70 to 85 degrees Celsius',
+        caption: 'WIKA’s TFS135 normally closed contact opens on temperature rise and typically resets 15–30 K below the switching temperature. If the contact opens at a measured 100 °C, the example reset estimate is 70–85 °C. Confirm the actual switching and reset temperatures with the switch mounted in the intended position.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Trip and reset', '/glossary/#thermostat-switching-differential'], 'State the temperatures at which the contacts should change and reset, plus the allowed tolerance and reset method.'],
         ['Contact action', 'Identify the required state at normal temperature and on temperature rise. Include the circuit drawing and where the switch is installed.'],
         ['Electrical load', 'Give the voltage, AC or DC circuit, load type, running current and any startup or inrush current. Include the required duty and switching life.'],
         ['Mount and thermal contact', 'Give the mounting flange and hole dimensions, sensing-face fit, terminal direction and clearance to nearby parts. Describe the conditions at the mounted switch.'],
         [['Check switching at the mounting surface', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'], 'Place the reference measurement at the same surface as the switch and specify the heating and cooling rates. Record both operating points and confirm which contacts close or open at each point.'],
+        [['Specify the opening and return temperatures separately', '#wika-tfs135-switch-reset-reference'], 'Identify the contact action at each point and the reset behavior required by the equipment. Give the mounting, test conditions and actual switching load.'],
       ] },
     ],
     use: 'Typical inquiries include local on-off sensing for heating equipment and thermal monitoring circuits with a defined switch mounting surface.',
@@ -6893,7 +6911,11 @@ export const products = [
     selection: [
       'Size the Probe and Confirm the RTD Input',
       'Show the smallest opening and the full path needed for the probe, transition and leads. Mark the location that the sensing element should represent.',
-      { table: [
+      { anchor: 'miniature-rtd-probe-neck-and-clearance', drawing: {
+        src: '/assets/heatthermo-miniature-rtd-probe-neck-and-clearance.webp', width: 2304, height: 1776,
+        alt: 'WIKA TR33 compact RTD with a tapered connection showing a required 70 millimetre neck length above 150 degrees Celsius',
+        caption: 'WIKA’s TR33 tapered-thread drawing requires a 70 mm neck when the process temperature exceeds 150 °C. In an illustrative 180 °C process, a layout with 60 mm between the neck dimension references is 10 mm short. Check space for the connector and lead above the neck and verify their local temperature separately.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Probe and bore fit', '/glossary/#miniature-rtd-probe'], 'Give the bore diameter and tolerance, available insertion depth, contact requirements and transition clearance.'],
         [['RTD curve and wiring', '/guides/pt100-vs-pt1000/'], 'Identify the instrument input, wire count, resistance curve and required tolerance across the operating range.'],
@@ -6901,6 +6923,7 @@ export const products = [
         [['Lead exit and termination', '/guides/pt100-wiring-diagram/'], 'Mark the lead route, insulation requirements, connector pinout and strain-relief area.'],
         [['Separate installation error from the nominal element tolerance', '/guides/pt100-vs-pt1000/#check-excitation-and-self-heating'], 'Give the measuring current, sheath size and thermal contact conditions as well as the requested tolerance. Check response with the actual mounting or an equivalent test fixture.'],
         [['Estimate the change in measuring power with excitation', '/guides/pt100-vs-pt1000/#check-excitation-and-self-heating'], 'For a 100 Ω element, excitation at 1 mA dissipates 0.10 mW and 0.5 mA dissipates 0.025 mW. Use the actual instrument excitation and installed heat transfer when evaluating the resulting temperature error.'],
+        [['Verify neck length at the stated process temperature', '#wika-tr33-tapered-neck-reference'], 'Use the manufacturer’s neck and insertion datums. Mark the process temperature, connection, installed neck clearance, connector position and cap or cable routing separately.'],
       ] },
     ],
     use: 'Typical inquiries include compact equipment, test fixtures and restricted bores with a defined RTD measurement point.',
@@ -10319,7 +10342,7 @@ export const products = [
       { anchor: 'silicone-pad-thermostat-selection', table: [
         ['Design check', 'What to verify'],
         [['Pad contact and mounting', flexible + 'silicone-rubber/'], 'Give the contact area, available thickness, substrate finish and approved attachment. Keep the thermostat and lead transition clear of pinch points and bending.'],
-        [['Sensing point and switching', '/temperature-controls/bimetal-switches/'], 'Give the temperature at which the circuit shall open or close, the intended sensing location and required return or reset behavior.'],
+        [['Sensing point and switching', '/temperature-controls/bimetal-switches/#bimetal-switch-trip-and-reset'], 'Give the temperature at which the circuit shall open or close, the intended sensing location and required return or reset behavior.'],
         ['Load and switch rating', 'Provide heater wattage, voltage and switching conditions. Review the thermostat and any separate control device against the actual load and duty cycle.'],
         [['Independent sensing or protection', '/temperature-controls/temperature-limit-controllers/'], 'Specify the maximum temperature allowed on the pad and equipment. Identify whether the thermostat controls routine cycling or serves a different specified purpose and provide any separate protection design.'],
       ] },
