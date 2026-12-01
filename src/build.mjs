@@ -75,6 +75,7 @@ const productCapacityCategories = new Map([
   ['type-j', 'Thermocouples & RTDs'],
   ['rtd', 'Thermocouples & RTDs'],
   ['threaded-rtd-probes', 'Thermocouples & RTDs'],
+  ['pt1000-sensors', 'Thermocouples & RTDs'],
 ]);
 const pageDescriptions = new Map();
 const nav = [

@@ -2916,7 +2916,7 @@ export const products = [
       { table: [
         ['Specification', 'Pt100', 'Pt1000'],
         [['Nominal element resistance at 0 °C', '/guides/pt100-vs-pt1000/'], '100 Ω', '1,000 Ω'],
-        [['Instrument input', '/guides/pt100-wiring-diagram/#connect-rtd-to-plc'], 'Confirm the Pt100 curve and supported wire count.', ['Configure a Pt1000 probe', rtd + 'pt1000/']],
+        [['Instrument input', '/guides/pt100-wiring-diagram/#connect-rtd-to-plc'], 'Confirm the Pt100 curve and supported wire count.', ['Check Pt1000 wiring and lead resistance', rtd + 'pt1000/#pt1000-resistance-and-lead-wire']],
         [['Four-wire terminal mapping', '/guides/pt100-wiring-diagram/#four-wire-pt100-wiring'], 'Map the current and sense terminals to the lead pair at each end of the element. Include the actual probe pinout.', 'Use a supported four-wire Pt1000 input and the documented lead pair at each element end.'],
         [['Thin-film element', rtd + 'thin-film-elements/'], 'Give the chip dimensions, curve, tolerance and lead layout for the probe assembly.', 'Specify the Pt1000 element curve and dimensions separately from the complete probe wiring.'],
         [['Two-wire lead error', '/guides/pt100-vs-pt1000/#lead-resistance-and-accuracy'], 'The same lead resistance causes a larger temperature error than with Pt1000.', 'The same lead resistance causes a smaller temperature error than with Pt100.'],
@@ -3233,10 +3233,15 @@ export const products = [
     comparison: [
       'Check Pt1000 Resistance and Lead-Wire Error',
       'Start with the nominal resistance for the instrument curve at the actual probe temperature. The example below uses an IEC 60751 Pt1000 at 25 °C and shows how uncompensated lead resistance affects a two-wire reading.',
-      { anchor: 'pt1000-resistance-and-lead-wire', table: [
+      { anchor: 'pt1000-resistance-and-lead-wire', drawing: {
+        src: '/assets/heatthermo-pt1000-two-wire-lead-resistance.webp', width: 2304, height: 1776,
+        alt: 'Two-wire Pt1000 diagram showing both lead resistances in series with the sensing element and a worked temperature error and lead resistance budget',
+        caption: 'At 25 °C, the nominal IEC 60751 Pt1000 element is about 1,097.35 Ω. With 2.00 Ω of total lead resistance, a two-wire input reads about 1,099.35 Ω, equivalent to an error of about +0.52 °C if uncompensated.',
+      }, table: [
         ['Measurement check', 'Example or condition to confirm'],
         [['Nominal element resistance', '/glossary/#iec-60751'], 'About 1,097.35 Ω at 25 °C for the nominal curve. Compare the reading with the curve at the stabilized probe temperature, allowing for sensor tolerance and the meter uncertainty.'],
         [['Two-wire reading with 2 Ω of total lead resistance', '/guides/pt100-vs-pt1000/#lead-resistance-and-accuracy'], 'The meter sees about 1,099.35 Ω across the circuit. Near 25 °C, that added resistance corresponds to about +0.52 °C when the instrument interprets it as part of the element resistance.'],
+        ['Two-wire lead resistance budget', 'Near 25 °C, the nominal curve changes by about 3.88 Ω per °C. An illustrative 0.25 °C budget for the leads alone allows about 0.97 Ω total for the outgoing and return paths, including their connections. Estimate their resistance at the expected cable temperature and allow separately for probe and input error.'],
         [['Three- or four-wire input', '/guides/pt100-wiring-diagram/#connect-rtd-to-plc'], 'Match the instrument terminals to the probe pinout. Check lead balance for three-wire compensation and the separate sensing connections for a four-wire input.'],
         [['Excitation and self-heating', '/glossary/#rtd-self-heating'], 'Confirm the instrument excitation current and how the probe is mounted. Heat transfer from the element to its surroundings affects the temperature error from self-heating.'],
       ] },
@@ -4654,7 +4659,7 @@ export const products = [
         [['Mica-insulated contact strip', strip + 'mica/'], 'Show the flat mating area, heater thickness, clamping points and clearance around the electrical terminals.'],
         [['Flat ring heaters', strip + 'ring/'], 'For annular contact around a center opening, give the inside and outside diameters, footprint, hole pattern and lead direction.'],
         [['Ceramic-insulated channel strip', strip + 'ceramic/'], 'Show the channel cross-section, heated length, terminal clearance and how heat reaches the load.'],
-        [['Air-heating option', strip + 'finned/'], 'For an air path, include minimum airflow and the allowed fin envelope so a finned strip heater can be reviewed.'],
+        [['Finned strip heater for air heating', strip + 'finned/#compare-finned-strip-and-tubular'], 'Include minimum airflow, mounting-slot centers, the allowed fin envelope and access to the terminals.'],
       ], diagram: [
         'Top view of a strip layout. The circles mark mounting-hole centers, the double line marks the active span and T marks the terminal end. Dimension each from the drawing reference.',
         ['Mount      Active span    Mount', '  ○─────┊════════════┊──────○─T'],
@@ -4757,14 +4762,21 @@ export const products = [
     ],
     selection: [
       'Compare Finned Strip and Finned Tubular Heater Layouts',
-      'Use the opening and mounting drawing to choose the heater body. For either form, mark the airflow direction and provide the minimum flow, inlet temperature and required temperature rise.',
-      { anchor: 'compare-finned-strip-and-tubular', table: [
+      'For a replacement finned strip, measure the body, mounting slots and terminals from the same reference. Mark the air direction and provide the minimum flow, inlet temperature and required temperature rise.',
+      { anchor: 'compare-finned-strip-and-tubular', drawing: {
+        src: '/assets/heatthermo-finned-strip-heater-replacement-fit.webp', width: 2304, height: 1776,
+        alt: 'Finned strip heater replacement drawing showing overall length, slot-center spacing, fin width and height, and terminal service clearance',
+        caption: 'The drawing shows where to measure overall length, slot-center spacing, fin width and height, and clearance for the terminals and leads. Check the original electrical ratings and terminal configuration against the equipment drawing.',
+      }, table: [
         ['Drawing detail', 'Finned strip', 'Finned tubular'],
         ['Body and fin envelope', 'Flat body with a specified strip width and fin height.', 'Round sheath with a specified tube diameter and maximum fin diameter.'],
-        ['Mounting', 'Show the support surface and mounting centers.', 'Show the tube centerline, overall shape and support locations.'],
+        ['Mounting', 'Show the support surface, slot width and length, and the distance between the centers of the slots. Mark the locating end and any movement allowed by the assembly.', 'Show the tube centerline, overall shape and support locations.'],
         ['Air path', 'Show the opening across the strip and clearance above the fins.', 'Show the clearance around the tube and any spacing between runs.'],
         ['Replacement circuit', 'Confirm voltage, watts, circuit separation and terminal positions against the strip drawing.', 'Confirm voltage, number of circuits and terminal access at the mounting flange or supports.'],
-      ], links: [['Review U-shaped, W-shaped and flange-mounted tubular profiles', tubular + 'finned/#finned-heater-drawing']] },
+      ], links: [
+        ['Check the catalog length, terminal format and voltage examples', '#finned-strip-catalog-replacement-examples'],
+        ['Review U-shaped, W-shaped and flange-mounted tubular profiles', tubular + 'finned/#finned-heater-drawing'],
+      ] },
     ],
     use: 'Applications include equipment enclosures with defined ventilation and industrial dryers or ducts that can support a straight strip assembly. Share the flow path and any obstructions around the fins.',
     related: ['strip-heaters', 'finned-tubular-heaters', 'duct-heaters'],
@@ -4772,6 +4784,7 @@ export const products = [
     questions: [
       ['How does a finned strip heater differ from a finned tubular heater?', 'Both use fins to transfer heat to air. A finned strip has a flat body and is typically specified by width, fin profile and mounting centers. A finned tubular heater uses a round sheath, so sheath diameter and element geometry are key inputs.'],
       ['Which dimensions matter for a replacement finned strip heater?', 'Show the overall strip and fin envelope, heated length, distance between mounting centers and terminal location. Include the direction of airflow, electrical rating and available clearance around the existing element.'],
+      ['Can two finned strip heaters with the same length and power have different voltages?', 'Yes. Compare the part number and marked voltage on the original heater with the equipment circuit. The two catalog examples on this page both list 266.7 mm and 350 W, with one rated 120 V and the other 240 V.'],
       ['Why does minimum airflow matter?', 'Airflow affects heat transfer away from the fins and therefore the operating temperature of the element. Provide the minimum and maximum normal flow and the required air temperature rise. Include details of temperature limits or airflow controls used in the equipment.'],
       ['Can I fit a higher-wattage finned strip heater on the same mounting?', 'Review the minimum airflow, inlet temperature, air path, power per stage and current drawn by the proposed heater. Confirm that the controls and electrical ratings of the equipment suit the new load.'],
     ],
@@ -11647,6 +11660,7 @@ export const guides = [
           ['Two-wire connection', 'Estimate the combined resistance of both leads at the installed length and at their expected temperatures. Compare its contribution with the allowed measurement error.'],
           [['Tighter error budget or long cable', '/guides/pt100-wiring-diagram/'], 'Check whether the instrument supports three-wire compensation with matched leads or four-wire sensing. Include element tolerance, instrument accuracy and self-heating in the comparison.'],
         ],
+        links: [['View the two-wire Pt1000 diagram and lead resistance budget', rtd + 'pt1000/#pt1000-resistance-and-lead-wire']],
       }],
       ['Check excitation and self-heating', [
         'Measuring current dissipates power in the element according to P = I²R. The table shows the calculated power at 0 °C. The resulting ',

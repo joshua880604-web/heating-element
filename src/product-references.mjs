@@ -262,6 +262,24 @@ const foilRefrigerationCatalogReference = [
   },
 ];
 
+const finnedStripReplacementReference = [
+  'Catalog Examples of Finned Strip Heater Replacement Ratings',
+  [
+    'Tempco lists these two 350 W finned channel strip heaters with the same 10½ in (266.7 mm) length and T1 terminal format. The ',
+    ['manufacturer catalog', 'https://www.tempco.com/Tempco/Resources/08-Strip-Resources/FinnedStripCatalogPages.pdf'],
+    ' gives the ratings on page 8-14.',
+  ],
+  {
+    anchor: 'finned-strip-catalog-replacement-examples',
+    table: [
+      ['Tempco part number', 'Catalog length', 'Rated power', 'Rated voltage'],
+      ['CSF00519', '266.7 mm', '350 W', '120 V'],
+      ['CSF00520', '266.7 mm', '350 W', '240 V'],
+    ],
+    tableNote: 'Confirm the original part number and heater circuit voltage. Check the mounting centers, fin envelope and space for terminal covers and wiring on the equipment drawing.',
+  },
+];
+
 const handheldThermocoupleReaderReference = [
   'Single- and Dual-Channel Handheld Type K Thermometer Examples',
   'Testo lists a Type K instrument range of −50 to +1,000 °C for both readers. Check the probe’s temperature limits, contact geometry and connector separately before choosing the complete measurement setup.',
@@ -735,6 +753,7 @@ const referenceEntries = [
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
   ['enclosure-heaters', enclosureHeaterThermostatReference],
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
+  ['finned-strip-heaters', finnedStripReplacementReference],
   ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
   ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
