@@ -1423,11 +1423,16 @@ export const products = [
       'Measure the equipment at the actual mounting location with the barrel cool. Identify the usable width and the room around the barrel for the band body, clamps and terminals.',
       {
         anchor: 'band-heater-barrel-fit-and-clearance',
+        drawing: {
+          src: '/assets/heatthermo-band-heater-barrel-fit.webp', width: 2304, height: 1776,
+          alt: 'Band heater side and end views showing barrel diameter, available axial width, the marked viewing end, and terminal angle measured from the band split',
+          caption: 'The schematic uses a marked viewing end and the split as 0°. A terminal at 90° clockwise is a quarter turn from the split. For a round Ø60 mm barrel, that is about 47.1 mm along the barrel surface. Dimension any cutouts and available clearances on the equipment drawing.',
+        },
         table: [
           ['Fit check', 'How to verify it'],
           ['Barrel outside diameter', 'For a round barrel, a circumference of about 188.5 mm corresponds to a diameter of about 60.0 mm. When possible, check the diameter directly at several positions along and across the mounting zone to identify steps or out-of-round areas.'],
           [['Contact and clamp gap', contactHeaterMounting], 'Check the contact face for gaps or raised features. Use the installed drawing to verify clamp position, tightening requirements and the specified gap after the band is fitted and tightened.'],
-          ['Cutouts and terminal orientation', 'Give the axial distance from a shoulder and the angle from a fixed feature such as a port. State the end-view direction and show the room needed to tighten clamps or route the leads.'],
+          ['Cutouts and terminal orientation', 'Give the axial distance from a shoulder and the angle from a fixed feature such as the band split or a port. Identify the end you are looking from. On the Ø60 mm example, 90° corresponds to about 47.1 mm of arc on the barrel surface. Include room to tighten clamps and route leads.'],
           ['Radial clearance', 'Include the outer shell, clamp hardware and terminal projection in the available envelope. Check removal and service access with the surrounding guards or covers in place.'],
         ],
       },
@@ -3686,10 +3691,14 @@ export const products = [
     comparison: [
       'Check Thermowell Projection, Bore Depth and Probe Fit',
       'Show two reference points on the installed drawing. Dimension the well tip and inner wall from the process mounting face to calculate projection into the fluid. Use the instrument seating face to check the fit of the probe inside the well.',
-      { anchor: 'thermowell-projection-and-probe-fit', table: [
+      { anchor: 'thermowell-projection-and-probe-fit', drawing: {
+        src: '/assets/heatthermo-thermowell-projection-and-probe-fit.webp', width: 2304, height: 1776,
+        alt: 'Flanged thermowell sections showing 150 mm insertion from the process mounting face, 110 mm projection past the pipe wall and a 3 mm fixed-probe tip gap measured from the instrument seat',
+        caption: 'In the illustrated assembly, 150 mm of insertion less 40 mm to the inner wall gives 110 mm of process projection. From the separate instrument seat, 190 mm of usable bore depth less 187 mm of fixed-probe reach gives a nominal 3 mm tip gap. Check the required tip contact and dimensions on the assembly drawing.',
+      }, table: [
         ['Drawing check', 'Worked example or details to verify'],
-        [['Projection beyond the pipe wall', '/guides/thermowell-selection-guide/#thermowell-insertion'], 'For example, with 145 mm from the process mounting face to the well tip and 55 mm from that face to the inner pipe wall along the well axis, the well projects 90 mm into the fluid.'],
-        [['Fixed probe tip in the bore', '/guides/thermowell-selection-guide/#account-for-measurement-response'], 'For example, a usable bore depth of 165 mm and a fixed probe reach of 162 mm leave a nominal 3 mm gap at the tip when both dimensions use the instrument seating face. Check this gap against the intended tip contact and response requirements.'],
+        [['Projection beyond the pipe wall', '/guides/thermowell-selection-guide/#thermowell-insertion'], 'Use the process mounting face as the reference. In the example, the well tip is 150 mm from that face and the inner pipe wall is 40 mm from it along the well axis. The stem projects 110 mm into the process.'],
+        [['Fixed probe tip in the bore', '/guides/thermowell-selection-guide/#account-for-measurement-response'], 'Use the instrument seating face for both dimensions. A usable bore depth of 190 mm and a fixed probe reach of 187 mm leave a nominal 3 mm at the tip. Use the bottom position the actual tip can reach, and check the required seating and response.'],
         ['Bore diameter and service access', 'Compare the smallest bore with the largest probe diameter, including tolerances and any steps or shoulders. For a spring-loaded probe, check the installed tip contact and spring travel. Include space to withdraw the probe.'],
         [['Flow-induced loads', '/guides/thermowell-selection-guide/#review-material-and-flow-conditions'], 'Use the installed well geometry and service conditions in the mechanical review. Provide the fluid properties and flow range for a wake frequency assessment where applicable.'],
       ] },
@@ -11903,9 +11912,9 @@ export const guides = [
       ], {
         anchor: 'thermowell-insertion',
         drawing: {
-          src: '/assets/thermowell-insertion-cross-section.png', width: 1440, height: 672,
-          alt: 'Flanged thermowell in section, with 150 mm insertion from the mounting face, 110 mm projection past the inner pipe wall and 190 mm usable bore depth from the instrument seat',
-          caption: 'Illustrative dimensions for a flanged thermowell. The inner pipe wall is 40 mm past the mounting face along the well axis, so 150 mm of insertion gives 110 mm of projection into the process.',
+          src: '/assets/heatthermo-thermowell-projection-and-probe-fit.webp', width: 2304, height: 1776,
+          alt: 'Flanged thermowell sections with 150 mm insertion from the mounting face, 110 mm process projection and 190 mm usable bore depth measured from the instrument seat',
+          caption: 'In the illustrated flanged assembly, a 40 mm mounting-face-to-wall depth leaves 110 mm of process projection from 150 mm of insertion.',
         },
         table: [
           ['Dimension', 'Measure along the well axis', 'Example'],
@@ -11913,6 +11922,7 @@ export const guides = [
           ['B. Projection into the process', 'From the inner pipe wall to the outside tip of the thermowell.', '110 mm'],
           ['C. Usable bore depth', 'From the instrument seating face to the usable bottom of the bore. Check where the actual probe tip can seat.', '190 mm'],
         ],
+        links: [['Check the fixed-probe fit against the bore', accessories + 'thermowells/#thermowell-projection-and-probe-fit']],
       }],
       ['Fit a local dial thermometer', 'With a bimetal dial thermometer, verify both the thermowell connection to the process and the thermometer connection at the top of the well. Measure the usable bore from the instrument seating reference. Show where the sensing section will sit and confirm that the dial faces the operator when installed.', {
         links: [['Bimetal thermometer drawing checklist', '/temperature-sensors/bimetal-thermometers/#bimetal-thermometer-drawing']],
@@ -11926,7 +11936,9 @@ export const guides = [
       ['Review material and flow conditions', 'Provide fluid composition, temperature and pressure at normal and extreme operation. Include pipe diameter, flow velocity, density and viscosity. As fluid passes the well, shedding vortices can apply a repeating load. Wake frequency describes how often that load repeats. Where applicable, use a qualified evaluation under ASME PTC 19.3 TW for wake frequency and associated loading checks.', {
         anchor: 'review-material-and-flow-conditions',
       }],
-      ['Account for measurement response', 'A thermowell adds metal mass and an interface between the process and probe. Bore clearance, wall thickness, immersion and process flow affect response time. If a response limit applies, specify the medium and the definition of response time used in the acceptance test.'],
+      ['Account for measurement response', 'A thermowell adds metal mass and an interface between the process and probe. Bore clearance, wall thickness, immersion and process flow affect response time. If a response limit applies, specify the medium and the definition of response time used in the acceptance test.', {
+        anchor: 'account-for-measurement-response',
+      }],
       ['Thermowell selection by installation', 'Mark the sensing location and the connection on the assembly drawing. Give the dimensions needed to fit the probe and the process data needed for mechanical review.', {
         anchor: 'thermowell-installations',
         table: [
