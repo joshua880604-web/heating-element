@@ -1433,6 +1433,71 @@ const kanthalNichromeWireReference = [
   },
 ];
 
+const harviaSaunaElementRatingsReference = [
+  'Harvia Sauna Element Ratings at 208 V and 240 V',
+  'Check the published parts list for the exact stove and supply. Harvia lists two voltage and wattage pairs for the same Cilindro replacement element in this example.',
+  {
+    anchor: 'harvia-cilindro-dual-rating-reference',
+    table: [
+      ['Harvia catalog reference', 'Voltage across one element', 'Published power per element'],
+      [['SPY10-0017I', 'https://www.harvia.com/en-US/products/SPY10-0017I/heating-element-2650w-240v-2000w208v-hitemp'], '208 V / 240 V', '2,000 W at 208 V / 2,650 W at 240 V'],
+      [['SPY10-0006', 'https://www.harvia.com/en-US/products/SPY10-0006/heating-element-3500w-208v'], '208 V', '3,500 W'],
+      [['SPY10-0007', 'https://www.harvia.com/en-US/products/SPY10-0007/heating-element-3500w-240v'], '240 V', '3,500 W'],
+    ],
+    tableNote: 'Use the published voltage and power pair for the specified part. The constant-resistance estimate P₂ ≈ P₁ × (V₂/V₁)² explains the change in power for a given element. Verify the stove parts list, circuit diagram, support positions and terminal fit before ordering.',
+  },
+];
+
+const wikaTw22SealReference = [
+  'WIKA TW22 Aseptic Clamp and O-Ring Dimensions',
+  [
+    'The ',
+    ['WIKA TW22 data sheet TW 95.22', 'https://www.wika.com/media/Data-sheets/Temperature/Thermowells/ds_tw9522_en_co.pdf'],
+    ' lists these DIN 11864-3 form A groove connections for pipes conforming to DIN 11866 row A.',
+  ],
+  {
+    anchor: 'wika-tw22-aseptic-seal-reference',
+    table: [
+      ['Nominal connection', 'Clamp outside diameter Ød10', 'Groove-side diameter Ød6', 'Listed O-ring (ID × section)'],
+      ['DN 20', '50.5 mm', '32.3 mm', '22 × 3.5 mm'],
+      ['DN 25', '50.5 mm', '38.3 mm', '28 × 3.5 mm'],
+    ],
+    tableNote: 'Match the connection standard and pipe series, seal geometry and dimensions, and the mating component drawing. Verify insertion and bore for the selected sensor, along with seal material and suitability for the cleaning cycle.',
+  },
+];
+
+const tempcoQuartzHotZoneReference = [
+  'Tempco KMH1 Quartz Heater Vertical Length and Hot Zone',
+  [
+    'Page 11-103 of the ',
+    ['Tempco KMH quartz heater catalog', 'https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/Quartz1_3ElmntStrghtCatalogPages.pdf'],
+    ' lists vertical length and hot-zone length separately. These rows apply to the single-tube KMH1.',
+  ],
+  {
+    anchor: 'tempco-kmh1-hot-zone-reference',
+    table: [
+      ['KMH1 catalog row', 'Vertical length', 'Hot-zone length'],
+      ['1,000 W', '17 in (432 mm)', '7 in (178 mm)'],
+      ['2,000 W', '17 in (432 mm)', '12 in (305 mm)'],
+    ],
+    tableNote: 'Use the actual heater drawing to locate the hot-zone upper edge and select the low-level shutoff position. Verify the manufacturer’s minimum coverage, mounting clearance, impact protection and bath chemistry for the complete installation.',
+  },
+];
+
+const robertshawBulbFitReference = [
+  'Robertshaw 5300 Capillary Lengths and Bulb Dimensions',
+  'These two listed models have 36 in capillaries. Their sensing bulbs have different diameters and lengths.',
+  {
+    anchor: 'robertshaw-5300-bulb-dimensions',
+    table: [
+      ['Robertshaw model', 'Capillary length', 'Bulb diameter × length', 'Adjustable range'],
+      [['5300-711', 'https://www.robertshaw.com/parts/hot-thermostats/5300-series-electric-thermostat/5300-711/'], '36 in', '3/8 × 5-5/8 in', '200–400 °F'],
+      [['5300-761', 'https://www.robertshaw.com/parts/hot-thermostats/5300-series-electric-thermostat/5300-761/'], '36 in', '3/16 × 12-5/8 in', '100–450 °F'],
+    ],
+    tableNote: 'Both OEM listings specify 120/277 V AC, 50 VA pilot duty. Confirm the switch action, circuit rating, usable pocket depth, sensing position and capillary routing when selecting a replacement.',
+  },
+];
+
 const referenceEntries = [
   ...thermocoupleReferences,
   ['thermocouples', thermocoupleFamilyReference],
@@ -1486,6 +1551,10 @@ const referenceEntries = [
   ['silicone-drum-heaters', briskHeatDrumMaterialReference],
   ['ntc-thermistor-probes', vishayNtcResistanceReference],
   ['nichrome-heating-elements', kanthalNichromeWireReference],
+  ['sauna-heating-elements', harviaSaunaElementRatingsReference],
+  ['sanitary-thermowells', wikaTw22SealReference],
+  ['quartz-immersion-heaters', tempcoQuartzHotZoneReference],
+  ['capillary-thermostats', robertshawBulbFitReference],
   ['quartz-infrared-heating-elements', ceramicxQuartzEnvelopeReference],
   ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
   ['ceramic-infrared-heating-elements', ceramicxTroughReference],
