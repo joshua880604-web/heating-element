@@ -1357,6 +1357,82 @@ const thermonFpCircuitLengthReference = [
   },
 ];
 
+const dwyerBtImmersionReference = [
+  'Dwyer Series BT Stem Lengths and Minimum Immersion',
+  [
+    'The ',
+    ['Dwyer Series BT specification and model chart', 'https://assets.dwyeromega.com/spec/BT.pdf'],
+    ' list a 2 in (50.8 mm) minimum immersion in liquid and a 4 in (101.6 mm) minimum in gas. These two back-entry models share the same dial size and nominal process connection.',
+  ],
+  {
+    anchor: 'dwyer-bt-stem-length-reference',
+    table: [
+      ['Dwyer model', 'Dial size', 'Catalog stem length', 'Process connection'],
+      ['BTB3405D', '3 in', '4 in (101.6 mm)', 'Back, 1/2 NPT'],
+      ['BTB3605D', '3 in', '6 in (152.4 mm)', 'Back, 1/2 NPT'],
+    ],
+    tableNote: 'Use the installed connection datum and actual intrusion into the medium when checking minimum immersion. Verify tip and withdrawal clearance for the longer stem. For a thermowell installation, confirm bore fit, tip contact and process-side immersion for the assembly.',
+  },
+];
+
+const briskHeatDrumMaterialReference = [
+  'BriskHeat 55 Gallon Silicone Heater Bands by Drum Material',
+  [
+    'The 120 V models in the ',
+    ['BriskHeat silicone drum heater catalog', 'https://www.briskheat.com/cdn/shop/files/dh_silicone_rubber_drum-pail_heaters_heavy_duty_extra-heavy_duty-catalog.pdf?v=430990050566666059'],
+    ' share a 566–589 mm listed drum diameter range. The catalog specifies separate bands for metal and poly drums.',
+  ],
+  {
+    anchor: 'briskheat-drum-band-material-reference',
+    table: [
+      ['BriskHeat model', 'Drum material', 'Rated power at 120 V', 'Catalog watt density', 'Adjustable thermostat upper setting'],
+      ['DHCS15', 'Metal', '1,200 W', '5.0 W/in²', '425 °F (218 °C)'],
+      ['DPCS15', 'Poly', '300 W', '1.25 W/in²', '160 °F (71 °C)'],
+    ],
+    tableNote: 'The thermostat upper settings describe the heater controls. Use the container and contents limits to set the process temperature. Measure the outside diameter at the proposed band height and locate the band below the lowest expected contents level.',
+    links: [['View the BriskHeat installation instructions', 'https://www.briskheat.com/cdn/shop/files/11663-silicone-drum-heater-instructions-reve.pdf?v=7573215167374863513']],
+  },
+];
+
+const vishayNtcResistanceReference = [
+  'Vishay 10 kΩ NTC Element Resistance Values',
+  [
+    'The ',
+    ['Vishay NTCLE100E3 data sheet, document 29049', 'https://www.vishay.com/docs/29049/ntcle100.pdf'],
+    ' lists 10 kΩ at 25 °C and B₂₅/₈₅ of 3,977 K for the 103 variant. The NTCLE100E3103GB0 ordering code specifies ±2% resistance tolerance at 25 °C.',
+  ],
+  {
+    anchor: 'vishay-ntc-10k-curve-reference',
+    table: [
+      ['Element temperature', 'Nominal resistance from the Vishay table'],
+      ['0 °C', '32,554 Ω'],
+      ['25 °C', '10,000 Ω'],
+      ['50 °C', '3,605 Ω'],
+      ['85 °C', '1,070 Ω'],
+      ['100 °C', '677.3 Ω'],
+    ],
+    tableNote: 'These values are for the sensing element at thermal equilibrium. Apply the tolerance specified for the actual temperature and part. For the assembled probe, use the controller’s matching curve and the probe’s drawing or test specification. Account for lead resistance, reference temperature uncertainty and measurement self-heating.',
+  },
+];
+
+const kanthalNichromeWireReference = [
+  'Kanthal Nikrothal 80 Resistivity and Calculated Resistance per Metre',
+  [
+    'The ',
+    ['Kanthal Nikrothal 80 wire data sheet', 'https://www.kanthal.com/en/products/datasheets/material-datasheets/wire/resistance-heating-wire-and-resistance-wire/nikrothal-80/'],
+    ' gives a resistivity of 1.09 Ω·mm²/m at 20 °C. The manufacturer lists a resistivity factor of 1.04 at 800 °C for this alloy.',
+  ],
+  {
+    anchor: 'kanthal-nikrothal-80-wire-reference',
+    table: [
+      ['Illustrative round-wire diameter', 'Cross-sectional area (calculated)', 'Nominal resistance per metre at 20 °C (calculated)'],
+      ['0.50 mm', '0.196 mm²', '5.55 Ω/m'],
+      ['0.80 mm', '0.503 mm²', '2.17 Ω/m'],
+    ],
+    tableNote: 'Calculate R = ρL/A using the uncoiled conductor length and area. Verify the actual alloy and wire tolerance, terminal-to-terminal cold resistance, and thermal duty for the completed coil. The temperature factor is specific to the alloy and temperature.',
+  },
+];
+
 const referenceEntries = [
   ...thermocoupleReferences,
   ['thermocouples', thermocoupleFamilyReference],
@@ -1406,6 +1482,10 @@ const referenceEntries = [
   ['handheld-infrared-pyrometers', flukePyrometerSpotReference],
   ['solid-state-relays', omronSsrHeatSinkReference],
   ['constant-wattage-heating-cables', thermonFpCircuitLengthReference],
+  ['bimetal-thermometers', dwyerBtImmersionReference],
+  ['silicone-drum-heaters', briskHeatDrumMaterialReference],
+  ['ntc-thermistor-probes', vishayNtcResistanceReference],
+  ['nichrome-heating-elements', kanthalNichromeWireReference],
   ['quartz-infrared-heating-elements', ceramicxQuartzEnvelopeReference],
   ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
   ['ceramic-infrared-heating-elements', ceramicxTroughReference],

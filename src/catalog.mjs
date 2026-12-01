@@ -3384,7 +3384,11 @@ export const products = [
     selection: [
       'Match the NTC Curve and Probe Mount',
       'For a replacement, start with the controller data and original probe drawing. A nominal resistance alone does not identify the full sensor curve.',
-      { table: [
+      { anchor: 'ntc-10k-resistance-check', drawing: {
+        src: '/assets/heatthermo-ntc-10k-resistance-check.webp', width: 2304, height: 1776,
+        alt: 'Vishay 10 kilohm NTC curve showing 32,554 ohms at zero degrees Celsius, 10,000 at 25 degrees and 3,605 at 50 degrees',
+        caption: 'The Vishay NTCLE100E3103 10 kΩ element has a nominal resistance of 10,000 Ω at 25 °C and 3,605 Ω at 50 °C. A warm resistance check adds a second curve point for identification. Use the exact probe tolerance, stable reference temperature and a measurement that limits self-heating.',
+      }, table: [
         ['Selection input', 'What to provide'],
         [['Resistance curve and beta value', '/guides/ntc-thermistor-guide/#ntc-resistance-curve'], 'State R25, tolerance and the required resistance table. If using a beta value, supply the temperature pair used to define it.'],
         ['Threaded mounting', 'Give the thread standard, pitch and sealing feature. Measure the distance from the installed seating face to the sensing tip.'],
@@ -3392,6 +3396,7 @@ export const products = [
         [['Controller and cable', '/temperature-sensors/ds18b20/'], 'Confirm a resistance-measuring input for the NTC probe. A DS18B20 probe uses a digital interface. Share the controller input circuit, pinout and lead details.'],
         [['Check the existing probe', '/guides/ntc-thermistor-guide/#test-ntc-thermistor'], 'If you have test results, include the measured resistance, reference temperature and whether the probe was disconnected from the controller.'],
         [['Record the controller\'s required curve at two temperatures', '/guides/ntc-thermistor-guide/#ntc-two-point-resistance-check'], 'For a replacement, provide the manufacturer resistance table or measure the isolated probe at two stable known temperatures. Use the readings to check an initial match and verify tolerances across the working range.'],
+        [['Compare the resistance at a second temperature', '#vishay-ntc-10k-curve-reference'], 'Check R25 and at least one point in the equipment’s operating range against the approved curve. These Vishay values illustrate the check for the part shown. Verify the installed probe against its own part specification.'],
       ] },
     ],
     use: 'Typical inquiries include threaded or sealed probes for machinery and appliances with a specified NTC input.',
@@ -3876,7 +3881,11 @@ export const products = [
     selection: [
       'Specify Dial Readability, Stem Fit and Process Connection',
       'Show the operator’s viewing direction and the mounting face on the same drawing. Dimension the stem tip and check clearance to install and withdraw it without hitting nearby equipment.',
-      { anchor: 'bimetal-thermometer-drawing', table: [
+      { anchor: 'bimetal-thermometer-drawing', drawing: {
+        src: '/assets/heatthermo-bimetal-thermometer-stem-immersion.webp', width: 2304, height: 1776,
+        alt: 'Bimetal thermometer installation sections showing 3 inches of immersion with a 4 inch stem and 5 inches with a 6 inch stem after a 1 inch nozzle offset',
+        caption: 'Dwyer Series BT specifies at least 2 in of immersion in liquid and 4 in in gas. In the illustrated direct-insertion example, 1 in of stem length is occupied before the process opening. The 4 in stem then reaches 3 in into the medium and the 6 in stem reaches 5 in. Only the 6 in stem reaches the stated gas immersion minimum in this layout.',
+      }, table: [
         ['Configuration input', 'What to provide'],
         ['Dial and scale', 'Give the required range, normal operating window, units, dial size, viewing distance and accuracy requirement.'],
         ['Rear or bottom stem entry', 'Show whether the port points toward the back or underside of the dial when the face is readable. Mark viewing angle and nearby obstructions.'],
@@ -3885,6 +3894,7 @@ export const products = [
         [['Thermowell fit', accessories + 'thermowells/'], 'Provide the instrument-side thread, stem bore diameter and usable depth. Mark where the thermometer seats and where its sensing section sits within the well.'],
         [['Check dial orientation after the stem is seated', '/guides/thermowell-selection-guide/#fit-a-local-dial-thermometer'], 'Show the viewing direction and the stem insertion from the installed reference. If using a well, dimension the bore and sensing section and confirm space to read and remove the instrument.'],
         [['Check the sensing length inside the well', '/temperature-sensors/accessories/thermowells/#thermowell-projection-and-probe-fit'], 'Show the full sensing span from the stem drawing, its intended position in the bore and the applicable reference face. A matching thread can still leave the sensing span too close to the port wall for the required reading.'],
+        [['Check immersion after allowing for the nozzle', '#dwyer-bt-stem-length-reference'], 'Measure from the approved installed datum to the tip and from the same datum to the process opening. Subtract the second dimension from the first for this straight geometry. Verify that the result meets the instrument requirement and leaves clearance inside the vessel or pipe.'],
       ] },
     ],
     use: 'Typical applications include local temperature indication on tanks, piping and industrial equipment. Send the mounting drawing and state any response-time or inspection requirements for the assembly.',
@@ -3893,6 +3903,7 @@ export const products = [
       ['How do I choose between rear and bottom entry?', 'Check how the port is oriented and where the operator will stand. Rear entry puts the stem behind the dial. Bottom entry puts it below the dial. Mark the viewing direction and available clearance on the drawing.'],
       ['Can a bimetal thermometer be installed in a thermowell?', 'Yes, when the stem diameter, insertion length and connection match the thermowell. Send its bore and seating dimensions together with the process conditions so the fit and expected measurement response can be reviewed.'],
       ['What do you need to quote a replacement bimetal thermometer?', 'Send a photo of the dial and markings plus a side view showing the stem entry and process connection. Include the dial diameter, scale range and units, stem length and diameter, thread, process conditions and required quantity.'],
+      ['Is a 4 in stem always enough for 4 in of gas immersion?', 'The nozzle and connection may use part of that length. Measure how much stem extends into the gas under the actual mounting geometry. Check the minimum immersion and the clearance around the tip for the selected instrument.'],
     ],
     related: ['industrial-digital-thermometers', 'gas-actuated-thermometers', 'bimetal-temperature-switches', 'thermowells', 'rtd', 'threaded-rtd-probes', 'thermocouples'],
     guides: ['thermowell-selection-guide', 'thermocouple-vs-rtd', 'temperature-sensor-calibration'],
@@ -4648,7 +4659,7 @@ export const products = [
         [['Adhesive-backed mounting', '#silicone-heater-stock-mounting-ratings'], 'Give the substrate, coating or finish and temperature at the bond line. Confirm adhesive compatibility with the surface, thermal cycling, moisture and cleaning agents.'],
         ['Clearance under the cover at the lead exit', 'Measure from the equipment mounting surface to the inside of the cover. Include the complete height at the reinforced outlet and the bond layer below it. In the illustration, 5.0 − (3.8 + 0.2) = 1.0 mm of nominal gap. Check the actual tolerance stack and cable clearance separately.'],
         [['Mechanical retention', contactHeaterMounting], 'Show the clamping plate or supports, contact footprint and fastener locations. Keep mounting hardware clear of the active area and provide space for the reinforced lead exit.'],
-        [['Removable drum bands and blankets', flexible + 'silicone-rubber/drum-heaters/'], 'Give the actual drum diameter, circumference and heated height. Mark seams, ribs and closure clearance so the heater contact can be checked in the installed position.'],
+        [['Removable drum bands and blankets', flexible + 'silicone-rubber/drum-heaters/#silicone-drum-heater-metal-vs-poly'], 'Give the actual drum diameter, circumference and heated height. Mark seams, ribs and closure clearance so the heater contact can be checked in the installed position.'],
         ['Lead exit and sensor position', 'Mark the lead direction, bend space and the surface location the controller needs to measure. If the equipment specifies a separate over-temperature limit, identify that sensing point separately.'],
         [['Silicone pad heater with thermostat', flexible + 'silicone-rubber/with-thermostat/'], 'Mark the thermostat location and requested opening, closing and reset behavior. Include the heater circuit rating.'],
         [['Composite repair heating blankets', flexible + 'silicone-rubber/composite-repair-blankets/'], 'Send the part contour, heated footprint, approved cycle and controller interface. Mark control and monitoring sensor positions.'],
@@ -4686,18 +4697,24 @@ export const products = [
     selection: [
       'Choose Drum Coverage and Show the Installed Wrap',
       'Give a drawing or photo with the drum dimensions and the required heated zone. Show where the heater contacts the wall and where the closure, lead outlet and sensor can sit.',
-      { table: [
+      { anchor: 'silicone-drum-heater-metal-vs-poly', drawing: {
+        src: '/assets/heatthermo-silicone-drum-band-material-and-fit.webp', width: 2304, height: 1776,
+        alt: 'Two BriskHeat 55 gallon silicone heating bands for the same diameter range, showing 1,200 watts for metal and 300 watts for poly drums',
+        caption: 'BriskHeat DHCS15 and DPCS15 both list a drum diameter range of 566–589 mm at the mounted height. At 120 V, DHCS15 is rated 1,200 W and specified for metal drums. DPCS15 is rated 300 W and specified for poly drums. Check drum material and allowable wall and contents temperatures along with fit.',
+      }, table: [
         ['Configuration', 'What to specify'],
         ['Band dimensions, power and closure', 'Record overall width and length, active heated width, voltage and wattage for each configuration. Measure the drum circumference at the mounting height and give the fitted range of the spring or buckle closure.'],
         ['Drum heater blanket', 'Give the usable wrap height and coverage, openings for outlets or handles, access needs, and insulation or protective jacket requirements.'],
         ['Contents and temperature control', 'Identify the medium, fill range, desired heating time and ambient temperature. Record whether the control sensor reads the blanket, drum wall or contents. Specify the target and limit temperatures for each point that matters to the process.'],
         [['Measure the wrap at the installed height', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'For a round drum with a 570 mm outside diameter, circumference is about 1,791 mm at that height. Record any ribs or seams and the fastening range because they affect wrap fit and surface contact.'],
+        [['Match the band to the drum wall material', '#briskheat-drum-band-material-reference'], 'Verify the vessel material and allowable wall temperature before selecting watt density and controls. Mark the lowest expected fill and the mounting surface. Check that the stated band range covers the measured outside diameter at that height.'],
       ] },
     ],
     use: 'Typical inquiries include external heating for compatible drums used to warm or hold oils and other process materials.',
     questions: [
       ['What dimensions do I need for a 55 gallon drum heater?', 'Measure the actual circumference where the wrap will sit and the usable height between ribs or seams. Include the container material, the heated area and closure access.'],
       ['Should I specify a band or a drum heating blanket?', 'A band heats a narrower region of the wall. A blanket provides wider coverage and can include insulation. Compare the available contact area, fill range, heating duty and access to the drum.'],
+      ['Can the same size drum need a different heating band for plastic?', 'Yes. The allowable wall temperature and heat input depend on the vessel material. Use a band approved for that material and check the contents, actual fit and temperature controls.'],
     ],
     related: ['metal-jacketed-drum-heaters', 'silicone-rubber-heaters', 'drum-immersion-heaters', 'flexible-heaters', 'rtd', 'drum-base-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
@@ -5339,7 +5356,7 @@ export const products = [
       { table: [
         ['Drawing input', 'What to include'],
         ['Resistance wire', 'Alloy grade, diameter or ribbon cross-section, length and resistance at the specified reference temperature.'],
-        [['Nichrome heating elements', '/heating-elements/open-coil-heaters/nichrome/'], 'Specify the nickel–chromium alloy grade, finished layout, measured cold resistance and terminal details.'],
+        [['Nichrome heating elements', '/heating-elements/open-coil-heaters/nichrome/#nichrome-wire-diameter-and-resistance'], 'Specify the nickel–chromium alloy grade, finished layout, measured cold resistance and terminal details.'],
         [['Heat gun elements', '/heating-elements/open-coil-heaters/heat-gun/'], 'Send the ceramic core, air passage and sleeve dimensions along with the original resistance circuits.'],
         [['Electric clothes dryer heating elements', '/heating-elements/open-coil-heaters/clothes-dryers/'], 'Send the heater channel, coil circuits, installed supports and original thermal protection interfaces.'],
         [['Heat treatment furnace coils', '/heating-elements/open-coil-heaters/heat-treatment-furnaces/'], 'Give the zone drawing, atmosphere, operating cycle, alloy and support dimensions.'],
@@ -5372,18 +5389,24 @@ export const products = [
     selection: [
       'Specify the Alloy, Finished Geometry and Cold Resistance',
       'Send a drawing showing the installed profile, support points and terminal locations. State the reference conditions for resistance measurements.',
-      { table: [
+      { anchor: 'nichrome-wire-diameter-and-resistance', drawing: {
+        src: '/assets/heatthermo-nichrome-wire-diameter-and-resistance.webp', width: 2304, height: 1776,
+        alt: 'Two round Nikrothal 80 wire sections comparing 0.50 and 0.80 millimetre diameter and nominal resistance of 5.55 and 2.17 ohms per metre',
+        caption: 'Using Kanthal’s Nikrothal 80 resistivity at 20 °C, the calculated resistance is 5.55 Ω/m for 0.50 mm round wire and 2.17 Ω/m for 0.80 mm round wire. At equal length the smaller wire has 2.56 times the cold resistance. Check actual wire dimensions and the complete circuit before specifying a replacement.',
+      }, table: [
         ['Selection detail', 'Include in your inquiry'],
         ['Alloy and cross-section', 'Give the required alloy grade and wire diameter or cross-section, together with the installed atmosphere and operating cycle.'],
         [['Resistance and tolerance', '/guides/heating-element-resistance/'], 'State specified cold resistance, reference temperature and tolerance. Include available supply and load details for each circuit.'],
         ['Finished coil and supports', 'Show the finished coil diameter, pitch, overall profile, active span, supports and terminal details as installed in the equipment.'],
         [['Report cold resistance at the identified wire ends', '/guides/heating-element-resistance/#cold-and-insulation-resistance'], 'Specify the finished coil length between the relevant terminals and the reference temperature for resistance. Show where the leads start and where ceramic supports limit expansion.'],
+        [['Compare cold resistance when wire diameter changes', '#kanthal-nikrothal-80-wire-reference'], 'For round wire, use the alloy resistivity, the conductor cross-sectional area and the uncoiled wire length. After checking the target resistance, review the finished coil geometry, support and allowable element surface loading.'],
       ] },
     ],
     use: 'Typical inquiries include OEM heating assemblies and formed replacement coils for equipment with documented element drawings and operating requirements.',
     questions: [
       ['What should a nichrome heating element drawing show?', 'Include the shape, coil diameter, installed pitch and span, support points and terminal geometry. Provide the alloy and cold resistance specification.'],
       ['Why specify the reference temperature for cold resistance?', 'The resistance of the alloy depends on temperature. Give the reference temperature and tolerance used for acceptance so the replacement can be compared on the same basis.'],
+      ['Does changing the diameter change a nichrome coil’s cold resistance?', 'Yes. With the alloy, wire length and temperature held constant, resistance varies inversely with wire area. A change from 0.50 mm to 0.80 mm round wire lowers the nominal resistance per metre. Check the actual conductor size and finished coil cold resistance.'],
     ],
     related: ['open-coil-heaters', 'impulse-sealer-heating-elements', 'coil-heaters', 'duct-heaters', 'tubular-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
@@ -6818,7 +6841,7 @@ export const products = [
         [['Panel-mounted remote indication', '/temperature-sensors/digital-thermometers/panel-mount/'], 'Give the remote sensor type, cutout, front visibility and rear terminal clearance.'],
         [['Surface-mounted remote indication', '/temperature-sensors/digital-thermometers/remote-reading/'], 'For a separate display housing, specify the probe fitting, cable path, bracket, reading distance and supply.'],
         [['Reference thermometers for calibration', '/temperature-sensors/digital-thermometers/reference/'], 'Give the calibration points, reference source, probe fit and required uncertainty.'],
-        [['Other local-reading instruments', '/temperature-sensors/bimetal-thermometers/'], 'Where the application calls for a mechanical dial, specify the scale, stem and connection details for that instrument.'],
+        [['Other local-reading instruments', '/temperature-sensors/bimetal-thermometers/#bimetal-thermometer-drawing'], 'Where the application calls for a mechanical dial, specify the scale, stem and connection details for that instrument.'],
         [['Confirm whether the display and probe are matched', '/guides/temperature-sensor-calibration/#decide-which-part-of-the-measurement-chain-to-check'], 'Give the display model, sensor input and any programmed correction. If a new probe is required, specify the approved curve or signal and whether the combined assembly must be checked against a reference.'],
       ] },
     ],
@@ -10721,7 +10744,7 @@ export const guides = [
       ['Compare NTC and PTC thermistors', 'The coefficient describes how resistance changes with temperature in the specified operating region. Check the device curve and the function it performs in the circuit.', {
         table: [
           ['Type', 'Resistance as temperature rises', 'Typical application'],
-          [['NTC thermistor', '/temperature-sensors/ntc-thermistor-probes/'], 'Decreases.', 'Temperature measurement or feedback to a controller that supports the curve.'],
+          [['NTC thermistor', '/temperature-sensors/ntc-thermistor-probes/#ntc-10k-resistance-check'], 'Decreases.', 'Temperature measurement or feedback to a controller that supports the curve.'],
           ['PTC thermistor', 'Increases in its specified operating region.', 'Some PTC designs provide a sharp resistance change for overtemperature detection.'],
         ],
       }],
@@ -11515,7 +11538,7 @@ export const guides = [
         table: [
           ['Element', 'What to specify'],
           [['Silicon carbide heating elements', '/heating-elements/silicon-carbide-heating-elements/#sic-rod-hot-zone-position'], 'Rod profile, hot and cold lengths, terminal clearance and resistance reference conditions.'],
-          [['Nichrome heating elements', '/heating-elements/open-coil-heaters/nichrome/'], 'Specified alloy, finished coil geometry, support points and cold resistance reference temperature.'],
+          [['Nichrome heating elements', '/heating-elements/open-coil-heaters/nichrome/#nichrome-wire-diameter-and-resistance'], 'Specified alloy, finished coil geometry, support points and cold resistance reference temperature.'],
           [['Electric kiln heating elements', '/heating-elements/open-coil-heaters/kilns/#kiln-heating-element-coil-fit'], 'Installed coil length and pitch, refractory groove, terminal tails and circuit rating by kiln zone.'],
           [['Ceramic heating element insulators', '/heating-elements/open-coil-heaters/ceramic-insulators/#ceramic-heater-insulator-fit'], 'Groove or bore dimensions, mounting details, application temperature and conductor movement.'],
           [['MoSi2 heating elements', '/heating-elements/mosi2-heating-elements/#mosi2-terminal-diameter-and-passage-brick'], 'Hot and cold section diameters, leg centers, wall openings and terminal layout.'],
