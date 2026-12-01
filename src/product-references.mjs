@@ -1281,6 +1281,82 @@ const televacVacuumGaugeRangeReference = [
   },
 ];
 
+const e3dV6HeaterResistanceReference = [
+  'E3D V6 40 W Cartridge Identification by Resistance',
+  [
+    'The ',
+    ['E3D heater cartridge listing', 'https://e3d-online.com/products/high-precision-heater-cartridges'],
+    ' identifies the two 40 W variants. The Heater Cartridge Verification table in the ',
+    ['E3D V6 assembly guide', 'https://e3d-online.com/pages/e3d-classics-support-v6-hotend'],
+    ' lists the resistance ranges to check before installation.',
+  ],
+  {
+    anchor: 'e3d-v6-cartridge-resistance-reference',
+    table: [
+      ['E3D part number', 'Rated voltage and power', 'E3D pre-installation resistance range'],
+      ['E-HEATER-12V-40W', '12 V, 40 W', '3.1–3.8 Ω'],
+      ['E-HEATER-24V-40W', '24 V, 40 W', '12.3–15.1 Ω'],
+    ],
+    tableNote: 'The nominal V²/P results are 3.6 Ω at 12 V and 14.4 Ω at 24 V. Check the voltage and wattage marking against the supply and measure resistance with the cartridge disconnected. If the marking is missing or the resistance is unexpected, confirm the part before powering it.',
+  },
+];
+
+const flukePyrometerSpotReference = [
+  'Fluke 62 MAX and 62 MAX+ Optical Spot Chart',
+  [
+    'Figures 12 and 13 on page 14 of the ',
+    ['Fluke 62 MAX and 62 MAX+ user manual', 'https://media.fluke.com/a42b0cde-da13-4ce6-bd64-b10800c21180_original%20file.pdf'],
+    ' show the optical spot diameter at three distances for each instrument.',
+  ],
+  {
+    anchor: 'fluke-62-max-spot-chart-reference',
+    table: [
+      ['Working distance', '62 MAX spot diameter (nominal 10:1)', '62 MAX+ spot diameter (nominal 12:1)'],
+      ['300 mm', '38 mm', '33 mm'],
+      ['600 mm', '60 mm', '50 mm'],
+      ['900 mm', '100 mm', '85 mm'],
+    ],
+    tableNote: 'Use the optical chart for your exact model. Allow for aiming variation and the projected target size at the viewing angle. Confirm emissivity and reflected radiation independently of the geometric spot check.',
+  },
+];
+
+const omronSsrHeatSinkReference = [
+  'Omron G3NA AC Load Ratings at 40 °C',
+  [
+    'The ',
+    ['Omron G3NA load ratings', 'https://www.ia.omron.com/products/family/992/specification.html'],
+    ' give different current limits at 40 °C air temperature with and without the specified heat sink.',
+  ],
+  {
+    anchor: 'omron-g3na-ssr-heatsink-reference',
+    table: [
+      ['Omron model', 'With specified heat sink', 'Without heat sink'],
+      ['G3NA-210B-UTU', '0.1–10 A', '0.1–4 A'],
+      ['G3NA-225B-UTU', '0.1–25 A', '0.1–4 A'],
+      ['G3NA-240B-UTU', '0.1–40 A', '0.1–6 A'],
+    ],
+    tableNote: 'Omron specifies its optional heat sink or a heat sink of the specified size for the heat-sink ratings. Use the exact model’s current-versus-ambient curve and mounting instructions to check the installed system.',
+  },
+];
+
+const thermonFpCircuitLengthReference = [
+  'Thermon FP Cable Zone and Circuit Lengths at 240 V',
+  [
+    'The power output and maximum circuit length tables in the ',
+    ['Thermon FP product specification', 'https://content.thermon.com/pdf/us_pdf_files/TEP0016-FP-Spec.pdf'],
+    ' show how the limits change with the exact cable code and service voltage.',
+  ],
+  {
+    anchor: 'thermon-fp-circuit-length-reference',
+    table: [
+      ['Thermon code at 240 V', 'Rated output', 'Heating zone length', 'Maximum circuit length'],
+      ['FP 5-2', '5 W/ft', '40 in (102 cm)', '825 ft (251 m)'],
+      ['FP 10-2', '10 W/ft', '30 in (76 cm)', '545 ft (166 m)'],
+    ],
+    tableNote: 'Thermon defines zone length as the distance between bus connections and the minimum circuit length for this cable. Use the installation instructions for permitted cut and termination positions. Check supply, protection and circuit layout against the project requirements.',
+  },
+];
+
 const referenceEntries = [
   ...thermocoupleReferences,
   ['thermocouples', thermocoupleFamilyReference],
@@ -1326,6 +1402,10 @@ const referenceEntries = [
   ['hot-runner-temperature-controllers', moldMastersHotRunnerCardReference],
   ['ceramic-fiber-heaters', kanthalCeramicFiberPanelReference],
   ['thermocouple-vacuum-gauge-tubes', televacVacuumGaugeRangeReference],
+  ['3d-printer-cartridge-heaters', e3dV6HeaterResistanceReference],
+  ['handheld-infrared-pyrometers', flukePyrometerSpotReference],
+  ['solid-state-relays', omronSsrHeatSinkReference],
+  ['constant-wattage-heating-cables', thermonFpCircuitLengthReference],
   ['quartz-infrared-heating-elements', ceramicxQuartzEnvelopeReference],
   ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
   ['ceramic-infrared-heating-elements', ceramicxTroughReference],

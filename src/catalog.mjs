@@ -1058,7 +1058,7 @@ export const products = [
         ['Sheath material', 'Identify the required alloy if specified. Include the tool material and exposure to moisture or chemicals around the heater body and lead end.'],
         [['High watt density in a compact bore', cartridge + 'high-density/#high-density-cartridge-heater-loading'], 'Include active surface area and bore tolerance so the power and heat transfer can be reviewed together.'],
         [['Split-sheath cartridge', cartridge + 'split-sheath/'], 'Send the finished bore tolerance and cold insertion envelope along with the tool temperature and removal access.'],
-        [['3D printer hotend cartridge', cartridge + '3d-printer/'], 'Include the heater block drawing, per-cartridge electrical rating and hotend harness connection.'],
+        [['3D printer hotend cartridge', cartridge + '3d-printer/#hotend-heater-cartridge-resistance-check'], 'Include the heater block drawing, per-cartridge electrical rating and hotend harness connection.'],
         [['Right-angle lead exit', cartridge + 'right-angle/'], 'Mark the bore entry, cold-end length and exit direction. Show the space for the elbow, wires and service access.'],
         [['Ceramic cartridge construction', cartridge + 'ceramic/'], 'Give the body material, installed interface, heating zone and lead protection.'],
         [['Square cartridge profile', cartridge + 'square/'], 'Give the finished opening dimensions, corner geometry, face contact and lead clearance.'],
@@ -1371,18 +1371,23 @@ export const products = [
     selection: [
       'Match the Hotend Bore and Heater Harness',
       'Reference the bore entrance in the drawing. Mark how deep the cartridge seats, where the hot zone begins and the space available to route the heater pair toward the harness.',
-      { table: [
+      { anchor: 'hotend-heater-cartridge-resistance-check', drawing: {
+        src: '/assets/heatthermo-hotend-cartridge-resistance-check.webp', width: 2304, height: 1776,
+        alt: 'E3D 40 watt hotend cartridge identification chart showing distinct resistance ranges for the 12 volt and 24 volt variants',
+        caption: 'E3D lists 3.1–3.8 Ω for the 12 V, 40 W cartridge and 12.3–15.1 Ω for the 24 V, 40 W cartridge. Both have the same rated wattage. Read the voltage marking and use the approved resistance range to verify the disconnected cartridge before installation.',
+      }, table: [
         ['Fit check', 'What to provide'],
         ['Cartridge fit and hot-zone location', 'Record the cartridge diameter × body length and the tolerances for the heater and bore. Mark the cold length from the lead end, the usable bore depth and where the retaining screw or clamp contacts the body.'],
         ['Power and duty', 'Voltage and wattage per cartridge, operating block temperature and warm-up target. Include the sensor and control arrangement.'],
         ['Lead and connector for the selected rating', 'For each voltage and wattage pair, list the lead length, wire insulation, connector part number and pinout on the same drawing. Show bend clearance and movement along the hotend harness.'],
-        [['Match the voltage of the heater supply', '/guides/heating-element-resistance/#cold-and-insulation-resistance'], 'At a nominal 40 W, a 24 V cartridge corresponds to 14.4 Ω while a 12 V cartridge corresponds to 3.6 Ω at rated load. Check the supply, original marking and specified cold resistance for the replacement.'],
+        [['Compare the published 40 W resistance ranges', '#e3d-v6-cartridge-resistance-reference'], 'Match the rated voltage and power to the supply and control hardware. Calculate nominal resistance with V²/P and refer to the manufacturer’s pre-installation resistance range for the acceptance check.'],
       ] },
     ],
     use: 'Typical inquiries include printer hotends, OEM extrusion modules and compact heated blocks.',
     questions: [
       ['What should I send for a custom hotend heater cartridge?', 'Send the heater block and harness drawings, original or target voltage and wattage, cartridge dimensions, connector reference and expected operating temperature.'],
       ['Can two cartridges of the same size have different ratings?', 'Yes. Match the stated voltage and wattage to the controller and power supply, then confirm the hot zone, bore fit, wire insulation and connector for the installed assembly.'],
+      ['Can I check if a 40 W hotend cartridge is 12 V or 24 V with a resistance reading?', 'Use the marking and part reference first. With the cartridge disconnected, compare resistance against the manufacturer’s range for that exact part. For the E3D 40 W examples, the two ranges do not overlap. Verify the part before applying power if the marking is missing or the reading is unexpected.'],
     ],
     related: ['cartridge-heaters', 'miniature-cartridge-heaters', 'high-temperature-lead-wire'],
     guides: ['heating-element-watt-density', 'choose-a-heating-element'],
@@ -5037,7 +5042,7 @@ export const products = [
           ['Emitter-to-target distance', 'Show the closest and farthest target surfaces, reflector position and any obstructions to the radiant path. Evaluate coverage across the target width and at the edges.'],
           ['Exposure time on a moving line', 'For an effective heated zone 600 mm long in the direction of travel, a line speed of 6 m/min gives about 6 seconds of exposure. At 12 m/min, the same zone gives about 3 seconds.'],
           ['Material and surface changes', 'Compare representative parts with the actual surface finish, coating or moisture level. Use the production target temperature and the measured temperature distribution when adjusting distance, exposure and power.'],
-          [['Temperature measurement', '/temperature-sensors/handheld-infrared-pyrometers/'], 'Match the measurement spot and emissivity setting to the target. Radiation from nearby emitters can reflect off the surface and affect the reading, so verify the method against a suitable reference during process trials.'],
+          [['Temperature measurement', '/temperature-sensors/handheld-infrared-pyrometers/#pyrometer-spot-size-by-distance'], 'Match the measurement spot and emissivity setting to the target. Radiation from nearby emitters can reflect off the surface and affect the reading, so verify the method against a suitable reference during process trials.'],
         ],
       },
     ],
@@ -5399,7 +5404,7 @@ export const products = [
       { table: [
         ['Input', 'What to include'],
         [['Self-regulating heating cable', heatingCables + 'self-regulating/#self-regulating-cable-cold-start-length'], 'Submit the required power at maintenance temperature, minimum startup temperature, voltage and circuit lengths.'],
-        [['Constant wattage heating cable', heatingCables + 'constant-wattage/'], 'Submit the specified output per unit length, run lengths, zone layout, and sensor and control requirements.'],
+        [['Constant wattage heating cable', heatingCables + 'constant-wattage/#constant-wattage-cable-circuit-length'], 'Submit the specified output per unit length, run lengths, zone layout, and sensor and control requirements.'],
         ['Pipe or vessel geometry', 'Outside diameter or surface dimensions, material and traced length. Mark valves, flanges, supports and dead legs.'],
         ['Insulation and environment', 'Insulation type and thickness, minimum ambient temperature, exposure to wind or washdown and any area classification specified by the project.'],
         ['Process temperatures', 'Target maintenance temperature and maximum exposure, including shutdown and cleaning conditions. State whether the duty is freeze protection or process temperature maintenance.'],
@@ -5463,18 +5468,24 @@ export const products = [
     selection: [
       'Specify Rated Output and Divide the Installation Into Circuits',
       'Mark each circuit, its supply point, the heated run and the required measurement point on the drawing.',
-      { table: [
+      { anchor: 'constant-wattage-cable-circuit-length', drawing: {
+        src: '/assets/heatthermo-constant-wattage-cable-circuit-length.webp', width: 2304, height: 1776,
+        alt: 'Thermon FP constant wattage cable comparison at 240 volts showing zone lengths and maximum circuit lengths of 825 and 545 feet',
+        caption: 'At 240 V, Thermon lists a maximum circuit length of 825 ft for FP 5-2 and 545 ft for FP 10-2. An illustrative 600 ft circuit is below the FP 5-2 length ceiling and exceeds the FP 10-2 limit by 55 ft. Check the required heat output, zone spacing and termination layout separately.',
+      }, table: [
         ['Selection detail', 'Include in your inquiry'],
         ['Heat load and supply', 'Provide the required output per unit length, design voltage, heated length, insulation and process temperature for each zone.'],
         ['Cable construction', 'Give the cable type or original model, each run length and the termination layout. Check the permissible lengths and cutting rules for the specified construction.'],
         [['Control and exposure', '/temperature-controls/heater-control-panels/'], 'Specify setpoints, sensor locations, temperature limits and peak cable exposure, including cleaning and shutdown conditions.'],
         [['Confirm which sections can be cut or joined', '/guides/choose-a-heating-element/#heat-trace-installation'], 'Identify the cable construction and manufacturer\'s permitted circuit or heating module lengths. Give the route and required active and unheated lengths, including bends, supports and the position of the connection kits.'],
+        [['Compare circuit limits by exact cable code and voltage', '#thermon-fp-circuit-length-reference'], 'Check the installed cable length, including routing allowances, against the published circuit limit for the selected code and supply. If it exceeds the limit, review the circuit division and supply locations. Use the heating zone length to plan terminations under the model installation instructions.'],
       ] },
     ],
     use: 'Typical inquiries include traced industrial pipe or equipment runs with a defined heat load and temperature control plan.',
     questions: [
       ['Can a constant wattage cable be cut to length?', 'Check the construction and manufacturer’s instructions. A parallel-zone cable can have specified cut positions or zone increments. A series cable normally uses a designed circuit length and resistance.'],
       ['What needs to match when replacing a constant wattage cable?', 'Provide the original cable construction, supply voltage, watts per unit length, installed circuit length, jacket and terminations. Include the operating temperatures and circuit protection requirements.'],
+      ['What is the difference between heating zone length and maximum circuit length?', 'On Thermon FP cable, zone length is the distance between bus connections and the minimum circuit length. The maximum circuit length is the upper limit for the complete run at the specified voltage. A cable can have a short heating zone and still support a much longer circuit.'],
     ],
     related: ['heat-trace-controllers', 'heating-cables', 'self-regulating-heating-cables', 'heater-control-panels', 'high-temperature-lead-wire'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
@@ -5686,7 +5697,7 @@ export const products = [
       { table: [
         ['Fit check', 'What to specify'],
         [['Thermocouple or RTD input', '/guides/thermocouple-vs-rtd/'], 'Give the thermocouple type or the RTD nominal resistance, curve and wire count. Confirm the required measuring interval.'],
-        [['Output to the heater circuit', '/temperature-controls/solid-state-relays/'], 'Give relay contact, SSR drive or analog signal requirements. Identify the external power device, heater voltage and load so the output interface can be checked.'],
+        [['Output to the heater circuit', '/temperature-controls/solid-state-relays/#heater-ssr-current-with-heat-sink'], 'Give relay contact, SSR drive or analog signal requirements. Identify the external power device, heater voltage and load so the output interface can be checked.'],
         ['Panel fit and supply', 'Dimension face width × height, cutout width × height and installation depth from the panel face. Include the panel thickness, wiring clearance and supply voltage for the exact controller version.'],
         [['Order code, output and alarm options', '#pid-controller-output-model-comparison'], 'Provide the complete order code from the label and match it to the terminal diagram. Identify the main output, each alarm contact and its function, and any separate sensor or independent temperature limit required by the equipment.'],
         [['Controller setup and tuning', '/guides/choose-a-heating-element/#pid-controller-setup'], 'List the input setup, output device and expected heat cycle. Include the required setpoint, overshoot limits and conditions for checking control performance.'],
@@ -5806,13 +5817,18 @@ export const products = [
     selection: [
       'Match the SSR Input, Load and Heat Dissipation',
       'Send the heater circuit and controller data. Include normal and peak load conditions and how heat leaves the relay baseplate inside the panel.',
-      { table: [
+      { anchor: 'heater-ssr-current-with-heat-sink', drawing: {
+        src: '/assets/heatthermo-heater-ssr-current-with-heat-sink.webp', width: 2304, height: 1776,
+        alt: 'Omron G3NA-225B-UTU current limits with and without the specified heat sink at 40 degrees Celsius, compared with a 12 amp heater load',
+        caption: 'At 40 °C, the Omron G3NA-225B-UTU is rated up to 25 A with the specified heat sink and up to 4 A without it. An illustrative 2.88 kW heater circuit at 240 V draws 12 A at rated conditions. It exceeds the bare relay’s limit. Check the selected heat sink, cabinet air temperature and derating before using the installed rating.',
+      }, table: [
         ['Selection detail', 'What to specify'],
         [['Control input', '/temperature-controls/pid/#pid-controller-output-model-comparison'], 'Give the controller drive output type and its voltage and current. Include switching cadence or cycle time if specified.'],
         ['Load type and part-numbered output rating', 'For the full relay model, record whether the load output switches AC or DC, its operating voltage and the continuous current per switched channel. For AC specify the required zero-cross or random-turn-on behavior. Confirm the allowable off-state leakage and its test voltage where that affects the circuit.'],
         [['Current rating at the installed temperature', '/guides/solid-state-relay-heater-guide/#ssr-heat-sink'], 'Use the derating curve for the ordered relay and heat sink. Provide the maximum cabinet temperature, heat-sink specification and ventilation. Verify continuous branch current at those conditions and include terminal and wiring clearance.'],
         [['Checks before replacing a relay', '/guides/solid-state-relay-heater-guide/#check-a-heater-ssr'], 'Describe the heater response, the controller command and any checks already performed. Include the original relay model and circuit diagram.'],
         [['Compare the input command with the load current', '/guides/solid-state-relay-heater-guide/#check-a-heater-ssr'], 'When qualifying a replacement in a controlled test, verify the controller command and measure current in the identified heater branch. Account for off-state leakage, heatsink contact and the cabinet temperature when reviewing the installed relay.'],
+        [['Compare thermal ratings for the exact relay', '#omron-g3na-ssr-heatsink-reference'], 'Use the air temperature around the installed device and the manufacturer’s curve for the relay and heat sink. Include the number and spacing of nearby relays, ventilation and the expected current and duty.'],
       ] },
     ],
     use: 'Typical inquiries include switching resistive electric heaters in temperature-controlled machinery and process equipment.',
@@ -6240,19 +6256,24 @@ export const products = [
     selection: [
       'Match the Optics to the Surface and Distance',
       'Describe the exact surface you need to inspect and the position from which an operator can see it.',
-      { table: [
+      { anchor: 'pyrometer-spot-size-by-distance', drawing: {
+        src: '/assets/heatthermo-pyrometer-spot-size-by-distance.webp', width: 2304, height: 1776,
+        alt: 'Fluke infrared thermometer spot-size comparison, with 100 and 85 millimetre spots at 900 millimetres shown against a 95 millimetre target',
+        caption: 'At 900 mm, Fluke lists a 100 mm spot for the 62 MAX and an 85 mm spot for the 62 MAX+. A centered 95 mm circular target is smaller than the 62 MAX spot. The 62 MAX+ spot fits the illustrated outline at normal incidence, with 5 mm nominal radial margin before allowing for aiming error.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Infrared spot size', '/glossary/#infrared-spot-size'], 'Give the smallest target dimensions and actual working distance so its surface fills the measurement spot.'],
         ['Emissivity and reflections', 'Give the material, coating and finish. Identify nearby radiant sources that could reflect into the pyrometer from polished or low-emissivity surfaces.'],
         ['Line of sight', 'Identify windows, steam, dust or guards in the optical path and state the conditions at the instrument position.'],
         [['Contact checks', '/temperature-controls/handheld-thermocouple-readers/'], 'Where a contact comparison is feasible, state the probe and readout used and the conditions at the reference measurement point.'],
-        [['Check that the target fills the specified measurement spot', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'], 'At a nominal 12:1 distance-to-spot ratio, a 240 mm distance corresponds to about a 20 mm spot under the stated optics convention. Check the instrument\'s spot chart, target size and surface emissivity for the actual reading.'],
+        [['Use the model’s optical chart at the working distance', '#fluke-62-max-spot-chart-reference'], 'Compare the actual spot diameter from the manual with the smallest surface area you can aim at. A nominal distance-to-spot ratio can differ from the chart at a given distance. Include room for aiming error and account for an angled view.'],
       ] },
     ],
     use: 'Typical inquiries include spot checks on equipment surfaces, heated workpieces and areas that operators must observe from a distance.',
     questions: [
       ['What happens if the target is smaller than the infrared measuring spot?', 'The instrument can also pick up radiation from the surrounding surfaces. Use a working distance or optics that let the target fill the measurement spot.'],
       ['Why can polished metal give a different reading than expected?', 'A polished surface may have low emissivity and reflect radiation from other objects. Share the finish and measurement conditions so the emissivity setting, sight line and validation method can be reviewed.'],
+      ['Why can the listed spot diameter differ from distance divided by the nominal ratio?', 'The optical spot changes with distance according to the instrument design. For the 62 MAX, 900 mm divided by the nominal 10:1 ratio gives 90 mm, while the manual shows a 100 mm spot at that distance. Use the manual’s chart when checking small targets.'],
     ],
     related: ['handheld-thermocouple-readers', 'handheld-thermocouple-probes', 'infrared-thermocouple-sensors', 'infrared-heating-panels', 'surface-mount-thermocouple'],
     guides: ['thermocouple-vs-rtd'],
