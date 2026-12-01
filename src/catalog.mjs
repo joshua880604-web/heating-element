@@ -5402,7 +5402,7 @@ export const products = [
           ['Convert actual flow to mass flow', 'At an inlet density of 1.2 kg/m³, an actual flow of 600 m³/h corresponds to about 0.20 kg/s. Use the density at the airflow measurement conditions for the real project.'],
           ['Estimate the air heating duty', 'Using that mass flow, a specific heat of 1.005 kJ/(kg·°C) and a 25 °C rise, the example needs about 5.0 kW delivered to the air before losses.'],
           ['Review power stages at low flow', 'List the rated voltage and power for each stage. Check which stages can operate at each airflow and inlet temperature, and include the specified flow-proving and independent temperature-limit requirements.'],
-          [['Position of the outlet sensor', '/temperature-sensors/duct-temperature-sensors/'], 'Locate the normal control sensor to measure representative outlet air. Show the heater bank, elbows and branches, and identify separate limit sensor locations from the equipment drawing.'],
+          [['Position of the outlet sensor', '/temperature-sensors/duct-temperature-sensors/#duct-sensor-installed-depth'], 'Locate the normal control sensor to measure representative outlet air. Show the heater bank, elbows and branches, and identify separate limit sensor locations from the equipment drawing.'],
         ],
       },
     ],
@@ -5414,7 +5414,7 @@ export const products = [
         ['Airflow and temperature rise', 'Minimum, normal and maximum airflows, inlet temperature range and required outlet temperature. State the conditions used for volumetric flow.'],
         ['Opening and mounting', 'Clear duct width and height or diameter, flow direction, flange or slide-in details and terminal access. Show elbows or obstructions near the heater.'],
         [['Tubular air handler heater racks', '/heating-elements/duct-heaters/air-handlers/'], 'Show the rack opening, free air path, tube bank arrangement and the equipment requirements for each heating stage.'],
-        [['Inline duct heaters', '/heating-elements/duct-heaters/inline/'], 'For a complete duct section, provide both connections, face-to-face length, expected inlet airflow and allowed pressure loss.'],
+        [['Inline duct heaters', '/heating-elements/duct-heaters/inline/#inline-duct-heater-sizing-and-fit'], 'For a complete duct section, provide both connections, face-to-face length, expected inlet airflow and allowed pressure loss.'],
         ['Pressure drop', 'Give the allowable pressure drop and available fan data. Include filters or dampers that can reduce the flow across the element.'],
         ['Power and controls', 'Confirm voltage, phase and stages. Include the required airflow proving, over-temperature protection and temperature sensor positions.'],
       ] },
@@ -6677,14 +6677,18 @@ export const products = [
     selection: [
       'Choose a Representative Measurement Point',
       'Show the sensing point on the duct drawing. Mark the airflow direction, nearby bends or mixing sections and the location of any heater.',
-      { table: [
+      { anchor: 'duct-sensor-installed-depth', drawing: {
+        src: '/assets/heatthermo-duct-temperature-sensor-installed-depth.webp', width: 2304, height: 1776,
+        alt: 'Duct temperature sensor in section showing outside mounting face, the flow-side surface and 90 mm of projection to the illustrated sensing point',
+        caption: 'In the geometry example, the sensing point is 125 mm from the mounting face and the flow-side surface is 35 mm from that face. The sensing point projects 90 mm into the air stream. Confirm the sensing element location for the actual probe and the measurement point for the duct.',
+      }, table: [
         ['Selection detail', 'What to provide'],
         [['Airflow and measuring position', '/glossary/#duct-temperature-sensor'], 'Show the duct cross-section, airflow range, measurement point and any expected temperature gradients across the duct.'],
-        ['Mount and installation depth', 'Give the insulation thickness, mounting pattern and required tip position. Reserve clearance for removing the probe.'],
+        ['Mounting stack and installed sensing depth', 'Measure from the installed mounting face to the flow-side surface, including the wall and liner or external standoff where fitted. Subtract that dimension from the mounting-face-to-sensing-point distance. In the example, 125 − 35 = 90 mm in the air stream. Show the required removal clearance.'],
         [['Instrument input', '/guides/thermocouple-vs-rtd/'], 'Identify the controller, sensor curve or thermocouple type, wiring and the range the system must measure.'],
-        [['Heater controls', '/heating-elements/duct-heaters/'], 'Show airflow direction, heater location and control sensor position. Identify any separate limit or airflow monitoring requirements.'],
+        [['Heater controls', '/heating-elements/duct-heaters/inline/#inline-duct-heater-sizing-and-fit'], 'Show airflow direction, heater location and control sensor position. Identify any separate limit or airflow monitoring requirements.'],
         [['Place the sensor downstream of a representative air mix', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'], 'Show upstream bends, dampers and heating or cooling stages, and give the outlet or return air conditions. Mark the probe position, insertion and sample volume against the measurement required.'],
-      ] },
+      ], links: [['Compare catalog probe lengths', '#duct-sensor-catalog-lengths']] },
     ],
     use: 'Typical inquiries include supply and return air ducts and process air systems that need temperature feedback at a defined location.',
     questions: [
@@ -9564,13 +9568,18 @@ export const products = [
     selection: [
       'Size the Heater Section for Airflow and Temperature Rise',
       'Provide actual airflow at the duct inlet and document how flow varies with the fan setting. If flow is specified at standard conditions, include the reference temperature and pressure.',
-      { anchor: 'inline-duct-heater-sizing-and-fit', table: [
+      { anchor: 'inline-duct-heater-sizing-and-fit', drawing: {
+        src: '/assets/heatthermo-inline-duct-heater-airflow-and-temperature-rise.webp', width: 2304, height: 1776,
+        alt: 'Inline duct heater section showing inlet and outlet flange faces and an example of mixed-air temperature rise at two actual airflow rates',
+        caption: 'In this sensible-heating example, 600 m³/h at an assumed inlet density of 1.20 kg/m³ requires about 3.62 kW delivered to the air for an 18 °C rise. With the same heat to the air and the same properties, a drop to 400 m³/h raises the estimated rise to 27 °C. Verify permitted airflow and power stages for the actual assembly.',
+      }, table: [
         ['Sizing or installation input', 'Example or detail to confirm'],
-        [['Air heating estimate', '/heating-elements/duct-heaters/#specifications'], 'For 600 m³/h of air at an assumed inlet density of 1.20 kg/m³, mass flow is 0.20 kg/s. With a specific heat near 1.005 kJ/(kg·°C), an 18 °C rise requires about 3.62 kW of heat delivered to the air before losses.'],
+        [['Air heating estimate', '/heating-elements/duct-heaters/#duct-heater-power-and-staging'], 'For 600 m³/h of inlet air at 1.20 kg/m³, mass flow is 0.20 kg/s. At 1.005 kJ/(kg·°C) specific heat, an 18 °C rise requires 3.618 kW delivered to the air. Consider the equipment heat losses separately when reviewing the electrical rating.'],
+        [['Change in rise at reduced airflow', 'https://bigladdersoftware.com/epx/docs/24-2/engineering-reference/coils.html#electric-air-heating-coil'], 'For the same rate of heat transfer to the air and the same inlet density and specific heat, the calculated mean rise at 400 m³/h is 18 × 600 ÷ 400 = 27 °C. Compare the permitted heat stage with the lowest actual airflow.'],
         ['Fit between duct sections', 'Give both connection diameters, flange face details, orientation and allowable body length. Show nearby bends, transitions, dampers and the available service space.'],
         [['Pressure drop at design flow', tubular + 'finned/'], 'State the allowable pressure loss at the specified airflow. Review fan static pressure and how inlet flow reaches the full heater bank at each operating setting.'],
         [['Inline duct heaters with fans', '/heating-elements/duct-heaters/inline/with-fan/'], 'Give the fan operating point, static pressure and minimum airflow, and list the fan, heater and controls required in the quotation.'],
-        ['Minimum airflow and limits', 'Locate flow proving and outlet-temperature measurement. Identify the lowest airflow for each enabled heat stage and the required independent high-temperature limit.'],
+        [['Minimum airflow and sensing locations', '/temperature-sensors/duct-temperature-sensors/#duct-sensor-installed-depth'], 'Locate the control temperature probe at a representative outlet point. Identify flow proving, the lowest airflow for each enabled heat stage and the required independent high-temperature limit.'],
       ] },
     ],
     use: 'Typical inquiries include round ventilation ducts for process air, drying equipment and OEM cabinet air systems with a separate heated duct section.',

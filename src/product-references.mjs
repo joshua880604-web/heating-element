@@ -298,6 +298,24 @@ const hotRunnerCoilReference = [
   },
 ];
 
+const ductSensorLengthReference = [
+  'Catalog Probe-Length Options for Duct Temperature Sensors',
+  [
+    'The ',
+    ['Dwyer Series TE catalog', 'https://assets.dwyeromega.com/spec/TE.pdf'],
+    ' lists these probe length options and identifies DFG as duct mounting with a general-purpose enclosure. Specify the sensor type separately when comparing configurations.',
+  ],
+  {
+    anchor: 'duct-sensor-catalog-lengths',
+    table: [
+      ['Catalog probe length code', 'Listed probe length', 'Metric equivalent'],
+      ['04', '4 in', '101.6 mm'],
+      ['08', '8 in', '203.2 mm'],
+    ],
+    tableNote: 'Check the assembly drawing for the location of its sensing element. Account for duct wall, insulation and any mounting standoff when locating that point in the installed air stream.',
+  },
+];
+
 const handheldThermocoupleReaderReference = [
   'Single- and Dual-Channel Handheld Type K Thermometer Examples',
   'Testo lists a Type K instrument range of −50 to +1,000 °C for both readers. Check the probe’s temperature limits, contact geometry and connector separately before choosing the complete measurement setup.',
@@ -773,6 +791,7 @@ const referenceEntries = [
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
   ['finned-strip-heaters', finnedStripReplacementReference],
   ['coil-heaters', hotRunnerCoilReference],
+  ['duct-temperature-sensors', ductSensorLengthReference],
   ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
   ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
