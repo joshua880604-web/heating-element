@@ -1567,19 +1567,25 @@ export const products = [
     selection: [
       'Specify the Casting, Contact Surface and Heater Zones',
       'Use the same datums on the casting and assembled views. Mark which surfaces transfer heat and where mounting, machining and electrical connections limit the usable area.',
-      { table: [
+      { anchor: 'cast-in-heater-machining-clearance', drawing: {
+        src: '/assets/heatthermo-cast-in-heater-machining-clearance.webp', width: 2304, height: 1776,
+        alt: 'Cast-in aluminum heater section dimensioning a blind hole and buried element from the finished contact face, with a worst-case clearance example',
+        caption: 'The section is a geometry example. With a tube centerline 14.0 ± 0.5 mm below the finished face, a tube outside diameter of 8.0 ± 0.1 mm and a hole depth of 7.0 ± 0.3 mm including the drill point, the minimum separation along the illustrated axis is 2.15 mm. Confirm the required clearance on the approved drawing.',
+      }, table: [
         ['Configuration', 'What to include'],
         [['Aluminum heating platens', '/heating-elements/cast-in-heaters/aluminum-platens/'], 'Give the plate outline, thickness, contact-face dimensions, flatness and hole or slot positions. Mark machined areas and active zones.'],
         [['Cast-in steam iron soleplates', '/heating-elements/cast-in-heaters/steam-irons/'], 'Show the heat path, steam passages, mounting points, finish and original temperature control interfaces.'],
         ['Cast aluminum band', 'Give barrel diameter and profile, axial width, split or clamp locations and bolt access. Include radial space at the terminals.'],
         [['Cast barrel extrusion heaters', '/heating-elements/cast-in-heaters/extruder-barrel/'], 'Provide the split casting and barrel drawings, power zones, fin envelope and cooling-air path.'],
         ['Electrical rating and control by zone', 'For each zone, record rated voltage and watts, circuit terminals, heated footprint and sensor bore on the same drawing. Include the surface temperature at the control point, the allowed temperature variation and where that variation is measured.'],
+        ['Blind-hole depth over a buried tube', 'Dimension the deepest point of the hole and the tube envelope from the finished face. In the example, the shallowest tube surface is 13.5 − 8.1 ÷ 2 = 9.45 mm deep. The hole can reach 7.30 mm, leaving 2.15 mm along the shown axis. Check lateral clearance over the full tube route and the required separation for the actual assembly.'],
         [['Machined contact face and buried element clearance', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Show the machining allowance, hole depths and buried element layout from the contact face. Specify the required flatness with its measurement temperature and support condition. Include the control sensor location and where surface uniformity will be checked.'],
       ] },
     ],
     use: 'Common inquiry types include extrusion barrels, heated plates, tooling and machinery with a defined contact surface.',
     questions: [
       ['Which drawings are needed for a cast-in heater?', 'Send the casting outline and the finished part drawing with machining dimensions, mating profile, tolerances, mounting holes, heating zones and terminal locations. Include the assembly view if available.'],
+      ['Can I deepen a mounting or sensor hole in a cast-in heater?', 'Check the approved internal element layout and the remaining clearance from the proposed hole, including the drill point. The finished contact face is the dimension reference for the illustrated check. Request the internal layout if only an outside drawing is available.'],
       ['Can a cast aluminum heater use separate zones?', 'Show each zone, its target power and supply voltage, where heat is needed and the intended sensor position. Zone layout is reviewed with the casting geometry.'],
     ],
     related: ['vacuum-chamber-heaters', 'cast-iron-plate-heaters', 'band-heaters', 'ceramic-band-heaters', 'strip-heaters'],
@@ -2916,7 +2922,7 @@ export const products = [
         [['Two-wire lead error', '/guides/pt100-vs-pt1000/#lead-resistance-and-accuracy'], 'The same lead resistance causes a larger temperature error than with Pt1000.', 'The same lead resistance causes a smaller temperature error than with Pt100.'],
         [['Check the probe resistance', '/guides/pt100-wiring-diagram/#check-rtd-sensor'], 'Compare a reading at a known temperature with the Pt100 curve and the expected lead resistance.', 'Repeat the comparison using the configured Pt1000 curve.'],
         [['RTD connector and pinout', rtd + 'connectors/'], 'Show how the Pt100 leads map to the mating contacts and instrument input.', 'Include the Pt1000 lead configuration, mating connector and shielding requirements.'],
-        [['Threaded process mounting', rtd + 'threaded-probes/'], 'Specify port threads, sealing face and insertion depth.', 'Specify the same mounting dimensions and confirm the Pt1000 instrument input.'],
+        [['Threaded process mounting', rtd + 'threaded-probes/#threaded-rtd-installed-projection'], 'Specify port threads, sealing face and insertion depth.', 'Specify the same mounting dimensions and confirm the Pt1000 instrument input.'],
         [['Flanged process mounting', rtd + 'flanged-probes/'], 'Specify the mating flange, bolt pattern, sealing face and probe depth.', 'Confirm the mounting drawing and Pt1000 wiring for the receiving input.'],
         [['Surface mounting', rtd + 'surface-mount/'], 'Show the sensing location, contact footprint, fastening and lead exit.', 'Specify the same contact geometry and confirm the Pt1000 input and wiring.'],
         [['Bearing embedment', rtd + 'bearing-probes/'], 'Dimension the bearing or housing pocket, sensing tip location and lead route.', 'Match the installed pocket and verify the Pt1000 input and wire count.'],
@@ -3069,19 +3075,25 @@ export const products = [
     specs: ['Exact thread standard, nominal size, pitch and sealing face', 'Sheath material, diameter and insertion length from the installed reference', 'Process medium, normal and peak temperature, and pressure if applicable', 'RTD curve, tolerance, wire count, lead insulation, termination and quantity'],
     selection: [
       'Match the Thread, Seal and Measuring Point',
-      'Send a drawing of the probe and mating port. Mark the seating face, tip position and the space available for the wrench flats and lead exit.',
-      { table: [
+      'Mark the installed port reference, the inner wall and the probe tip on a single drawing. Include the seated seal or threaded engagement and space for the wrench flats and lead exit.',
+      { anchor: 'threaded-rtd-installed-projection', drawing: {
+        src: '/assets/heatthermo-threaded-rtd-installed-projection.webp', width: 2304, height: 1776,
+        alt: 'Threaded RTD section showing the port reference face, installed length, inner wall and actual tip projection into the process',
+        caption: 'In the illustrated face-sealed port, the installed tip is 65.0 ± 0.5 mm from the common reference. The inner wall is 22.0 ± 0.5 mm from that face. The tip projects 43.0 mm nominally and 42.0–44.0 mm across the example ranges.',
+      }, table: [
         ['Drawing input', 'What to provide'],
         ['Thread and sealing face', 'Identify the exact thread and sealing interface. For a tapered thread, provide the installed engagement or reference position used to locate the tip.'],
-        [['Insertion length', '/glossary/#insertion-length'], 'Dimension from the installed reference to the tip. Mark bore clearance, the measurement point and any nearby obstruction.'],
+        [['Tip projection past the vessel wall', '/glossary/#insertion-length'], 'Subtract the reference-to-wall depth from the installed reference-to-tip length. In the example, the minimum is 64.5 − 22.5 = 42.0 mm and the maximum is 65.5 − 21.5 = 44.0 mm. Review both against the required sensing position and clearance.'],
         [['Direct insertion or thermowell', accessories + 'thermowells/'], 'For direct insertion, describe the medium and any required pressure rating. For a thermowell, give its usable bore and probe seating dimensions.'],
         [['RTD and lead wiring', '/guides/pt100-wiring-diagram/'], 'Confirm Pt100 or Pt1000, the instrument input, wire count, tolerance and terminal or connector pinout.'],
+        [['Pt100 resistance reference', pt100ResistanceChart], 'For a nominal IEC 60751 Pt100 element, the resistance is 100.00 Ω at 0 °C and 138.51 Ω at 100 °C. Compare at a known probe temperature and allow for element tolerance and any lead resistance included in the reading.'],
         [['Measure insertion from the face that locates the probe', '/temperature-sensors/accessories/thermowells/#thermowell-projection-and-probe-fit'], 'Show the sealing arrangement and installed thread engagement. Dimension the tip from the actual seating reference, and include the bore depth and intended tip contact for a thermowell installation.'],
       ] },
     ],
     use: 'Typical inquiries include threaded temperature probes for machinery, piping and compatible thermowell assemblies with a specified resistance input.',
     questions: [
       ['What dimensions identify a replacement threaded RTD probe?', 'Measure the thread and sealing interface, sheath diameter and installed depth from the seating face to the tip. Include body and wrench clearance, cable length and the original wiring.'],
+      ['How far will a threaded RTD tip project into the process?', 'Measure the installed reference-to-tip length and reference-to-inner-wall depth from the same face. Subtract the wall depth to find the tip projection. Check the location of the sensing element within the tip where the process requires a defined measuring position.'],
       ['How do I choose between a threaded RTD and a threaded thermocouple?', 'Check which signal the instrument accepts. A Pt100 or Pt1000 uses a resistance input. A thermocouple uses a millivolt input configured for its type. Both assemblies must fit the port and measurement location.'],
     ],
     related: ['rtd', 'pt1000-sensors', 'threaded-thermocouple', 'thermowells', 'rtd-temperature-transmitters'],
@@ -6848,7 +6860,8 @@ export const products = [
       { table: [
         ['Design input', 'What to specify'],
         ['Working face and attachment', 'Give the contact area, flatness, tool load, clamping conditions and mounting references.'],
-        [['Heater layout and service', cartridge], 'Show available bore depth and removal clearance for cartridges. For a cast-in design, mark machining limits and terminals.'],
+        [['Replaceable cartridge layout and service', cartridge], 'Show available bore depth and removal clearance for the cartridges.'],
+        [['Machining over a cast-in element', '/heating-elements/cast-in-heaters/#cast-in-heater-machining-clearance'], 'Use the finished face to dimension hole depth and the buried element envelope. Include the terminals and machining restrictions on the platen drawing.'],
         [['Temperature uniformity', contactHeaterMounting], 'Define measuring locations, setpoint, tool contact conditions, stabilization time and permissible variation.'],
         [['Define the temperature uniformity measurement area', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Show which part of the platen supports the work, where heat leaves through the frame and where the control sensor and test points sit. Give the test load and stabilization conditions.'],
       ] },

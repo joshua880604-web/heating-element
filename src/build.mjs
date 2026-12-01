@@ -74,6 +74,7 @@ const productCapacityCategories = new Map([
   ['type-k', 'Thermocouples & RTDs'],
   ['type-j', 'Thermocouples & RTDs'],
   ['rtd', 'Thermocouples & RTDs'],
+  ['threaded-rtd-probes', 'Thermocouples & RTDs'],
 ]);
 const pageDescriptions = new Map();
 const nav = [
