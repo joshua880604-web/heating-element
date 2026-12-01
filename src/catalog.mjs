@@ -179,22 +179,27 @@ export const products = [
     id: 'tubular-heaters', path: tubular, group: 'tubular', name: 'Tubular Heaters', image: 'tubular-heaters',
     imageAlt: 'Illustration of formed tubular heating elements with threaded terminals',
     title: 'Custom Tubular Heaters & Tubular Heating Elements',
-    description: 'Request straight, U-shaped or multi-bend tubular heating elements to drawing. Specify active length, cold ends, mounting and watts per circuit.',
+    description: 'Specify a replacement tubular heating element from the finished profile, bend centerline radius, active and cold lengths, mounting and watts per circuit.',
     text: 'Straight and formed tubular heating elements configured for your geometry and operating conditions.',
-    intro: 'A tubular heating element transfers heat through a metal sheath. For a custom tubular heater, send the tube profile and mounting dimensions, mark the active heated length and cold ends, and specify the medium, voltage and watts per circuit.',
+    intro: 'For a replacement tubular heating element, match the tube profile, supports and terminal positions to the equipment. Then check where the sheath must heat and where it must stay unheated. Include the operating medium, voltage and watts per circuit.',
     options: ['Straight, U-shaped and multi-bend forms', 'Single-ended and double-ended layouts', 'Sheath and terminal choices by application', 'Mounting brackets, fittings and flanges'],
     specs: ['Sheath outside diameter, overall envelope, bend centerline radii, leg spacing and mounting hole centers', 'Supply voltage and phase, voltage and watts per heating circuit, and connection diagram', 'Active length and cold ends measured along the tube centerline, terminal projection and wiring clearance', 'Medium and flow conditions, normal and peak temperatures, sheath material if specified and required quantity'],
     comparison: [
-      'Low Watt Density Tubular Heating Elements',
-      'A lower surface watt density spreads the electrical load over more active sheath area. If the equipment envelope is fixed, compare longer heated spans, more elements or lower power per element for the same process duty. Use the medium, minimum flow or liquid level, and sheath temperature limit to review the allowable loading.',
-      { anchor: 'low-watt-density', table: [
+      'Check the Bend, Cold Ends and Heated Span',
+      'For a replacement, measure the finished profile from the mounting plane and check the usable installation envelope. Read the start and end of the heated span from the heater drawing. Use the worked U-bend example to see how these dimensions affect the active area and watt density.',
+      { anchor: 'low-watt-density', drawing: {
+        src: '/assets/heatthermo-tubular-heater-u-bend-drawing.webp', width: 2304, height: 1776,
+        alt: 'U-shaped tubular heater example showing 150 mm straight legs, a 20 mm centerline radius, 25 mm cold ends and the active heated path',
+        caption: 'The U-bend example uses a 20 mm centerline radius, 40 mm leg spacing and an 8 mm sheath. The resulting 48 mm outside width checks the side-to-side fit. The 312.8 mm active centerline length is used for the watt density calculation.',
+        download: ['Download the U-bend drawing (PDF)', '/assets/heatthermo-tubular-heater-u-bend-drawing.pdf'],
+      }, table: [
         ['Design input', 'What to compare'],
-        [['Active sheath area and power', '/guides/heating-element-watt-density/#watt-density-calculator'], 'Use the tube outside diameter, active length along the centerline and watts per element. Check each powered zone separately.'],
+        ['Outside width for the equipment opening', 'The two legs are 40 mm apart center to center for this semicircular bend. Add the 8 mm sheath diameter to give a 48 mm outside width. On the equipment, allow for the actual dimensions and tolerances, supports and the insertion path.'],
         ['U-bend centerline example', 'Two 150 mm straight sections and a semicircular bend with a 20 mm centerline radius give 362.8 mm of tube along the centerline. With 25 mm of cold length at each end, the active length is 312.8 mm.'],
-        ['Watt density for that example', 'An 8 mm sheath with 312.8 mm of active length has about 78.6 cm² of active surface. At 240 W, the average surface watt density is about 3.05 W/cm².'],
+        [['Watt density for that example', '/guides/heating-element-watt-density/#watt-density-calculator'], 'An 8 mm sheath with 312.8 mm of active length has about 78.6 cm² of active surface. At 240 W, the average surface watt density is about 3.05 W/cm². Use the active sheath area and watts for each element or powered zone.'],
         [['Heat transfer and sheath temperature', '/guides/heating-element-watt-density/#sheath-temperature-in-service'], 'Provide liquid grade or air composition, minimum flow, operating temperature, any film temperature limit and expected deposits.'],
-        ['Installed envelope', 'Show the mount, spacing between heated runs and clearance to the vessel or duct. For immersion, mark the lowest normal liquid level.'],
-      ] },
+        ['Terminal and cold-end position', 'Check where the cold ends pass through a panel, insulation or seal. Show the terminal projection and add a view from the terminal side to identify the connections and their orientation.'],
+      ], tableNote: 'The dimensions and loading above are a geometry and calculation example. Use the rated drawing and actual medium, airflow or liquid movement to review the allowable loading and fit.' },
     ],
     selection: [
       'Tubular Heating Element Shapes and Terminations',
@@ -221,10 +226,7 @@ export const products = [
         [['Air fryer heating elements', tubular + 'air-fryer/'], 'A formed tube heats a fan-driven cooking chamber.', 'Map the tube and cold ends against the fan, guard, mounts and sensor.'],
         [['Finned tubular elements', tubular + 'finned/#finned-heater-drawing'], 'An air stream passes over the extended surface of fins.', 'Minimum airflow, fin outside dimensions and mounting clearance.'],
         [['Sauna heating elements', tubular + 'sauna/'], 'A formed element fits the heating compartment of an electric sauna stove.', 'Tube profile, support spacing, terminal location and electrical rating per element.'],
-      ], diagram: [
-        'Straight double-ended example. T marks a terminal, C a cold end and H the active heated span.',
-        ['T    C          H          C     T', '●────────┬══════════════┬────────●'],
-      ] },
+      ], links: [['See the dimensioned U-bend example', '#low-watt-density']] },
     ],
     use: 'Tubular elements are considered for heated equipment including ovens, process air systems, tanks and defrost assemblies. The sheath and watt density need to suit the medium and conditions.',
     applicationDetails: {
@@ -1672,16 +1674,22 @@ export const products = [
         [['Type K thermocouple millivolt chart', typeKMillivoltChart], 'Look up nominal voltages with a 0 °C reference junction and see how to compare readings taken at room temperature.'],
         [['Thermocouple voltage and temperature calculator', thermocoupleCalculatorPath], 'Convert between sensing temperature and measured voltage with the reference junction at the entered temperature.'],
         [['Raw millivolts with a warm reference', '/glossary/#cold-junction-compensation'], 'With the tip at 100 °C, Type K gives about +4.096 mV at a 0 °C reference and +3.096 mV at a 25 °C reference. Compare an uncompensated meter reading using the temperature at the reference connections.'],
-        ['Probe assembly working range', 'Confirm continuous and peak exposure at the tip, process atmosphere, sheath and insulation, plus operating temperatures at the cable transition and connector.'],
+        ['Exposure at the probe tip', 'Give the normal and peak temperatures, how long the tip sees the peak, and the process gas or liquid, including any cleaning cycle. This helps specify the sheath, insulation and junction for the intended duty.'],
+        ['Temperature at the mount and lead transition', 'Mark where the probe exits the equipment and where its cable or head begins. Separately state the highest expected temperature at the cable transition and termination so the complete assembly can be checked.'],
         [['Installed accuracy and troubleshooting', '/guides/how-to-test-a-thermocouple/#thermocouple-troubleshooting'], 'Check probe tolerance, insertion and the instrument input, reference junction compensation and wiring. Include the required accuracy over your working interval.'],
       ] },
     ],
     selection: [
-      'Specify a Type K Probe Assembly',
-      'Mark where the junction must measure temperature and which surface locates the probe after installation. Give dimensions from that reference and specify separate temperatures for the tip and lead transition.',
-      { anchor: 'type-k-probe-drawing', table: [
+      'Match a Type K Probe to the Installed Measurement Point',
+      'Mark where the junction must measure and which surface locates the probe after installation. These drawing examples show the dimensions to verify for a compact sheathed probe and a long-insertion assembly.',
+      { anchor: 'type-k-probe-drawing', drawing: {
+        src: '/assets/type-k-inconel-probe-drawing-excerpt.png', width: 773, height: 486,
+        alt: 'Type K Inconel 600 sheathed probe drawing excerpt showing a 2.0 mm outside diameter and a 232 mm tip-to-transition dimension',
+        caption: 'Type K drawing excerpt showing an Inconel 600 sheath of Ø2.0 ± 0.1 mm and a 232 mm (+2/0 mm) length from the tip to the transition. Confirm the installed insertion length from the equipment mounting reference.',
+      }, table: [
         ['Assembly decision', 'What to specify'],
-        [['Long-insertion probe with a connection head', typeKLongInsertionDrawingPath], 'See a Type K drawing with 1,600 mm insertion, a 20 mm outside diameter AISI 310 protection tube and an ungrounded measuring junction.'],
+        [['Compact sheathed probe', thermo + 'mineral-insulated/inconel/#inconel-probe-sheath-selection'], 'Use the diameter tolerance to check the bore. Mark the installed tip dimension from the mounting face and confirm the available space at the transition.'],
+        [['Long-insertion probe with a connection head', typeKLongInsertionDrawingPath], 'The drawing specifies 1,600 mm insertion, a 20 mm outside diameter AISI 310 protection tube and an ungrounded junction. Check usable depth and the position of the head and cable entry.'],
         ['Sheath and protection', 'Process atmosphere, exposure time at peak temperature, diameter, and whether the probe needs a protection tube.'],
         [['Sensing junction', '/guides/grounded-vs-ungrounded-thermocouples/'], 'Grounded, ungrounded or exposed construction, plus response-time and electrical isolation requirements.'],
         [['Screw-in Type K probe', thermo + 'threaded-probes/#screw-in-type-k-thermocouple'], 'Specify the mating thread and seal, installed tip depth, and the temperature at the cable exit.'],
@@ -1694,6 +1702,13 @@ export const products = [
       ] },
     ],
     use: 'Type K assemblies are frequently selected for furnaces, hot tooling and process temperature monitoring.',
+    applicationDetails: {
+      scenarios: [
+        ['Furnaces and heat-treatment chambers', ['Locate the sensing point relative to the load and furnace lining. Give the gas composition, exposure at peak temperature and any atmosphere changes during the cycle. For a ', ['long-insertion assembly', typeKLongInsertionDrawingPath], ', show the mounting face and where the head sits outside the hot wall.']],
+        ['Heated molds and platens', ['Give the finished bore diameter and usable depth, desired sensing position and cable clearance. A ', ['threaded Type K probe', thermo + 'threaded-probes/#screw-in-type-k-thermocouple'], ' can be reviewed against the actual port and sealing face. Show the distance from the tip to the tool surface or cavity where temperature matters.']],
+        ['Process lines with a thermowell', ['Give the ', ['thermowell bore and usable seating depth', '/guides/thermowell-selection-guide/#thermowell-insertion'], ' together with the installed probe length and clearance around the head or cable. Identify the process temperature, pressure and flow for the thermowell review.']],
+      ],
+    },
     questions: [
       ['What is a Type K thermocouple?', 'Type K identifies a thermocouple with a nickel-chromium positive leg and a nickel-aluminum negative leg. The instrument uses the Type K voltage-to-temperature reference function. When choosing a probe, also specify the junction, sheath, mounting and compatible extension cable.'],
       ['Are all Type K thermocouples interchangeable?', 'Type K probes use the same voltage-to-temperature reference function. For a replacement, match the sheath, mount, insertion depth, junction, tolerance and termination. Check whether the allowable temperatures and response suit the installation and working medium.'],

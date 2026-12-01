@@ -62,6 +62,7 @@ const productCapacityCategories = new Map([
   ['band-heaters', 'Band Heaters'],
   ['flexible-heaters', 'Flexible Heaters'],
   ['thermocouples', 'Thermocouples & RTDs'],
+  ['type-k', 'Thermocouples & RTDs'],
   ['rtd', 'Thermocouples & RTDs'],
 ]);
 const pageDescriptions = new Map();
