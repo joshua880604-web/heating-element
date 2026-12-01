@@ -316,6 +316,44 @@ const ductSensorLengthReference = [
   },
 ];
 
+const siliconeHeaterMountingReference = [
+  'Catalog Temperature Ratings by Silicone Heater Mounting Option',
+  [
+    'On page 9-7, the ',
+    ['Tempco silicone rubber heater catalog', 'https://www.tempco.com/Tempco/Resources/09-Flexible-Resources/SiliRubberCatalogPages.pdf'],
+    ' gives separate maximum operating temperatures for its stock smooth and pressure-sensitive adhesive-backed heaters.',
+  ],
+  {
+    anchor: 'silicone-heater-stock-mounting-ratings',
+    table: [
+      ['Tempco stock construction', 'Listed maximum operating temperature'],
+      ['Standard smooth', '450 °F (232 °C)'],
+      ['Pressure-sensitive adhesive (PSA) backing', '300 °F (149 °C)'],
+    ],
+    tableNote: 'These ratings apply to the listed catalog constructions. Review the actual bond line, watt density, mounting surface and operating cycle for the selected assembly.',
+  },
+];
+
+const thinFilmRtd0805Reference = [
+  'Manufacturer Body and Reflow Dimensions for a Thin-Film RTD',
+  [
+    'The ',
+    ['Vishay PTS datasheet, document 28762', 'https://www.vishay.com/docs/28762/pts.pdf'],
+    ' gives the following PTS 0805 dimensions on page 2. Its mounting table lists the reflow and wave soldering patterns separately.',
+  ],
+  {
+    anchor: 'thin-film-rtd-0805-manufacturer-reference',
+    table: [
+      ['Dimension', 'Listed PTS 0805 value'],
+      ['Body length × width', '2.00 ± 0.10 mm × 1.25 ± 0.15 mm'],
+      ['Body height', '0.45 mm (+0.10/−0.05 mm)'],
+      ['Recommended reflow pad length × width', '0.90 × 1.40 mm per pad'],
+      ['Gap and total reflow land span', '0.90 mm gap, 2.70 mm end to end'],
+    ],
+    tableNote: 'Confirm the specified resistance, tolerance and part revision for the actual order. Review the mounting materials and measuring current for self-heating in the assembled device.',
+  },
+];
+
 const handheldThermocoupleReaderReference = [
   'Single- and Dual-Channel Handheld Type K Thermometer Examples',
   'Testo lists a Type K instrument range of −50 to +1,000 °C for both readers. Check the probe’s temperature limits, contact geometry and connector separately before choosing the complete measurement setup.',
@@ -792,6 +830,8 @@ const referenceEntries = [
   ['finned-strip-heaters', finnedStripReplacementReference],
   ['coil-heaters', hotRunnerCoilReference],
   ['duct-temperature-sensors', ductSensorLengthReference],
+  ['silicone-rubber-heaters', siliconeHeaterMountingReference],
+  ['thin-film-rtd-elements', thinFilmRtd0805Reference],
   ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
   ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],

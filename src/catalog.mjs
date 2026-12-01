@@ -2929,7 +2929,7 @@ export const products = [
         [['Nominal element resistance at 0 °C', '/guides/pt100-vs-pt1000/'], '100 Ω', '1,000 Ω'],
         [['Instrument input', '/guides/pt100-wiring-diagram/#connect-rtd-to-plc'], 'Confirm the Pt100 curve and supported wire count.', ['Check Pt1000 wiring and lead resistance', rtd + 'pt1000/#pt1000-resistance-and-lead-wire']],
         [['Four-wire terminal mapping', '/guides/pt100-wiring-diagram/#four-wire-pt100-wiring'], 'Map the current and sense terminals to the lead pair at each end of the element. Include the actual probe pinout.', 'Use a supported four-wire Pt1000 input and the documented lead pair at each element end.'],
-        [['Thin-film element', rtd + 'thin-film-elements/'], 'Give the chip dimensions, curve, tolerance and lead layout for the probe assembly.', 'Specify the Pt1000 element curve and dimensions separately from the complete probe wiring.'],
+        [['Thin-film element', rtd + 'thin-film-elements/#thin-film-rtd-element-and-reflow-footprint'], 'Give the chip dimensions, curve, tolerance and terminal layout for the assembly.', 'Specify the Pt1000 element curve and dimensions separately from the complete probe wiring.'],
         [['Two-wire lead error', '/guides/pt100-vs-pt1000/#lead-resistance-and-accuracy'], 'The same lead resistance causes a larger temperature error than with Pt1000.', 'The same lead resistance causes a smaller temperature error than with Pt100.'],
         [['Check the probe resistance', '/guides/pt100-wiring-diagram/#check-rtd-sensor'], 'Compare a reading at a known temperature with the Pt100 curve and the expected lead resistance.', 'Repeat the comparison using the configured Pt1000 curve.'],
         [['RTD connector and pinout', rtd + 'connectors/'], 'Show how the Pt100 leads map to the mating contacts and instrument input.', 'Include the Pt1000 lead configuration, mating connector and shielding requirements.'],
@@ -2998,12 +2998,17 @@ export const products = [
     options: ['Pt100 or Pt1000 resistance and specified curve by instrument requirement', 'Chip outline, lead style and dimensions by sensor drawing', 'Tolerance, temperature interval and documentation reviewed by application'],
     specs: ['Nominal resistance at 0 °C, required resistance–temperature curve and measurement interval', 'Tolerance requirement and temperature range over which it applies', 'Chip length, width and thickness, lead material and dimensions, and assembly method', 'Environment, operating temperature, measuring current, probe drawing and quantity'],
     selection: [
-      'Specify the Element Curve, Chip Fit and Lead Connection',
+      'Specify the Element Curve, Chip Fit and Termination',
       'Send the element drawing with the receiving instrument requirement. Identify any constraints added by encapsulation or the probe assembly.',
-      { table: [
+      { anchor: 'thin-film-rtd-element-and-reflow-footprint', drawing: {
+        src: '/assets/heatthermo-thin-film-rtd-element-and-reflow-footprint.webp', width: 2304, height: 1776,
+        alt: 'Original dimension diagram of the Vishay PTS 0805 thin-film RTD chip body and separate recommended PCB reflow solder pads',
+        caption: 'The Vishay PTS 0805 has a 2.00 × 1.25 mm nominal chip body. Its separately specified reflow pattern spans 2.70 mm along the board, with a 0.90 mm gap between the lands. The body height is 0.45 mm nominal and 0.55 mm maximum before mounting.',
+      }, table: [
         ['Selection detail', 'Include in your inquiry'],
         [['Nominal resistance and curve', '/guides/pt100-vs-pt1000/'], 'Specify Pt100 or Pt1000, the required curve, tolerance over the measurement interval and the instrument input.'],
         ['Chip and lead dimensions', 'Give the available envelope, lead spacing and length, mounting position and any assembly temperature limits.'],
+        [['Surface-mount element on a board', '#thin-film-rtd-0805-manufacturer-reference'], 'For the Vishay PTS 0805 example, check the 2.10 × 1.40 × 0.55 mm maximum body envelope and the recommended reflow lands separately. Include solder, board tolerances and installed housing clearance when reviewing the assembly.'],
         [['Circuit and probe assembly', '/guides/pt100-wiring-diagram/'], 'Give the measuring current, connection method, environment and complete probe tolerance if applicable.'],
         [['Specify excitation and support for the mounted chip', '/guides/pt100-vs-pt1000/#check-excitation-and-self-heating'], 'Give the measuring current and how the chip is supported or bonded inside the assembly. Review accuracy at the specified operating points with the intended heat-transfer conditions.'],
       ] },
@@ -3012,6 +3017,7 @@ export const products = [
     questions: [
       ['What is the difference between a thin-film RTD element and an RTD probe?', 'The element is the resistance-sensing component. A complete probe includes the element, its support or encapsulation, wiring and termination, which affect the installed measurement.'],
       ['What should I specify for a replacement Pt100 element?', 'Send the nominal resistance and curve, operating range and tolerance, chip dimensions, lead configuration and any assembly restrictions.'],
+      ['Is the thin-film RTD package length the same as the PCB footprint?', 'Use the manufacturer’s solder-pad drawing for the PCB. In the PTS 0805 example, the nominal package length is 2.00 mm and the recommended reflow lands occupy 2.70 mm end to end. Use the specified land pattern for the actual part and assembly method.'],
     ],
     related: ['rtd', 'wire-wound-rtd-elements', 'pt1000-sensors', 'surface-mount-rtd-probes', 'rtd-temperature-transmitters'],
     guides: ['pt100-vs-pt1000', 'pt100-wiring-diagram'],
@@ -4550,11 +4556,16 @@ export const products = [
     selection: [
       'Specify Silicone Rubber Heater Mounting and Sensor Location',
       'Show the mounting surface, pad outline and attachment on the same drawing. Choose the retention method based on the actual surface, temperature cycle and whether the heater needs to be removed for service.',
-      { anchor: 'silicone-rubber-heater-mounting', table: [
+      { anchor: 'silicone-rubber-heater-mounting', drawing: {
+        src: '/assets/heatthermo-silicone-heater-lead-exit-clearance.webp', width: 2304, height: 1776,
+        alt: 'Silicone rubber heater mounting section showing the pad, bond layer, thicker reinforced lead exit and clearance under the equipment cover',
+        caption: 'In this mounting example, a 3.8 mm reinforced lead exit over a 0.2 mm bond layer reaches 4.0 mm above the mounting surface. A cover located 5.0 mm above that surface leaves 1.0 mm of nominal gap at the reinforcement. Check tolerances and lead routing on the actual assembly.',
+      }, table: [
         ['Installation detail', 'What to specify'],
         ['Contact surface', 'Give sizes for a flat face or the radius and wrap length for a contoured installation. Include surface finish and any protrusions or seams.'],
         ['Heat layout', 'Mark holes and clearances, areas that must stay cool, and the power or temperature target for each heated zone.'],
-        ['Adhesive-backed mounting', 'Give the substrate, coating or finish and temperature at the bond line. Confirm adhesive compatibility with the surface, thermal cycling, moisture and cleaning agents.'],
+        [['Adhesive-backed mounting', '#silicone-heater-stock-mounting-ratings'], 'Give the substrate, coating or finish and temperature at the bond line. Confirm adhesive compatibility with the surface, thermal cycling, moisture and cleaning agents.'],
+        ['Clearance under the cover at the lead exit', 'Measure from the equipment mounting surface to the inside of the cover. Include the complete height at the reinforced outlet and the bond layer below it. In the illustration, 5.0 − (3.8 + 0.2) = 1.0 mm of nominal gap. Check the actual tolerance stack and cable clearance separately.'],
         [['Mechanical retention', contactHeaterMounting], 'Show the clamping plate or supports, contact footprint and fastener locations. Keep mounting hardware clear of the active area and provide space for the reinforced lead exit.'],
         [['Removable drum bands and blankets', flexible + 'silicone-rubber/drum-heaters/'], 'Give the actual drum diameter, circumference and heated height. Mark seams, ribs and closure clearance so the heater contact can be checked in the installed position.'],
         ['Lead exit and sensor position', 'Mark the lead direction, bend space and the surface location the controller needs to measure. If the equipment specifies a separate over-temperature limit, identify that sensing point separately.'],
@@ -11697,6 +11708,7 @@ export const guides = [
         ['RTD self-heating', '/glossary/#rtd-self-heating'],
         ' in degrees depends on how well the probe transfers heat to its surroundings.',
       ], {
+        anchor: 'check-excitation-and-self-heating',
         table: [
           ['RTD at 0 °C', 'Example current', 'Power in the element'],
           ['Pt100 at 100 Ω', '0.50 mA', '25 µW'],
