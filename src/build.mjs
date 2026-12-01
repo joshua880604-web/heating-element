@@ -57,6 +57,7 @@ const productionCapacity = [
 ];
 const productCapacityCategories = new Map([
   ['cartridge-heaters', 'Cartridge Heaters'],
+  ['miniature-cartridge-heaters', 'Cartridge Heaters'],
   ['tubular-heaters', 'Tubular Heaters'],
   ['immersion-heaters', 'Immersion Heaters'],
   ['oil-immersion-heaters', 'Immersion Heaters'],

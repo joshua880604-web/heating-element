@@ -1024,7 +1024,10 @@ export const products = [
           [['Nominal electrical resistance', '/guides/heating-element-resistance/#heater-resistance-calculator'], 'At a rating of 24 V and 40 W, V² ÷ P gives 14.4 Ω at rated conditions. Compare a cold meter reading with the specified cold resistance.'],
           [['Surface watt density', '/guides/heating-element-watt-density/#watt-density-calculator'], 'A 5.95 mm sheath with 30 mm of active length has about 5.61 cm² of active cylindrical surface. At 40 W, that gives about 7.13 W/cm².'],
         ],
-        links: [['Calculate supply current for a cartridge heater or bank', heaterAmpsCalculatorPath]],
+        links: [
+          ['Check diameter limits for a miniature cartridge heater', cartridge + 'miniature/#miniature-cartridge-heater-bore-fit'],
+          ['Calculate supply current for a cartridge heater or bank', heaterAmpsCalculatorPath],
+        ],
       },
     ],
     selection: [
@@ -1298,16 +1301,22 @@ export const products = [
     specs: ['Measured bore diameter and tolerance, usable depth, tool material and heater body envelope', 'Heated length, unheated lead end and installed position', 'Voltage, target wattage, working tool temperature and duty cycle', 'Lead exit direction, bend clearance, length, insulation and termination'],
     comparison: [
       'Check Bore Fit for a Miniature Cartridge Heater',
-      'Use the finished bore and heater body tolerances to check the cold fit. Give the tool material and operating temperature with the drawing so that the installed fit and heat transfer can be reviewed together.',
+      'Compare the finished bore limits with the heater body limits at the same measurement temperature. Measure the usable bore over the insertion length and mark the heater’s installed position and lead exit on the tool drawing.',
       {
         anchor: 'miniature-cartridge-heater-bore-fit',
+        drawing: {
+          src: '/assets/heatthermo-miniature-cartridge-heater-tolerances.webp', width: 2304, height: 1488,
+          alt: 'Worked miniature cartridge heater tolerance diagram showing the bore and sheath diameter limits and the tightest and loosest diametral fit',
+          caption: 'For the illustrative 1/8 in heater setup, the bore is 3.180–3.200 mm and the sheath is 3.160–3.175 mm. Subtract the diameters at the opposing limits to get 0.005–0.040 mm of cold diametral clearance.',
+        },
         table: [
           ['Drawing check', 'How to verify it'],
           ['Nominal inch size', 'A 1/8 in callout converts to 3.175 mm. Confirm whether it refers to the bore or the heater body, and supply the dimensional limits for both.'],
-          [['Cold diametral clearance', '/glossary/#cartridge-heater-bore-clearance'], 'Subtract the largest heater diameter from the smallest bore for minimum clearance. Subtract the smallest heater diameter from the largest bore for maximum clearance. Compare both with the fit specified for the installation.'],
+          [['Tightest and loosest cold fit', '/glossary/#cartridge-heater-bore-clearance'], 'In the worked example, the minimum is 3.180 − 3.175 = 0.005 mm and the maximum is 3.200 − 3.160 = 0.040 mm. A negative minimum would indicate that some permitted size combinations interfere at the stated measurement temperature.'],
           ['Usable bore depth and body length', 'Measure from the bore mouth to the usable stop or bottom. On a blind bore, show the bottom profile and any required clearance at the heater tip. Include retention, lead exit and the space for removal.'],
           [['Heated span and surface loading', '/guides/heating-element-watt-density/#watt-density-calculator'], 'Mark the beginning and end of the active section from the bore mouth. Use the active length and body diameter to calculate surface watt density at the requested power.'],
         ],
+        tableNote: 'The diameter limits illustrate the calculation. For the replacement, review the measured bore limits, sheath specification, tool material, operating temperatures and allowable fit together.',
       },
     ],
     selection: [
@@ -3493,7 +3502,7 @@ export const products = [
       }, table: [
         ['Replacement check', 'Example or detail to confirm'],
         ['Match the contact geometry', 'Compare the pin diameters or blade widths and thicknesses, center spacing, orientation and usable engagement with the mating socket. Check both drawings from the mating face.'],
-        [['Recessed socket clearance', accessories + 'connectors/miniature/'], 'In a centered fit example, an 18 mm recess and a 17 mm wide plug body leave a nominal 0.5 mm per side. Check height, tolerances, full pin engagement and space to grip and withdraw the plug.'],
+        [['Recessed socket clearance', accessories + 'connectors/miniature/#miniature-connector-recess-fit'], 'In a centered fit example, an 18 mm recess and a 17 mm wide plug body leave a nominal 0.5 mm per side. Check height, tolerances, full pin engagement and space to grip and withdraw the plug.'],
         [['Contact compatibility and polarity', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'For a Type K circuit, specify Type K compatible contacts and verify the marked positive and negative poles on the probe, both sides of the connector and the instrument. Confirm the wiring standard for the actual cable.'],
         [['Connectors in a temperature gradient', '/glossary/#cold-junction-compensation'], 'Identify the reference junction at the readout or transmitter. Give the expected temperature at the connector and describe nearby hot surfaces or cooling drafts. Using different contact metals where the transitions are at different temperatures can add a voltage error.'],
         [['Check the circuit after replacement', '#wire-millivolt-check'], 'For a raw millivolt check with a 100 °C tip and both reference connections at 25 °C, Type K gives a nominal +3.096 mV with correct polarity. A reversal gives a nominal negative reading under the same conditions. Use the marked K+ and K− terminals to trace the circuit.'],
@@ -3505,7 +3514,7 @@ export const products = [
       { table: [
         ['Selection detail', 'What to specify'],
         ['Standard round-pin format', 'Confirm pin spacing and diameters, body clearance and required cable entry. Specify plug or mating socket.'],
-        [['Miniature flat-pin format', accessories + 'connectors/miniature/'], 'Confirm blade size, spacing and orientation. Mark the mating side on the drawing if the connector goes into a recessed input.'],
+        [['Miniature flat-pin format', accessories + 'connectors/miniature/#miniature-connector-recess-fit'], 'Confirm blade size, spacing and orientation. Measure the socket setback and check where the plug shoulder stops.'],
         [['Direct plug on a rigid probe', thermo + 'quick-disconnect/'], 'Give the instrument socket drawing, probe support, withdrawal clearance and temperature at the plug.'],
         [['High temperature thermocouple connectors', accessories + 'connectors/high-temperature/'], 'Give continuous and peak exposure at the housing, contacts and lead entry, plus mating geometry and thermocouple type.'],
         [['Panel jack for an enclosure', accessories + 'connectors/panel-jacks/'], 'Give the panel cutout, sheet thickness, mating plug format and clearance for rear terminations.'],
@@ -6678,14 +6687,19 @@ export const products = [
     options: ['Cable-mount plugs and sockets or panel-mount sockets by mating drawing', 'Contact materials and polarity by thermocouple type', 'Housing and strain relief by installation'],
     specs: ['Thermocouple type, required contact materials, polarity and color convention', 'Blade widths, thickness, center spacing and insertion depth', 'Cable outside diameter and conductor size or panel cutout and thickness', 'Maximum connector temperature, exposure, mating cycles and quantity'],
     selection: [
-      'Match the Flat Pins and the Instrument Input',
-      'Send a dimensioned view of the mating side. For a recessed jack, include available depth and housing clearance.',
-      { table: [
+      'Check Whether the Flat Blades Seat in a Recessed Socket',
+      'Use a front view to check blade spacing, width, thickness and orientation. Use a side view to mark the first surface that stops the plug body and measure the remaining blade reach into the socket.',
+      { anchor: 'miniature-connector-recess-fit', drawing: {
+        src: '/assets/heatthermo-miniature-thermocouple-connector-recess.webp', width: 2304, height: 1488,
+        alt: 'Miniature thermocouple connector drawing showing blade center spacing, plug shoulder, socket setback and the remaining blade reach',
+        caption: 'If the plug shoulder stops at the front bezel, subtract the setback to the socket face from the shoulder-to-tip length. Compare the remaining reach with the required engagement and socket depth.',
+      }, table: [
         ['Fit check', 'Include in your inquiry'],
-        [['Mating format', accessories + 'connectors/'], 'Measure blade widths and spacing. Confirm the shape and orientation of the socket.'],
+        [['Instrument-specific fit example', 'https://media.fluke.com/beab1716-14dd-40d8-977b-b10800c246d2_original%20file.pdf'], 'The Fluke 714B thermocouple input specifies a polarized miniature plug with flat, in-line blades spaced 7.9 mm center to center. Confirm the geometry and thermocouple type for the instrument you are connecting.'],
+        ['Check blade reach and socket depth', 'If the bezel stops the plug shoulder, subtract the setback from the exposed blade length measured from that shoulder. Use the socket drawing to check required contact engagement, usable socket depth and clearance for the plug body.'],
         [['Contacts and polarity', '/guides/thermocouple-wire-color-code/'], 'Identify the sensor type and polarity through both connectors. Confirm the required contact materials from the specification.'],
         ['Cable or panel fit', 'Give conductor gauge and cable diameter, or show the cutout, panel thickness, fastening pattern and rear clearance.'],
-        [['Identify blade orientation from the mating face', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Show blade width, thickness and pitch and identify positive and negative in the same view. If the socket sits behind a panel, dimension the recess and cable space with the plug fully engaged.'],
+        [['Identify blade orientation from the mating face', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Show both blade widths, thickness and center spacing and identify positive and negative in the same view. Check housing and cable space with the plug fully engaged.'],
       ] },
     ],
     use: 'Typical inquiries include detachable handheld probes, compact machine panels, test rigs and multi-channel temperature instruments.',
