@@ -205,6 +205,7 @@ const evaporatorDefrostOemReference = [
       ['Catalog field', 'Listed value'],
       ['OEM part number', '818801'],
       ['Voltage and power', '115 V, 450 W'],
+      [['Calculated nominal resistance', '/guides/heating-element-resistance/#heater-resistance-calculator'], '115² ÷ 450 ≈ 29.4 Ω from the catalog ratings. Use the specified cold resistance and tolerance to judge an isolated meter reading.'],
       ['Lead length', '18.5 in (about 470 mm)'],
       ['Catalog size (L × W × H)', '627.1 × 82.6 × 93.7 mm'],
       ['Catalog weight', '1.0 lb (about 0.45 kg)'],

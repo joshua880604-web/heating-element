@@ -2225,19 +2225,19 @@ export const products = [
     specs: ['Bayonet cap and adapter dimensions, including slot and engagement features', 'Required tip position, probe diameter and installed spring working travel', 'Tool temperature range, operating cycle and mounting clearance', 'Thermocouple type, junction, lead length and termination'],
     selection: [
       'Specify Bayonet Engagement and Spring Travel',
-      'Use the installed drawing to show the contact point and the distance from the adapter seat to the sensing tip. Include movement or tolerance in the equipment across the operating cycle.',
+      'Use the locked cap seating position as the common reference for free probe reach and installed contact depth. Review the resulting spring compression over the full range of depth and movement in the equipment.',
       { anchor: 'bayonet-thermocouple-drawing', drawing: {
-        src: '/assets/spring-loaded-bayonet-thermocouple-drawing.png', width: 932, height: 300,
-        alt: 'Spring-loaded bayonet thermocouple drawing with a slotted cap and dimensions A through D',
-        caption: 'A marks the exposed tip length, B the span from the tip shoulder to the spring exit, C the probe diameter and D the lead length shown. Give the installed spring travel with the mating bayonet adapter dimensions.',
+        src: '/assets/heatthermo-bayonet-thermocouple-spring-fit.webp', width: 2304, height: 1776,
+        alt: 'Bayonet thermocouple drawing showing cap and probe dimensions and how to compare free reach and installed contact depth from the cap seat',
+        caption: 'The top view follows the supplied probe drawing. The installed fit example compares a 52 mm free reach with a 47–49 mm contact depth from the same locked seat, giving 3–5 mm of spring compression. Confirm the spring working range for the specified probe.',
       }, table: [
         ['Drawing detail', 'What to include'],
         [['Cap and adapter', accessories + 'bayonet-adapters/'], 'Give the cap diameter, slot pattern, mating adapter features and clearance to engage or remove the cap.'],
-        ['Installed spring travel', 'Show the free and installed positions of the tip and the working range needed to maintain contact without bottoming out the spring.'],
+        ['Installed spring compression', 'Subtract the required contact depth from the free reach, both measured from the locked cap seat. For a 52 mm free reach and a 47–49 mm contact depth, compression is 3–5 mm. Use actual probe and equipment limits to check contact at the greatest depth and clearance from the spring stop at the shallowest depth.'],
         ['Probe contact', 'Mark the contact surface or bore bottom, the installed probe dimensions and the normal and peak tool temperatures.'],
         ['Signal and lead exit', 'State the configured instrument input, junction, lead direction and space for routing near the moving or heated parts.'],
-        [['Measure spring travel at the installed seat', '/temperature-sensors/accessories/thermowells/#thermowell-projection-and-probe-fit'], 'Provide the distance from the adapter seat to the contact point and the probe reach before compression. Check the spring\'s specified working travel when the bayonet locks at the intended depth.'],
-      ] },
+        [['Probe in a thermowell', '/temperature-sensors/accessories/thermowells/#thermowell-projection-and-probe-fit'], 'Check usable bore depth and probe diameter along with the spring’s specified travel to the intended contact point.'],
+      ], links: [['View the source bayonet drawing', '/assets/spring-loaded-bayonet-thermocouple-drawing.png']] },
     ],
     use: 'Typical inquiries include injection molding machines, extrusion tooling and heated molds or dies that use a removable contact probe.',
     questions: [
@@ -5449,7 +5449,7 @@ export const products = [
       { table: [
         ['Drawing detail', 'What to provide'],
         [['Bends and mount', tubular], 'Tube diameter, overall outline, bend centerlines, mounting clip positions and clearance to the evaporator or drain.'],
-        [['Evaporator coil heaters', '/heating-elements/defrost-heaters/evaporators/'], 'Show the fin pack, clip positions and space around the seal and wiring ends. Identify any separate drain heater.'],
+        [['Evaporator coil heaters', '/heating-elements/defrost-heaters/evaporators/#evaporator-defrost-coil-and-circuit'], 'Show the fin pack, clip positions and space around the seal and wiring ends. Identify any separate drain heater.'],
         [['Refrigeration drain pan heating elements', '/heating-elements/defrost-heaters/drain-pans/'], 'Show the tray, outlet and required heated path. Mark the clips and moisture exposure at the lead seals.'],
         ['Heated span and cold ends', 'Mark where heat is needed and give the lengths of the unheated ends leading to seals or terminals.'],
         ['Seals and leads', 'Lead exit direction and length, connector type, splash or washdown exposure and space to service the wiring.'],
@@ -6905,10 +6905,15 @@ export const products = [
     selection: [
       'Match the Coil Geometry and the Defrost Circuit',
       'Send the original heater and coil drawings or dimensioned photos. Mark the heated span, support points and space available for removal.',
-      { anchor: 'evaporator-defrost-coil-and-circuit', table: [
+      { anchor: 'evaporator-defrost-coil-and-circuit', drawing: {
+        src: '/assets/heatthermo-evaporator-defrost-heater-layout.webp', width: 2304, height: 1776,
+        alt: 'Evaporator heater schematic marking coil clips, leads and the developed lengths of the heated section and cold ends',
+        caption: 'In the illustrated developed-length example, the Ø8 mm tube has a 1,200 mm heated section and two 50 mm cold ends. At 300 W, the average surface loading is about 0.99 W/cm². Match the finished bends and circuit to the equipment drawing.',
+      }, table: [
         ['Selection input', 'What to provide'],
         [['Original part identification', '#defrost-heater-818801-oem-reference'], 'Record the cabinet model, original heater part number and the markings for the individual heater circuit.'],
         ['Fin pack and mounting clips', 'Give the coil width, depth and element route, noting clearance to fins, tubing and nearby wiring.'],
+        [['Heated and unheated lengths', '/guides/heating-element-watt-density/#watt-density-calculator'], 'In the separate geometry example, 50 + 1,200 + 50 gives 1,300 mm developed length. For a round Ø8 mm sheath, the 1,200 mm active length gives about 302 cm² of active area and about 0.99 W/cm² at 300 W. Read the finished bend and clip dimensions from the equipment drawing.'],
         [['Defrost and drain layout', '/heating-elements/defrost-heaters/drain-pans/'], 'Indicate which element heats the evaporator and which heats the drain pan or line, if fitted. Mark the heated spans separately.'],
         [['Electrical rating and limits', '/guides/heating-element-resistance/'], 'Give original voltage, watts per circuit, terminal connections, defrost limit and maximum cycle requirements.'],
         [['Confirm the installed heater contact pattern', '/guides/heating-element-resistance/#cold-and-insulation-resistance'], 'Show where clips hold the tube to the fin pack and where the tube spans open space. Include the defrost termination sensor position and clearance at the transition into the drain area.'],
