@@ -400,6 +400,27 @@ const calibrationBathReference = [
   },
 ];
 
+const pidControllerOutputReference = [
+  'PID Controller Examples by Relay, SSR Drive and Current Output',
+  'These Omron E5CC-U examples share a 48 × 48 mm front panel, a nominal 45 × 45 mm cutout for individual mounting and a 100–240 V AC supply. Check the socket and wiring clearance behind the panel when replacing the controller.',
+  {
+    anchor: 'pid-controller-output-model-comparison',
+    table: [
+      ['Omron order code', 'Main control output', 'What to check on the receiving device'],
+      ['E5CC-RW2AUM-000', 'SPDT relay contact rated 3 A at 250 V AC for a resistive load.', 'Check the load and switching duty. For a contactor coil, confirm coil voltage, inrush and the applicable inductive contact rating.'],
+      ['E5CC-QX2AUM-000', '12 V DC ±20% PNP drive for an SSR, with a maximum output load of 21 mA.', 'Match the SSR input voltage and current draw to the drive output. Size the SSR load side against the heater circuit.'],
+      ['E5CC-CX2AUM-000', 'Selectable 4–20 mA or 0–20 mA DC linear output, with a maximum load of 500 Ω.', 'Confirm the power controller accepts the selected current command and check the total series load.'],
+    ],
+    tableNote: 'A 1,200 W resistive heater at 230 V draws about 5.2 A at its rated conditions. This exceeds the 3 A resistive contact rating above. Select a separate heater-rated switching device and match its input to the controller output.',
+    links: [
+      ['Specify an SSR input and heater load', '/temperature-controls/solid-state-relays/'],
+      ['Specify an SCR power controller and firing mode', '/temperature-controls/scr-power-controllers/#scr-power-controller-load-and-firing'],
+      ['Check PID setup and tuning', '/guides/choose-a-heating-element/#pid-controller-setup'],
+      ['View the Omron E5CC-U ordering and output specifications', 'https://www.ia.omron.com/data_pdf/cat/e5_c_e5_c-t_h177-e1_14_18.pdf?id=3101'],
+    ],
+  },
+];
+
 const rtdTransmitterModelReference = [
   'Pt100 and Pt1000 Transmitter Examples by Wiring and Loop Load',
   'Both WIKA series accept IEC 60751 Pt100 and Pt1000 inputs and provide 4–20 mA output. The H versions mount in a connection head and the R versions mount on a rail. The loop supply ratings below apply to the standard versions.',
@@ -677,6 +698,7 @@ const referenceEntries = [
   ['thermocouple-calibrators', thermocoupleCalibratorReference],
   ['dry-block-calibrators', dryBlockCalibratorReference],
   ['temperature-calibration-baths', calibrationBathReference],
+  ['pid-temperature-controllers', pidControllerOutputReference],
   ['rtd-temperature-transmitters', rtdTransmitterModelReference],
   ['rtd-temperature-transmitters', rtdLoopTestReference],
   ['din-rail-temperature-transmitters', dinRailTransmitterReference],

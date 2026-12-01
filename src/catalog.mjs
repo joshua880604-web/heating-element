@@ -5421,7 +5421,7 @@ export const products = [
         [['Thermocouple or RTD input', '/guides/thermocouple-vs-rtd/'], 'Give the thermocouple type or the RTD nominal resistance, curve and wire count. Confirm the required measuring interval.'],
         [['Output to the heater circuit', '/temperature-controls/solid-state-relays/'], 'Give relay contact, SSR drive or analog signal requirements. Identify the external power device, heater voltage and load so the output interface can be checked.'],
         ['Panel fit and supply', 'Dimension face width × height, cutout width × height and installation depth from the panel face. Include the panel thickness, wiring clearance and supply voltage for the exact controller version.'],
-        ['Order code, output and alarm options', 'Provide the complete order code from the label and match it to the terminal diagram. Identify the main output, each alarm contact and its function, and any separate sensor or independent temperature limit required by the equipment.'],
+        [['Order code, output and alarm options', '#pid-controller-output-model-comparison'], 'Provide the complete order code from the label and match it to the terminal diagram. Identify the main output, each alarm contact and its function, and any separate sensor or independent temperature limit required by the equipment.'],
         [['Controller setup and tuning', '/guides/choose-a-heating-element/#pid-controller-setup'], 'List the input setup, output device and expected heat cycle. Include the required setpoint, overshoot limits and conditions for checking control performance.'],
         [['Verify manual output before tuning', '/guides/choose-a-heating-element/#pid-controller-setup'], 'Observe how the installed heater responds to a small output change during a controlled commissioning test. Record output cycle time, temperature lag and overshoot. Match the cycle setting to the actual relay or power controller.'],
         [['Confirm input scaling before interpreting overshoot', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'], 'For a controller set to 0–200 °C over 4–20 mA, a 12 mA test input represents 100 °C. Verify the displayed value and output action before using process response to adjust tuning.'],
@@ -5541,7 +5541,7 @@ export const products = [
       'Send the heater circuit and controller data. Include normal and peak load conditions and how heat leaves the relay baseplate inside the panel.',
       { table: [
         ['Selection detail', 'What to specify'],
-        [['Control input', '/temperature-controls/pid/'], 'Give the controller drive output type and its voltage and current. Include switching cadence or cycle time if specified.'],
+        [['Control input', '/temperature-controls/pid/#pid-controller-output-model-comparison'], 'Give the controller drive output type and its voltage and current. Include switching cadence or cycle time if specified.'],
         ['Load type and part-numbered output rating', 'For the full relay model, record whether the load output switches AC or DC, its operating voltage and the continuous current per switched channel. For AC specify the required zero-cross or random-turn-on behavior. Confirm the allowable off-state leakage and its test voltage where that affects the circuit.'],
         [['Current rating at the installed temperature', '/guides/solid-state-relay-heater-guide/#ssr-heat-sink'], 'Use the derating curve for the ordered relay and heat sink. Provide the maximum cabinet temperature, heat-sink specification and ventilation. Verify continuous branch current at those conditions and include terminal and wiring clearance.'],
         [['Checks before replacing a relay', '/guides/solid-state-relay-heater-guide/#check-a-heater-ssr'], 'Describe the heater response, the controller command and any checks already performed. Include the original relay model and circuit diagram.'],
@@ -5578,7 +5578,7 @@ export const products = [
       { anchor: 'scr-power-controller-load-and-firing', table: [
         ['Selection detail', 'Include in your inquiry'],
         ['Supply and load', 'Give phase, voltage, rated current, load connection and heater type. Include how the load changes from cold to hot and the switching requirements.'],
-        [['Control input', '/temperature-controls/pid/'], 'Give the process controller model and command signal. Identify monitoring, alarms and interlocks.'],
+        [['Control input', '/temperature-controls/pid/#pid-controller-output-model-comparison'], 'Give the process controller model and command signal. Identify monitoring, alarms and interlocks.'],
         [['Phase-angle or burst firing', '/guides/solid-state-relay-heater-guide/#scr-firing-modes'], 'State the firing mode and the expected power response at the low end of the demand signal. For phase-fired operation, include cold and running current, any required current limit and applicable harmonic or electrical noise requirements.'],
         [['Cabinet and protection', '/temperature-controls/heater-control-panels/'], 'Show mounting, service access, ambient temperature and cooling. Include project protection and documentation requirements.'],
         [['Separate over-temperature limit', '/temperature-controls/temperature-limit-controllers/#temperature-limit-trip-and-reset'], 'If the equipment specification calls for a separate limit function, show its sensor and cutoff circuit on the drawing.'],
@@ -11020,7 +11020,7 @@ export const guides = [
         table: [
           ['Step', 'What to check'],
           [['1. Match the measurement input', '/guides/thermocouple-vs-rtd/'], 'Select the actual thermocouple type or RTD curve and wire count. Verify the temperature units and compare the displayed value with a suitable reference.'],
-          [['2. Check the output and protection', '/temperature-controls/solid-state-relays/'], 'Match the controller output to the switching device. Confirm heating control action, output cycle limits where applicable and the specified independent overtemperature protection.'],
+          [['2. Check the output and protection', '/temperature-controls/pid/#pid-controller-output-model-comparison'], 'Match the controller output to the switching device. Confirm heating control action, output cycle limits where applicable and the specified independent overtemperature protection.'],
           ['3. Tune with the normal load', 'Use the approved tuning or autotune procedure for the controller. Account for normal process load and heat loss. Check whether the tuning cycle can stay within the permitted temperature range.'],
           [['4. Verify the operating cycle', '/temperature-controls/pid/'], 'Record heat-up time, overshoot, settling and steady temperature with the intended load. Compare the results with process limits and save the validated settings.'],
         ],
