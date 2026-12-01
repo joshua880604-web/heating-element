@@ -1642,6 +1642,84 @@ const omegaHighTempConnectorEnvelopeReference = [
   },
 ];
 
+const daltonWattFlexBoreReference = [
+  'Dalton Watt-Flex 1/2 in Bore and Sheath Reference',
+  [
+    'The ',
+    ['Dalton Watt-Flex cartridge heater specification', 'https://daltonelectric.com/cartridge-heaters'],
+    ' lists the nominal sheath diameter and tolerance. Dalton gives a general bore-sizing guideline of approximately 0.007 in above the nominal heater size.',
+  ],
+  {
+    anchor: 'dalton-watt-flex-bore-reference',
+    table: [
+      ['Dimension', 'Published value or derived result'],
+      ['Nominal heater size', '1/2 in (0.500 in)'],
+      ['Listed sheath diameter', '0.495 in ±0.002 in'],
+      ['Bore using the catalog guideline', '0.500 + 0.007 = 0.507 in'],
+      ['Diametral clearance in an exact 0.507 in bore', '0.012 in nominal. The heater tolerance alone gives 0.010–0.014 in.'],
+    ],
+    tableNote: 'This calculation applies to the illustrated Watt-Flex size before heating. Add the actual bore tolerance and check straightness, entry condition, thermal duty and extraction space according to the selected heater specification.',
+  },
+];
+
+const wikaTubeSkinSheathBendReference = [
+  'WIKA TC59-V Tube Skin Thermocouple Sheath Bending Radius',
+  [
+    'Page 7 of the ',
+    ['WIKA TC59-V data sheet TE 65.59', 'https://www.wika.com/media/Data-sheets/Temperature/Tubeskin-thermocouples/ds_te6559_en_co.pdf'],
+    ' lists four sheath diameters and gives a bending radius of five times the sheath diameter for the mineral-insulated metal-sheathed cable.',
+  ],
+  {
+    anchor: 'wika-tc59v-sheath-bend-reference',
+    table: [
+      ['Listed sheath outside diameter', 'Bending radius calculated as five diameters'],
+      ['6.0 mm', '30.0 mm'],
+      ['6.4 mm', '32.0 mm'],
+      ['7.9 mm', '39.5 mm'],
+      ['9.5 mm', '47.5 mm'],
+    ],
+    tableNote: 'Apply the radius guidance to the specified sheath. Verify space for the full cable and its transition, the pad position, thermal movement and the approved routing and attachment for the equipment.',
+  },
+];
+
+const wikaRtdM12PinReference = [
+  'WIKA TR21-A M12 Connector Assignments by Output',
+  [
+    'Page 5 of the ',
+    ['WIKA TR21-A data sheet TE 60.26', 'https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6026_en_co.pdf'],
+    ' shows the same four-pin M12 × 1 interface with different electrical assignments.',
+  ],
+  {
+    anchor: 'wika-tr21a-m12-pin-reference',
+    table: [
+      ['WIKA version', 'Pins 1 and 2', 'Pins 3 and 4'],
+      ['Direct four-wire Pt100', '1 and 2 connect to the same element end', '3 and 4 connect to the other element end'],
+      ['4–20 mA transmitter (TR21-A-xTT or TR21-A-xTB)', '1 is L+ (10–30 V per data sheet). 2 is unconnected.', '3 is L− (0 V). 4 is unconnected.'],
+    ],
+    tableNote: 'Check the exact output version, equipment wiring and specified connector viewing side. For a replacement, verify the receiving input type and the pin assignments on both mating halves.',
+  },
+];
+
+const skuttKm1027ElementPartsReference = [
+  'Skutt KM-1027 Single-Phase Replacement Elements by Position',
+  [
+    'The ',
+    ['Skutt KM-1027 specification', 'https://skutt.com/products-page/ceramic-kilns/km-1027/'],
+    ' lists 240 V and 208 V single-phase configurations. Select the corresponding voltage, phase and kiln model in the ',
+    ['Skutt Parts Finder', 'https://skutt.com/ceramic-kilns/parts-finder/'],
+    ' to view its element positions and part numbers.',
+  ],
+  {
+    anchor: 'skutt-km1027-element-parts-reference',
+    table: [
+      ['Supply configuration', 'Top or bottom element (2 per kiln)', 'Center element (4 per kiln)'],
+      ['240 V, single-phase', '0171-000', '0172-000'],
+      ['208 V, single-phase', '1372-000', '1375-000'],
+    ],
+    tableNote: 'This example uses the two listed single-phase KM-1027 configurations. Match the kiln nameplate and serial number, supply and the exact coil position. Check the corresponding current parts list before replacing an element.',
+  },
+];
+
 const referenceEntries = [
   ...thermocoupleReferences,
   ['thermocouples', thermocoupleFamilyReference],
@@ -1707,6 +1785,10 @@ const referenceEntries = [
   ['titanium-immersion-heaters', processTechnologyTitaniumMountReference],
   ['fine-wire-thermocouples', omegaFineWireDiameterReference],
   ['high-temperature-thermocouple-connectors', omegaHighTempConnectorEnvelopeReference],
+  ['split-sheath-cartridge-heaters', daltonWattFlexBoreReference],
+  ['tube-skin-thermocouples', wikaTubeSkinSheathBendReference],
+  ['rtd-connectors', wikaRtdM12PinReference],
+  ['kiln-heating-elements', skuttKm1027ElementPartsReference],
   ['quartz-infrared-heating-elements', ceramicxQuartzEnvelopeReference],
   ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
   ['ceramic-infrared-heating-elements', ceramicxTroughReference],

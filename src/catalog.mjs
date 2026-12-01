@@ -1074,7 +1074,7 @@ export const products = [
         [['Sample approval and repeat orders', '#production-and-ordering'], 'Give the sample and batch quantities and the drawing revision for each. State how fit, lead routing and heat-up will be checked on the sample, and identify any dimensions or acceptance records required with repeat orders.'],
         ['Sheath material', 'Identify the required alloy if specified. Include the tool material and exposure to moisture or chemicals around the heater body and lead end.'],
         [['High watt density in a compact bore', cartridge + 'high-density/#high-density-cartridge-heater-loading'], 'Include active surface area and bore tolerance so the power and heat transfer can be reviewed together.'],
-        [['Split-sheath cartridge', cartridge + 'split-sheath/'], 'Send the finished bore tolerance and cold insertion envelope along with the tool temperature and removal access.'],
+        [['Split-sheath cartridge', cartridge + 'split-sheath/#split-sheath-cartridge-cold-bore-fit'], 'Send the finished bore tolerance and cold insertion envelope along with the tool temperature and removal access.'],
         [['3D printer hotend cartridge', cartridge + '3d-printer/#hotend-heater-cartridge-resistance-check'], 'Include the heater block drawing, per-cartridge electrical rating and hotend harness connection.'],
         [['Right-angle lead exit', cartridge + 'right-angle/#right-angle-cartridge-elbow-clearance'], 'Mark the bore entry, cold-end length and exit direction. Show the space for the elbow, wires and service access.'],
         [['Ceramic cartridge construction', cartridge + 'ceramic/'], 'Give the body material, installed interface, heating zone and lead protection.'],
@@ -1312,18 +1312,24 @@ export const products = [
     selection: [
       'Match the Split Sheath to the Tool Bore',
       'Use the finished bore dimensions and the intended temperature cycle to review cold insertion and hot contact. Show any shoulder or obstruction along the insertion path.',
-      { table: [
+      { anchor: 'split-sheath-cartridge-cold-bore-fit', drawing: {
+        src: '/assets/heatthermo-split-sheath-cartridge-cold-bore-fit.webp', width: 2304, height: 1776,
+        alt: 'Dalton one-half-inch split-sheath cartridge example with 0.495 inch sheath and 0.507 inch bore giving 0.012 inch diametral clearance before heating',
+        caption: 'For the 1/2 in Watt-Flex example, Dalton lists a 0.495 in sheath and a general bore guideline 0.007 in above the 0.500 in size designation. The resulting 0.507 in example bore gives 0.012 in nominal diametral clearance before heating. Include the actual heater and finished bore tolerances when checking cold insertion.',
+      }, table: [
         ['Drawing or operating input', 'What to provide'],
         [['Split-sheath fit and gauging', '/glossary/#cartridge-heater-bore-clearance'], 'Give the minimum and maximum finished bore diameters, usable depth and tool material. For the split body, state how diameter is checked, including the measuring directions and whether it is free or held in a fixture at a specified force.'],
         [['Heated span and electrical acceptance', '/guides/heating-element-watt-density/'], 'Mark active and cold lengths on the installation drawing. Record rated voltage, wattage and allowed power variation for the same design. Give the acceptable cold resistance and measurement temperature if included in the acceptance plan.'],
         ['Lead exit and removal', 'Show clearance for lead routing and service access from the insertion side of the tool.'],
         [['Review extraction after temperature cycling', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Show the finished bore, entry condition and available straight pulling space. For replacements, include bore deposits or deformation and note any specified extraction method for the original heater.'],
+        [['Calculate cold clearance from the listed sheath diameter', '#dalton-watt-flex-bore-reference'], 'Start with the manufacturer’s bore-sizing rule for the specific heater design. Subtract the listed sheath diameter from the finished bore diameter. Use the maximum sheath and minimum bore to check the tightest fit.'],
       ] },
     ],
     use: 'Typical inquiries include heated molds, dies, sealing jaws and other tooling with an accessible heater bore.',
     questions: [
       ['What is the difference between a split-sheath and a solid-sheath cartridge heater?', 'A split sheath has a longitudinal division that allows its sections to move as the heater warms. A solid sheath has a continuous cylindrical surface. Both require a bore fit and power rating reviewed for the operating conditions.'],
       ['Can I replace a standard cartridge heater with a split-sheath heater?', 'Send the original part dimensions, measured bore and operating conditions for review. Confirm the heated span, electrical rating, lead exit and available removal space.'],
+      ['How do I check the cold clearance on a nominal 1/2 in split-sheath cartridge?', 'Confirm the exact manufacturer and size designation. Use the listed cold sheath diameter and the actual finished bore for the clearance calculation. The allowance and dimensions depend on the cartridge design.'],
     ],
     related: ['cartridge-heaters', 'high-density-cartridge-heaters', 'cartridge-heaters-with-thermocouple'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
@@ -2350,7 +2356,7 @@ export const products = [
         [['Under-fastener washer sensor', thermo + 'surface-mount/bolt-on/washer/'], 'Measure clearance hole, outer diameter, permitted thickness, equipment contact face and space for a side-exit lead.'],
         [['Self-adhesive contact pad', thermo + 'surface-mount/self-adhesive/'], 'Give the surface finish and curvature, the maximum pad temperature and the available bond area.'],
         [['Pipe clamp', thermo + 'surface-mount/pipe-clamp/#pipe-clamp-thermocouple-actual-diameter'], 'Give the measured pipe outside diameter, access around the pipe, surface temperature and clearance for the lead.'],
-        [['Tube skin contact shoe', thermo + 'surface-mount/tube-skin/'], 'Show the actual tube diameter, shoe attachment, point of measurement and exposure to radiant heat.'],
+        [['Tube skin contact shoe', thermo + 'surface-mount/tube-skin/#tube-skin-thermocouple-sheath-bend-radius'], 'Show the actual tube diameter, shoe attachment, point of measurement and exposure to radiant heat.'],
         [['Roller surface probe', thermo + 'surface-mount/roller/'], 'Give the shape and speed of the moving surface, contact direction and clearance for the roller head.'],
         [['Handheld surface probe', thermo + 'handheld-probes/'], 'For temporary contact readings, give the face shape and approach angle, handle clearance and the desired contact location. State surface temperature and the time available for a reading.'],
         ['Retention and environment', 'Show the fastener or clamp and any vibration, nearby heat source or airflow that can affect contact and the measured temperature.'],
@@ -2994,7 +3000,7 @@ export const products = [
         [['Thin-film element', rtd + 'thin-film-elements/#thin-film-rtd-element-and-reflow-footprint'], 'Give the chip dimensions, curve, tolerance and terminal layout for the assembly.', 'Specify the Pt1000 element curve and dimensions separately from the complete probe wiring.'],
         [['Two-wire lead error', '/guides/pt100-vs-pt1000/#lead-resistance-and-accuracy'], 'The same lead resistance causes a larger temperature error than with Pt1000.', 'The same lead resistance causes a smaller temperature error than with Pt100.'],
         [['Check the probe resistance', '/guides/pt100-wiring-diagram/#check-rtd-sensor'], 'Compare a reading at a known temperature with the Pt100 curve and the expected lead resistance.', 'Repeat the comparison using the configured Pt1000 curve.'],
-        [['RTD connector and pinout', rtd + 'connectors/'], 'Show how the Pt100 leads map to the mating contacts and instrument input.', 'Include the Pt1000 lead configuration, mating connector and shielding requirements.'],
+        [['RTD connector and pinout', rtd + 'connectors/#rtd-m12-output-and-pinout'], 'Show how the Pt100 leads map to the mating contacts and instrument input.', 'Include the Pt1000 lead configuration, mating connector and shielding requirements.'],
         [['Threaded process mounting', rtd + 'threaded-probes/#threaded-rtd-installed-projection'], 'Specify port threads, sealing face and insertion depth.', 'Specify the same mounting dimensions and confirm the Pt1000 instrument input.'],
         [['Flanged process mounting', rtd + 'flanged-probes/#flanged-rtd-nozzle-and-immersion'], 'Specify the mating flange, bolt pattern, sealing face and probe depth.', 'Confirm the mounting drawing and Pt1000 wiring for the receiving input.'],
         [['Surface mounting', rtd + 'surface-mount/'], 'Show the sensing location, contact footprint, fastening and lead exit.', 'Specify the same contact geometry and confirm the Pt1000 input and wiring.'],
@@ -3033,12 +3039,17 @@ export const products = [
     selection: [
       'Match the Mating Interface and RTD Pinout',
       'Provide drawings of both halves with the viewing side identified. Mark each lead function and any shield or shell connection.',
-      { table: [
+      { anchor: 'rtd-m12-output-and-pinout', drawing: {
+        src: '/assets/heatthermo-rtd-m12-output-and-pinout.webp', width: 2304, height: 1776,
+        alt: 'WIKA TR21-A M12 pin assignments comparing a four-wire Pt100 with a 4–20 mA transmitter on the same four-contact interface',
+        caption: 'WIKA’s TR21-A uses a four-pin M12 × 1 connector with either a direct Pt100 or a 4–20 mA output. On the illustrated direct four-wire Pt100, pins 1 and 2 share one element end and pins 3 and 4 share the other. The 4–20 mA version uses pins 1 and 3 for the loop, with pins 2 and 4 unconnected. Identify the output version before selecting the mating harness.',
+      }, table: [
         ['Selection detail', 'Include in your inquiry'],
         ['Mechanical fit', 'Give shell dimensions, coupling and keying, mounting or cable exit details, and the part reference of the mating connector.'],
         [['Pinout and circuit', '/guides/pt100-wiring-diagram/'], 'Show each contact assignment, the RTD wiring configuration and connections at the instrument. Include any requirements for shielding or contact resistance.'],
         ['Environment and routing', 'State the temperature, moisture or vibration exposure, cable size, available installation clearance and any specified test or sealing requirements.'],
         [['Label element ends separately from pin numbers', '/guides/pt100-wiring-diagram/#connect-rtd-to-plc'], 'Provide the pinout viewed from the specified mating side. Identify which wires share an element end in a three- or four-wire circuit and verify the mapping at the instrument terminals.'],
+        [['Select the pin assignment by sensor output', '#wika-tr21a-m12-pin-reference'], 'Record the signal expected by the receiving input and the pin assignment for the exact probe. Verify contact numbering from the stated viewing side and check each connection through the mating harness.'],
       ] },
     ],
     use: 'Typical inquiries include detachable connections for industrial RTD probes, replaceable harnesses and panel interfaces.',
@@ -5406,7 +5417,7 @@ export const products = [
         [['Heat gun elements', '/heating-elements/open-coil-heaters/heat-gun/'], 'Send the ceramic core, air passage and sleeve dimensions along with the original resistance circuits.'],
         [['Electric clothes dryer heating elements', '/heating-elements/open-coil-heaters/clothes-dryers/'], 'Send the heater channel, coil circuits, installed supports and original thermal protection interfaces.'],
         [['Heat treatment furnace coils', '/heating-elements/open-coil-heaters/heat-treatment-furnaces/'], 'Give the zone drawing, atmosphere, operating cycle, alloy and support dimensions.'],
-        [['Electric kiln heating elements', '/heating-elements/open-coil-heaters/kilns/'], 'Show the refractory groove and the terminal tails by kiln zone. State the firing cycle, circuit voltage and original cold resistance where available.'],
+        [['Electric kiln heating elements', '/heating-elements/open-coil-heaters/kilns/#kiln-heating-element-coil-fit'], 'Show the refractory groove and the terminal tails by kiln zone. State the firing cycle, circuit voltage and original cold resistance where available.'],
         ['Coil geometry', 'Outside diameter, turn count, installed span and pitch between supports. Show the cold end or terminal transition.'],
         ['Support and terminal layout', 'Insulator locations, thermal expansion clearance, terminal current and guarding around exposed conductors.'],
         [['Ceramic insulators for heating elements', '/heating-elements/open-coil-heaters/ceramic-insulators/'], 'For a separate support, give the groove or bore profile, mounting pattern, ceramic grade and movement and clearances at temperature.'],
@@ -8242,13 +8253,18 @@ export const products = [
     selection: [
       'Specify Contact and Routing at the Tube Wall',
       'Mark the sensor position on a drawing of the tube, including its orientation relative to radiant heat. The shoe fit and local heat exchange affect how closely the reading follows the metal at that point.',
-      { table: [
+      { anchor: 'tube-skin-thermocouple-sheath-bend-radius', drawing: {
+        src: '/assets/heatthermo-tube-skin-thermocouple-sheath-bend-radius.webp', width: 2304, height: 1776,
+        alt: 'Tube skin thermocouple sheath route comparison showing 30.0 and 39.5 millimetre bend radii for 6.0 and 7.9 millimetre WIKA TC59-V sheaths',
+        caption: 'WIKA specifies a bending radius of five sheath diameters for the TC59-V. The 6.0 mm sheath gives 30.0 mm and the 7.9 mm sheath gives 39.5 mm. An illustrative route with a 35 mm bend radius is tighter than the published radius for the 7.9 mm option. Check the full sheath envelope and room for thermal movement.',
+      }, table: [
         ['Installation input', 'What to specify'],
         ['Shoe and tube fit', 'Give the measured tube outside diameter, material, surface condition and the required contact position.'],
         ['Attachment', 'Supply the equipment’s approved attachment details, shoe footprint, nearby obstructions and access for installation.'],
         ['Local heat exchange', 'Describe adjacent radiant sources, airflow, insulation or shields and the normal and peak temperatures at the measurement point.'],
         ['Sheath route', 'Mark the bend profile, supports and expected movement as the tube heats and cools. Give the temperature at the lead transition or head.'],
         [['Show the contact shoe in the installed orientation', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'], 'Give tube diameter, shoe contour and the location of insulation or shielding around the junction. Show how the sheath is routed and supported where the tube moves during thermal cycling.'],
+        [['Check the radius at the tightest part of the sheath route', '#wika-tc59v-sheath-bend-reference'], 'Mark the minimum bend radius, sheath diameter, attachment location and nearest support on the installed drawing. Check how the route changes as the equipment heats and cools. Use the probe maker’s bending guidance for the selected construction.'],
       ] },
     ],
     use: 'Applications include wall temperature monitoring on process piping and fired heater tubes where the equipment drawing specifies an external metal measurement.',
@@ -9365,12 +9381,17 @@ export const products = [
     selection: [
       'Match a Kiln Coil to the Groove and Circuit',
       'Measure the original installation by zone and show the path from the refractory groove to the cold-side terminals. Include the original element markings when available.',
-      { anchor: 'kiln-heating-element-coil-fit', table: [
+      { anchor: 'kiln-heating-element-coil-fit', drawing: {
+        src: '/assets/heatthermo-kiln-heating-elements-by-position-and-voltage.webp', width: 2304, height: 1776,
+        alt: 'Skutt KM-1027 single-phase element map showing different part numbers by kiln voltage and by top, bottom or center position',
+        caption: 'The Skutt KM-1027 Parts Finder lists two end elements and four center elements for each illustrated single-phase configuration. The 240 V model lists 0171-000 for top or bottom and 0172-000 for center. The 208 V model lists 1372-000 and 1375-000 respectively. Match the kiln nameplate and coil position to the parts list.',
+      }, table: [
         ['Design check', 'What to provide'],
         ['Refractory groove and supports', 'Give groove width, depth and route, along with coil outside diameter and installed length. Show changes in direction and clips that locate the coil.'],
         ['Pitch and terminal tails', 'Mark the coil pitch needed along the supported span. Give the straight tail lengths and lead-through positions from where the active winding ends.'],
         [['Circuit and resistance example', '/guides/heating-element-resistance/#cold-and-insulation-resistance'], 'A 230 V, 2,000 W circuit has a nominal resistance of about 26.45 Ω at rated load. Compare the disconnected cold coil with its specified cold resistance and reference temperature.'],
         [['Zone and firing cycle', '/guides/choose-a-heating-element/#furnace-heater-materials'], 'Give voltage and watts for each element or branch, firing temperatures, soak and atmosphere. State which zones run together and mark the sensor locations.'],
+        [['Identify the coil position and match the kiln supply', '#skutt-km1027-element-parts-reference'], 'Use the equipment model and serial number, voltage and phase to select the parts list. Record whether the coil is at the top, bottom or a center position, and confirm the listed replacement part and reference resistance.'],
       ] },
     ],
     use: 'Typical inquiries include electric ceramic or pottery kilns and made-to-drawing coils for equipment with identified heating zones.',
