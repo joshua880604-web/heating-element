@@ -523,6 +523,84 @@ const heatTraceDeratingReference = [
   },
 ];
 
+const raychemBtvColdStartReference = [
+  'Raychem 5BTV Circuit Length at Different Startup Temperatures',
+  [
+    'Page 3 of the ',
+    ['Raychem BTV data sheet H51086', 'https://cdn.chemelex.com/Product%20Documents/Data%20Sheets/RAYCHEM-DS-H51086-BTV-EN.pdf'],
+    ' lists these maximum lengths for 5BTV-CR/CT at 120 V on a 20 A breaker.',
+  ],
+  {
+    anchor: 'self-regulating-cable-raychem-btv-reference',
+    table: [
+      ['Ambient at startup', 'Listed maximum heating cable length'],
+      ['50 °F (10 °C)', '270 ft'],
+      ['0 °F (−18 °C)', '190 ft'],
+      ['−20 °F (−29 °C)', '165 ft'],
+      ['−40 °F (−40 °C)', '145 ft'],
+    ],
+    tableNote: 'The Celsius values are the rounded equivalents in the catalog. Check the actual cable, voltage, protection and installation limits. Compare heat output against the heat loss at the maintenance temperature as a separate check.',
+    links: [['Compare controller ambient and current ratings', '/temperature-controls/heat-trace-controllers/#heat-trace-controller-current-derating']],
+  },
+];
+
+const pipeClampDiameterReference = [
+  'Steel Pipe Outside Diameters and Two Type K Clamp Examples',
+  [
+    'The ',
+    ['Wheatland standard pipe brochure', 'https://www.wheatland.com/wp-content/uploads/2017/12/Standard-Pipe-Brochure-2.pdf'],
+    ' lists the same outside diameter in Schedule 40 and Schedule 80 for the two nominal sizes below.',
+  ],
+  {
+    anchor: 'pipe-clamp-thermocouple-pipe-and-probe-reference',
+    table: [
+      ['Pipe or clamp', 'Catalog outside diameter or fit range'],
+      ['ASTM A53 steel pipe, NPS 1', '33.4 mm (1.315 in)'],
+      ['ASTM A53 steel pipe, NPS 1¼', '42.2 mm (1.660 in)'],
+      [['Fluke 80PK-8 clamp', 'https://www.fluke.com/en-us/product/accessories/probes/fluke-80pk-8'], '6.4–34.9 mm pipe diameter'],
+      [['Fluke 80PK-10 clamp', 'https://www.fluke.com/en-us/product/accessories/probes/fluke-80pk-10'], '32–64 mm pipe diameter'],
+    ],
+    tableNote: 'These are nominal pipe dimensions and published diameter ranges for two reference probes. Measure the actual pipe and confirm contact, usable temperature range, lead clearance and meter input.',
+  },
+];
+
+const dualThermocoupleWikaReference = [
+  'WIKA TC10-B Dual Sensor and Transmitter Connections',
+  [
+    'Page 9 of the ',
+    ['WIKA TC10-B data sheet TE 65.02', 'https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6502_en_co.pdf'],
+    ' describes the sensor connections for a single-input transmitter and for the T38 in redundancy mode.',
+  ],
+  {
+    anchor: 'dual-thermocouple-wika-tc10b-reference',
+    table: [
+      ['TC10-B transmitter arrangement', 'Sensor pairs used', 'What the receiving system gets'],
+      ['Single-input transmitter as described in the data sheet', 'Sensor 1 connected. Sensor 2 leads are insulated and left unconnected in the head.', 'One transmitter output from sensor 1.'],
+      ['T38 configured for redundancy', 'Both sensors connected to the same T38.', 'One 4–20 mA loop. The configured redundancy determines the response to a sensor fault.'],
+    ],
+    tableNote: 'Identify both pairs and their polarity by the selected assembly drawing. Specify separate receiver inputs if both readings must be available independently, and confirm the required electrical isolation and failure response.',
+    links: [['View the WIKA T38 input and output specifications', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-transmitters/ds_te3801_en_co.pdf']],
+  },
+];
+
+const stegoPtcInrushReference = [
+  'STEGO HG 140 PTC Heater Capacity and Inrush Examples',
+  [
+    'The ',
+    ['STEGO HG 140 catalog', 'https://www.stego-group.com/en-us/products/hg-140'],
+    ' lists these heating capacities and inrush currents. Its operating-voltage range is 120–240 V AC/DC.',
+  ],
+  {
+    anchor: 'ptc-stego-hg140-catalog-inrush',
+    table: [
+      ['STEGO part', 'Listed heating capacity', 'Listed inrush current'],
+      ['14007.0-00', '100 W', '4.5 A'],
+      ['14008.0-00', '150 W', '9 A'],
+    ],
+    tableNote: 'STEGO notes about 10% lower heating capacity below 140 V AC/DC. The catalog figures are for the listed heater assemblies. Check the intended supply, lowest startup temperature and peak duration when assessing the branch and switching equipment.',
+  },
+];
+
 const handheldThermocoupleReaderReference = [
   'Single- and Dual-Channel Handheld Type K Thermometer Examples',
   'Testo lists a Type K instrument range of −50 to +1,000 °C for both readers. Check the probe’s temperature limits, contact geometry and connector separately before choosing the complete measurement setup.',
@@ -1011,6 +1089,10 @@ const referenceEntries = [
   ['thin-film-rtd-elements', thinFilmRtd0805Reference],
   ['scr-power-controllers', scrPhaseConfigurationReference],
   ['heat-trace-controllers', heatTraceDeratingReference],
+  ['self-regulating-heating-cables', raychemBtvColdStartReference],
+  ['pipe-clamp-thermocouples', pipeClampDiameterReference],
+  ['dual-element-thermocouples', dualThermocoupleWikaReference],
+  ['ptc-ceramic-heaters', stegoPtcInrushReference],
   ['handheld-thermocouple-readers', handheldThermocoupleReaderReference],
   ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],

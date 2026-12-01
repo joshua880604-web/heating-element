@@ -151,7 +151,7 @@ export const products = [
         [['Melt bolt thermocouple', thermo + 'melt-bolt/'], 'A bolt-mounted probe measures temperature in a polymer melt channel.', 'Existing port drawing, tip projection, process conditions and controller input.'],
         [['Explosion-proof thermocouple inquiry', thermo + 'explosion-proof/'], 'The complete assembly is reviewed against the hazardous-area specification.', 'Required approval and marking, process mount, junction and cable entry.'],
         [['Connection-head thermocouple', thermo + 'connection-head/'], 'A head provides a terminal point for field wiring above the mount.', 'Head clearance, cable entry, thermocouple type and lead termination.'],
-        [['Dual element thermocouple', thermo + 'dual-element/'], 'Two sensing elements are housed in a single probe assembly.', 'Junction positions, the input for each circuit, grounding and separate lead identification.'],
+        [['Dual element thermocouple', thermo + 'dual-element/#dual-thermocouple-pairs-and-outputs'], 'Two sensing elements are housed in a single probe assembly.', 'Junction positions, the input for each circuit, grounding and separate lead identification.'],
       ], diagram: [
         'Threaded probe drawing example. Measure insertion length from the installed seating face of the fitting to the probe tip. Mark the sensing junction separately if its position is specified.',
         ['Head   Fitting           Probe tip', '[ ]────[###]│────────────────────●', '           │<─ Insertion length ─>│'],
@@ -2311,7 +2311,7 @@ export const products = [
         [['Ring lug or sensing bolt', thermo + 'surface-mount/bolt-on/'], 'Dimension the fastener or pad footprint and the contact side. Show the available height and lead exit.'],
         [['Under-fastener washer sensor', thermo + 'surface-mount/bolt-on/washer/'], 'Measure clearance hole, outer diameter, permitted thickness, equipment contact face and space for a side-exit lead.'],
         [['Self-adhesive contact pad', thermo + 'surface-mount/self-adhesive/'], 'Give the surface finish and curvature, the maximum pad temperature and the available bond area.'],
-        [['Pipe clamp', thermo + 'surface-mount/pipe-clamp/'], 'Give the measured pipe outside diameter, access around the pipe, surface temperature and clearance for the lead.'],
+        [['Pipe clamp', thermo + 'surface-mount/pipe-clamp/#pipe-clamp-thermocouple-actual-diameter'], 'Give the measured pipe outside diameter, access around the pipe, surface temperature and clearance for the lead.'],
         [['Tube skin contact shoe', thermo + 'surface-mount/tube-skin/'], 'Show the actual tube diameter, shoe attachment, point of measurement and exposure to radiant heat.'],
         [['Roller surface probe', thermo + 'surface-mount/roller/'], 'Give the shape and speed of the moving surface, contact direction and clearance for the roller head.'],
         [['Handheld surface probe', thermo + 'handheld-probes/'], 'For temporary contact readings, give the face shape and approach angle, handle clearance and the desired contact location. State surface temperature and the time available for a reading.'],
@@ -2430,9 +2430,14 @@ export const products = [
     selection: [
       'Size the Clamp to the Pipe and Sensing Point',
       'Show the pipe cross-section and desired contact point. Identify the clamp hardware clearance and the route for the cable.',
-      { table: [
+      { anchor: 'pipe-clamp-thermocouple-actual-diameter', drawing: {
+        src: '/assets/heatthermo-pipe-clamp-thermocouple-actual-diameter.webp', width: 2304, height: 1776,
+        alt: 'Nominal pipe size and measured outside diameter comparison showing 33.4 and 42.2 millimetre steel pipe against Fluke 80PK-8 and 80PK-10 clamp size ranges',
+        caption: 'Wheatland lists 33.4 mm outside diameter for NPS 1 and 42.2 mm for NPS 1¼ steel pipe in both Schedule 40 and Schedule 80. The 42.2 mm pipe exceeds the Fluke 80PK-8 published maximum of 34.9 mm and falls within the 32–64 mm size range of the 80PK-10. Check the actual surface and clearance at the sensing point.',
+      }, table: [
         ['Selection detail', 'Include in your inquiry'],
         ['Pipe and clearance', 'Give the measured outside diameter at the clamp location and identify nearby fittings, insulation and access limits.'],
+        [['Check the nominal pipe size against actual outside diameter', '#pipe-clamp-thermocouple-pipe-and-probe-reference'], 'Use measured outside diameter where the clamp closes. A nominal pipe size identifies a pipe series. Compare the actual outside diameter, including the installed surface finish or coating, with the probe’s approved fit range.'],
         ['Contact and thermal conditions', 'Identify the wall material, finish, coating, surface temperature range and expected airflow. If the aim is to estimate fluid temperature, give the operating conditions for checking the difference.'],
         [['Sensor and termination', '/guides/thermocouple-wire-color-code/'], 'Give the instrument input, required thermocouple type and polarity convention, lead length, insulation and termination.'],
         [['Locate contact relative to insulation and pipe fittings', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'], 'Measure pipe outside diameter at the contact point, including any coating. Mark adjacent fittings, insulation and the lead exit so the installation can be repeated with consistent surface contact.'],
@@ -2442,6 +2447,7 @@ export const products = [
     questions: [
       ['Does a pipe clamp thermocouple measure the liquid temperature?', 'It measures temperature where the sensor contacts the outside wall. The wall, insulation, airflow and process conditions affect how closely that reading follows the fluid temperature.'],
       ['How do I size a pipe clamp thermocouple?', 'Measure the actual outside diameter at the intended sensing point and show the space around the pipe. Include the surface temperature and specify how the lead must exit.'],
+      ['Does an NPS 1 pipe need a clamp for a 25.4 mm outside diameter?', 'NPS 1 steel pipe in the cited schedules has a nominal outside diameter of 33.4 mm. Measure the actual pipe and check the selected clamp’s diameter range and operating conditions.'],
     ],
     related: ['surface-mount-thermocouple', 'bolt-on-thermocouples', 'surface-mount-rtd-probes', 'type-k'],
     guides: ['thermocouple-types', 'thermocouple-wire-color-code'],
@@ -2591,11 +2597,16 @@ export const products = [
     selection: [
       'Specify Both Circuits in a Duplex Thermocouple',
       'Use one probe drawing to locate the sensing elements and show how each pair terminates. Include the instrument data for both inputs.',
-      { table: [
+      { anchor: 'dual-thermocouple-pairs-and-outputs', drawing: {
+        src: '/assets/heatthermo-dual-thermocouple-pairs-and-outputs.webp', width: 2304, height: 1776,
+        alt: 'Dual thermocouple signal diagram showing separate input channels, a single-input transmitter with one unused sensor pair and a WIKA T38 redundancy mode with one current loop',
+        caption: 'A duplex thermocouple has two labeled sensing pairs. With separate receiver inputs, both readings can be recorded separately. WIKA’s TC10-B data sheet describes a single-input transmitter using sensor 1 and a T38 redundancy configuration using both sensors on one 4–20 mA output loop.',
+      }, table: [
         ['Drawing detail', 'What to specify'],
         [['Sheath and mount', '/thermocouples/mineral-insulated/'], 'Sheath material, diameter, available depth, seating reference and fittings.'],
         [['Junctions and isolation', '/guides/grounded-vs-ungrounded-thermocouples/'], 'Junction locations relative to the tip, response target and electrical isolation requirements between the elements and sheath.'],
         ['Measurement inputs', 'Model and thermocouple input for controller and monitor, normal and peak temperatures, and process exposure.'],
+        [['Trace both sensors through the receiving equipment', '#dual-thermocouple-wika-tc10b-reference'], 'Decide whether the process needs two independent readings or one current loop with sensor redundancy. Identify which pair reaches each input, the number of output loops, and the required sensor-fault behavior. Specify circuit isolation separately.'],
         [['Lead pairs', '/guides/thermocouple-wire-color-code/'], 'Lead length, insulation, polarity and connector format for each input. Mark each pair on the wiring diagram.'],
         [['Trace each measuring pair to its own input', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Label the two pairs and state whether the intended junctions or input circuits need electrical isolation. Include the wiring diagram and how each channel and its polarity will be identified after installation.'],
       ] },
@@ -2604,6 +2615,7 @@ export const products = [
     questions: [
       ['What is a dual element thermocouple?', 'It is a single probe with two thermocouple sensing elements and two identified lead pairs. The junctions, sheath and wiring must be specified for the installed assembly.'],
       ['Can both circuits use separate instruments?', 'Specify the instrument model and sensor input for each circuit. Include the grounding arrangement, electrical isolation requirements and wiring diagram so the circuit layout can be reviewed.'],
+      ['Does a duplex thermocouple with a transmitter give two 4–20 mA outputs?', 'Output count depends on the transmitter arrangement. In WIKA’s T38 redundancy example both sensor pairs connect to one transmitter with one current loop. Specify two separate inputs and output channels if the equipment needs two independently available measurements.'],
       ['Will both channels read the same temperature?', 'Junction position, heat flow, sensor tolerance and instrument error affect the measurements. Mark the intended locations and give the acceptable difference if the process specifies one.'],
     ],
     related: ['multipoint-thermocouples', 'mineral-insulated', 'connection-head-thermocouples', 'threaded-thermocouple', 'type-k'],
@@ -5184,11 +5196,16 @@ export const products = [
     comparison: [
       'Check PTC Cold-Start Current and Operating Power',
       'This example uses a constant 24 V DC supply and two assumed resistance values for one PTC element. At each point, current is voltage divided by resistance and electrical power is voltage squared divided by resistance. The installed load determines where the element stabilizes.',
-      { anchor: 'ptc-heater-cold-start-and-power', table: [
+      { anchor: 'ptc-heater-cold-start-and-power', drawing: {
+        src: '/assets/heatthermo-ptc-heater-catalog-inrush.webp', width: 2304, height: 1776,
+        alt: 'PTC heater inrush comparison showing STEGO HG 140 catalog variants and a 13.5 ampere concurrent-start estimate for three 100 watt heaters',
+        caption: 'STEGO lists 4.5 A inrush for its HG 140 100 W variant and 9 A for its 150 W variant. For three of the 100 W units on one branch, adding the catalog peaks gives 13.5 A if they coincide. Use the installation’s supply, ambient temperature, startup duration and equipment ratings to complete the check.',
+      }, table: [
         ['Operating condition', 'Electrical load or design check'],
         ['Cold element at 12 Ω', 'At the assumed starting resistance, current is 2.0 A and electrical input is 48 W.'],
         ['Warm element at 24 Ω', 'At the assumed stabilized resistance, current is 1.0 A and electrical input is 24 W.'],
         ['Size the supply and switch for startup', 'Review the current versus time at the lowest startup temperature and across the supply voltage range. Include all branches that can start together and verify the supply, switching device and protection against that load.'],
+        [['Compare rated heat output with catalog inrush', '#ptc-stego-hg140-catalog-inrush'], 'In the HG 140 example, the 100 W catalog unit lists 4.5 A inrush. Three such units starting together have a sum of listed inrush currents of 13.5 A. Use the manufacturer’s startup conditions and duration to check the real circuit.'],
         ['Check the installed heat transfer', 'Measure the controlled point under the expected airflow or contact load. For an air heater, also review minimum flow. Specify the sensor position, operating control and protective temperature limit for the equipment.'],
       ] },
     ],
@@ -5336,7 +5353,7 @@ export const products = [
       'Start with the surface temperature to maintain and the expected heat loss. Include the complete circuit and the sections where the pipe or equipment loses more heat.',
       { table: [
         ['Input', 'What to include'],
-        [['Self-regulating heating cable', heatingCables + 'self-regulating/'], 'Submit the required power at maintenance temperature, minimum startup temperature, voltage and circuit lengths.'],
+        [['Self-regulating heating cable', heatingCables + 'self-regulating/#self-regulating-cable-cold-start-length'], 'Submit the required power at maintenance temperature, minimum startup temperature, voltage and circuit lengths.'],
         [['Constant wattage heating cable', heatingCables + 'constant-wattage/'], 'Submit the specified output per unit length, run lengths, zone layout, and sensor and control requirements.'],
         ['Pipe or vessel geometry', 'Outside diameter or surface dimensions, material and traced length. Mark valves, flanges, supports and dead legs.'],
         ['Insulation and environment', 'Insulation type and thickness, minimum ambient temperature, exposure to wind or washdown and any area classification specified by the project.'],
@@ -5367,10 +5384,15 @@ export const products = [
     selection: [
       'Match Heat Output at Temperature and Check Cold Start',
       'Send a line drawing with insulation details, the intended maintenance temperature and the location of each feed and termination.',
-      { table: [
+      { anchor: 'self-regulating-cable-cold-start-length', drawing: {
+        src: '/assets/heatthermo-self-regulating-cable-cold-start-length.webp', width: 2304, height: 1776,
+        alt: 'Raychem 5BTV self-regulating heat trace startup circuit length chart showing that a 180 foot cable exceeds the published 165 foot limit at minus 20 degrees Fahrenheit',
+        caption: 'Raychem lists a 190 ft maximum circuit length at 0 °F and a 165 ft maximum at −20 °F for 5BTV-CR/CT at 120 V on a 20 A breaker. A 180 ft cable run is 10 ft below the first ceiling and 15 ft above the second. Verify the lowest energization temperature and the full installed heating cable length.',
+      }, table: [
         ['Sizing input', 'Include in your inquiry'],
         ['Output at maintenance temperature', 'Give calculated heat loss per unit length, pipe size and material, insulation and target pipe temperature. Include fittings and other locations with extra heat loss.'],
         ['Cold startup and circuit lengths', 'Provide the lowest startup temperature, supply voltage and length of each circuit. Specify the required protection and switching arrangement.'],
+        [['Read the maximum cable length at the lowest startup temperature', '#self-regulating-cable-raychem-btv-reference'], 'Use the manufacturer’s table for the exact series, operating voltage and circuit protection. Compare its limit with the complete installed heating cable in each circuit, including routing around fittings, valves and supports.'],
         ['Exposure and termination', 'Give peak exposure during operation and cleaning, site conditions, specified approvals and the routing of leads and end terminations.'],
         [['Use startup data for the longest circuit', '/guides/choose-a-heating-element/#heat-trace-installation'], 'Give the minimum ambient temperature at energization, supply voltage and installed cable length. Include the protective device and which circuits can start together when checking the specified startup load.'],
       ] },
@@ -10433,7 +10455,7 @@ export const products = [
       { anchor: 'ptc-air-heater-startup-and-airflow', table: [
         ['Design input', 'What to confirm'],
         [['Airflow through the fins', '/heating-elements/duct-heaters/'], 'Give minimum and normal flow, direction and pressure-drop allowance. Show bypass gaps, the fan and any filters or shrouds around the core.'],
-        [['Cold startup electrical load', '/heating-elements/ptc-ceramic-heaters/'], 'Provide operating voltage limits and the lowest starting temperature. Check the current-versus-time requirement against the power supply and switching components.'],
+        [['Cold startup electrical load', '/heating-elements/ptc-ceramic-heaters/#ptc-heater-cold-start-and-power'], 'Provide operating voltage limits and the lowest starting temperature. Check the current-versus-time requirement against the power supply and switching components.'],
         ['Stabilized heating duty', 'Give the required air temperature rise at the actual flow and inlet temperature. Ask for the power behavior at those conditions and at any other required flow points.'],
         [['Support, terminals and controls', '/temperature-controls/temperature-limit-controllers/'], 'Show the installed orientation, fin and lead clearances, sensor location and specified flow and temperature protection.'],
       ] },
