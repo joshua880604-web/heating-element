@@ -68,6 +68,7 @@ const productCapacityCategories = new Map([
   ['thermocouples', 'Thermocouples & RTDs'],
   ['compression-fitting-thermocouples', 'Thermocouples & RTDs'],
   ['spring-loaded-thermocouple', 'Thermocouples & RTDs'],
+  ['mineral-insulated', 'Thermocouples & RTDs'],
   ['type-k', 'Thermocouples & RTDs'],
   ['rtd', 'Thermocouples & RTDs'],
 ]);

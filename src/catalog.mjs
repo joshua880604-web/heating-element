@@ -120,6 +120,7 @@ export const products = [
           ['Flange on a vessel, duct or furnace wall', ['Flanged probe drawing', thermo + 'flanged/#flanged-thermocouple-drawing'], 'Match the mating face and bolt pattern. Measure the insertion from the installed flange face.'],
           ['Bottom of a hole in heated tooling', ['Spring-loaded bayonet drawing', thermo + 'spring-loaded/#bayonet-thermocouple-drawing'], 'Match the tip, adapter and spring travel to the installed contact point.'],
           ['Outside of a tool or pipe', ['Surface-mount probe', thermo + 'surface-mount/'], 'Identify the contact area, pipe diameter or tool curvature and lead exit.'],
+          ['Fixed route around a bracket or equipment wall', ['Mineral insulated probe drawing', thermo + 'mineral-insulated/#mi-probe-route'], 'Mark the installed tip position, bend centerline radius and straight sections for the mount and lead transition.'],
           ['Fluid inside a process pipe or vessel', ['Probe in a thermowell', accessories + 'thermowells/'], 'Check the thermowell insertion, usable bore and probe seating depth with the process conditions.'],
           ['Hot zone in a furnace or oven', ['Protected high-temperature probe', thermo + 'high-temperature/'], 'Give the furnace atmosphere, normal and peak temperatures and distance to the measurement point.'],
         ],
@@ -2521,18 +2522,19 @@ export const products = [
     ],
     selection: [
       'Specify the Sheath, Bends and Sensing Junction',
-      'Send the installed route for a formed mineral insulated thermocouple. Evaluate the bends with the actual sheath material, outside diameter and internal construction.',
-      { anchor: 'mi-probe-route', table: [
+      'Mark the sensing tip, installed mounting face, straight sections and sheath-to-lead transition on the equipment drawing. Dimension each bend to the sheath centerline, and check the route and removal path with the actual probe construction.',
+      { anchor: 'mi-probe-route', drawing: {
+        src: '/assets/heatthermo-mineral-insulated-probe-route.webp', width: 2304, height: 1776,
+        alt: 'Formed mineral insulated thermocouple drawing showing tip projection from the mounting face, the lead transition and how to measure a bend to the sheath centerline',
+        caption: 'The installed route is schematic. In the radius example, a 10 mm inside bend radius plus half the 4 mm sheath diameter gives a 12 mm centerline radius. Verify the permitted radius and bend zone for the specified assembly.',
+      }, table: [
         ['Probe detail', 'Drawing or application input'],
         [['Sheath and sensing circuits', thermo + 'dual-element/'], 'Give the outside diameter, sheath material, overall length and single or dual circuit requirement. Identify where the probe enters the process.'],
         [['Inconel-sheathed thermocouple probes', thermo + 'mineral-insulated/inconel/'], 'Specify the nickel alloy sheath grade, atmosphere and temperature exposure separately from the measuring circuit and junction.'],
         [['Flexible sheath and fixed routing', thermo + 'mineral-insulated/flexible/'], 'Draw each bend and its centerline radius. Show nearby hardware, planned supports and any area that must stay straight for the mount or transition.'],
-        ['Inside radius and centerline radius', 'For a round 4 mm sheath with an inside radius of 10 mm, the drawing centerline radius is 12 mm. Use the approved bend limit for the actual sheath and probe construction.'],
+        ['Inside radius and centerline radius', 'Add half the outside diameter to the inside radius. In the Ø4 mm example, 10 + 4 ÷ 2 = 12 mm to the centerline. At 90°, that arc contributes about 18.8 mm to the developed length. Add the straight sections measured to the tangent points.'],
         [['Grounded or ungrounded junction', '/guides/grounded-vs-ungrounded-thermocouples/'], 'State the isolation or response requirement at the measuring point and the device that reads the signal.'],
         ['Transition to extension leads', 'Locate the transition and connector on the drawing and give the temperatures and clearance at both points.'],
-      ], diagram: [
-        'A fixed-route probe drawing locates the sensing tip, bend and sheath-to-lead transition. Mark the bend radius, mounting position and space required to remove the probe on the installed drawing.',
-        ['    Tip      Bend', '     ●─────────╮', '               │', '              [ ] Transition', '               │  Lead'],
       ] },
     ],
     use: 'MI assemblies are often used in industrial furnaces, process equipment and machinery where probes need mechanical protection.',
@@ -2540,6 +2542,7 @@ export const products = [
     guides: ['grounded-vs-ungrounded-thermocouples', 'thermocouple-types'],
     questions: [
       ['What is a mineral insulated thermocouple?', 'An MI thermocouple contains conductors separated by compacted mineral insulation within a metal sheath. When specifying a routed or formed probe, include the sheath material and diameter, bend locations, junction type and a drawing of the installed path.'],
+      ['How do I measure the bend radius on a mineral insulated thermocouple drawing?', 'Measure from the bend center to the sheath centerline. If the drawing gives the inside radius, add half the sheath outside diameter. Specify the bend angle and tangent points to show where each straight length starts and ends.'],
       ['Can a mineral insulated thermocouple be bent on site?', 'Check the assembly’s allowed bending zones and minimum centerline radius. A design approved for a one-time bend may have different requirements from an installation with repeated movement. Give the route, bending conditions and transition position for review.'],
       ['Where should I locate the transition to the extension leads?', 'Mark a supported point with enough clearance for the joint and cable. Compare the maximum temperature and exposure there with the ratings of the transition, seal and extension leads.'],
     ],
@@ -5409,12 +5412,16 @@ export const products = [
     specs: ['Compressor make, model and original heater reference if available', 'Shell diameter and band space, or pocket dimensions and insertion depth', 'Supply voltage, required power and compressor control cycle', 'Clamp, lead length, connector and exposure to ambient conditions'],
     selection: [
       'Compressor Crankcase Heater Fit and Wiring',
-      'Use the compressor model and original part details to confirm the installation. Match the supply and control cycle specified for that compressor assembly.',
-      { anchor: 'crankcase-heater-fit-and-wiring', table: [
+      'For a replacement, identify the original heater seat or pocket, then match the original part number and the voltage specified for the heater circuit. The compressor supply and heater circuit can have different ratings.',
+      { anchor: 'crankcase-heater-fit-and-wiring', drawing: {
+        src: '/assets/heatthermo-crankcase-heater-fit.webp', width: 2304, height: 1776,
+        alt: 'Compressor crankcase heater diagram locating the outside band seat, clamp, lead exit, and the shoulder and depth for an inserted heater',
+        caption: 'The drawing shows two installation styles. For a band, measure shell diameter at the original seat and the usable band width. For an inserted heater, check bore diameter and usable pocket depth from the specified seat against the compressor drawing.',
+      }, table: [
         ['Installation detail', 'What to provide'],
         ['External band or strap', 'Shell diameter at the intended location, clear band width, clamp arrangement and clearance to nearby tubing or brackets.'],
         ['Inserted heater', 'Pocket diameter, usable depth, retention method and cable exit clearance. Use the compressor drawing for the insertion dimensions.'],
-        [['Electrical rating and cycle', '#crankcase-heater-oem-voltage-reference'], 'Rated voltage and power, and when the refrigeration controls energize the heater. Include ambient and operating conditions.'],
+        [['Electrical rating and cycle', '#crankcase-heater-oem-voltage-reference'], 'Record the heater part number, rated volts and watts from its label. Verify the heater branch voltage and control sequence against the equipment diagram. Include ambient and operating conditions.'],
         ['Wiring and replacement reference', 'Lead length and insulation, connector type, mounting photo and any readable part label.'],
         [['Locate the heated surface using the original equipment layout', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Show the compressor seating area or heater pocket, insulated leads and cable routing. Include the original electrical rating and the conditions in which the controller energizes the heater.'],
       ] },
@@ -5430,6 +5437,7 @@ export const products = [
     guides: ['choose-a-heating-element'],
     questions: [
       ['What should I check when replacing a compressor crankcase heater?', 'Provide the compressor model, original part number if available, installation location and electrical rating. For a band style, show crankcase diameter and clearances. For an inserted style, identify the pocket dimensions and insertion depth.'],
+      ['Can two crankcase heaters with the same wattage have different voltages?', 'Yes. Danfoss lists the 120Z0055 at 230 V and the 120Z0056 at 400 V, both at 40 W. Check the original part number and heater branch voltage before selecting the replacement.'],
       ['When should the crankcase heater energize relative to the compressor?', 'Follow the equipment\'s control sequence for operation and preheat. For a replacement, supply the compressor diagram and identify the heater rating, whether the heater is independently switched and any specified interlock.'],
     ],
   },
@@ -8326,7 +8334,7 @@ export const products = [
       'Show the complete installed shape, including which portions must stay straight and where the probe passes through a support or seal.',
       { table: [
         ['Drawing detail', 'What to specify'],
-        ['Formed route', 'Dimension the bend radii, centers and offsets. State whether the part should arrive preformed or be formed during installation.'],
+        [['Formed route and radius measurement', thermo + 'mineral-insulated/#mi-probe-route'], 'Dimension the bend radii, centers and offsets. State whether the part should arrive preformed or be formed during installation.'],
         ['Tip clearance', 'Mark the sensing junction and straight probe length needed beyond the last bend. Include the clearance during insertion and removal.'],
         ['Supports and movement', 'Mark the retaining points, distance to the lead transition and any expected movement or vibration.'],
         ['Electrical specification', 'Give the thermocouple type, sheath isolation requirement, input connection and maximum temperature at the transition.'],
