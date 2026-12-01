@@ -4011,15 +4011,20 @@ export const products = [
       'Use the installed reference face specified by the port drawing for all axial dimensions. For a tapered thread, confirm the seated position so the heated span and clearances can be checked in the actual assembly.',
       {
         anchor: 'screw-plug-heater-insertion',
+        drawing: {
+          src: '/assets/heatthermo-screw-plug-immersion-heater-fit.webp', width: 2304, height: 1776,
+          alt: 'Screw plug immersion heater section showing the installed reference face, deep nozzle, first heated point, minimum liquid level and clearance to a tank obstruction',
+          caption: 'In this worked fit example, the first heated point is 25 mm past the inner wall and the farthest point is 25 mm short of the obstruction. Both comparisons use distances measured from the same installed reference face. Verify liquid cover and clearance through the full installation path separately.',
+          download: ['Download both immersion heater drawings (PDF)', '/assets/heatthermo-immersion-heater-installation-drawings.pdf'],
+        },
         table: [
           ['Installed dimension', 'Worked fit check'],
           ['Port depth and active start', 'If the inner vessel wall is 30 mm from the reference face and the heated span starts at 55 mm, the first heated point is 25 mm inside the vessel. Show both dimensions when a nozzle or fitting stands off from the wall.'],
           ['Tip clearance', 'If the farthest point of the element is 185 mm from the reference face and an obstruction on the same path is 210 mm from it, the nominal axial clearance is 25 mm. Check the full tube envelope and its orientation too.'],
           [['Active section at the lowest fill', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'Mark the minimum operating liquid level and the highest point of the active sheath in the installed orientation. Verify the required cover for the complete heated section.'],
         ],
-        diagram: [
-          'Side-entry layout showing the installed reference face, inner vessel wall and start of the active span. Measure to the highest heated point separately when checking liquid cover.',
-          ['Face Wall       Heated span', ' │────│─────┊══════════════●'],
+        links: [
+          ['Compare screw plug and flanged mounting', immersion + '#screw-plug-vs-flanged-immersion-heater'],
         ],
       },
     ],

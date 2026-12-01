@@ -151,11 +151,34 @@ const screwInTypeKSelection = [
   },
 ];
 
+const immersionHeaterMountingComparison = [
+  'Screw Plug vs. Flanged Immersion Heaters',
+  'Start with the existing vessel connection. A screw plug fits a matching threaded port, while a flanged assembly bolts to a matching vessel flange. Review the path the heater takes into and out of the tank, then check where the heated section sits in service.',
+  {
+    anchor: 'screw-plug-vs-flanged-immersion-heater',
+    table: [
+      ['Selection check', 'Screw plug', 'Flanged'],
+      ['Match the tank connection', 'Confirm the thread standard, size, pitch, usable engagement and sealing method.', 'Confirm the flange designation, facing, bolt pattern, gasket seat and assembly suitability for the vessel conditions.'],
+      ['Check fitting and removal space', 'Check the opening for the bundle, the space swept by the plug and any attached enclosure during rotation, wrench access and the withdrawal path.', 'Compare the largest passing part, including supports, with the smallest clear opening along the path. Check bolt access and room to withdraw the bundle.'],
+      ['Locate the active section', 'Dimension the inner tank wall and first heated point from the installed reference. Check that the active span fits the vessel geometry.', 'Measure from the mating face to the unheated section, heated section and far end of the bundle in the installed orientation.'],
+      ['Check the lowest liquid level', 'Use the installed plug position to locate the highest heated point and check required liquid cover.', 'Use the installed bundle orientation to locate the highest heated point and check required liquid cover.'],
+      ['Check the drawing for your mount', ['Screw plug insertion and first heated point', '/heating-elements/immersion-heaters/screw-plug/#screw-plug-heater-insertion'], ['Flanged bundle and clear opening', '/heating-elements/immersion-heaters/flanged/#flanged-heater-9kw-example']],
+    ],
+    tableNote: 'On the vessel drawing, show the connection and its surrounding obstructions, the minimum liquid level while heat can be on, and the intended service position. Include the fluid, temperature, pressure and electrical load for the assembly review.',
+  },
+];
+
 const flangedHeaterFitExample = [
   '9 kW Flanged Immersion Heater Fit and Electrical Example',
   'This worked example pairs a DN100 PN16 raised-face flange with a nine-tube heater bundle. Use it to see how the bundle, support plate and electrical load are checked against an installation drawing.',
   {
     anchor: 'flanged-heater-9kw-example',
+    drawing: {
+      src: '/assets/heatthermo-flanged-immersion-heater-fit.webp', width: 2304, height: 1776,
+      alt: 'Flanged immersion heater example showing a 100 mm clear opening, an 84 mm support plate and the envelope of nine tubes on a 24 mm pitch',
+      caption: 'The 3 × 3 tube bundle has an approximately 80 mm enclosing diameter. The 84 mm support plate gives the smaller nominal radial clearance of 8 mm in the 100 mm example opening. Check the actual narrowest opening along the full withdrawal path.',
+      download: ['Download both immersion heater drawings (PDF)', '/assets/heatthermo-immersion-heater-installation-drawings.pdf'],
+    },
     table: [
       ['Check', 'Worked example'],
       ['Flange and passage', 'The example flange has a 220 mm outside diameter, a 180 mm bolt circle and eight 18 mm bolt holes for M16 bolts. The clear opening for the bundle is 100 mm in diameter.'],
@@ -166,7 +189,10 @@ const flangedHeaterFitExample = [
       [['Watt density per tube', '/guides/heating-element-watt-density/#watt-density-calculator'], 'A 12 mm tube with 700 mm of active length has about 264 cm² of cylindrical heated area. At 1 kW per tube the nominal surface watt density is about 3.8 W/cm². Review the actual duty and liquid conditions separately.'],
     ],
     tableNote: 'For a lined or reduced nozzle, use the smallest clear installed diameter anywhere along the insertion and withdrawal path. Subtract the diameter of the largest passing part and divide by two for centered radial clearance. Check tolerances, alignment and handling space on the assembly drawing.',
-    links: [['See what to mark on the installation drawing', '#flanged-heater-installation-drawing']],
+    links: [
+      ['See what to mark on the installation drawing', '#flanged-heater-installation-drawing'],
+      ['Compare flanged and screw plug mounting', '/heating-elements/immersion-heaters/#screw-plug-vs-flanged-immersion-heater'],
+    ],
   },
 ];
 
@@ -684,6 +710,7 @@ const referenceEntries = [
   ['threaded-rtd-probes', pipeThreadPitchReference],
   ['threaded-thermowells', pipeThreadPitchReference],
   ['screw-plug-immersion', pipeThreadPitchReference],
+  ['immersion-heaters', immersionHeaterMountingComparison],
   ['flanged-immersion', flangedHeaterFitExample],
   ['evaporator-defrost-heaters', evaporatorDefrostOemReference],
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
