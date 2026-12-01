@@ -549,7 +549,7 @@ export const products = [
         [['12 V DC immersion heaters', immersion + 'low-voltage-dc/'], 'Give the working voltage at the heater, available current, tank mount, liquid and target heat duty.', 'Review supply capacity, switching requirements, active depth and the lowest level.'],
         [['Chemical tanks and process baths', immersion + 'ptfe/#ptfe-heater-hot-zone-clearance'], 'Chemical composition and concentration, continuous and peak temperatures, agitation and cleaning solutions.', 'Review each wetted material against the process and cleaning cycle. Select the active surface area and mounting for the tank conditions.'],
         [['Electroplating tanks', immersion + 'plating-tanks/'], 'State the bath chemistry, working temperature, tank lining and clearance to racks or anodes.', 'Review wetted materials, surface loading, clearance and submergence together.'],
-        [['Titanium-sheathed immersion heaters', immersion + 'titanium/'], 'Bath constituents, concentration, temperature, specified titanium grade and tank drawing.', 'Review wetted parts, exposed metals, submergence and surface loading for the bath.'],
+        [['Titanium-sheathed immersion heaters', immersion + 'titanium/#titanium-heater-mount-and-service-width'], 'Bath constituents, concentration, temperature, specified titanium grade and tank drawing.', 'Review wetted parts, exposed metals, submergence and surface loading for the bath.'],
         [['Circulating liquid', '/heating-elements/circulation-heaters/'], 'Minimum and normal flow, inlet and target outlet temperatures, pressure and port sizes.', 'Verify heat removal across the flow range and the equipment’s temperature and flow protection.'],
       ], links: [['Calculate single-phase or three-phase heater current', heaterAmpsCalculatorPath]] },
     ],
@@ -766,12 +766,17 @@ export const products = [
     selection: [
       'Match Titanium Grade, Bath Chemistry and Tank Layout',
       'Send the bath specification and a section view of the tank. Mark the wetted joints and supports, heated length and lowest liquid level during operation.',
-      { table: [
+      { anchor: 'titanium-heater-mount-and-service-width', drawing: {
+        src: '/assets/heatthermo-titanium-heater-mount-and-service-width.webp', width: 2304, height: 1776,
+        alt: 'Process Technology 3T mounting drawing with 8.00 inch hole spacing, 9.00 inch bracket width and 9.32 inch junction box width',
+        caption: 'The Process Technology 3T titanium MOTS heater drawing lists 8.00 in between mounting hole centers, 9.00 in bracket width and 9.32 in junction box width. If the enclosure must pass straight through an illustrative 9.10 in opening, it exceeds the opening by 0.22 in. Show the complete assembly and its actual service path on the tank drawing.',
+      }, table: [
         ['Design input', 'What to provide'],
         ['Chemical compatibility', 'List bath constituents and concentrations, operating temperatures and the cleaning process. Specify the titanium grade and other metal or seal materials that contact the liquid.'],
         ['Fit, support and clearance', 'Show the mount, insertion depth, available clearance, supports and the path for withdrawing the element. Include the lowest operating liquid level.'],
         [['Surface loading and power by configuration', '/guides/heating-element-watt-density/'], 'For each configuration, list the tube outside diameter, installed length and active centerline length next to the voltage, phase and watts per element. Include the minimum agitation or flow, batch volume, starting and target temperatures, and warm-up time.'],
         [['List additives and cleaning exposures', '/guides/choose-a-heating-element/#specify-the-sheath-material-for-the-working-medium'], 'Provide the actual liquid concentration, working temperature, additives and cleaning chemicals. Identify each wetted component on the heater drawing and specify any existing material approval for the tank.'],
+        [['Compare mounting dimensions with the full service envelope', '#process-technology-3t-mount-reference'], 'Record the hole centers and bracket width for mounting. Separately dimension the terminal enclosure, conduit and protective hardware along the insertion and withdrawal path.'],
       ] },
     ],
     use: 'Typical inquiries include compatible chemical process tanks, rinsing baths and industrial liquid heating assemblies specified for a titanium sheath.',
@@ -1071,7 +1076,7 @@ export const products = [
         [['High watt density in a compact bore', cartridge + 'high-density/#high-density-cartridge-heater-loading'], 'Include active surface area and bore tolerance so the power and heat transfer can be reviewed together.'],
         [['Split-sheath cartridge', cartridge + 'split-sheath/'], 'Send the finished bore tolerance and cold insertion envelope along with the tool temperature and removal access.'],
         [['3D printer hotend cartridge', cartridge + '3d-printer/#hotend-heater-cartridge-resistance-check'], 'Include the heater block drawing, per-cartridge electrical rating and hotend harness connection.'],
-        [['Right-angle lead exit', cartridge + 'right-angle/'], 'Mark the bore entry, cold-end length and exit direction. Show the space for the elbow, wires and service access.'],
+        [['Right-angle lead exit', cartridge + 'right-angle/#right-angle-cartridge-elbow-clearance'], 'Mark the bore entry, cold-end length and exit direction. Show the space for the elbow, wires and service access.'],
         [['Ceramic cartridge construction', cartridge + 'ceramic/'], 'Give the body material, installed interface, heating zone and lead protection.'],
         [['Square cartridge profile', cartridge + 'square/'], 'Give the finished opening dimensions, corner geometry, face contact and lead clearance.'],
         [['Finned cartridge for moving air', cartridge + 'finned/'], 'Give the fin envelope, mounting, available airflow and electrical rating.'],
@@ -1220,7 +1225,11 @@ export const products = [
     selection: [
       'Dimension the Bore and the Right-Angle Lead Exit',
       'Use the bore entrance as a reference. Show a side view of the installed heater and an end view that locates the elbow relative to the tool and nearby hardware.',
-      { table: [
+      { anchor: 'right-angle-cartridge-elbow-clearance', drawing: {
+        src: '/assets/heatthermo-right-angle-cartridge-elbow-clearance.webp', width: 2304, height: 1776,
+        alt: 'Tempco R1 copper elbow reference showing 1-3/4 inch high-density and 3/4 inch low-density axial projection at the same 3/4 inch cartridge diameter',
+        caption: 'Tempco lists two R1 copper-elbow constructions at 3/4 in sheath diameter. The high-density version projects 1-3/4 in along the insertion axis and the low-density version projects 3/4 in. Both list a 1-1/4 in dimension across the outlet. In a 1-1/2 in axial space example, the high-density elbow exceeds the available length by 1/4 in. Verify the actual outlet and cable envelope.',
+      }, table: [
         ['Drawing detail', 'What to provide'],
         [['Bore diameter and fit', '/glossary/#cartridge-heater-bore-clearance'], 'Give the actual finished diameter, tolerance, usable depth and tool material. Locate the heated section inside the available bore.'],
         ['Elbow at the cold end', 'Dimension the straight unheated section from the body to the outlet bend. Record the outlet height from the bore centerline and the elbow projection from the tool face, including their allowable variations.'],
@@ -1228,6 +1237,7 @@ export const products = [
         [['Power and duty', '/guides/heating-element-watt-density/'], 'Give voltage, watts per heater, operating temperature and heating cycle. Include the active length for the watt density review.'],
         [['Electrical acceptance by drawing revision', '/guides/heating-element-resistance/#cold-and-insulation-resistance'], 'Record the allowable power deviation at rated voltage, and specify the acceptable cold resistance with its measurement temperature. If insulation resistance is required, state the test voltage, duration and minimum reading.'],
         [['Check the elbow orientation after full insertion', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Show the tool front view with the elbow clocked in its installed direction. Dimension the height above the bore and cable bend envelope after heater seating, including clearance during removal.'],
+        [['Check both elbow dimensions from the installed drawing', '#tempco-r1-copper-elbow-reference'], 'Use the insertion-length endpoint for the axial measurement. Match the cross-outlet dimension to the reference shown on the original drawing. Include the direction of the outlet and its clearance after the leads are routed.'],
       ] },
     ],
     use: 'Typical inquiries include molds, dies and sealing jaws with shallow wiring compartments or hardware immediately behind the cartridge bore.',
@@ -1238,6 +1248,7 @@ export const products = [
     questions: [
       ['Which part of a right-angle cartridge heater turns 90 degrees?', 'The lead outlet turns at the cold end. The cylindrical heated section remains straight and fits into the tool bore. Show the elbow and wire exit outside the bore on the installed drawing.'],
       ['What do you need to quote a replacement right-angle cartridge heater?', 'Send a drawing or photos of the existing heater and markings. Include the body dimensions, bore tolerance, heated and cold lengths, elbow height, outlet direction, voltage, watts and lead length.'],
+      ['Can two right-angle cartridges with the same sheath diameter need different clearance?', 'Yes. The elbow and coupling construction affect projection beyond the bore. Use the dimensions for the exact termination, then verify lead routing and the thermal and electrical specification for the replacement.'],
     ],
     related: ['cartridge-heaters', 'miniature-cartridge-heaters', 'high-density-cartridge-heaters', 'high-temperature-lead-wire'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density', 'heating-element-resistance'],
@@ -2806,7 +2817,11 @@ export const products = [
     selection: [
       'Specify the Fine-Wire Junction and Test Setup',
       'Show the intended measurement point and how the wires will be supported. Include the allowable junction size and length of bare wire at the tip.',
-      { table: [
+      { anchor: 'fine-wire-thermocouple-conductor-clearance', drawing: {
+        src: '/assets/heatthermo-fine-wire-thermocouple-conductor-clearance.webp', width: 2304, height: 1776,
+        alt: 'Omega 5TC conductor sizes showing 30 AWG at 0.25 millimetres, 36 AWG at 0.13 millimetres and 40 AWG at 0.08 millimetres',
+        caption: 'Omega’s 5TC PFA-insulated catalog options list conductor diameters of 0.25 mm at 30 AWG, 0.13 mm at 36 AWG and 0.08 mm at 40 AWG. A single 0.25 mm conductor already exceeds an illustrative 0.20 mm fixture gap. For a smaller wire, check the maximum dimensions of the insulated lead and bead wherever they pass through the fixture.',
+      }, table: [
         ['Drawing detail', 'What to include'],
         ['Bead and wire', 'Thermocouple type, conductor diameter or wire gauge, target bead size, and exposed length from the insulation to the bead.'],
         [['Fixture-supported bare legs', thermo + 'fine-wire/bare-wire/'], 'For uninsulated alloy legs, show unsupported lengths, the clearances between wires and the insulating supports.'],
@@ -2814,6 +2829,7 @@ export const products = [
         ['Routing and support', 'Lead path, strain relief, vibration, electrical contact with the surrounding fixture, and clearance at the measurement point.'],
         [['Insulation and termination', '/guides/thermocouple-wire-color-code/'], 'Insulation material or rating, cable length, connector or lead-end dimensions, and matching instrument input.'],
         [['Choose a test condition that captures the required response', '/guides/grounded-vs-ungrounded-thermocouples/#compare-junction-response-time'], 'State the target transient, airflow or fluid motion and where the bead sits relative to the support. Give the readout sample rate and compare the probe response under a defined temperature step.'],
+        [['Check which dimensions the fixture must accommodate', '#omega-5tc-conductor-diameter-reference'], 'Identify whether the restriction is at a bare leg, the insulated lead or the welded bead. Use the maximum diameter for that section and include the installed clearance and support.'],
       ] },
     ],
     use: 'Typical inquiries include test fixtures, transient measurements and temperature mapping in a compatible medium.',
@@ -2821,6 +2837,7 @@ export const products = [
       ['What is a fine-wire exposed junction thermocouple?', 'Two fine thermocouple conductors meet at an exposed measuring bead. The bead is directly exposed to the measurement environment, and its size and wire support are specified for the setup.'],
       ['What affects the response of a fine-wire thermocouple?', 'Wire diameter, bead size, local flow and how the lead wires conduct heat affect the reading and response time. Share the intended mounting, medium and temperature change used in the test.'],
       ['What details are needed if the junction touches a surface?', 'Provide the surface material, attachment method, location of the wire supports and electrical isolation requirements. Include the operating temperature and any motion at the contact point.'],
+      ['Which diameter should I use when designing a slot for a fine-wire thermocouple?', 'Check the diameter of the actual section that must pass through the slot. The gauge identifies the individual conductor. The insulation and welded bead have separate finished dimensions.'],
     ],
     related: ['exposed-junction-thermocouples', 'micro-thermocouples', 'thermocouple-welders', 'type-k', 'type-t', 'surface-mount-thermocouple', 'mineral-insulated'],
     guides: ['grounded-vs-ungrounded-thermocouples', 'thermocouple-wire-color-code', 'how-thermocouples-work'],
@@ -3647,7 +3664,7 @@ export const products = [
         ['Standard round-pin format', 'Confirm pin spacing and diameters, body clearance and required cable entry. Specify plug or mating socket.'],
         [['Miniature flat-pin format', accessories + 'connectors/miniature/#miniature-connector-recess-fit'], 'Confirm blade size, spacing and orientation. Measure the socket setback and check where the plug shoulder stops.'],
         [['Direct plug on a rigid probe', thermo + 'quick-disconnect/'], 'Give the instrument socket drawing, probe support, withdrawal clearance and temperature at the plug.'],
-        [['High temperature thermocouple connectors', accessories + 'connectors/high-temperature/'], 'Give continuous and peak exposure at the housing, contacts and lead entry, plus mating geometry and thermocouple type.'],
+        [['High temperature thermocouple connectors', accessories + 'connectors/high-temperature/#high-temperature-thermocouple-connector-fit-and-exposure'], 'Give continuous and peak exposure at the housing, contacts and lead entry, plus mating geometry and thermocouple type.'],
         [['Panel jack for an enclosure', accessories + 'connectors/panel-jacks/#thermocouple-panel-jack-cutout-and-pitch'], 'Give the panel cutout, sheet thickness, mating plug format and clearance for rear terminations.'],
         [['PCB-mount thermocouple connectors', accessories + 'connectors/pcb/'], 'Give the board footprint, mating plug details, solder terminal orientation and reference-junction location.'],
         [['Permanent crimp splice', accessories + 'connectors/crimp-splices/'], 'Give the wire alloy, polarity and gauge on both sides of the joint. Specify insulation, strain relief and operating temperature.'],
@@ -7873,7 +7890,7 @@ export const products = [
         ['Selection input', 'What to provide'],
         ['Rigid stem and mount', 'Give mounting geometry, insertion dimensions and clearances around the exposed wires and bead.'],
         [['Bead and airflow', '/guides/grounded-vs-ungrounded-thermocouples/'], 'Give bead and wire sizes, gas composition and flow, and requirements for response and exposure.'],
-        [['Fine-wire or rigid assembly', thermo + 'fine-wire/'], 'Specify a rigid probe if the mount locates it at a repeatable point. For a fine-wire test assembly, give the wire support and strain relief.'],
+        [['Fine-wire or rigid assembly', thermo + 'fine-wire/#fine-wire-thermocouple-conductor-clearance'], 'Specify a rigid probe if the mount locates it at a repeatable point. For a fine-wire test assembly, give the wire support and strain relief.'],
         [['Review the environment at the unsheathed junction', '/guides/grounded-vs-ungrounded-thermocouples/#compare-junction-response-time'], 'Show bead location, free length and the nearest support. Provide expected flow and any electrical contact or contaminants at the bead, along with the time response required by the measurement.'],
       ] },
     ],
@@ -10580,12 +10597,17 @@ export const products = [
     selection: [
       'Check the Mating Fit and Temperature at Both Connector Halves',
       'Provide a side view of the installed connector beside the heated equipment. Mark the temperature expected at the mating interface and at the wire entry.',
-      { anchor: 'high-temperature-thermocouple-connector-fit-and-exposure', table: [
+      { anchor: 'high-temperature-thermocouple-connector-fit-and-exposure', drawing: {
+        src: '/assets/heatthermo-high-temperature-thermocouple-connector-body-and-blades.webp', width: 2304, height: 1776,
+        alt: 'Omega SHX ceramic plug showing a 22.4 millimetre body, 12.7 millimetre exposed blades and 35.1 millimetre nominal unmated length',
+        caption: 'Omega lists a −29 to 650 °C range for the SHX and USHX connector series. Its SHX Type K male drawing shows a 22.4 mm body and 12.7 mm exposed blades, giving a 35.1 mm nominal unmated length before cable allowance. A 32 mm straight axial access space in the illustrated example is 3.1 mm short. Check the actual assembly and withdrawal path.',
+      }, table: [
         ['Connector requirement', 'What to verify'],
         [['Housing and temperature exposure', thermo + 'high-temperature/'], 'Give normal and peak connector temperatures, dwell and atmosphere. Check both housing halves and the rear cable insulation for the installed exposure.'],
         [['Contact material and polarity', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Specify the thermocouple type, contact alloys and marked polarity. Identify where the conductor or extension grade changes in the assembly.'],
         [['Mating dimensions', accessories + 'connectors/miniature/'], 'Provide pin or blade dimensions, spacing, keying, engagement and body clearance. Include the space for removal.'],
         ['Cable transition and retention', 'Give the cable diameter, conductor size, acceptable strain relief and terminal geometry. Include the expected cable movement and the temperature at the clamp.'],
+        [['Dimension the plug with its blades exposed', '#omega-shx-ceramic-connector-reference'], 'Check body length and blade projection separately. Show the plug in its unmated and installed positions with the cable route. Check blade dimensions, polarity and available travel to connect or separate the two halves.'],
       ] },
     ],
     use: 'Typical inquiries include disconnect points near furnace exits, heated fixtures and tooling where standard connection parts need an exposure review.',

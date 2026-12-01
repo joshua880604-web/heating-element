@@ -1568,6 +1568,80 @@ const wikaConnectionHeadPortReference = [
   },
 ];
 
+const tempcoRightAngleElbowReference = [
+  'Tempco R1 Copper Elbow Dimensions for 3/4 in Cartridges',
+  [
+    'Figures 1 and 2 on page 2-44 of the ',
+    ['Tempco cartridge heater catalog', 'https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityCartridgeCatalogPages.pdf'],
+    ' show the dimension references for the R1 copper elbow on the two cartridge constructions.',
+  ],
+  {
+    anchor: 'tempco-r1-copper-elbow-reference',
+    table: [
+      ['Tempco R1 construction', 'Sheath outside diameter', 'Dimension A along the insertion axis', 'Dimension B across the outlet'],
+      ['High-density, Figure 1', '3/4 in (19.05 mm)', '1-3/4 in (44.45 mm)', '1-1/4 in (31.75 mm)'],
+      ['Low-density, Figure 2', '3/4 in (19.05 mm)', '3/4 in (19.05 mm)', '1-1/4 in (31.75 mm)'],
+    ],
+    tableNote: 'Use the manufacturer’s dimension references and the installed outlet orientation. Verify available space for the leads beyond the elbow, insulation temperature at the cold end, heated length and electrical rating.',
+  },
+];
+
+const processTechnologyTitaniumMountReference = [
+  'Process Technology 3T Titanium Heater Mounting Envelope',
+  [
+    'The ',
+    ['Process Technology MOTS data sheet', 'https://www.processtechnology.com/wp-content/uploads/2024/05/3mots-datasheet-2022-0517.pdf'],
+    ' identifies 3T as the titanium version and shows these dimensions on the standard mounting view. The catalog calls for vertical installation.',
+  ],
+  {
+    anchor: 'process-technology-3t-mount-reference',
+    table: [
+      ['Location on the catalog drawing', 'Published dimension'],
+      ['Center-to-center spacing of mounting holes', '8.00 in (203 mm)'],
+      ['Mounting bracket width', '9.00 in (229 mm)'],
+      ['Junction box width', '9.32 in (237 mm)'],
+    ],
+    tableNote: 'Measure the required access path, wall offset, conduit space and withdrawal clearance for the complete heater. Verify reaction to bath chemistry, the allowable immersion and any guard or support dimensions on the selected assembly drawing.',
+  },
+];
+
+const omegaFineWireDiameterReference = [
+  'Omega 5TC Fine-Wire Conductor Diameters',
+  [
+    'The ',
+    ['Omega 5TC data sheet, p. A-21', 'https://assets.dwyeromega.com/spec/5TC.pdf'],
+    ' lists these gauges in its PFA-insulated, stripped-lead family. The catalog identifies K as one available thermocouple calibration.',
+  ],
+  {
+    anchor: 'omega-5tc-conductor-diameter-reference',
+    table: [
+      ['Omega Type K ordering example, 1 m', 'Gauge', 'Catalog conductor diameter'],
+      ['5TC-TT-K-30-36', '30 AWG', '0.25 mm (0.010 in)'],
+      ['5TC-TT-K-36-36', '36 AWG', '0.13 mm (0.005 in)'],
+      ['5TC-TT-K-40-36', '40 AWG', '0.08 mm (0.003 in)'],
+    ],
+    tableNote: 'Dimension the welded bead, exposed legs and insulated lead separately. Check maximum dimensions and strain relief for the exact assembly. Verify sensor response in the intended medium, flow and temperature step.',
+  },
+];
+
+const omegaHighTempConnectorEnvelopeReference = [
+  'Omega SHX Ceramic Miniature Connector Dimensions',
+  [
+    'The ',
+    ['Omega SHX and USHX data sheet, p. G-35', 'https://assets.dwyeromega.com/spec/SHX.pdf'],
+    ' lists a −29 to 650 °C range and accepts solid or stranded wire up to size 20 AWG. These Type K examples use the male and female dimensions shown in the catalog.',
+  ],
+  {
+    anchor: 'omega-shx-ceramic-connector-reference',
+    table: [
+      ['Omega Type K part', 'Connector form', 'Body length', 'Additional axial dimension'],
+      ['SHX-K-M', 'Glazed ceramic plug', '22.4 mm', '12.7 mm exposed blades when unmated'],
+      ['SHX-K-F', 'Glazed ceramic socket', '26.9 mm', 'Use the catalog mating drawing to assess engagement'],
+    ],
+    tableNote: 'Check the complete plug and socket assembly, including cable exit and room for withdrawal. Confirm the temperature and conductor compatibility of both halves, contacts, insulation and strain relief.',
+  },
+];
+
 const referenceEntries = [
   ...thermocoupleReferences,
   ['thermocouples', thermocoupleFamilyReference],
@@ -1629,6 +1703,10 @@ const referenceEntries = [
   ['ceramic-thermocouple-protection-tubes', wikaCeramicTubeStackReference],
   ['controlled-heating-tapes', briskHeatTapeControlReference],
   ['thermocouple-connection-heads', wikaConnectionHeadPortReference],
+  ['right-angle-cartridge-heaters', tempcoRightAngleElbowReference],
+  ['titanium-immersion-heaters', processTechnologyTitaniumMountReference],
+  ['fine-wire-thermocouples', omegaFineWireDiameterReference],
+  ['high-temperature-thermocouple-connectors', omegaHighTempConnectorEnvelopeReference],
   ['quartz-infrared-heating-elements', ceramicxQuartzEnvelopeReference],
   ['sanitary-rtd-probes', sanitaryWikaTr21Reference],
   ['ceramic-infrared-heating-elements', ceramicxTroughReference],
