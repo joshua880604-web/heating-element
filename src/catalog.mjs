@@ -535,7 +535,7 @@ export const products = [
         [['Oil reservoirs and thermal fluid tanks', immersion + 'oil/'], 'Oil grade, working temperature, available agitation or flow, viscosity data and fouling history.', 'Review the allowable film temperature and heating surface area with the oil supplier’s data.'],
         [['Bayonet tank heaters with removable inserts', immersion + 'bayonet/'], 'Give the protective sleeve and tank connection drawings, process conditions and usable withdrawal clearance.', 'Confirm the insert support, sleeve temperatures and lowest permitted liquid level.'],
         [['12 V DC immersion heaters', immersion + 'low-voltage-dc/'], 'Give the working voltage at the heater, available current, tank mount, liquid and target heat duty.', 'Review supply capacity, switching requirements, active depth and the lowest level.'],
-        [['Chemical tanks and process baths', immersion + 'ptfe/'], 'Chemical composition and concentration, continuous and peak temperatures, agitation and cleaning solutions.', 'Review each wetted material against the process and cleaning cycle. Select the active surface area and mounting for the tank conditions.'],
+        [['Chemical tanks and process baths', immersion + 'ptfe/#ptfe-heater-hot-zone-clearance'], 'Chemical composition and concentration, continuous and peak temperatures, agitation and cleaning solutions.', 'Review each wetted material against the process and cleaning cycle. Select the active surface area and mounting for the tank conditions.'],
         [['Electroplating tanks', immersion + 'plating-tanks/'], 'State the bath chemistry, working temperature, tank lining and clearance to racks or anodes.', 'Review wetted materials, surface loading, clearance and submergence together.'],
         [['Titanium-sheathed immersion heaters', immersion + 'titanium/'], 'Bath constituents, concentration, temperature, specified titanium grade and tank drawing.', 'Review wetted parts, exposed metals, submergence and surface loading for the bath.'],
         [['Circulating liquid', '/heating-elements/circulation-heaters/'], 'Minimum and normal flow, inlet and target outlet temperatures, pressure and port sizes.', 'Verify heat removal across the flow range and the equipment’s temperature and flow protection.'],
@@ -716,12 +716,17 @@ export const products = [
     selection: [
       'Specify a PTFE Heater for the Bath',
       'Start with the chemistry and temperature wherever the heater touches the liquid. Use the tank drawing to show the active section, the lowest expected liquid level and any parts that move near the heater.',
-      { table: [
+      { anchor: 'ptfe-heater-hot-zone-clearance', drawing: {
+        src: '/assets/heatthermo-ptfe-heater-hot-zone-clearance.webp', width: 2304, height: 1776,
+        alt: 'PTFE immersion heater tank section marking one inch above the hot zone for low-level shutoff, one inch from the tank wall and two inches of clearance above bottom deposits',
+        caption: 'The Process Technology installation guide gives three separate checks: set low-level shutoff at least 1 in (25.4 mm) above the top of the hot zone, leave at least 1 in (25.4 mm) between the sheath and tank, and keep at least 2 in (50.8 mm) above parts or sludge accumulation. Use the heater and tank drawings for the actual assembly.',
+      }, table: [
         ['Design detail', 'What to send'],
         ['Wetted materials', 'A bath composition or process specification, including concentration ranges, cleaning chemicals, solids and possible abrasion.'],
         ['Placement and supports', 'The tank section drawing, insertion depth, rim or bracket details, and clearance from baskets, fixtures and tank walls.'],
         [['Power and surface loading', '/guides/heating-element-watt-density/'], 'The working volume, start and target temperatures, allowed heat-up time, voltage and phase. Include normal and minimum agitation or flow if applicable.'],
         [['Liquid level and controls', '/guides/immersion-heater-sizing/'], 'Show the minimum operating level relative to the heated section. Describe the equipment’s low-level and over-temperature protection requirements.'],
+        [['Allow for deposits and reduced liquid level', '#ptfe-heater-manufacturer-clearance-reference'], 'Dimension from the top and bottom of the heated zone and the highest expected deposit line. Include the tank wall, guards and work rack travel. Confirm the actual limit settings and minimum clearances against the selected heater and equipment instructions.'],
         [['List wetted parts beyond the sheath', '/guides/choose-a-heating-element/#specify-the-sheath-material-for-the-working-medium'], 'On the installed section, mark the sheath, seal, fitting and supports that the bath can contact at high fill or during cleaning. Provide the bath composition and temperature for each exposure.'],
         [['PTFE flanged immersion heaters', immersion + 'flanged/ptfe/#ptfe-flanged-heater-wetted-construction'], 'For a flanged vessel, give the flange face and drawing, required wetted PTFE coverage and the seal specification.'],
       ] },
@@ -731,6 +736,7 @@ export const products = [
       ['How do I check whether PTFE suits a chemical bath?', 'Provide the full liquid chemistry and concentration, temperature range, cleaning cycle and mechanical exposure. The compatibility review covers the wetted heater surface and any seals, supports or fittings that contact the bath.'],
       ['What affects the power rating of a PTFE immersion heater?', 'The required heat-up rate determines the load. The available heated area, fluoropolymer construction, liquid movement and deposits affect how that load can be transferred into the bath. Share these inputs with the tank drawing so the surface loading can be evaluated.'],
       ['What mounting detail does a tank-rim design need?', 'Show the rim profile, mounting or support dimensions, installation clearance, and distance from the rim to the heated section. Mark the lowest operating liquid level and the path for removing the heater during service.'],
+      ['Where do I measure clearance if sludge collects below a PTFE immersion heater?', 'Mark the highest expected buildup during service and measure the vertical clearance from its top to the lowest part of the heater above it. Include the tank bottom separately and follow the selected heater’s required clearance and cleaning procedure.'],
     ],
     related: ['plating-tank-heaters', 'titanium-immersion-heaters', 'immersion-heaters', 'over-the-side-immersion', 'flanged-immersion'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density', 'choose-a-heating-element'],
@@ -1061,7 +1067,7 @@ export const products = [
         [['Low density cartridge heaters', cartridge + 'low-density/'], 'Give the active diameter and length, power and bore fit to compare average sheath loading and heat-up duty.'],
         [['High-temperature cartridge heaters', cartridge + 'high-temperature/'], 'Provide bore fit, circuit load and tool temperatures. Locate the heated span, cold end and lead transition on the same drawing.'],
         [['Lead exit and integrated thermocouple', cartridge + 'with-thermocouple/'], 'Lead length, exit direction and bend clearance. For an integrated thermocouple, mark the junction and identify power and sensor leads separately.'],
-        [['Cartridge heaters with controllers', cartridge + 'with-controller/'], 'Give the cartridge bore, sensor and controller input, per-zone loads and the components to include in the quotation.'],
+        [['Cartridge heaters with controllers', cartridge + 'with-controller/#cartridge-heater-controller-matching'], 'Give the cartridge bore, sensor and controller input, per-zone loads and the components to include in the quotation.'],
         [['Immersion cartridge heaters', cartridge + 'immersion/'], 'For direct liquid contact, give the wetted sheath, mounting seal, active span and minimum operating liquid level.'],
       ] },
     ],
@@ -4679,11 +4685,17 @@ export const products = [
       'Compare the heater and equipment drawings under the expected temperature cycle. For contact heating, review how the clamp or mounting arrangement maintains contact across the active area and accommodates movement.',
       {
         anchor: 'strip-heater-contact-and-expansion',
+        drawing: {
+          src: '/assets/heatthermo-strip-heater-slot-travel.webp', width: 2304, height: 1776,
+          alt: 'Strip heater expansion illustration with a fixed datum and a sliding end, plus a half-inch long mounting slot and quarter-inch shank clearance example',
+          caption: 'Tempco lists a standard 5/16 × 1/2 in channel-strip mounting slot. A centered 1/4 in shank leaves about 3.18 mm of nominal movement in either direction along the slot. The example strip grows about 0.96 mm over 300 mm for the stated temperature change. Compare the actual relative growth and available movement with tolerances and the approved mount.',
+        },
         table: [
           ['Installation check', 'What to verify'],
           ['Contact with the tool', 'Check the mating surface for flatness, steps or recesses under the active span. Show the clamp positions and use the specified pressure or retention arrangement to maintain contact.'],
           ['Mounting centers and movement', 'Mark each hole center or slot from the same drawing reference. Identify the locating point and any end where the design permits movement along the length.'],
           ['Estimate thermal growth', 'For a 300 mm heated part with an assumed expansion coefficient of 16 × 10⁻⁶ per °C and a uniform 200 °C rise, the free length grows by about 0.96 mm. Check relative movement using the actual heater and support materials, temperatures and mounting arrangement.'],
+          [['Calculate available one-way movement', '#strip-heater-channel-slot-reference'], 'For a shank centered in the slot, subtract shank diameter from the slot length and divide by two. The 1/2 in slot and 1/4 in shank give 1/8 in, or about 3.18 mm, in one direction. Measure the installed starting position and allow for tolerances, clamp travel and movement of the support.'],
           ['Terminal end clearance', 'Locate the terminal end and the cold section relative to nearby parts. Check wiring clearance and the temperature at the terminals throughout the cycle.'],
         ],
       },
@@ -5810,10 +5822,16 @@ export const products = [
       'For a two-wire loop-powered transmitter, subtract the voltage drops across the receiver, wiring and any series devices from the lowest available supply voltage. Compare what remains with the selected transmitter’s minimum terminal voltage at the highest loop current required by the application.',
       {
         anchor: 'thermocouple-transmitter-loop-voltage',
+        drawing: {
+          src: '/assets/heatthermo-thermocouple-transmitter-loop-budget.webp', width: 2304, height: 1776,
+          alt: 'WIKA T16 loop budget showing 11.1 volts and 8.7 volts available at the transmitter with a 600 ohm series load at 21.5 milliamps',
+          caption: 'With a 600 Ω total series load at 21.5 mA, the load drops 12.9 V. A 24.0 V supply leaves 11.1 V at the transmitter. If the supply can fall to 21.6 V, only 8.7 V remains, below the standard WIKA T16 minimum of 10.0 V.',
+        },
         table: [
           ['Check', 'How to verify it'],
           ['Receiver voltage drop', 'In an illustrative 24 V loop, a 250 Ω receiver drops 5 V at 20 mA. That leaves 19 V across the transmitter and any other series loads at that test point.'],
           ['Series loads and supply tolerance', 'Include both cable conductors and any barrier or isolator. Use the minimum supply voltage and the device’s documented maximum output current if the fault output can exceed 20 mA.'],
+          [['Maximum total load at the minimum supply', '#thermocouple-transmitter-mounting-reference'], 'The WIKA T16 data sheet uses (supply voltage − 10 V) ÷ 0.0215 A for the allowable resistive loop load. At a 21.6 V minimum supply, that gives about 539.5 Ω before any separate fixed voltage drop. Compare this with the actual receiver and wiring, plus other series loads.'],
           [['Temperature scaling at the receiver', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'], 'Match the temperatures assigned to 4 mA and 20 mA in the transmitter and receiver. Check the configured fault indication separately from normal span points.'],
         ],
       },
@@ -5836,6 +5854,7 @@ export const products = [
     questions: [
       ['How can I check a thermocouple transmitter’s calibration?', 'Use a compatible thermocouple signal source at defined test points. Match the type, polarity and reference-junction compensation method. Compare the measured loop current with the configured 4–20 mA span and record the error before any authorized adjustment.'],
       ['How do I specify a Type K thermocouple to 4–20 mA transmitter?', 'Specify a Type K input, temperatures at 4 mA and 20 mA, and the loop supply and load. Include thermocouple extension wiring, the mounting drawing and any fault indication requirement.'],
+      ['Why might a loop work at its nominal supply and fail as voltage falls?', 'As loop current rises, the receiver and other series loads drop more voltage. Use the lowest supply voltage under load, the highest documented loop current and the transmitter’s minimum terminal voltage to check operating margin.'],
       ['Can I connect an RTD to a thermocouple transmitter?', 'Check which input modes the module supports. A thermocouple input measures millivolts with cold-junction compensation. A Pt100 or Pt1000 requires a resistance input and the appropriate wire configuration.'],
     ],
     related: ['thermocouple-calibrators', 'din-rail-temperature-transmitters', 'wireless-thermocouple-systems', 'thermocouple-data-loggers', 'type-k', 'connection-head-thermocouples', 'thermocouple-extension-wire', 'rtd-temperature-transmitters'],
@@ -9710,11 +9729,16 @@ export const products = [
     selection: [
       'Match the Heater, Sensor and Controller by Zone',
       'Mark the heater and sensing point on the tooling drawing. Use the same zone labels in the wiring diagram and the component list.',
-      { anchor: 'cartridge-heater-controller-matching', table: [
+      { anchor: 'cartridge-heater-controller-matching', drawing: {
+        src: '/assets/heatthermo-cartridge-controller-signal-and-load.webp', width: 2304, height: 1776,
+        alt: 'Cartridge heater controller review separating an Omron 12 volt DC SSR drive signal from the 4 ampere AC load of two parallel cartridge heaters',
+        caption: 'In this one-zone example, two 120 V, 240 W cartridges connected in parallel draw 2 A each and 4 A total at rated conditions. Verify the controller’s SSR drive on the signal side. Use the 4 A load, cabinet ambient and heat sink arrangement to review the SSR’s power side.',
+      }, table: [
         ['Circuit or assembly input', 'What to verify'],
         [['Cartridge fit and heat duty', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Give the finished bore range, active length, power, tool material and expected heat-up time. Show the location of any retaining hardware.'],
         [['Sensor and control input', cartridge + 'with-thermocouple/'], 'Identify the intended sensor type and measurement point. A junction built into the cartridge reads near the heater. A separate probe can measure a different point in the tooling.'],
-        [['Rated load and switching', '/temperature-controls/solid-state-relays/'], 'A single 120 V, 240 W resistive heater draws about 2 A at its stated rating. Use the total load per zone and the enclosure and heat sink conditions when reviewing the switching device.'],
+        [['Rated load and switching', '/temperature-controls/solid-state-relays/'], 'A single 120 V, 240 W resistive heater draws about 2 A at its stated rating. Two such heaters in parallel draw 4 A at rated conditions. Use the total per-zone current and the enclosure and heat sink conditions to review the switching device.'],
+        [['SSR drive compatibility and load rating', '#cartridge-controller-catalog-drive-and-load'], 'Check the controller’s drive voltage and available output current against the SSR input. Separately check the SSR’s AC load rating at the installed temperature and with the specified heat sink.'],
         [['Controller and protection', '/temperature-controls/pid/'], 'Specify the controller input, output type and supply. List the required independent temperature limit, protective devices and components to include in the quotation.'],
       ] },
     ],
@@ -9722,6 +9746,7 @@ export const products = [
     questions: [
       ['Can a temperature controller power the cartridge directly?', 'Check the type and rating of the selected output. Some outputs provide only a control signal for a separately rated switching device. Send the controller and load details to review the circuit.'],
       ['What do I need to send for a cartridge heater and controller kit?', 'Send the tool drawing, heating duty, heater voltage and watts, sensor point and number of control zones. List which heater, sensor, controller and switching components you want included.'],
+      ['What is the load current for two cartridge heaters in one control zone?', 'Add the currents of cartridges connected in parallel on the same output. In the example, each 120 V, 240 W cartridge draws 2 A at its rating, giving 4 A total. Confirm the actual circuit arrangement, operating current and available SSR cooling.'],
     ],
     related: ['cartridge-heaters', 'cartridge-heaters-with-thermocouple', 'pid-temperature-controllers', 'solid-state-relays', 'temperature-limit-controllers'],
     guides: [['choose-a-heating-element', 'cartridge-heater-installation', 'Review cartridge mounting and sensing'], 'heating-element-resistance'],
@@ -11303,6 +11328,7 @@ export const guides = [
       ['Review surface and radiant heating layouts', 'For a contact heater, show the mating surface and the available attachment area. For a radiant emitter, give the target position and the working distance.', {
         table: [
           ['Heater', 'Drawing input'],
+          [['Flat strip heater', strip + '#strip-heater-contact-and-expansion'], 'Mark the locating point and check available travel at the sliding mount against relative thermal growth.'],
           [['Polyimide film heater', flexible + 'polyimide/'], 'Thickness limit, film outline, active pattern and lead tab clearance.'],
           [['Aluminum foil heater', flexible + 'aluminum-foil/'], 'Pad footprint, active zones, attachment and conditions at the lead exit and edges.'],
           [['Silicone rubber heater pad', flexible + 'silicone-rubber/'], 'Surface shape, pad footprint, contact or retention method and lead exit.'],

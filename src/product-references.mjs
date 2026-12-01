@@ -280,6 +280,62 @@ const finnedStripReplacementReference = [
   },
 ];
 
+const stripSlotReference = [
+  'Channel Strip Heater Mounting Slot Dimensions',
+  [
+    'Page 8-3 of the ',
+    ['Tempco channel strip heater catalog', 'https://www.tempco.com/Tempco/Resources/08-Strip-Resources/ChannelStripCatalogPages.pdf'],
+    ' lists separate standard and special-bushing mounting slots. The table gives slot width and overall length.',
+  ],
+  {
+    anchor: 'strip-heater-channel-slot-reference',
+    table: [
+      ['Tempco slot configuration', 'Width × length, in', 'Width × length, mm'],
+      ['Standard', '5/16 × 1/2', '7.94 × 12.70'],
+      ['Special bushings', '1/2 × 5/8', '12.70 × 15.88'],
+    ],
+    tableNote: 'For its tab-supported arrangement, Tempco specifies a firm terminal-end mount and freedom for thermal expansion at the opposite end. It specifies full-length clamping on a smooth surface for surface mounting. Review the corresponding instructions for the selected heater.',
+  },
+];
+
+const ptfeClearanceReference = [
+  'PTFE Heater Installation Clearances and Catalog Example',
+  [
+    'Page 4 of the ',
+    ['Process Technology Heater Reference Guide', 'https://www.processtechnology.com/wp-content/uploads/2024/05/heaterinstallation.pdf'],
+    ' gives these installation checks. Apply the instructions for the selected heater construction and tank.',
+  ],
+  {
+    anchor: 'ptfe-heater-manufacturer-clearance-reference',
+    table: [
+      ['Installation check', 'Reference guide minimum'],
+      ['Low-level shutoff above the top of the hot zone', '1 in (25.4 mm)'],
+      ['Sheath clearance from the tank', '1 in (25.4 mm)'],
+      ['Clearance above accumulated parts or sludge', '2 in (50.8 mm)'],
+    ],
+    tableNote: 'The Process Technology HX data sheet separately lists a 10 W/in² design, single-phase ratings from 500 W to 9,000 W and a catalog voltage range of 120 to 480 V. Check the available model and its approved watt density for the actual solution, level, deposit history and agitation.',
+    links: [['View the Process Technology HX data sheet', 'https://www.processtechnology.com/wp-content/uploads/2024/05/hx-datasheet-2022-0521.pdf']],
+  },
+];
+
+const cartridgeControllerReference = [
+  'Catalog Example of PID Drive and SSR Load Checks',
+  'Check the drive and power ratings separately. The following Omron values are reference examples for one heater zone.',
+  {
+    anchor: 'cartridge-controller-catalog-drive-and-load',
+    table: [
+      ['Catalog component', 'Signal side', 'Load-side detail'],
+      ['Omron E5CC-QX2AUM-000 PID controller', '12 V DC ±20% PNP SSR drive, 21 mA maximum output load.', 'Use the output to command a compatible switching input.'],
+      ['Omron G3NA-210B-UTU solid-state relay, DC-input version', '4 to 32 V DC operating input, 7 mA maximum input current.', 'At 40 °C, Omron lists 0.1 to 4 A without a heat sink and 0.1 to 10 A with the specified heat sink.'],
+    ],
+    tableNote: 'The 4 A heater zone reaches the published no-heat-sink limit at 40 °C. Review the actual current, switching duty and cabinet ambient. Use the manufacturer’s derating and installation instructions for the selected relay and heat sink.',
+    links: [
+      ['View the Omron E5CC-U catalog', 'https://www.ia.omron.com/data_pdf/cat/e5_c_e5_c-t_h177-e1_14_18.pdf?id=3101'],
+      ['View the Omron G3NA input and load ratings', 'https://www.ia.omron.com/products/family/992/specification.html'],
+    ],
+  },
+];
+
 const hotRunnerCoilReference = [
   'Mini-Coil Catalog Example With and Without a Thermocouple',
   [
@@ -512,7 +568,7 @@ const thermocoupleTransmitterMountReference = [
     tableNote: 'Use the actual configured input and span when setting up the receiver. At the listed factory scaling, 12 mA corresponds to 300 °C. Verify the loop voltage at the highest specified current.',
     links: [
       ['Check the 4–20 mA loop voltage budget', '#thermocouple-transmitter-loop-voltage'],
-      ['View WIKA data sheet TE 16.01 (pp. 5 and 11)', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-transmitters/ds_te1601_en_co.pdf'],
+      ['View WIKA data sheet TE 16.01 (pp. 5–6 and 11)', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-transmitters/ds_te1601_en_co.pdf'],
     ],
   },
 ];
@@ -883,6 +939,9 @@ const referenceEntries = [
   ['crankcase-heaters', crankcaseBeltHeaterOemReference],
   ['enclosure-heaters', enclosureHeaterThermostatReference],
   ['aluminum-foil-heaters', foilRefrigerationCatalogReference],
+  ['strip-heaters', stripSlotReference],
+  ['ptfe-immersion-heaters', ptfeClearanceReference],
+  ['cartridge-heaters-with-controllers', cartridgeControllerReference],
   ['finned-strip-heaters', finnedStripReplacementReference],
   ['coil-heaters', hotRunnerCoilReference],
   ['duct-temperature-sensors', ductSensorLengthReference],
