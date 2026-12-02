@@ -4265,7 +4265,99 @@ const infraredVoltagePowerReference = [
   },
 ];
 
+const surfaceMountEnvelopeReference = [
+  'Surface-Mount Thermocouple Fit: Separate the Mounting Envelope, Bore and Probe Length',
+  [
+    'The ',
+    ['WIKA TC50 data sheet TE 65.50, 02/2026, page 7', 'https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6550_en_co.pdf'],
+    ' lists different dimensions for the contact block and weld-on sheet. These mounting examples help identify what to measure on the equipment before ordering a surface probe. They are third-party reference configurations; the selected HeatThermo assembly requires its own approved drawing.',
+  ],
+  {
+    anchor: 'surface-thermocouple-mount-envelope-and-bore',
+    drawing: {
+      src: '/assets/heatthermo-surface-thermocouple-mount-envelope-and-bore.webp', width: 2304, height: 1776,
+      alt: 'Surface thermocouple mounting-envelope comparison based on WIKA TC50 dimensions, separating a 30 by 40 by 8 mm contact block and 6.5 mm bore from a 25 by 25 by 3 mm weld-on sheet and complete probe length',
+      caption: 'TC50 source dimensions are B × L × H: the metal contact block is 30 × 40 × 8 mm with a 6.5 mm bore, and the weld-on sheet is 25 × 25 × 3.0 mm. The plan-view bounding rectangles use the same scale, with L horizontal and B vertical. No hole coordinates, sensing-junction position, lead exit or full assembly geometry is inferred.',
+    },
+    table: [
+      ['Source mounting configuration', 'Published mounting fields', 'Separate drawing check'],
+      ['Metal contact block with bore', 'B × L × H = 30 × 40 × 8 mm; bore d = 6.5 mm', 'Verify hole type and coordinates, seating face and available fastener access'],
+      ['Weld-on sheet', 'B × L × H = 25 × 25 × 3.0 mm', 'Verify the approved attachment and actual contact and sensing positions'],
+      ['Complete probe length A', 'Source directs the reader to the drawings on pages 8–9', 'Use the selected cable-end and formed-probe arrangement; the mount outline alone does not define A'],
+    ],
+    tableNote: 'A mounting-block size is not the sensing probe’s outside diameter. Likewise, a 6.5 mm bore field does not establish an M6 thread or locate a hole center. Give the available surface area and height, contact-face profile, fastener or attachment details, lead exit and space for replacement. Mark the real sensing point and the dimension references for complete length A on the approved assembly drawing. Confirm surface curvature, contact retention, local temperature, airflow and insulation for the installed measurement. The source mounting dimensions alone do not establish contact quality, measurement accuracy or HeatThermo production tolerances.',
+    links: [
+      ['Check surface contact, refitting and service access', '#surface-contact-and-service'],
+      ['Match the mounting method to the intended sensing point', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+      ['Dimension an under-fastener washer thermocouple', '/thermocouples/surface-mount/bolt-on/washer/'],
+    ],
+  },
+];
+
+const lowDensityActualDiameterReference = [
+  'Low Density Cartridge Heater Fit: Use Actual Diameter Limits, Not the Nominal Size Label',
+  [
+    'The ',
+    ['Tempco Low-Density Cartridge Heaters catalog, pages 2-35 and 2-36', 'https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/LowDensityCartridgeCatalogPages.pdf'],
+    ' identifies its nominal 1/2 in group with a listed actual diameter of 0.496 in. The dimensional table on page 2-35, Rev. 4 (02-2022), assigns ±0.002 in diameter tolerance to this group. Model LDC00097 is one catalog example: 3 in sheath length, 150 W and 120 V. This identifies a source configuration, not a HeatThermo stock model or an approved replacement fit.',
+  ],
+  {
+    anchor: 'low-density-cartridge-nominal-and-actual-diameter',
+    drawing: {
+      src: '/assets/heatthermo-low-density-cartridge-nominal-and-actual-diameter.webp', width: 2304, height: 1776,
+      alt: 'Low density cartridge heater diameter reference separating nominal half-inch size from a listed 0.496 inch body and plus-or-minus 0.002 inch tolerance, with calculated diametral clearance bounds for an assumed exact 0.500 inch bore',
+      caption: 'Source diameter 0.496 in ±0.002 in gives derived body limits of 0.494–0.498 in. With an independently assumed exact 0.500 in bore, minimum, nominal and maximum diametral clearances are 0.002, 0.004 and 0.006 in respectively. The bore is an illustration, not a universal recommended hole size. All tolerance calculations retain inches instead of mixing rounded metric labels.',
+    },
+    table: [
+      ['Source field or independent calculation', 'Value', 'Meaning for replacement fit'],
+      ['Nominal diameter designation', '1/2 in', 'Size label; do not substitute 0.500 in as the actual body diameter'],
+      ['Listed actual diameter and tolerance', '0.496 in ±0.002 in', 'Derived heater body range: 0.494–0.498 in'],
+      ['Source part example LDC00097', '3 in sheath length; 150 W; 120 V', 'Sheath length is not a statement of active heated length'],
+      ['Assumed exact bore / calculated diametral clearance', '0.500 in / 0.002–0.006 in', 'Bore minus heater diameter; nominal difference 0.004 in'],
+    ],
+    tableNote: 'The smallest diametral clearance uses the largest heater: 0.500 − 0.498 = 0.002 in. The largest uses the smallest heater: 0.500 − 0.494 = 0.006 in. This example excludes bore tolerance and shape errors and does not specify hot clearance. For an actual bore range, minimum diametral clearance uses the smallest bore minus the largest heater; maximum uses the largest bore minus the smallest heater. Measure clean components at a common stated temperature and review roundness, straightness, finish, tool material and thermal expansion. Confirm active-length and cold-end locations, operating loading, retention and removal space on the approved heater and tool drawings before selecting a fit.',
+    links: [
+      ['Keep the existing active-surface loading calculation', '#low-density-cartridge-heater-loading'],
+      ['Check cartridge installation and bore fit', '/guides/choose-a-heating-element/#cartridge-heater-installation'],
+      ['Measure a stuck cartridge replacement and withdrawal path', '/guides/choose-a-heating-element/#stuck-cartridge-heater-replacement'],
+    ],
+  },
+];
+
+const platingProtectorServiceReference = [
+  'Plating Tank Heater Protection: Separate Solution Service Limits, Trip Data and Liquid Level',
+  [
+    'The Type of Protector table in the ',
+    ['Process Technology 3HX data sheet DS_3HX_05212021, page 2', 'https://www.processtechnology.com/wp-content/uploads/2024/05/3hx-datasheet-2022-0521.pdf'],
+    ' groups P1 under replaceable fuse and P8 and P3 under resettable fuse. Each temperature field says “solutions up to.” Those fields describe solution-service selections; they are not stated trip or reset temperatures. Keep the exact device behavior and the installed liquid-level requirements as separate verification items.',
+  ],
+  {
+    anchor: 'plating-heater-protector-service-limit-and-liquid-level',
+    drawing: {
+      src: '/assets/heatthermo-plating-heater-protector-service-limit-and-liquid-level.webp', width: 2304, height: 1776,
+      alt: 'Plating tank heater protector reference distinguishing the 3HX P1 190 F, P8 210 F and P3 250 F solution-service fields from separately required trip and reset data, approved minimum liquid level and power-cutoff verification',
+      caption: 'The 3HX table lists P1 (standard) for solutions up to 190°F, P8 up to 210°F and P3 up to 250°F. These source service fields do not specify operating trip thresholds. The reference sheet supplies no numeric minimum liquid level or hot/cold-zone lengths; obtain the selected assembly’s approved installation and protection data.',
+    },
+    table: [
+      ['3HX source protector option', 'Source wording / group', 'What still requires confirmation'],
+      ['P1 (standard)', 'Solutions up to 190°F; replaceable fuse', 'Actual protector operating conditions and replacement procedure'],
+      ['P8', 'Solutions up to 210°F; resettable fuse', 'Actual trip, reset and restart behavior for the selected device'],
+      ['P3', 'Solutions up to 250°F; resettable fuse', 'Actual trip, reset and restart behavior for the selected device'],
+      ['Installed minimum liquid level', 'No numeric level is established by these option fields', 'Approved heated-span and liquid-level drawing, detector arrangement and power-cutoff test'],
+    ],
+    tableNote: 'A bath-temperature service field is not a measurement of the protector’s trip point. Obtain the actual protector identification, sensing location, operating and reset conditions, permitted restart procedure and functional-test requirements. Separately mark the entire energized heated section, cold sections and lowest allowed liquid level in the installed orientation. Include normal level changes, agitation, rack movement, tank lining and deposit buildup. Review the low-level detection and power-cutoff path and the required over-temperature protection, then test them using the approved procedure. A protector code alone does not prove adequate liquid cover or protection against dry operation. Review chemical compatibility for the full bath and cleaning formulation. The cited third-party options do not establish HeatThermo heater ratings or protective-device performance.',
+    links: [
+      ['Read the manufacturer’s 3HX overview', 'https://www.processtechnology.com/products/electric-immersion-heaters/3hx-ptfe-heater/'],
+      ['Verify active surface loading and minimum submergence', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
+      ['Review the PTFE heater’s chemistry and installation information', '/heating-elements/immersion-heaters/ptfe/'],
+      ['Plan the heater control and protective functions', '/temperature-controls/heater-control-panels/'],
+    ],
+  },
+];
 const referenceEntries = [
+  ['surface-mount-thermocouple', surfaceMountEnvelopeReference],
+  ['low-density-cartridge-heaters', lowDensityActualDiameterReference],
+  ['plating-tank-heaters', platingProtectorServiceReference],
   ['type-n', typeNCurveMismatchReference],
   ['self-adhesive-thermocouples', adhesiveComponentLimitsReference],
   ['infrared-heaters', infraredVoltagePowerReference],

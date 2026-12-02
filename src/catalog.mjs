@@ -811,6 +811,7 @@ export const products = [
       'Show the heater in its operating position with the lowest liquid level, tank lining, racks and perimeter clearance marked.',
       { table: [
         ['Configuration', 'Include in your inquiry'],
+        [['Separate protector service temperature, trip data and liquid level', '#plating-heater-protector-service-limit-and-liquid-level'], 'The 3HX option table’s solution-service limits do not state trip temperatures or minimum liquid level. Obtain the selected heater’s installation and protective-device data.'],
         [['PTFE-sheathed element', immersion + 'ptfe/'], 'Give the complete bath chemistry and cleaning cycle to review the fluoropolymer, seals and supports. Include agitation and any deposits.'],
         [['Titanium-sheathed element', immersion + 'titanium/'], 'Specify the bath formulation, temperature and any required titanium grade. Identify the materials of all wetted hardware.'],
         [['Quartz-sheathed element', immersion + 'quartz/#quartz-immersion-heater-hot-zone-and-level'], 'Provide the full bath and cleaning chemistry, thermal cycle and clearances to moving fixtures.'],
@@ -820,6 +821,10 @@ export const products = [
     ],
     use: 'Typical inquiries include electroplating, surface treatment and associated process baths with specified chemistry and temperature control.',
     questions: [
+      ["Does the 3HX P1 solution-service field mean the protector trips at 190°F?", "No. The cited table says P1 is for solutions up to 190°F. It does not state a 190°F trip threshold. Obtain the actual device’s trip conditions, sensing location and replacement procedure; resettable options also need their reset and restart conditions confirmed."],
+      ["Does a plating heater’s thermal-protector code establish the minimum liquid level?", "No. Verify the entire energized heated span and lowest permitted liquid level on the selected heater’s approved installation drawing. Confirm level changes, the detector and power-cutoff path, and test the protective functions using the approved procedure."],
+      ["Can I choose a plating heater protector using heater wattage alone?", "No. Review the exact bath and cleaning chemistry, operating and peak temperatures, installed heated and cold sections, liquid-level conditions and control arrangement. Obtain the selected protector’s actual operating data and verify the complete protective system."],
+
       ['Should I choose PTFE or titanium for a plating tank?', 'Review compatibility for the exact bath and cleaning conditions. Provide the full chemistry, concentration and temperature, including any additives and the materials of the supports, seals and fittings.'],
       ['How do I size an immersion heater for a plating bath?', 'Give the working volume, starting and target temperatures, warm-up time and expected tank heat losses. Include minimum liquid level, agitation and heated surface area so the specified power can be reviewed for the bath.'],
     ],
@@ -2425,6 +2430,7 @@ export const products = [
       'Show the relationship between the sensing point, mounting hardware and lead exit. Stable contact at the intended point is important for repeatable readings.',
       { table: [
         ['Selection detail', 'What to supply'],
+        [['Separate mounting envelope, bore and complete probe length', '#surface-thermocouple-mount-envelope-and-bore'], 'Use the TC50 source dimensions to distinguish a contact block or sheet outline from the sensing probe diameter, hole details and complete length A.'],
         ['Sensing surface', 'Mark the measurement location, contact area, surface material and shape. Include curvature or features that affect fit.'],
         [['Ring lug or sensing bolt', thermo + 'surface-mount/bolt-on/'], 'Dimension the fastener or pad footprint and the contact side. Show the available height and lead exit.'],
         [['Under-fastener washer sensor', thermo + 'surface-mount/bolt-on/washer/'], 'Measure clearance hole, outer diameter, permitted thickness, equipment contact face and space for a side-exit lead.'],
@@ -2441,6 +2447,10 @@ export const products = [
     ],
     use: 'Surface contact probes can be specified for heated plates, tooling, equipment housings and accessible pipe walls where the required measurement point is on the surface.',
     questions: [
+      ["Are a surface thermocouple’s mounting-block dimensions the same as its probe diameter?", "No. In the TC50 source example, 30 × 40 × 8 mm describes the contact block’s width, length and height. Specify the sensing probe diameter, contact face, real junction position and complete assembly dimensions separately on the approved drawing."],
+      ["Does a 6.5 mm mounting-bore field specify an M6 thread or the hole position?", "No. The cited TC50 field supplies a bore diameter. It does not by itself specify a thread, hole coordinates or the fastener arrangement. Obtain the selected mounting drawing and check the available equipment seating area and assembly access."],
+      ["Can I calculate complete surface-probe length A from the mounting footprint?", "No. The TC50 sheet instructs the reader to interpret complete length A with the cable-end and formed-probe drawings on pages 8–9. A block or sheet footprint alone does not locate the sensing junction, lead transition or length references."],
+
       ['What does a surface-mount thermocouple measure?', 'It measures at the contact location on the surface. Contact pressure, lead routing, nearby airflow and temperature gradients affect the installed reading. For a controlled process, show the exact location to monitor and the operating conditions there.'],
       ['What should a drawing for a ring lug thermocouple show?', 'Include the screw size or hole diameter, available seating area, lug thickness and lead exit angle. Mark the contact face and any limits on assembly height or routing clearance.'],
     ],
@@ -10107,6 +10117,7 @@ export const products = [
       'Use the cylindrical surface of the active length for an average loading estimate. Compare the result with heat transfer in the installed bore and the equipment temperature limits.',
       { anchor: 'low-density-cartridge-heater-loading', table: [
         ['Input or check', 'Worked example or selection detail'],
+        [['Use actual diameter limits rather than the nominal size label', '#low-density-cartridge-nominal-and-actual-diameter'], 'The Tempco 1/2 in group lists a 0.496 in body with ±0.002 in tolerance. Check the selected heater and actual bore limits together.'],
         [['Calculate the active area', '/guides/heating-element-watt-density/#surface-watt-density'], 'A 10 mm diameter and 100 mm actively heated length give about 31.42 cm² of cylindrical surface. Use the specified active span and exclude the cold ends.'],
         [['Compare two loads at the same area', cartridge + 'high-density/'], 'On 31.42 cm², 100 W averages approximately 3.18 W/cm² and 200 W averages 6.37 W/cm². These values compare loading for the example dimensions.'],
         [['Check the real bore fit', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Give the finished bore range, finish and material. Show the support and retention positions and confirm that the heated span stays in the intended heat-transfer region.'],
@@ -10115,6 +10126,10 @@ export const products = [
     ],
     use: 'Typical inquiries include fixture blocks, forming tools and process tooling with space for a longer heated span or a lower power per heater.',
     questions: [
+      ["Does a nominal 1/2 inch low density cartridge heater have a 0.500 inch body?", "Not necessarily. The cited Tempco group lists 0.496 in actual diameter with ±0.002 in diameter tolerance, giving 0.494–0.498 in derived body limits. Use the selected model’s approved dimensions and tolerance rather than the nominal size label."],
+      ["How do the listed cartridge diameter limits affect clearance in an assumed exact 0.500 inch bore?", "Diametral clearance is bore diameter minus heater diameter. For the source 0.494–0.498 in body range, an assumed exact 0.500 in bore gives 0.002–0.006 in clearance, with a nominal 0.004 in difference. This calculation excludes bore tolerance and thermal effects."],
+      ["Is the 0.500 inch example bore a recommended fit for every low density cartridge heater?", "No. It is an independent calculation assumption. Select the actual bore and heater limits together using common measurement conditions, bore shape and finish, tool material, operating loading and thermal expansion. Confirm heated and cold sections and service access on the approved drawings."],
+
       ['How can I lower the watt density of a cartridge heater?', 'For a given sheath diameter, a longer active section gives a greater active area. Lower power over the same area also reduces loading. Confirm heat-up time, bore fit, cold-end locations and available space before selecting the geometry.'],
       ['Should I use overall heater length to calculate cartridge heater watt density?', 'Use the specified heated length and the outside diameter. The cylindrical active surface excludes the cold ends and the lead transition.'],
     ],
@@ -11519,7 +11534,7 @@ export const guides = [
       ['Match the mounting to the sensing point', 'For a threaded port, specify the thread and measure the desired insertion from the installed reference face. For spring-loaded contact, describe the mating feature and installed travel. A drawing that identifies the sensing point helps connect these dimensions to the probe design.', {
         links: [
           ['Type K probe drawing checklist', thermo + 'type-k/#type-k-probe-drawing'],
-          ['Check the sensing point and contact on a surface-mount probe', thermo + 'surface-mount/#surface-contact-and-service'],
+          ['Separate the surface-probe mounting envelope, bore and complete length', thermo + 'surface-mount/#surface-thermocouple-mount-envelope-and-bore'],
           ['Compare multipoint layouts and mark each sensing depth', thermo + 'multipoint/#multipoint-thermocouple-layout'],
           ['Specify an Inconel-sheathed probe by alloy and atmosphere', thermo + 'mineral-insulated/inconel/#inconel-probe-sheath-selection'],
           ['Bayonet adapter fit for spring-loaded probes', accessories + 'bayonet-adapters/'],
@@ -11905,6 +11920,7 @@ export const guides = [
           [['Match a cartridge heater with a controller', cartridge + 'with-controller/#cartridge-heater-controller-matching'], 'Give the sensor input and position, electrical load per zone, controller output and requested kit contents.'],
         ],
         links: [
+          ['Check nominal and actual diameter limits for a low density cartridge', '/heating-elements/cartridge-heaters/low-density/#low-density-cartridge-nominal-and-actual-diameter'],
           ['Compare cartridge part numbers with matching size and wattage', '/heating-elements/cartridge-heaters/#tempco-cartridge-heater-voltage-part-match'],
           ['Check actual diameter limits for miniature catalog parts', '/heating-elements/cartridge-heaters/miniature/#tempco-miniature-cartridge-part-size-match'],
         ],
@@ -12844,6 +12860,7 @@ export const guides = [
         ', including any level changes during operation. Define independent low-level and over-temperature protection for the equipment as appropriate to the design.',
       ], { anchor: 'immersion-heater-submergence',
         links: [
+          ['Keep plating-heater protector service fields separate from trip and liquid-level data', immersion + 'plating-tanks/#plating-heater-protector-service-limit-and-liquid-level'],
           ['Check the largest passing part through a flanged heater nozzle', '/heating-elements/immersion-heaters/flanged/#flanged-heater-reduced-nozzle-clearance'],
           ['Check immersion-thermostat contact ratings at the actual supply voltage', immersion + 'with-thermostat/#immersion-thermostat-contact-rating-and-load'],
           ['Compare screw plug immersed length and material by service', '/heating-elements/immersion-heaters/screw-plug/#tempco-screw-plug-immersed-length-by-medium'],
