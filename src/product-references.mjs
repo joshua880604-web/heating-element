@@ -2691,7 +2691,96 @@ const spaHeaterPlatformReference = [
   },
 ];
 
+const digitalThermometerResolutionReference = [
+  'Digital Thermometer Range Codes, Resolution and Accuracy',
+  [
+    'Pages 68–69 of the ',
+    ['Reotemp DT Digital Thermometer/Transmitter data sheet, TRC-0420', 'https://reotemp.com/wp-content/uploads/2020/04/RTD-Digital-Thermometer-TRC-0420.pdf'],
+    ' distinguish the Celsius range codes and their display increments. The specified accuracy is ±(0.40 + 0.002 × |t|) °C, where t is the measured temperature in °C. These are third-party instrument specifications rather than a HeatThermo accuracy claim.',
+  ],
+  {
+    anchor: 'digital-thermometer-resolution-and-accuracy',
+    drawing: {
+      src: '/assets/heatthermo-digital-thermometer-resolution-and-accuracy.webp', width: 2304, height: 1776,
+      alt: 'Reotemp DT Celsius range-code comparison showing 0.1 degree resolution and 0.6 degree accuracy at 100 degrees, versus 1 degree resolution and 1.2 degree accuracy at 400 degrees, with a separate display ambient limit',
+      caption: 'Applying the source formula gives ±0.6 °C at 100 °C and ±1.2 °C at 400 °C. The 400 °C point belongs to the extended range. Its process range reaches 600 °C, while the specified display ambient range remains 0–50 °C. Verify the installed housing temperature separately.',
+    },
+    table: [
+      ['Reotemp DT Celsius option', 'Display increment', 'Example from the accuracy formula'],
+      ['Range code 2: −50 to 200 °C', '0.1 °C', 'At 100 °C: ±(0.40 + 0.002 × 100) = ±0.6 °C'],
+      ['Range code 4: −200 to 600 °C', '1 °C', 'At 400 °C: ±(0.40 + 0.002 × 400) = ±1.2 °C'],
+    ],
+    tableNote: 'The source lists a Class A Pt1000 sensing element and a three-second display refresh. Element tolerance, complete instrument accuracy, display increment and response in the installed stem or thermowell describe different characteristics. Include the medium, immersion, housing environment and required verification when reviewing a complete measurement. The range codes identify options in the cited DT family rather than complete order numbers.',
+    links: [
+      ['Check a remote display when the reading point is away from the process', '/temperature-sensors/digital-thermometers/remote-reading/#remote-digital-thermometer-length-codes'],
+      ['Separate the probe, readout and complete-assembly checks', '/guides/temperature-sensor-calibration/#decide-which-part-of-the-measurement-chain-to-check'],
+    ],
+  },
+];
+
+const remoteDigitalThermometerLengthReference = [
+  'Remote Thermometer Connection Length and Probe Insertion Are Separate',
+  [
+    'Page 73 of the ',
+    ['Reotemp DTR Remote Digital Thermometer/Transmitter data sheet, TRC-0420', 'https://reotemp.com/wp-content/uploads/2020/04/RTD-Digital-Remote-TRC-0420.pdf'],
+    ' gives DTRBXNA01013A240A-R3 as an example order number. Its connection-length code 010 and stem-length code 240 use different units. Compare them with the protected route and the insertion needed on the equipment drawing.',
+  ],
+  {
+    anchor: 'remote-digital-thermometer-length-codes',
+    drawing: {
+      src: '/assets/heatthermo-remote-thermometer-connection-and-stem-length.webp', width: 2304, height: 1776,
+      alt: 'Reotemp DTR order-code comparison showing connection length B code 010 as 10 feet or 3048 mm, stem length X code 240 as 24 inches or 609.6 mm, and the front-flange mounting requirement for back connection',
+      caption: 'The length bars use the same scale to compare 10 ft of protected connection with a 24 in stem. They illustrate order-code values rather than mechanical datum positions. The source example uses a back flange and bottom connection. Its separate front-flange option requires back-connection style A.',
+    },
+    table: [
+      ['Source ordering field', 'Example or constraint', 'What it specifies'],
+      ['Connection length B', 'Code 010 = 10 ft = 3,048 mm', 'The protected connection route between the readout and probe.'],
+      ['Stem length X', 'Code 240 = 24 in = 609.6 mm', 'Probe stem length under the source drawing’s reference convention.'],
+      ['Front flange, option F', 'Requires style A, back connection', 'Mounting and connection style are selected together. If a 4–20 mA option is selected, the source limits front-flange mounting to output location S.'],
+    ],
+    tableNote: 'The DTR sheet calls the protected connection length B “capillary length” and identifies a Pt1000 RTD sensing element. Keep that field separate from insertion and from the letter B used for the back-flange mounting option. Draw the actual route, bends, entry and service access. Confirm the complete matched assembly before extending or replacing the connection. The source offers metric stem codes separately, including M0100 for a 100 mm stem.',
+    links: [
+      ['Compare instrument range, display resolution and accuracy', '/temperature-sensors/digital-thermometers/#digital-thermometer-resolution-and-accuracy'],
+      ['Check the probe seating position inside a thermowell', '/guides/thermowell-selection-guide/#thermowell-insertion'],
+    ],
+  },
+];
+
+const thermocoupleWelderWireAndEnvelopeReference = [
+  'Thermocouple Welder Wire Capacity and Bench Envelope',
+  [
+    'The ',
+    ['Labfacility L60+ data sheet', 'https://www.labfacility.com/media/productattach/d/a/datasheet_-_l60_thermocouple_fine_wire_welder_with_full_accessory_kit_2021_1.pdf'],
+    ' lists order XE-6101-001 and a wire capacity up to 1.1 mm diameter. The ',
+    ['L60+ operating manual', 'https://www.labfacility.com/media/productattach/0/5/050004_om_i_l60_welder_manual.pdf'],
+    ' treats wire preparation, alloy combination and weld inspection as part of setting the process. Its wire diameter is separate from a finished probe’s sheath or bead diameter.',
+  ],
+  {
+    anchor: 'thermocouple-welder-wire-and-envelope',
+    drawing: {
+      src: '/assets/heatthermo-thermocouple-welder-wire-size-and-bench-space.webp', width: 2304, height: 1776,
+      alt: 'Labfacility L60 plus reference comparing illustrative 0.30 mm conductors with the catalog 1.1 mm wire capacity and showing a 220 by 250 mm instrument footprint with 120 mm body height',
+      caption: 'The two 0.30 mm wires are an illustrative size comparison. The larger circle represents the cited maximum conductor diameter. The plan view uses the catalog body width and depth; leads, gas hose, operator access and fixture space require separate allowances.',
+    },
+    table: [
+      ['Labfacility reference field', 'Published value'],
+      ['Model and order number', 'L60+ Fine Wire Welder, XE-6101-001'],
+      ['Welding capacity', 'Wires up to 1.1 mm diameter'],
+      ['Instrument body dimensions', '220 mm wide × 120 mm high × 250 mm deep'],
+      ['Listed supply options', '110–120 V AC or 220–250 V AC, 50–60 Hz'],
+    ],
+    tableNote: 'Confirm the selected unit’s supply configuration before connection. Qualify sample welds using the actual alloy pair, conductor size, preparation and holding method. The manual describes a spherical bead as the intended result and a flattened bead as a sign of excessive energy. Use the applicable operating procedure and acceptance criteria rather than treating the maximum wire size as proof that every junction geometry is suitable.',
+    links: [
+      ['Specify fine-wire conductors and the required junction', '/thermocouples/fine-wire/'],
+      ['Check continuity and response of the finished thermocouple', '/guides/how-to-test-a-thermocouple/#check-millivolt-polarity-and-response'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['industrial-digital-thermometers', digitalThermometerResolutionReference],
+  ['remote-reading-digital-thermometers', remoteDigitalThermometerLengthReference],
+  ['thermocouple-welders', thermocoupleWelderWireAndEnvelopeReference],
   ['heating-cables', heatTraceExposureAndVoltageReference],
   ['pellet-stove-igniters', pelletIgniterMountingAndResistanceReference],
   ['hot-tub-heating-elements', spaHeaterPlatformReference],
