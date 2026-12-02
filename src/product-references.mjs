@@ -2949,7 +2949,97 @@ const miBendAndTransitionReference = [
   },
 ];
 
+const micaStripTerminationReference = [
+  'Mica Strip Heater Terminations: Width and Terminal Spacing',
+  [
+    'Pages 8-21–8-22 of the ',
+    ['Tempco Mica Strip Heater catalog', 'https://www.tempco.com/Tempco/Resources/08-Strip-Resources/MicaStripCatalogPages.pdf'],
+    ' distinguish the general strip-width minimum from the width needed by each termination style. Select the terminal layout before checking whether the strip and its wiring fit the equipment.',
+  ],
+  {
+    anchor: 'mica-strip-heater-terminal-layout-and-width',
+    drawing: {
+      src: '/assets/heatthermo-mica-strip-heater-terminal-layout-and-width.webp', width: 2304, height: 1776,
+      alt: 'Mica strip heater terminal layouts T1, T2 and T3 with minimum strip widths and separate center-to-center spacing for 8-32 and 10-32 posts',
+      caption: 'The cited T1 and T2 layouts require at least 7/8 in (22.225 mm) width, while T3 requires 2 in (50.8 mm). The sketches identify termination arrangements rather than production dimensions. Terminal spacing and mounting-slot centers are separate requirements.',
+    },
+    table: [
+      ['Tempco termination style', 'Screw-terminal arrangement', 'Published minimum width'],
+      ['T1', 'At opposite ends', '7/8 in = 22.225 mm'],
+      ['T2', 'Tandem at one end', '7/8 in = 22.225 mm'],
+      ['T3', 'Parallel at one end', '2 in = 50.8 mm'],
+    ],
+    tableNote: 'The catalog’s general minimum strip width is 5/8 in and may vary with termination; it does not establish that every terminal style fits that width. For the illustrated T2/T3 post terminals, the center spacing A is 3/4 in (19.05 mm) for 8-32 posts or 7/8 in (22.225 mm) for 10-32 posts. Specify the actual terminal locations, mounting pattern, connector and insulation clearance. Tempco calls for full-length contact with a clean, smooth mating surface and suitable clamping; body mounting holes require review of the heating track. These are source-specific options, not HeatThermo stock model numbers.',
+    links: [
+      ['Check strip contact and mounting', '/guides/choose-a-heating-element/#mount-contact-heaters'],
+      ['View the source installation and tolerance sheet', 'https://www.tempco.com/Tempco/Resources/08-Strip-Resources/MicaStripSpecsTolrncs.pdf'],
+    ],
+  },
+];
+
+const washdownHeaterClearanceReference = [
+  'Washdown Unit Heater: Mounting Orientation, Front Clearance and Cleaning',
+  [
+    'The ',
+    ['Chromalox HD3D catalog, pages F-17–F-19', 'https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-hd3d.ashx?rev=0d189060eac14c72a211a665a9cf60ad&hash=CBE6A73FFF4CEA0763B6C6BF43943AD1'],
+    ' lists HD3D-1000, PCN 520321, as a 10 kW, 480 V, three-phase, 60 Hz example. Its mounting-height footnote separates horizontal from vertical airflow. The ',
+    ['HD3D PF200 installation manual, August 2019, pages 5 and 10', 'https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/im/im-pf200.ashx?rev=eedfb562c1894d028b15f0ec8feb3082&hash=DED1640503104E9CEEA61E06A78238EB'],
+    ' also specifies front clearance and limits the cleaning method.',
+  ],
+  {
+    anchor: 'washdown-unit-heater-mounting-and-cleaning',
+    drawing: {
+      src: '/assets/heatthermo-washdown-unit-heater-mounting-and-cleaning.webp', width: 2304, height: 1776,
+      alt: 'Washdown unit heater reference comparing horizontal and vertical minimum mounting heights, with 5 ft front clearance separated from a 40 ft catalog air throw',
+      caption: 'For the cited HD3D-1000 reference, the catalog lists a 7 ft horizontal mounting height and a 10 ft minimum for vertical mounting. The installation manual requires at least 5 ft clearance in front. The 40 ft horizontal throw is an air-delivery figure, not that front-clearance requirement.',
+    },
+    table: [
+      ['HD3D reference field', 'Published value', 'What to check'],
+      ['Example unit', 'HD3D-1000, PCN 520321; 10 kW, 480 V, three phase, 60 Hz', 'Match the complete part, supply and installation instructions.'],
+      ['Mounting height', 'Horizontal: 7 ft; vertical: at least 10 ft', 'Use the orientation and mounting references in the manufacturer’s drawing.'],
+      ['Front clearance / horizontal throw', 'At least 5 ft / catalog 40 ft', 'Keep installation clearance separate from room air-distribution data.'],
+    ],
+    tableNote: 'Exact unit conversions are 7 ft = 2.1336 m, 10 ft = 3.048 m and 5 ft = 1.524 m. Other side, rear and ceiling clearances must follow the selected unit’s mounting figures. The manual permits cleaning with water at city pressure after isolation and cooling and explicitly prohibits high-pressure cleaning systems. Obtain approval for the actual cleaning agents and exposure; the washdown description does not specify an unlimited cleaning-pressure rating. These are third-party unit references rather than HeatThermo enclosure or performance ratings.',
+    links: [
+      ['Select the heater by heat-transfer method and installation', '/guides/choose-a-heating-element/#start-with-heat-transfer'],
+      ['Describe the cleaning exposure and available space', '/guides/choose-a-heating-element/#fit-the-available-space'],
+    ],
+  },
+];
+
+const overSideTankClearanceReference = [
+  'Over-the-Side Heater: Straight and Circular Tank-Clearance References',
+  [
+    'Page B-120 of the ',
+    ['Chromalox TLS/KTLS catalog', 'https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-tls-ktls.ashx?rev=eabf13c285d14bd5a2fb2dc3d17e967e&hash=AD8C75EB212ED0441F12B1D3665905EC'],
+    ' gives separate minimum tank-clearance dimensions for straight and circular elements at the same electrical rating. The ',
+    ['PD411-10 installation manual, January 2025, pages 6–7 and 12', 'https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/im/im-pd411.ashx?rev=43fe5a3411d24b27945b12bc33e40ede&hash=56206095A6414CC937A47E1942A6EB35'],
+    ' treats liquid cover above the effective heated portion separately from riser length.',
+  ],
+  {
+    anchor: 'over-the-side-heater-catalog-tank-clearance',
+    drawing: {
+      src: '/assets/heatthermo-over-the-side-heater-catalog-tank-clearance.webp', width: 2304, height: 1776,
+      alt: 'Over-the-side immersion heater comparison showing TLS and KTLS minimum tank-clearance dimensions of 12.25 and 10.625 in, with separate riser-length and liquid-cover requirements',
+      caption: 'The two catalog examples are 3 kW, 240 V, three phase, with A = 36 in risers. Their minimum tank-clearance dimension B is 12-1/4 in (311.15 mm) for TLS-330A-036 and 10-5/8 in (269.875 mm) for KTLS-330A-036. B is the source’s clearance dimension, not a stated coil outside diameter.',
+    },
+    table: [
+      ['Chromalox catalog part', 'Element form and riser A', 'Minimum tank clearance B'],
+      ['TLS-330A-036, PCN 277499', 'Straight; 36 in = 914.4 mm', '12-1/4 in = 311.15 mm'],
+      ['KTLS-330A-036, PCN 183644', 'Circular; 36 in = 914.4 mm', '10-5/8 in = 269.875 mm'],
+    ],
+    tableNote: 'The cited parts have stainless steel risers and elements. Check suitability for the actual liquid and deposits. PD411 gives 6–8 in (152.4–203.2 mm) of liquid above the effective heated portion as its guidance; confirm the required cover for the selected unit. Riser A, tank clearance B, active-section boundaries and liquid cover are different quantities. Compare the actual cover in the rim-layout example with the selected installation requirement. The cited construction calls for tank-bottom support and clearance above expected sludge. Mark support, obstruction and withdrawal requirements on the complete tank drawing. These source examples do not establish a universal clearance or HeatThermo rating.',
+    links: [
+      ['Measure the operating and lift-out positions from the rim', '#over-the-side-rim-and-lift-clearance'],
+      ['Check liquid cover above the complete active section', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['mica-strip-heaters', micaStripTerminationReference],
+  ['washdown-unit-heaters', washdownHeaterClearanceReference],
+  ['over-the-side-immersion', overSideTankClearanceReference],
   ['high-temperature', furnaceElementWireReference],
   ['ceramic-sheathed-thermocouples', ceramicAssemblySupportReference],
   ['mineral-insulated', miBendAndTransitionReference],
