@@ -2601,7 +2601,100 @@ const infraredPanelLoadingReference = [
   },
 ];
 
+const heatTraceExposureAndVoltageReference = [
+  'Heat Trace Maintenance, Exposure Duration and Supply Voltage',
+  [
+    'Pages 1–3 of ',
+    ['Raychem BTV data sheet H51086, issue 2504', 'https://cdn.chemelex.com/Product%20Documents/Data%20Sheets/RAYCHEM-DS-H51086-BTV-EN.pdf'],
+    ' separate maximum maintenance or continuous exposure from intermittent exposure. The sheet lists 5BTV1-CR, part 208489-000, for 100–130 V AC and 5BTV2-CR, part 414809-000, for 200–277 V AC. The adjustment factors below apply to 5BTV2-CR/CT relative to its 240 V data.',
+  ],
+  {
+    anchor: 'heat-trace-exposure-and-voltage-reference',
+    drawing: {
+      src: '/assets/heatthermo-heat-trace-continuous-and-intermittent-limits.webp', width: 2304, height: 1776,
+      alt: 'Raychem BTV temperature conditions showing 65 degrees Celsius maximum maintenance or continuous exposure and 85 degrees intermittent exposure for 1000 cumulative hours, with separate output and circuit-length factors',
+      caption: 'The cited BTV sheet gives 65 °C for maximum maintenance or continuous exposure, and 85 °C for intermittent exposure up to 1,000 cumulative hours, both with power on or off. An illustrative 75 °C continuous maintenance duty exceeds the 65 °C limit. The 240 V factors shown below are the reference baseline.',
+    },
+    table: [
+      ['5BTV2-CR/CT supply', 'Power output multiplier', 'Circuit length multiplier'],
+      ['208 V', '0.91', '0.94'],
+      ['240 V reference', '1.00', '1.00'],
+      ['277 V', '1.08', '1.09'],
+    ],
+    tableNote: 'Apply each factor to the corresponding manufacturer output or circuit-length data for the exact cable. Check the nominal output curve at the required metal-pipe temperature and the actual voltage. Maximum exposure temperature alone does not establish available heat or permitted continuous duty. Include cleaning and shutdown temperatures, their duration, minimum startup temperature, circuit protection and the specified connection system in the design review.',
+    links: [
+      ['Check self-regulating cable circuit length at cold startup', '/heating-elements/heating-cables/self-regulating/#self-regulating-cable-raychem-btv-reference'],
+      ['Check zone and circuit lengths for a constant-wattage cable', '/heating-elements/heating-cables/constant-wattage/#thermon-fp-circuit-length-reference'],
+      ['Mark the full pipe route, insulation and controls', '/guides/choose-a-heating-element/#heat-trace-installation'],
+    ],
+  },
+];
+
+const pelletIgniterMountingAndResistanceReference = [
+  'Pellet Igniter Mounting Diameters and Specified Cold Resistance',
+  [
+    'The ',
+    ['FKK PSx-1-240-B drawing', 'https://plug.fkk-corporation.com/images/2_Plugs/07_Pellet_Igniter/Pellet_system_heater_PSx-1-240-B_drawing.pdf'],
+    ' and ',
+    ['PSx-2-240-B drawing', 'https://plug.fkk-corporation.com/images/2_Plugs/07_Pellet_Igniter/Pellet_system_heater_PSx-2-240-B_drawing.pdf'],
+    ' identify different mounting features. Their respective ',
+    ['PSx-1 specification data', 'https://plug.fkk-corporation.com/images/2_Plugs/07_Pellet_Igniter/Pellet_system_heater_PSx-1-240-B_data-sheet.pdf'],
+    ' and ',
+    ['PSx-2 specification data', 'https://plug.fkk-corporation.com/images/2_Plugs/07_Pellet_Igniter/Pellet_system_heater_PSx-2-240-B_data-sheet.pdf'],
+    ' both specify cold resistance at 23 ±1 °C. Use these third-party examples to distinguish mounting fit, cold acceptance and operating power.',
+  ],
+  {
+    anchor: 'pellet-igniter-mounting-and-resistance',
+    drawing: {
+      src: '/assets/heatthermo-pellet-igniter-mounting-and-cold-resistance.webp', width: 2304, height: 1776,
+      alt: 'FKK PSx pellet igniter mounting-diameter comparison of a 26 mm ceramic flange and a 17.7 mm ceramic bushing, with tolerances and a separate cold-resistance test range at 23 plus or minus 1 degree Celsius',
+      caption: 'The bars compare mounting diameters rather than full assembly outlines. Both specification sheets list 40.15–49.13 Ω at 23 ±1 °C and a 310 W free-air power entry at 230 V. The calculated operating-equivalent resistance, 230² ÷ 310 ≈ 170.6 Ω, is not the cold-meter acceptance range.',
+    },
+    table: [
+      ['FKK reference model', 'Mounting feature from its drawing', 'Specified cold resistance'],
+      ['PSx-1-240-B', 'Ceramic flange, Ø26 ±0.5 mm', '40.15–49.13 Ω at 23 ±1 °C'],
+      ['PSx-2-240-B', 'Ceramic bushing, Ø17.7 +0.1/−0.4 mm', '40.15–49.13 Ω at 23 ±1 °C'],
+    ],
+    tableNote: 'Match the mounting seat, installed tip and ignition air path to the approved appliance drawing. FKK distinguishes external-air heating and through-hole structures in this family. The specification sheets list 180 °C heat resistance for the lead wires and shrink tubing, so review temperature at the lead transition separately from the ceramic body. For a disconnected cold-resistance check, use the specified measurement temperature, model and revision. These source values do not define acceptance limits for a HeatThermo igniter.',
+    links: [
+      ['Compare rated-load resistance with the specified cold test', '/guides/heating-element-resistance/#cold-and-insulation-resistance'],
+      ['Provide the complete heater installation envelope', '/guides/choose-a-heating-element/#fit-the-available-space'],
+    ],
+  },
+];
+
+const spaHeaterPlatformReference = [
+  'Spa Heater Assemblies With Similar Power and Different Control Platforms',
+  [
+    'The ',
+    ['Gecko Depot heat.wav catalog', 'https://www.geckodepot.com/Produit/ListeProduit.aspx?IdCat=783&IdSCat=10002350'],
+    ' lists these complete heater assemblies with a nominal 2 in heater designation, a flow sensor and a temperature probe. Read the original assembly code and the listed control platform together. These references identify complete OEM assemblies rather than dimensions or approvals for a custom bare element.',
+  ],
+  {
+    anchor: 'spa-heater-part-and-control-platform',
+    drawing: {
+      src: '/assets/heatthermo-spa-heater-part-and-control-platform.webp', width: 2304, height: 1776,
+      alt: 'Gecko heat.wav catalog comparison showing two 4 kW assemblies for different controller platforms and a separate 5.5 kW assembly, with original part codes and nominal 2 inch designation',
+      caption: 'The source lists 0613-421009 for in.yj at 4 kW and 9920-102283 for in.xe, in.ye and in.yt at 4 kW. Its 9920-102282 description lists in.xe-V2 and in.ye at 5.5 kW. Match the precise generation and OEM replacement information before using the assembly references.',
+    },
+    table: [
+      ['Gecko reference code', 'Listed power and designation', 'Source control platform'],
+      ['0613-421009', '4 kW, nominal 2 in; 4 ft cables listed', 'in.yj'],
+      ['9920-102283', '4 kW, nominal 2 in', 'in.xe, in.ye, in.yt'],
+      ['9920-102282', '5.5 kW, nominal 2 in', 'in.xe-V2 and in.ye in the source description'],
+    ],
+    tableNote: 'A common product-family name, power or nominal connection size does not establish interchangeability. Confirm the original part, rated voltage, control-pack generation, sensor and power connectors, cable lengths, seals and specified flow and temperature protection. Use the actual chamber and fitting drawings for dimensions. For a custom element inquiry, also provide tube geometry, terminal centers and seal seats so the element can be reviewed separately from the complete OEM assembly.',
+    links: [
+      ['Review minimum flow and the flow-through heating duty', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'],
+      ['Specify the liquid and terminal fit for a custom immersion element', '/heating-elements/immersion-heaters/'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['heating-cables', heatTraceExposureAndVoltageReference],
+  ['pellet-stove-igniters', pelletIgniterMountingAndResistanceReference],
+  ['hot-tub-heating-elements', spaHeaterPlatformReference],
   ['industrial-convection-heaters', convectorHousingAndVoltageReference],
   ['duct-heaters', finnedDuctAirflowReference],
   ['infrared-heating-panels', infraredPanelLoadingReference],

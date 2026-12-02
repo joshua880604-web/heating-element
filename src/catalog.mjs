@@ -5422,7 +5422,7 @@ export const products = [
     text: 'Ceramic and metal cartridge ignition elements configured to OEM pellet stove drawings or original part specifications.',
     intro: 'A pellet stove igniter is an electrically heated component fitted to the stove’s ignition assembly. For a custom inquiry, share the original part reference or assembly drawing, the installed geometry and the electrical rating. The heater type, mount, insertion depth and wiring are reviewed together.',
     options: ['Ceramic or metal cartridge-style construction by original part specification', 'Support, collar and insertion dimensions reviewed against the appliance drawing', 'Lead insulation, length and connector by harness drawing'],
-    specs: ['Stove model or assembly drawing, original igniter number, photos and nameplate if available', 'Heated body shape, diameter or width, insertion length and mounting interface', 'Voltage, wattage per igniter and original controller or duty specification', 'Lead length and route, temperature at the termination, connector reference and pinout'],
+    specs: ['Stove model or assembly drawing, original igniter number, photos and nameplate if available', 'Heated body shape, diameter or width, insertion length and mounting interface', 'Voltage, wattage per igniter, specified cold resistance and test temperature, and original controller or duty specification', 'Lead length and route, temperature at the termination, connector reference and pinout'],
     selection: [
       'Match the Pellet Stove Igniter to the Original Assembly',
       'Locate the mounting face, heater tip and lead exit on a dimensioned drawing. Include the original appliance or igniter data so construction, fit and electrical requirements can be reviewed.',
@@ -5432,6 +5432,7 @@ export const products = [
         ['Metal cartridge-style igniter', 'Give the body diameter, insertion length, heated and unheated sections and collar or bracket location.'],
         ['Original igniter and controller match', 'Record the stove model, original igniter part number, rated voltage and watts, collar drawing, lead length and connector together. If an ignition cycle is specified, include its on-time, restart interval and the airflow conditions used for acceptance.'],
         [['Check the original ignition air path', '/guides/heating-element-resistance/#cold-and-insulation-resistance'], 'Mark the installed tip relative to the air sleeve and burn area. Give the original power and controller sequence, and show any stop or bracket that locates the igniter in the sleeve.'],
+        [['Compare mounting features and the cold-resistance test', '#pellet-igniter-mounting-and-resistance'], 'The FKK reference drawings identify a Ø26 mm ceramic flange and a Ø17.7 mm bushing on different models. Check the complete locating feature and the specified resistance at its test temperature rather than selecting by the approximate wattage class alone.'],
       ] },
     ],
     use: 'Typical inquiries include OEM pellet stove ignition assemblies and made-to-drawing igniter replacements.',
@@ -5439,9 +5440,12 @@ export const products = [
       ['How does a pellet stove igniter heat the fuel?', 'The electrical element supplies heat at the ignition point. Depending on the stove design, the igniter heats the air entering the burn area or transfers heat near the pellets. Match the element position, airflow, clearances and electrical rating to the approved assembly.'],
       ['What should I include with a pellet stove igniter inquiry?', 'Send the stove model and original part number if known, heater photos, the mounting and insertion dimensions, rated voltage and wattage, and the lead connector details.'],
       ['How do I identify the igniter construction?', 'Use the original part drawing or markings and provide a photo of the full component. Note the heater body profile, mounting collar, insertion length and lead termination so the construction can be reviewed.'],
+      ['Which mounting dimensions differ in the FKK pellet igniter examples?', 'The cited PSx-1-240-B drawing specifies a Ø26 ±0.5 mm ceramic flange. PSx-2-240-B uses a Ø17.7 mm bushing with +0.1/−0.4 mm limits. They use different locating arrangements, so confirm the seat, inserted tip and air path on the approved appliance drawing.'],
+      ['Can I use voltage squared divided by operating watts as the cold-resistance limit?', 'Use the manufacturer’s specified cold test. Both cited FKK sheets list 40.15–49.13 Ω at 23 ±1 °C and a 310 W free-air power entry at 230 V. The calculated operating-equivalent value, about 170.6 Ω, is not their cold-meter acceptance range. Verify the exact model, revision and measurement condition.'],
+      ['Can the igniter leads run at the ceramic body temperature?', 'Check the lead and transition limits separately. The cited FKK sheets list 180 °C heat resistance for the lead wires and shrink tubing. Locate those parts using the approved assembly drawing and compare the actual temperature along the route with their own material limits.'],
     ],
     related: ['cartridge-heaters', 'ptc-ceramic-heaters', 'high-temperature-lead-wire'],
-    guides: ['choose-a-heating-element'],
+    guides: ['choose-a-heating-element', ['heating-element-resistance', 'cold-and-insulation-resistance', 'Match the cold-resistance test and temperature']],
   },
   {
     id: 'open-coil-heaters', path: '/heating-elements/open-coil-heaters/', group: 'specialty', name: 'Open-Coil Heaters & Resistance Wire',
@@ -5532,9 +5536,9 @@ export const products = [
     title: 'Industrial Heat Trace Cables for Pipes & Equipment',
     description: 'Specify custom heat trace cable for pipes or equipment by maintained temperature, ambient exposure, heated length, insulation and supply voltage.',
     text: 'Heating cable configurations for temperature maintenance and equipment protection.',
-    intro: 'Scope a heating cable using target maintenance temperature, insulation, supply voltage and the installation environment.',
+    intro: 'A heat trace cable supplies heat along a pipe or equipment surface to offset heat loss. Compare its output at the required maintenance temperature with that heat loss. Check continuous and intermittent exposure, the actual supply voltage and cold-start circuit requirements separately.',
     options: ['Constant-wattage and self-regulating inquiries', 'Pipe, vessel and equipment heating', 'Termination and control requirements'],
-    specs: ['Pipe diameter, material, length and fittings, or vessel dimensions', 'Required maintenance temperature, minimum ambient temperature and maximum exposure', 'Insulation material and thickness, location and weather exposure', 'Supply voltage, circuit length, sensor location and termination requirements'],
+    specs: ['Pipe diameter, material, length and fittings, or vessel dimensions', 'Required maintenance temperature, minimum startup ambient, continuous and intermittent exposure temperatures, durations and power state', 'Insulation material and thickness, location and weather exposure', 'Actual supply voltage range, circuit length, sensor location and termination requirements'],
     selection: [
       'Industrial Heat Trace Cable Application Inputs',
       'Start with the surface temperature to maintain and the expected heat loss. Include the complete circuit and the sections where the pipe or equipment loses more heat.',
@@ -5548,6 +5552,7 @@ export const products = [
         [['Circuit and controls', '/guides/choose-a-heating-element/#heat-trace-installation'], 'Voltage, proposed circuit lengths, start-up conditions, termination locations and control sensor position. Confirm the circuit and protection requirements for the cable selected.'],
         [['Separate straight run length from service allowances', '/guides/choose-a-heating-element/#heat-trace-installation'], 'Mark the pipe route and valve or support sections that change heat loss. Identify connection ends and any service allowance separately from the active length in each circuit.'],
         [['Compare the total heat required along the pipe route', '/guides/choose-a-heating-element/#heat-trace-installation'], 'An assumed heat loss of 18 W/m over a uniform 12 m section gives 216 W for that section. Assess valves and supports separately and compare cable output at the specified maintenance temperature and voltage.'],
+        [['Check continuous exposure and the actual supply voltage', '#heat-trace-exposure-and-voltage-reference'], 'The cited BTV data sheet separates 65 °C continuous maintenance or exposure from 85 °C intermittent exposure with a cumulative duration limit. Its 5BTV2 voltage adjustments use different factors for output and circuit length.'],
       ] },
     ],
     use: 'Applications include temperature maintenance, freeze protection and heating along pipes or equipment surfaces.',
@@ -5556,6 +5561,9 @@ export const products = [
     questions: [
       ['How hot does heat trace cable get?', 'Cable temperature depends on its output, pipe temperature, insulation and surroundings. Confirm the maximum maintenance and exposure temperatures for the cable and the pipe or vessel limit. Include cold-start conditions and any control requirements in the inquiry.'],
       ['When should I consider self-regulating heat trace cable?', 'Consider it where heat loss or temperature varies along the installation. Specify the pipe or equipment material, insulation, minimum ambient temperature, maintenance temperature and supply voltage. Include circuit length and control requirements in the inquiry.'],
+      ['Can a cable with an 85 °C exposure limit maintain a pipe at 75 °C?', 'Check the continuous rating and the exposure duration. The cited Raychem BTV sheet limits maintenance or continuous exposure to 65 °C and permits 85 °C only as intermittent exposure for up to 1,000 cumulative hours. A 75 °C continuous maintenance requirement exceeds that product’s 65 °C limit.'],
+      ['Does turning off a heat trace cable remove its continuous exposure limit?', 'No. The cited BTV sheet states its 65 °C continuous and 85 °C intermittent limits with power on or off. Include shutdown, cleaning and process-upset temperatures and their duration when reviewing the cable. Apply the selected product’s own specification.'],
+      ['Does a 5BTV2 cable have the same output at 208 V and 277 V?', 'Raychem lists output multipliers of 0.91 at 208 V and 1.08 at 277 V relative to its 240 V data for 5BTV2-CR/CT. Its circuit-length factors are separately 0.94 and 1.09. Use the relevant output curve and circuit table for the actual voltage and maintenance or startup conditions.'],
     ],
   },
   {
@@ -7859,7 +7867,7 @@ export const products = [
     text: 'Tubular elements fitted to a specified spa or hot tub flow-through heater chamber.',
     intro: 'A hot tub heating element transfers heat to water circulating inside a heater chamber. For a replacement or OEM project, match the tube and terminal geometry to the chamber drawing. Include water chemistry, flow and the equipment’s specified control and protection requirements.',
     options: ['Tubular element profile by chamber drawing', 'Sheath material and terminal seal geometry by water and equipment specification', 'Voltage, power and cold-end layout by original or OEM requirements'],
-    specs: ['Heater assembly reference and drawing, chamber inside dimensions and direction of flow', 'Tube diameter, overall length, leg spacing, terminal centers, gasket and mounting details', 'Water type, sanitizer and salt exposure, flow range and applicable temperature and pressure limits', 'Voltage, watts and circuit details, specified flow interlock, temperature limits and quantity'],
+    specs: ['Heater assembly and control-pack references and generation, chamber drawing and direction of flow', 'Tube diameter, overall length, leg spacing, terminal centers, gasket and mounting details', 'Water type, sanitizer and salt exposure, flow range and applicable temperature and pressure limits', 'Voltage, watts and circuit details, specified flow interlock, temperature limits and quantity'],
     selection: [
       'Match the Heater Chamber, Seals and Water Flow',
       'Send a section drawing showing the heater chamber, element position and sensor ports. Mark the terminal reference face and use it for the element measurements.',
@@ -7869,12 +7877,16 @@ export const products = [
         [['Water and flow duty', circulation], 'State water chemistry, flow range, temperature and any pressure limits. Include the original sheath material if specified.'],
         [['Electrical and control requirements', '/guides/heating-element-resistance/'], 'Give the original voltage, watts and control interfaces, including the equipment’s specified flow and temperature protections.'],
         [['Verify the heating chamber at minimum pump flow', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'Give the minimum flow accepted by the equipment, chamber size and arrangement of temperature and flow sensors. Include the approved control and water-chemistry requirements for the heater replacement.'],
+        [['Identify the original assembly and control platform', '#spa-heater-part-and-control-platform'], 'The Gecko reference listings include two 4 kW assemblies for different control-platform descriptions. Compare the exact part and pack generation, sensor and power connectors, cable length and required protection rather than selecting by nominal power and connection size alone.'],
       ] },
     ],
     use: 'Typical inquiries include OEM flow-through spa heater assemblies and matching elements for documented existing chambers.',
     questions: [
       ['Which measurements identify a replacement hot tub heater element?', 'Provide the chamber drawing or original reference, tube envelope, terminal centers, seal geometry and original electrical rating. Include operating water conditions and flow.'],
       ['Does the same element suit every water chemistry?', 'Match the sheath and seals to the actual water and treatment conditions. Give salinity, sanitizer and the equipment’s material specification for the wetted assembly.'],
+      ['Are two 4 kW, nominal 2 in spa heaters interchangeable?', 'Confirm the original OEM part and control platform. Gecko lists 0613-421009 for in.yj and 9920-102283 for in.xe, in.ye and in.yt at the same 4 kW nominal rating. Those entries alone do not establish connector, generation or control compatibility for a particular spa.'],
+      ['Do the Gecko catalog examples identify bare heating elements?', 'They identify complete heat.wav assemblies with a flow sensor and a temperature probe. For a custom bare element, provide the original chamber, tube and terminal drawings, seals, voltage, watts and equipment protection requirements. The assembly listing does not define those element dimensions or authorize a substitute.'],
+      ['Does the nominal 2 in description give the element diameter or seal dimensions?', 'Use the actual fitting and heater drawings for those dimensions. Record the union or mount, seal seats, chamber inside dimensions, element tube diameter and terminal centers separately. A catalog connection designation does not define the complete installed geometry.'],
     ],
     related: ['immersion-heaters', 'circulation-heaters', 'titanium-immersion-heaters', 'temperature-limit-controllers'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
@@ -11726,6 +11738,7 @@ export const guides = [
           [['3. Define the sensors and controls', '/temperature-controls/heat-trace-controllers/#heat-trace-controller-current-derating'], 'Mark sensor positions and control setpoints. Check cold-start load, controller current derating, circuit protection and the approved termination kits and enclosures.'],
           ['4. Document the checks', 'Follow the cable and equipment procedure for electrical checks before and after insulation. Record circuit identification, test results and final insulation and sensor locations.'],
         ],
+        links: [['Distinguish heat trace continuous and intermittent exposure limits', heatingCables + '#heat-trace-exposure-and-voltage-reference']],
       }],
       ['Specify the sheath material for the working medium', 'Record the liquid chemistry or air atmosphere, minimum flow, maximum temperature and cleaning process. For alloy callouts such as 800 or 840, provide the complete material designation or datasheet so chemical compatibility, allowable sheath temperature and forming constraints can be reviewed.'],
       ['Match furnace element materials and geometry', 'Use the furnace drawing, atmosphere and original electrical specification to identify the element construction and support requirements. When changing between silicon carbide and MoSi2, check the available voltage and current, startup behavior, control range and mounting against the proposed element.', {
@@ -11929,6 +11942,7 @@ export const guides = [
         ],
         links: [
           ['Compare 120 V and 240 V cartridge ratings and derived resistance', '/heating-elements/cartridge-heaters/#tempco-cartridge-heater-voltage-part-match'],
+          ['Compare pellet igniter cold-resistance specifications and mounting features', '/heating-elements/pellet-stove-igniters/#pellet-igniter-mounting-and-resistance'],
         ],
       }],
     ],
@@ -12496,6 +12510,7 @@ export const guides = [
           [['Continuous flow', circulation], 'Heat 3 L/min from 20 °C to 60 °C. Approximate the mass flow as 0.05 kg/s.', '0.05 × 4.186 × 40 ≈ 8.37 kW for the water before heat losses. Check the full flow range and allowable sheath temperature.'],
         ],
         tableNote: 'The examples illustrate different operating duties. Evaluate the loads that occur together and verify heater construction at the lowest liquid level or flow.',
+        links: [['Identify a spa heater assembly by its original part and control platform', immersion + 'hot-tub/#spa-heater-part-and-control-platform']],
       }],
       ['Match the heater to the tank opening', 'Check the available opening, insertion clearance and how the heater can be removed for service.', {
         table: [
