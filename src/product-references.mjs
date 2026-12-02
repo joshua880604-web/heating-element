@@ -2517,7 +2517,94 @@ const thermowellLaggingAndExtensionReference = [
   },
 ];
 
+const convectorHousingAndVoltageReference = [
+  'Convector Cabinet Length, Connection Housing and Supply Voltage',
+  [
+    'Table 14 of the ',
+    ['Thermon Ruffneck CX1 catalog', 'https://content.thermon.com/pdf/Ruffneck/Catalog/CX1_Catalog.pdf'],
+    ' lists two 1.8 kW single-phase models with a 796 mm cabinet length. Figure 3 on page 5 of the ',
+    ['CX1 owner’s manual', 'https://content.thermon.com/pdf/Ruffneck/Owners_Manuals/CX1_Owners_Manual.pdf'],
+    ' shows why the complete connection housing must also be included in the available width. These are third-party reference configurations.',
+  ],
+  {
+    anchor: 'convector-housing-and-voltage-reference',
+    drawing: {
+      src: '/assets/heatthermo-convector-cabinet-and-connection-width.webp', width: 2304, height: 1776,
+      alt: 'Ruffneck CX1 cabinet length of 796 mm plus connection housing dimensions of 142 or 195 mm, giving overall widths of 938 or 991 mm, alongside two 1.8 kW model voltage and current ratings',
+      caption: 'For the cited size group with Defender housing, the manual lists overall dimension A as 938 mm without an extension and 991 mm with an extension. Cabinet dimension B stays 796 mm. The length bars follow the listed millimetre dimensions, including the 53 mm change. Mounting and service clearances are additional.',
+    },
+    table: [
+      ['Thermon catalog model', 'Single-phase supply', 'Listed unit current'],
+      ['CX1-120160-018-T3', '120 V', '15.0 A'],
+      ['CX1-240160-018-T3', '240 V', '7.5 A'],
+    ],
+    tableNote: 'The cited Defender dimensional table covers the 0.75–2.69 kW size group and separately identifies housing and extension configurations. The manual states that single-phase thermostat units require an extension. It requires level mounting on a vertical surface with unobstructed inlet and discharge, and gives installation clearances in Figure 5. Confirm the complete vendor configuration and current documentation. The catalog’s hazardous-location approvals belong to its specified models and do not establish a HeatThermo approval.',
+    links: [
+      ['Mark the complete installed envelope and removal access', '/guides/choose-a-heating-element/#fit-the-available-space'],
+      ['Review an enclosure heater for cabinet condensation control', '/heating-elements/enclosure-heaters/'],
+    ],
+  },
+];
+
+const finnedDuctAirflowReference = [
+  'Finned Duct Heater Ratings Depend on Surface Loading and Airflow',
+  [
+    'Page 11-113B of the ',
+    ['Tempco Duct Heaters catalog', 'https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/DuctHtrCatalogPages.pdf'],
+    ' lists these three-element, 240 V three-phase assemblies under the same dimension reference 1. The two surface-loading groups have different minimum standard inlet velocities and maximum outlet limits. Those limits describe the cited construction rather than a predicted outlet temperature for a particular installation.',
+  ],
+  {
+    anchor: 'finned-duct-heater-airflow-reference',
+    drawing: {
+      src: '/assets/heatthermo-finned-duct-heater-airflow-by-loading.webp', width: 2304, height: 1776,
+      alt: 'Tempco finned duct heater comparison with 1000 SFPM minimum for the 42 W per square inch group and 1750 SFPM for the 62 W per square inch group, identifying 6 and 9 kW reference models',
+      caption: 'Tempco lists a 1,000 SFPM minimum inlet velocity with a 475 °F maximum outlet for the 42 W/in² group, and 1,750 SFPM with a 500 °F maximum outlet for the 62 W/in² group. The bars compare standard inlet velocities. Use the actual heating duty and mass flow to calculate the outlet temperature separately.',
+    },
+    table: [
+      ['Tempco part and rated load', 'Catalog surface loading', 'Source family operating limits'],
+      ['FDH01003 — 6 kW, 240 V, three-phase', '42 W/in², listed as 6.5 W/cm²', 'At least 1,000 SFPM inlet velocity; outlet limit 475 °F, about 246 °C'],
+      ['FDH01042 — 9 kW, 240 V, three-phase', '62 W/in², listed as 9.6 W/cm²', 'At least 1,750 SFPM inlet velocity; outlet limit 500 °F, 260 °C'],
+    ],
+    tableNote: 'The source specifies nominal inlet air of 60–100 °F and says inlet temperature should not exceed 300 °F. Confirm its standard-flow reference and convert operating flow using the actual inlet conditions. Check flow distribution across the elements as well as total flow. Matching the dimension reference does not make the two electrical loads or airflow requirements interchangeable.',
+    links: [
+      ['Read Tempco’s installation recommendations, including flow proving and limit controls', 'https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/DuctHtrInstall.pdf'],
+      ['Calculate the heating duty and review power stages', '#duct-heater-power-and-staging'],
+      ['Match an inline duct heater to the installed air path', '/heating-elements/duct-heaters/inline/#inline-duct-heater-sizing-and-fit'],
+    ],
+  },
+];
+
+const infraredPanelLoadingReference = [
+  'Two Infrared Panel Ratings With the Same Catalog Dimensions',
+  [
+    'Page 7-90 of the ',
+    ['Tempco Radiant Panel Heaters catalog', 'https://www.tempco.com/wp-content/uploads/Resources/07-Infrared-Resources/RadiantPanelCatalogPages.pdf'],
+    ' lists two 6 × 12 in RPB panel entries at different electrical loadings. The source leaves the sensor-option suffix open in each part-number stem. Match the face construction, complete option code and electrical configuration when reviewing a replacement.',
+  ],
+  {
+    anchor: 'infrared-panel-catalog-loading-reference',
+    drawing: {
+      src: '/assets/heatthermo-infrared-panel-size-and-rated-loading.webp', width: 2304, height: 1776,
+      alt: 'Two 6 by 12 inch Tempco RPB infrared panel catalog entries compared at 1080 W and 15 W per square inch versus 1800 W and 25 W per square inch, retaining the incomplete option suffixes',
+      caption: 'Using the listed 72 in² panel area, 15 W/in² gives 1,080 W and 25 W/in² gives 1,800 W. These are electrical input ratings. The outlines do not establish the uniformly heated workpiece area or the heat absorbed by the material.',
+    },
+    table: [
+      ['Catalog part-number stem', 'Rated input and supply', 'Catalog electrical loading'],
+      ['RPB0101__', '1,080 W, 120 V, single-phase', '15 W/in²'],
+      ['RPB0201__', '1,800 W, 240/480 V, single-phase', '25 W/in²'],
+    ],
+    tableNote: 'Both 6 × 12 in entries are listed as 152 × 305 mm. The source suffix options are 0 for plain, 1 for thermowell only, 2 for thermowell with Type K and 3 for thermowell with Type J. Confirm the completed part number and the specified dual-voltage wiring. The RPB specification lists a maximum face temperature of 900 °C, which is not a workpiece temperature or an operating setpoint for every application. The catalog excludes applications with flammable vapors, gases or combustible materials under its cited NEC definition. Review ventilation, working distance and surrounding-material limits for the actual process.',
+    links: [
+      ['Lay out the panel and workpiece path', '/guides/choose-a-heating-element/#review-surface-and-radiant-heating-layouts'],
+      ['Check the spot size when monitoring the workpiece with a pyrometer', '/temperature-sensors/handheld-infrared-pyrometers/#pyrometer-spot-size-by-distance'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['industrial-convection-heaters', convectorHousingAndVoltageReference],
+  ['duct-heaters', finnedDuctAirflowReference],
+  ['infrared-heating-panels', infraredPanelLoadingReference],
   ['drum-immersion-heaters', drumImmersionLowLevelReference],
   ['shielded-thermocouples', thermocoupleShieldConnectionReference],
   ['thermowells', thermowellLaggingAndExtensionReference],
