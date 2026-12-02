@@ -4089,7 +4089,98 @@ const tanklessVoltageActivationReference = [
   },
 ];
 
+const dryBlockLengthClearanceReference = [
+  'Dry-Block Insert Fit: Overall Length, Drilling Depth and Thermometer Diameter',
+  [
+    'Page 8 of ',
+    ['WIKA CT 41.28, January 2026', 'https://www.wika.com/media/Data-sheets/Calibration/Portable-temperature-calibrators/ds_ct4128_en_co.pdf'],
+    ' lists CTA9I-K inserts for CTD9100-COOL and CTD9100-165. It separates the insert’s external dimensions, drilling depth, thermometer-size field and bore diameter. Use these manufacturer fields to review the selected insert and probe geometry; they are not HeatThermo insert specifications or a complete immersion assessment.',
+  ],
+  {
+    anchor: 'dry-block-insert-length-and-bore-clearance',
+    drawing: {
+      src: '/assets/heatthermo-dry-block-insert-length-and-bore-clearance.webp', width: 2304, height: 1776,
+      alt: 'Dry-block CTA9I-K insert reference distinguishing 28 mm outside diameter, 150 mm insert length and 145 mm drilling depth, with nominal 6.5 mm bore versus 6.3 mm thermometer differences',
+      caption: 'The cited drilled CTA9I-K insert has Ø28 mm outside diameter, 150 mm overall length and 145 mm drilling depth. Single-bore option –6– lists thermometers up to Ø6.3 mm and one Ø6.5 mm bore. At the stated 6.3 mm thermometer-size limit, the nominal diametral difference is 0.2 mm; an ideal concentric radial difference is 0.1 mm. These are arithmetic differences between nominal fields, not manufacturing tolerances or thermal-fit qualifications.',
+    },
+    table: [
+      ['CTA9I-K source field', 'Published value', 'What to keep separate'],
+      ['Insert outside dimensions', 'Ø28 mm × 150 mm', 'Bore diameter, drilling depth and usable sensing position'],
+      ['Drilling depth', '145 mm', 'Overall insert length and the verified working zone'],
+      ['Single-bore option –6–', 'Thermometers up to Ø6.3 mm; one Ø6.5 mm bore', 'Thermometer size and actual bore specification'],
+      ['Nominal difference at Ø6.3 mm', '6.5 − 6.3 = 0.2 mm diametral; 0.1 mm ideal radial', 'Actual tolerances, alignment and temperature-dependent fit'],
+    ],
+    tableNote: 'Do not treat the overall 150 mm insert length as a guaranteed 150 mm probe immersion. The 145 mm drilling-depth field also does not locate the reference and test sensing regions or establish the loaded calibration working zone. The external length and drilling depth alone do not define bottom-wall thickness or drill-tip geometry. Confirm the actual order drawing, bore and probe tolerances, insertion obstructions, supports and thermal expansion. Check where each probe’s sensing region lies relative to its tip and whether both sensing regions can reach the verified zone. Neither the nominal 0.2 mm difference nor the 0.1 mm ideal radial value is a universal recommended gap or proof of heat-transfer performance.',
+    links: [
+      ['Retain the existing dry-block range and insert comparison', '#dry-block-calibrator-model-comparison'],
+      ['Specify the reference, source and intended comparison conditions', '/guides/temperature-sensor-calibration/#calibration-reference-and-source'],
+      ['Review reference-thermometer probe and readout scope', '/temperature-sensors/digital-thermometers/reference/#reference-thermometer-readout-and-probe-accuracy'],
+    ],
+  },
+];
+
+const bathOpeningHolderPassageReference = [
+  'Calibration Bath Probe Holder: Check the Access Opening Before the Internal Well',
+  [
+    'Table 1 on internal page 4 of the ',
+    ['Fluke 7102 Users Guide', 'https://media.fluke.com/710d4a5d-e77f-4568-8148-b10800c24057_original%20file.pdf'],
+    ' lists a 64 mm diameter well, 139 mm well depth and a separate 48 mm diameter access opening. The entrance can therefore constrain a holder even when the internal well is large enough. The following Ø50 mm holder is an independent passage example, not a Fluke accessory or a HeatThermo fixture design.',
+  ],
+  {
+    anchor: 'calibration-bath-opening-and-holder-passage',
+    drawing: {
+      src: '/assets/heatthermo-calibration-bath-opening-and-holder-passage.webp', width: 2304, height: 1776,
+      alt: 'Calibration bath passage comparison showing the Fluke 7102 48 mm access opening and 64 mm internal well against an illustrative 50 mm rigid round holder that exceeds the opening',
+      caption: 'A rigid Ø50 mm round holder has a nominal diameter 14 mm smaller than the Ø64 mm well but 2 mm larger than the Ø48 mm access opening. It therefore cannot pass straight through the stated opening as a complete rigid holder. The bars compare diameters on one scale; they do not depict a bath cross-section, shoulder depth, fixture thickness or fluid level.',
+    },
+    table: [
+      ['Source field or example', 'Nominal dimension', 'Implication for the holder review'],
+      ['7102 access opening', 'Ø48 mm', 'Check the complete insertion and withdrawal envelope here'],
+      ['7102 internal well', 'Ø64 mm; 139 mm mechanical depth', 'Internal room does not establish entrance clearance or useful immersion'],
+      ['Illustrative rigid round holder', 'Ø50 mm', '14 mm smaller than the well diameter; 2 mm larger than the opening'],
+    ],
+    tableNote: 'Check the actual access path, neck, fitted accessories, holder supports and tolerances, not only the internal well diameter. Confirm an approved installation arrangement rather than assuming the fixture can be forced through or the bath modified. The listed 139 mm mechanical depth does not by itself specify fluid height, available probe immersion or the working zone. Review the selected fluid and operating fill level, thermal expansion, probe displacement, holder thickness, sensing positions and space for circulation. Verify uniformity and stabilization with the intended holder and probe loading. A mechanical fit calculation does not establish bath performance or the uncertainty of the resulting comparison.',
+    links: [
+      ['Retain the existing calibration-bath range and probe-fit comparison', '#calibration-bath-model-comparison'],
+      ['Compare the sensing regions under stable, repeatable conditions', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'],
+      ['Review dry-block insert length and bore fit as a separate fixture option', '/temperature-controls/dry-block-calibrators/#dry-block-insert-length-and-bore-clearance'],
+    ],
+  },
+];
+
+const rtdSpanExcitationReference = [
+  'RTD Calibrator Compatibility: Check Excitation at Every Resistance Point',
+  [
+    'The Ohms Source table on internal page 29 of the ',
+    ['Fluke 712B Users Manual, January 2014', 'https://media.fluke.com/b48e6a74-19c1-4faf-addf-b10800c24414_original%20file.pdf'],
+    ' gives different excitation-current limits for different simulated resistance bands. A resistance-range or Pt1000 label alone does not establish compatibility across the complete test span. The example below uses nominal Pt1000 (385) points and an assumed continuous 0.60 mA from the instrument under test.',
+  ],
+  {
+    anchor: 'rtd-calibrator-span-and-excitation-current',
+    drawing: {
+      src: '/assets/heatthermo-rtd-calibrator-span-and-excitation-current.webp', width: 2304, height: 1776,
+      alt: 'RTD calibrator span example comparing nominal Pt1000 1385.1 and 1758.6 ohm points with Fluke 712B resistance-source excitation bands, showing different compatibility at continuous 0.60 mA',
+      caption: 'For the nominal IEC 60751 Pt1000 (385) example, 100°C corresponds to about 1385.1 Ω and 200°C to about 1758.6 Ω, rounded to 0.1 Ω. The cited 712B Ohms Source table permits 0.05–0.8 mA in the 400–1500 Ω band and 0.05–0.4 mA in the 1500–4000 Ω band. The same assumed 0.60 mA is within the first point’s current band and above the second point’s listed maximum. This evaluates the stated current envelope only.',
+    },
+    table: [
+      ['Nominal Pt1000 example point', '712B Ohms Source excitation field', 'Check at continuous 0.60 mA'],
+      ['100°C → 1385.1 Ω', '400–1500 Ω: 0.05–0.8 mA', 'Within this listed current band'],
+      ['200°C → 1758.6 Ω', '1500–4000 Ω: 0.05–0.4 mA', 'Exceeds the 0.4 mA maximum'],
+    ],
+    tableNote: 'The nominal positive-temperature values use R(t) = 1000 × [1 + 3.9083 × 10⁻³t − 5.775 × 10⁻⁷t²] Ω and are rounded to 0.1 Ω; t is in °C. Select the actual sensor curve and source mode at the receiving instrument. These are resistance-source compatibility checks, not a temperature-source accuracy specification or a complete probe calibration. Verify excitation at every required point, including switching or diagnostic behavior. The manual separately lists support for excitation pulses as short as 5 ms; that statement does not remove the current limits or qualify every PLC waveform. Confirm pulse shape, settling and connection requirements for the selected devices. Use the correct accuracy table, calibration documentation, test uncertainty and acceptance rule for the actual setup.',
+    links: [
+      ['Review the existing calibrator excitation comparison and five-point test', '#rtd-calibrator-excitation-comparison'],
+      ['Retain the nominal RTD and loop-current points', '#rtd-loop-test-points'],
+      ['Review the nominal IEC platinum resistance curve', '/guides/pt100-resistance-chart/'],
+      ['Define and verify the receiving-instrument input', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['dry-block-calibrators', dryBlockLengthClearanceReference],
+  ['temperature-calibration-baths', bathOpeningHolderPassageReference],
+  ['rtd-calibrators', rtdSpanExcitationReference],
   ['type-e', typeEIntervalSensitivityReference],
   ['thermocouple-calibrators', calibratorReferenceJunctionAccuracyReference],
   ['tankless-water-heater-elements', tanklessVoltageActivationReference],

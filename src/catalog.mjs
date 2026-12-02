@@ -6515,6 +6515,7 @@ export const products = [
       'List the test points and give the diameter and usable insertion length for each probe. Place the test and reference sensing regions in the part of the insert with suitable temperature uniformity.',
       { table: [
         ['Selection detail', 'What to provide'],
+        [['Separate insert length, drilling depth and bore fit', '#dry-block-insert-length-and-bore-clearance'], 'The CTA9I-K reference lists overall length and drilling depth separately, and distinguishes thermometer size from bore diameter. Verify the actual sensing locations and working zone.'],
         [['Dry block calibrator', '/glossary/#dry-block-calibrator'], 'State the required setpoints and whether any are below room temperature. Include the expected ambient conditions and time at each point.'],
         [['Removable insert and bore dimensions', '#dry-block-calibrator-model-comparison'], 'List bore diameters, immersion depths and the number of probes to test together. Include any stepped sheaths or mounting fittings that limit insertion.'],
         ['Temperature reference', 'Specify the reference probe, readout, target uncertainty and any traceability or documentation required by your procedure.'],
@@ -6524,6 +6525,10 @@ export const products = [
     ],
     use: 'Applications include maintenance checks, incoming inspection and comparison measurements for industrial temperature probes.',
     questions: [
+      ["Does a 150 mm insert length guarantee 150 mm usable probe immersion?", "No. The cited CTA9I-K drilled insert lists 150 mm overall length and 145 mm drilling depth as separate fields. Neither alone locates the sensing regions or verifies the loaded working zone. Check the actual drawing, insertion obstructions, sensing offsets and comparison requirements."],
+      ["Is the CTA9I-K option –6– thermometer-size field also the bore diameter?", "No. The source lists thermometers up to Ø6.3 mm and one Ø6.5 mm bore. At the stated thermometer-size limit, the nominal diametral difference is 0.2 mm and the ideal concentric radial difference is 0.1 mm. Retain the actual order drawing and tolerances."],
+      ["Does a nominal insert clearance establish the right thermal fit?", "No. Nominal diameter subtraction does not establish actual or hot clearance, insertion tolerance or thermal performance. Review the probe and bore dimensions, expansion, support, sensor locations and loaded working zone at the intended test points."],
+
       ['How do I select an insert for a dry well?', 'Match the bores to the test and reference probe diameters with enough clearance for insertion. Confirm the usable depth and sensing locations so stem heat transfer and axial gradients can be assessed.'],
       ['Do block stability and calibration uncertainty mean the same thing?', 'Stability describes variation over time at a test point. The uncertainty of a probe comparison also depends on the reference, block uniformity, immersion, probe loading and readout.'],
     ],
@@ -6714,6 +6719,7 @@ export const products = [
       'List the probes and test points for each comparison. Show which part of each probe can be immersed and where its sensing region needs to sit relative to the reference.',
       { table: [
         ['Selection detail', 'What to provide'],
+        [['Check holder passage through the actual access opening', '#calibration-bath-opening-and-holder-passage'], 'The 7102 reference has a smaller access opening than internal well diameter. Check the complete fixture and probe envelope before assessing immersion and loaded performance.'],
         [['Bath fluid and range', '/glossary/#temperature-calibration-bath'], 'Specify the test temperatures and permitted contact fluids for the probes. Include any restrictions on mixing or handling fluids at the site.'],
         [['Usable depth and loading', '#calibration-bath-model-comparison'], 'Give the usable immersion length, probe dimensions, holders and total number of probes in each comparison.'],
         ['Stability, uniformity and reference', 'Give the allowable temperature variation over time and across probe positions, the reference readout and any documentation requirements.'],
@@ -6723,6 +6729,10 @@ export const products = [
     ],
     use: 'Typical inquiries include inspection and maintenance stations that compare contact probes of different diameters using the same temperature source.',
     questions: [
+      ["Can a Ø50 mm rigid round holder enter the 7102 because its internal well is Ø64 mm?", "The cited access opening is Ø48 mm. A complete rigid Ø50 mm holder is 2 mm larger than that opening, even though it is 14 mm smaller than the internal well diameter. Confirm the approved insertion and withdrawal path rather than sizing only from the well."],
+      ["Does the 139 mm well depth specify the available fluid immersion?", "No. It is the listed mechanical well depth. Available immersion also depends on operating fluid level, thermal expansion, probe displacement, holder geometry, sensing positions and the verified working zone."],
+      ["Does a holder passing through the opening establish loaded bath performance?", "No. Check support and probe envelopes, circulation space, sensing-region positions and immersion, then verify stabilization and uniformity with the intended loading. A mechanical passage check does not establish comparison uncertainty."],
+
       ['Can I use the bath display as the calibration reference?', 'Use the reference specified by the calibration procedure. The bath display reports the control reading. Check whether the reference measures the temperature at the probe locations with the required uncertainty.'],
       ['Can probes of different sizes be tested in one bath?', 'This can work if the opening, fluid depth and holders accommodate the probes and their sensing regions can be placed in a suitable working zone. Confirm uniformity at the planned loading.'],
       ['What limits the accuracy of a bath comparison?', 'The result depends on the reference and readout, bath stability and uniformity, probe loading and immersion. State the target uncertainty and how it will be evaluated.'],
@@ -6745,6 +6755,7 @@ export const products = [
       'Share the instrument wiring diagram and the RTD curve selected at the input. List the resistance values or temperature equivalents that must be checked.',
       { table: [
         ['Selection detail', 'What to provide'],
+        [['Check excitation at every point in the required resistance span', '#rtd-calibrator-span-and-excitation-current'], 'The 712B Ohms Source example has different excitation limits at two nominal Pt1000 points. One current-compatible point does not establish the full test span.'],
         [['RTD curves and test points', '/glossary/#rtd-signal-calibrator'], 'Specify the sensor type, nominal resistance, curve and required resistance or temperature equivalents.'],
         [['Wiring and excitation', '#rtd-calibrator-excitation-comparison'], 'State the wiring configuration and instrument excitation current. Include pulse or switching details for an input that uses them.'],
         [['Transmitter test', '/temperature-controls/rtd-transmitters/#rtd-transmitter-wiring-and-loop-load'], 'Give the input-to-output scale and how the output will be measured during the test.'],
@@ -6754,6 +6765,10 @@ export const products = [
     ],
     use: 'Typical inquiries include bench verification of RTD inputs on transmitters, controllers and temperature indicators.',
     questions: [
+      ["Does a 4000 Ω source range establish compatibility at every Pt1000 test point?", "No. The cited 712B Ohms Source table permits 0.05–0.8 mA at 400–1500 Ω and 0.05–0.4 mA at 1500–4000 Ω. Check the instrument’s excitation at each required resistance and use the actual curve and source mode."],
+      ["Why can the same 0.60 mA fit one nominal Pt1000 point but exceed another point’s source limit?", "In the example, 100°C is about 1385.1 Ω, whose cited current band extends to 0.8 mA. At 200°C, about 1758.6 Ω, the band extends only to 0.4 mA. The same continuous 0.60 mA is within the first current band and above the second maximum. This is an excitation-envelope check, not a complete accuracy qualification."],
+      ["Does a 5 ms pulse-support statement qualify every PLC or transmitter input?", "No. The cited pulse capability must be reviewed together with current limits, actual pulse shape, switching or diagnostic behavior, settling, connection and mode-specific accuracy conditions. Verify the selected devices over the planned test points."],
+
       ['How do I choose between Pt100 and Pt1000 simulation?', 'Pick the curve selected in the receiving instrument. Share both its nominal resistance and conversion curve, since those details determine the resistance expected at each test temperature.'],
       ['Does a signal check verify the RTD probe itself?', 'A simulated input checks the instrument response to a known resistance. To verify the probe, compare its reading with a reference probe in a suitable temperature source.'],
     ],
@@ -11251,7 +11266,7 @@ export const guides = [
           [['Dry block range and insert examples', '/temperature-controls/dry-block-calibrators/#dry-block-calibrator-model-comparison'], 'Check insert bore fit, usable depth, working zone and loading for the test and reference probes.'],
           [['Liquid calibration bath range and depth examples', '/temperature-controls/calibration-baths/#calibration-bath-model-comparison'], 'Check fluid compatibility, usable depth, probe holders and uniformity where the sensing regions are placed.'],
         ],
-        links: [['Compare reference-thermometer readout-only and named probe-pair accuracy', '/temperature-sensors/digital-thermometers/reference/#reference-thermometer-readout-and-probe-accuracy']],
+        links: [['Compare reference-thermometer readout-only and named probe-pair accuracy', '/temperature-sensors/digital-thermometers/reference/#reference-thermometer-readout-and-probe-accuracy'], ['Distinguish dry-block insert length, drilling depth and nominal bore fit', '/temperature-controls/dry-block-calibrators/#dry-block-insert-length-and-bore-clearance']],
       }],
       ['Compare readings at stable test points', 'Place the reference and test sensing regions in the verified working zone. Reach the intended immersion depth and let both readings stabilize. Record the reference temperature and the device reading at each point. Calculate the deviation by subtracting the reference reading from the device reading. For a dial thermometer, follow the stem immersion requirements.', {
         table: [
@@ -11259,7 +11274,7 @@ export const guides = [
           [['Thermocouple', '/guides/thermocouple-wire-color-code/'], 'Match the thermocouple type, polarity, extension wire and reference-junction treatment to the readout.'],
           [['Pt100 or Pt1000 RTD', '/guides/pt100-wiring-diagram/'], 'Confirm the resistance curve, wire count and measurement setup. Include lead resistance and self-heating in the review where they affect the result.'],
         ],
-        links: [['For an infrared thermocouple, retain calibration-band, emissivity and working-distance conditions', '/temperature-sensors/infrared-thermocouples/#infrared-thermocouple-calibration-band-and-target']],
+        links: [['For an infrared thermocouple, retain calibration-band, emissivity and working-distance conditions', '/temperature-sensors/infrared-thermocouples/#infrared-thermocouple-calibration-band-and-target'], ['Check a bath holder’s access passage and loaded immersion conditions', '/temperature-controls/calibration-baths/#calibration-bath-opening-and-holder-passage']],
       }],
       ['Example calibration record at three temperatures', 'Use the measured reference temperature to calculate the deviation. For example, a device reading of 50.15 °C and a reference reading of 49.98 °C give a deviation of +0.17 °C.', {
         anchor: 'calibration-record-example',
@@ -11288,6 +11303,7 @@ export const guides = [
           ['Compare thermocouple calibrators for Type K and loop checks', '/temperature-controls/thermocouple-calibrators/#thermocouple-calibrator-type-k-comparison'],
           ['Retain the calibrator source accuracy’s reference-junction and environmental conditions', '/temperature-controls/thermocouple-calibrators/#thermocouple-calibrator-reference-junction-accuracy'],
           ['Compare Pt100 and Pt1000 calibrator excitation limits', '/temperature-controls/rtd-calibrators/#rtd-calibrator-excitation-comparison'],
+          ['Check RTD source excitation across the required resistance span', '/temperature-controls/rtd-calibrators/#rtd-calibrator-span-and-excitation-current'],
           ['Compare RTD transmitter inputs and loop loads', '/temperature-controls/rtd-transmitters/#rtd-transmitter-wiring-and-loop-load'],
           ['Check low-supply loop voltage at normal and higher output currents', '/temperature-controls/rtd-transmitters/#rtd-transmitter-low-supply-loop-budget'],
           ['Thermocouple transmitter selection', '/temperature-controls/thermocouple-transmitters/'],
