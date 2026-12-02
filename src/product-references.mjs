@@ -3206,7 +3206,97 @@ const pcbConnectorVariantReference = [
   },
 ];
 
+const nozzleBandLeadWidthReference = [
+  'Nozzle Band Replacement: Lead Position Can Change the Minimum Width',
+  [
+    'The one-piece termination entries on pages 1-37–1-38 of the ',
+    ['Tempco Duraband catalog', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/DurabandsCatalogPages.pdf'],
+    ' give different width minima for W2 and W4. Both are mica-band reference constructions for nozzle applications. Check the actual termination and clamping style rather than selecting a replacement from the bore alone.',
+  ],
+  {
+    anchor: 'nozzle-band-lead-exit-and-width',
+    drawing: {
+      src: '/assets/heatthermo-nozzle-band-lead-exit-and-width.webp', width: 2304, height: 1776,
+      alt: 'Nozzle band heater reference showing W2 lead exit 180 degrees from the gap and comparing one-piece W2 and W4 minimum widths of 1-1/8 and 1 in',
+      caption: 'In the cited one-piece constructions, W2 exits opposite the gap and requires at least 1-1/8 in width, while W4 exits next to the gap and requires at least 1 in. A 1 in usable axial land meets the W4 width minimum but is 1/8 in short of the W2 minimum. This checks a catalog minimum, not the complete installed fit.',
+    },
+    table: [
+      ['Tempco one-piece termination', 'Minimum inside diameter', 'Minimum width / lead location'],
+      ['W2', '7/8 in', '1-1/8 in = 28.575 mm; 180° from the gap, edge of width'],
+      ['W4', '7/8 in', '1 in = 25.4 mm; next to the gap, edge of width'],
+    ],
+    tableNote: 'The millimetre widths above are exact conversions of the nominal inch values; the source rounds W2 to 28.6 mm. Its W2 entry excludes two-piece and one-piece expandable constructions. The W4 minima shown here are only the one-piece row; its other constructions have separate limits. Confirm the nozzle seat, shoulder clearance, clamp and lead projection, tightening access and tolerances. These Duraband examples do not define every nozzle band, a brass-jacket model or a HeatThermo rating.',
+    links: [
+      ['Check the separate clamping-style minima for mica bands', '/heating-elements/band-heaters/mica/#tempco-mica-band-clamp-limits'],
+      ['Keep a hot-runner coil layout separate from a clamped band', '/heating-elements/coil-heaters/#hot-runner-coil-fit-and-pitch'],
+      ['Show the contact surface and mounting access', '/guides/choose-a-heating-element/#mount-contact-heaters'],
+    ],
+  },
+];
+
+const ceramicStripVoltageMountReference = [
+  'Ceramic Strip Replacement: Match the Voltage, Tabs and Terminal Style',
+  [
+    'Page 8-8 of the ',
+    ['Tempco Channel Strip catalog', 'https://www.tempco.com/Tempco/Resources/08-Strip-Resources/ChannelStripCatalogPages.pdf'],
+    ' lists CSH00024 and CSH00025 in its standard non-stock table for 1 in × 5/16 in ceramic-insulated channel strips with T2 terminals and mounting tabs. The parts share a 12 in catalog length and 400 W rating, but use different supply voltages.',
+  ],
+  {
+    anchor: 'ceramic-strip-catalog-voltage-and-mounting',
+    drawing: {
+      src: '/assets/heatthermo-ceramic-strip-catalog-voltage-and-mounting.webp', width: 2304, height: 1776,
+      alt: 'Ceramic channel strip heater comparison of CSH00024 at 120 V and CSH00025 at 240 V, both 400 W with T2 terminals, mounting tabs and 12 in catalog length',
+      caption: 'The cited nominal section is 1 in × 5/16 in, and the catalog length is 12 in (304.8 mm). Calculating V²/P gives 36 Ω for CSH00024 and 144 Ω for CSH00025 at their respective rated conditions. These derived values are not a cold-resistance acceptance range, and the outline does not supply tab-hole coordinates or an active length.',
+    },
+    table: [
+      ['Tempco ceramic channel strip', 'Catalog voltage and power', 'Derived V²/P at rated conditions'],
+      ['CSH00024', '120 V; 400 W; 12 in catalog length', '120² / 400 = 36 Ω'],
+      ['CSH00025', '240 V; 400 W; 12 in catalog length', '240² / 400 = 144 Ω'],
+    ],
+    tableNote: 'Pages 8-3–8-5 distinguish the mounting and termination details. With mounting-tab support, secure the terminal end and leave the opposite end free to accommodate thermal expansion. For surface heating, the source calls for secure clamping along the heater length to a smooth metal surface. Type L end-exit leads are not available with mounting tabs; do not treat that option as the same tabbed T2 assembly. Nominal section dimensions convert to 25.4 × 7.9375 mm, with 7.94 mm rounded in the source. Confirm the active span, tab pattern, terminal projection, contact and measurement conditions from the selected drawing. These third-party non-stock references do not claim HeatThermo stock or ratings.',
+    links: [
+      ['Read the manufacturer’s channel-strip mounting and termination options', 'https://www.tempco.com/Products/Electric-Heaters-and-Elements/Strip-Heaters/Channel-Strip-Heaters.htm'],
+      ['Use voltage and watts to calculate nominal heater resistance', '/guides/heating-element-resistance/'],
+      ['Compare the different mica-strip termination requirements', '/heating-elements/strip-heaters/mica/#mica-strip-heater-terminal-layout-and-width'],
+      ['Check contact mounting and thermal expansion space', '/guides/choose-a-heating-element/#mount-contact-heaters'],
+    ],
+  },
+];
+
+const bandThermocoupleSensingReference = [
+  'Band Heater Thermocouple: Identify Heater Sensing or Load Sensing',
+  [
+    'Pages 1-46 and 1-48 of the ',
+    ['Tempco Duraband catalog', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/DurabandsCatalogPages.pdf'],
+    ' distinguish built-in Type J or K thermocouples used to control heater temperature from an external thermocouple installed through a bayonet adapter or threaded coupling. Mark the intended junction contact on the assembly drawing before choosing the sensor arrangement.',
+  ],
+  {
+    anchor: 'band-heater-thermocouple-sensing-location',
+    drawing: {
+      src: '/assets/heatthermo-band-heater-thermocouple-sensing-location.webp', width: 2304, height: 1776,
+      alt: 'Band heater thermocouple schematic distinguishing built-in heater sensing from external sensing with and without a through hole, with source adapter position and width restriction',
+      caption: 'The source describes built-in Type J or K heater sensing. For an external sensor mount, it specifies no through hole for heater sensing and a through hole for load sensing. The sections are functional schematics: they do not define an internal junction depth, an adapter design or a probe insertion dimension.',
+    },
+    table: [
+      ['Duraband source arrangement', 'Intended sensing reference', 'Selection detail'],
+      ['Built-in thermocouple, page 1-48', 'Heater temperature; Type J or K', 'Confirm the actual junction location, isolation, leads and controller input'],
+      ['External mount without through hole, page 1-46', 'Heater sensing', 'Specify the selected adapter or coupling and sensor contact'],
+      ['External mount with through hole, page 1-46', 'Load sensing', 'Show access through the band and the intended load contact; define the full probe assembly'],
+    ],
+    tableNote: 'The source locates the external bayonet adapter or coupling at 90° from the gap as its standard option. For bands less than 1 in (25.4 mm) wide, its bayonet-adapter instruction calls for separate strap clamping and use of the gap for the thermocouple. These are construction-specific references, not a universal angular position or a substitute for a drawing. Load sensing here does not establish direct melt measurement. Keep heater power and thermocouple signal terminations distinct and confirm type, polarity and junction requirements at the controller. No HeatThermo sensor accuracy, insulation value or allowable junction depth is inferred from this catalog.',
+    links: [
+      ['Match a separate spring-loaded probe, cap and adapter', '/thermocouples/spring-loaded/#bayonet-probe-adjustment-and-catalog-length'],
+      ['Specify a dedicated melt measurement point', '/thermocouples/melt-bolt/#tempco-fixed-melt-bolt-projection'],
+      ['Match conductor type and polarity at the signal terminals', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'],
+      ['Show the sensor position with the contact heater mount', '/guides/choose-a-heating-element/#mount-contact-heaters'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['nozzle-band-heaters', nozzleBandLeadWidthReference],
+  ['ceramic-strip-heaters', ceramicStripVoltageMountReference],
+  ['band-heaters-with-thermocouples', bandThermocoupleSensingReference],
   ['thermocouple-connectors', standardConnectorPartReference],
   ['thermocouple-crimp-connectors', crimpSpliceAndSheathInsertReference],
   ['pcb-thermocouple-connectors', pcbConnectorVariantReference],

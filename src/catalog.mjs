@@ -1542,13 +1542,14 @@ export const products = [
     text: 'Made-to-drawing band heaters with a specified thermocouple location and separate sensor wiring.',
     intro: 'A band heater with a thermocouple combines a clamped heating band with a temperature sensor at a defined point. Send the barrel drawing, identify the required measurement point and provide the heater supply and temperature-controller input.',
     options: ['Band profile, clamp and cutouts sized to the barrel', 'Built-in thermocouple location and type by assembly drawing', 'Separate heater and thermocouple lead exits by wiring layout'],
-    specs: ['Nozzle or barrel diameter, usable width, clamping and cutouts', 'Voltage, watts per zone, surface temperature and duty cycle', 'Thermocouple type, junction and exact sensing location', 'Controller input, power and sensor lead lengths, termination and quantity'],
+    specs: ['Nozzle or barrel diameter, usable width, clamping and cutouts', 'Voltage, watts per zone, surface temperature and duty cycle', 'Thermocouple type, junction and isolation, heater or load sensing, and exact sensing location', 'Controller input, power and sensor lead lengths, termination and quantity'],
     selection: [
       'Locate the Heater Band and Thermocouple Junction',
       'Put the heater and the sensing point on the same sectional drawing. Identify which temperature the controller should monitor.',
       { table: [
         ['Design detail', 'What to provide'],
         ['Heater envelope', 'Give the barrel size, heated width, clamp opening, hole positions and radial clearance. List voltage and watts for each heated section.'],
+        [['Compare built-in and external sensing arrangements', '#band-heater-thermocouple-sensing-location'], 'The cited built-in Type J or K option controls heater temperature. An external sensor with or without a through hole addresses a different sensing reference.'],
         ['Sensing point', 'Mark the junction’s position relative to the barrel and heated zone. State the temperature range and any isolation requirement.'],
         [['Controller and lead layout', '/guides/thermocouple-wire-color-code/'], 'Specify the thermocouple type and polarity. Show the separate power and sensor leads with their lengths, routes and terminations.'],
         [['Define the measurement point relative to the barrel', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Mark whether the junction is intended to sense the band or contact the barrel, and show its location relative to the heater gap and clamp. Give the controller input and intended response.'],
@@ -1556,6 +1557,10 @@ export const products = [
     ],
     use: 'Typical inquiries include barrel and nozzle zones that require a defined sensor location in the heater assembly.',
     questions: [
+      ["Does a built-in band-heater thermocouple measure the polymer melt directly?", "The cited Duraband built-in Type J or K option is for heater-temperature control. Its presence does not establish a melt measurement point. Show the actual junction on the assembly drawing; a direct melt reading needs a probe arrangement specified for that process location."],
+      ["What changes when an external sensor mount has a through hole?", "The cited catalog calls for no through hole for heater sensing and a through hole for load sensing. Define the intended contact beyond the heater, probe length and mounting assembly. A hole through the band alone does not define the final sensor position or a direct melt measurement."],
+      ["Must every band-heater thermocouple adapter be 90 degrees from the gap?", "That is the cited Duraband standard external-mount location. It is not a universal position for every band or built-in junction. The same source gives a separate-strap and gap arrangement for bayonet sensing on bands narrower than 1 in; confirm the selected construction and access on its drawing."],
+
       ['What temperature does an integrated band-heater thermocouple measure?', 'It measures at its junction, whose position may be specified on the heater or near the contact surface. Identify the intended point on the drawing because it affects the installed reading.'],
       ['What information is needed for both circuits?', 'List the voltage and watts of the heater, then identify the thermocouple type, junction and instrument input. Provide separate termination details for each circuit.'],
     ],
@@ -1615,6 +1620,7 @@ export const products = [
         ['Drawing detail', 'What to provide'],
         ['Nozzle fit', 'Give the measured outside diameter, tolerance and usable axial width. Mark any wrench flats, threads or steps that limit the contact surface.'],
         ['Band opening and clamp', 'Show how the band will slide over the nozzle. Give the room available for the screw, clamp hardware and service tools.'],
+        [['Compare a published nozzle lead-exit configuration', '#nozzle-band-lead-exit-and-width'], 'The cited one-piece W2 and W4 share a minimum bore but require different widths and lead positions. Confirm the complete installed clamp and lead envelope.'],
         ['Lead route and jacket', 'Show the exit direction, nearby hot surfaces and exposure to resin or cleaning. State the lead insulation and protection required at the exit.'],
         [['Power and temperature', '/guides/heating-element-watt-density/'], 'Give the operating temperature and duty cycle, supply voltage and rated watts. Mark where the controlling sensor measures temperature.'],
         [['Check the clamp against the nozzle wrench flats', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Give the nozzle diameter at the actual heater seat and mark wrench flats, nearby supports and where the leads turn. Check access for tightening or replacing the band with the nozzle installed.'],
@@ -1623,6 +1629,10 @@ export const products = [
     ],
     use: 'Common inquiries include compact band heaters for injection molding nozzles and extrusion outlets with a defined cylindrical contact surface.',
     questions: [
+      ["Can the cited W2 and W4 be exchanged when their minimum bore is the same?", "Both one-piece catalog rows list a 7/8 in minimum inside diameter, but W2 requires at least 1-1/8 in width and exits opposite the gap. W4 requires at least 1 in width and exits next to the gap. Match the termination, usable land and complete installed clearance."],
+      ["Is the cited W2 termination available on a two-piece or expandable band?", "The cited Duraband W2 entry excludes two-piece and one-piece expandable constructions. Use the approved termination and clamping combination for the selected construction rather than carrying over the one-piece dimensions."],
+      ["Does meeting the 1 in W4 width minimum prove the heater will fit?", "It checks only the cited one-piece width minimum. Confirm bore and tolerance, nozzle shoulders, clamp access, terminal projection, lead bends and removal space, then review the required electrical and temperature ratings."],
+
       ['Which nozzle dimensions are needed for a replacement heater?', 'Send the nozzle outside diameter and band width, plus photos of the clamp, lead outlet and nameplate. Include working temperature, electrical ratings and installation clearance.'],
       ['How do I choose a nozzle band heater or a hot runner coil heater?', 'A band heater clamps around a cylindrical outside surface. A hot runner coil heater follows a specified helical layout. Share the nozzle surface, heated length, mounting allowance and sensor location for review.'],
     ],
@@ -4987,7 +4997,7 @@ export const products = [
     text: 'Ceramic-insulated channel strip heaters configured to the installed envelope and heating load.',
     intro: 'A ceramic strip heater uses ceramic insulation to support and electrically separate a resistance element inside a strip or channel assembly. Define the heat transfer path and maximum installed envelope, then provide the channel profile, active span, terminal locations and electrical rating.',
     options: ['Channel profile, length and heated span by installed drawing', 'Mounting holes or slots, cold ends and terminal position by equipment layout', 'Voltage, power and sheath requirements reviewed for the operating conditions'],
-    specs: ['Overall and active length, channel width and height, and mounting-hole or slot positions', 'Contact surface and clamping method or air path and minimum airflow, as applicable', 'Voltage, watts per strip, operating temperature, zone layout and cycling duty', 'Terminal spacing, wiring clearance, enclosure conditions and quantity'],
+    specs: ['Overall and active length, channel width and height, mounting tabs, and hole or slot positions', 'Contact surface and clamping method or air path and minimum airflow, as applicable', 'Voltage, watts per strip, operating temperature, zone layout and cycling duty', 'Terminal spacing, wiring clearance, enclosure conditions and quantity'],
     selection: [
       'Specify the Channel, Heat Transfer Path and Terminals',
       'Mark the contact face or air path, the heated span and clearances around the insulated terminal end on the same drawing.',
@@ -4996,12 +5006,17 @@ export const products = [
         [['Contact heating', strip + 'mica/'], 'Show the mating area, heater envelope, surface condition and mounting or clamping method. Compare the allowed thickness and terminal space for each construction.'],
         [['Heating a moving air stream', strip + 'finned/'], 'Provide air direction, minimum flow, inlet and target temperatures and any restrictions on the available surface area.'],
         [['Ceramic-insulated strip with fins', strip + 'finned/ceramic/'], 'Check the ceramic and channel construction, support points, fin spacing and flow at the heater bank.'],
+        [['Compare a same-size ceramic-strip voltage pair', '#ceramic-strip-catalog-voltage-and-mounting'], 'CSH00024 and CSH00025 are cited 400 W, 12 in catalog references with different rated voltages. Confirm the mounting tabs and T2 terminals as well as the electrical circuit.'],
         [['Electrical rating', '/guides/heating-element-resistance/'], 'List voltage and watts per circuit, terminal orientation and wiring clearance. Include any zone or control requirements.'],
         [['State which side transfers heat in service', '/guides/heating-element-watt-density/#surface-watt-density'], 'For surface heating, identify the mating face and hold-down arrangement. For air heating, give the minimum air velocity in the passage, heater orientation and sensor position.'],
       ] },
     ],
     use: 'Typical inquiries include custom channel strip heaters for tooling surfaces and process equipment with specified contact or airflow conditions.',
     questions: [
+      ["Can CSH00024 and CSH00025 be swapped because both are 400 W?", "The cited catalog lists CSH00024 at 120 V and CSH00025 at 240 V. Their V²/P values are 36 and 144 ohms at the respective rated conditions. Match the equipment supply and circuit, then check the complete mounting and terminal drawing. Use the supplier’s measurement conditions and tolerances for a cold-resistance check."],
+      ["Can Type L end-exit leads replace the cited tabbed T2 construction without a mounting change?", "The source says Type L end-exit lead termination is not available with mounting tabs. A shared nominal channel section or wattage does not make it the same tabbed assembly. Review the tab pattern, lead exit, active length and available support with the selected drawing."],
+      ["Should both mounting-tab ends be fixed rigidly?", "For the cited tab-supported construction, the source secures the terminal end and leaves the opposite end free for thermal expansion. Its surface-heating instructions also require secure clamping along the heater length to a smooth metal surface. Use the selected installation drawing to provide contact and movement without damaging the terminals."],
+
       ['How does a ceramic strip heater differ from a mica strip heater?', 'Both can be built in a strip shape. Ceramic and mica are different insulation constructions. Compare channel profile, available mounting space, electrical ratings, terminal temperature and expected heat transfer in the equipment.'],
       ['What is needed for a replacement ceramic strip heater quote?', 'Send the channel cross-section, length, active span, mounting and terminal drawing, plus the original voltage and power. Describe the contact or air conditions and how often it cycles.'],
     ],
@@ -11811,7 +11826,12 @@ export const guides = [
           [['Composite repair heating blankets', flexible + 'silicone-rubber/composite-repair-blankets/#composite-blanket-footprint-and-cure-cycle'], 'Match the part contour and heated footprint. Give the documented cure schedule, controller interface and sensor locations.'],
           [['Polyimide film heater', flexible + 'polyimide/'], 'Check the thickness limit, substrate finish, film outline and lead tab clearance. Follow the approved bonding or retention process and verify that gaps or edges do not interrupt contact.'],
         ],
-        links: [['Compare mica strip terminal layouts and their minimum widths', strip + 'mica/#mica-strip-heater-terminal-layout-and-width']],
+        links: [
+          ['Compare mica strip terminal layouts and their minimum widths', strip + 'mica/#mica-strip-heater-terminal-layout-and-width'],
+          ['Compare nozzle-band lead positions and minimum widths', '/heating-elements/band-heaters/nozzle/#nozzle-band-lead-exit-and-width'],
+          ['Match a ceramic strip’s voltage, mounting tabs and terminals', '/heating-elements/strip-heaters/ceramic/#ceramic-strip-catalog-voltage-and-mounting'],
+          ['Identify the sensing point on a band heater with a thermocouple', '/heating-elements/band-heaters/with-thermocouple/#band-heater-thermocouple-sensing-location'],
+        ],
       }],
       ['Plan electric heat trace installation and checks', 'Start with the pipe or vessel drawing, required maintenance temperature and the lowest ambient temperature. Use the cable manufacturer’s approved layout and installation procedure for the specified system.', {
         anchor: 'heat-trace-installation',
