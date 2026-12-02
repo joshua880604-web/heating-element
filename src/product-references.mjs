@@ -3471,7 +3471,99 @@ const inlineOilInterfaceControlReference = [
   },
 ];
 
+const miniatureSheathEnvelopeReference = [
+  'Miniature Sheathed Probe Reference: Diameter, Connector and Response Test',
+  [
+    'The Standard Dimension / Miniature Size table on page 1 of the ',
+    ['Omega SICSS-SHX datasheet', 'https://assets.dwyeromega.com/spec/SICSS-SHX.pdf'],
+    ' lists the following Type K, 304 stainless steel sheath entries in its grounded-junction column. The diameter field describes the metal sheath, not the thermocouple wire, bead or connector. These manufacturer examples support a drawing review; they are not HeatThermo model ratings.',
+  ],
+  {
+    anchor: 'miniature-sheath-diameter-and-connector-envelope',
+    drawing: {
+      src: '/assets/heatthermo-miniature-sheath-diameter-and-connector-envelope.webp', width: 2304, height: 1776,
+      alt: 'Miniature sheathed thermocouple reference comparing 0.010, 0.020 and 0.032 in sheath diameters on one scale, with separate connector envelope and installed response-test checks',
+      caption: 'SCASS-010G-6-SHX, SCASS-020G-6-SHX and SCASS-032G-6-SHX have source nominal sheath diameters of 0.010, 0.020 and 0.032 in. Circles compare outside diameters only. The assembly sketch is schematic; the connector, mounting and insertion envelope require a selected drawing.',
+    },
+    table: [
+      ['Omega Type K grounded-junction reference', 'Nominal sheath outside diameter', 'Exact conversion of the inch field'],
+      ['SCASS-010G-6-SHX', '0.010 in', '0.254 mm'],
+      ['SCASS-020G-6-SHX', '0.020 in', '0.508 mm'],
+      ['SCASS-032G-6-SHX', '0.032 in', '0.8128 mm'],
+    ],
+    tableNote: 'The conversions add no manufacturing tolerances. Confirm the actual sheath diameter range, straightness, support and mounting fit; an outside diameter alone does not specify a clearance hole. The source footnote states that 0.010 in OD probes are assembled with a cable clamp, which also needs space. Its 650°C field rates the SHX/NHX ceramic connector and does not establish the complete probe’s process-temperature limit. Check the sensing sheath, junction, transition, mating connector and environment separately. Specify an installed response test with a defined step, medium, flow or contact, insertion, junction construction, and criterion such as 63.2% or 90% of the change. Include sampling and filtering. The listed diameters do not establish a universal response time, bend radius or flex life.',
+    links: [
+      ['Read the manufacturer’s family overview', 'https://www.dwyeromega.com/en-us/thermocouple-probes-with-miniature-ceramic-connectors/p/SICSS-SHX'],
+      ['Define the junction and response-test conditions', '/guides/grounded-vs-ungrounded-thermocouples/#compare-junction-response-time'],
+      ['Review the mineral-insulated route and transition separately', '/thermocouples/mineral-insulated/#mi-probe-route'],
+      ['Show the mounting and sensing point on the assembly drawing', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+    ],
+  },
+];
+
+const magneticContactRetentionReference = [
+  'Magnetic Thermocouple Reference: Magnet Pull Is Separate from Sensing Contact',
+  [
+    'The ',
+    ['Omega MP Series datasheet', 'https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/MP1_MP2.pdf'],
+    ' describes a spring-mounted thermocouple for ferrous surfaces and gives the MP1 magnet dimensions and pull fields below. They refer to the source magnet and construction. They do not establish holding or temperature performance for another assembly.',
+  ],
+  {
+    anchor: 'magnetic-thermocouple-contact-and-retention',
+    drawing: {
+      src: '/assets/heatthermo-magnetic-thermocouple-contact-and-retention.webp', width: 2304, height: 1776,
+      alt: 'Magnetic thermocouple reference separating MP1 magnet dimensions and nominal 53 N pull from spring sensing contact, normal pull-off, sliding and local temperature qualification',
+      caption: 'The MP1 source fields give a 25 H × 38 W × 25 D mm magnet and nominal 53 N pull. The source’s 90% pull-retention statement at 370°C concerns the magnet. The lower sketch identifies qualification directions; it is not an MP1 dimensional or spring-contact drawing.',
+    },
+    table: [
+      ['MP1 source field', 'Published reference', 'Installed check'],
+      ['Magnet dimensions', '25 H × 38 W × 25 D mm', 'Obtain the complete probe, sensing contact, cable and mating-surface envelopes'],
+      ['Nominal magnet pull', '53 N; source rounded equivalent 12 lbf', 'Define substrate, coating, curvature, temperature and acceptance direction'],
+      ['Magnet retention statement', '90% of pull retained at 370°C', 'Confirm the complete selected probe and lead temperature limits separately'],
+      ['Sensing contact', 'Spring-mounted thermocouple', 'Obtain contact geometry, travel, contact force and installed measurement verification'],
+    ],
+    tableNote: 'Page A-112 does not give the substrate thickness, coating, pull-test method or a temperature-dependent allowable sliding load for the published pull figures. A normal pull-off field cannot be used directly as a tangential load rating, cable-load allowance or force at the sensing tip. Qualify retention in the installed orientation and provide cable support. Check the spring contact, surface condition, heat transfer and measurement comparison independently. The 370°C statement is about magnet pull retention; it is not a rating for every lead, connector or complete assembly. The metric dimensions above are the source MP1 magnet fields, not exact conversions or full probe dimensions. Confirm selected drawings and tolerances before defining an installation opening.',
+    links: [
+      ['Read the manufacturer’s MP1/MP2 overview', 'https://www.dwyeromega.com/en-us/heavy-duty-magnetic-mount-thermocouples-for-ferrous-metal-surfaces/p/MP1-MP2'],
+      ['Compare the sensing point and contact on a surface-mount probe', '/thermocouples/surface-mount/#surface-contact-and-service'],
+      ['Consider a fixed fastener mount when repositioning is unnecessary', '/thermocouples/surface-mount/bolt-on/'],
+      ['Specify the installed contact and retention in the probe drawing', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+    ],
+  },
+];
+
+const rollerSurfaceSpeedReference = [
+  'Roller Thermocouple Reference: Convert Workpiece RPM to Surface Speed',
+  [
+    'Page 1 of the ',
+    ['Omega 88000 roller-probe datasheet', 'https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/88000_roller.pdf'],
+    ' gives different surface-speed and contact-geometry fields for different heads. Use the specific head and workpiece conditions. A motor RPM value alone does not establish contact speed, and a swivel option does not increase the matching head’s listed speed limit.',
+  ],
+  {
+    anchor: 'roller-probe-surface-speed-and-rpm',
+    drawing: {
+      src: '/assets/heatthermo-roller-probe-surface-speed-and-rpm.webp', width: 2304, height: 1776,
+      alt: 'Roller thermocouple speed calculation for a 600 mm rotating workpiece showing 56.55 m/min at 30 rpm and 113.10 m/min at 60 rpm, with model-specific contact checks',
+      caption: 'Calculation example: v = π × D × n, with D in metres and n in revolutions per minute. At a 600 mm workpiece diameter, 30 rpm gives about 56.55 m/min and 60 rpm about 113.10 m/min. These are workpiece surface speeds, not probe response results or an installation approval.',
+    },
+    table: [
+      ['Omega head reference (* = K or E)', 'Source surface and diameter field', 'Maximum surface speed / surface temperature'],
+      ['88201(*) fixed / 98201(*) swivel', 'Moving or rotating smooth surfaces; confirm the actual curvature with the selected drawing', '61 m/min / 205°C'],
+      ['88202(*) fixed / 98202(*) swivel', 'Outer wall of smooth plastic or steel piping; listed diameter 559–1524 mm', '90 m/min / 205°C'],
+    ],
+    tableNote: 'The values are the cited PDF’s manufacturer fields, not HeatThermo ratings or exact inch-to-millimetre conversions of a tolerance. At the illustrated 600 mm diameter, 30 rpm gives a speed below both listed maxima and lies within the cited 88202/98202 diameter interval; this checks only those fields. Confirm the actual contact profile, surface finish, direction, runout, contact force, measurement duration, head access and surface temperature before selection. At 60 rpm the calculated 113.10 m/min exceeds both cited maxima. The 205°C field is a maximum surface-temperature entry, not a guarantee of installed accuracy or a rating for every part of the lead and instrument. Thermocouple Standard Limits of Error do not include all errors from contact, heat loss or a moving surface. Reproduce the installed contact conditions in the measurement check; a fixed or swivel head does not by itself set response time.',
+    links: [
+      ['Read the manufacturer’s roller-probe overview', 'https://www.dwyeromega.com/en-us/roller-thermocouple-handle-probes-for-moving-or-rotating-surfaces/p/88000-roller'],
+      ['Compare a stationary surface-mount measurement', '/thermocouples/surface-mount/#surface-contact-and-service'],
+      ['Define the moving contact point, access and lead route', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['micro-thermocouples', miniatureSheathEnvelopeReference],
+  ['magnetic-thermocouples', magneticContactRetentionReference],
+  ['roller-surface-thermocouples', rollerSurfaceSpeedReference],
   ['flexible-heaters', flexibleConstructionThicknessReference],
   ['metal-jacketed-drum-heaters', metalDrumLegacyControlReference],
   ['inline-oil-heaters', inlineOilInterfaceControlReference],

@@ -2461,6 +2461,7 @@ export const products = [
       'Show the direction of travel and the intended contact point on a machine drawing. Include limits on contact force or marking of finished surfaces.',
       { table: [
         ['Selection detail', 'Include in your inquiry'],
+        [['Calculate surface speed from the workpiece diameter and RPM', '#roller-probe-surface-speed-and-rpm'], 'The cited fixed and swivel head pairs have their own speed and diameter fields. Compare the linear speed at the actual contact track, not motor RPM alone.'],
         ['Surface and motion', 'Give the workpiece material, curvature, finish and temperature. Identify the direction of motion, speed range and any runout or vibration.'],
         ['Contact head and access', 'Show the available head and stem clearance, approach angle, allowed contact force and whether the probe is to be held or mounted.'],
         [['Instrument and leads', '/guides/thermocouple-wire-color-code/'], 'Specify the thermocouple type, compatible connector, lead route and required reading interval.'],
@@ -2469,6 +2470,10 @@ export const products = [
     ],
     use: 'Typical inquiries include industrial roll surfaces and continuous material handling where the equipment allows a contact measurement.',
     questions: [
+      ["How do I convert workpiece RPM to the speed seen by a roller probe?", "Use v = π × D × n, with D in metres and n in revolutions per minute, to get metres per minute at the contact track. A 600 mm diameter workpiece at 30 rpm has a surface speed of about 56.55 m/min; at 60 rpm it is about 113.10 m/min. Compare the result with the specific head and contact requirements."],
+      ["Does a swivel roller head allow a higher surface speed?", "The cited 88201/98201 fixed and swivel pair share a 61 m/min maximum, while the 88202/98202 pair share 90 m/min. The swivel changes the approach to the surface. Confirm the matching head geometry, diameter range, access and 205°C surface-temperature limit separately."],
+      ["Do Standard Limits of Error guarantee the installed moving-surface reading?", "They do not cover every contact and installation error. Surface finish, curvature, contact force, heat loss, motion and the measurement duration affect the reading. Verify performance under the intended contact conditions and distinguish the workpiece surface temperature from its internal temperature."],
+
       ['What affects the reading on a moving surface?', 'Contact force and stability, surface speed, surface condition, airflow and the probe response all affect the reading. Provide the operating speed range and target measurement point.'],
       ['How do I specify a roller probe for an existing machine?', 'Provide the workpiece path, allowed contact point, space and mounting or handling arrangement. Include operating temperatures and the thermocouple input and connector.'],
     ],
@@ -2555,6 +2560,7 @@ export const products = [
       'Show the required measuring point and contact surface on the drawing. Include the material, any coating and the conditions at the magnet and lead transition.',
       { table: [
         ['Check', 'What to provide'],
+        [['Separate magnet pull from spring contact and assembly limits', '#magnetic-thermocouple-contact-and-retention'], 'The cited MP1 dimensions and 53 N magnet pull do not define the sensing contact force or a sliding-load allowance. Review retention and measurement contact separately.'],
         ['Base envelope and actual contact area', 'Give the mounting footprint and body height on the drawing, then show the sensing face that touches the part. Include the surface material, radius or flatness, finish and coating thickness.'],
         ['Retention in service', 'State the surface temperatures, orientation, motion or vibration and any load from the cable. Include the planned removal and repositioning needs.'],
         ['Signal and termination', 'Give the thermocouple type, required lead length and insulation, and mating instrument connector. Mark the sensor contact location.'],
@@ -2563,11 +2569,15 @@ export const products = [
     ],
     use: 'Typical inquiries include removable surface measurement on suitable steel housings, tools and test fixtures.',
     questions: [
+      ["Can the cited 53 N magnet pull be used as an allowable sliding or cable load?", "The MP1 source gives nominal magnet pull but does not specify a temperature-dependent sliding-load rating or the complete test conditions. Define normal pull-off and tangential sliding separately on the actual substrate, coating and curvature at service temperature. Include cable support and the required acceptance margin."],
+      ["Does the 370°C pull-retention statement rate the complete magnetic probe?", "That source statement concerns the magnet retaining 90% of its pull. It does not qualify every lead, connector or complete assembly to 370°C. Obtain the temperature limits and retention qualification of the selected probe for its installed conditions."],
+      ["Does strong magnetic retention prove a reliable temperature contact?", "Retention holds the assembly in place; the spring-mounted sensing element has its own contact geometry, travel and force. Verify contact with the actual surface finish and curvature, support the cable and compare temperature readings under installed conditions. A pull test alone does not verify measurement accuracy."],
+
       ['Will a magnetic thermocouple fit any metal surface?', 'Check the actual surface material for magnetic attraction. Curvature, coatings and gaps affect both holding force and sensing contact, so provide the installation details.'],
       ['Which temperature should I give for a magnetic mount?', 'Provide the continuous and peak temperatures at the contact surface and any separate temperature at the lead exit. Magnet retention and cable insulation need to be reviewed for those conditions.'],
     ],
     related: ['surface-mount-thermocouple', 'type-k', 'spring-loaded-thermocouple'],
-    guides: ['how-thermocouples-work', 'thermocouple-wire-color-code'],
+    guides: [['thermocouple-types', 'match-the-mounting-to-the-sensing-point', 'Define surface contact and retention'], 'how-thermocouples-work', 'thermocouple-wire-color-code'],
   },
   {
     id: 'flanged-thermocouple', path: thermo + 'flanged/', parent: 'thermocouples', group: 'sensing',
@@ -7112,6 +7122,7 @@ export const products = [
       'Provide the section view of the mounting location and mark the sensing tip. Include the required support and the maximum size of the lead transition.',
       { table: [
         ['Selection detail', 'What to provide'],
+        [['Compare nominal miniature sheath diameters and the connector envelope', '#miniature-sheath-diameter-and-connector-envelope'], 'The cited Type K SCASS rows distinguish sheath OD from connector and internal wire dimensions. Keep the connector temperature field separate from the complete probe rating.'],
         [['Sheath envelope', '/glossary/#miniature-sheathed-thermocouple'], 'Give the outside diameter limit, usable depth, mounting method and any bends, supports or seal requirements.'],
         [['Junction and response', '/guides/grounded-vs-ungrounded-thermocouples/'], 'State the junction position, electrical isolation requirement and response under the actual contact or flow conditions.'],
         [['Probe materials and leads', thermo + 'mineral-insulated/'], 'Give the medium, working temperature and routing dimensions. Include the temperature where the sheath joins the lead.'],
@@ -7121,6 +7132,10 @@ export const products = [
     ],
     use: 'Typical inquiries include compact test fixtures, small tooling bores and equipment with limited space around the designated measurement point.',
     questions: [
+      ["Does a 0.010 in miniature-probe diameter describe the thermocouple wire?", "In the cited SCASS table it is the sheath outside diameter, exactly 0.254 mm as a conversion of the nominal inch field. It does not define the internal wire, junction bead or connector. Obtain the sheath tolerance and complete assembly envelope before checking fit."],
+      ["Does a 650°C ceramic connector qualify the complete miniature probe to 650°C?", "The cited SICSS-SHX field rates the ceramic connector. Review the selected sensing sheath, thermocouple type, junction, transition, mating connector and environment separately. The connector rating alone does not establish the complete probe’s process-temperature limit."],
+      ["Which response-test details should a miniature-probe inquiry include?", "State the temperature step and whether the reported time is to 63.2%, 90% or another defined fraction of the change. Include the medium, flow or contact, insertion, junction construction and instrument sampling and filtering. Compare results obtained under the same conditions; sheath diameter alone does not supply a response-time value."],
+
       ['Does reducing the sheath diameter always give the required response?', 'Diameter influences response along with the junction, sheath material, insertion and heat transfer at the measurement point. Specify how response will be checked under installed conditions.'],
       ['What determines the junction construction?', 'Share the instrument input, isolation requirement, response target and process conditions. These details guide the choice of a grounded or ungrounded junction in the specified sheath.'],
     ],
@@ -11409,7 +11424,9 @@ export const guides = [
           ['Food penetration thermocouple probes for a defined measuring depth', thermo + 'needle-probes/food/'],
           ['Ceramic-sheathed thermocouples for specified furnace conditions', thermo + 'high-temperature/ceramic-sheathed/'],
           ['High pressure thermocouple probes and the approved pressure boundary', thermo + 'threaded-probes/high-pressure/'],
-          ['Roller surface probes for moving workpieces', thermo + 'surface-mount/roller/'],
+          ['Convert roller-probe contact speed from workpiece diameter and RPM', thermo + 'surface-mount/roller/#roller-probe-surface-speed-and-rpm'],
+          ['Separate miniature sheath diameter from the connector envelope', thermo + 'mineral-insulated/miniature/#miniature-sheath-diameter-and-connector-envelope'],
+          ['Check magnetic probe retention and sensing contact separately', thermo + 'surface-mount/magnetic/#magnetic-thermocouple-contact-and-retention'],
           ['Silicon carbide protection tubes for specified furnace conditions', accessories + 'ceramic-protection-tubes/silicon-carbide/'],
           ['Check insulator bore, length and unspecified hole pitch', accessories + 'ceramic-insulators/#ceramic-insulator-bore-length-and-pitch'],
           ['Quartz protection tubes for compatible furnace and lab conditions', accessories + 'quartz-protection-tubes/'],
