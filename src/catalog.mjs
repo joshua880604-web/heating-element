@@ -2072,6 +2072,7 @@ export const products = [
       'Provide a section view through the furnace wall to locate the sensing tip, mounting supports and wiring connection. Dimension the probe from the installed reference face.',
       { table: [
         ['Assembly decision', 'What to include'],
+        [['Match the Type S input using the stated reference condition', '#type-s-type-r-input-and-output-reference'], 'At 1000°C with a 0°C reference, nominal Type S and Type R voltages differ. A platinum-based alloy family does not make their instrument inputs interchangeable.'],
         ['Temperature profile', 'Give the normal setpoint, peak exposure, dwell time and heating and cooling cycle.'],
         [['Ceramic protection tube', accessories + 'ceramic-protection-tubes/#ceramic-protection-tube-inner-and-outer-fit'], 'Identify expected gases, vapors, deposits and contact materials so the protection tube and contamination risk can be reviewed.'],
         ['Mount and support', 'Show the mounting plane, wall thickness, probe diameter, insertion depth and unsupported length. Specify whether the tube is horizontal or vertical.'],
@@ -2082,6 +2083,10 @@ export const products = [
     ],
     use: 'Type S assemblies are considered for selected kiln, furnace and heat-treatment applications that require a platinum-based thermocouple input.',
     questions: [
+      ["Can a Type S probe use a Type R instrument setting because both are platinum based?", "Use the correct type-specific input. At a 1000°C sensing junction and 0°C reference, NIST gives 9.587 mV for Type S and 10.506 mV for Type R. The 0.919 mV difference between those rounded nominal values is not an allowable probe error. Confirm the input, polarity, approved wiring and reference-junction treatment."],
+      ["Does a 9.587 mV reference value at 1000°C prove a production Type S probe’s accuracy?", "No. That is a nominal reference-table value with a 0°C reference junction. Establish the actual junction temperatures, wire and assembly tolerance, measurement method and calibration requirements. Alloy labels or a single nominal point do not replace the required thermoelectric or calibration documentation."],
+      ["Does the Type S reference-function interval define the complete furnace probe’s service limit?", "No. Review the selected wire, protection tube, furnace atmosphere and contamination, support and orientation, thermal cycling and peak duration, head and cable transitions. The reference function describes nominal voltage and temperature, not the operating qualification of every assembled probe."],
+
       ['What is a Type S thermocouple?', 'Type S is a platinum-based thermocouple with a platinum–10% rhodium positive leg and a platinum negative leg. The measuring instrument converts its thermoelectric voltage with the Type S reference function and cold-junction compensation.'],
       ['Can I specify a ceramic protection tube for a Type S thermocouple?', 'A ceramic tube is an option when its material and supported length suit the furnace atmosphere, temperature cycling and installed orientation. Include these conditions and a mount drawing when requesting a quote.'],
     ],
@@ -3693,6 +3698,7 @@ export const products = [
       'Use the probe and instrument documentation to identify compatible cable. Check the thermoelectric temperature interval for the selected cable grade and the separate temperature limits of its insulation and jacket.',
       { table: [
         ['Selection detail', 'What to specify'],
+        [['Locate and measure the transitions to copper', '#extension-wire-copper-transition-reference'], 'For a DC millivolt check, use the actual same-temperature copper transitions as the reference end; a nominal table value at 0°C is not automatically the expected room-temperature meter reading.'],
         ['Extension wire', 'Extension-grade conductors use the same nominal alloys as the corresponding thermocouple pair. Provide the cable designation and expected transition temperatures.'],
         ['Compensating cable', 'Compensating alloys reproduce the required thermoelectric behavior over a specified temperature interval. Confirm the approved grade for the sensor circuit.'],
         [['High temperature thermocouple wire', accessories + 'extension-wire/high-temperature/'], 'Give the cable designation, temperature profile, insulation, junctions and terminal conditions along the route.'],
@@ -3715,6 +3721,10 @@ export const products = [
     ],
     use: 'Used between thermocouple probes, connection heads, field panels and compatible instrument inputs in industrial equipment.',
     questions: [
+      ["Should a 100°C Type K sensing junction always show 4.096 mV on a DC meter?", "Only under the stated 0°C reference-end condition in the nominal table. With both copper transitions at 25°C, the ideal uncompensated output is 4.096 − 1.000 = 3.096 mV; at 50°C it is 4.096 − 2.023 = 2.073 mV. Record actual transition temperatures and use the specified measurement method."],
+      ["Which temperature should I record where extension wiring connects to copper meter leads?", "Record the actual electrical-transition temperature, with both polarity transitions at the same known temperature for the simplified calculation. A general room-temperature reading may not represent the terminals. For a CJC-enabled instrument, follow its input and simulation procedure and avoid applying compensation twice."],
+      ["Does a nominal millivolt bench check certify thermocouple extension-wire grade?", "No. It can help investigate polarity and reference-end effects. Confirm the approved cable designation, thermoelectric interval and tolerance, conductor identity, insulation and terminations separately. An extension designation does not by itself qualify the cable to form the sensing junction or establish installed accuracy."],
+
       ['What is the difference between thermocouple extension wire and compensating cable?', 'Extension wire uses conductors of the same nominal alloys as the thermocouple pair. Compensating cable uses different alloys to match the required output over a specified temperature interval. Check the designation and transition temperatures for the circuit.'],
       ['Which color code should I specify for Type K extension wire?', 'Specify the standard used by the assembly. Type K positive and negative conductors are yellow and red under US ANSI/ASTM conventions, and green and white under IEC 60584-3. Check cable and terminal markings before connecting.'],
     ],
@@ -6149,6 +6159,7 @@ export const products = [
       'Send both the sensor wiring and the receiving circuit. Identify the required span, supply and loads so the input and output sides can be checked separately.',
       { table: [
         ['Selection input', 'What to provide'],
+        [['Check the low-supply loop budget at the higher output current', '#rtd-transmitter-low-supply-loop-budget'], 'The 18 V / 350 Ω example shows why a satisfactory 20 mA check does not establish the selected model’s upscale-current load budget.'],
         [['Pt100 or Pt1000 sensor', '/guides/pt100-vs-pt1000/'], 'Confirm the nominal resistance, required curve, supported wire count and sensor terminal assignments.'],
         ['4–20 mA scaling', 'State the temperatures that map to 4 mA and 20 mA. Specify the measurement accuracy and any required fault output.'],
         [['Current loop and receiver', '#rtd-transmitter-wiring-and-loop-load'], 'Give the supply, controller or PLC input specification and all loop loads so the available loop voltage can be checked.'],
@@ -6158,6 +6169,10 @@ export const products = [
     ],
     use: 'Typical inquiries include sending a platinum RTD measurement to a compatible PLC, panel meter or process controller over a 4–20 mA loop.',
     questions: [
+      ["Can a successful 20 mA loop check establish operation at the configured upscale fault current?", "No. In the 18 V / 350 Ω T38 example, 20 mA leaves 11.000 V at the transmitter, but 22 mA leaves 10.300 V, below the cited formula’s 10.5 V requirement. Check the selected unit’s load formula, minimum supply and configured higher-current conditions, not just the normal span endpoint."],
+      ["Does a load allowance that suits one RTD transmitter also suit another?", "Not necessarily. The cited T15 formula uses an 8 V requirement and 21.5 mA calculation current; the T38 with-HART formula uses 10.5 V and 22 mA. Use the exact model and variant, communication conditions and actual circuit. Meeting one load inequality does not qualify the complete installation."],
+      ["Which loads belong in an RTD transmitter loop-budget review?", "Include all series receiver and wiring resistance and the lowest available supply voltage. Account separately for fixed or current-dependent drops in barriers, isolators and other devices. Confirm normal and fault-current settings and verify the installed transmitter and receiver at the relevant conditions."],
+
       ['How can I verify an RTD transmitter’s 4–20 mA output?', 'Apply known resistance values for the configured Pt100 or Pt1000 curve using the specified wire configuration. Compare measured loop current with the expected output at selected points in the programmed span. Use a reference probe and temperature source to assess the complete sensor.'],
       ['Can the same transmitter accept Pt100 and Pt1000?', 'Input support depends on the device. Specify the required sensor curve, nominal resistance and wire count so the correct configuration can be reviewed.'],
       ['Which temperatures should I give for the 4–20 mA span?', 'Provide the temperature corresponding to 4 mA and the temperature corresponding to 20 mA. Include the required process interval and confirm the same scaling in the receiving device.'],
@@ -11258,6 +11273,7 @@ export const guides = [
           ['Compare thermocouple calibrators for Type K and loop checks', '/temperature-controls/thermocouple-calibrators/#thermocouple-calibrator-type-k-comparison'],
           ['Compare Pt100 and Pt1000 calibrator excitation limits', '/temperature-controls/rtd-calibrators/#rtd-calibrator-excitation-comparison'],
           ['Compare RTD transmitter inputs and loop loads', '/temperature-controls/rtd-transmitters/#rtd-transmitter-wiring-and-loop-load'],
+          ['Check low-supply loop voltage at normal and higher output currents', '/temperature-controls/rtd-transmitters/#rtd-transmitter-low-supply-loop-budget'],
           ['Thermocouple transmitter selection', '/temperature-controls/thermocouple-transmitters/'],
           ['Check the input and analog output of a thermocouple signal conditioner', '/temperature-controls/thermocouple-signal-conditioners/#thermocouple-signal-conditioner-input-and-output'],
           ['Compare thermocouple multiplexer scan rates and full-scan timing', '/temperature-controls/thermocouple-multiplexers/#thermocouple-multiplexer-model-comparison'],
@@ -11406,7 +11422,7 @@ export const guides = [
       ['Compare Type K and Type J', 'Type K uses nickel-based conductors and is widely used for general industrial measurement. Type J uses an iron positive conductor that may need protection in oxidizing or moisture-prone service. For a replacement, confirm which type the instrument is configured to read, then compare the full probe assembly limits.'],
       ['Compare Type N and Type K', 'Both use nickel-based alloys. Type N is often considered when stability during extended exposure to elevated temperatures is important. Compare behavior for the actual thermal cycle and atmosphere, and configure the instrument and wiring for the selected type.'],
       ['Compare Type R and Type S', 'Both use a platinum negative leg. The positive leg contains 13% rhodium in Type R and 10% in Type S. Each has its own voltage-to-temperature reference function. Confirm the required instrument input and the specified furnace protection tube, mount and wiring.', {
-        links: [['Compare furnace-element wire diameters and internal insulation', thermo + 'high-temperature/#furnace-thermocouple-wire-and-insulation']],
+        links: [['Compare furnace-element wire diameters and internal insulation', thermo + 'high-temperature/#furnace-thermocouple-wire-and-insulation'], ['Compare Type S and Type R nominal outputs at the same junction temperatures', thermo + 'type-s/#type-s-type-r-input-and-output-reference']],
       }],
       ['Read the ITS-90 reference intervals', [
         'These NIST reference functions describe thermoelectric voltage over a defined temperature interval. To specify a probe, confirm the instrument span and review the sheath or protection tube, atmosphere, exposure duration, insulation and lead connection at their installed temperatures. If the purchase specification calls for ',
@@ -12475,7 +12491,9 @@ export const guides = [
           [['Verify the assembled channel', '/guides/how-to-test-a-thermocouple/'], 'Set the readout to Type K and check the response at a known temperature before returning the channel to service.'],
         ],
       }],
-      ['Extension wire and compensating cable', 'Extension-grade cable uses conductors of the same nominal composition as the corresponding thermocouple pair. Compensating cable uses different alloys chosen to reproduce the needed thermoelectric behavior over a specified temperature interval. Select an approved cable designation for the thermocouple and verify the range for the junctions and the insulation.'],
+      ['Extension wire and compensating cable', 'Extension-grade cable uses conductors of the same nominal composition as the corresponding thermocouple pair. Compensating cable uses different alloys chosen to reproduce the needed thermoelectric behavior over a specified temperature interval. Select an approved cable designation for the thermocouple and verify the range for the junctions and the insulation.', {
+        links: [['Check a millivolt reading using the actual copper-transition temperature', accessories + 'extension-wire/#extension-wire-copper-transition-reference']],
+      }],
       ['Thermocouple Wire Insulation Types', 'Check the temperature and exposure along the cable route as well as the thermocouple type. Verify the insulation rating for both the individual conductors and the outer jacket on the specified cable.', {
         anchor: 'thermocouple-wire-insulation-types',
         table: [

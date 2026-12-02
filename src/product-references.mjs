@@ -3913,7 +3913,97 @@ const limitRelayResetTimerReference = [
   },
 ];
 
+const rtdLowSupplyLoopBudgetReference = [
+  'RTD Transmitter Loop Budget: Why a 20 mA Check Can Miss the Higher-Current Condition',
+  [
+    'Page 4 of ',
+    ['WIKA TE 15.01, March 2025', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-transmitters/ds_te1501_en_co.pdf'],
+    ' uses R_A ≤ (U_B − 8 V) / 0.0215 A for the T15 load budget. Page 7 of ',
+    ['WIKA TE 38.01, January 2025', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-transmitters/ds_te3801_en_co.pdf'],
+    ' gives R_A ≤ (U_B − 10.5 V) / 0.022 A for the T38 with-HART load budget. These model-specific formulas show why supply voltage, load and the higher output-current condition must be reviewed together. The following is a calculation example, not a HeatThermo transmitter rating or a tested installation.',
+  ],
+  {
+    anchor: 'rtd-transmitter-low-supply-loop-budget',
+    drawing: {
+      src: '/assets/heatthermo-rtd-transmitter-low-supply-loop-budget.webp', width: 2304, height: 1776,
+      alt: 'RTD transmitter loop budget at 18 V and 350 ohms comparing WIKA T15 and T38 load-formula currents and showing why the T38 20 mA voltage check does not cover its 22 mA condition',
+      caption: 'With 18 V supply, 350 Ω total series resistance and no other fixed voltage drops, 21.5 mA leaves 10.475 V at the transmitter and 22 mA leaves 10.300 V. Compare those values with the respective source-formula requirements of 8 V for T15 and 10.5 V for T38. At 20 mA the same loop leaves 11.000 V, so that check alone would miss the T38’s 22 mA load-budget shortfall. These are loop-current values, not RTD sensor excitation currents.',
+    },
+    table: [
+      ['18 V / 350 Ω example', 'Voltage remaining at transmitter', 'Comparison with the cited formula'],
+      ['T15 at 21.5 mA', '18 − 0.0215 × 350 = 10.475 V', 'Above the formula’s 8 V requirement'],
+      ['T38 at 22 mA', '18 − 0.022 × 350 = 10.300 V', 'Below the formula’s 10.5 V requirement'],
+      ['T38 checked only at 20 mA', '18 − 0.020 × 350 = 11.000 V', 'Above 10.5 V here; does not establish the 22 mA condition'],
+    ],
+    tableNote: 'Use the lowest available loop-supply voltage and all series loads, including receiver resistance and wiring. Account separately for fixed or current-dependent voltage drops in barriers, isolators and other devices; the illustration assumes none beyond the stated resistance. The T38 source allows an upscale setting from 21 to 22 mA, while its load formula uses 22 mA. Confirm the selected unit’s configured fault output, permitted simulation current and communication conditions rather than designing only at the normal 20 mA endpoint. Do not transfer a supply/load allowance between models or between standard and hazardous-area variants. Meeting one voltage inequality does not establish accuracy, communication, protection or the complete loop’s operation. Verify the installed sensor input and the transmitter/receiver output at the relevant span and fault conditions.',
+    links: [
+      ['Compare source RTD input wiring, excitation and loop-load fields', '#rtd-transmitter-wiring-and-loop-load'],
+      ['Use the existing five-point RTD and loop-current check', '#rtd-loop-test-points'],
+      ['Record the transmitter and receiving-instrument checks separately', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
+    ],
+  },
+];
+
+const typeSInputOutputReference = [
+  'Type S and Type R: Similar Alloy Families, Different Instrument Inputs',
+  [
+    ['NIST Monograph 175', 'https://doi.org/10.6028/NIST.MONO.175'],
+    ' identifies the nominal Type S positive leg as platinum–10% rhodium and the Type R positive leg as platinum–13% rhodium, with high-purity platinum negative legs. Its separate ITS-90 tables give different nominal voltages at the same temperature. Keep the thermocouple type, instrument input and reference-junction treatment together when specifying or replacing a Type S furnace probe.',
+  ],
+  {
+    anchor: 'type-s-type-r-input-and-output-reference',
+    drawing: {
+      src: '/assets/heatthermo-type-s-type-r-input-and-output-reference.webp', width: 2304, height: 1776,
+      alt: 'Type S versus Type R thermocouple input reference showing nominal 10 and 13 percent rhodium positive-leg alloys and different 9.587 and 10.506 mV outputs at 1000 C with a 0 C reference',
+      caption: 'At a 1000°C sensing junction and 0°C reference junction, NIST’s nominal Type S table gives 9.587 mV and Type R gives 10.506 mV. The difference between these rounded table values is 0.919 mV. The bars share one voltage scale. Alloy descriptions are nominal mass-percentage labels, not batch assay results; the figure is not a probe assembly or protection-tube drawing.',
+    },
+    table: [
+      ['Thermocouple type', 'Nominal positive / negative leg', 'Nominal output at 1000°C / 0°C reference'],
+      ['Type S', 'Platinum–10% rhodium / high-purity platinum', '9.587 mV'],
+      ['Type R', 'Platinum–13% rhodium / high-purity platinum', '10.506 mV'],
+    ],
+    tableNote: 'The values are reference-function outputs under stated junction temperatures, not measurements of a production probe. Their 0.919 mV difference is neither an allowable error nor a temperature error. A receiving instrument must use the correct type-specific conversion and reference-junction treatment. Do not identify the type from appearance or an ordinary continuity/resistance check alone. Obtain the wire designation, polarity and applicable thermoelectric-grade or calibration documentation, then use the specified method to verify the input. Nominal alloy labels do not substitute for thermoelectric conformity. The NIST reference-function interval also does not define the service limit of the complete furnace assembly. Review the actual wire, protection tube, atmosphere and contamination exposure, unsupported length and orientation, peak-temperature duration, connection head and approved extension or compensating cable.',
+    links: [
+      ['Read the original NIST monograph: Table 1.1.1, B3.1.1 and B4.1.1', 'https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nistmonograph175.pdf'],
+      ['Keep the existing Type S nominal output points with their reference condition', '#reference-output'],
+      ['Compare the Type R and Type S application and wiring requirements', '/guides/thermocouple-types/#compare-type-r-and-type-s'],
+    ],
+  },
+];
+
+const extensionCopperTransitionReference = [
+  'Thermocouple Extension-Wire Check: Record the Temperature at the Copper Transitions',
+  [
+    'The Type K reference table in ',
+    ['NIST Monograph 175, Table B7.1.1, page B148', 'https://doi.org/10.6028/NIST.MONO.175'],
+    ' gives nominal output relative to a 0°C reference junction. An uncompensated DC millivolt meter instead reads the difference between the sensing-junction and actual reference-end contributions. The ideal circuit below uses a Type K sensing-grade junction and approved matching wiring, with both transitions to the meter’s copper leads at the same known temperature. It is not a cable-grade acceptance test.',
+  ],
+  {
+    anchor: 'extension-wire-copper-transition-reference',
+    drawing: {
+      src: '/assets/heatthermo-extension-wire-copper-transition-reference.webp', width: 2304, height: 1776,
+      alt: 'Thermocouple extension wiring reference showing a 100 C Type K sensing junction, isothermal copper transitions and uncompensated millivolt outputs for 0, 25 and 50 C terminal temperatures',
+      caption: 'For an ideal matching Type K circuit, V_meter = E_K(100°C) − E_K(T_ref). The nominal 100°C contribution is 4.096 mV; E_K(25°C) is 1.000 mV and E_K(50°C) is 2.023 mV. The expected uncompensated readings are therefore 4.096 mV, 3.096 mV and 2.073 mV at the three stated reference-end temperatures. Values use the table’s 0.001 mV precision. Lines are functional paths, not a cable color-code or dimensional specification.',
+    },
+    table: [
+      ['Both copper transitions at', 'Reference-end contribution E_K(T_ref)', 'DC millivolt meter, no CJC applied'],
+      ['0°C', '0.000 mV', '4.096 − 0.000 = 4.096 mV'],
+      ['25°C', '1.000 mV', '4.096 − 1.000 = 3.096 mV'],
+      ['50°C', '2.023 mV', '4.096 − 2.023 = 2.073 mV'],
+    ],
+    tableNote: 'Record the actual temperature at the electrical transitions, not just a general room-temperature estimate. Both polarity transitions to copper must be at the same known temperature for this simplified calculation. Keep the Type K sensing junction and the approved extension or compensating cable roles separate; an extension designation alone does not qualify a wire to form the sensing junction. The ideal matching-circuit calculation omits cable-grade tolerances, mismatched metals, non-isothermal junctions, leakage and noise. For a thermometer or transmitter that applies cold-junction compensation, follow its specified input and simulation method and avoid adding compensation twice. A nominal millivolt bench check can help investigate polarity and reference-end effects; it does not certify cable grade, insulation, moisture resistance or installed system accuracy. Verify the selected cable’s thermoelectric interval and the separate insulation and termination limits.',
+    links: [
+      ['Read the original NIST Type K reference table', 'https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nistmonograph175.pdf'],
+      ['Compare the existing Type K, J, T, E and N bench-check values', '#wire-millivolt-check'],
+      ['Match extension and compensating grades to the circuit', '/guides/thermocouple-wire-color-code/#extension-wire-and-compensating-cable'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['rtd-temperature-transmitters', rtdLowSupplyLoopBudgetReference],
+  ['type-s', typeSInputOutputReference],
+  ['thermocouple-extension-wire', extensionCopperTransitionReference],
   ['infrared-thermocouple-sensors', infraredCalibrationTargetReference],
   ['reference-thermometers', referenceReadoutProbeAccuracyReference],
   ['temperature-limit-controllers', limitRelayResetTimerReference],
