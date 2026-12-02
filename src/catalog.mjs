@@ -643,6 +643,7 @@ export const products = [
         [['Stationary diesel fuel tank heaters', immersion + 'oil/diesel-fuel-tanks/'], 'Send the tank manufacturer’s drawing and approved heater requirements, fuel conditions and site documentation.'],
         [['Flow-through oil heating', circulation + 'inline-oil/'], 'For a separate flow-through chamber, provide the minimum and normal flow, inlet and outlet temperatures and operating pressure.'],
         [['Cold-start loading check', '#oil-heater-cold-start'], 'Report oil temperature, viscosity and actual circulation for every state in which the heater can be energized.'],
+        [['Compare actual oil grades and temperature conditions', '#oil-heater-grade-viscosity-and-film-limit'], 'The Mobiltherm 610/611 reference has matching closed-system bulk and film limits but different viscosities. Review the actual oil data and required circulation before selecting surface loading.'],
       ] },
     ],
     use: 'Applications include hydraulic reservoirs, lubrication oil tanks and heat-transfer oil systems with a compatible wetted assembly.',
@@ -657,6 +658,9 @@ export const products = [
       ['What determines the watt density for an oil immersion heater?', 'Review the oil supplier’s temperature limits together with viscosity, motion around the element, deposits and active sheath area. A cold or stagnant oil can remove heat more slowly, so include the lowest starting temperature and minimum agitation.'],
       ['How does film temperature affect an oil heater design?', 'Film temperature describes the temperature of the oil close to the heater surface. It depends on heat transfer from the sheath into the oil. Give the oil supplier’s limits for both the bulk liquid and the film so the allowable surface loading can be reviewed.'],
       ['What should the tank drawing show?', 'Identify the mounting reference face, available insertion length, the normal and minimum oil levels, and clearance for removal. Include any specified temperature-sensing, low-level or over-temperature protection interfaces.'],
+      ['Can two heat-transfer oils with the same temperature rating use the same heater loading?', 'The published fluid temperature limits alone do not establish suitable loading. For example, Mobiltherm 610 and 611 both list closed-system bulk and film maxima of 315 °C and 330 °C, but their kinematic viscosities at 40 °C are 113 and 490 mm²/s. Review the selected grade, local circulation, deposits and actual starting conditions with the heater design.'],
+      ['Does a viscosity value at 40 °C describe startup at a lower temperature?', 'Use viscosity data for the actual starting temperature. The cited 113 and 490 mm²/s values describe Mobiltherm 610 and 611 at 40 °C. Obtain the appropriate viscosity curve and pump or agitation conditions for the colder operating case.'],
+      ['Can the cited Mobiltherm oils be heated using natural circulation alone?', 'ExxonMobil specifies forced circulation for these heat-transfer oils and says convection-dependent flow is insufficient to prevent local overheating under its application guidance. Review the exact fluid approval and equipment arrangement before enabling a reservoir heater with the pump stopped.'],
     ],
     related: ['immersion-heaters', 'flanged-immersion', 'screw-plug-immersion', 'circulation-heaters'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
@@ -4413,7 +4417,7 @@ export const products = [
     text: 'Flow-through process heating assemblies for specified flow and temperature rise.',
     intro: 'An electric circulation heater transfers heat to a process fluid as it passes through a chamber. Specify the medium, flow range and required temperature rise, along with the line connections and design and operating pressures.',
     options: ['In-line heating assembly', 'Flanged or threaded connections by drawing', 'Sensing and control interface requirements'],
-    specs: ['Liquid composition, viscosity if known, and minimum, normal and maximum flow', 'Inlet and target outlet temperatures across the flow range', 'Normal and maximum operating pressure, port sizes and flow direction', 'Electrical supply, sensor locations and required low-flow and temperature controls'],
+    specs: ['Process fluid composition, viscosity if known, and minimum, normal and maximum flow', 'Inlet and target outlet temperatures across the flow range', 'Normal and maximum operating pressure, unit design pressure-temperature rating, port sizes and flow direction', 'Full order number or original nameplate, electrical supply, sensor locations and required low-flow and temperature controls'],
     comparison: [
       'Calculate Flow-Through Heating Power and Temperature Rise',
       'Estimate power delivered to the fluid by multiplying mass flow in kg/s by specific heat in kJ/(kg·°C) and the required temperature rise. Use fluid properties for the operating conditions and account for system losses when reviewing electrical power.',
@@ -4438,7 +4442,7 @@ export const products = [
     ],
     selection: [
       'Specify the Flow and Temperature Rise',
-      'A circulation heater warms a liquid as it passes through a chamber. Provide the normal duty and the lowest operating flow so the power and the conditions at the heating surface can both be reviewed.',
+      'A circulation heater warms a process fluid as it passes through a chamber. Provide the normal duty and the lowest operating flow so the power and the conditions at the heating surface can both be reviewed.',
       { table: [
         ['Input', 'What to provide'],
         [['Heating duty', '/guides/immersion-heater-sizing/'], 'Normal liquid flow, inlet temperature and required outlet temperature. Include density or specify whether the flow is measured by mass or volume.'],
@@ -4447,6 +4451,7 @@ export const products = [
         [['In-line process gas heating', circulation + 'process-gas/'], 'Give the gas composition, minimum and normal flow, inlet and outlet temperatures and allowable pressure drop. State the reference conditions for volumetric flow.'],
         ['Minimum flow and liquid properties', 'Low-flow conditions, fluid grade, viscosity and deposit history, plus any limit on liquid or film temperature.'],
         ['Mechanical layout', 'Design and operating pressure, inlet and outlet sizes, direction of flow and available space for service. Identify required materials.'],
+        [['Check the full order number and unit boundaries', '#circulation-heater-order-and-temperature-boundaries'], 'Match the nameplate and PCN to voltage, phase and total power. Check vessel and element sheath temperature limits separately and use the unit design drawing for pressure-temperature ratings.'],
         ['Instrumentation', 'Electrical supply, location of temperature and flow sensors, and the required shutdown or control interfaces.'],
       ] },
     ],
@@ -4457,6 +4462,9 @@ export const products = [
       ['How is a circulation heater different from a tank immersion heater?', 'A circulation heater transfers heat as fluid passes through a heater chamber. Power depends on flow and temperature rise, while the minimum operating flow affects element cooling. For a tank heater, the liquid inventory and time to reach temperature are also key sizing inputs.'],
       ['What changes if flow falls while the power stays the same?', 'The bulk fluid temperature rise increases as mass flow falls. Lower flow can also reduce heat removal at the sheath. Give the minimum flow, target outlet temperature, fluid properties and specified flow and temperature protections when selecting the heater.'],
       ['What pressure data should I send for a circulation heater?', 'Give the required chamber design pressure and temperature, the normal operating inlet pressure and the range of flow. State the allowable pressure drop across the heater at the specified flow and fluid conditions.'],
+      ['Does GCHI-03-003P-E1 alone identify the electrical supply?', 'The cited Chromalox catalog lists this model name under several electrical options. PCN 103915 is 3 kW, 240 V, one circuit and three phase; PCN 103958 is 3 kW, 480 V, one circuit and three phase. Match the complete PCN, nameplate and wiring diagram.'],
+      ['Can the GCHI sheath temperature maximum be used as the outlet setpoint?', 'The catalog lists different boundaries: a 750 °F vessel maximum and 1,600 °F sheath maximum for the cited GCHI construction. Its footnote requires the outlet gas to stay below both. Review the actual unit, controls, flow and process requirements rather than treating the sheath material limit as the outlet target.'],
+      ['Does 150 lb construction mean a 150 psi working pressure at every temperature?', 'Use the pressure class, material and applicable pressure-temperature rating together. Chromalox PD495 directs users to the unit design drawing and relevant design or nameplate documentation. The catalog construction designation alone does not give a universal working pressure.'],
     ],
   },
   {
@@ -4487,6 +4495,7 @@ export const products = [
       ], links: [
         ['Check the ideal-gas pressure, temperature and density relation', 'https://www.grc.nasa.gov/www/k-12/airplane/eqstat.html'],
         ['Review the specific-heat assumptions for air', 'https://www.grc.nasa.gov/www/k-12/airplane/specheat.html'],
+        ['Check flow-dependent loading and active length in an LDA reference', '#compressed-air-heater-flow-and-heated-length'],
       ] },
     ],
     use: 'Typical inquiries include compressed air preheating and industrial equipment with a defined air flow and temperature requirement.',
@@ -4494,6 +4503,9 @@ export const products = [
       ['What flow value is needed for a compressed air heater?', 'Give minimum, normal and maximum flow. Specify the temperature and pressure if the rate is volumetric, and identify whether it is referenced to standard conditions or actual line conditions.'],
       ['Do I use gauge pressure to convert a compressed-air volume rate?', 'Use absolute pressure and absolute temperature. Add the local atmospheric pressure to a gauge pressure before using it in the ideal-gas calculation. Record the reference conditions of the meter or compressor data.'],
       ['What else is needed for an in-line heater quote?', 'Provide the operating and design pressures, target outlet temperature, allowable pressure drop and connection drawings. Include the required flow proving, temperature limits and test documentation.'],
+      ['Can a 600 W air heater operate at any air flow?', 'Check both required heat duty and the manufacturer’s flow-dependent loading limit. In the cited 1/2 in Tempco LDA column, 2 SCFM permits up to 80 W per heated inch, while 10 SCFM permits up to 250 W per heated inch. At 600 W, the corresponding calculated minimum heated lengths are 7.5 in and 2.4 in. Verify the chosen part and its actual operating conditions.'],
+      ['Is the LDA catalog A dimension the active heated length?', 'The table gives A = 5.5 in for LDA00197 and LDA00198 but does not identify that span as the active heated length. Obtain the heated section and unheated ends on the selected part drawing before applying watts-per-heated-inch limits.'],
+      ['What must be checked before using an LDA-style heater on compressed air?', 'Verify the actual unit’s working pressure, inlet and outlet conditions, fittings and flow reference basis. The cited LDA catalog requires flowing air and horizontal installation and asks for pressure when specifying a heater. Its wattage, diameter and temperature limits do not by themselves establish suitability for a pressurized line.'],
     ],
     related: ['circulation-heaters', 'duct-heaters', 'tubular-heaters', 'heater-control-panels'],
     guides: ['choose-a-heating-element'],
@@ -11610,6 +11622,7 @@ export const guides = [
         links: [
           ['Heater control panels and zone load schedules', '/temperature-controls/heater-control-panels/'],
           ['Flow, pressure and temperature rise for inline process gas heaters', circulation + 'process-gas/'],
+          ['Compare air flow with allowable watts per heated inch', circulation + 'compressed-air/#compressed-air-heater-flow-and-heated-length'],
           ['SCR power controllers for heater load modulation', '/temperature-controls/scr-power-controllers/'],
           ['Temperature limit controllers for equipment shutdown circuits', '/temperature-controls/temperature-limit-controllers/'],
           ['Ceramic terminal blocks for heater power wiring', '/temperature-controls/ceramic-terminal-blocks/'],
@@ -11880,6 +11893,7 @@ export const guides = [
           [['Low watt density water heater element', immersion + 'low-watt-density-water/'], 'Specify the active wetted area, minimum water level, port and withdrawal clearance, along with the water chemistry and power.'],
           [['Aluminum foil heater', flexible + 'aluminum-foil/'], 'Give the power and heated footprint of each pad zone for average area loading. Mark cutouts and unheated areas separately.'],
         ],
+        links: [['Compare oil-grade viscosity and separate bulk and film limits', immersion + 'oil/#oil-heater-grade-viscosity-and-film-limit']],
       }],
     ],
     faq: [
@@ -12525,7 +12539,10 @@ export const guides = [
           [['Continuous flow', circulation], 'Heat 3 L/min from 20 °C to 60 °C. Approximate the mass flow as 0.05 kg/s.', '0.05 × 4.186 × 40 ≈ 8.37 kW for the water before heat losses. Check the full flow range and allowable sheath temperature.'],
         ],
         tableNote: 'The examples illustrate different operating duties. Evaluate the loads that occur together and verify heater construction at the lowest liquid level or flow.',
-        links: [['Identify a spa heater assembly by its original part and control platform', immersion + 'hot-tub/#spa-heater-part-and-control-platform']],
+        links: [
+          ['Identify a spa heater assembly by its original part and control platform', immersion + 'hot-tub/#spa-heater-part-and-control-platform'],
+          ['Check a circulation heater order number and temperature boundaries', circulation + '#circulation-heater-order-and-temperature-boundaries'],
+        ],
       }],
       ['Match the heater to the tank opening', 'Check the available opening, insertion clearance and how the heater can be removed for service.', {
         table: [

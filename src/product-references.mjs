@@ -2777,7 +2777,99 @@ const thermocoupleWelderWireAndEnvelopeReference = [
   },
 ];
 
+const oilGradeViscosityReference = [
+  'Oil Grade Reference: Viscosity, Bulk Temperature and Film Temperature',
+  [
+    'The ',
+    ['ExxonMobil Mobiltherm 600 Series product data sheet', 'https://www.mobil.com/en-US/Industrial/pds/GL-XX-Mobiltherm-600-Series'],
+    ' gives the following values for Mobiltherm 610 and 611. Their closed-system temperature recommendations are the same, while their published viscosities differ. Use the exact fluid grade and temperature when reviewing heat transfer and circulation at an oil heater.',
+  ],
+  {
+    anchor: 'oil-heater-grade-viscosity-and-film-limit',
+    drawing: {
+      src: '/assets/heatthermo-oil-grade-viscosity-and-temperature-limits.webp', width: 2304, height: 1776,
+      alt: 'Mobiltherm 610 and 611 reference comparing 113 and 490 square millimetres per second at 40 degrees Celsius, with separate closed-system bulk limits of 315 degrees and film limits of 330 degrees',
+      caption: 'Both cited grades have a recommended closed-system bulk maximum of 315 °C and film maximum of 330 °C. At 40 °C, their listed kinematic viscosities are 113 and 490 mm²/s. These are fluid data at stated conditions; they do not establish an allowable heater watt density or a cold-start pump flow.',
+    },
+    table: [
+      ['Published fluid property', 'Mobiltherm 610', 'Mobiltherm 611'],
+      ['Kinematic viscosity at 40 °C, ASTM D445', '113 mm²/s', '490 mm²/s'],
+      ['Kinematic viscosity at 100 °C, ASTM D445', '11.5 mm²/s', '31.5 mm²/s'],
+      ['Recommended bulk maximum, closed system', '315 °C', '315 °C'],
+      ['Recommended oil-film maximum, closed system', '330 °C', '330 °C'],
+    ],
+    tableNote: 'ExxonMobil specifies forced circulation for these heat-transfer oils; natural-convection circulation is insufficient under the stated application guidance. Confirm the fluid supplier’s approval if heating a reservoir before circulation starts. The 40 °C viscosity values are not viscosity values at an arbitrary lower starting temperature. Fluid recommendations and limits for the heater, vessel and controls must all be checked for the actual equipment. These third-party grades do not specify a HeatThermo heater rating.',
+    links: [
+      ['Review oil movement and active sheath area during cold start', '#oil-heater-cold-start'],
+      ['Check heat-transfer conditions before choosing surface loading', '/guides/heating-element-watt-density/#sheath-temperature-in-service'],
+      ['Specify flow and pressure drop for an in-line oil heater', '/heating-elements/circulation-heaters/inline-oil/'],
+    ],
+  },
+];
+
+const circulationPartAndBoundaryReference = [
+  'Circulation Heater Reference: Order Number, Supply and Temperature Boundaries',
+  [
+    'Page C-25 of the ',
+    ['Chromalox GCHI/GCHIB catalog', 'https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod--all-gchi-steam-air-gas-heaters.ashx?rev=9adb0e4caf074b7fb40eaab6487e5c23&hash=AEA95DB37B00A72DA6367ECCA915F364'],
+    ' lists different PCNs under model GCHI-03-003P-E1. Match the part number, voltage and phase rather than using the model name and kilowatts alone. The ',
+    ['Chromalox PD495 installation manual, September 2026, page 15', 'https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/im/im-pd495.ashx?rev=18bd86d3dfaf45cd8ce22c2804b958ba&hash=F84DB7E7CB1B6BCBBB116C58AE139B47'],
+    ' directs the pressure review to the unit design drawing and applicable nameplate or design documentation.',
+  ],
+  {
+    anchor: 'circulation-heater-order-and-temperature-boundaries',
+    drawing: {
+      src: '/assets/heatthermo-circulation-heater-order-and-temperature-boundaries.webp', width: 2304, height: 1776,
+      alt: 'Two Chromalox GCHI three kilowatt three-phase order numbers at 240 and 480 volts, with calculated balanced line currents, and separate vessel and sheath temperature boundaries',
+      caption: 'For a balanced resistive 3 kW load at rated line-to-line voltage and full power, I = 3,000/(√3 × V): about 7.22 A at 240 V and 3.61 A at 480 V. These are calculated load currents rather than cable or protection sizes. The catalog’s vessel and sheath maxima refer to different parts of the GCHI assembly.',
+    },
+    table: [
+      ['Chromalox catalog reference', 'Supply or boundary', 'Selection implication'],
+      ['GCHI-03-003P-E1, PCN 103915', '3 kW, 240 V, one circuit, three phase', 'Check the full PCN and unit wiring diagram.'],
+      ['GCHI-03-003P-E1, PCN 103958', '3 kW, 480 V, one circuit, three phase', 'The same model name also appears with other voltage and phase options.'],
+      ['GCHI series vessel / element sheath', '750 °F / 1,600 °F maximum, respectively', 'About 398.9 °C / 871.1 °C. The sheath maximum does not define the allowable outlet or vessel temperature.'],
+    ],
+    tableNote: 'The C-25 footnote requires outlet gas temperature below both the maximum sheath and vessel temperatures. Review actual flow, controls and unit limits before selecting a duty. The catalog’s 150 lb construction designation is a class designation, not a universal 150 psi operating limit. PD495 calls for pressure-temperature ratings by material and the specific unit design documentation. The cited PCNs and boundaries are third-party examples, not HeatThermo ratings or a substitute for the equipment nameplate.',
+    links: [
+      ['Calculate temperature rise across the actual flow range', '#circulation-heater-flow-and-power'],
+      ['Distinguish a continuous-flow load from tank warm-up', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'],
+      ['Check line current assumptions for a balanced heater', '/calculators/heater-amps/'],
+    ],
+  },
+];
+
+const airHeaterFlowAndHeatedLengthReference = [
+  'Air Heater Reference: Flow-Dependent Linear Loading and Heated Length',
+  [
+    'Pages 11-74–11-75 of the ',
+    ['Tempco LDA Air Process Heater catalog', 'https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/AirPrcssHtrCatalogPages.pdf'],
+    ' separate heater diameter, air flow, watts per inch of heated length and the catalog A dimension. These LDA values provide an air-heater loading example; obtain the actual unit’s pressure rating before specifying it for a compressed-air line.',
+  ],
+  {
+    anchor: 'compressed-air-heater-flow-and-heated-length',
+    drawing: {
+      src: '/assets/heatthermo-air-heater-flow-and-minimum-heated-length.webp', width: 2304, height: 1776,
+      alt: 'Half-inch Tempco LDA air heater screening calculation comparing 600 watts at 2 SCFM and 10 SCFM using 80 and 250 watts per heated inch, giving 7.5 and 2.4 inches of minimum active length',
+      caption: 'For the catalog’s 1/2 in LDA column, the listed maxima are 80 W per heated inch at 2 SCFM and 250 W per heated inch at 10 SCFM. Dividing an illustrative 600 W by those values gives 7.5 in (190.5 mm) and 2.4 in (60.96 mm) of heated length. This loading check is separate from sizing the required air temperature rise.',
+    },
+    table: [
+      ['Tempco LDA reference', 'Published value or calculated check'],
+      ['1/2 in diameter at 2 SCFM', '80 W per inch maximum; 600/80 = 7.5 in heated length'],
+      ['1/2 in diameter at 10 SCFM', '250 W per inch maximum; 600/250 = 2.4 in heated length'],
+      ['LDA00197 / LDA00198', 'Both 600 W, 1/2 in diameter, A = 5.5 in (139.7 mm), three-pin male insert; 120 V / 240 V, respectively'],
+    ],
+    tableNote: 'The source labels its flow values as standard cubic feet per minute; retain the manufacturer’s reference basis when reviewing an actual line flow. Its A dimension is a catalog drawing span, not a stated active length. Obtain the heated length and unheated sections for the chosen part. Tempco requires air flowing through this family and horizontal operation; the cited inlet limit is 250 °F (121 °C) and outlet limit 1,000 °F (538 °C). Confirm flow, pressure-temperature limits and the complete installation with the selected manufacturer. These LDA examples do not establish interchangeability or a HeatThermo pressure rating.',
+    links: [
+      ['Convert the flow reference to actual inlet conditions', '#compressed-air-heater-reference-and-line-flow'],
+      ['Check the electrical and thermal requirements together', '/guides/choose-a-heating-element/#define-the-electrical-and-thermal-requirements'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['oil-immersion-heaters', oilGradeViscosityReference],
+  ['circulation-heaters', circulationPartAndBoundaryReference],
+  ['compressed-air-heaters', airHeaterFlowAndHeatedLengthReference],
   ['industrial-digital-thermometers', digitalThermometerResolutionReference],
   ['remote-reading-digital-thermometers', remoteDigitalThermometerLengthReference],
   ['thermocouple-welders', thermocoupleWelderWireAndEnvelopeReference],
