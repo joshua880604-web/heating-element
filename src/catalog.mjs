@@ -2645,6 +2645,7 @@ export const products = [
         ['Inside radius and centerline radius', 'Add half the outside diameter to the inside radius. In the Ø4 mm example, 10 + 4 ÷ 2 = 12 mm to the centerline. At 90°, that arc contributes about 18.8 mm to the developed length. Add the straight sections measured to the tangent points.'],
         [['Grounded or ungrounded junction', '/guides/grounded-vs-ungrounded-thermocouples/'], 'State the isolation or response requirement at the measuring point and the device that reads the signal.'],
         ['Transition to extension leads', 'Locate the transition and connector on the drawing and give the temperatures and clearance at both points.'],
+        [['Check a published bend and transition example', '#mi-thermocouple-bend-and-transition-reference'], 'The WIKA TC40 reference separates its five-diameter bending guidance from the tip and transition exclusions. Locate any same-diameter transition before placing a bend or fitting.'],
       ] },
     ],
     use: 'MI assemblies are often used in industrial furnaces, process equipment and machinery where probes need mechanical protection.',
@@ -2655,6 +2656,9 @@ export const products = [
       ['How do I measure the bend radius on a mineral insulated thermocouple drawing?', 'Measure from the bend center to the sheath centerline. If the drawing gives the inside radius, add half the sheath outside diameter. Specify the bend angle and tangent points to show where each straight length starts and ends.'],
       ['Can a mineral insulated thermocouple be bent on site?', 'Check the assembly’s allowed bending zones and minimum centerline radius. A design approved for a one-time bend may have different requirements from an installation with repeated movement. Give the route, bending conditions and transition position for review.'],
       ['Where should I locate the transition to the extension leads?', 'Mark a supported point with enough clearance for the joint and cable. Compare the maximum temperature and exposure there with the ratings of the transition, seal and extension leads.'],
+      ['What bend radius does the cited WIKA TC40 guidance give?', 'For the bendable MI sheath, the cited radius is five cable diameters. That gives 15 mm for a 3 mm sheath or 30 mm for a 6 mm sheath. The source excludes the probe tip and transition sleeve. Confirm the selected unit’s bend zone and dimension reference before forming it.'],
+      ['Can a compression fitting grip a same-diameter transition?', 'The TC40 reference says the transition must not carry a compression fitting, even where its diameter matches the metal probe. Locate the transition on the part drawing; the listed same-diameter options include 6 mm, 8 mm and 1/4 in probes.'],
+      ['Why does the TC40 sheet discourage a fixed thread on an angled probe?', 'A preformed angled probe would need a wide sweeping movement while the fixed thread is screwed into the process. Check the complete rotation and insertion path, the mounting design and nearby equipment before ordering the formed assembly.'],
     ],
   },
   {
@@ -2927,7 +2931,7 @@ export const products = [
     text: 'Furnace and kiln probes, including platinum–rhodium Types S, R and B.',
     intro: 'Select a high-temperature assembly using the peak and continuous temperatures, process atmosphere and required service life. The protection tube and mounting must suit the installation.',
     options: ['Base- and noble-metal types by application', 'Metal or ceramic protection tubes', 'Replaceable elements and terminal heads'],
-    specs: ['Continuous temperature, peak temperature, dwell time and thermal cycling', 'Furnace atmosphere, contaminants and exposure at the measuring point', 'Protection tube material, insertion length and unsupported span', 'Mounting layout, terminal-head temperature and instrument input'],
+    specs: ['Continuous temperature, peak temperature, dwell time and thermal cycling', 'Furnace atmosphere, contaminants and exposure at the measuring point', 'Protection tube material, insertion length and unsupported span', 'Mounting layout, terminal-head temperature, instrument input, conductor diameter and internal insulation'],
     comparison: [
       'Platinum–Rhodium Thermocouples',
       'Types S, R and B use platinum–rhodium alloys for furnace and kiln measurements. Match the instrument input to the specified alloy pair. Share the working temperature, atmosphere and mounting dimensions to review the protected assembly.',
@@ -2955,6 +2959,7 @@ export const products = [
         [['Molten metal bath probe', thermo + 'high-temperature/molten-metal/'], 'Specify the melt alloy, temperature cycle, protection tube, holder drawing and required immersion depth.'],
         ['Metal protection tube', 'Give the atmosphere and process contaminants, expected mechanical loads and tube dimensions. Confirm compatibility at the actual operating temperature.'],
         ['Mount and connection head', 'Show the furnace wall, probe insertion, support and temperature at the external head or connector.'],
+        [['Identify the internal wire and insulation', '#furnace-thermocouple-wire-and-insulation'], 'Give the thermocouple alloy pair and each conductor diameter separately from the protection-tube diameter. The TC80 reference pairs its precious-metal wire options with a C 799 insulation rod.'],
       ] },
     ],
     use: 'Applications include furnaces, kilns, heat treatment and other controlled high-temperature environments.',
@@ -2964,6 +2969,9 @@ export const products = [
       ['Why are thermocouples used for high-temperature measurement?', 'Suitable thermocouple alloys generate a measurable voltage across a wide temperature range. The usable limit of an installed probe also depends on the sheath or protection tube, insulation, atmosphere and heating cycle. Specify both the continuous and peak temperatures.'],
       ['When should I specify a ceramic protection tube for a furnace thermocouple?', 'Consider a ceramic protection tube when its material suits the furnace atmosphere and temperature. Include thermal cycling, possible mechanical impact, insertion depth and mounting. Sensor alloy and protection tube limits should be evaluated together.'],
       ['How do I specify furnace thermocouple insertion depth for a replacement?', 'Mark the mounting face, refractory hot face, outer protection tube tip and sensing junction on one section drawing. Include the wall or port dimensions, tube support and clearance to the charge so the sensing point can be checked in the installed position.'],
+      ['Which conductor sizes appear in the cited TC80 furnace element?', 'The TC80 design lists 1 or 3 mm wires with C 610 insulation tubes for Types K, N and J. For Types S, R and B it lists 0.35 or 0.5 mm wires with a C 799 insulation rod. These describe the cited element construction, not universal dimensions for each thermocouple type.'],
+      ['Does a 0.5 mm furnace thermocouple wire mean a 0.5 mm finished probe?', 'It describes one internal conductor. The insulation, sensing junction, inner protection and outer tube have separate dimensions. Check the complete element and protection-tube drawing for a replacement.'],
+      ['Does doubling conductor area guarantee twice the furnace-probe life?', 'Life must be evaluated for the assembly and furnace cycle. The calculated area of a 0.50 mm circular wire is about 2.04 times that of a 0.35 mm wire. WIKA relates greater precious-metal wire diameter to long-term stability but does not give that ratio as a life multiplier. Confirm atmosphere, contamination, support and inspection records for the application.'],
     ],
   },
   {
@@ -9198,7 +9206,7 @@ export const products = [
     text: 'Complete thermocouple assemblies with closed ceramic protection tubes for specified high-temperature applications.',
     intro: 'A ceramic thermocouple assembly places its measuring element inside a ceramic protection tube. Specify the ceramic grade, sensing element, support arrangement and furnace atmosphere as a system. Give the tube dimensions and location of the junction relative to the tube tip.',
     options: ['Closed ceramic tube profile and grade by application', 'Probe support and metal cold-end transition by drawing', 'Thermocouple alloy pair and termination by instrument input'],
-    specs: ['Normal and peak temperatures, atmosphere, contaminants and thermal cycling', 'Ceramic material grade, outside diameter, wall, insertion and unsupported length', 'Mounting, orientation, support and clearances at the hot and cold positions', 'Thermocouple type, sensing position, lead transition temperature and instrument connection'],
+    specs: ['Normal and peak temperatures, atmosphere, contaminants and thermal cycling', 'Ceramic material grade, outside diameter, wall, insertion and unsupported length', 'Metal support diameter and length, mounting, orientation and clearances at the hot and cold positions', 'Thermocouple type, sensing position, lead transition temperature and instrument connection'],
     selection: [
       'Match the Protective Tube and Measuring Element',
       'Give the installed orientation and indicate where the ceramic can be supported. Include thermal cycling and any loading caused by service, handling or movement.',
@@ -9209,6 +9217,7 @@ export const products = [
         ['Process exposure', 'Provide the atmosphere, temperature cycle, possible contaminants and exposure to thermal shock or mechanical contact.'],
         ['Measuring element', 'State the thermocouple type, tip location, connection and measurement response required for the approved setup.'],
         [['Dimension the sensing point inside the ceramic sheath', '/thermocouples/high-temperature/#furnace-thermocouple-installation'], 'Mark the distance from the installed reference to the outer tip and to the measuring junction. Give support and thermal cycling so the tube and the protected element can be reviewed together.'],
+        [['Check the larger support against the opening', '#ceramic-thermocouple-support-and-passage'], 'The cited AKK assembly has a 32 mm support around its 26 mm ceramic-tube configuration. Identify which sections must pass the port and where the process connection grips the support.'],
       ] },
     ],
     use: 'Applications include documented furnace and heated-chamber installations where a ceramic tube is specified for protection.',
@@ -9216,6 +9225,9 @@ export const products = [
       ['What is included in a ceramic thermocouple assembly?', 'The configuration combines the sensing element, a ceramic protection tube and the specified mounting and termination. Provide the assembly drawing if the inquiry is for a replacement.'],
       ['Does a ceramic tube determine the temperature limit of the probe?', 'Review the tube grade, alloy pair, insulation and cold-end components at their respective service temperatures. Include the atmosphere and heating cycle.'],
       ['What should I specify for a horizontal ceramic probe?', 'Give the supported and unsupported lengths, mounting geometry and clearances. Include cycling, risk of impact and any limits specified by the equipment drawing.'],
+      ['Will a 26 mm ceramic probe pass through a 30 mm opening?', 'The ceramic section has 2 mm radial geometric clearance in that illustrative opening. The cited TC80 AKK configuration also has a 32 mm metal support, which cannot pass through 30 mm. Check which parts must enter the port, where the support stays and the actual mounting and sealing requirements.'],
+      ['Does N = 200 mm mean 200 mm of process insertion?', 'In the cited TC80 AKK table, N is the metal support length for the 26 mm ceramic-tube configuration. The process insertion is measured from the installed mounting reference. Nominal length A, support length N and projection into the furnace are separate dimensions.'],
+      ['Where does the adjustable connection grip the cited ceramic assembly?', 'The TC80 ceramic tube is cemented into a metal support, and its described adjustable process connections secure on that support tube. Show the intended mounting position, support diameter and available clamping length on the assembly drawing. Review the ceramic support and thermal cycle separately.'],
     ],
     related: ['high-temperature', 'ceramic-thermocouple-protection-tubes', 'kiln-thermocouples', 'type-s'],
     guides: ['thermocouple-types', 'grounded-vs-ungrounded-thermocouples'],
@@ -11240,7 +11252,9 @@ export const guides = [
       }],
       ['Compare Type K and Type J', 'Type K uses nickel-based conductors and is widely used for general industrial measurement. Type J uses an iron positive conductor that may need protection in oxidizing or moisture-prone service. For a replacement, confirm which type the instrument is configured to read, then compare the full probe assembly limits.'],
       ['Compare Type N and Type K', 'Both use nickel-based alloys. Type N is often considered when stability during extended exposure to elevated temperatures is important. Compare behavior for the actual thermal cycle and atmosphere, and configure the instrument and wiring for the selected type.'],
-      ['Compare Type R and Type S', 'Both use a platinum negative leg. The positive leg contains 13% rhodium in Type R and 10% in Type S. Each has its own voltage-to-temperature reference function. Confirm the required instrument input and the specified furnace protection tube, mount and wiring.'],
+      ['Compare Type R and Type S', 'Both use a platinum negative leg. The positive leg contains 13% rhodium in Type R and 10% in Type S. Each has its own voltage-to-temperature reference function. Confirm the required instrument input and the specified furnace protection tube, mount and wiring.', {
+        links: [['Compare furnace-element wire diameters and internal insulation', thermo + 'high-temperature/#furnace-thermocouple-wire-and-insulation']],
+      }],
       ['Read the ITS-90 reference intervals', [
         'These NIST reference functions describe thermoelectric voltage over a defined temperature interval. To specify a probe, confirm the instrument span and review the sheath or protection tube, atmosphere, exposure duration, insulation and lead connection at their installed temperatures. If the purchase specification calls for ',
         ['IEC 60584', '/glossary/#iec-60584'],
@@ -11261,7 +11275,10 @@ export const guides = [
         tableNote: 'These are reference function intervals. Use the specified working limits of the complete probe, cable and instrument when selecting an assembly.',
       }],
       ['Define the complete assembly', 'The alloy type is only one input. Sheath, insulation, junction, connector and extension wire can impose their own limits. Include expected peak temperature, probe depth, vibration and the mounting interface in a request.', {
-        links: [['Compare alumina and silicon carbide protection tubes', accessories + 'ceramic-protection-tubes/#alumina-vs-silicon-carbide']],
+        links: [
+          ['Compare alumina and silicon carbide protection tubes', accessories + 'ceramic-protection-tubes/#alumina-vs-silicon-carbide'],
+          ['Check MI sheath bending and same-diameter transition restrictions', thermo + 'mineral-insulated/#mi-thermocouple-bend-and-transition-reference'],
+        ],
       }],
       ['Compare fixed threads, compression fittings and flanges', 'Choose the mount by the mating port, how the assembly seals and whether the sensing depth needs to be set during installation. For a replacement, use the same installed reference face on both drawings.', {
         anchor: 'compare-thermocouple-mounts',
@@ -11271,6 +11288,7 @@ export const guides = [
           [['Adjustable compression fitting', thermo + 'threaded-probes/compression-fitting/#compression-fitting-thermocouple-drawing'], 'Slide the sheath to the required depth before securing it. Later adjustment depends on the ferrule design.', 'Check the sheath outside diameter, ferrule, straight gripping length and sealing method. Show the intended locked position.'],
           [['Fixed flange', thermo + 'flanged/#flanged-thermocouple-drawing'], 'The installed mating flange face sets the reference for measuring to the tip.', 'Match the flange standard or drawing, facing, bolt pattern and seal. Verify nozzle depth and clearance to remove the probe.'],
         ],
+        links: [['Check ceramic-probe support diameter and the required passage', thermo + 'high-temperature/ceramic-sheathed/#ceramic-thermocouple-support-and-passage']],
         drawing: {
           src: '/assets/pt-threaded-thermocouple-drawing.png', width: 1020, height: 343,
           alt: 'PT 3/8 threaded thermocouple drawing with a 6 mm probe and a 100 mm dimension from the probe-side end of the thread to the tip',

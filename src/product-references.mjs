@@ -2866,7 +2866,93 @@ const airHeaterFlowAndHeatedLengthReference = [
   },
 ];
 
+const furnaceElementWireReference = [
+  'Furnace Thermocouple Element: Alloy, Wire Diameter and Insulation',
+  [
+    'Pages 2 and 5 of the ',
+    ['WIKA TC80 data sheet TE 65.80, November 2020', 'https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6580_en_co.pdf'],
+    ' distinguish the internal thermocouple wire from the protection tube. The cited construction offers different conductor diameters and ceramic insulation forms for base-metal and platinum–rhodium elements. Identify the installed element before ordering a furnace probe replacement.',
+  ],
+  {
+    anchor: 'furnace-thermocouple-wire-and-insulation',
+    drawing: {
+      src: '/assets/heatthermo-furnace-thermocouple-wire-and-insulation.webp', width: 2304, height: 1776,
+      alt: 'WIKA TC80 internal conductor comparison showing 1 or 3 mm wires for Types K N J and 0.35 or 0.5 mm wires for Types S R B, with calculated cross-sectional areas for the precious-metal wire options',
+      caption: 'The sizes describe each thermocouple conductor, not the ceramic tube or finished probe diameter. A circular 0.35 mm conductor has about 0.0962 mm² area and a 0.50 mm conductor about 0.1963 mm². The calculated area ratio is about 2.04; it does not predict a service-life ratio.',
+    },
+    table: [
+      ['Cited TC80 element', 'Thermo-wire diameter options', 'Internal insulation construction'],
+      ['Base-metal Types K, N, J', '1 mm or 3 mm', 'C 610 ceramic insulation tubes'],
+      ['Precious-metal Types S, R, B', '0.35 mm or 0.5 mm', 'C 799 ceramic insulation rod'],
+    ],
+    tableNote: 'WIKA relates increasing precious-metal wire diameter to long-term stability, without giving a universal life multiplier. Match the alloy pair, conductor size, insulation bores, junction and available protection-tube bore as one element assembly. Check atmosphere, contamination and thermal cycle separately from the instrument curve. These options describe the cited TC80 construction and do not define every furnace thermocouple or a HeatThermo production specification.',
+    links: [
+      ['Check the ceramic and metal support dimensions of the complete assembly', '/thermocouples/high-temperature/ceramic-sheathed/#ceramic-thermocouple-support-and-passage'],
+      ['Compare Type R and Type S alloy pairs', '/guides/thermocouple-types/#compare-type-r-and-type-s'],
+    ],
+  },
+];
+
+const ceramicAssemblySupportReference = [
+  'Ceramic Thermocouple Assembly: Support Diameter and Passage Check',
+  [
+    'Pages 3, 7 and 8 of the ',
+    ['WIKA TC80 data sheet TE 65.80', 'https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6580_en_co.pdf'],
+    ' give ceramic tube and metal support dimensions separately. The AKK reference combines a ceramic outer tube, metal support and inner ceramic tube. Match the complete route and the position of the process connection, not only the exposed ceramic diameter.',
+  ],
+  {
+    anchor: 'ceramic-thermocouple-support-and-passage',
+    drawing: {
+      src: '/assets/heatthermo-ceramic-thermocouple-support-and-passage.webp', width: 2304, height: 1776,
+      alt: 'WIKA TC80 AKK reference separating a 26 mm ceramic tube from a 32 mm metal support of 200 mm length, with an illustrative 30 mm opening that passes the ceramic section but cannot pass the support',
+      caption: 'In the cited 26 mm ceramic-tube configuration, the support is 32 mm outside diameter and N = 200 mm long. An illustrative 30 mm opening gives 2 mm radial geometric clearance around the ceramic tube, while a 32 mm support cannot pass through it. Apply this passage check only to sections that must enter the opening.',
+    },
+    table: [
+      ['TC80 AKK configuration', 'Metal support outside diameter', 'Support length N'],
+      ['26 mm outer ceramic tube', '32 mm', '200 mm'],
+      ['15 or 16 mm outer ceramic tube', '22 mm', '150 mm'],
+    ],
+    tableNote: 'The source describes the ceramic tube as cemented into a metal support. Its adjustable process connections act on that support tube. N is a support length; nominal length A and actual insertion from the locked mounting reference are separate dimensions. Show which parts remain outside the furnace, the port bore, the mounting position, support and withdrawal path. The opening example gives geometric clearance, not an installation tolerance or seal specification. Review ceramic thermal shock and horizontal support for the selected construction.',
+    links: [
+      ['Check ceramic material grades and the inner protection-tube fit', '/temperature-sensors/accessories/ceramic-protection-tubes/#wika-tc80-ceramic-tube-reference'],
+      ['Compare installed references for threaded and flanged mounts', '/guides/thermocouple-types/#compare-thermocouple-mounts'],
+      ['Identify the internal furnace element and wire diameter', '/thermocouples/high-temperature/#furnace-thermocouple-wire-and-insulation'],
+    ],
+  },
+];
+
+const miBendAndTransitionReference = [
+  'MI Thermocouple Reference: Bend Radius and Transition Exclusions',
+  [
+    'Pages 6, 8 and 13 of the ',
+    ['WIKA TC40 data sheet TE 65.40, February 2026', 'https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6540_en_co.pdf'],
+    ' describe a bendable MI sheath and separate restrictions at the tip and transition. The cited sheath can be bent to a radius of five cable diameters, with the probe tip and transition sleeve excluded. Confirm the selected unit’s bend zone and radius reference on the part drawing.',
+  ],
+  {
+    anchor: 'mi-thermocouple-bend-and-transition-reference',
+    drawing: {
+      src: '/assets/heatthermo-mi-thermocouple-bend-and-transition-reference.webp', width: 2304, height: 1776,
+      alt: 'WIKA TC40 five-diameter bend calculation giving 15 mm for a 3 mm sheath and 30 mm for a 6 mm sheath, and a schematic identifying the transition sleeve as a separate restricted section',
+      caption: 'The five-diameter calculation gives 15 mm for a 3 mm sheath and 30 mm for a 6 mm sheath. The transition remains a restricted section even when its outside diameter matches the sheath. The schematic identifies regions and does not set their production lengths.',
+    },
+    table: [
+      ['TC40 reference detail', 'Published guidance or worked value'],
+      ['Bendable sheath between excluded sections', 'Radius of five cable diameters: 3 × 5 = 15 mm; 6 × 5 = 30 mm'],
+      ['Probe tip and transition sleeve', 'Excluded from the five-diameter bending statement'],
+      ['Same-diameter transition option', 'Listed for 6 mm, 8 mm and 1/4 in probes; transition restrictions still apply'],
+    ],
+    tableNote: 'The TC40 transition must remain outside the process, must not be bent and must not carry a compression fitting. A smooth, same-diameter transition can be hard to identify by outside diameter alone; locate it on the assembly drawing. For preformed angled probes, WIKA does not recommend a fixed threaded connection because installation would require a wide sweeping movement. Check the mount and available rotation or insertion space. Use this five-diameter guidance for the cited family and verify other constructions against their own requirements.',
+    links: [
+      ['Dimension each bend and the installed probe route', '#mi-probe-route'],
+      ['Locate every part of the complete sensing assembly', '/guides/thermocouple-types/#define-the-complete-assembly'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['high-temperature', furnaceElementWireReference],
+  ['ceramic-sheathed-thermocouples', ceramicAssemblySupportReference],
+  ['mineral-insulated', miBendAndTransitionReference],
   ['oil-immersion-heaters', oilGradeViscosityReference],
   ['circulation-heaters', circulationPartAndBoundaryReference],
   ['compressed-air-heaters', airHeaterFlowAndHeatedLengthReference],
