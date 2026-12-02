@@ -8594,6 +8594,7 @@ export const products = [
       'Mark the measuring junction and wire support locations. Include the separation required between each bare leg and nearby conductive parts throughout the test cycle.',
       { table: [
         ['Assembly detail', 'What to provide'],
+        [['Separate source wire diameter, bead geometry and nominal loop length', '#bare-wire-thermocouple-diameter-and-loop-length'], 'The CHAL wire column does not specify the weld bead. Confirm whether length means one leg or the combined wire loop and dimension the unsupported spans separately.'],
         ['Alloy pair', 'Specify the thermocouple type and each conductor diameter. Identify positive and negative tails on the drawing.'],
         ['Junction and free length', 'Give the target bead size and distance from the bead to the first support. Describe any orientation or movement required by the fixture.'],
         [['Insulating supports', accessories + 'ceramic-insulators/'], 'Specify spacer material and hole sizes, support locations and temperature exposure.'],
@@ -8603,6 +8604,10 @@ export const products = [
     ],
     use: 'Applications include bench fixtures and supported sensing elements in instruments where the exposed leads and junction suit the measurement environment.',
     questions: [
+      ["Does the CHAL wire-diameter column specify the welded bead diameter?", "No. CHAL-005, CHAL-010 and CHAL-020 list nominal conductor diameters of 0.005, 0.010 and 0.020 in. Specify the finished bead, free spans, leg separation and supports separately. Confirm the order’s dimension units and tolerance rather than treating nominal metric and inch labels as an exact fit specification."],
+      ["How does the source’s 300 mm nominal length relate to a 600 mm loop?", "The cited base-metal convention describes two nominal 300 mm legs making a 600 mm wire loop. State whether your order dimension means one leg, junction-to-end distance or total wire in both legs, and confirm that convention on the selected drawing. It does not specify the bead-to-first-support free span."],
+      ["Does Special Limits of Error wire guarantee the installed bare-wire measurement?", "The source’s wire-grade note does not include every error from the finished junction, supports, heat transfer, electrical contact and instrument. Obtain the selected alloy/grade evidence and the required inspection or calibration, then verify the assembled measurement under the intended conditions."],
+
       ['What is a bare wire thermocouple?', 'It is a pair of uninsulated thermocouple alloy wires joined at a measuring junction. Its installation provides wire support and separation between the conductors away from the junction.'],
       ['Is bare wire the same as an exposed junction?', 'Bare wire describes the insulation of the conductors. An exposed junction describes the measuring bead. An exposed junction can also be made with insulated leads or supported by a rigid stem.'],
       ['Which drawing dimensions matter for a bare wire assembly?', 'Include each wire diameter, bead size, free length, spacing, support locations and tail length. Specify the temperature and atmosphere at the bead and the supports.'],
@@ -8956,6 +8961,7 @@ export const products = [
       'Show the complete installed shape, including which portions must stay straight and where the probe passes through a support or seal.',
       { table: [
         ['Drawing detail', 'What to specify'],
+        [['Calculate the developed route separately from endpoint offsets', '#formed-thermocouple-centerline-and-developed-length'], 'The R20 / 90° example has a 31.42 mm arc and 101.42 mm developed route. Its 60 × 50 mm endpoint offsets do not define the outside envelope or approved forming radius.'],
         [['Formed route and radius measurement', thermo + 'mineral-insulated/#mi-probe-route'], 'Dimension the bend radii, centers and offsets. State whether the part should arrive preformed or be formed during installation.'],
         ['Tip clearance', 'Mark the sensing junction and straight probe length needed beyond the last bend. Include the clearance during insertion and removal.'],
         ['Supports and movement', 'Mark the retaining points, distance to the lead transition and any expected movement or vibration.'],
@@ -8965,6 +8971,10 @@ export const products = [
     ],
     use: 'Applications include routed measurements through confined fixtures, equipment walls and irregular heating assemblies with a fixed installed path.',
     questions: [
+      ["Does a 20 mm bend radius add only 20 mm to a 90° route?", "For a centerline radius of 20 mm, the 90° arc length is π × 20 ÷ 2, about 31.42 mm. In the illustrative route, 40 mm and 30 mm straight sections give about 101.42 mm developed centerline length. Confirm the actual radius convention, bend zones and dimensions on the selected drawing."],
+      ["Do 60 × 50 mm endpoint offsets define the developed length or outside envelope?", "No. Those are centerline endpoint offsets in the example. Developed length also depends on the straight lengths, radius and bend angle. Outside fit additionally needs sheath diameter, transitions, fittings, supports and the insertion/removal movement; the offsets alone do not prove clearance."],
+      ["Can a preformed angled probe be screwed into a fixed threaded port without checking the sweep?", "The cited TC40 guidance does not recommend a fixed threaded connection for angled probes because installation requires a wide sweeping movement. Show the actual mount, rotation space, supports and installation sequence and review them against the selected assembly before specifying the formed route."],
+
       ['How tightly can a flexible sheathed thermocouple be bent?', 'The allowed bend radius depends on sheath diameter, material and construction. Share the number of bends, proposed radii and straight lengths at the tip and lead transition for review.'],
       ['Can I route a formable thermocouple through a moving machine joint?', 'Specify any repeated motion or flexing when defining the assembly. This probe construction is intended for a fixed installed route, and continuous movement has separate cable and strain relief requirements.'],
       ['What length should I give for a curved probe?', 'Provide the length along the sheath centerline and show installed dimensions from the mounting reference to the sensing point. Include bend locations and the lead transition.'],
@@ -9018,6 +9028,7 @@ export const products = [
       'Give a temperature profile along the route and show transitions to any connector, junction box or room-temperature extension cable.',
       { table: [
         ['Specification input', 'What to provide'],
+        [['Compare the exact wire row with the insulation-material headline', '#high-temperature-wire-model-and-insulation-limit'], 'The cited Nextel 312 Type K model limits vary by gauge; XC-K-20 and XT-K-20 both list 980°C rather than the material headline of 1200°C.'],
         ['Circuit role', 'State whether the wire forms the sensing circuit or extends a probe. Give the required conductor alloys or cable designation and applicable tolerance.'],
         ['Insulation and exposure', 'Give expected sustained and peak temperatures and how long peaks last. Include moisture, abrasion, routing clearance and chemical exposure.'],
         ['Terminal limitations', 'Identify the connector or screw terminal, service temperature at the ends and wire end preparation.'],
@@ -9027,6 +9038,10 @@ export const products = [
     ],
     use: 'Applications include lead routing near ovens, furnaces and hot equipment, and probe assemblies that specify a temperature-resistant cable construction.',
     questions: [
+      ["Does a 1200°C Nextel 312 headline rate every listed wire to 1200°C?", "The source separates the insulation-material headline from the selected wire row. Its Type K XC-K-20 and XT-K-20 entries list 980°C, while XC-K-24 lists 870°C. Use the exact model and gauge and review the complete exposure and terminations; do not substitute the material headline for the wire field."],
+      ["Does tighter XT braid raise the temperature field above standard XC braid?", "The cited 20 AWG Type K Nextel 312 entries list 980°C for both XC standard and XT tight braid. The source says braid style changes the amount of Nextel used, not the overall temperature rating. Review mechanical and installation requirements separately."],
+      ["What else must be checked after selecting the high-temperature wire row?", "Define sustained and peak exposure and duration, motion, abrasion, moisture and chemicals along the route. Confirm conductor designation and grade, insulation and protective layers, and the local temperature of each connector or terminal. The wire field does not establish the complete assembly’s service life, ingress rating or probe capability."],
+
       ['Does the insulation temperature rating set the probe range?', 'The insulation rating applies to the cable construction at its installed location. Check probe sheath, sensing junction, conductor designation and termination for their own service conditions.'],
       ['Can I use sensor-grade wire for a long extension run?', 'Match the required wire or extension cable designation to the thermocouple input and transition temperatures. Provide the approved wiring specification for review.'],
       ['What temperatures belong on a high temperature wire inquiry?', 'Give continuous and peak temperatures along the cable, including at the hot-end transition and at the instrument connector. Include peak duration and environmental exposure.'],
@@ -11436,7 +11451,8 @@ export const guides = [
           ['Vacuum chamber thermocouples for fixtures and surfaces', thermo + 'vacuum-chambers/'],
           ['Retort thermocouples for documented vessel ports', thermo + 'autoclave/retort/'],
           ['Electric pizza oven thermocouples for deck and chamber sensing points', thermo + 'industrial-ovens/pizza/'],
-          ['Flexible sheathed thermocouples for fixed bend paths', thermo + 'mineral-insulated/flexible/'],
+          ['Calculate a formed thermocouple’s centerline length and endpoint offsets', thermo + 'mineral-insulated/flexible/#formed-thermocouple-centerline-and-developed-length'],
+          ['Separate bare-wire conductor diameter, bead and nominal loop length', thermo + 'fine-wire/bare-wire/#bare-wire-thermocouple-diameter-and-loop-length'],
           ['Specify mechanical lead protection for an armored probe', thermo + 'armored/#armored-thermocouple-lead-route'],
           ['Order Type C sensing wire by alloy and diameter', accessories + 'extension-wire/type-c/#type-c-wire-alloy-and-hot-zone'],
           ['Separate Type C wire error bands from complete assembly limits', thermo + 'type-c/#type-c-wire-diameter-and-error-band'],
@@ -12449,6 +12465,7 @@ export const guides = [
         table: [
           ['Construction', 'What to verify'],
           ['Fluoropolymer insulation', 'Identify the exact material, such as PTFE, FEP or PFA. Check its rating for the route temperature, chemicals and bend conditions.'],
+          [['Compare high-temperature wire model rows and material headlines', accessories + 'extension-wire/high-temperature/#high-temperature-wire-model-and-insulation-limit'], 'Check the thermocouple type, gauge and source model temperature field separately from the insulation-material headline and the terminal conditions.'],
           [['Glass-fiber braid', accessories + 'extension-wire/high-temperature/'], 'Review the conductor and outer braid ratings for the hot section. Check abrasion and moisture exposure against the documented coating or jacket.'],
           [['Mineral insulation in a metal sheath', accessories + 'extension-wire/mineral-insulated/#mi-thermocouple-cable-stock-selection'], 'For probe fabrication or a formed hot-zone run, give the sheath alloy and outside diameter, core count, bend geometry and end-seal requirements.'],
         ],

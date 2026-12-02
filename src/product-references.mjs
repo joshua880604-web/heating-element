@@ -3732,7 +3732,101 @@ const immersionThermostatContactLoadReference = [
   },
 ];
 
+const formedThermocoupleLengthReference = [
+  'Formed Thermocouple Route: Centerline Length Is Different from Endpoint Offsets',
+  [
+    'Pages 6, 8 and 13 of the ',
+    ['WIKA TC40 data sheet TE 65.40, February 2026', 'https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6540_en_co.pdf'],
+    ' distinguish the bendable MI sheath from restricted tip and transition sections and discuss the installation sweep of angled probes. The numeric route below is an independent geometry example for a drawing review, not a WIKA part dimension or a HeatThermo forming capability.',
+  ],
+  {
+    anchor: 'formed-thermocouple-centerline-and-developed-length',
+    drawing: {
+      src: '/assets/heatthermo-formed-thermocouple-centerline-and-developed-length.webp', width: 2304, height: 1776,
+      alt: 'Formed sheathed thermocouple centerline example with 40 and 30 mm straight sections, a 90 degree R20 arc, 101.42 mm developed length and separate 60 by 50 mm endpoint offsets',
+      caption: 'Illustrative centerline geometry: 40 mm straight, a 90° arc at R = 20 mm, and 30 mm straight. Arc length is π × 20 ÷ 2 ≈ 31.42 mm, giving about 101.42 mm developed route length. The 60 × 50 mm values are centerline endpoint offsets, not outside-envelope or manufacturing dimensions. No sheath diameter or approved forming radius is assigned.',
+    },
+    table: [
+      ['Illustrative route field', 'Definition', 'Worked value'],
+      ['Straight sections', 'Lengths between the chosen endpoint and arc tangencies', '40 + 30 = 70 mm'],
+      ['90° arc', 'Centerline radius × angle in radians', '20 × π/2 ≈ 31.42 mm'],
+      ['Developed route length', 'Both straight sections plus the centerline arc', '40 + 31.42 + 30 ≈ 101.42 mm'],
+      ['Centerline endpoint offsets', 'Horizontal 40 + 20; vertical 20 + 30', '60 × 50 mm'],
+    ],
+    tableNote: 'Define whether a bend radius is measured to the centerline, inside or outside of the sheath; confirm the selected manufacturer’s convention and permitted bend zone. This example explicitly uses a centerline radius. Endpoint offsets alone do not determine developed length, and they do not define the outside envelope. Include actual sheath diameter, tip and transition sections, fitting projections, tolerances, supports and insertion/removal movement. The TC40 guidance excludes its probe tip and transition sleeve from the bend statement; the transition must remain outside the process, must not be bent and must not carry a compression fitting. Page 8 does not recommend a fixed threaded connection for angled probes because screwing one in requires a wide sweeping movement. Resolve the mount and installation sequence on the actual drawing. Neither R20 nor this length calculation establishes an approved forming limit or repeated-flex life.',
+    links: [
+      ['Review the parent MI probe’s source-specific bend and transition restrictions', '/thermocouples/mineral-insulated/#mi-thermocouple-bend-and-transition-reference'],
+      ['Specify the mounting and actual sensing point together', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+      ['Check the straight sheath and insertion required at a compression fitting', '/thermocouples/threaded-probes/compression-fitting/'],
+    ],
+  },
+];
+
+const highWireModelInsulationReference = [
+  'High-Temperature Thermocouple Wire: Material Headline and Model Limit Are Different',
+  [
+    'The ',
+    ['Omega high-temperature wire datasheet DS-XC-XS-XT-XL-WIRE v1 1125', 'https://assets.dwyeromega.com/spec/OE_DS-XC-XS-XT-XL-WIRE.pdf'],
+    ' lists Nextel 312 insulation material up to 1200°C, while its Type K order table gives lower, gauge-specific Max Temp fields. XC is standard braid and XT tight braid. Use the selected order row rather than transferring the insulation-material headline to every conductor and cable construction. These are manufacturer references, not HeatThermo wire ratings.',
+  ],
+  {
+    anchor: 'high-temperature-wire-model-and-insulation-limit',
+    drawing: {
+      src: '/assets/heatthermo-high-temperature-wire-model-and-insulation-limit.webp', width: 2304, height: 1776,
+      alt: 'High temperature Type K thermocouple wire reference comparing XC 14, 20 and 24 AWG model temperature fields and separating the Nextel 312 material headline from XC and XT wire limits',
+      caption: 'Nextel 312 Type K entries list XC-K-14-(*) at 1090°C, XC-K-20-(*) at 980°C and XC-K-24-(*) at 870°C. XT-K-20-(*) also lists 980°C. The source’s 1200°C insulation-material headline is a separate field. * selects spool length under the source ordering convention.',
+    },
+    table: [
+      ['Omega Type K order pattern', 'Nextel 312 construction / gauge', 'Source model-table Max Temp'],
+      ['XC-K-14-(*)', 'Standard braid / 14 AWG', '1090°C'],
+      ['XC-K-20-(*)', 'Standard braid / 20 AWG', '980°C'],
+      ['XT-K-20-(*)', 'Tight braid / 20 AWG', '980°C'],
+      ['XC-K-24-(*)', 'Standard braid / 24 AWG', '870°C'],
+    ],
+    tableNote: 'These are the source’s Max Temp fields, not a universal continuous-life qualification for every atmosphere and installation. The table shows that the tight 20 AWG braid does not raise the listed temperature above the corresponding standard braid. Specify thermocouple calibration, sensing or extension role, conductor construction and gauge, insulation layers and any protective overbraid. Give sustained and peak temperatures, peak duration, motion, abrasion, moisture and chemical exposure along the route. The source does not recommend unprotected use in abrasive environments and identifies Inconel overbraid or a thermowell as protective options. Verify each selected termination’s local limits separately. Material temperature alone does not establish extension-grade tolerance, waterproofing, terminal capability, complete probe range or response performance.',
+    links: [
+      ['Read the manufacturer’s high-temperature wire overview', 'https://www.dwyeromega.com/en-us/nextel-or-silica-insulated-thermocouple-duplex-wire/p/XC-XS-XT-XL-WIRE'],
+      ['Review insulation along the actual wire route', '/guides/thermocouple-wire-color-code/#thermocouple-wire-insulation-types'],
+      ['Separate sensing wire, extension-grade wire and compensating cable', '/guides/thermocouple-wire-color-code/#extension-wire-and-compensating-cable'],
+      ['Specify bare sensing-wire geometry when insulation is absent', '/thermocouples/fine-wire/bare-wire/#bare-wire-thermocouple-diameter-and-loop-length'],
+    ],
+  },
+];
+
+const bareWireDiameterLoopReference = [
+  'Bare-Wire Thermocouple Reference: Wire Diameter, Bead and Loop Length',
+  [
+    'Page A-17 of the ',
+    ['Omega Unsheathed Fine Gage Thermocouples datasheet', 'https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/IRCO_CHAL_P13R_P10R.pdf'],
+    ' lists CHAL Type K bare-wire elements by conductor diameter. Its base-metal ordering notes describe a 300 mm nominal length as a 600 mm nominal loop. This convention must be distinguished from the total wire in both legs and from the finished junction/support geometry. The entries are manufacturer examples, not HeatThermo stocked elements or manufacturing tolerances.',
+  ],
+  {
+    anchor: 'bare-wire-thermocouple-diameter-and-loop-length',
+    drawing: {
+      src: '/assets/heatthermo-bare-wire-thermocouple-diameter-and-loop-length.webp', width: 2304, height: 1776,
+      alt: 'Bare wire Type K thermocouple reference comparing CHAL 0.005, 0.010 and 0.020 in conductor diameters with separate bead dimensions and nominal per-leg versus total-loop length',
+      caption: 'CHAL-005, CHAL-010 and CHAL-020 identify source nominal wire diameters of 0.005, 0.010 and 0.020 in. Circles compare conductor diameters, not weld beads. The lower sketch illustrates the source’s nominal length convention: two 300 mm legs make a 600 mm wire loop. It does not define a bead diameter, unsupported span or installed clearance; line color is not a wiring-color instruction.',
+    },
+    table: [
+      ['Omega CHAL Type K element', 'Source nominal conductor diameter'],
+      ['CHAL-005', '0.005 in'],
+      ['CHAL-010', '0.010 in'],
+      ['CHAL-020', '0.020 in'],
+    ],
+    tableNote: 'Retain the order’s specified units and tolerances. The original metric and inch labels are nominal, not exact dimensional equivalents for a fit acceptance. The base-metal order convention above must also be confirmed on the selected drawing; do not substitute the combined loop length for one leg or mix it with another calibration family’s convention. Dimension each conductor, the finished welded bead, junction-to-first-support span, spacing and tail lengths separately. Give insulating support material and geometry, atmosphere, cycling, vibration, contamination and nearby conductive surfaces. The source notes Special Limits of Error wire for its base-metal elements at the stated size threshold; wire grade does not establish the finished bead’s response or the installed system’s accuracy. Obtain alloy/grade evidence and the required inspection or calibration, and verify the actual assembled measurement conditions.',
+    links: [
+      ['Read the manufacturer’s unsheathed-element overview', 'https://www.dwyeromega.com/en-us/fine-gage-bare-wire-thermocouple-elements-j-k-t-e-n-r-s/p/IRCO-CHAL-P13R-P10R'],
+      ['Compare fine-wire assemblies with insulated leads', '/thermocouples/fine-wire/#fine-wire-thermocouple-conductor-clearance'],
+      ['Define the sensing point and supports in the probe drawing', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+      ['Decide which part of the measurement chain to check', '/guides/temperature-sensor-calibration/#decide-which-part-of-the-measurement-chain-to-check'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['flexible-sheathed-thermocouples', formedThermocoupleLengthReference],
+  ['high-temperature-thermocouple-wire', highWireModelInsulationReference],
+  ['bare-wire-thermocouples', bareWireDiameterLoopReference],
   ['copper-immersion-heaters', copperWaterWettedMaterialReference],
   ['low-watt-density-water-heating-elements', waterLoadingActiveAreaReference],
   ['thermostatic-immersion-heaters', immersionThermostatContactLoadReference],
