@@ -245,6 +245,7 @@ export const products = [
       },
     },
     questions: [
+      ['What should I check when two tubular elements have the same sheath and heated lengths?', 'Compare sheath diameter, material, circuit voltage, watts, terminations and the finished shape. Tempco THE04009 and THE04019 both list a 30 in sheath, 25 in heated length and 240 V. Their listed diameters and powers are Ø0.260 in at 600 W and Ø0.315 in at 800 W. Verify the mounting holes and allowed circuit load against the exact part drawing.'],
       ['What is a tubular heater and how does it work?', 'A tubular heater encloses an electrically insulated resistance conductor in a metal sheath. Current heats the conductor, and heat travels through the insulation and sheath into the surrounding air, liquid or contact surface. The sheath shape, material and surface loading are selected for the installation.'],
       ['What temperature can a tubular heater reach?', 'The sheath temperature and the temperature reached by the process are separate limits to check. The sheath material and element construction set the allowable sheath temperature. Watt density, airflow or liquid movement, and deposits affect the actual sheath temperature. Share the target process temperature, medium and any temperature limits for the installation.'],
       ['Can tubular heaters be mounted vertically?', 'Vertical mounting can be reviewed for the specific assembly. Show support points, terminal location, expansion clearance and active heated length. For immersion, mark the minimum liquid level so the active section stays submerged. For air heating, provide the flow direction and minimum airflow.'],
@@ -259,6 +260,7 @@ export const products = [
       ['choose-a-heating-element', 'industrial-tubular-heater-options', 'Compare tubular heater shapes and uses'],
       ['heating-element-watt-density', 'watt-density-calculator', 'Calculate tubular heater watt density'],
       ['heating-element-resistance', 'heater-resistance-calculator', 'Calculate nominal heater resistance'],
+      ['heating-element-resistance', 'cold-and-insulation-resistance', 'Compare the rating with the specified cold resistance'],
     ],
   },
   {
@@ -1120,9 +1122,10 @@ export const products = [
       ['choose-a-heating-element', 'cartridge-heater-installation', 'Check bore fit and cartridge heater installation'],
       ['choose-a-heating-element', 'stuck-cartridge-heater-replacement', 'Measure the bore and removal clearance for a replacement'],
       'heating-element-watt-density',
-      'heating-element-resistance',
+      ['heating-element-resistance', 'cold-and-insulation-resistance', 'Compare rated-load and measured cold resistance'],
     ],
     questions: [
+      ['Can two 300 W cartridge heaters of the same size require different supply voltages?', 'Yes. Tempco HDC00074 and HDC00075 share the listed 4 in sheath length and 300 W rating, with 120 V and 240 V ratings respectively. Their calculated rated-load resistances are 48 Ω and 192 Ω. Match the original voltage and part number, then compare the isolated cold resistance with the specified cold value, temperature and tolerance.'],
       ['What is a cartridge heater?', 'A cartridge heater is a cylindrical electric heating element built to fit into a bore in a tool or machine part. Its sheath transfers heat to the surrounding solid, as in a mold, die or sealing jaw. The bore fit and location of the heated section affect heat transfer.'],
       ['What should I check before installing a cartridge heater?', 'For a replacement, isolate power and check the equipment installation drawing. Verify the actual bore diameter, tolerance and usable depth, and inspect the bore for damage or deposits. Match the installed depth and retention to the drawing so the active section aligns with the heating zone. Allow lead clearance and identify any thermocouple pair separately from the power leads.'],
       ['Why can a cartridge heater overheat inside the bore?', 'Poor fit or deposits can reduce heat transfer from the sheath into the tool. Excess power for the active area or a sensor that misses the hot zone can also raise the sheath temperature. Provide the measured bore and heater diameters, active length, wattage and sensor location when investigating repeated failures.'],
@@ -1391,12 +1394,12 @@ export const products = [
     ],
     use: 'Typical inquiries include compact sealing tools, small dies, laboratory fixtures and OEM assemblies with limited space for an inserted heater.',
     questions: [
-      ['What is a miniature cartridge heater?', 'It is a cylindrical resistance heater sized for a small bore or a short installation depth. Specify the bore, heated length, lead exit and electrical requirements together to evaluate the fit and heat transfer.'],
+      ['Does a miniature cartridge heater’s nominal inch size give its exact outside diameter?', 'Read the actual diameter and tolerance for the selected part. For example, Tempco HDC35002 has a nominal 5/32 in designation and a listed actual diameter of 0.153 ± 0.002 in. Compare the full heater diameter range with the finished bore limits at the same measurement temperature. Then check the heated span, cold ends and allowable operating fit.'],
       ['How do I specify a replacement for a small bore?', 'Send the original drawing, part reference or marked measurements. Include the actual bore diameter and tolerance, usable depth, heater body length, installed heating zone, original voltage and wattage, and the space available at the lead exit.'],
       ['How does a smaller body affect heater watt density?', 'A smaller active sheath area gives a higher watt density at the same power. Include the actual fit and working temperature so the power, heated length and heat transfer into the tool can be reviewed together.'],
     ],
     related: ['cartridge-heaters', '3d-printer-cartridge-heaters', 'coil-heaters', 'type-k'],
-    guides: ['heating-element-watt-density', 'choose-a-heating-element'],
+    guides: ['heating-element-watt-density', ['choose-a-heating-element', 'cartridge-heater-installation', 'Check small-bore installation and lead clearance']],
   },
   {
     id: '3d-printer-cartridge-heaters', path: cartridge + '3d-printer/', parent: 'cartridge-heaters', group: 'specialty',
@@ -1815,6 +1818,7 @@ export const products = [
       ],
     },
     questions: [
+      ['What opening must a Type K probe fit through if the cable transition follows the sheath?', 'Check every feature that must pass through the opening, including the sheath, crimp, transition and termination. The compact drawing on this page specifies a Ø2.0 ± 0.1 mm sheath and a Ø6.0 ± 0.1 mm transition sleeve. An opening that clears the sheath can still block the transition. Compare the largest passing dimensions with the smallest opening and the installed routing.'],
       ['What is a Type K thermocouple?', 'Type K identifies a thermocouple with a nickel-chromium positive leg and a nickel-aluminum negative leg. The instrument uses the Type K voltage-to-temperature reference function. When choosing a probe, also specify the junction, sheath, mounting and compatible extension cable.'],
       ['Are all Type K thermocouples interchangeable?', 'Type K probes use the same voltage-to-temperature reference function. For a replacement, match the sheath, mount, insertion depth, junction, tolerance and termination. Check whether the allowable temperatures and response suit the installation and working medium.'],
       ['Can I replace a Type J thermocouple with Type K?', 'Review the entire measurement circuit before switching types. The instrument must support Type K and be configured for it. Match the extension cable and connector to Type K, and confirm the replacement probe fits the mount and process conditions.'],
@@ -1825,6 +1829,7 @@ export const products = [
     ],
     related: ['type-j', 'threaded-thermocouple', 'mineral-insulated', 'waterproof-thermocouples', 'high-temperature', 'sensor-accessories', 'thermocouple-temperature-transmitters', 'pid-temperature-controllers', 'type-k-thermocouple-wire'],
     guides: [
+      ['thermowell-selection-guide', 'thermowell-insertion', 'Check probe reach and bore depth in a thermowell'],
       ['type-k-vs-type-j-thermocouple', 'type-k-type-j-comparison', 'Compare Type K and Type J'],
       [typeKReferenceChart.slug, '', 'Look up Type K millivolt values'],
       ['thermocouple-wire-color-code', 'thermocouple-wire-colors', 'Look up thermocouple wire colors'],
@@ -2265,8 +2270,9 @@ export const products = [
       },
     },
     related: ['thermocouples', 'type-k', 'type-j', 'mineral-insulated', 'sensor-accessories'],
-    guides: ['thermowell-selection-guide', 'thermocouple-types', 'grounded-vs-ungrounded-thermocouples'],
+    guides: [['how-to-test-a-thermocouple', 'thermocouple-reading-too-low', 'Diagnose a low reading after installing a replacement'], 'thermowell-selection-guide', 'thermocouple-types', 'grounded-vs-ungrounded-thermocouples'],
     questions: [
+      ['Why can a replacement threaded thermocouple read low even when the thread fits?', 'Verify where the installed tip sits relative to the original measuring point. Thread engagement, seating position, sheath diameter and the length beyond the fitting all affect that position. If the probe agrees with a reference outside the equipment but reads low when installed, compare tip position, thermal contact and heat loss through the stem. Check the sensor type, extension wiring and input setting if the offset persists in a controlled test.'],
       ['Where do I measure the insertion length for a threaded probe?', 'Use the reference face shown on the installed drawing and measure along the probe axis to the tip. For a gasketed connection, identify the seated face. For a tapered thread, show the installed position and intended tip location in the mating port.'],
       ['When should I use a fixed thread or a compression fitting?', 'A fixed-thread probe is specified around a set installed position. A compression fitting can allow axial adjustment during assembly, depending on its design. Include the adjustment range, sealing requirements and where the tip must sit during operation.'],
       ['Which details identify a replacement threaded thermocouple?', 'Send the thread form and pitch, probe diameter, approximate insertion length, alloy type and termination. Include a drawing or a label photo if available, and identify the process medium with its continuous and peak operating temperatures.'],
@@ -3391,6 +3397,7 @@ export const products = [
     ],
     use: 'Typical inquiries include Pt1000 probes for temperature monitoring in machines, process vessels and compatible instrumentation.',
     questions: [
+      ['Is a module specified below 0.5 mA suitable for every Pt1000 probe?', 'Check the current delivered at the sensor’s resistance across the required temperature range. The direct Pt1000 WIKA TR33-Z-Sx specifies 0.1–0.3 mA. A module specification of less than 0.5 mA alone leaves that match unresolved. Confirm the actual excitation, supported wire count and probe limits before selecting the input.'],
       ['How do I check a Pt1000 sensor with a multimeter?', 'Isolate the probe and measure between leads on opposite ends of the element at a known temperature. An IEC 60751 Pt1000 measures about 1,097 Ω at 25 °C before lead resistance and tolerance. Compare against the curve at the actual probe temperature.'],
       ['Do Pt1000 and Pt100 use the same instrument input?', 'Confirm which nominal resistance and curve the instrument can be configured to read. A Pt1000 input uses 1,000 Ω at 0 °C and must also match the probe wiring.'],
       ['Which wire count should I specify for a Pt1000 sensor?', 'Use the configuration supported by the measuring instrument and required by the accuracy target. Send the input diagram and lead length so lead resistance and compensation can be reviewed.'],
@@ -3399,7 +3406,7 @@ export const products = [
     ],
     related: ['rtd-temperature-transmitters', 'threaded-rtd-probes', 'rtd', 'thermowells', 'sensor-accessories'],
     guides: [
-      ['pt100-vs-pt1000', 'pt100-pt1000-compatibility', 'Check Pt1000 input compatibility'],
+      ['pt100-vs-pt1000', 'pt1000-input-module-wire-modes', 'Compare the input module’s supported wire modes'],
       ['pt100-wiring-diagram', 'connect-rtd-to-plc', 'Connect an RTD to a PLC or transmitter'],
       'thermocouple-vs-rtd',
       'temperature-sensor-calibration',
@@ -4059,8 +4066,9 @@ export const products = [
       ],
     },
     related: ['immersion-heaters', 'screw-plug-immersion', 'over-the-side-immersion', 'circulation-heaters'],
-    guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
+    guides: [['immersion-heater-sizing', 'immersion-heater-submergence', 'Check the active span against the lowest liquid level'], 'heating-element-watt-density'],
     questions: [
+      ['Why can a flange heater bundle fit the nozzle while its support plate gets stuck?', 'Check the largest feature that passes through the nozzle, including plates, spacers and any projecting fasteners. In the 9 kW configuration example, the tube bundle encloses about Ø80 mm and the support plate is Ø84 mm. The plate therefore sets the clearance. Compare its maximum size with the smallest opening along the full insertion and withdrawal path.'],
       ['What flange details are needed for a replacement immersion heater?', 'Provide the flange standard or drawing, nominal size, pressure class, facing and bolt pattern. Show the insertion length from the mounting face and the internal vessel clearance. Include the fluid, operating pressure and power requirements.'],
       ['What electrical details are needed for a flanged heater with multiple circuits?', 'Send the nameplate and wiring diagram with the supply voltage, phase and power per circuit. Identify separately switched stages, terminal designations and any temperature or level protection interfaces so the replacement can be checked against the vessel controls.'],
     ],
@@ -4299,8 +4307,9 @@ export const products = [
       ],
     },
     related: ['immersion-heaters', 'thermostatic-immersion-heaters', 'flanged-immersion', 'over-the-side-immersion', 'circulation-heaters'],
-    guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
+    guides: [['immersion-heater-sizing', 'immersion-heater-submergence', 'Check the installed active span and liquid cover'], 'heating-element-watt-density'],
     questions: [
+      ['Can I choose a replacement screw plug heater from its thread size and kilowatts?', 'Also match the liquid, wetted materials, immersed length, heated start and electrical configuration. Tempco lists TSP01881, TSP01787 and TSP01620 at 2 in NPT, 240 V three-phase and 3 kW, with catalog immersed lengths of 206, 248 and 635 mm for different services. Use the installed port reference to check clearance and minimum liquid cover for the selected assembly.'],
       ['Can threaded immersion heaters with similar-looking plugs be interchanged?', 'Confirm thread form, pitch, size and sealing method before choosing the plug. A tapered and a parallel thread can look similar while requiring different fittings. Also verify the immersion length and clearance from the threaded port to the vessel wall.'],
       ['Where do I measure screw plug heater insertion length?', 'Use the installed mounting or sealing reference defined on the vessel drawing and measure along the insertion axis to the farthest point of the sheath. Record the first heated point and inner wall position from the same reference.'],
       ['What should I check if the tank port has a deep nozzle?', 'Measure the nozzle stand-off and usable bore. Check which part of the element sits within the nozzle, where the active section begins and how the bundle clears the nozzle and tank internals during installation and removal.'],
@@ -11371,6 +11380,7 @@ export const guides = [
           ['No reading or an alarm', 'If the display is blank, check the readout’s power and status. For an input fault, record the fault code or limit indication and check the configured open-sensor response. Follow the equipment isolation procedure before checking continuity through the probe and extension cable separately.'],
         ],
         links: [
+          ['Compare PT 3/8 probe dimensions from the fitting front', '/thermocouples/threaded-probes/#pt-three-eighths-probe-drawing-comparison'],
           ['Check installed insertion depth on a threaded probe', thermo + 'threaded-probes/#threaded-probe-measurements'],
           ['Compare readings at stable calibration points', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'],
           ['Verify the instrument input with a signal simulator', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
@@ -11580,6 +11590,10 @@ export const guides = [
           [['Low density cartridge heater sizing', cartridge + 'low-density/#low-density-cartridge-heater-loading'], 'Compare heater power over the available active area, then verify the bore and required heat-up time.'],
           [['Match a cartridge heater with a controller', cartridge + 'with-controller/#cartridge-heater-controller-matching'], 'Give the sensor input and position, electrical load per zone, controller output and requested kit contents.'],
         ],
+        links: [
+          ['Compare cartridge part numbers with matching size and wattage', '/heating-elements/cartridge-heaters/#tempco-cartridge-heater-voltage-part-match'],
+          ['Check actual diameter limits for miniature catalog parts', '/heating-elements/cartridge-heaters/miniature/#tempco-miniature-cartridge-part-size-match'],
+        ],
       }],
       ['What Should You Measure Before Replacing a Stuck Cartridge Heater?', 'Use the original heater drawing and the cleaned bore measurements to size the replacement. Record dimensions from a common point such as the face at the bore opening. Isolate power and let the tool cool before service. Follow the equipment’s approved removal procedure.', {
         anchor: 'stuck-cartridge-heater-replacement',
@@ -11632,6 +11646,9 @@ export const guides = [
           [['Electric baseboard elements', tubular + 'finned/baseboard/'], 'Give the enclosure geometry, natural airflow openings, fin pack and terminal supports.'],
           [['Sauna heating elements', tubular + 'sauna/#sauna-element-voltage-and-power'], 'Provide the tube profile, stove support and terminal positions, clearance to the stone basket, and voltage and wattage per element.'],
           [['Immersion assembly', immersion], 'Match the vessel connection, liquid chemistry, insertion length and minimum liquid level.'],
+        ],
+        links: [
+          ['Compare tubular catalog parts with matching sheath and heated lengths', '/heating-elements/tubular-heaters/#tempco-tubular-same-length-part-match'],
         ],
       }],
       ['Review surface and radiant heating layouts', 'For a contact heater, show the mating surface and the available attachment area. For a radiant emitter, give the target position and the working distance.', {
@@ -11879,6 +11896,9 @@ export const guides = [
           ['Cold resistance across the power leads', 'The electrical path through the heating conductor. The expected cold value depends on heater construction, measurement temperature and tolerance.'],
           [['Soldering iron heater core circuits', cartridge + 'ceramic/soldering-iron/#soldering-iron-heater-core-fit'], 'Identify the heater contacts and any separate sensor circuit in the OEM pinout before comparing a cold resistance reading.'],
           [['Insulation resistance to the sheath', '/glossary/#heater-insulation-resistance'], 'A separate measurement from the live conductors to the metal sheath. Follow the equipment’s specified method, test voltage and acceptance limits.'],
+        ],
+        links: [
+          ['Compare 120 V and 240 V cartridge ratings and derived resistance', '/heating-elements/cartridge-heaters/#tempco-cartridge-heater-voltage-part-match'],
         ],
       }],
     ],
@@ -12365,7 +12385,10 @@ export const guides = [
           ['B. Projection into the process', 'From the inner pipe wall to the outside tip of the thermowell.', '110 mm'],
           ['C. Usable bore depth', 'From the instrument seating face to the usable bottom of the bore. Check where the actual probe tip can seat.', '190 mm'],
         ],
-        links: [['Check the fixed-probe fit against the bore', accessories + 'thermowells/#thermowell-projection-and-probe-fit']],
+        links: [
+          ['Check sheath and transition diameters before passing a probe through the opening', '/thermocouples/type-k/#type-k-probe-sheath-and-transition-clearance'],
+          ['Check the fixed-probe fit against the bore', accessories + 'thermowells/#thermowell-projection-and-probe-fit'],
+        ],
       }],
       ['Fit a local dial thermometer', 'With a bimetal dial thermometer, verify both the thermowell connection to the process and the thermometer connection at the top of the well. Measure the usable bore from the instrument seating reference. Show where the sensing section will sit and confirm that the dial faces the operator when installed.', {
         links: [['Bimetal thermometer drawing checklist', '/temperature-sensors/bimetal-thermometers/#bimetal-thermometer-drawing']],
@@ -12476,7 +12499,12 @@ export const guides = [
         '. Check the liquid chemistry, viscosity, agitation, deposit buildup and sheath compatibility. Show the active section and the lowest operating level on the drawing to check ',
         ['minimum submergence', '/glossary/#minimum-submergence'],
         ', including any level changes during operation. Define independent low-level and over-temperature protection for the equipment as appropriate to the design.',
-      ], { anchor: 'immersion-heater-submergence' }],
+      ], { anchor: 'immersion-heater-submergence',
+        links: [
+          ['Check the largest passing part through a flanged heater nozzle', '/heating-elements/immersion-heaters/flanged/#flanged-heater-reduced-nozzle-clearance'],
+          ['Compare screw plug immersed length and material by service', '/heating-elements/immersion-heaters/screw-plug/#tempco-screw-plug-immersed-length-by-medium'],
+        ],
+      }],
       ['Size the heater for the duty', 'Select the calculation and operating inputs that match how the equipment is used. Check the resulting heater layout and surface loading at the lowest specified level or flow.', {
         anchor: 'immersion-heater-applications',
         table: [
