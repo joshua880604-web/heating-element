@@ -3382,7 +3382,99 @@ const ceramicInsulatorBoreLengthReference = [
   },
 ];
 
+const flexibleConstructionThicknessReference = [
+  'Flexible Heater Construction: Insulation, Element and Installed Thickness',
+  [
+    'Page 9-4 of the ',
+    ['Tempco Flexible Heater Design Guide', 'https://www.tempco.com/Tempco/Resources/09-Flexible-Resources/SiliRubberCatalogPages.pdf'],
+    ' separates silicone rubber and polyimide insulation from wire-wound and etched-foil element construction. Its SHS and SHK nominal thickness fields provide a comparison of specific manufacturer constructions. They are not HeatThermo model ratings or completed installation dimensions.',
+  ],
+  {
+    anchor: 'flexible-heater-construction-and-thickness',
+    drawing: {
+      src: '/assets/heatthermo-flexible-heater-construction-and-thickness.webp', width: 2304, height: 1776,
+      alt: 'Flexible heater reference comparing silicone rubber wire-wound and etched-foil constructions with polyimide etched foil, nominal thicknesses and separate installed lead-root clearance checks',
+      caption: 'Source nominal thicknesses: SHS silicone rubber wire-wound 0.056 in, SHS silicone rubber etched foil 0.030 in and SHK polyimide etched foil 0.008 in. The bars compare those fields on one thickness scale; they do not define a manufacturing section, lead exit or bend radius.',
+    },
+    table: [
+      ['Tempco construction reference', 'Insulation / resistance element', 'Nominal thickness / exact inch-to-mm conversion'],
+      ['SHS wire-wound', 'Silicone rubber / wire-wound', '0.056 in / 1.4224 mm'],
+      ['SHS etched foil', 'Silicone rubber / etched foil', '0.030 in / 0.762 mm'],
+      ['SHK etched foil', 'Polyimide / etched foil', '0.008 in / 0.2032 mm'],
+    ],
+    tableNote: 'These are nominal fields from p. 9-4, Rev 2 (2-20); the millimetres are exact conversions, not added manufacturing precision or tolerances. “Etched foil” describes the element pattern and does not specify its insulation material. The source describes additional silicone rubber or epoxy insulation at lead attachment, without a local thickness. Obtain a section through the actual heater body, attachment, lead root and sensor. Establish what the selected thickness field already includes before adding a bonding layer. Verify cutouts, unheated margins, the permitted installation bend and any repeated-motion qualification from the selected assembly drawing; no universal flex life or bend radius follows from these three rows.',
+    links: [
+      ['Check silicone rubber pad contact and mounting', '/heating-elements/flexible-heaters/silicone-rubber/#silicone-rubber-heater-mounting'],
+      ['Compare specific polyimide replacement outlines and ratings', '/heating-elements/flexible-heaters/polyimide/#polyimide-heater-replacement-fit'],
+      ['Show the contact face, attachment and lead route', '/guides/choose-a-heating-element/#mount-contact-heaters'],
+    ],
+  },
+];
+
+const metalDrumLegacyControlReference = [
+  'Legacy Metal Drum Band Reference: Fit and Three-Heat Control',
+  [
+    'The ',
+    ['Tempco Metal-Jacketed Drum Heater catalog', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/MetalJcktd_DollyDrumHtrCatalogPages.pdf'],
+    ' marks this product line discontinued. Its DHM00020 row and the TRX-55 manual below are used here as legacy identification examples, not as current availability or HeatThermo inventory. This is a 5 in wide external metal band; its dimensions do not describe a full-height hinged jacket.',
+  ],
+  {
+    anchor: 'metal-drum-heater-legacy-fit-and-three-heat-control',
+    drawing: {
+      src: '/assets/heatthermo-metal-drum-heater-legacy-fit-and-three-heat-control.webp', width: 2304, height: 1776,
+      alt: 'Legacy metal drum heater band reference showing a listed 22.5 in drum diameter, 5 in band width and derived 1920, 960 and 480 W three-heat outputs before thermostat cycling',
+      caption: 'Legacy DHM00020 identifies a listed 22.5 in drum diameter, 5 in band width, 120 V / 1920 W rating and 60–250°F thermostat variant. TRX-55 High, Medium and Low correspond to full, half and quarter maximum power; the thermostat cycles the selected output separately.',
+    },
+    table: [
+      ['TRX-55 selector position', 'Source fraction of maximum power', 'Derived full-on power for the 1920 W / 120 V example'],
+      ['High', '1', '1920 W'],
+      ['Medium', '1/2', '960 W'],
+      ['Low', '1/4', '480 W'],
+    ],
+    tableNote: 'Catalog p. 11-122, Rev 2 (09-2024), lists the 22.5 in drum diameter and 5 in band width: exactly 571.5 mm and 127 mm. Measure the actual heater seat, ribs and seams and check clamp access; “55 gallon” alone does not establish fit. The derived powers are nominal selected full-on values at the cited rating, not heating rates, fixed duty cycles or uniform material temperatures. The TRX-55 thermostat bulb senses away from the active element, and material near the drum wall warms differently from the center. Its manual requires a snug fit and material level above the top edge of the band, and restricts this example to metal drums indoors, excluding flammable materials and flammable-vapor locations. Define the actual contents, minimum fill, wall and bulk limits, sensor and protective controls for a new jacket. Do not transfer legacy plug details, approvals or availability to another assembly.',
+    links: [
+      ['Read the TRX-55 installation manual D1109', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/D1109.TRX-55DrumHeaterInstallRecs.pdf'],
+      ['Check the manufacturer’s discontinued-line notice', 'https://www.tempco.com/Products/Electric-Heaters-and-Elements/Drum-Heaters/Metal-Jacketed-Drum-Heaters.htm'],
+      ['Compare a silicone drum band as a different construction', '/heating-elements/flexible-heaters/silicone-rubber/drum-heaters/#briskheat-drum-band-material-reference'],
+      ['Review contact, restraint and access at the drum wall', '/guides/choose-a-heating-element/#mount-contact-heaters'],
+    ],
+  },
+];
+
+const inlineOilInterfaceControlReference = [
+  'In-Line Oil Heater Reference: Process Ports, Heater Plug and Control Range',
+  [
+    'The ',
+    ['Omega NWHMTO oil circulation heater datasheet', 'https://assets.dwyeromega.com/pdf/process-heaters-and-coolers/circulation-heaters/NWHMTO_HEATER.pdf'],
+    ' separates the 1 in pipe inlet and outlet from the 2½ NPT steel heater screw plug. Page G-17 lists NWHMTO-03-003P-E1/240 as 3 kW, 240 V, with Ckt & Phase 1-1. This manufacturer example helps interpret interface and control fields; it does not qualify another oil heater or oil grade.',
+  ],
+  {
+    anchor: 'inline-oil-heater-process-ports-and-control-range',
+    drawing: {
+      src: '/assets/heatthermo-inline-oil-heater-process-ports-and-control-range.webp', width: 2304, height: 1776,
+      alt: 'In-line oil circulation heater functional map separating 1 in process inlet and outlet from the 2.5 NPT heater screw plug, with thermostat scale and cold-start flow checks',
+      caption: 'NWHMTO functional interface map, not a dimensional installation drawing. The 1 in pipe inlet/outlet and 2½ NPT heater plug serve different functions. The source’s 200–550°F integral thermostat scale and 23 W/in² element loading do not supply oil bulk/film limits or a minimum-flow value.',
+    },
+    table: [
+      ['NWHMTO source field', 'Published value', 'What must be checked separately'],
+      ['Process inlet and outlet', '1 in pipe inlet; 1 in pipe outlet', 'Mating connection standard, pressure-temperature documentation and actual pipe layout'],
+      ['Removable heater connection', '2½ NPT steel screw plug', 'Heater extraction envelope, seat and installed assembly drawing'],
+      ['Integral thermostat', '200–550°F', 'Sensing point, oil bulk and film limits, independent limit and control sequence'],
+      ['Element surface loading', '23 W/in²', 'Oil viscosity at cold startup, available flow, heat transfer and permitted pressure drop'],
+    ],
+    tableNote: 'Nominal pipe/thread designations are not measured flow-bore diameters. The thermostat range is a control field, not a statement that the fluid must enter at 200°F or is permitted to operate at 550°F. Likewise, “150 Lb Construction” does not establish a universal 150 psi operating rating; obtain pressure-temperature qualification for the complete selected unit. The sheet gives no numerical minimum cold-oil flow. Provide the exact oil grade, viscosity versus temperature, supplier bulk/film limits, minimum inlet temperature, pump flow at that condition, allowable pressure drop, enabled heating stages, flow proving and independent temperature limits. A bulk energy balance using mass flow, specific heat and temperature rise supports duty sizing but does not establish a safe element film temperature or minimum flow. The cited light/medium oil example is not approval for every hydraulic or heat-transfer fluid, enclosure or pressure service.',
+    links: [
+      ['Separate flow-through duty from tank warm-up', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'],
+      ['Compare oil viscosity, bulk and film temperature fields', '/heating-elements/immersion-heaters/oil/#oil-heater-grade-viscosity-and-film-limit'],
+      ['Identify the parent circulation-heater assembly and its separate ratings', '/heating-elements/circulation-heaters/#circulation-heater-order-and-temperature-boundaries'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['flexible-heaters', flexibleConstructionThicknessReference],
+  ['metal-jacketed-drum-heaters', metalDrumLegacyControlReference],
+  ['inline-oil-heaters', inlineOilInterfaceControlReference],
   ['type-c', typeCWireErrorBandReference],
   ['kiln-thermocouples', kilnLengthProjectionReference],
   ['ceramic-thermocouple-insulators', ceramicInsulatorBoreLengthReference],

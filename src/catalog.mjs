@@ -4564,6 +4564,7 @@ export const products = [
       { table: [
         ['Sizing input', 'Include in your inquiry'],
         ['Oil grade and heat duty', 'Give the oil specification, inlet and outlet temperatures, flow units and required temperature rise. Include viscosity data and the oil supplier’s film temperature limit if applicable.'],
+        [['Separate the process ports from the removable heater connection', '#inline-oil-heater-process-ports-and-control-range'], 'The cited NWHMTO drawing labels 1 in pipe inlet/outlet and a 2½ NPT heater screw plug. Keep these interfaces and the control scale separate from oil and pressure limits.'],
         ['Flow and mechanical fit', 'Give the lowest operating flow, allowable pressure drop, chamber design pressure, connection drawing and access for removal or inspection.'],
         [['Controls and sensing', '/temperature-controls/heater-control-panels/'], 'Specify the supply, flow proving, temperature sensor positions, required shutdown interfaces and project documentation.'],
         [['Check the cold operating case at the heater inlet', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'Provide minimum flow at the coldest oil temperature, viscosity and inlet pressure. Give the sensor position, control range and available pump data so heating duty and pressure-drop limits can be reviewed together.'],
@@ -4571,11 +4572,15 @@ export const products = [
     ],
     use: 'Typical inquiries include industrial hydraulic, lubrication and heat-transfer oil circuits with a defined flow and temperature duty.',
     questions: [
+      ["Are the NWHMTO process connections the same size as its heater screw plug?", "The source drawing labels a 1 in pipe inlet and 1 in pipe outlet, while the removable heater uses a 2½ NPT screw plug. Keep these interfaces separate and obtain the mating connection details and extraction space for the selected assembly. Nominal pipe sizes are not measured internal bore diameters."],
+      ["Does a 200–550°F thermostat define the oil operating temperature range?", "That field is the cited integral thermostat scale. It does not establish the fluid’s allowable bulk or film temperature or a minimum inlet temperature. Use the exact oil supplier’s limits and the complete heater’s controls, sensing position and pressure-temperature documentation."],
+      ["Can 23 W/in² establish the minimum cold-oil flow?", "No. The cited NWHMTO element-loading field does not provide a numerical minimum flow. Review oil viscosity at the coldest inlet, pump flow and pressure drop, enabled power, heat transfer, oil film limits and flow-proving controls for the complete unit. A bulk heat balance alone does not verify element film temperature."],
+
       ['What should I provide for cold startup?', 'Provide the lowest inlet temperature, the oil viscosity at that temperature and the flow available at startup. Include allowable pressure drop and any heater permissives or limits specified for the equipment.'],
       ['What is the difference between an in-line oil heater and a tank heater?', 'An in-line heater is sized around flow and temperature rise through a chamber. A tank heater is sized around the oil inventory, heat losses and warm-up time, with the active section submerged in the reservoir.'],
     ],
     related: ['circulation-heaters', 'oil-immersion-heaters', 'heater-control-panels', 'threaded-rtd-probes'],
-    guides: ['choose-a-heating-element', 'heating-element-watt-density'],
+    guides: [['immersion-heater-sizing', 'distinguish-warm-up-holding-and-flow-through-loads', 'Review cold-flow duty and control requirements'], 'choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
     id: 'flexible-heaters', path: flexible, group: 'specialty', name: 'Flexible Heaters', image: 'flexible-heaters',
@@ -4584,7 +4589,7 @@ export const products = [
     description: 'Compare flexible heater materials for OEM equipment by outline, active area, attachment, lead exit and electrical load. See silicone rubber and polyimide options.',
     text: 'Low-profile heating pads shaped to fit equipment surfaces and enclosures.',
     intro: 'Start with the available contact surface, power and operating temperature. The substrate, pattern and attachment method depend on the assembly.',
-    options: ['Silicone rubber pads', 'Polyimide and etched-foil configurations', 'Custom outlines and cutouts'],
+    options: ['Silicone rubber pads', 'Polyimide insulation and etched-foil element options', 'Custom outlines and cutouts'],
     specs: ['Surface outline, thickness, curvature, holes and cutouts', 'Surface material, finish and adhesive or mechanical retention requirement', 'Voltage, power, heated zones, lead exit and temperature sensor location if required', 'Operating temperature, moisture exposure and any flexing during use'],
     comparison: [
       'Silicone Rubber, Polyimide and Aluminum Foil Heater Selection',
@@ -4609,6 +4614,7 @@ export const products = [
         [['Aluminum foil heaters', flexible + 'aluminum-foil/'], 'Provide the contact outline, active area, lead exit, attachment and exposure to condensation.'],
         [['Electrically heated hoses', flexible + 'heated-hoses/#heated-hose-route-and-bend-radius'], 'For heated fluid transfer, give the medium, hose length, temperature, pressure and fittings. Include the installed bend and movement requirements.'],
         [['Flexible heating tape with controller', flexible + 'heating-tapes-with-controller/#heating-tape-duty-and-thermostat'], 'For a controlled tape assembly, give the contact path, active width, sensor position and temperature limits.'],
+        [['Separate element construction from insulation and installed thickness', '#flexible-heater-construction-and-thickness'], 'Compare the cited SHS and SHK nominal thickness fields, then obtain the selected body, bond, lead-root and sensor sections.'],
         ['Outline and heated area', 'Dimension the outer shape, holes, cutouts and any separate heating zones. Identify sections that need to stay unheated.'],
         [['Active-area calculation', '/glossary/#watt-density'], 'In a 120 × 80 mm outline with a 20 × 30 mm cutout, the remaining area is 90 cm². If that entire area is heated, 18 W gives an average of 0.20 W/cm². Subtract any unheated margins when calculating the actual active area.'],
         ['Attachment', 'Describe the mating surface and any adhesive, clamp pressure or removable mounting requirement. State whether the heater flexes while installed.'],
@@ -4629,6 +4635,9 @@ export const products = [
       ['heating-element-watt-density', 'surface-watt-density', 'Review active area and watt density'],
     ],
     questions: [
+      ["Does etched foil specify the flexible heater insulation material?", "No. Etched foil describes the resistance-element construction. The cited Tempco SHS example places etched foil in silicone rubber, while SHK uses polyimide. Specify the insulation material and element construction separately, then review the selected assembly and mounting conditions."],
+      ["Does a nominal 0.008 in heater thickness prove it will fit an installed gap?", "The cited value is the SHK catalog’s nominal thickness field. Confirm what the selected drawing includes and obtain the local lead-root, sensor and attachment sections. Do not add or omit a bonding layer without knowing whether it is already included, or apply the body thickness to the reinforced lead transition."],
+
       ['How do I choose between a silicone rubber heater and a polyimide heater?', 'Compare the required thickness, profile, flexing during installation, operating temperature and bond to the heated surface. Send an outline with cutouts, the mounting surface material and adhesive or retention requirements. Material suitability depends on the complete heater construction.'],
       ['Can a flexible heater bend repeatedly during use?', 'State whether the heater is formed once during installation or moves during every equipment cycle. For repeated motion, give the bend radius, direction and expected cycles, and locate the lead tab so its strain can be reviewed.'],
       ['What should I check before using an adhesive-backed flexible heater?', 'Verify adhesive compatibility with the surface finish, continuous and peak service temperatures, moisture and cleaning conditions. Include the full assembled thickness and check contact across the active area.'],
@@ -4894,6 +4903,7 @@ export const products = [
       'Provide an elevation or photo and the measured dimensions. Mark the zone to heat and the space available to open and remove the jacket.',
       { table: [
         ['Selection detail', 'Include in your inquiry'],
+        [['Identify a legacy metal band before comparing controls', '#metal-drum-heater-legacy-fit-and-three-heat-control'], 'The discontinued DHM00020 example has a listed 22.5 in drum diameter and 5 in band width. Its three-heat selector changes full-on power separately from thermostat cycling; it does not define a full-height jacket.'],
         ['Drum fit', 'Give the real outside dimensions, wall material, rib positions and obstructions. Mark the clearance needed for the hinge, closure and leads.'],
         ['Coverage and duty', 'Give the available heated height, minimum and normal fill, contents, heat-up or holding goal and wall and product temperature limits.'],
         [['Heated base platform', '/heating-elements/drum-base-heaters/'], 'For heat transfer from below the drum, give the loaded mass, bottom and chime dimensions, contact area and allowable temperatures.'],
@@ -4903,6 +4913,10 @@ export const products = [
     ],
     use: 'Typical inquiries include warming or holding compatible process materials in industrial drums with a defined external heater mounting area.',
     questions: [
+      ["What do Medium and Low change on the cited three-heat drum band?", "The TRX-55 manual specifies half and quarter maximum watts. For its 1920 W / 120 V example, these are nominal full-on outputs of 960 W and 480 W. The thermostat then cycles the selected output; these settings do not guarantee a particular warm-up time or uniform contents temperature."],
+      ["Does the drum-band thermostat measure the temperature of all the contents?", "The cited TRX-55 bulb senses away from the active heating element. Temperature near the heated wall can differ from the center of the drum. Identify the control sensing point and the allowed wall and bulk temperatures, and verify the actual product temperature under the required operating conditions."],
+      ["Can the cited drum band operate above the material level?", "The cited manual requires the material level to be above the top edge of the band. Mark the lowest permitted fill and heated zone on the drum drawing. Use the selected jacket’s approved installation and control requirements; do not assume a different jacket shares this legacy band’s geometry or qualification."],
+
       ['Can I specify a metal jacket heater by drum capacity alone?', 'Give the measured diameter at the heater location and the usable height. Ribs, seams and closures can differ between drums of the same nominal volume.'],
       ['What temperatures are needed for a jacket heater inquiry?', 'Provide ambient, starting and target product temperatures plus allowable wall and product limits. Include minimum fill and where the equipment measures temperature.'],
     ],
@@ -11843,6 +11857,8 @@ export const guides = [
           [['Polyimide film heater', flexible + 'polyimide/'], 'Check the thickness limit, substrate finish, film outline and lead tab clearance. Follow the approved bonding or retention process and verify that gaps or edges do not interrupt contact.'],
         ],
         links: [
+          ['Distinguish flexible heater insulation, element construction and nominal thickness', flexible + '#flexible-heater-construction-and-thickness'],
+          ['Check a legacy metal drum band’s fit and three-heat control', '/heating-elements/metal-jacketed-drum-heaters/#metal-drum-heater-legacy-fit-and-three-heat-control'],
           ['Compare mica strip terminal layouts and their minimum widths', strip + 'mica/#mica-strip-heater-terminal-layout-and-width'],
           ['Compare nozzle-band lead positions and minimum widths', '/heating-elements/band-heaters/nozzle/#nozzle-band-lead-exit-and-width'],
           ['Match a ceramic strip’s voltage, mounting tabs and terminals', '/heating-elements/strip-heaters/ceramic/#ceramic-strip-catalog-voltage-and-mounting'],
@@ -12637,6 +12653,7 @@ export const guides = [
         tableNote: 'The examples illustrate different operating duties. Evaluate the loads that occur together and verify heater construction at the lowest liquid level or flow.',
         links: [
           ['Identify a spa heater assembly by its original part and control platform', immersion + 'hot-tub/#spa-heater-part-and-control-platform'],
+          ['Separate oil heater process ports, thermostat scale and cold-flow requirements', circulation + 'inline-oil/#inline-oil-heater-process-ports-and-control-range'],
           ['Check a circulation heater order number and temperature boundaries', circulation + '#circulation-heater-order-and-temperature-boundaries'],
         ],
       }],
