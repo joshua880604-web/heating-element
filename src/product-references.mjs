@@ -2435,7 +2435,92 @@ const wikaTr33DirectM12PinReference = [
   },
 ];
 
+const drumImmersionLowLevelReference = [
+  'Drum Heater Catalog Parts and the Lowest Liquid Level',
+  [
+    'The ',
+    ['Tempco Drum Immersion Heaters catalog, page 11-123', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/DrumImmrsnHtrCatalogPages.pdf'],
+    ' lists these stainless steel assemblies for insertion through a standard 2 in bung opening in a 55 gallon drum. The installation instructions require the complete heated portion to stay immersed. These are third-party catalog examples for checking a replacement specification.',
+  ],
+  {
+    anchor: 'drum-heater-catalog-and-low-level',
+    drawing: {
+      src: '/assets/heatthermo-drum-heater-active-height-and-low-level.webp', width: 2304, height: 1776,
+      alt: 'Drum heater active-height comparison using the Tempco 8 plus or minus half inch heated dimension, with illustrative 200 mm and 230 mm liquid heights measured from the element bottom',
+      caption: 'The catalog drawing marks the heated height as 8 ± ½ in, equivalent to 203.2 ± 12.7 mm. At its 215.9 mm upper bound, an illustrative 200 mm fill would expose 15.9 mm of the vertical active span. A 230 mm fill gives 14.1 mm of geometric cover over that bound. Confirm the actual drawing, operating level margin and low-level protection for the installation.',
+    },
+    table: [
+      ['Tempco part', 'Rated electrical load', 'Catalog sheath loading', 'Catalog dimensions'],
+      ['TAT30002', '1,000 W at 120 V', '8 W/in², listed as 1.2 W/cm²', 'A = 36 ± ½ in; B = 19 ± ¼ in'],
+      ['TAT30001', '4,000 W at 240 V', '32 W/in², listed as 5.0 W/cm²', 'A = 36 ± ½ in; B = 19 ± ¼ in'],
+    ],
+    tableNote: 'A and B follow the catalog drawing datums. A nominal 2 in bung designation does not specify a 50.8 mm measured clear opening. Check the folded tube envelope, insertion motion and actual opening together. Tempco specifies metal drums, containers or heat-resistant tanks, and positions the heater away from the wall and above bottom sludge. Confirm sheath compatibility and surface loading for the liquid. The listed thermostat range is not an approval to heat every liquid to that temperature.',
+    links: [
+      ['Check the active span at minimum operating level', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
+      ['Compare an external silicone drum band when the heater cannot contact the liquid', '/heating-elements/flexible-heaters/silicone-rubber/drum-heaters/#briskheat-drum-band-material-reference'],
+    ],
+  },
+];
+
+const thermocoupleShieldConnectionReference = [
+  'Separate Cable Shielding From Junction Grounding',
+  [
+    ['NI’s Field Wiring and Noise Considerations for Analog Signals', 'https://www.ni.com/en/shop/data-acquisition/measurement-fundamentals/field-wiring-and-noise-considerations-for-analog-signals.html'],
+    ' explains capacitive pickup, inductive pickup and ground-loop errors as different mechanisms. Its shield-current illustration uses a 1 V difference between grounds and a 0.5 Ω shield path, giving 2 A by Ohm’s law. This is an explanatory example, not a HeatThermo field measurement.',
+  ],
+  {
+    anchor: 'shielded-thermocouple-connections',
+    drawing: {
+      src: '/assets/heatthermo-thermocouple-shield-and-junction-connections.webp', width: 2304, height: 1776,
+      alt: 'Shielded thermocouple concept showing an ungrounded junction inside the probe sheath, separate positive and negative leads, the cable shield and drain, plus the NI illustrative shield-current calculation',
+      caption: 'The illustrated measuring junction is insulated from the metal probe sheath. The conductive cable shield surrounds the insulated signal pair and has its own termination. The lower diagram reproduces the arithmetic of NI’s ground-potential example. Neither view specifies a universal field grounding arrangement.',
+    },
+    table: [
+      ['Circuit feature', 'What it controls', 'What to verify before a replacement'],
+      ['Thermocouple positive and negative conductors', 'The thermoelectric signal reaching the instrument.', 'Correct alloy or matched extension cable, polarity, connector materials, input type and cold-junction compensation.'],
+      ['Cable shield and drain', 'An intended path for coupled interference, separate from the signal pair.', 'Shield construction, end preparation, continuity across junction boxes and the termination specified by the instrument maker.'],
+      ['Measuring junction and probe sheath', 'Whether the measuring junction is electrically bonded to the sheath or insulated from it.', 'Grounded or ungrounded junction, process bonding, instrument common-mode limits and any required input isolation.'],
+      ['Twisted pair and cable route', 'Signal-loop area and exposure to nearby switching circuits.', 'Pair construction and routing relative to contactors, drives and power cables. A conductive shield alone does not resolve every magnetic pickup problem.'],
+    ],
+    tableNote: 'NI’s capacitive-coupling example uses a source-end shield connection. Apply the actual instrument manual and the approved equipment grounding drawing to the complete installation, including protective bonding. For a floating sensor input, check the instrument’s specified input reference or bias-return provisions. Averaging can reduce a fluctuating display while leaving a DC offset.',
+    links: [
+      ['Compare grounded and ungrounded probe junctions', '/guides/grounded-vs-ungrounded-thermocouples/'],
+      ['Separate probe, cable and instrument checks', '/guides/temperature-sensor-calibration/#decide-which-part-of-the-measurement-chain-to-check'],
+    ],
+  },
+];
+
+const thermowellLaggingAndExtensionReference = [
+  'Thermowell Lagging and Probe Extension in Two Matched Assemblies',
+  [
+    'Tables 3 and 4 in ',
+    ['Ashcroft’s thermowell stem-length guide', 'https://blog.ashcroft.com/how-to-calculate-thermowell-stem-length-for-temperature-sensors'],
+    ' distinguish well insertion U, well lagging T, probe insertion L and sensor extension N. The examples below use a 2.25 in flange-side connection dimension and a 0.25 in tip wall. Use the dimensions on the selected drawing rather than applying those allowances to every thermowell.',
+  ],
+  {
+    anchor: 'thermowell-lagging-and-sensor-extension',
+    drawing: {
+      src: '/assets/heatthermo-thermowell-lagging-and-sensor-extension.webp', width: 2304, height: 1776,
+      alt: 'Two Ashcroft thermowell length calculations distinguishing well insertion and lagging from probe insertion L and a separate 120 mm sensor extension, resulting in ordering lengths of 476 and 501 mm',
+      caption: 'For the first source example, 2.25 + 12 − 0.25 = 14 in, or 355.6 mm of probe insertion, rounded to 356 mm before adding the 120 mm sensor extension. The second has 3 in of well lagging and 10 in insertion, giving 15 in or 381 mm of probe insertion. The length bars show arithmetic, not construction details.',
+    },
+    table: [
+      ['Ashcroft reference assembly', 'Well insertion U and lagging T', 'Probe insertion L', 'Sensor extension N and order length LN'],
+      ['20W1200HF260S-R150 with an S50 Pt100 RTD', 'U = 12 in; T = 0 in', '14 in = 355.6 mm, rounded to 356 mm in the source', 'N = 120 mm; LN = 356 + 120 = 476 mm'],
+      ['20W1000LHF260S-R150 with an S50 dual grounded Type K probe', 'U = 10 in; T = 3 in', '15 in = 381 mm', 'N = 120 mm; LN = 381 + 120 = 501 mm'],
+    ],
+    tableNote: 'Both source wells list a 2 in Class 150 raised-face flange, a tapered 316 stainless steel shank and a 0.260 in bore. These details identify the third-party examples. They do not establish a HeatThermo model, pressure-temperature rating or acceptable flow velocity. Check bore tolerances, probe seating and any spring travel on the actual assembly, and review the process conditions separately.',
+    links: [
+      ['Check process projection and a fixed-probe tip gap', '#thermowell-projection-and-probe-fit'],
+      ['Provide fluid properties and the flow range for mechanical review', '/guides/thermowell-selection-guide/#review-material-and-flow-conditions'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['drum-immersion-heaters', drumImmersionLowLevelReference],
+  ['shielded-thermocouples', thermocoupleShieldConnectionReference],
+  ['thermowells', thermowellLaggingAndExtensionReference],
   ['pt1000-sensors', wikaTr33Pt1000CurrentAndRangeReference],
   ['rtd-connectors', wikaTr33DirectM12PinReference],
   ['cartridge-heaters', tempcoCartridgeVoltageMatch],

@@ -3876,6 +3876,7 @@ export const products = [
         ['Insertion and stem', 'Show the installed reference face and the tip location relative to the nozzle, pipe wall or vessel internals. Provide the stem outline and any diameter limits.'],
         [['Probe fit', '/temperature-sensors/rtd/'], 'Give the sensor diameter, installed length, seating or spring travel, sensor connection and the access needed to withdraw it.'],
         ['Process and flow', 'Provide normal and peak temperature and pressure, fluid composition, line size and normal and maximum flow. Include any required mechanical or wake frequency evaluation criteria.'],
+        [['Keep well lagging and sensor extension separate', '#thermowell-lagging-and-sensor-extension'], 'Check the source drawing datums for insertion U, well lagging T, probe insertion L and sensor extension N. The two Ashcroft examples show how different installed lengths produce 476 mm and 501 mm probe ordering lengths.'],
       ] },
     ],
     use: 'Typical applications include pipeline or vessel temperature measurement with a removable thermocouple or RTD in a compatible thermowell.',
@@ -3885,6 +3886,8 @@ export const products = [
       ['What dimensions keep the sensor fitted to the thermowell?', 'Specify the bore diameter and usable depth, probe diameter and insertion length, and the connection at the top. Show the intended seating position and include spring travel when the probe uses a spring-loaded fitting.'],
       ['What data is needed for flow-induced loading review?', 'Provide the pipe and nozzle dimensions, installed stem profile and fluid properties, including density and viscosity. Include normal and maximum flow, process pressure and temperature, and any applicable standard or evaluation requirement.'],
       ['Why can a replacement probe respond slowly in the same thermowell?', 'Check whether the new tip reaches the specified position and makes the intended contact. A larger tip gap or a different probe diameter can change heat transfer. Compare the assemblies under comparable flow and temperature conditions if a response time is specified.'],
+      ['Is thermowell lagging the same as a probe extension?', 'No. Thermowell lagging extends the well connection beyond pipe or vessel insulation. A probe extension is part of the sensor assembly between its process interface and head or transition. The Ashcroft reference examples use a separate 120 mm sensor extension. Check both makers’ drawing datums before adding lengths.'],
+      ['Can the well insertion length be used as the replacement probe order length?', 'Use the probe maker’s order dimensions and the usable bore measured from the instrument seating face. In Ashcroft’s first source example, a 12 in well insertion corresponds to 14 in of probe insertion, rounded to 356 mm, and a 476 mm order length after adding the 120 mm sensor extension. Those allowances belong to the illustrated assembly.'],
     ],
     related: ['sensor-accessories', 'bimetal-thermometers', 'flanged-thermocouple', 'threaded-thermocouple', 'flanged-rtd-probes', 'threaded-rtd-probes', 'rtd'],
     guides: [
@@ -4387,15 +4390,19 @@ export const products = [
         [['Insertion and submergence', '/glossary/#minimum-submergence'], 'Show the maximum tube envelope that will pass through the opening, inserted depth, bottom clearance and lowest operating liquid level. Mark the terminal position.'],
         ['Liquid and heat load', 'Provide liquid composition, working volume, viscosity or deposits if relevant, heat-up time and required temperature. Include available power and any level or temperature protection interfaces.'],
         [['Review placement at the lowest usable batch volume', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'Show vertical insertion and the heated section at the expected low fill, plus the distance to the drum bottom. Account for any support needed to keep the element away from the wall.'],
+        [['Check the heated-height tolerance at low fill', '#drum-heater-catalog-and-low-level'], 'The Tempco example marks the active height as 8 ± ½ in. Use the element bottom as the height reference and check the upper limit of the active span against the lowest operating liquid level. Drum capacity and total sheath length do not identify that boundary.'],
       ] },
     ],
     use: 'Typical inquiries include direct heating of compatible liquids in drums, pails and buckets with a defined mounting interface and liquid level.',
     questions: [
       ['Can I specify a drum immersion heater by container capacity?', 'Share the actual opening, container material, depth and lowest operating level along with capacity. Include the support or adapter details and room to insert and remove the heater.'],
       ['Which part of the heater must remain submerged?', 'Mark the entire active heated span and the lowest normal liquid level on the drawing. Specify the terminal and mounting exposure separately so each part can be reviewed for its installed conditions.'],
+      ['Is 200 mm of liquid above the element bottom enough for the catalog example?', 'The cited Tempco drawing marks a heated height of 8 ± ½ in. Its upper limit is 215.9 mm, so an illustrative 200 mm fill above the element bottom would leave 15.9 mm of that active span exposed. Verify the actual unit’s drawing, installed height and required operating level margin.'],
+      ['Can two drum heaters with the same outside dimensions have different surface loading?', 'Yes. Tempco lists stainless steel parts TAT30002 at 1,000 W and 120 V, and TAT30001 at 4,000 W and 240 V, with the same listed A and B dimensions. Their listed loadings are 8 and 32 W/in². Match voltage, liquid compatibility and surface loading as well as geometry. These are third-party reference parts.'],
+      ['Does a standard 2 in drum bung mean a 50.8 mm clear opening?', 'A nominal bung size does not establish the measured passage available for an assembled heater. Check the actual opening and adapter, folded tube shape and insertion motion, internal obstructions, mounting bracket and withdrawal access. Confirm the fitting standard separately when an adapter uses a thread.'],
     ],
     related: ['metal-jacketed-drum-heaters', 'over-the-side-immersion', 'silicone-drum-heaters', 'screw-plug-immersion'],
-    guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
+    guides: [['immersion-heater-sizing', 'immersion-heater-submergence', 'Check the active section at the lowest fill level'], 'heating-element-watt-density'],
   },
   {
     id: 'circulation-heaters', path: circulation, group: 'tubular', name: 'Circulation Heaters',
@@ -8584,6 +8591,7 @@ export const products = [
         [['Thermocouple circuit', '/guides/thermocouple-wire-color-code/'], 'Provide the alloy type, extension wire, connector format, polarity and controller input.'],
         [['Document where the shield and drain wire terminate', '/guides/how-to-test-a-thermocouple/#check-millivolt-polarity-and-response'], 'Show shield continuity and its specified termination at the controller or equipment boundary. Identify the probe junction type, cable routing near power circuits and any isolation requirement.'],
         [['Use a stable reference to isolate pickup from sensor drift', '/guides/temperature-sensor-calibration/#decide-which-part-of-the-measurement-chain-to-check'], 'At a controlled probe temperature, compare the reading during normal switching and with the interfering circuit inactive under the approved procedure. Document the wiring and shield arrangement used for both readings.'],
+        [['Identify the signal, shield and sheath connections separately', '#shielded-thermocouple-connections'], 'Use the connection diagram to identify the thermocouple pair, conductive cable shield, drain and metal probe sheath. NI’s numerical example explains why a shield connected between different ground potentials can carry unwanted current.'],
       ] },
     ],
     use: 'Applications include industrial cabinets, heated machinery and process equipment where the wiring design specifies shielded thermocouple leads.',
@@ -8591,9 +8599,12 @@ export const products = [
       ['What does shielded mean in a shielded thermocouple?', 'Here it means a conductive layer around the signal conductors. A protective metal sheath surrounds the probe, and a radiation shield manages heat exposure at the sensing location. Each should be specified for its intended purpose.'],
       ['Can a shielded thermocouple have an ungrounded junction?', 'Yes. Shielding describes the cable construction. An ungrounded junction is insulated from the probe sheath. Give the required shield and junction connections separately on the equipment drawing.'],
       ['Where should the shield or drain wire terminate?', 'Use the instrument maker’s instructions and the equipment grounding drawing. Provide the input configuration and any intermediate junctions so the cable ends can be prepared to match.'],
+      ['Does adding a cable shield make a grounded probe electrically isolated?', 'No. The shield surrounds the signal cable. Junction grounding describes the connection between the measuring junction and metal probe sheath. Input isolation is a separate instrument property. State all three requirements in the replacement specification.'],
+      ['Will shielding alone stop thermocouple readings jumping near a motor drive?', 'First identify the coupling path. NI distinguishes capacitive pickup from inductive pickup and ground-loop errors. Check pair construction and loop area, route separation, shield termination, input common-mode limits and grounding against the instrument instructions. A shield alone does not guarantee that all of these mechanisms are removed.'],
+      ['Does a steadier display after averaging prove the wiring is accurate?', 'No. NI notes that averaging can reduce fluctuating interference while leaving DC offsets, including ground-loop errors. Compare the reading with a suitable reference and record the cable, shield, grounding and input configuration used for the check.'],
     ],
     related: ['thermocouples', 'mineral-insulated', 'thermocouple-extension-wire', 'thermocouple-connectors'],
-    guides: ['thermocouple-wire-color-code', 'grounded-vs-ungrounded-thermocouples', 'thermocouple-types'],
+    guides: ['thermocouple-wire-color-code', ['grounded-vs-ungrounded-thermocouples', 'choose-grounded-or-ungrounded-thermocouple', 'Review junction grounding and the instrument input'], 'thermocouple-types'],
   },
   {
     id: 'food-thermocouple-probes', path: thermo + 'needle-probes/food/', parent: 'needle-thermocouples', group: 'sensing',
@@ -11482,7 +11493,10 @@ export const guides = [
       }],
       ['When does an ungrounded thermocouple help reduce noise?', 'An ungrounded thermocouple can help when the junction-to-sheath bond in a grounded probe forms part of a ground loop between the equipment and the instrument. In an ungrounded probe, insulation separates the sensing junction from the sheath and removes that path. Before changing probes, check for a shared input reference or other signal ground paths. If the jumps follow equipment switching, review input isolation, cable routing and shield connections against the instrument wiring diagram. Keep protective earth connected.', {
         anchor: 'ungrounded-thermocouple-noise',
-        links: [['Troubleshoot a thermocouple reading that jumps', '/guides/how-to-test-a-thermocouple/#thermocouple-reading-jumping']],
+        links: [
+          ['Troubleshoot a thermocouple reading that jumps', '/guides/how-to-test-a-thermocouple/#thermocouple-reading-jumping'],
+          ['Specify shield, drain and junction connections for a shielded probe', thermo + 'shielded/#shielded-thermocouple-connections'],
+        ],
       }],
       ['Compare response in the actual assembly', [
         'Specify the fraction of a temperature step the sensor must indicate. In a step from 20 °C to 100 °C, the ',
@@ -12401,6 +12415,7 @@ export const guides = [
       }],
       ['Review material and flow conditions', 'Provide fluid composition, temperature and pressure at normal and extreme operation. Include pipe diameter, flow velocity, density and viscosity. As fluid passes the well, shedding vortices can apply a repeating load. Wake frequency describes how often that load repeats. Where applicable, use a qualified evaluation under ASME PTC 19.3 TW for wake frequency and associated loading checks.', {
         anchor: 'review-material-and-flow-conditions',
+        links: [['Separate well lagging from the matched probe extension', accessories + 'thermowells/#thermowell-lagging-and-sensor-extension']],
       }],
       ['Account for measurement response', 'A thermowell adds metal mass and an interface between the process and probe. Bore clearance, wall thickness, immersion and process flow affect response time. If a response limit applies, specify the medium and the definition of response time used in the acceptance test.', {
         anchor: 'account-for-measurement-response',
@@ -12503,6 +12518,7 @@ export const guides = [
         links: [
           ['Check the largest passing part through a flanged heater nozzle', '/heating-elements/immersion-heaters/flanged/#flanged-heater-reduced-nozzle-clearance'],
           ['Compare screw plug immersed length and material by service', '/heating-elements/immersion-heaters/screw-plug/#tempco-screw-plug-immersed-length-by-medium'],
+          ['Check a drum heater heated-height tolerance at low fill', immersion + 'drum/#drum-heater-catalog-and-low-level'],
         ],
       }],
       ['Size the heater for the duty', 'Select the calculation and operating inputs that match how the equipment is used. Check the resulting heater layout and surface loading at the lowest specified level or flow.', {
