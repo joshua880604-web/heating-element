@@ -1867,6 +1867,7 @@ export const products = [
       'Show the sensing tip, cable transition and termination on the installed drawing. Specify the exposure at each location so the complete assembly can be evaluated.',
       { table: [
         ['Assembly section', 'What to provide'],
+        [['Separate the source connector rating from the complete wet assembly', '#waterproof-probe-m12-and-wet-boundary'], 'The cited M12M connector has its own IP67 and −50 to 90°C fields. Define the exposure of the sheath, molded joint and actual mating connection independently.'],
         ['Probe sheath and sensing point', 'Give the material requirement, fluid, temperature, insertion depth and mounting. Include the expected pressure for a closed system.'],
         ['Cable transition', 'Mark its position relative to the liquid level and exposure to jets or condensation. Include movement, routing and any cleaning cycle.'],
         [['Termination and instrument', '/guides/thermocouple-wire-color-code/'], 'Give the thermocouple type and polarity, connector position and the expected exposure at the termination.'],
@@ -1876,6 +1877,10 @@ export const products = [
     ],
     use: 'Typical inquiries include custom temperature probes for wet equipment, washdown areas and compatible liquid tanks.',
     questions: [
+      ["Does the cited molded-connector IP67 field guarantee continuous immersion of the whole probe?", "The M12M sheet identifies an IP67 molded M12 connector. It does not provide the complete assembly’s continuous-immersion depth and duration or hot-washdown qualification. Define fluid, depth, time, local temperatures and exposure of each joint and mating cable, then obtain evidence for the complete selected assembly and connection state."],
+      ["Does an M12 connector mean the sensing probe is 12 mm in diameter?", "M12 is the connector format. The cited M12MJSS-M3-U-250 has a 3 mm sheath, while M12MJSS-18-U-6 has a 1/8 in sheath, exactly 3.175 mm as a nominal conversion. Obtain the actual sheath tolerance and mounting fit separately."],
+      ["Is the M12M connector temperature range the process-temperature range?", "The cited −50 to 90°C range is for the connector. Review the sensing sheath, junction, molded joint, mating plug, cable and wet-service conditions separately. It is not a blanket temperature and ingress rating for every part of another probe."],
+
       ['What should I provide for a thermocouple that will be submerged?', 'Send the fluid, maximum immersion depth, exposure duration, temperature range and installed drawing. Mark the lowest and highest liquid levels and include any exposure of the cable transition or connector.'],
       ['Can a sealed thermocouple use an existing Type K controller?', 'Confirm that the probe, extension cable, connector and instrument all match the specified Type K input and polarity. Check the installed temperature and exposure of each connection.'],
     ],
@@ -8100,6 +8105,7 @@ export const products = [
       'Mark the bead position on a section through the fixture or duct. State how the response will be measured, including the flow and temperature change.',
       { table: [
         ['Selection input', 'What to provide'],
+        [['Read the calibration and junction codes separately', '#exposed-junction-type-code-and-transition'], 'The cited KMTSS-040E-6 is a Type K configuration with an E exposed junction. Keep the 260°C molded-transition field separate from tip and whole-installation limits.'],
         ['Rigid stem and mount', 'Give mounting geometry, insertion dimensions and clearances around the exposed wires and bead.'],
         [['Bead and airflow', '/guides/grounded-vs-ungrounded-thermocouples/'], 'Give bead and wire sizes, gas composition and flow, and requirements for response and exposure.'],
         [['Fine-wire or rigid assembly', thermo + 'fine-wire/#fine-wire-thermocouple-conductor-clearance'], 'Specify a rigid probe if the mount locates it at a repeatable point. For a fine-wire test assembly, give the wire support and strain relief.'],
@@ -8108,6 +8114,10 @@ export const products = [
     ],
     use: 'Typical inquiries include fixed airflow measurements and response tests in compatible gases with a defined probe mount.',
     questions: [
+      ["Does the E in KMTSS-040E-6 mean a Type E thermocouple?", "In the cited order table, KMTSS is the Type K row and the E suffix selects an exposed junction. G selects grounded and U ungrounded. Confirm the calibration prefix and junction suffix separately before matching the instrument input."],
+      ["Does a molded lead transition seal the exposed measuring junction?", "The molded transition and sensing tip are different regions. In the cited E construction, the bead remains exposed beyond the sheath. The transition does not supply an ingress or pressure qualification for the exposed tip or the installed mounting. Review the medium and exposure of each region."],
+      ["Do the cited exposed-junction models specify a universal response time?", "The source rows specify construction and nominal dimensions, not a response-time value for every installation. Define bead and wire size, support, medium, flow or contact, the temperature step, insertion, time criterion and instrument settings, then verify the intended installed response."],
+
       ['What affects exposed-junction response in a duct?', 'Bead and wire size, flow around the junction, heat conducted through the stem and radiation from nearby surfaces affect the reading and response. Compare under the intended test conditions.'],
       ['What clearances should I show on the drawing?', 'Show the bead position relative to the duct wall, supports and moving parts. Allow for the required electrical and mechanical separation of the exposed conductors.'],
     ],
@@ -8761,6 +8771,7 @@ export const products = [
       'Use the intended product dimensions and the measurement procedure to specify where the junction should sit. Show which parts contact the product and which are exposed during cleaning.',
       { table: [
         ['Selection detail', 'What to specify'],
+        [['Distinguish a penetration tip from a threaded sensing tip', '#food-probe-tip-thread-and-sensing-depth'], 'The cited 88311 and 88312 configurations differ at the tip. Confirm the measuring junction and product insertion separately from catalog stem length and the 1/4-20 tip thread.'],
         ['Product and sensing depth', 'Identify product thickness or fill level and the required point of measurement. Give the insertion distance from the product surface.'],
         ['Tip and response', 'Provide the taper, diameter, junction location and allowed insertion force if specified. Give the medium and time criterion used to check response.'],
         ['Materials and cleaning', 'Specify the requested materials and surface finish, cleaning chemicals, concentrations and temperatures, and exposure at the lead transition.'],
@@ -8770,6 +8781,10 @@ export const products = [
     ],
     use: 'Applications include OEM penetration instruments, test fixtures and food processing equipment with a specified product-temperature measurement point.',
     questions: [
+      ["Is the cited 1/4-20 food-probe tip a sealed process mounting fitting?", "The 88312 source identifies a machine-threaded sensing tip, while 88311 has a penetration tip. The tip callout alone gives no sealed mounting interface, thread class or tightening torque. Its 20 threads per inch give a derived pitch of 1.27 mm; obtain the selected drawing for the actual sensing and mounting requirements."],
+      ["Can catalog stem length be used as the required food insertion depth?", "Define the required measuring point inside the product and obtain the junction location relative to the tip. Catalog stem length describes a part field; it does not prescribe how far to insert it. Include product thickness, positioning repeatability and the response test in the measurement procedure."],
+      ["Does a 304 stainless steel probe establish hygienic or cleaning qualification?", "The material field alone does not establish the complete assembly’s surface finish, food-contact compliance or resistance to the specified cleaning chemicals and temperatures. Define contact materials and finish and mark wet exposure at the handle, joint, cable and plug, then obtain the required evidence."],
+
       ['How deep does a food thermocouple probe need to go?', 'Use the measurement procedure for the product. Specify where the junction should sit relative to the surface and provide the stem diameter and allowable insertion length.'],
       ['What affects response time in a food penetration probe?', 'Tip diameter, junction location and the way the product contacts the sheath affect response. Specify the test medium, starting conditions and the time criterion.'],
       ['What cleaning information should I include?', 'Provide the approved cleaning method, chemicals, temperatures, exposure time and location. Indicate whether the liquid reaches the handle, cable transition or connector.'],
@@ -11421,7 +11436,9 @@ export const guides = [
           ['Protected thermocouples for molten metal baths', thermo + 'high-temperature/molten-metal/'],
           ['Compression fitting thermocouples for adjustable insertion', thermo + 'threaded-probes/compression-fitting/'],
           ['Handheld thermocouple probes for spot measurements', thermo + 'handheld-probes/'],
-          ['Food penetration thermocouple probes for a defined measuring depth', thermo + 'needle-probes/food/'],
+          ['Separate food-probe tip thread, measuring depth and cleaning exposure', thermo + 'needle-probes/food/#food-probe-tip-thread-and-sensing-depth'],
+          ['Define connector ratings and the complete waterproof-probe wet boundary', thermo + 'waterproof/#waterproof-probe-m12-and-wet-boundary'],
+          ['Read an exposed-junction code separately from thermocouple calibration', thermo + 'exposed-junction/#exposed-junction-type-code-and-transition'],
           ['Ceramic-sheathed thermocouples for specified furnace conditions', thermo + 'high-temperature/ceramic-sheathed/'],
           ['High pressure thermocouple probes and the approved pressure boundary', thermo + 'threaded-probes/high-pressure/'],
           ['Convert roller-probe contact speed from workpiece diameter and RPM', thermo + 'surface-mount/roller/#roller-probe-surface-speed-and-rpm'],

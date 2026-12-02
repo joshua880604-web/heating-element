@@ -3560,7 +3560,98 @@ const rollerSurfaceSpeedReference = [
   },
 ];
 
+const foodTipThreadDepthReference = [
+  'Food Probe Reference: Penetration Tip, Threaded Tip and Measuring Depth',
+  [
+    'The Tee-Style section on page A-87 of the ',
+    ['Omega Specialty Thermocouple Probes datasheet', 'https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/88312_SPECIAL_TC_PROBE.pdf'],
+    ' distinguishes 88311(*) penetration tips from 88312(*) threaded tips for industrial and frozen-food inquiries. Both entries use grounded junctions and offer Type K or E calibration. These are manufacturer reference configurations, not HeatThermo stock or food-contact approvals.',
+  ],
+  {
+    anchor: 'food-probe-tip-thread-and-sensing-depth',
+    drawing: {
+      src: '/assets/heatthermo-food-probe-tip-thread-and-sensing-depth.webp', width: 2304, height: 1776,
+      alt: 'Food thermocouple tip reference comparing Omega 88311 penetration and 88312 threaded tips, with 1/4-20 pitch calculation and separate sensing-depth and cleaning-boundary checks',
+      caption: '88311(*) and 88312(*) are different sensing-tip configurations; * selects Type K or E. The 88312 source tip callout is 1/4-20, giving a derived pitch of 25.4 ÷ 20 = 1.27 mm. Tip profiles and thread marks are schematic; no cone dimensions, thread class or junction setback is supplied by this illustration.',
+    },
+    table: [
+      ['Omega Tee-style reference', 'Sensing-tip field', 'Source construction / input choice'],
+      ['88311(*)', 'Penetration tip', '304 stainless steel; grounded junction; Type K or E'],
+      ['88312(*)', 'Threaded tip, 1/4-20', '304 stainless steel; grounded junction; Type K or E'],
+    ],
+    tableNote: 'The 1/4-20 callout identifies the sensing-tip thread; it does not establish a pressure-sealed mounting fitting, thread class, seal face or tightening torque. Its 20 threads per inch give a derived pitch of 1.27 mm. Obtain the selected tip drawing, junction position and product-contact profile. Locate the measuring junction at the required point in the food: catalog stem length is not a prescribed insertion depth, and the tip end need not be the junction reference. State product thickness, permitted insertion force, actual response-test conditions and how placement is repeated. A 304 stainless steel field does not establish the complete assembly’s hygienic finish, food-contact compliance or resistance to the specified cleaning process. Mark the wet exposure at the stem, handle, transition, cable and plug and request the relevant material and cleaning evidence.',
+    links: [
+      ['Read the manufacturer’s Tee-handle family overview', 'https://www.dwyeromega.com/en-us/heavy-duty-t-handle-penetration-thermocouple-probe/p/88312-SPECIAL-TC-PROBE'],
+      ['Review the broader needle-probe geometry', '/thermocouples/needle-probes/'],
+      ['Define a response test with the actual medium and insertion', '/guides/grounded-vs-ungrounded-thermocouples/#compare-junction-response-time'],
+      ['Specify wet exposure for each probe section', '/thermocouples/waterproof/#waterproof-probe-m12-and-wet-boundary'],
+    ],
+  },
+];
+
+const waterproofM12BoundaryReference = [
+  'Waterproof Probe Reference: Connector Rating and Whole-Assembly Wet Exposure',
+  [
+    'Page A-153 of the ',
+    ['Omega M12M molded-connector datasheet', 'https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/M12molded.pdf'],
+    ' labels the molded M12 connector IP67 and gives a connector temperature range of −50 to 90°C. It separately lists probe diameters, lengths, thermocouple type and sheath material. Keep those fields separate when specifying the wetted parts of an assembly. These are manufacturer examples, not ingress or temperature ratings for HeatThermo probes.',
+  ],
+  {
+    anchor: 'waterproof-probe-m12-and-wet-boundary',
+    drawing: {
+      src: '/assets/heatthermo-waterproof-probe-m12-and-wet-boundary.webp', width: 2304, height: 1776,
+      alt: 'Waterproof thermocouple reference comparing M12M imperial and metric probe dimensions and separating the sheath, IP67 molded connector and mating-cable wet-exposure requirements',
+      caption: 'M12MJSS-18-U-6 lists a 1/8 in diameter and 6 in probe length; M12MJSS-M3-U-250 lists 3 mm and 250 mm. Both are Type J, 304 stainless steel, ungrounded examples. The functional map separates the source connector’s IP67 and −50 to 90°C fields from the exposure qualification of the sheath, joint and mating cable.',
+    },
+    table: [
+      ['Omega source order example', 'Nominal sheath diameter / probe length', 'Source type, material and junction'],
+      ['M12MJSS-18-U-6', '1/8 in / 6 in; exact conversions 3.175 mm / 152.4 mm', 'Type J; 304 stainless steel; ungrounded'],
+      ['M12MJSS-M3-U-250', '3 mm / 250 mm', 'Type J; 304 stainless steel; ungrounded'],
+    ],
+    tableNote: 'M12 identifies the connector format and does not specify a 12 mm sensing sheath. The imperial and metric entries are different geometries; the conversions add no tolerances and do not prove interchangeability. In this sheet, IP67 applies to the molded M12 connector, and −50 to 90°C is the connector temperature range. Neither field supplies the complete assembly’s continuous-immersion depth and duration, hot-washdown conditions, fluid compatibility or pressure qualification. Mark the highest liquid line and splash or cleaning zones. Obtain requirements and evidence for each exposed joint, the selected mating plug/cable, connection state and sealing arrangement. Include fluid, depth, duration, local temperatures, pressure, movement and cleaning chemicals. The datasheet fields alone do not qualify an uncapped connector or another assembly for the intended wet service.',
+    links: [
+      ['Read the manufacturer’s M12M overview', 'https://www.dwyeromega.com/en-us/thermocouple-probes-with-molded-m12-connector/p/M12molded'],
+      ['Check how the probe mounts and where its sensing point lies', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+      ['Match thermocouple input and wiring convention', '/guides/thermocouple-wire-color-code/'],
+      ['Compare food-probe tip and cleaning boundaries', '/thermocouples/needle-probes/food/#food-probe-tip-thread-and-sensing-depth'],
+    ],
+  },
+];
+
+const exposedJunctionCodeTransitionReference = [
+  'Exposed Junction Reference: Calibration Code, Junction Suffix and Transition Temperature',
+  [
+    'The Standard Dimensions table and junction drawings on page 1 of the ',
+    ['Omega JMTSS datasheet', 'https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/JMTSS.pdf'],
+    ' distinguish E exposed, G grounded and U ungrounded junctions independently of thermocouple calibration. The entries below use the Type K KMTSS-040(*)-6 row and its explicitly listed suffix options. They are reference configurations, not HeatThermo model or response-time ratings.',
+  ],
+  {
+    anchor: 'exposed-junction-type-code-and-transition',
+    drawing: {
+      src: '/assets/heatthermo-exposed-junction-type-code-and-transition.webp', width: 2304, height: 1776,
+      alt: 'Rigid exposed-junction thermocouple reference showing E, G and U junction schematics, Type K KMTSS model-code fields and a separate molded-transition temperature check',
+      caption: 'Functional junction schematics show an exposed bead, a junction connected to the sheath, and an isolated junction inside a closed tip. KMTSS-040E-6 uses Type K calibration and an E exposed-junction suffix. The two line colors distinguish conductor legs only; they are not a wiring-color convention. Bead, wire, sheath-wall and projection dimensions remain unspecified.',
+    },
+    table: [
+      ['Configuration from Omega’s Type K row', 'Junction suffix', 'Shared nominal sheath fields'],
+      ['KMTSS-040E-6', 'E = exposed', '304 stainless steel; 0.040 in OD; 6 in source probe length'],
+      ['KMTSS-040G-6', 'G = grounded', '304 stainless steel; 0.040 in OD; 6 in source probe length'],
+      ['KMTSS-040U-6', 'U = ungrounded', '304 stainless steel; 0.040 in OD; 6 in source probe length'],
+    ],
+    tableNote: 'For these rows, 0.040 in converts exactly to 1.016 mm and 6 in to 152.4 mm, without adding tolerances or defining installed insertion. The E suffix identifies an exposed junction; it does not change the instrument input from Type K to Type E. The source rates the molded transition to 260°C, which does not establish the allowed temperature at every part of the exposed bead, sheath, lead and complete installation. A molded transition does not enclose the exposed bead or supply an ingress or process-pressure rating. For a rigid mounted air or gas probe, obtain bead and wire dimensions, unsupported length, mounting reference and sensing location. Define composition, flow, contamination, vibration, abrasion, electrical contact and thermal-radiation conditions. Check the response under the intended step and flow/contact conditions; these source rows supply no universal response time or pressure-sealed mounting geometry.',
+    links: [
+      ['Read the manufacturer’s transition-probe overview', 'https://www.dwyeromega.com/en-us/thermocouple-probes-with-lead-wire-molded-mini-transition/p/JMTSS'],
+      ['Compare junction construction and response-test conditions', '/guides/grounded-vs-ungrounded-thermocouples/#compare-junction-response-time'],
+      ['Separate a fine-wire test assembly from a rigid probe mount', '/thermocouples/fine-wire/#fine-wire-thermocouple-conductor-clearance'],
+      ['Specify the actual sensing and mounting references', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['food-thermocouple-probes', foodTipThreadDepthReference],
+  ['waterproof-thermocouples', waterproofM12BoundaryReference],
+  ['exposed-junction-thermocouples', exposedJunctionCodeTransitionReference],
   ['micro-thermocouples', miniatureSheathEnvelopeReference],
   ['magnetic-thermocouples', magneticContactRetentionReference],
   ['roller-surface-thermocouples', rollerSurfaceSpeedReference],
