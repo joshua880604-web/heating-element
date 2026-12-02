@@ -2160,6 +2160,7 @@ export const products = [
       'Show the installed sensing point, mounting reference and lead exit. Document the temperatures at each location so the sheath, transition and wiring can be reviewed together.',
       { table: [
         ['Selection detail', 'What to send'],
+        [['Match the reference function rather than adding a fixed millivolt shift', '#type-n-type-k-millivolt-curve-mismatch'], 'The nominal Type N and Type K voltage differences change between 500°C and 1000°C. Confirm the Type N input and verify more than one point.'],
         ['Temperature and exposure', 'Normal and peak temperatures, time at peak, heating and cooling cycles, and any gases, deposits or vibration at the sensing point.'],
         [['Sheath and installation', thermo + 'mineral-insulated/'], 'Sheath material, outside diameter, bend or support location, and insertion measured from the installed reference face.'],
         [['Sensing junction', '/guides/grounded-vs-ungrounded-thermocouples/'], 'Required junction construction, response or electrical isolation, and where the measurement is needed.'],
@@ -2168,6 +2169,10 @@ export const products = [
     ],
     use: 'Typical inquiries include furnaces, heat-treatment equipment and other elevated-temperature applications using Type N instrumentation.',
     questions: [
+      ["Can a constant millivolt shift turn a Type N signal into the Type K reference function?", "No. At a 0°C reference junction, the nominal K-minus-N difference is 3.896 mV at 500°C and 5.020 mV at 1000°C. A constant millivolt correction cannot align both points. Select the correct Type N input and approved wiring and verify the intended span."],
+      ["Does a zero-output check identify whether the input uses the correct Type N curve?", "Not by itself. When the sensing and reference junctions are both at 0°C, the nominal output is 0.000 mV for both Type N and Type K. Verify additional points and confirm the type-specific conversion, polarity and reference-junction arrangement."],
+      ["Are the 3.896 mV and 5.020 mV differences temperature-error or controller-trim values?", "No. They are differences between nominal voltage tables at the stated junction temperatures. They are not °C correction values, production tolerances or a calculation of what a misconfigured instrument would display. Use the correct reference function and the specified verification procedure."],
+
       ['What is a Type N thermocouple used for?', 'Type N is a nickel-based thermocouple often considered for stability at elevated temperatures. Match the instrument to Type N and evaluate the sheath and junction for the atmosphere, duration and temperature cycle.'],
       ['How should I read the Type N temperature range?', 'The NIST ITS-90 reference function gives the Type N temperature-to-voltage relationship. Confirm the instrument supports Type N and the required measurement span. Specify the continuous and peak conditions so the sheath, junction, insulation and leads can be reviewed for the installation.'],
       ['Which extension wire should I specify for a Type N probe?', 'Specify the Type N cable designation, applicable wiring standard, lead length and temperature at the probe-to-cable junction. Confirm the connector polarity and the Type N instrument input.'],
@@ -5291,6 +5296,7 @@ export const products = [
       'Start with the surface being heated and its path through the machine. Compare quartz and ceramic infrared elements against the target, working distance and heating cycle.',
       { table: [
         ['Selection input', 'What to specify'],
+        [['Keep the rated voltage with the electrical power field', '#infrared-heater-rated-voltage-and-input-power'], 'The FTE example distinguishes a nominal 230 V / 1000 W rating from a lower-voltage constant-resistance calculation and from workpiece heat absorption.'],
         ['Target and exposure', 'Material, surface finish, heated area, starting and target temperatures, and line speed or dwell time.'],
         [['Quartz infrared heating elements', infrared + 'quartz/#quartz-emitter-body-and-lead-envelope'], 'For a quartz tube, give the active and overall lengths, support spacing, reflector shape and lead or terminal clearances.'],
         [['Ceramic infrared heating elements', infrared + 'ceramic/#ceramic-ir-emitter-array-span'], 'For a ceramic emitter, give the face profile, mounting details, element spacing and distance to the target.'],
@@ -5304,6 +5310,10 @@ export const products = [
     related: ['ptc-ceramic-heaters', 'finned-tubular-heaters', 'open-coil-heaters'],
     guides: ['choose-a-heating-element'],
     questions: [
+      ["Will a nominal 1000 W, 230 V infrared element necessarily draw 1000 W at 208 V?", "No. Using the source FTE configuration and an assumed constant effective resistance of 52.9 Ω, 208 V rms across the fully powered element gives about 818 W. This is an electrical calculation example; actual temperature-dependent resistance and controller behavior require verification."],
+      ["Is 52.9 Ω from the FTE voltage-and-power example a cold-resistance acceptance value?", "No. It is the nominal operating-point calculation 230² / 1000. Use the supplier’s specified cold-resistance tolerance and measurement temperature for acceptance. Identify the actual circuit and operating voltage across the element."],
+      ["Does the infrared element’s electrical input power specify the heat absorbed by the workpiece?", "No. Absorbed heat also depends on emitter and reflector geometry, distance, material absorption, area, exposure time and control. Verify the target temperature distribution and process result at the installed conditions."],
+
       ['What determines whether an infrared element fits a process?', 'Consider how the target material absorbs radiant heat, the working distance, required heated area and time under the element. Include the reflector or machine layout, target temperature and exposure cycle when comparing quartz and ceramic formats.'],
       ['How do I check whether the infrared heater covers the full workpiece?', 'Measure the surface temperature at several positions across the width, including the edges, under the specified line speed and loading. Give the target material, allowed temperature variation and working distance when reviewing the emitter layout.'],
     ],
@@ -7667,6 +7677,7 @@ export const products = [
       'Identify the surface and mark the exact sensing point. Include the temperatures expected at the pad, lead exit and connector.',
       { table: [
         ['Fit check', 'What to provide'],
+        [['Separate the adhesive, cement-on sensor and lead-wire temperature fields', '#self-adhesive-thermocouple-component-temperature-limits'], 'The SA1XL reference assigns different limits to different components and mounting conditions. Use the selected bonding arrangement and local temperature map.'],
         ['Surface and adhesive', 'Give the material, finish, curvature and expected exposure. Confirm allowable bond temperature and surface preparation for the selected adhesive.'],
         [['Mounting and thermal contact', thermo + 'surface-mount/'], 'Show the sensing point and pad envelope. For a location that needs mechanical retention, include available fasteners or clamp clearance.'],
         [['Lead and instrument', '/guides/thermocouple-wire-color-code/'], 'Give the lead length, insulation, polarity and connector. Mark where the cable will be restrained.'],
@@ -7675,6 +7686,9 @@ export const products = [
     ],
     use: 'Typical inquiries include temperature mapping on fixtures, housings and equipment surfaces compatible with the specified adhesive.',
     questions: [
+      ["Does the SA1XL lead-wire rating qualify the whole adhesive patch to 482°C?", "No. The cited sheet lists the specified fiberglass lead wire at 482°C, while the self-adhesive backing is rated to 260°C. Keep each component rating with its local conditions and verify the selected complete assembly."],
+      ["Can any cement automatically extend an adhesive thermocouple installation to 315°C?", "No. The cited SA1XL sensor field applies when used as a cement-on installation under the specified arrangement. Confirm the compatible cement, substrate preparation, local temperatures, thermal cycle, lead support and connector limits for the actual assembly."],
+
       ['What limits the temperature of a self-adhesive thermocouple?', 'Check the allowed continuous and peak temperatures of the adhesive, pad, junction and lead insulation. Use the assembly rating for the actual surface and thermal cycle.'],
       ['Can I use an adhesive thermocouple on a curved surface?', 'Provide the installed radius, surface material and available bond area. Compare the pad’s conformability and adhesion with the temperature and lead strain at that point.'],
     ],
@@ -11452,7 +11466,9 @@ export const guides = [
         links: [['Check thermocouple conductor colors and cable grades', '/guides/thermocouple-wire-color-code/#thermocouple-wire-colors']],
       }],
       ['Compare Type K and Type J', 'Type K uses nickel-based conductors and is widely used for general industrial measurement. Type J uses an iron positive conductor that may need protection in oxidizing or moisture-prone service. For a replacement, confirm which type the instrument is configured to read, then compare the full probe assembly limits.'],
-      ['Compare Type N and Type K', 'Both use nickel-based alloys. Type N is often considered when stability during extended exposure to elevated temperatures is important. Compare behavior for the actual thermal cycle and atmosphere, and configure the instrument and wiring for the selected type.'],
+      ['Compare Type N and Type K', 'Both use nickel-based alloys. Type N is often considered when stability during extended exposure to elevated temperatures is important. Compare behavior for the actual thermal cycle and atmosphere, and configure the instrument and wiring for the selected type.', {
+        links: [['Compare the nominal Type N and Type K millivolt curves at multiple points', thermo + 'type-n/#type-n-type-k-millivolt-curve-mismatch']],
+      }],
       ['Compare Type R and Type S', 'Both use a platinum negative leg. The positive leg contains 13% rhodium in Type R and 10% in Type S. Each has its own voltage-to-temperature reference function. Confirm the required instrument input and the specified furnace protection tube, mount and wiring.', {
         links: [['Compare furnace-element wire diameters and internal insulation', thermo + 'high-temperature/#furnace-thermocouple-wire-and-insulation'], ['Compare Type S and Type R nominal outputs at the same junction temperatures', thermo + 'type-s/#type-s-type-r-input-and-output-reference']],
       }],
@@ -11526,7 +11542,7 @@ export const guides = [
           ['Gas turbine exhaust thermocouples for stationary equipment', thermo + 'high-temperature/gas-turbine-exhaust/'],
           ['Bearing metal thermocouples for monitored bearing pockets', thermo + 'bearing-metal/'],
           ['Retractable melt bolt thermocouples for an adjustable sensing point', thermo + 'melt-bolt/retractable/'],
-          ['Self-adhesive thermocouples for compatible surfaces', thermo + 'surface-mount/self-adhesive/'],
+          ['Separate self-adhesive sensor bonding and lead-wire temperature limits', thermo + 'surface-mount/self-adhesive/#self-adhesive-thermocouple-component-temperature-limits'],
           ['Pipe clamp thermocouples for wall temperature', thermo + 'surface-mount/pipe-clamp/'],
           ['Tube skin thermocouples with contact shoes', thermo + 'surface-mount/tube-skin/'],
           ['Protected thermocouples for molten metal baths', thermo + 'high-temperature/molten-metal/'],
@@ -12175,7 +12191,8 @@ export const guides = [
           ['230 V', '2,000 W', '26.45 Ω'],
           ['240 V', '1,000 W', '57.6 Ω'],
         ],
-        links: [['Calculate line current for a single-phase or three-phase heater', heaterAmpsCalculatorPath]],
+        links: [
+          ['Review an infrared element’s rated voltage, nominal resistance and lower-voltage input example', '/heating-elements/infrared-heaters/#infrared-heater-rated-voltage-and-input-power'], ['Calculate line current for a single-phase or three-phase heater', heaterAmpsCalculatorPath]],
       }],
       ['Example resistance for a parallel heater bank', 'Each of three identical 240 V, 1,200 W elements has a calculated resistance of 48 Ω at rated conditions. If all three elements are wired in parallel across the same two terminals, the nominal bank resistance is 16 Ω. If one branch is open, the two remaining 48 Ω branches give a nominal equivalent of 24 Ω.', {
         anchor: 'parallel-heater-bank-resistance',

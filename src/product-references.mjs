@@ -4177,7 +4177,98 @@ const rtdSpanExcitationReference = [
   },
 ];
 
+const typeNCurveMismatchReference = [
+  'Type N Replacement: Match the Input Curve Instead of Adding a Fixed Millivolt Shift',
+  [
+    ['NIST Monograph 175', 'https://doi.org/10.6028/NIST.MONO.175'],
+    ' gives separate Type N and Type K reference functions. Their nominal outputs differ by different amounts at different temperatures, even when the reference junction is held at 0°C. Use the correct Type N conversion, approved wiring and reference-junction method when changing the probe type.',
+  ],
+  {
+    anchor: 'type-n-type-k-millivolt-curve-mismatch',
+    drawing: {
+      src: '/assets/heatthermo-type-n-type-k-millivolt-curve-mismatch.webp', width: 2304, height: 1776,
+      alt: 'Type N versus Type K nominal millivolt outputs at 0, 500 and 1000 C with a 0 C reference, showing why the changing voltage difference cannot be corrected by one constant millivolt shift',
+      caption: 'At a 0°C reference junction, Type N gives 16.748 mV at 500°C and 36.256 mV at 1000°C; Type K gives 20.644 mV and 41.276 mV respectively. The K-minus-N differences are 3.896 mV and 5.020 mV. These are nominal millivolt differences, not temperature-error values, suggested controller trim settings or production-probe acceptance limits.',
+    },
+    table: [
+      ['Sensing junction, 0°C reference', 'Nominal Type N / Type K output', 'K minus N'],
+      ['0°C', '0.000 / 0.000 mV', '0.000 mV'],
+      ['500°C', '16.748 / 20.644 mV', '3.896 mV'],
+      ['1000°C', '36.256 / 41.276 mV', '5.020 mV'],
+    ],
+    tableNote: 'A constant millivolt correction cannot align both the 500°C and 1000°C nominal points because the required differences are unequal. Likewise, observing zero nominal output when both sensing and reference junctions are at 0°C does not identify the correct type-specific conversion. Confirm the receiving instrument’s Type N input, polarity and reference-junction treatment, along with the approved cable and connectors. Then verify more than one point over the intended span. The table alone does not calculate the temperature a misconfigured instrument would display, qualify a complete replacement assembly, or demonstrate a service-life or accuracy advantage. Review the sheath, junction, atmosphere, exposure duration, supports and transition temperatures separately.',
+    links: [
+      ['Read the original Type N and Type K NIST tables', 'https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nistmonograph175.pdf'],
+      ['Retain the existing Type N nominal output points', '#reference-output'],
+      ['Review Type N and Type K selection together', '/guides/thermocouple-types/#compare-type-n-and-type-k'],
+      ['Specify the Type N sensing or extension-wire role', '/temperature-sensors/accessories/extension-wire/type-n/'],
+    ],
+  },
+];
+
+const adhesiveComponentLimitsReference = [
+  'Self-Adhesive Thermocouple Limits: Keep the Bond, Sensor and Lead Ratings Separate',
+  [
+    'Page A-27 of the ',
+    ['Omega SA1XL Surface Thermocouple datasheet', 'https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/SA1XL.pdf'],
+    ' assigns different temperature fields to the self-adhesive backing, cement-on sensor configuration and specified fiberglass lead wire. These manufacturer examples show why the highest component number must not be used as a complete self-adhesive assembly rating. They do not establish HeatThermo sensor ratings or the suitability of an unreviewed bond.',
+  ],
+  {
+    anchor: 'self-adhesive-thermocouple-component-temperature-limits',
+    drawing: {
+      src: '/assets/heatthermo-self-adhesive-thermocouple-component-temperature-limits.webp', width: 2304, height: 1776,
+      alt: 'SA1XL surface thermocouple reference separating 260 C self-adhesive backing, 315 C cement-on sensor conditions and 482 C specified fiberglass leads, with a separate mounting and local-temperature review',
+      caption: 'The cited SA1XL sheet lists self-adhesive silicone-based backing rated to 260°C, the sensor rated to 315°C when used as a cement-on installation, and its specified 30 AWG fiberglass lead wire rated to 482°C. These fields apply to different components or configurations. They do not rate the adhesive patch assembly, connector or every bonding material to 482°C.',
+    },
+    table: [
+      ['SA1XL source field', 'Published temperature field', 'Condition to retain'],
+      ['Silicone-based self-adhesive backing', '260°C', 'Selected self-adhesive mounting configuration'],
+      ['Sensor used as a cement-on installation', '315°C', 'Specified compatible cement and installation arrangement'],
+      ['Specified 30 AWG fiberglass lead wire', '482°C', 'Lead-wire component field; check other local components separately'],
+    ],
+    tableNote: 'A lead-insulation rating does not raise the adhesive or finished assembly limit. The cement-on field also does not qualify arbitrary cement, substrate preparation or connectors. Identify the exact bonding material and approved procedure, local temperature at the patch and lead exit, and each connector or terminal limit. Include surface material, roughness and curvature, contamination, duration, thermal cycling and lead support. Verify contact retention, required response and calibration under the intended installation conditions. The source’s component fields alone do not establish continuous service life, a universal response time or complete-circuit performance.',
+    links: [
+      ['Read the manufacturer’s SA1XL overview', 'https://www.dwyeromega.com/en-us/self-adhesive-polyimide-fast-response-surface-thermocouples-highest-temp/p/SA1XL'],
+      ['Locate the mounting and actual sensing point together', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+      ['Review alternative surface-contact retention methods', '/thermocouples/surface-mount/'],
+    ],
+  },
+];
+
+const infraredVoltagePowerReference = [
+  'Infrared Heater Input Power: Keep the Rated Voltage with the Wattage',
+  [
+    'The ',
+    ['Ceramicx FTE datasheet 26W30, page 1', 'https://www.ceramicx.com/download/18.3ba5bcad19ed4683e731b89/1784718340829/data_sheet_fte_26w30.pdf'],
+    ' lists 230 V as standard and includes a 1000 W option. The calculation below uses that nominal configuration to illustrate a lower voltage across a fully powered resistive element. It is an independent constant-resistance example, not a measured I–V characteristic, a voltage-compatibility approval or HeatThermo heater performance.',
+  ],
+  {
+    anchor: 'infrared-heater-rated-voltage-and-input-power',
+    drawing: {
+      src: '/assets/heatthermo-infrared-heater-rated-voltage-and-input-power.webp', width: 2304, height: 1776,
+      alt: 'Infrared heater voltage example using a Ceramicx FTE 1000 W option at 230 V, calculating 52.9 ohms nominal operating-point resistance and about 818 W at 208 V under a constant-resistance assumption',
+      caption: 'From 230 V and 1000 W, nominal operating-point resistance is R_nom = 230² / 1000 = 52.9 Ω. If the same effective resistance is assumed at 208 V rms across the fully powered element, input is 208² / 52.9 ≈ 817.84 W, or about 818 W. Actual temperature-dependent resistance and control behavior must be evaluated separately. The calculated 52.9 Ω is not a cold-resistance acceptance specification.',
+    },
+    table: [
+      ['Source field or calculation', 'Value', 'Scope'],
+      ['FTE standard voltage / selected power option', '230 V / 1000 W', 'Published manufacturer configuration fields'],
+      ['Nominal operating-point resistance', '230² / 1000 = 52.9 Ω', 'Derived from rated voltage and power'],
+      ['Illustrative 208 V input at the same resistance', '208² / 52.9 ≈ 818 W', 'Constant effective resistance; full-power resistive example'],
+    ],
+    tableNote: 'Use the voltage across the actual element circuit, not an unrelated line-to-line or upstream supply label. Review transformers, series/parallel connections and the power controller. The element’s effective resistance can change with temperature, so this example does not establish its actual lower-voltage current or power. Obtain the supplier’s cold-resistance tolerance and measurement temperature for acceptance, and measure the operating voltage, current and real power with suitable methods for the control waveform. Electrical input power also does not specify the heat absorbed by the workpiece. Review emitter and reflector geometry, working distance, material absorption, area, line speed or dwell time, and temperature distribution at the installed conditions.',
+    links: [
+      ['Read the manufacturer’s FTE overview', 'https://www.ceramicx.com/infrared-products/infrared-element/ceramic-element/ceramic-trough-element/full-trough-element-fte'],
+      ['Calculate resistance for the specific rated heater circuit', '/guides/heating-element-resistance/#calculate-resistance-for-the-circuit-across-the-terminals'],
+      ['Keep nominal and cold acceptance resistance separate', '/guides/heating-element-resistance/#cold-and-insulation-resistance'],
+      ['Review emitter placement and the actual workpiece layout', '/guides/choose-a-heating-element/#review-surface-and-radiant-heating-layouts'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['type-n', typeNCurveMismatchReference],
+  ['self-adhesive-thermocouples', adhesiveComponentLimitsReference],
+  ['infrared-heaters', infraredVoltagePowerReference],
   ['dry-block-calibrators', dryBlockLengthClearanceReference],
   ['temperature-calibration-baths', bathOpeningHolderPassageReference],
   ['rtd-calibrators', rtdSpanExcitationReference],
