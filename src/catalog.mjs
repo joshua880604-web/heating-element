@@ -2906,13 +2906,14 @@ export const products = [
     text: 'Type C thermocouple configurations reviewed for specified vacuum or compatible controlled-atmosphere furnaces.',
     intro: 'Type C designates a tungsten–rhenium thermocouple with a tungsten–5% rhenium positive leg and a tungsten–26% rhenium negative leg. For a project inquiry, send the temperature profile, the atmosphere at the hot junction and the drawing for the furnace installation. The construction and availability are reviewed for those conditions.',
     options: ['Element, insulator and protection construction reviewed by application', 'Junction position and support layout by furnace drawing', 'Type C termination and compatible measuring circuit specified for the installation'],
-    specs: ['Type C alloy designation and instrument input, continuous and peak temperatures, dwell time and cycle', 'Vacuum level or process gas composition through heat-up, operation and cool-down', 'Hot junction position, insulator or protection requirements, insertion and supported length', 'Mount and lead arrangement, transition temperature, and instrument or feedthrough specifications'],
+    specs: ['Type C alloy designation and instrument curve, wire error-band interval, continuous and peak temperatures, dwell time and cycle', 'Vacuum level or process gas composition through heat-up, operation and cool-down', 'Hot junction position, insulator or protection requirements, insertion and supported length', 'Mount and lead arrangement, transition temperature, and instrument or feedthrough specifications'],
     selection: [
       'Specify the Type C Furnace Atmosphere and Assembly',
       'Verify two temperature ranges when specifying Type C. The instrument range comes from the voltage-to-temperature curve configured in the readout. The working range of the probe assembly depends on its materials, construction and furnace conditions.',
       { anchor: 'type-c-furnace-assembly', table: [
         ['Application input', 'What to send'],
         ['Atmosphere at the junction', 'Vacuum level or gas composition, oxygen exposure during the cycle and any process deposits or material contact.'],
+        [['Compare a published Type C wire error band', '#type-c-wire-diameter-and-error-band'], 'The cited T5R limits-of-error intervals depend on wire diameter. Keep instrument span, short-term exposure and continuous assembly duty separate.'],
         ['Temperature profile', 'Give the continuous and peak temperatures, time at peak and heating and cooling cycle. Include expected temperatures at the insulators, supports and lead transition.'],
         [['Protection and support', thermo + 'high-temperature/'], 'Junction location, tube or insulator requirements, support points, orientation and connection dimensions.'],
         [['Instrument curve and measurement span', '/guides/thermocouple-types/#thermocouple-types-chart'], 'Give the instrument model, its Type C input curve and the measurement span needed. Confirm that the input supports the tungsten–5% rhenium and tungsten–26% rhenium pair.'],
@@ -2921,6 +2922,10 @@ export const products = [
     ],
     use: 'Typical inquiries include vacuum furnaces and compatible controlled-atmosphere equipment specified for Type C measurement.',
     questions: [
+      ["Do all cited T5R wire diameters have the same published error-band interval?", "The source table gives different intervals. The ±1% interval is 426–1750 °C for the 0.003 in wire, 426–1975 °C for 0.005 in and 426–2325 °C for the cited 0.010 in reference. These are manufacturer limits-of-error entries, not continuous operating ratings for a complete probe."],
+      ["Does an instrument span of 2760 °C qualify the complete Type C assembly for that duty?", "An instrument span only describes its configured conversion range. The source qualifies 2760 °C as short-term exposure and separately specifies wire error bands and atmosphere restrictions. Review the actual element, insulator, protection, support and transitions for the continuous and peak cycle."],
+      ["Can Type D and Type C share an input curve because both use tungsten–rhenium?", "They use different alloy pairs and emf characteristics. Type C uses W–5% Re versus W–26% Re, while the cited Type D pair uses W–3% Re versus W–25% Re. Match the actual sensor designation and polarity to a supported instrument curve."],
+
       ['What is a Type C thermocouple?', 'It is a thermocouple pairing tungsten–5% rhenium and tungsten–26% rhenium. Specify the Type C reference characteristic and compatible terminals and wiring for the instrument.'],
       ['Why does the atmosphere matter for a Type C element?', 'Tungsten–rhenium alloys are susceptible to oxidation at elevated temperatures. Share the gas composition or vacuum level, including any exposure during heat-up or cool-down, to review the construction for the furnace.'],
       ['What temperature limits should I specify in a Type C inquiry?', 'Give the required continuous and peak temperatures, duration and number of cycles, instrument measurement interval and temperature at the lead transition. The insulator, atmosphere, protection and termination each affect the assembly limits.'],
@@ -2997,13 +3002,14 @@ export const products = [
     text: 'Custom protected temperature probes for ceramic and industrial kilns, sized to the kiln wall and controller input.',
     intro: 'A kiln thermocouple measures temperature at a specified point in the firing chamber. To review a replacement or a new assembly, send the controller input, firing conditions and a wall section showing where the protected probe sits.',
     options: ['Type K, S or R input reviewed for the application', 'Sheath or ceramic protection tube by atmosphere and firing cycle', 'Probe length, mounting collar and termination by drawing'],
-    specs: ['Controller model and thermocouple type, junction design and required tolerance', 'Wall or port thickness, mounting reference, hot-face projection and clearance to the load', 'Normal and peak firing temperatures, dwell, heating and cooling cycles, and kiln atmosphere', 'Protection tube dimensions and support, terminal or lead layout, and quantity'],
+    specs: ['Controller model and thermocouple type, junction design and required tolerance', 'Wall or port thickness, stand-off, seat-to-junction and seat-to-hot-face references, projection and load clearance', 'Normal and peak firing temperatures, dwell, heating and cooling cycles, and kiln atmosphere', 'Protection tube dimensions and support, terminal or lead layout, and quantity'],
     selection: [
       'Match the Kiln Wall, Firing Cycle and Controller',
       'On the wall section, mark the seating face, inner hot face and intended sensing point. Indicate the probe orientation and space to withdraw the assembly for service.',
       { table: [
         ['Drawing detail', 'What to provide'],
         [['Controller input', '/guides/thermocouple-types/'], 'Confirm the thermocouple type in the controller settings and the extension wire and terminal polarity used in the kiln.'],
+        [['Separate an OEM component length from installed projection', '#kiln-thermocouple-length-reference-and-projection'], 'The cited T-G-E800/00 ceramic-tube dimensions identify a component. Use a common installed seat reference to locate the actual junction and hot face.'],
         ['Installed dimensions', 'Give port diameter, wall or refractory thickness, mounting details and the distance from the hot face to the sensing point. Mark clearance to shelves, heating elements and the load.'],
         [['Protection and support', accessories + 'ceramic-protection-tubes/'], 'Specify the tube material if already required, outside diameter, orientation and supported length. Describe atmosphere, deposits and heating and cooling conditions.'],
         ['Firing cycle and termination', 'Give the normal and peak cycle, time at temperature and conditions at the outer terminal or lead transition. Mark exit and service clearance.'],
@@ -3012,6 +3018,10 @@ export const products = [
     ],
     use: 'Typical inquiries include replacement temperature probes for pottery, ceramic and industrial kilns as well as assemblies for new kiln designs.',
     questions: [
+      ["Is the cited 4 in ceramic-tube length the installed junction projection into the kiln?", "The L&L T-G-E800/00 entry labels a ceramic component 4 in long by 1/2 in diameter. It does not give a universal seat-to-junction length or projection. Measure the junction from the installed seat and locate the refractory hot face from that same reference."],
+      ["Can I select a kiln probe from wall thickness alone?", "Include the mounting stand-off, seating reference, ceramic component and any separate protection tube. Junction projection equals seat-to-junction length minus seat-to-hot-face distance. Check clearance to shelves, elements and the load and allow space to withdraw the complete assembly."],
+      ["Why inspect loose deposits inside the original protection tube during replacement?", "The cited OEM entry notes that metallic oxides from an aged thermocouple can remain in the protection tube, contact the new thermocouple and disturb readings. Use the kiln manufacturer’s service and inspection procedure, and confirm the replacement support and separation before reuse."],
+
       ['Can a Type S probe replace a Type K kiln thermocouple?', 'Confirm that the controller supports the intended type and check the extension wire, polarity, probe mounting and protection tube. Give the firing cycle so the complete assembly can be reviewed.'],
       ['Which length should I measure for a replacement kiln thermocouple?', 'Measure the distance from the seating reference to the probe tip and record the portion projecting past the hot face of the lining. Include tube diameter and details of the port and terminal.'],
     ],
@@ -8205,12 +8215,13 @@ export const products = [
     text: 'Short beads and longer multi-bore ceramic insulators that separate and support thermocouple conductors.',
     intro: 'Ceramic thermocouple insulators keep thermocouple conductors separated within an assembly. Specify the wire size, bore dimensions and available space inside the probe. Review the ceramic grade for temperature, electrical requirements, process atmosphere and thermal cycling.',
     options: ['Short beads or continuous multi-bore lengths by assembly drawing', 'Bore count, hole spacing and outside dimensions by conductor layout', 'Ceramic grade and finish reviewed for the service conditions'],
-    specs: ['Wire diameter, material and number of conductors to be separated', 'Minimum bore diameter, hole spacing, outside diameter and length', 'Fit in the outer tube, support arrangement and allowance for expansion', 'Operating temperature, atmosphere, cycle, electrical requirements and quantity'],
+    specs: ['Wire diameter, material and number of conductors to be separated', 'Minimum usable bore, hole pitch and web thickness, outside diameter, length and dimensional tolerances', 'Fit in the outer tube, support arrangement and allowance for expansion', 'Operating temperature, atmosphere, cycle, electrical requirements and quantity'],
     selection: [
       'Match the Wire Bores and Fit Inside the Probe',
       'Provide the conductor layout and a section through the insulator and the outer assembly. Give dimensions and tolerances for both the bores and the outside envelope.',
       { table: [
         ['Selection input', 'What to provide'],
+        [['Compare published double-hole alumina length options', '#ceramic-insulator-bore-length-and-pitch'], 'The cited COR-124-101 and COR-124-103 share nominal outside and bore diameters but differ in length. Obtain the missing pitch and tolerances for the actual wire and outer assembly.'],
         ['Wire separation and bore fit', 'Specify the wire diameters, hole count, bore diameters and spacing. Include any required insulation and clearance.'],
         [['Insulator and outer assembly', accessories + 'ceramic-protection-tubes/'], 'Give the outer tube bore and support layout. Confirm how the beads or insulator lengths sit inside it.'],
         ['Temperature and atmosphere', 'Give sustained and peak temperatures, exposure, electrical requirements and the heating and cooling cycles.'],
@@ -8219,6 +8230,10 @@ export const products = [
     ],
     use: 'Typical inquiries include replacement insulators or wire supports for built-to-drawing furnace and high-temperature probe assemblies.',
     questions: [
+      ["Does a 0.031 in bore specify a 0.031 in thermocouple conductor?", "The field is the ceramic passage diameter. The cited COR-124-101 and COR-124-103 rows separately list Max. B&S gauge size 22. Confirm the actual conductor, minimum usable bore, tolerances and movement required in the assembled probe."],
+      ["Can hole-center spacing be calculated from only the outside and bore diameters?", "Those two diameters do not uniquely define the hole locations or minimum web thickness. Obtain the selected part’s cross-section and tolerances. The reference illustration shows two bores but leaves their pitch unspecified."],
+      ["Is one 3 in insulator equivalent to three 1 in pieces with the same bore?", "The nominal total length may match, but the joints, hole alignment, support and wire movement are different. COR-124-101 and COR-124-103 are source length options, not a guarantee that either arrangement is interchangeable in an assembled probe."],
+
       ['What does a twin-bore ceramic insulator do?', 'It supports two conductors in separate passages. Match the bore, spacing and material to the conductors and the complete probe design.'],
       ['What should I specify when ordering short ceramic beads?', 'Give bore count and minimum diameter, spacing, bead outside dimensions and length. Add the ceramic specification and service temperature and environment.'],
     ],
@@ -11354,7 +11369,7 @@ export const guides = [
           ['Specify an Inconel-sheathed probe by alloy and atmosphere', thermo + 'mineral-insulated/inconel/#inconel-probe-sheath-selection'],
           ['Bayonet adapter fit for spring-loaded probes', accessories + 'bayonet-adapters/'],
           ['Separate adjustable bayonet insertion from catalog length', thermo + 'spring-loaded/#bayonet-probe-adjustment-and-catalog-length'],
-          ['Kiln thermocouples and wall mounting', thermo + 'high-temperature/kiln/'],
+          ['Separate kiln component length from junction projection', thermo + 'high-temperature/kiln/#kiln-thermocouple-length-reference-and-projection'],
           ['Muffle furnace thermocouples and chamber projection', thermo + 'high-temperature/muffle-furnaces/'],
           ['Bolt-on thermocouples for fixed contact points', thermo + 'surface-mount/bolt-on/'],
           ['Washer thermocouples for under-fastener contact', thermo + 'surface-mount/bolt-on/washer/'],
@@ -11365,6 +11380,7 @@ export const guides = [
           ['Flexible sheathed thermocouples for fixed bend paths', thermo + 'mineral-insulated/flexible/'],
           ['Specify mechanical lead protection for an armored probe', thermo + 'armored/#armored-thermocouple-lead-route'],
           ['Order Type C sensing wire by alloy and diameter', accessories + 'extension-wire/type-c/#type-c-wire-alloy-and-hot-zone'],
+          ['Separate Type C wire error bands from complete assembly limits', thermo + 'type-c/#type-c-wire-diameter-and-error-band'],
           ['Specify mineral insulated thermocouple cable for probe fabrication', accessories + 'extension-wire/mineral-insulated/#mi-thermocouple-cable-stock-selection'],
           ['Melt bolt thermocouples for extruder ports', thermo + 'melt-bolt/'],
           ['Gas turbine exhaust thermocouples for stationary equipment', thermo + 'high-temperature/gas-turbine-exhaust/'],
@@ -11381,7 +11397,7 @@ export const guides = [
           ['High pressure thermocouple probes and the approved pressure boundary', thermo + 'threaded-probes/high-pressure/'],
           ['Roller surface probes for moving workpieces', thermo + 'surface-mount/roller/'],
           ['Silicon carbide protection tubes for specified furnace conditions', accessories + 'ceramic-protection-tubes/silicon-carbide/'],
-          ['Ceramic thermocouple insulators for conductor separation', accessories + 'ceramic-insulators/'],
+          ['Check insulator bore, length and unspecified hole pitch', accessories + 'ceramic-insulators/#ceramic-insulator-bore-length-and-pitch'],
           ['Quartz protection tubes for compatible furnace and lab conditions', accessories + 'quartz-protection-tubes/'],
         ],
       }],

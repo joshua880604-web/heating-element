@@ -3293,7 +3293,99 @@ const bandThermocoupleSensingReference = [
   },
 ];
 
+const typeCWireErrorBandReference = [
+  'Type C Selection: Wire Diameter, Error Band and Furnace Atmosphere',
+  [
+    'The ',
+    ['Omega T5R/T3R specification sheet, page A-20', 'https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/T5R_T3R.pdf'],
+    ' identifies the T5R Type C alloy pair and gives diameter-dependent limits-of-error intervals. Use those intervals as the manufacturer labels them; they are different from an instrument span or a continuous operating rating for a complete protected probe.',
+  ],
+  {
+    anchor: 'type-c-wire-diameter-and-error-band',
+    drawing: {
+      src: '/assets/heatthermo-type-c-wire-diameter-and-error-band.webp', width: 2304, height: 1776,
+      alt: 'Type C thermocouple reference identifying the tungsten 5 percent and 26 percent rhenium alloy pair and the diameter-dependent Omega T5R limits-of-error intervals',
+      caption: 'The three cited T5R Type C references use 0.003, 0.005 and 0.010 in nominal wire fields. Their published ±1% intervals end at 1750, 1975 and 2325 °C, respectively. These are limits-of-error table entries, not three continuous assembly temperature ratings.',
+    },
+    table: [
+      ['Omega Type C reference', 'Nominal wire diameter: source inch field', 'Published ±1% interval'],
+      ['T5R-003-12', '0.003 in', '426–1750 °C'],
+      ['T5R-005-12', '0.005 in', '426–1975 °C'],
+      ['T5R-010-12', '0.010 in', '426–2325 °C'],
+    ],
+    tableNote: 'The same source lists ±4.5 °C from 0 to 425 °C and qualifies 2760 °C as short-term exposure. It excludes air and oxygen-containing atmospheres for these unsheathed tungsten–rhenium elements, describing rapid deterioration under oxidizing conditions. Specify the atmosphere at the element throughout the cycle, not just the room around the furnace. Confirm the Type C W–5% Re / W–26% Re input curve, protection, insulator grade, support, transitions and continuous/peak duty for the actual assembly. The source Type D W–3% Re / W–25% Re pair has a different emf characteristic. Source wire sizes and nominal lengths use rounded metric equivalents; obtain the selected drawing and tolerances rather than treating the conversions as inspection limits. No HeatThermo assembly accuracy or operating limit is inferred here.',
+    links: [
+      ['Read the manufacturer’s T5R/T3R product description', 'https://www.dwyeromega.com/en-us/unsheathed-fine-gage-tungsten-rhenium-microtemp-thermocouples/p/T5R-T3R'],
+      ['Specify the complete Type C furnace assembly', '#type-c-furnace-assembly'],
+      ['Check ceramic insulator geometry separately', '/temperature-sensors/accessories/ceramic-insulators/#ceramic-insulator-bore-length-and-pitch'],
+      ['Identify the thermocouple type and installation', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+    ],
+  },
+];
+
+const kilnLengthProjectionReference = [
+  'Kiln Thermocouple: Component Length Is Not Chamber Projection',
+  [
+    'The ',
+    ['L&L T-G-E800/00 Type K replacement entry', 'https://hotkilns.com/kiln-parts/type-k-8-ga-thermocouple-standard-25-3-brick'],
+    ' describes an exposed 8-gauge Type K assembly with a ceramic terminal block and a listed ceramic tube 4 in long by 1/2 in diameter. Its stated context is selected L&L kilns with 2.5 or 3 in brick. Preserve the component name and measurement reference when using those dimensions.',
+  ],
+  {
+    anchor: 'kiln-thermocouple-length-reference-and-projection',
+    drawing: {
+      src: '/assets/heatthermo-kiln-thermocouple-length-reference-and-projection.webp', width: 2304, height: 1776,
+      alt: 'Kiln thermocouple installation schematic measuring the junction from a common mounting seat and refractory hot face, separate from the OEM listed 4 in ceramic tube length',
+      caption: 'For a defined junction position, chamber projection P equals seat-to-junction length L minus seat-to-hot-face distance D. D includes any external stand-off as well as the wall. The separate 4 in (101.6 mm) by 1/2 in (12.7 mm) source ceramic-tube entry does not supply L or P for an installed assembly.',
+    },
+    table: [
+      ['Field in the L&L T-G-E800/00 entry', 'Published detail', 'What still needs the assembly drawing'],
+      ['Sensor construction', 'Exposed Type K, 8 gauge, ceramic terminal block', 'Installed junction position, support and compatible controller connection'],
+      ['Listed ceramic tube', '4 in = 101.6 mm long; 1/2 in = 12.7 mm diameter', 'Overall assembly length, mounting datum and separate protection-tube fit'],
+      ['OEM installation context', 'Selected listed L&L kilns with 2.5 or 3 in brick', 'Actual wall, stand-off, port and load/element clearance'],
+    ],
+    tableNote: 'The OEM entry normally uses a separate protection tube, with a stated model exception; the listed ceramic component dimensions do not define every outer protection tube. Its maintenance note calls for checking and removing loose metallic oxides from the existing protection tube because deposits can contact the replacement thermocouple and disturb readings. Follow the selected kiln’s service instructions. Confirm the supported thermocouple type, lead grade, polarity, zone assignment and junction placement before accepting a replacement. The example is an attributed OEM reference, not a universal kiln size or a HeatThermo interchangeability claim.',
+    links: [
+      ['Specify furnace wall and support details', '/thermocouples/high-temperature/#furnace-thermocouple-installation'],
+      ['Check a separate ceramic protection tube', '/temperature-sensors/accessories/ceramic-protection-tubes/#wika-tc80-ceramic-tube-reference'],
+      ['Match the controller input and sensor type', '/guides/thermocouple-types/#thermocouple-types-chart'],
+      ['Show the kiln mounting and sensing point', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+    ],
+  },
+];
+
+const ceramicInsulatorBoreLengthReference = [
+  'Ceramic Thermocouple Insulator: Separate Bore, Outside Diameter and Length',
+  [
+    'Page 14-96 of the ',
+    ['Tempco Thermocouple Insulator catalog', 'https://www.tempco.com/Tempco/Resources/14-Temp-Sensors-Resources/TC_InsulatorCatalogPages.pdf'],
+    ' lists two round, double-hole alumina parts with the same outside diameter and bore but different lengths. These entries also agree with the manufacturer’s current product table. The bore field describes a passage, not the conductor diameter.',
+  ],
+  {
+    anchor: 'ceramic-insulator-bore-length-and-pitch',
+    drawing: {
+      src: '/assets/heatthermo-ceramic-insulator-bore-length-and-pitch.webp', width: 2304, height: 1776,
+      alt: 'Twin-bore ceramic thermocouple insulator reference showing 0.125 in outside diameter, 0.031 in bores and 1 versus 3 in lengths, with hole-center spacing unspecified',
+      caption: 'COR-124-101 and COR-124-103 share a 0.125 in outside diameter and two 0.031 in bores, with 1 in and 3 in lengths. The cross-section shows bore count and diameters only. Hole-center placement is schematic; the source does not give pitch, web thickness or a manufacturing tolerance in these rows.',
+    },
+    table: [
+      ['Tempco double-hole alumina reference', 'Nominal outside diameter / bore', 'Length / source wire-size field'],
+      ['COR-124-101', 'OD 0.125 in; each bore 0.031 in', '1 in; listed Max. B&S gauge size 22'],
+      ['COR-124-103', 'OD 0.125 in; each bore 0.031 in', '3 in; listed Max. B&S gauge size 22'],
+    ],
+    tableNote: 'Exact conversions of these nominal inch fields are 3.175 mm outside diameter, 0.7874 mm bore, and 25.4 or 76.2 mm length. They do not add tolerances to the source. Obtain minimum usable bore, pitch, web thickness, straightness, length tolerance and the assembled wire/support layout. Check actual conductor size and movement at the joints, plus clearance inside the outer tube. An alumina label alone does not establish purity, dielectric performance, thermal-shock resistance or the allowed conditions of a complete Type C or other high-temperature probe. Request those properties for the selected material and assembly; no universal ceramic temperature rating is inferred from the dimensional rows.',
+    links: [
+      ['Compare the manufacturer’s current insulator table', 'https://www.tempco.com/Products/Temperature-Sensors/Sensor-Accessories/Thermocouple-Insulators.htm'],
+      ['Check the protection-tube and support stack separately', '/temperature-sensors/accessories/ceramic-protection-tubes/#wika-tc80-ceramic-tube-reference'],
+      ['Review wire and atmosphere requirements for a Type C assembly', '/thermocouples/type-c/#type-c-wire-diameter-and-error-band'],
+      ['Show supports and conductor separation in the complete probe', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['type-c', typeCWireErrorBandReference],
+  ['kiln-thermocouples', kilnLengthProjectionReference],
+  ['ceramic-thermocouple-insulators', ceramicInsulatorBoreLengthReference],
   ['nozzle-band-heaters', nozzleBandLeadWidthReference],
   ['ceramic-strip-heaters', ceramicStripVoltageMountReference],
   ['band-heaters-with-thermocouples', bandThermocoupleSensingReference],
