@@ -3648,7 +3648,94 @@ const exposedJunctionCodeTransitionReference = [
   },
 ];
 
+const copperWaterWettedMaterialReference = [
+  'Copper Water Heater Reference: Sheath, Plug and Water Service Are Separate Fields',
+  [
+    'Pages 11-15 and 11-16 of the ',
+    ['Tempco Screw Plug Immersion Heaters catalog', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
+    ' list the following 3 kW, 240 V, three-phase examples. The clean-water entry has a copper sheath and brass plug; the deionized/demineralized-water entry uses 316 stainless steel for both. They also have different screw plug sizes. These are manufacturer reference assemblies, not HeatThermo stock, fluid approvals or interchangeable replacements.',
+  ],
+  {
+    anchor: 'copper-water-heater-wetted-materials',
+    drawing: {
+      src: '/assets/heatthermo-copper-water-heater-wetted-materials.webp', width: 2304, height: 1776,
+      alt: 'Copper immersion water heater reference comparing TSP01881 copper sheath and brass plug with a 316 stainless steel water-service assembly, plus complete wetted-material and chemistry checks',
+      caption: 'TSP01881 is listed for clean water with a copper sheath and brass 2 in NPT plug. TSP01823 is listed for deionized/demineralized water with a 316 stainless steel sheath and 316 stainless 2½ in NPT plug. Both source families list 60 W/in²; equal nominal loading does not establish material compatibility.',
+    },
+    table: [
+      ['Tempco 3 kW / 240 V / three-phase example', 'Source service label', 'Sheath / screw plug'],
+      ['TSP01881', 'Clean water', 'Copper / brass, 2 in NPT'],
+      ['TSP01823', 'Deionized or demineralized water', '316 stainless steel / 316 stainless steel, 2½ in NPT'],
+    ],
+    tableNote: '“Copper-sheathed” does not mean that the plug, seal and every wetted component are copper. The service labels above are catalog application fields, not purity thresholds, potable-water certification or a universal rule approving or rejecting copper for every water condition. Page 11-3 discusses chemistry, temperature, aeration and velocity as material-selection factors. Identify the actual water source, treatment, additives, cleaning chemicals, temperature, flow and deposits. Review the sheath, fitting, seal and nearby wetted metals as an assembly, then obtain a fluid-specific material and operating review. Match the port, sealing arrangement, heated span, minimum water level and removal clearance separately; equal kW or nominal loading does not establish fit or qualified service.',
+    links: [
+      ['Specify sheath material against the actual working medium', '/guides/choose-a-heating-element/#specify-the-sheath-material-for-the-working-medium'],
+      ['Separate surface-loading calculations from water compatibility', '/heating-elements/immersion-heaters/low-watt-density-water/#low-watt-density-water-heater-active-area'],
+      ['Compare screw plug immersed length and material by service', '/heating-elements/immersion-heaters/screw-plug/#tempco-screw-plug-immersed-length-by-medium'],
+    ],
+  },
+];
+
+const waterLoadingActiveAreaReference = [
+  'Water Heater Surface Loading: Compare Active Area at the Same Power',
+  [
+    'The ',
+    ['Tempco Screw Plug Immersion Heaters catalog', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
+    ' lists TSP01881 in a 60 W/in² clean-water family on p. 11-15 and TSP01787 in a 48 W/in² process-water family on p. 11-14. Both selected entries are 3 kW, 240 V, three phase. They use different sheath and plug materials. The comparison below calculates area from the nominal power and loading fields; it is not a controlled test of scaling or life.',
+  ],
+  {
+    anchor: 'low-watt-density-water-heater-active-area',
+    drawing: {
+      src: '/assets/heatthermo-low-watt-density-water-heater-active-area.webp', width: 2304, height: 1776,
+      alt: 'Low watt density water heater calculation comparing 3000 W at 60 and 48 W/in2, giving 50 and 62.5 in2 of active area and a 25 percent increase in required heated surface',
+      caption: 'Area = power ÷ nominal surface loading. The displayed 3000 W fields imply 50 in² at 60 W/in² and 62.5 in² at 48 W/in². The latter is 25% more active surface. Bar lengths compare these calculated areas, not tube shapes, installation lengths or manufacturing dimensions.',
+    },
+    table: [
+      ['Tempco source reference', 'Rated total power / nominal source loading', 'Calculated area implied by those fields'],
+      ['TSP01881, clean-water family', '3000 W / 60 W/in²', '3000 ÷ 60 = 50 in²'],
+      ['TSP01787, process-water family', '3000 W / 48 W/in²', '3000 ÷ 48 = 62.5 in²'],
+    ],
+    tableNote: '62.5 ÷ 50 = 1.25, so the lower-loading case needs 25% more active area at this power. These results are calculated from displayed nominal fields, not measured areas or tolerances. For round tubing, use the actual outside circumference and active centerline length, including active bends and excluding cold ends. Sum the active surfaces of the assembly and check independently powered zones. Axial insertion length, fold count and tank volume do not supply active area by themselves. TSP01881 uses a copper sheath/brass plug; TSP01787 uses an Incoloy 800 sheath/304 stainless steel plug. Their different constructions and service labels prevent treating the pair as evidence of a fixed life improvement, scale reduction, heat-up-time or energy saving. Neither 48 nor 60 W/in² is a universal allowable value for every water heater. Review chemistry, temperature, flow, deposits, minimum coverage and qualified sheath limits for the selected design.',
+    links: [
+      ['Calculate tubular loading from diameter and active centerline length', '/guides/heating-element-watt-density/#tubular-watt-density-examples'],
+      ['Check water-service and wetted-material fields separately', '/heating-elements/immersion-heaters/copper/#copper-water-heater-wetted-materials'],
+      ['Check the active span at the lowest liquid level', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
+    ],
+  },
+];
+
+const immersionThermostatContactLoadReference = [
+  'Immersion Thermostat Reference: Contact Rating Depends on Voltage',
+  [
+    'The electrical table on page 11-6 of the ',
+    ['Tempco Screw Plug Immersion Heaters catalog', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
+    ' lists TST-110-102 as Style B DPST, with a 60–250°F adjustment range and different AC current fields by voltage. The source describes normally closed contacts that open on temperature rise. These thermostat fields do not qualify a complete heater, control panel or protective shutdown function.',
+  ],
+  {
+    anchor: 'immersion-thermostat-contact-rating-and-load',
+    drawing: {
+      src: '/assets/heatthermo-immersion-thermostat-contact-rating-and-load.webp', width: 2304, height: 1776,
+      alt: 'Immersion heater thermostat comparison showing TST-110-102 contact fields of 30 A at 240 Vac and 10 A at 480 Vac against two separately rated 6 kW single-phase load examples',
+      caption: 'Two separate planning examples use heaters each rated 6000 W at its own stated single-phase voltage. Their rated currents are 25 A at 240 V and 12.5 A at 480 V. Compare with the source’s 30 A and 10 A contact fields respectively. This is not one heater transferred between supplies. The lower map is functional and supplies no terminal wiring or protective-circuit qualification.',
+    },
+    table: [
+      ['TST-110-102 source AC voltage column', 'Published contact current field', 'Separate 6000 W single-phase resistive-load example'],
+      ['240 Vac', '30 A', '6000 ÷ 240 = 25 A; within this current field only'],
+      ['480 Vac', '10 A', '6000 ÷ 480 = 12.5 A; exceeds the listed current field'],
+    ],
+    tableNote: 'I = P ÷ V here applies to separately rated single-phase resistive loads; use the actual phase, circuit arrangement, voltage and nameplate for another heater. A lower calculated current at a higher voltage does not justify carrying a different voltage column’s contact rating across. Do not add two DPST poles to claim twice the current capacity or assume an AC field provides a DC rating. Page 11-7 shows separate power switching when voltage or line current exceeds thermostat ratings. Review the complete load category, contacts, switching device, wiring and cabinet conditions; a comparison within one current field is not complete circuit approval. Locate the bulb or thermowell and specify operating differential. The operating thermostat and its adjustment range do not establish low-level shutdown or an independent manual-reset high limit: the catalog describes a separate Style C high-limit arrangement on p. 11-8. Obtain the selected complete shutdown and reset design rather than assuming it is included.',
+    links: [
+      ['Locate the heater active span and control sensor at minimum liquid level', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
+      ['Review bulb, thermowell and capillary fit separately', '/temperature-controls/capillary-thermostats/#capillary-thermostat-bulb-pocket-fit'],
+      ['Specify the complete temperature-limit trip and reset function', '/temperature-controls/temperature-limit-controllers/#temperature-limit-trip-and-reset'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['copper-immersion-heaters', copperWaterWettedMaterialReference],
+  ['low-watt-density-water-heating-elements', waterLoadingActiveAreaReference],
+  ['thermostatic-immersion-heaters', immersionThermostatContactLoadReference],
   ['food-thermocouple-probes', foodTipThreadDepthReference],
   ['waterproof-thermocouples', waterproofM12BoundaryReference],
   ['exposed-junction-thermocouples', exposedJunctionCodeTransitionReference],

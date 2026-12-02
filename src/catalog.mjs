@@ -1022,6 +1022,7 @@ export const products = [
         ['System detail', 'What to provide'],
         [['Tank connection', immersion + 'screw-plug/'], 'Give the thread or flange drawing, seal, insertion envelope and space around the terminal housing.'],
         [['Liquid and heated span', '/glossary/#minimum-submergence'], 'Specify the liquid, lowest operating level, clearance to tank internals and active length. Include the target warm-up time.'],
+        [['Check the contact-rating column at the actual supply voltage', '#immersion-thermostat-contact-rating-and-load'], 'The cited TST-110-102 lists 30 A at 240 Vac and 10 A at 480 Vac. Compare the actual load and phase, then review the complete switching and shutdown arrangement.'],
         [['Temperature control', '/temperature-controls/capillary-thermostats/#capillary-thermostat-bulb-pocket-fit'], 'Locate the sensing bulb or pocket relative to the heated zone and flow. Give the adjustment range and temperature change between switching points.'],
         ['Switching and protection', 'Send the load and circuit drawing. Specify whether the thermostat switches the heater or commands a separate switch, and identify any high-limit or low-level devices.'],
         [['Check where the thermostat actually senses', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'Dimension the bulb or sensor relative to the heating bundle and liquid line. Specify the switching differential and how the equipment handles low liquid level and the independent temperature limit.'],
@@ -1029,6 +1030,10 @@ export const products = [
     ],
     use: 'Typical inquiries include water tanks and compatible process-liquid equipment with specified on-off temperature control.',
     questions: [
+      ["Why can the 6 kW, 480 V example exceed this thermostat’s rating despite drawing fewer amps?", "Each example is a separately rated single-phase resistive load. The 240 V example draws 25 A against the cited 30 A field; the 480 V example draws 12.5 A against its 10 A field. Use the actual voltage column and complete circuit requirements. A lower current does not justify using another voltage column’s rating."],
+      ["Can two DPST thermostat poles be added to double the current rating?", "Do not add the poles to claim twice the current capacity. Review the published voltage and contact fields and the intended circuit. The cited catalog shows separate power switching when the voltage or line current exceeds the thermostat ratings; the complete switching arrangement still requires review."],
+      ["Does choosing the cited Style B thermostat include a manual-reset high limit?", "The Style B operating-thermostat entry does not establish that complete protective function. The catalog describes a separate Style C high-limit arrangement. Specify the required independent limit, reset behavior, sensor and heater cutoff, and low-level shutdown separately for the selected equipment."],
+
       ['What do I need to quote an immersion heater with a thermostat?', 'Provide the port and tank drawings, liquid conditions, heater voltage and wattage, target temperature range and sensing position. Include the control circuit and available enclosure space.'],
       ['Can the thermostat switch the heater directly?', 'Direct switching depends on the thermostat contact rating, the heater voltage and current, and the equipment design. Send the full load and wiring diagram so direct control or a separate switching device can be reviewed.'],
       ['How should I specify overtemperature and low liquid level protection?', 'Identify the high-limit and low-level functions required by the equipment, including where they sense and how they shut down the heater. The thermostat setpoint controls normal operation.'],
@@ -6574,6 +6579,7 @@ export const products = [
       'Send the tank drawing and water details together. Include additives or treatment as well as the standard operating conditions and minimum water level.',
       { table: [
         ['Selection detail', 'What to provide'],
+        [['Compare copper sheath, plug material and water-service labels', '#copper-water-heater-wetted-materials'], 'The cited TSP01881 uses copper/brass, while TSP01823 uses 316 stainless steel and a different plug size. Equal power does not establish chemistry suitability or fit.'],
         [['Copper sheath and fittings', '/glossary/#copper-sheathed-immersion-element'], 'Provide water chemistry and approved wetted materials for the sheath, fitting and any seal.'],
         [['Tank connection', immersion + 'screw-plug/'], 'Identify the thread or flange and its sealing arrangement, along with pressure and available internal clearances.'],
         [['Minimum immersion', '/glossary/#minimum-submergence'], 'Mark the minimum liquid level and installed position. State flow conditions and how the equipment detects low water.'],
@@ -6583,6 +6589,10 @@ export const products = [
     ],
     use: 'Typical applications include replacement and OEM elements for water-heating equipment whose specifications allow copper wetted surfaces.',
     questions: [
+      ["Does copper-sheathed mean that all wetted parts are copper?", "No. The cited TSP01881 combines a copper sheath with a brass screw plug. Identify the sheath, fitting, seal and nearby wetted metals separately, then review them against the actual water chemistry, temperature, treatment and cleaning conditions."],
+      ["Do equal power and surface loading establish equal water compatibility?", "The cited TSP01881 and TSP01823 are both 3 kW, 240 V, three-phase entries in 60 W/in² families, but their materials, water-service labels and screw plugs differ. The first uses copper/brass for its clean-water label; the second uses 316 stainless steel for its deionized/demineralized-water label. Those fields do not establish interchangeability or a fluid-specific approval."],
+      ["Does a clean-water catalog label establish potable-water certification?", "A service label alone does not provide certification, numeric purity limits or approval for every treated water. Provide the required equipment compliance and actual water and cleaning data, and obtain the relevant material and assembly evidence."],
+
       ['What determines whether a copper water heater element is suitable?', 'Check the water composition, treatment, operating temperature and equipment requirements for all wetted components. Share these details when requesting a copper sheath or a material comparison.'],
       ['What should I measure when replacing a copper immersion heater?', 'Match the connection, sealing surface, insertion length, bend clearance, terminal layout and voltage and wattage. Confirm the heated zone stays within the required submerged area in normal operation.'],
     ],
@@ -8352,6 +8362,7 @@ export const products = [
       'Use the actual heated length along the tube, including active bends. The installed length measured from the port face is a separate dimension. A folded element still needs adequate spacing between legs and clearance around its heated section.',
       { table: [
         ['Selection input', 'What to check'],
+        [['Compare calculated active area at the same 3 kW power', '#low-watt-density-water-heater-active-area'], 'The cited 60 and 48 W/in² nominal fields imply 50 and 62.5 in² of active area. Keep this arithmetic separate from insertion length and unverified scale or life claims.'],
         [['Active sheath watt density', '/guides/heating-element-watt-density/'], 'Divide power by the active wetted sheath area. Exclude cold ends and check each independently powered circuit.'],
         ['Water conditions', 'Provide chemistry, operating temperature, minimum flow or agitation and any existing scale or deposits. These conditions affect heat transfer and material selection.'],
         ['Tank connection and fit', 'Show the thread or flange seat, space between passes, clearance to the tank and room to insert and remove the element.'],
@@ -8361,6 +8372,10 @@ export const products = [
     ],
     use: 'Applications include hot-water storage and process water tanks where the equipment design calls for a lower surface loading at a specified power.',
     questions: [
+      ["How much active area is implied by 3000 W at 60 versus 48 W/in²?", "Divide total power by the nominal loading. The displayed fields give 50 in² at 60 W/in² and 62.5 in² at 48 W/in², an increase of 25%. These are calculations from catalog fields, not measured tube area, tolerances or a guaranteed life improvement."],
+      ["Can a folded element’s insertion length be used as its active length?", "Insertion is an axial installation dimension. Active length follows the heated tube centerline, including active bends and excluding cold ends. Use the selected drawing and each powered zone to calculate active surface area, then check fold spacing, minimum liquid cover and removal access separately."],
+      ["Is 48 W/in² an allowable low-loading value for every water heater?", "No. In the cited catalog it is a process-water family field, while 60 W/in² appears in a different clean-water construction. Review water chemistry, material, temperature, flow, deposits and minimum coverage for the selected design. The two source families are not a controlled scale or service-life test."],
+
       ['What does low watt density mean on a water heater element?', 'It describes the watts dissipated per unit of active sheath surface. A larger heated area lowers that value at the same total power. The allowable value depends on the application.'],
       ['Does a low watt density element reduce scale buildup?', 'Lower surface loading can help limit sheath temperature when other conditions are similar. Scale also depends on water chemistry, temperature and flow. Include existing water data and deposit history when specifying the element.'],
       ['Can I order by voltage, wattage and thread size?', 'Include the tank drawing, insertion and removal clearance, active length, cold ends and minimum water level. Elements with matching ratings and threads can have different folds and installed envelopes.'],
@@ -11910,7 +11925,7 @@ export const guides = [
         ],
         links: [['Distinguish heat trace continuous and intermittent exposure limits', heatingCables + '#heat-trace-exposure-and-voltage-reference']],
       }],
-      ['Specify the sheath material for the working medium', 'Record the liquid chemistry or air atmosphere, minimum flow, maximum temperature and cleaning process. For alloy callouts such as 800 or 840, provide the complete material designation or datasheet so chemical compatibility, allowable sheath temperature and forming constraints can be reviewed.'],
+      ['Specify the sheath material for the working medium', 'Record the liquid chemistry or air atmosphere, minimum flow, maximum temperature and cleaning process. For alloy callouts such as 800 or 840, provide the complete material designation or datasheet so chemical compatibility, allowable sheath temperature and forming constraints can be reviewed.', { links: [['Compare copper water-heater sheath and plug materials by service', immersion + 'copper/#copper-water-heater-wetted-materials']] }],
       ['Match furnace element materials and geometry', 'Use the furnace drawing, atmosphere and original electrical specification to identify the element construction and support requirements. When changing between silicon carbide and MoSi2, check the available voltage and current, startup behavior, control range and mounting against the proposed element.', {
         anchor: 'furnace-heater-materials',
         table: [
@@ -12020,6 +12035,7 @@ export const guides = [
           ['12 mm', '100 mm', '37.7 cm²', '2.65 W/cm²'],
         ],
         tableNote: 'Exclude unheated ends. These are calculated examples. Suitability depends on the working medium, minimum flow or liquid level, and sheath temperature limits.',
+        links: [['Compare nominal water-heater loading at the same power', immersion + 'low-watt-density-water/#low-watt-density-water-heater-active-area']],
       }],
       ['Check total surface area and separate heating zones', 'For a bundle, add the active surface areas of its elements when calculating an average across the assembly. Also check each separately powered zone. For example, two 10 mm tubes with 80 mm and 120 mm of active length have about 62.8 cm² of total active area. With 120 W in each tube, the bundle average is about 3.8 W/cm². The shorter tube is about 4.8 W/cm² and the longer tube about 3.2 W/cm².'],
       ['Check the medium and allowable sheath temperature', 'Air velocity, liquid flow, oil viscosity, deposits and contact with a solid block all change heat transfer. Check the target process temperature and the allowed sheath temperature separately. Review heat removal at the minimum expected airflow or liquid flow and, for immersion, at the lowest specified liquid level. For a finned element, distinguish the tube surface used to specify watt density from the fin area that helps transfer heat into air.', {
@@ -12727,6 +12743,7 @@ export const guides = [
       ], { anchor: 'immersion-heater-submergence',
         links: [
           ['Check the largest passing part through a flanged heater nozzle', '/heating-elements/immersion-heaters/flanged/#flanged-heater-reduced-nozzle-clearance'],
+          ['Check immersion-thermostat contact ratings at the actual supply voltage', immersion + 'with-thermostat/#immersion-thermostat-contact-rating-and-load'],
           ['Compare screw plug immersed length and material by service', '/heating-elements/immersion-heaters/screw-plug/#tempco-screw-plug-immersed-length-by-medium'],
           ['Check a drum heater heated-height tolerance at low fill', immersion + 'drum/#drum-heater-catalog-and-low-level'],
           ['Compare over-the-side tank clearance with the required liquid cover', immersion + 'over-the-side/#over-the-side-heater-catalog-tank-clearance'],
