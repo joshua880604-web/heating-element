@@ -3036,7 +3036,94 @@ const overSideTankClearanceReference = [
   },
 ];
 
+const adjustableBayonetLengthReference = [
+  'Adjustable Bayonet Probe: Insertion Range, Catalog Length and Termination',
+  [
+    'Page 14-3 of the ',
+    ['Tempco Adjustable Bayonet Thermocouple catalog', 'https://www.tempco.com/Tempco/Resources/14-Temp-Sensors-Resources/AdjustableBayonetTCsCatalogPages.pdf'],
+    ' separates the Style 1 insertion adjustment from its catalog length L and termination. The stock examples below are ANSI Type J, grounded-junction probes. Use the complete assembly drawing to check the installed sensing position and spring compression.',
+  ],
+  {
+    anchor: 'bayonet-probe-adjustment-and-catalog-length',
+    drawing: {
+      src: '/assets/heatthermo-bayonet-probe-adjustment-and-catalog-length.webp', width: 2304, height: 1776,
+      alt: 'Spring-loaded bayonet thermocouple chart separating the TCP Style 1 insertion adjustment of 1 to 10 in from the 48 in catalog length and termination options',
+      caption: 'TCP10001 and TCP10003 share the 48 in catalog L column but use spade lugs and a standard plug, respectively. The Style 1 insertion adjustment is 1–10 in. These describe different quantities; the adjustment span is not a stated working spring stroke.',
+    },
+    table: [
+      ['Tempco Style 1 reference', 'Catalog L', 'Termination'],
+      ['TCP10001', '48 in = 1,219.2 mm', 'Spade lugs'],
+      ['TCP10003', '48 in = 1,219.2 mm', 'Standard plug'],
+    ],
+    tableNote: 'The published Style 1 insertion range is 1–10 in (25.4–254 mm). It does not supply a permissible spring-compression range. Style 2 instead adjusts along its armor cable; confirm that construction from its own drawing. Locate the cap seat, adapter engagement, tip contact and actual lead exit before checking installed reach. Verify the selected wire, connector and transition temperatures separately. These Tempco examples do not define a HeatThermo model or guarantee a fit with an existing bayonet adapter.',
+    links: [
+      ['Calculate installed compression from a common seat reference', '#bayonet-thermocouple-drawing'],
+      ['Check adapter thread, length and the source probe-length lookup', '/temperature-sensors/accessories/bayonet-adapters/#bayonet-adapter-length-and-probe-lookup'],
+      ['Match the mounting to the sensing point', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+    ],
+  },
+];
+
+const bayonetAdapterLengthReference = [
+  'Bayonet Adapter: Same Thread, Different Length and Probe Selection',
+  [
+    'Page 14-87 of the ',
+    ['Tempco Bayonet Adapter catalog', 'https://www.tempco.com/Tempco/Resources/14-Temp-Sensors-Resources/Bayonet_PipeClampAdapterCatalogPages.pdf'],
+    ' lists adapter lengths and threads in Table 1B and a separate probe-length lookup in Table 1A. That lookup refers to the rigid bayonet probe drawing on page 14-4 and the cited RTD construction. Use the selected probe’s dimension convention when transferring a value to an installation.',
+  ],
+  {
+    anchor: 'bayonet-adapter-length-and-probe-lookup',
+    drawing: {
+      src: '/assets/heatthermo-bayonet-adapter-length-and-probe-lookup.webp', width: 2304, height: 1776,
+      alt: 'Bayonet thermocouple adapter comparison of 7/8 and 1-3/8 in catalog lengths with the same 1/8-27 NPT thread and a separate source probe-length lookup',
+      caption: 'TCA-104-101 and TCA-104-103 both use 1/8-27 NPT threads but have 7/8 in and 1-3/8 in catalog lengths. For hole C = 1–1-1/2 in, source Table 1A lists probe A = 2-1/2 in and 3 in for those adapter lengths. These are source lookup values rather than an independent machining or spring-travel calculation.',
+    },
+    table: [
+      ['Tempco adapter', 'Catalog length', 'Thread / cap requirement'],
+      ['TCA-104-101', '7/8 in = 22.225 mm', '1/8-27 NPT'],
+      ['TCA-104-103', '1-3/8 in = 34.925 mm', '1/8-27 NPT'],
+      ['TCA-104-127', '1 in = 25.4 mm', 'M12 × 1; source footnote requires a 12 mm ID bayonet cap'],
+    ],
+    tableNote: 'At the cited hole-depth row, A = 2-1/2 in converts to 63.5 mm and A = 3 in to 76.2 mm. The hole-depth interval C = 1–1-1/2 in converts to 25.4–38.1 mm. Keep hole depth, adapter length and probe A separate. The M12 thread designation does not define the cap bore by itself; use the part-specific footnote and mating-cap drawing. Confirm probe bore, locking-pin geometry, installed thread engagement and permitted spring compression. The cited dimensions are not a universal bayonet interface or an interchangeable HeatThermo specification.',
+    links: [
+      ['Compare adjustable probe length and insertion range', '/thermocouples/spring-loaded/#bayonet-probe-adjustment-and-catalog-length'],
+      ['View the source rigid-bayonet probe dimension convention', 'https://www.tempco.com/Tempco/Resources/14-Temp-Sensors-Resources/RigidBayonetTCsCatalogPages.pdf'],
+      ['Check installed references for different mounts', '/guides/thermocouple-types/#compare-thermocouple-mounts'],
+    ],
+  },
+];
+
+const miniatureConnectorPitchReference = [
+  'Miniature Thermocouple Connector: Pin Spacing, Wire Capacity and Body Rating',
+  [
+    'Pages 14-90–14-91 of the ',
+    ['Tempco Quick Disconnect Plug and Jack catalog', 'https://www.tempco.com/Tempco/Resources/14-Temp-Sensors-Resources/QuickDscnnctPlugJackCatalogPages.pdf'],
+    ' distinguish standard and miniature two-pin connectors. The cited miniature Type K plug TCA-101-104 and jack TCA-102-119 use the ANSI yellow body identification. Confirm the type, polarity, housing and mating drawing together.',
+  ],
+  {
+    anchor: 'miniature-thermocouple-connector-pitch-and-wire',
+    drawing: {
+      src: '/assets/heatthermo-miniature-thermocouple-connector-pitch-and-wire.webp', width: 2304, height: 1776,
+      alt: 'Miniature thermocouple connector pin-center comparison showing 5/16 in miniature and 7/16 in standard spacing, with 20 AWG wire capacity and a 200 °C body rating',
+      caption: 'The cited miniature spacing is 5/16 in (7.9375 mm), compared with 7/16 in (11.1125 mm) for the standard family. Center markers compare the pitch and do not reproduce pin profiles or a mating part drawing. The miniature family lists wire up to 20 AWG and a 392 °F (200 °C) body rating.',
+    },
+    table: [
+      ['Tempco two-pin reference', 'Contact-center spacing', 'Connection and temperature fields'],
+      ['Miniature K: TCA-101-104 plug / TCA-102-119 jack', '5/16 in = 7.9375 mm; solid flat pins', 'Wire up to 20 AWG; 392 °F = 200 °C body rating'],
+      ['Standard family comparison', '7/16 in = 11.1125 mm', 'Wire up to 16 AWG; select the actual part and construction'],
+    ],
+    tableNote: 'Pitch alone does not establish compatibility. Check contact shape, polarity, thermocouple designation and the applicable color-code standard. The wire-capacity field describes the conductor connection, not cable jacket diameter or strain-relief clearance. Review the probe tip, cable and connector at their respective service temperatures. The catalog’s 350 °C high-temperature standard connectors are a separate construction and do not extend this miniature family’s 200 °C rating. These values describe the cited Tempco parts rather than every miniature connector or a HeatThermo rating.',
+    links: [
+      ['Specify the complete replacement connector and cable', '/guides/thermocouple-wire-color-code/#thermocouple-cable-replacement'],
+      ['Check the color-code standard and conductor polarity', '/guides/thermocouple-wire-color-code/#thermocouple-wire-colors'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['spring-loaded-thermocouple', adjustableBayonetLengthReference],
+  ['thermocouple-bayonet-adapters', bayonetAdapterLengthReference],
+  ['miniature-thermocouple-connectors', miniatureConnectorPitchReference],
   ['mica-strip-heaters', micaStripTerminationReference],
   ['washdown-unit-heaters', washdownHeaterClearanceReference],
   ['over-the-side-immersion', overSideTankClearanceReference],
