@@ -2280,7 +2280,108 @@ const tempcoHighTempCartridgeLeadLimitsReference = [
   },
 ];
 
+const tempcoCartridgeVoltageMatch = [
+  'Tempco Cartridge Heater Replacement by Voltage and Part Number',
+  [
+    'The ',
+    ['Tempco Hi-Density cartridge heater catalog, p. 2-14', 'https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityCartridgeCatalogPages.pdf'],
+    ' lists two 300 W cartridges with the same 4 in sheath length, 0.246 in listed sheath diameter and Type N termination. Check the original equipment voltage to identify the part.',
+  ],
+  {
+    anchor: 'tempco-cartridge-heater-voltage-part-match',
+    drawing: {
+      src: '/assets/heatthermo-cartridge-heater-voltage-part-match.webp', width: 2304, height: 1776,
+      alt: 'Tempco HDC00074 and HDC00075 cartridges with the same body length and 300 watts but different voltage ratings and derived nominal resistances',
+      caption: 'Both models are listed at 300 W with a 4 in sheath. HDC00074 is rated 120 V and HDC00075 is rated 240 V. The nominal resistances calculated from the ratings are 48 Ω and 192 Ω.',
+    },
+    table: [
+      ['Tempco part number', 'Listed voltage and power', 'Rated-load resistance calculated from V² ÷ P'],
+      ['HDC00074', '120 V, 300 W', '48 Ω'],
+      ['HDC00075', '240 V, 300 W', '192 Ω'],
+    ],
+    tableNote: 'Use the rating and equipment wiring first. Check disconnected cold resistance against the specified cold value, test temperature and tolerance for the exact part. Match the bore, heated span and lead exit separately.',
+    links: [['Check nominal and cold heater resistance', '/guides/heating-element-resistance/#cold-and-insulation-resistance']],
+  },
+];
+
+const tempcoMiniatureCatalogSizeMatch = [
+  'Tempco Miniature Cartridge Part Numbers by Bore Diameter',
+  [
+    'The ',
+    ['Tempco miniature cartridge heater catalog, p. 2-10', 'https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityMiniatureCartridgeCatalogPages.pdf'],
+    ' lists both Type M3 parts with a 1¼ in sheath length and a 24 V, 25 W rating. Its actual diameter callouts differ from the nominal inch names.',
+  ],
+  {
+    anchor: 'tempco-miniature-cartridge-part-size-match',
+    drawing: {
+      src: '/assets/heatthermo-miniature-cartridge-part-size-match.webp', width: 2304, height: 1776,
+      alt: 'Miniature Tempco cartridge heaters HDC35002 and HDC35016 showing their diameter limits against an illustrative 0.160 inch bore',
+      caption: 'HDC35002 is listed at Ø0.153 ± 0.002 in and HDC35016 at Ø0.184 ± 0.002 in. The limits are compared with an illustrative Ø0.160 in bore.',
+    },
+    table: [
+      ['Tempco model and nominal size', 'Actual diameter on catalog table', 'Diameter limits from the listed tolerance'],
+      ['HDC35002, 5/32 in', 'Ø0.153 in', 'Ø0.151–0.155 in'],
+      ['HDC35016, 3/16 in', 'Ø0.184 in', 'Ø0.182–0.186 in'],
+    ],
+    tableNote: 'For an example Ø0.160 in actual bore, HDC35002 has 0.005 in minimum diametral clearance at the largest sheath. Even the smallest HDC35016 is 0.022 in larger than that bore. Check the full clearance range, usable depth, hot fit and allowed watt density against the application.',
+    links: [['Calculate fit from measured bore and heater limits', '#miniature-cartridge-heater-bore-fit']],
+  },
+];
+
+const tempcoScrewPlugImmersedLengthMatch = [
+  'Tempco 2 in NPT Screw Plug Immersed Length by Service',
+  [
+    'The ',
+    ['Tempco screw plug immersion catalog, pp. 11-11, 11-14 and 11-15', 'https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
+    ' lists these three-element assemblies at 2 in NPT, 240 V three-phase and 3 kW. Compare immersed length and wetted construction before selecting a replacement.',
+  ],
+  {
+    anchor: 'tempco-screw-plug-immersed-length-by-medium',
+    drawing: {
+      src: '/assets/heatthermo-screw-plug-immersed-length-by-medium.webp', width: 2304, height: 1776,
+      alt: 'Three Tempco 2 inch NPT screw plug heater catalog immersed lengths of 206, 248 and 635 millimetres compared with an illustrative 400 millimetre available depth',
+      caption: 'Tempco lists TSP01881 for clean water at 206 mm, TSP01787 for process water at 248 mm and TSP01620 for medium-weight and heat-transfer oils at 635 mm. The 400 mm available depth is an illustrative screening value.',
+    },
+    table: [
+      ['Tempco part number', 'Catalog application', 'Plug and element sheath', 'Catalog immersed length'],
+      ['TSP01881', 'Clean water', 'Brass plug, copper sheath', '8⅛ in (206 mm)'],
+      ['TSP01787', 'Process water', '304 stainless steel plug, Incoloy 800 sheath', '9¾ in (248 mm)'],
+      ['TSP01620', 'Medium-weight oils and heat-transfer oils', 'Steel plug, steel sheath', '25 in (635 mm)'],
+    ],
+    tableNote: 'For an illustrative 400 mm axial space referenced to the same datum, the 635 mm assembly exceeds that space by 235 mm. Check the mounted position, rotation and withdrawal path, first heated point, chemistry and minimum liquid level for the selected heater.',
+    links: [['Check the installed port datum and heated start point', '#screw-plug-heater-insertion']],
+  },
+];
+
+const tempcoTubularCatalogPartMatch = [
+  'Tempco Tubular Replacement Elements With the Same Sheath and Heated Lengths',
+  [
+    'The ',
+    ['Tempco tubular heater catalog, p. 10-14', 'https://www.tempco.com/Tempco/Resources/10-Tubular-Resources/TubularHeaterCatalogPages.pdf'],
+    ' lists these Type T termination examples with a 30 in sheath length, a 25 in heated length and an Incoloy 840 sheath. The outside diameter and wattage differ.',
+  ],
+  {
+    anchor: 'tempco-tubular-same-length-part-match',
+    drawing: {
+      src: '/assets/heatthermo-tubular-same-length-part-match.webp', width: 2304, height: 1776,
+      alt: 'Tempco THE04009 and THE04019 tubular elements with the same 30 inch sheath and 25 inch heated length but different diameters and wattages',
+      caption: 'The two catalog models share the 30 in sheath length, 25 in heated length and 240 V rating. THE04009 is listed at Ø0.260 in and 600 W. THE04019 is listed at Ø0.315 in and 800 W.',
+    },
+    table: [
+      ['Tempco part number', 'Listed sheath outside diameter', 'Rated voltage and power', 'Sheath and heated lengths'],
+      ['THE04009', 'Ø0.260 in', '240 V, 600 W', '30 in sheath, 25 in heated'],
+      ['THE04019', 'Ø0.315 in', '240 V, 800 W', '30 in sheath, 25 in heated'],
+    ],
+    tableNote: 'A Ø0.300 in example opening is smaller than the Ø0.315 in listed sheath. For the Ø0.260 in part, the nominal size difference is 0.040 in. Check diameter tolerances, terminal dimensions, supported length, actual formed profile and the equipment power limit.',
+    links: [['See how a formed profile changes the required opening', '#low-watt-density']],
+  },
+];
+
 const referenceEntries = [
+  ['cartridge-heaters', tempcoCartridgeVoltageMatch],
+  ['miniature-cartridge-heaters', tempcoMiniatureCatalogSizeMatch],
+  ['screw-plug-immersion', tempcoScrewPlugImmersedLengthMatch],
+  ['tubular-heaters', tempcoTubularCatalogPartMatch],
   ['tubular-heaters', tempcoTubularElectricalByDiameterReference],
   ['straight-tubular-heating-elements', tempcoStraightTubularLengthsReference],
   ['u-shaped-tubular-heating-elements', tempcoUShapedBendReference],

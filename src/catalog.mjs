@@ -208,6 +208,7 @@ export const products = [
       { anchor: 'tubular-heater-drawing', table: [
         ['Form or termination', 'When to consider it', 'Show on the drawing'],
         [['Electrical limits by sheath diameter', '#tempco-tubular-electrical-by-diameter'], 'Screen nominal sheath diameter against the circuit voltage and current.', 'Show the selected diameter, sheath length and circuit ratings.'],
+        [['Same-length catalog replacement examples', '#tempco-tubular-same-length-part-match'], 'Compare parts when sheath length and heated length match.', 'Specify sheath diameter, termination and power for the exact part.'],
         [['Straight tubular heating elements', tubular + 'straight/'], 'An unobstructed run through a duct, housing or heating assembly.', 'Overall length, sheath diameter, support positions and heated span.'],
         [['U-shaped tubular heating elements', tubular + 'u-shaped/'], 'Two parallel legs fit the available opening and bring both terminal ends to the same side.', 'Leg lengths and spacing, bend centerline radius and the terminal projection.'],
         [['Flexible tubular heating elements', tubular + 'flexible/'], 'A formable metal sheath follows a specified tool groove or support path.', 'Finished centerline bends, allowed forming zones, support, active length and straight cold ends.'],
@@ -1069,6 +1070,7 @@ export const products = [
       { anchor: 'custom-cartridge-heater-rfq', table: [
         ['Quote input', 'What to include'],
         ['Replacement part and nameplate', 'Provide the original part number or marking and a photo of the lead exit. Record any changes to voltage, wattage, bore, retention or wiring on the replacement drawing.'],
+        [['Compare catalog voltage variants', '#tempco-cartridge-heater-voltage-part-match'], 'Check the nameplate voltage and original part number even if the sheath length and wattage match.'],
         [['Bore and fit', cartridge + 'miniature/#miniature-cartridge-heater-bore-fit'], 'Measured bore diameter and tolerance, usable depth, tool material and clearance for removal. For a small bore, check the full clearance range against the heater diameter tolerance.'],
         [['Installation checks', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Check the bore and heater fit, insertion depth, retention, wiring clearance and sensor position against the equipment drawing.'],
         ['Body and heating zone', 'Heater diameter and overall body length, locations of active and cold sections, and installed depth.'],
@@ -1379,6 +1381,7 @@ export const products = [
       }, table: [
         ['Drawing detail', 'What to check'],
         ['Bore fit and insertion', 'Give the measured bore diameter and tolerance, usable depth, actual installed depth and access to remove the heater.'],
+        [['Check dimensions for two miniature part numbers', '#tempco-miniature-cartridge-part-size-match'], 'Use the actual diameter limits for the selected catalog part to screen the bore.'],
         ['Active and unheated sections', 'Locate the heating zone and mark where the sheath leaves the bore. Show any minimum unheated length requested near the lead exit.'],
         [['Power and temperature', '/guides/heating-element-watt-density/'], 'Give the supply voltage, target power or heat-up requirement, tool material, operating temperature and duty cycle.'],
         ['Lead routing', 'Include lead length, nearby hot surfaces, exit clearance, required bend direction and the connection location.'],
@@ -4267,6 +4270,7 @@ export const products = [
           [['Active section at the lowest fill', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'Mark the minimum operating liquid level and the highest point of the active sheath in the installed orientation. Verify the required cover for the complete heated section.'],
         ],
         links: [
+          ['Compare catalog immersed lengths for water and oil', '#tempco-screw-plug-immersed-length-by-medium'],
           ['Compare screw plug and flanged mounting', immersion + '#screw-plug-vs-flanged-immersion-heater'],
         ],
       },
