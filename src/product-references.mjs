@@ -2702,7 +2702,7 @@ const digitalThermometerResolutionReference = [
     anchor: 'digital-thermometer-resolution-and-accuracy',
     drawing: {
       src: '/assets/heatthermo-digital-thermometer-resolution-and-accuracy.webp', width: 2304, height: 1776,
-      alt: 'Reotemp DT Celsius range-code comparison showing 0.1 degree resolution and 0.6 degree accuracy at 100 degrees, versus 1 degree resolution and 1.2 degree accuracy at 400 degrees, with a separate display ambient limit',
+      alt: 'Digital thermometer comparison: Reotemp DT display resolution versus accuracy at 100 and 400 °C, with a separate 0–50 °C display ambient range',
       caption: 'Applying the source formula gives ±0.6 °C at 100 °C and ±1.2 °C at 400 °C. The 400 °C point belongs to the extended range. Its process range reaches 600 °C, while the specified display ambient range remains 0–50 °C. Verify the installed housing temperature separately.',
     },
     table: [
@@ -2729,7 +2729,7 @@ const remoteDigitalThermometerLengthReference = [
     anchor: 'remote-digital-thermometer-length-codes',
     drawing: {
       src: '/assets/heatthermo-remote-thermometer-connection-and-stem-length.webp', width: 2304, height: 1776,
-      alt: 'Reotemp DTR order-code comparison showing connection length B code 010 as 10 feet or 3048 mm, stem length X code 240 as 24 inches or 609.6 mm, and the front-flange mounting requirement for back connection',
+      alt: 'Remote digital thermometer length diagram: Reotemp DTR 10 ft connection and 24 in stem, with separate mounting and connection-style requirements',
       caption: 'The length bars use the same scale to compare 10 ft of protected connection with a 24 in stem. They illustrate order-code values rather than mechanical datum positions. The source example uses a back flange and bottom connection. Its separate front-flange option requires back-connection style A.',
     },
     table: [
@@ -2759,7 +2759,7 @@ const thermocoupleWelderWireAndEnvelopeReference = [
     anchor: 'thermocouple-welder-wire-and-envelope',
     drawing: {
       src: '/assets/heatthermo-thermocouple-welder-wire-size-and-bench-space.webp', width: 2304, height: 1776,
-      alt: 'Labfacility L60 plus reference comparing illustrative 0.30 mm conductors with the catalog 1.1 mm wire capacity and showing a 220 by 250 mm instrument footprint with 120 mm body height',
+      alt: 'Thermocouple welder reference showing 0.30 mm wire, the L60+ 1.1 mm wire capacity, and a 220 × 250 mm body footprint with 120 mm height',
       caption: 'The two 0.30 mm wires are an illustrative size comparison. The larger circle represents the cited maximum conductor diameter. The plan view uses the catalog body width and depth; leads, gas hose, operator access and fixture space require separate allowances.',
     },
     table: [
@@ -2788,7 +2788,7 @@ const oilGradeViscosityReference = [
     anchor: 'oil-heater-grade-viscosity-and-film-limit',
     drawing: {
       src: '/assets/heatthermo-oil-grade-viscosity-and-temperature-limits.webp', width: 2304, height: 1776,
-      alt: 'Mobiltherm 610 and 611 reference comparing 113 and 490 square millimetres per second at 40 degrees Celsius, with separate closed-system bulk limits of 315 degrees and film limits of 330 degrees',
+      alt: 'Oil immersion heater selection chart comparing Mobiltherm 610 and 611 viscosity at 40 °C and their closed-system bulk and film temperature limits',
       caption: 'Both cited grades have a recommended closed-system bulk maximum of 315 °C and film maximum of 330 °C. At 40 °C, their listed kinematic viscosities are 113 and 490 mm²/s. These are fluid data at stated conditions; they do not establish an allowable heater watt density or a cold-start pump flow.',
     },
     table: [
@@ -2820,7 +2820,7 @@ const circulationPartAndBoundaryReference = [
     anchor: 'circulation-heater-order-and-temperature-boundaries',
     drawing: {
       src: '/assets/heatthermo-circulation-heater-order-and-temperature-boundaries.webp', width: 2304, height: 1776,
-      alt: 'Two Chromalox GCHI three kilowatt three-phase order numbers at 240 and 480 volts, with calculated balanced line currents, and separate vessel and sheath temperature boundaries',
+      alt: 'Circulation heater comparison: Chromalox GCHI 3 kW variants at 240 and 480 V, with line-current calculations and separate vessel and sheath limits',
       caption: 'For a balanced resistive 3 kW load at rated line-to-line voltage and full power, I = 3,000/(√3 × V): about 7.22 A at 240 V and 3.61 A at 480 V. These are calculated load currents rather than cable or protection sizes. The catalog’s vessel and sheath maxima refer to different parts of the GCHI assembly.',
     },
     table: [
@@ -2849,7 +2849,7 @@ const airHeaterFlowAndHeatedLengthReference = [
     anchor: 'compressed-air-heater-flow-and-heated-length',
     drawing: {
       src: '/assets/heatthermo-air-heater-flow-and-minimum-heated-length.webp', width: 2304, height: 1776,
-      alt: 'Half-inch Tempco LDA air heater screening calculation comparing 600 watts at 2 SCFM and 10 SCFM using 80 and 250 watts per heated inch, giving 7.5 and 2.4 inches of minimum active length',
+      alt: 'Air heater heated-length calculation for 600 W at 2 and 10 SCFM, giving 7.5 and 2.4 in using Tempco LDA loading limits',
       caption: 'For the catalog’s 1/2 in LDA column, the listed maxima are 80 W per heated inch at 2 SCFM and 250 W per heated inch at 10 SCFM. Dividing an illustrative 600 W by those values gives 7.5 in (190.5 mm) and 2.4 in (60.96 mm) of heated length. This loading check is separate from sizing the required air temperature rise.',
     },
     table: [
@@ -2877,7 +2877,7 @@ const furnaceElementWireReference = [
     anchor: 'furnace-thermocouple-wire-and-insulation',
     drawing: {
       src: '/assets/heatthermo-furnace-thermocouple-wire-and-insulation.webp', width: 2304, height: 1776,
-      alt: 'WIKA TC80 internal conductor comparison showing 1 or 3 mm wires for Types K N J and 0.35 or 0.5 mm wires for Types S R B, with calculated cross-sectional areas for the precious-metal wire options',
+      alt: 'High-temperature thermocouple element chart: WIKA TC80 conductor diameters and insulation for Types K, N, J, S, R and B, with calculated wire areas',
       caption: 'The sizes describe each thermocouple conductor, not the ceramic tube or finished probe diameter. A circular 0.35 mm conductor has about 0.0962 mm² area and a 0.50 mm conductor about 0.1963 mm². The calculated area ratio is about 2.04; it does not predict a service-life ratio.',
     },
     table: [
@@ -2904,7 +2904,7 @@ const ceramicAssemblySupportReference = [
     anchor: 'ceramic-thermocouple-support-and-passage',
     drawing: {
       src: '/assets/heatthermo-ceramic-thermocouple-support-and-passage.webp', width: 2304, height: 1776,
-      alt: 'WIKA TC80 AKK reference separating a 26 mm ceramic tube from a 32 mm metal support of 200 mm length, with an illustrative 30 mm opening that passes the ceramic section but cannot pass the support',
+      alt: 'Ceramic-sheathed thermocouple diagram comparing a 26 mm ceramic tube and 32 mm metal support against an illustrative 30 mm opening',
       caption: 'In the cited 26 mm ceramic-tube configuration, the support is 32 mm outside diameter and N = 200 mm long. An illustrative 30 mm opening gives 2 mm radial geometric clearance around the ceramic tube, while a 32 mm support cannot pass through it. Apply this passage check only to sections that must enter the opening.',
     },
     table: [
@@ -2932,7 +2932,7 @@ const miBendAndTransitionReference = [
     anchor: 'mi-thermocouple-bend-and-transition-reference',
     drawing: {
       src: '/assets/heatthermo-mi-thermocouple-bend-and-transition-reference.webp', width: 2304, height: 1776,
-      alt: 'WIKA TC40 five-diameter bend calculation giving 15 mm for a 3 mm sheath and 30 mm for a 6 mm sheath, and a schematic identifying the transition sleeve as a separate restricted section',
+      alt: 'Mineral-insulated thermocouple diagram showing TC40 five-diameter bend calculations and the separate tip and lead-transition restrictions',
       caption: 'The five-diameter calculation gives 15 mm for a 3 mm sheath and 30 mm for a 6 mm sheath. The transition remains a restricted section even when its outside diameter matches the sheath. The schematic identifies regions and does not set their production lengths.',
     },
     table: [
