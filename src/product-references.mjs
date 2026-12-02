@@ -4000,7 +4000,99 @@ const extensionCopperTransitionReference = [
   },
 ];
 
+const typeEIntervalSensitivityReference = [
+  'Type E Thermocouple Sensitivity: State the Temperature Interval',
+  [
+    'The Type E table in ',
+    ['NIST Monograph 175, Table B5.1.1, page B62', 'https://doi.org/10.6028/NIST.MONO.175'],
+    ' gives nominal output relative to a 0°C reference junction. The selected points below show that the average voltage change per degree differs between temperature intervals. Use the Type E reference function for conversion and evaluate the ordered tolerance and installed measurement separately.',
+  ],
+  {
+    anchor: 'type-e-output-and-interval-sensitivity',
+    drawing: {
+      src: '/assets/heatthermo-type-e-output-and-interval-sensitivity.webp', width: 2304, height: 1776,
+      alt: 'Type E thermocouple nominal outputs at 0, 100 and 200 C with a 0 C reference, comparing finite-interval mean sensitivities of 63.19 and 71.02 microvolts per degree',
+      caption: 'At a 0°C reference junction, the NIST table lists E(0°C) = 0.000 mV, E(100°C) = 6.319 mV and E(200°C) = 13.421 mV. From these rounded table values, the mean voltage change is 63.19 µV/°C over 0–100°C and 71.02 µV/°C over 100–200°C. These finite-interval averages do not specify the local derivative at an arbitrary temperature or the accuracy of a finished probe.',
+    },
+    table: [
+      ['Nominal Type E field', 'Value or calculation', 'Required condition or scope'],
+      ['Output at 100°C', '6.319 mV', '0°C reference junction'],
+      ['Output at 200°C', '13.421 mV', '0°C reference junction'],
+      ['Mean change over 0–100°C', '(6.319 − 0.000) / 100 × 1000 = 63.19 µV/°C', 'Finite-interval mean from table values'],
+      ['Mean change over 100–200°C', '(13.421 − 6.319) / 100 × 1000 = 71.02 µV/°C', 'Finite-interval mean from table values'],
+    ],
+    tableNote: 'Keep the temperature interval and reference-junction conditions with a sensitivity figure. A finite difference between two tabulated points is not the pointwise Seebeck coefficient dE/dT, and neither interval average is a universal conversion factor for the full Type E span. Use the applicable reference function and the instrument’s specified reference-junction treatment. A relatively large nominal voltage change does not by itself establish probe tolerance, instrument accuracy, usable resolution or installed uncertainty. Review the ordered class and its temperature interval, calibration data where required, extension wiring, reference-junction effects, drift and installation. The NIST values describe a nominal reference relationship; they are not HeatThermo production-test results or an assembled probe service rating.',
+    links: [
+      ['Read the original NIST Type E reference table', 'https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nistmonograph175.pdf'],
+      ['Keep the existing Type E output points with their reference condition', '#reference-output'],
+      ['Review the ordered Type E tolerance class and interval', '#iec-thermocouple-tolerance'],
+      ['Compare reference functions and probe service requirements', '/guides/thermocouple-types/#thermocouple-reference-intervals'],
+    ],
+  },
+];
+
+const calibratorReferenceJunctionAccuracyReference = [
+  'Thermocouple Calibrator Source Accuracy: Include the Reference-Junction Condition',
+  [
+    'The ',
+    ['Fluke 714B Users Manual, January 2014, internal pages 27–30', 'https://media.fluke.com/beab1716-14dd-40d8-977b-b10800c246d2_original%20file.pdf'],
+    ' separates measurement and source accuracy columns, calibration periods and reference-junction conditions. For its Type K −100–400°C row, the one-year source limit is ±0.3°C with an external cold junction; the footnote says to add 0.2°C for the internal junction. Retain the complete condition when comparing instruments or writing a test plan.',
+  ],
+  {
+    anchor: 'thermocouple-calibrator-reference-junction-accuracy',
+    drawing: {
+      src: '/assets/heatthermo-thermocouple-calibrator-reference-junction-accuracy.webp', width: 2304, height: 1776,
+      alt: 'Fluke 714B Type K source accuracy reference showing the external-junction 0.3 C limit, internal-junction addition to 0.5 C and separate ambient, warm-up and one-year conditions',
+      caption: 'For the cited 714B Type K source row at −100–400°C, the one-year external-reference-junction limit is ±0.3°C. Applying the manual’s 0.2°C internal-junction addition gives ±0.5°C. The specifications assume 18–28°C ambient and 5 minutes warm-up. This is the stated accuracy-limit addition, not an uncertainty combination or a probe-accuracy claim.',
+    },
+    table: [
+      ['Cited 714B source condition', 'Type K −100–400°C, one-year column', 'How to retain the scope'],
+      ['External reference-junction condition', '±0.3°C', 'Use the specified external-reference test arrangement'],
+      ['With the stated internal-junction addition', '±(0.3 + 0.2) = ±0.5°C', 'Apply the manual’s addition rule'],
+      ['Ambient and warm-up assumptions', '18–28°C; 5 minutes', 'Review additional terms outside the specified conditions'],
+    ],
+    tableNote: 'Use the accuracy row and function that match the intended source setpoint. The manual explicitly instructs an addition for the internal junction; root-sum-square would not implement that specification. Its footnote also excludes sensor inaccuracies. Do not present the source limit as the complete probe accuracy, the uncertainty on a calibration certificate, or a universal pass criterion for the device under test. Define whether the procedure sources thermocouple temperature or raw millivolts, how the receiving instrument treats its reference junction, and which leads, connectors and terminal temperatures are included. Follow the selected model’s specified arrangement; the reference footnote alone is not evidence of a user-selectable external-CJC menu. Evaluate the actual test uncertainty and apply the required acceptance limits and decision rule.',
+    links: [
+      ['Retain the existing 714B and 725 source/loop comparison', '#thermocouple-calibrator-type-k-comparison'],
+      ['Define the transmitter or receiving-instrument test scope', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
+      ['Separate readout-only and probe-pair accuracy', '/temperature-sensors/digital-thermometers/reference/#reference-thermometer-readout-and-probe-accuracy'],
+    ],
+  },
+];
+
+const tanklessVoltageActivationReference = [
+  'Tankless Water Heater Element Review: Voltage, Power Configuration and Activation Flow',
+  [
+    'The ',
+    ['Stiebel Eltron DHC-E Trend & Plus technical specifications, revision 6.2025', 'https://www.stiebel-eltron-usa.com/sites/default/files/pdf/tech-specs-dhc-e-trend-plus.pdf'],
+    ' list different complete-heater power fields for voltage and low/high configuration. The DHC-E 8/10-2 Plus example below helps identify what must accompany a replacement inquiry. These are ratings of the named complete appliance; they do not identify an interchangeable loose element, its internal circuits or HeatThermo ratings.',
+  ],
+  {
+    anchor: 'tankless-heater-voltage-stage-and-activation-flow',
+    drawing: {
+      src: '/assets/heatthermo-tankless-heater-voltage-stage-and-activation-flow.webp', width: 2304, height: 1776,
+      alt: 'Tankless water heater reference comparing DHC-E 8/10-2 Plus low and high power at 240 and 208 V, separating the family activation-flow threshold from outlet-temperature capacity and spare-element identification',
+      caption: 'For DHC-E 8/10-2 Plus, the source lists low/high power of 7.2/9.6 kW at 240 V and 5.4/7.2 kW at 208 V. The cited family table separately states 1.0 L/min minimum water flow to activate the unit. Activation alone does not establish the flow that will meet a required outlet temperature, or a bare element’s allowable cooling flow.',
+    },
+    table: [
+      ['DHC-E 8/10-2 Plus supply', 'Source low configuration', 'Source high configuration'],
+      ['240 V', '7.2 kW', '9.6 kW'],
+      ['208 V', '5.4 kW', '7.2 kW'],
+    ],
+    tableNote: 'Identify the actual equipment model, supply under load and approved power configuration. The family’s 1.0 L/min activation field is a complete-unit operating condition, not a guarantee of target outlet temperature or a general dry-fire/cooling limit for a loose element. The source sizing guide states that flow values shown for 240 V models apply with 240 V service. Review the appropriate voltage data, inlet-temperature range, required outlet temperature, flow and control/protection behavior together. For a spare element, obtain the original part identification, chamber and seal dimensions, active and cold lengths, terminals and internal circuit ratings. Do not infer a single element’s resistance, circuit allocation or interchangeability from the complete-heater series name or low/high power fields.',
+    links: [
+      ['Read the manufacturer’s DHC-E Plus product overview', 'https://www.stiebel-eltron-usa.com/products/dhc-e-plus-point-of-use-electric-tankless-water-heaters'],
+      ['Retain the source sizing guide’s voltage and inlet-temperature conditions', 'https://www.stiebel-eltron-usa.com/sites/default/files/pdf/sizing-guide-dhc-e-trend-plus.pdf'],
+      ['Distinguish flow-through duty from warm-up and holding loads', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'],
+      ['Identify the rated circuit before evaluating element resistance', '/guides/heating-element-resistance/'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['type-e', typeEIntervalSensitivityReference],
+  ['thermocouple-calibrators', calibratorReferenceJunctionAccuracyReference],
+  ['tankless-water-heater-elements', tanklessVoltageActivationReference],
   ['rtd-temperature-transmitters', rtdLowSupplyLoopBudgetReference],
   ['type-s', typeSInputOutputReference],
   ['thermocouple-extension-wire', extensionCopperTransitionReference],

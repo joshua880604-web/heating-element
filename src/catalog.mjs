@@ -871,6 +871,7 @@ export const products = [
       'Show the element in the flow chamber and identify its sealing face, active length and terminal positions. Include the approved operating conditions.',
       { table: [
         ['Review item', 'Include in your inquiry'],
+        [['Identify voltage, power configuration and activation separately', '#tankless-heater-voltage-stage-and-activation-flow'], 'The named complete-heater example has different power fields at 240 V and 208 V. Its activation flow does not establish target outlet temperature or bare-element interchangeability.'],
         ['Chamber and mounting', 'Give the profile, insertion datum and available clearances, including the required gasket or seal specification and mounting dimensions.'],
         ['Water and duty', 'Specify minimum and normal flow, pressure, water chemistry and inlet and target outlet temperatures for the equipment.'],
         [['Rating and circuit', '/guides/heating-element-resistance/'], 'Give the original voltage and watts per circuit, terminal positions and equipment protection and test requirements.'],
@@ -879,6 +880,10 @@ export const products = [
     ],
     use: 'Typical inquiries include OEM flow-through water heating assemblies and replacement elements with a documented chamber design.',
     questions: [
+      ["Does a tankless heater series name alone identify its power rating?", "No. The cited DHC-E 8/10-2 Plus complete heater lists low/high power of 7.2/9.6 kW at 240 V and 5.4/7.2 kW at 208 V. Identify the actual model, supply and approved configuration. Those complete-unit fields do not identify an interchangeable loose element."],
+      ["Does reaching the published activation flow guarantee the required outlet temperature?", "No. The cited family’s 1.0 L/min field is the minimum water flow to activate the unit. Outlet-temperature capability also depends on inlet temperature, flow, available power and control limits. Use the sizing data for the actual supply voltage and duty."],
+      ["Can complete-heater low/high power fields determine a spare element’s resistance or circuit allocation?", "No. Obtain the original part identification, internal circuit rating, terminal layout and approved replacement information. Complete-unit power configurations do not by themselves define the resistance, power split, mounting or protection requirements of each loose element."],
+
       ['What information identifies a replacement tankless element?', 'Send the equipment model, original element marking and drawing or photos. Include the sealing and mounting dimensions, electrical rating and terminal layout.'],
       ['Why is minimum water flow needed in a tankless heater inquiry?', 'Water flow affects heat removal from the element. Provide the minimum specified by the equipment manufacturer and the protection requirements for low-flow conditions.'],
     ],
@@ -2108,6 +2113,7 @@ export const products = [
       'Confirm the instrument is configured for the Type E reference function. Provide the measurement interval and description of the process to guide the probe design.',
       { table: [
         ['Selection factor', 'What to specify'],
+        [['Read output and interval-average sensitivity separately', '#type-e-output-and-interval-sensitivity'], 'NIST nominal values give different mean voltage changes over 0–100°C and 100–200°C. Keep the interval and reference conditions with the calculation and evaluate accuracy separately.'],
         ['Signal and accuracy', 'Provide the Type E instrument model, measurement interval and allowable error. Probe tolerance, instrument accuracy and installation each affect the reading.'],
         ['Sheath and mount', 'Define process exposure, sheath material, installed insertion depth and mounting dimensions to locate the sensing point.'],
         [['Junction and response', '/guides/grounded-vs-ungrounded-thermocouples/'], 'State response and electrical isolation requirements so the junction can be selected for the installation.'],
@@ -2118,6 +2124,10 @@ export const products = [
     ],
     use: 'Type E probes are considered for process monitoring, test equipment and OEM replacements with compatible Type E instrumentation.',
     questions: [
+      ["Can I use one fixed microvolt-per-degree value for every Type E temperature?", "Use the applicable reference function. From NIST’s rounded 0°C-reference table values, the mean change is 63.19 µV/°C over 0–100°C and 71.02 µV/°C over 100–200°C. The interval and reference-junction treatment must accompany any voltage-to-temperature calculation."],
+      ["Is an interval-average Type E sensitivity the local Seebeck coefficient at a test point?", "No. A finite difference uses the voltage change between two temperatures. The local Seebeck coefficient is the reference function’s derivative at the point. State which quantity is required and retain the applicable temperature and reference conditions."],
+      ["Does a larger Type E voltage signal by itself establish better installed accuracy?", "No. Nominal voltage change does not establish the finished probe’s tolerance, usable instrument resolution or measurement uncertainty. Review the ordered class and interval, calibration data, extension wiring, reference-junction effects, drift and installation."],
+
       ['What is a Type E thermocouple?', 'Type E is a nickel-chromium and copper–nickel pair that generates a relatively large change in voltage as the sensing temperature changes. It requires the Type E reference function and matching measurement wiring.'],
       ['How do I identify Type E thermocouple wire polarity?', 'Under US ANSI/ASTM conventions, the positive conductor is purple and the negative is red. Under IEC 60584-3, the positive conductor is violet and the negative is white. Verify the pair designation, cable standard and instrument terminal markings before connecting.'],
     ],
@@ -6364,6 +6374,7 @@ export const products = [
       'Send the test plan or instrument input specification. Identify which functions are needed and how each result will be verified.',
       { table: [
         ['Selection detail', 'Include in your inquiry'],
+        [['Retain the source accuracy’s reference-junction condition', '#thermocouple-calibrator-reference-junction-accuracy'], 'The cited 714B Type K source figure has separate internal-junction, ambient, warm-up and calibration-period conditions. Use the selected procedure and evaluate the complete test scope.'],
         [['Signal source and Type K examples', '#thermocouple-calibrator-type-k-comparison'], 'Give the required thermocouple types, setpoints or millivolt outputs, and the controller or transmitter input and connector.'],
         [['Measurement and compensation', '/glossary/#cold-junction-compensation'], 'Specify the read mode and input range, accuracy and reference junction conditions. Include the required compensation method.'],
         ['Calibration and evidence', 'State the acceptance criteria, test points and any required uncertainty, traceability or documentation for the supplied instrument.'],
@@ -6372,6 +6383,10 @@ export const products = [
     ],
     use: 'Typical inquiries include industrial maintenance, instrument checks and OEM verification of compatible thermocouple inputs.',
     questions: [
+      ["Does the 714B Type K ±0.3°C source figure apply without a reference-junction condition?", "The cited manual’s Type K −100–400°C one-year source row gives ±0.3°C with an external cold junction. Its internal-junction footnote adds 0.2°C, giving a ±0.5°C limit. Retain the stated 18–28°C ambient, 5-minute warm-up and source-column conditions."],
+      ["Can the source accuracy limit be used directly as the complete probe accuracy or test uncertainty?", "No. The cited manual excludes sensor inaccuracies. A source specification is also not a calibration-certificate uncertainty or a universal acceptance limit. Define the test scope, connection and reference-junction arrangement and evaluate the actual uncertainty and required decision rule."],
+      ["Can raw millivolts and simulated thermocouple temperature use the same setup without review?", "Confirm the selected model’s source mode and how the receiving instrument treats its reference junction. Use the specified leads, connectors and terminal-temperature conditions. A nominal 0°C-reference table value alone does not define the complete simulation setup."],
+
       ['What is the difference between source and measure modes?', 'Source mode provides the specified simulated signal to an input under test. Measure mode reads an applied signal. Identify the types, ranges and accuracy needed for each mode.'],
       ['What is needed to check a complete thermocouple probe?', 'For a complete probe test, specify a suitable temperature source and reference measurement, test points and acceptance criteria. Signal simulation is used when checking the receiving instrument input.'],
     ],
@@ -11271,6 +11286,7 @@ export const guides = [
       ['Verify a transmitter or controller input', 'Apply known inputs over the configured range. Match the input configuration and use the specified reference-junction arrangement for thermocouple simulation. For a linear 4–20 mA temperature span from 0 to 100 °C, the expected outputs are 4 mA at 0 °C, 12 mA at 50 °C and 20 mA at 100 °C. Use the actual configured span and transfer function for the equipment.', {
         links: [
           ['Compare thermocouple calibrators for Type K and loop checks', '/temperature-controls/thermocouple-calibrators/#thermocouple-calibrator-type-k-comparison'],
+          ['Retain the calibrator source accuracy’s reference-junction and environmental conditions', '/temperature-controls/thermocouple-calibrators/#thermocouple-calibrator-reference-junction-accuracy'],
           ['Compare Pt100 and Pt1000 calibrator excitation limits', '/temperature-controls/rtd-calibrators/#rtd-calibrator-excitation-comparison'],
           ['Compare RTD transmitter inputs and loop loads', '/temperature-controls/rtd-transmitters/#rtd-transmitter-wiring-and-loop-load'],
           ['Check low-supply loop voltage at normal and higher output currents', '/temperature-controls/rtd-transmitters/#rtd-transmitter-low-supply-loop-budget'],
@@ -11442,6 +11458,7 @@ export const guides = [
           [['B', thermo + 'type-b/'], ['0 to 1,820 °C', nistThermocoupleReference]],
         ],
         tableNote: 'These are reference function intervals. Use the specified working limits of the complete probe, cable and instrument when selecting an assembly.',
+        links: [['Review Type E nominal output and interval-average sensitivity', thermo + 'type-e/#type-e-output-and-interval-sensitivity']],
       }],
       ['Define the complete assembly', 'The alloy type is only one input. Sheath, insulation, junction, connector and extension wire can impose their own limits. Include expected peak temperature, probe depth, vibration and the mounting interface in a request.', {
         links: [
@@ -12756,6 +12773,7 @@ export const guides = [
           ['Identify a spa heater assembly by its original part and control platform', immersion + 'hot-tub/#spa-heater-part-and-control-platform'],
           ['Separate oil heater process ports, thermostat scale and cold-flow requirements', circulation + 'inline-oil/#inline-oil-heater-process-ports-and-control-range'],
           ['Check a circulation heater order number and temperature boundaries', circulation + '#circulation-heater-order-and-temperature-boundaries'],
+          ['Separate tankless heater voltage, power configuration and activation flow', immersion + 'tankless-water-heaters/#tankless-heater-voltage-stage-and-activation-flow'],
         ],
       }],
       ['Match the heater to the tank opening', 'Check the available opening, insertion clearance and how the heater can be removed for service.', {
