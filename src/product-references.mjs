@@ -3823,7 +3823,100 @@ const bareWireDiameterLoopReference = [
   },
 ];
 
+const infraredCalibrationTargetReference = [
+  'Infrared Thermocouple Selection: Calibrated Band, Target and Working Distance',
+  [
+    'The ',
+    ['Omega OS36 datasheet, pages J-47 and J-48', 'https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/OS36.pdf'],
+    ' separates the base OS36 sensor’s range-code calibration bands from the receiving instrument’s thermocouple input range. It also qualifies accuracy by target emissivity and distance. These manufacturer examples help review a noncontact measurement; they are not HeatThermo sensor ratings or evidence of accuracy on an untested process surface.',
+  ],
+  {
+    anchor: 'infrared-thermocouple-calibration-band-and-target',
+    drawing: {
+      src: '/assets/heatthermo-infrared-thermocouple-calibration-band-and-target.webp', width: 2304, height: 1776,
+      alt: 'Infrared thermocouple OS36 Type K calibration bands for 80F and 140F range codes, with separate 60 degree field of view, 12.7 mm qualified distance and target emissivity conditions',
+      caption: 'The source OS36-K-(*) ordering pattern selects a range code: OS36-K-80F corresponds to 10–49°C and OS36-K-140F to 25–80°C in its 2% accuracy range chart. For the cited base OS36, the source specifies 60° field of view, accuracy conditions for target distances up to 12.7 mm and target emissivity 0.8–1.0. The band plot uses one temperature scale; it is not a spot-size or mechanical drawing.',
+    },
+    table: [
+      ['Omega source configuration', 'Output and selected range code', 'Source 2% accuracy band'],
+      ['OS36-K-80F', 'Type K-compatible output / 80F code', '10–49°C (50–120°F)'],
+      ['OS36-K-140F', 'Type K-compatible output / 140F code', '25–80°C (80–180°F)'],
+    ],
+    tableNote: 'The accuracy statement is ±2% of nominal range with a blackbody source; repeatability is separately ±1% of reading. Do not substitute one denominator for the other or infer an absolute temperature error without the applicable definition. The range code does not mean a fixed target temperature, and the readout’s full Type K range does not extend the sensor’s calibrated band. A 60° field of view alone does not establish a precise spot diameter or accuracy at a longer distance. Retain the selected optic’s target-size and distance specification, surface emissivity, alignment and background reflection. The stated emissivity range does not by itself establish a user-adjustable emissivity function. Include any window, dust or steam in the optical review. The same datasheet separates operating body ambient of −18–85°C from a 27–93°C temperature-compensation statement; do not treat those as the same field. Confirm the actual output curve, polarity and reference compensation with the receiving instrument, then compare the installed target against an appropriate reference. Conditions for the base OS36 must not be transferred to OS36-2, -5 or -10 variants.',
+    links: [
+      ['Read the manufacturer’s base OS36 product overview', 'https://www.dwyeromega.com/en-us/stainless-steel-housing-ir-sensor-with-thermocouple-outputs/p/OS36'],
+      ['Define repeatable targets and comparison conditions', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'],
+      ['Review spot size and the target at the installed distance', '/glossary/#infrared-spot-size'],
+    ],
+  },
+];
+
+const referenceReadoutProbeAccuracyReference = [
+  'Reference Thermometer Accuracy: Readout Only, Probe Pair and Actual Comparison',
+  [
+    'The ',
+    ['Fluke 1524 product specifications', 'https://www.fluke.com/en-us/product/calibration-tools/temperature-calibrators/fluke-calibration-1524'],
+    ' label PRT equivalent temperature accuracy as “Readout only.” The ',
+    ['1524 brochure 260112a-en, pages 3–4', 'https://media.fluke.com/8ecd1e55-2824-4780-966a-b3fb0179b018_original%20file.pdf'],
+    ' separately lists selected readout/probe combinations. Comparing the PRT fields at the same temperatures shows why the readout specification must not be used as the complete reference-system specification. These are published manufacturer accuracy examples, not HeatThermo ratings or accreditation.',
+  ],
+  {
+    anchor: 'reference-thermometer-readout-and-probe-accuracy',
+    drawing: {
+      src: '/assets/heatthermo-reference-thermometer-readout-and-probe-accuracy.webp', width: 2304, height: 1776,
+      alt: 'Reference thermometer accuracy comparison at 0 and 100 degrees Celsius showing Fluke 1524 PRT readout-only specifications versus the 1524 and 5615-6 probe combination and separate calibration setup effects',
+      caption: 'At 0°C the published 1524 PRT readout-only field is ±0.015°C, while the 1524 + 5615-6 PRT combination is ±0.021°C. At 100°C they are ±0.019°C and ±0.028°C respectively. The combination footnote includes readout accuracy, probe calibration and probe drift. The brochure states 13–33°C ambient for best accuracy. These are accuracy specifications, not the uncertainty of a particular calibration comparison.',
+    },
+    table: [
+      ['Published Fluke configuration and scope', 'At 0°C', 'At 100°C'],
+      ['1524 PRT equivalent temperature accuracy, readout only', '±0.015°C', '±0.019°C'],
+      ['1524 with 5615-6 PRT, selected readout/probe combination', '±0.021°C', '±0.028°C'],
+    ],
+    tableNote: 'Keep the probe type and curve, point, readout configuration and environmental conditions with each field. The separate ±0.002°C thermistor readout-only value at 0°C is not the PRT combination accuracy. A published combination specification is also not a standard uncertainty, expanded certificate uncertainty or the uncertainty of the complete comparison. Do not subtract the readout-only bound from the combination bound, or apply root-sum-square to those bounds, to invent a probe uncertainty. Review the actual probe/readout identifiers, applicable calibration data and corrections, drift, immersion and ambient conditions. Include source stability, working-zone uniformity, loading and the test arrangement in the comparison’s uncertainty evaluation. Apply the selected manufacturer’s full conditions outside the best-accuracy ambient band. Obtain the required documentation for the actual configuration rather than assigning a manufacturer’s best-case headline or certificate scope to every probe.',
+    links: [
+      ['Specify the reference, source and uncertainty required by the comparison', '/guides/temperature-sensor-calibration/#calibration-reference-and-source'],
+      ['Review dry-block working depth and insert fit', '/temperature-controls/dry-block-calibrators/#dry-block-calibrator-model-comparison'],
+      ['Review a liquid bath’s working zone and probe support', '/temperature-controls/calibration-baths/#calibration-bath-model-comparison'],
+    ],
+  },
+];
+
+const limitRelayResetTimerReference = [
+  'Temperature Limit Controller: Relay Contacts, Reset Mode and Input Fault Timer',
+  [
+    'The ',
+    ['Omega CN7400 datasheet', 'https://assets.dwyeromega.com/pdf/process-control-and-monitoring-devices/controllers/pid-controllers/CN7400.pdf'],
+    ' distinguishes the CN7430 and CN7434 relay configurations. The ',
+    ['M4442 manual, version 11/14/07, internal pages 16–18', 'https://assets.dwyeromega.com/manuals/process-control-and-monitoring-devices/controllers/pid-controllers/M4442.pdf'],
+    ' separately defines output action, reset and input-fault timing. Use this example to specify the events the complete heater shutdown circuit must handle. It does not establish HeatThermo controller ratings, equipment approval or the suitability of a particular safety function.',
+  ],
+  {
+    anchor: 'temperature-limit-relay-reset-and-fault-timer',
+    drawing: {
+      src: '/assets/heatthermo-temperature-limit-relay-reset-and-fault-timer.webp', width: 2304, height: 1776,
+      alt: 'Temperature limit controller reference comparing CN7430 NO and CN7434 NO plus NC relays, separate automatic and manual reset settings and input fault timing in minutes before verified heater cutoff',
+      caption: 'CN7430 lists a single normally open relay; CN7434 lists normally open and normally closed relays. The source rates SPST contacts at 3 A resistive or 1.5 A inductive at 240 Vac. S1St, S1rE and S1Pi are separate settings for output state, reset and power interruption. InPt is OFF or 0.1–540.0 minutes; 0.1 minute equals 6 seconds. That conversion is neither a recommended delay nor the total time to remove heater power. The graphic is a functional review, not a terminal wiring diagram.',
+    },
+    table: [
+      ['Source field', 'Published example', 'What the equipment review must establish'],
+      ['CN7430 / CN7434 hardware', 'Single NO / NO + NC relays; 3 A resistive or 1.5 A inductive at 240 Vac', 'The selected output, receiving cutoff device and actual load rating'],
+      ['S1St output state', 'Eng energizes at setpoint; dEng de-energizes at setpoint', 'Required NO/NC state under the selected high/low limit logic'],
+      ['S1rE and S1Pi', 'OnOf automatic reset through SP1d / HoLd manual acknowledgement; power-restoration behavior set separately', 'Reset conditions, power return and whether a separate restart is required'],
+      ['InPt input fault timer', 'OFF or 0.1–540.0 minutes; outputs forced de-energized after the timer started by a recognized input fault', 'Detected fault types, configured delay, output state and measured heater cutoff response'],
+    ],
+    tableNote: 'Normally open or normally closed describes the relay contact hardware, not the complete trip function. With S1St Eng, the manual says NO closes and NC opens at setpoint; with dEng, NO opens and NC closes. Review that setting together with high/low action and the approved equipment circuit. S1rE OnOf resets automatically when the process returns through SP1d; HoLd requires manual acknowledgement. The selected S1Pi setting separately controls power-restoration behavior, so reset mode alone does not define what happens after a supply interruption. InPt starts for an input fault recognized by this controller and forces outputs de-energized after the selected time. OFF disables this timer’s action, not necessarily every other protection function. A physical thermocouple short can still produce a plausible temperature and may not be recognized as a fault. Verify the applicable open, short and out-of-range detection cases on the selected model. The 0.1 × 60 = 6 seconds example excludes detection and external cutoff response. Neither a controller output indication nor reset acknowledgement proves the actual heater power state; verify the complete shutdown, power-restoration, reset and restart sequence against the equipment requirements.',
+    links: [
+      ['Define which sensor, input and cutoff function the test covers', '/guides/temperature-sensor-calibration/#decide-which-part-of-the-measurement-chain-to-check'],
+      ['Provide the heater control-panel drawing and event requirements', '/temperature-controls/heater-control-panels/'],
+      ['Separate routine PID control from the specified limit function', '/temperature-controls/pid/'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['infrared-thermocouple-sensors', infraredCalibrationTargetReference],
+  ['reference-thermometers', referenceReadoutProbeAccuracyReference],
+  ['temperature-limit-controllers', limitRelayResetTimerReference],
   ['flexible-sheathed-thermocouples', formedThermocoupleLengthReference],
   ['high-temperature-thermocouple-wire', highWireModelInsulationReference],
   ['bare-wire-thermocouples', bareWireDiameterLoopReference],

@@ -6002,6 +6002,7 @@ export const products = [
       'For a safety limit temperature controller inquiry, provide the equipment shutdown specification and control drawing. Document the expected state of the controller output and the resulting state of the heater for each event below.',
       { anchor: 'temperature-limit-trip-and-reset', table: [
         ['Review item', 'Include in your inquiry'],
+        [['Review relay hardware, configured state and fault timing separately', '#temperature-limit-relay-reset-and-fault-timer'], 'The CN7400 source distinguishes NO/NC contacts, output and reset settings, and an input-fault timer measured in minutes. Verify the actual heater cutoff and restart sequence.'],
         ['High-limit trip', 'Mark the sensing point, input type, setpoint and allowable deviation. Give the required output contacts or signal, the receiving cutoff device and the expected state after a trip.'],
         ['Manual reset', 'Describe what must be true before the trip can be reset, who can reset it and whether a separate restart command is required.'],
         ['Sensor fault and power restoration', 'List the required response to an open or shorted sensor where applicable. Specify the output state on loss of control power and whether an existing trip must be retained when power returns.'],
@@ -6011,6 +6012,10 @@ export const products = [
     ],
     use: 'Typical inquiries include heater systems with a specified temperature limit function, including ovens, tanks and OEM process equipment.',
     questions: [
+      ["Does an NO or NC relay label alone define a temperature limit trip?", "No. In the cited CN7400 manual, S1St Eng energizes the selected output at setpoint, closing NO and opening NC; dEng de-energizes it, opening NO and closing NC. Review the high/low action, configuration and actual cutoff circuit and verify the resulting heater power state."],
+      ["Are manual reset and power-restoration behavior the same setting?", "No. The source S1rE OnOf mode resets automatically when the process returns through SP1d, while HoLd requires manual acknowledgement. S1Pi separately determines power-restoration behavior. Specify and test the reset conditions and whether the equipment needs a separate restart command."],
+      ["Does a limit controller always remove heater power immediately after a sensor fault?", "Do not assume that. The cited InPt setting is OFF or 0.1–540.0 minutes; a recognized input fault starts the timer and expiry forces controller outputs de-energized. A 0.1-minute setting is 6 seconds of timer delay, excluding detection and external cutoff response. A physical thermocouple short can still produce a plausible reading. Verify the selected model’s detection and the complete shutdown sequence."],
+
       ['How does a limit controller differ from a PID temperature controller?', 'A PID controller regulates routine operation around a setpoint. A limit controller monitors for a specified out-of-range condition and signals the equipment’s shutdown circuit.'],
       ['Can I specify manual reset after a limit trip?', 'Include the required manual reset and conditions for allowing a reset. Check that the selected model and complete circuit meet the equipment specification.'],
     ],
@@ -7646,6 +7651,7 @@ export const products = [
       'Share the sensor under test, reference source and measurement requirements. Include the probe and readout as a system when specifying uncertainty.',
       { table: [
         ['Selection input', 'What to provide'],
+        [['Separate readout-only and probe-pair accuracy', '#reference-thermometer-readout-and-probe-accuracy'], 'The source PRT examples use different accuracy fields for a readout alone and a named probe pair. Neither field is the uncertainty of the actual comparison setup.'],
         [['Temperature points and uncertainty', '/guides/temperature-sensor-calibration/'], 'Give the test points, required uncertainty and documentation. Include uncertainty contributions from the source and setup.'],
         [['Fit in the reference source', '/temperature-controls/dry-block-calibrators/'], 'For a dry block give insert bore and usable depth. For a bath give the medium, immersion and probe support.'],
         ['Probe and readout', 'Identify the input, compatible probe, cable and correction data required for the pair.'],
@@ -7654,6 +7660,9 @@ export const products = [
     ],
     use: 'Typical inquiries include comparison calibration and verification of temperature probes in maintenance shops and industrial laboratories.',
     questions: [
+      ["Does a reference thermometer’s ±0.002°C headline apply to a PRT probe system?", "The cited Fluke 1524 table gives ±0.002°C for thermistor readout-only operation at 0°C. Its PRT readout-only value at 0°C is ±0.015°C, and the brochure’s 1524 + 5615-6 PRT combination is ±0.021°C. Use the exact probe type, configuration, temperature and conditions."],
+      ["Can published readout/probe accuracy be used directly as calibration comparison uncertainty?", "No. The published accuracy field is not a certificate uncertainty or the complete comparison uncertainty. Review the identified probe and readout, corrections, drift, immersion, environment, source stability and uniformity, loading and procedure. Do not subtract or RSS the published accuracy bounds to invent a probe uncertainty."],
+
       ['Is the displayed resolution the uncertainty of a reference thermometer?', 'Resolution is the smallest displayed step. Evaluate calibration uncertainty, drift, immersion, source uniformity and other measurement effects to determine the uncertainty of the comparison.'],
       ['What should a reference thermometer certificate identify?', 'Confirm the covered probe and readout, calibration points, reported corrections or results, uncertainty and the traceability documentation required by the project.'],
     ],
@@ -7821,6 +7830,7 @@ export const products = [
       'Mark the target and sensor location on a section view. Include the receiving instrument’s input specification.',
       { table: [
         ['Selection detail', 'What to provide'],
+        [['Compare the calibrated band with the optical conditions', '#infrared-thermocouple-calibration-band-and-target'], 'The source OS36 range codes select temperature bands; its Type K output, 60° field of view and qualified target distance remain separate requirements.'],
         [['Spot size at the target', '/glossary/#infrared-spot-size'], 'Give the smallest target width and the working distance. Account for alignment and movement so the target fills the measurement spot.'],
         [['Surface and optical path', '/temperature-sensors/handheld-infrared-pyrometers/'], 'Specify emissivity, surface condition, nearby hot objects and any window, dust or steam between the sensor and the target.'],
         [['Output and readout', '/guides/thermocouple-wire-color-code/'], 'Check the specified signal curve, polarity and reference compensation required by the sensor. Compare its calibrated span with the expected temperatures.'],
@@ -7829,6 +7839,10 @@ export const products = [
     ],
     use: 'Typical inquiries include fixed measurement of moving sheets, heated parts and otherwise inaccessible surfaces on OEM equipment.',
     questions: [
+      ["Do OS36 80F and 140F codes specify a fixed target temperature or the full Type K range?", "No. The source range chart gives 10–49°C for the 80F code and 25–80°C for 140F as its 2% accuracy bands. They select calibration bands for the source OS36-K configuration. The receiving instrument’s full Type K input range does not extend the optical sensor’s calibrated band."],
+      ["Does a 60° field of view qualify an infrared thermocouple at any working distance?", "No. The cited base OS36 specifies accuracy for target distances up to 12.7 mm and target emissivity between 0.8 and 1.0. Check the selected optic’s target-size and distance conditions, alignment, reflections and any window. An angle alone does not establish a precise spot diameter or longer-distance accuracy."],
+      ["Is ±2% of nominal range the same as ±2% of the infrared temperature reading?", "No. The source states accuracy as ±2% of nominal range with a blackbody source and separately states repeatability as ±1% of reading. Keep the definitions and test conditions with each field, and verify the actual target and installed readout against an appropriate reference."],
+
       ['Can an infrared thermocouple sensor use an existing Type K input?', 'Use the sensor documentation to confirm the simulated thermocouple type, calibrated span, polarity and recommended input configuration. Check the installed reading against a suitable reference.'],
       ['Will it measure through a protective window?', 'Check whether the window transmits the sensor’s infrared wavelength band. Include its material, thickness and position in the optical review.'],
     ],
@@ -11194,7 +11208,7 @@ export const guides = [
           ['Electronic input verification', 'Apply known millivolts or resistance values at the instrument input using the appropriate sensor settings.'],
           ['Complete measurement chain', 'Apply known temperatures at the probe and record the final display or loop output with the intended wiring and configuration.'],
         ],
-        links: [['Separate digital thermometer resolution, specified accuracy and display ambient limits', '/temperature-sensors/digital-thermometers/#digital-thermometer-resolution-and-accuracy']],
+        links: [['Separate digital thermometer resolution, specified accuracy and display ambient limits', '/temperature-sensors/digital-thermometers/#digital-thermometer-resolution-and-accuracy'], ['Verify limit-controller output, reset and input-fault timing against actual heater cutoff', '/temperature-controls/temperature-limit-controllers/#temperature-limit-relay-reset-and-fault-timer']],
       }],
       ['Choose the temperatures, reference and source', [
         'Use test points that reflect process conditions and any critical limits. Check that the ',
@@ -11207,6 +11221,7 @@ export const guides = [
           [['Dry block range and insert examples', '/temperature-controls/dry-block-calibrators/#dry-block-calibrator-model-comparison'], 'Check insert bore fit, usable depth, working zone and loading for the test and reference probes.'],
           [['Liquid calibration bath range and depth examples', '/temperature-controls/calibration-baths/#calibration-bath-model-comparison'], 'Check fluid compatibility, usable depth, probe holders and uniformity where the sensing regions are placed.'],
         ],
+        links: [['Compare reference-thermometer readout-only and named probe-pair accuracy', '/temperature-sensors/digital-thermometers/reference/#reference-thermometer-readout-and-probe-accuracy']],
       }],
       ['Compare readings at stable test points', 'Place the reference and test sensing regions in the verified working zone. Reach the intended immersion depth and let both readings stabilize. Record the reference temperature and the device reading at each point. Calculate the deviation by subtracting the reference reading from the device reading. For a dial thermometer, follow the stem immersion requirements.', {
         table: [
@@ -11214,6 +11229,7 @@ export const guides = [
           [['Thermocouple', '/guides/thermocouple-wire-color-code/'], 'Match the thermocouple type, polarity, extension wire and reference-junction treatment to the readout.'],
           [['Pt100 or Pt1000 RTD', '/guides/pt100-wiring-diagram/'], 'Confirm the resistance curve, wire count and measurement setup. Include lead resistance and self-heating in the review where they affect the result.'],
         ],
+        links: [['For an infrared thermocouple, retain calibration-band, emissivity and working-distance conditions', '/temperature-sensors/infrared-thermocouples/#infrared-thermocouple-calibration-band-and-target']],
       }],
       ['Example calibration record at three temperatures', 'Use the measured reference temperature to calculate the deviation. For example, a device reading of 50.15 °C and a reference reading of 49.98 °C give a deviation of +0.17 °C.', {
         anchor: 'calibration-record-example',
