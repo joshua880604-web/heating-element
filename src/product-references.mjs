@@ -3120,7 +3120,96 @@ const miniatureConnectorPitchReference = [
   },
 ];
 
+const standardConnectorPartReference = [
+  'Standard Type K Connector: Match the Plug, Jack and Local Temperature',
+  [
+    'Page 14-90 of the ',
+    ['Tempco Quick Disconnect Plug and Jack catalog', 'https://www.tempco.com/Tempco/Resources/14-Temp-Sensors-Resources/QuickDscnnctPlugJackCatalogPages.pdf'],
+    ' lists hollow-pin and solid-pin standard Type K plugs with the same mating jack. Identify the complete pair and its temperature construction before checking the installed fit.',
+  ],
+  {
+    anchor: 'standard-type-k-connector-part-and-body-rating',
+    drawing: {
+      src: '/assets/heatthermo-standard-type-k-connector-part-and-body-rating.webp', width: 2304, height: 1776,
+      alt: 'Standard Type K thermocouple connector chart matching TCA-101-102 hollow-pin and TCA-101-112 solid-pin plugs to TCA-102-102 jack, with spacing and body rating',
+      caption: 'The cited hollow-pin TCA-101-102 and solid-pin TCA-101-112 both pair with jack TCA-102-102. Standard-family spacing is 7/16 in (11.1125 mm), conductor capacity is up to 16 AWG and the regular body rating is 392 °F (200 °C). This chart is a part-selection reference rather than a mating or manufacturing drawing.',
+    },
+    table: [
+      ['Tempco standard Type K plug', 'Published pin construction', 'Mating jack'],
+      ['TCA-101-102', 'Hollow pins; ANSI yellow body', 'TCA-102-102'],
+      ['TCA-101-112', 'Solid pins; ANSI yellow body', 'TCA-102-102'],
+    ],
+    tableNote: 'The 16 AWG field describes the conductor connection; verify the finished cable diameter, cable entry and strain relief separately. The 200 °C field applies to the cited regular connector body at its installed location. The source high-temperature standard family uses brown bodies across multiple thermocouple types and paints the type on the body; color alone does not identify a Type K part. Confirm contact materials, polarity, engagement and housing clearance on the selected pair. These Tempco references do not establish a HeatThermo model rating or universal interchangeability.',
+    links: [
+      ['Check the mating geometry and recessed housing clearance', '#thermocouple-connector-replacement-checks'],
+      ['Compare the miniature family at its own dimensions', '/temperature-sensors/accessories/connectors/miniature/#miniature-thermocouple-connector-pitch-and-wire'],
+      ['Specify exposure at a high-temperature connector', '/temperature-sensors/accessories/connectors/high-temperature/#high-temperature-thermocouple-connector-fit-and-exposure'],
+      ['Identify the thermocouple type and conductor polarity', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'],
+    ],
+  },
+];
+
+const crimpSpliceAndSheathInsertReference = [
+  'Thermocouple Wire Splice or Sheath Crimping Insert?',
+  [
+    'The ',
+    ['Tempco Plug and Jack Accessories catalog, page 14-92', 'https://www.tempco.com/Tempco/Resources/14-Temp-Sensors-Resources/PlugJackAccessoryCatalogPages.pdf'],
+    ' labels brass crimping inserts by sheath diameter. They retain a sheathed assembly at a connector. This field does not specify a wire-splice barrel for the individual thermocouple conductors. Identify which object is being crimped before transferring a size from a catalog.',
+  ],
+  {
+    anchor: 'thermocouple-wire-splice-versus-sheath-insert',
+    drawing: {
+      src: '/assets/heatthermo-thermocouple-wire-splice-versus-sheath-insert.webp', width: 2304, height: 1776,
+      alt: 'Thermocouple crimp selection diagram separating two insulated conductor splice paths from a mechanical sheath-retaining insert sized by sheath outside diameter',
+      caption: 'A wire splice joins the individual circuit legs, with the positive and negative paths insulated from each other. A sheath-retaining insert grips the outer sheathed assembly. The schematic shows functions only; it does not define a sleeve bore, crimp profile, tooling dimension or approved repair procedure.',
+    },
+    table: [
+      ['Tempco mechanical insert reference', 'Source sheath-diameter field', 'What the field does not specify'],
+      ['TCA-112-105', '0.125 in; exact unit conversion 3.175 mm', 'Conductor size, splice-barrel bore or crimp height'],
+      ['TCA-112-107', '0.250 in = 6.35 mm', 'Conductor size, splice-barrel bore or crimp height'],
+    ],
+    tableNote: 'These two parts are sheath-retaining examples, not proposed wire-splice replacements. The source prints 3.17 mm beside 0.125 in; 3.175 mm above is the exact inch conversion, not an added manufacturing tolerance. For a conductor splice, obtain the sleeve specification and approved wire range, conductor material, solid or stranded construction, number of wires per barrel, strip length, die/profile and finished-crimp acceptance criteria. Specify joint insulation, support and installed temperature. A sheath outside diameter cannot establish those values; no generic crimp force, height or HeatThermo splice rating is inferred here.',
+    links: [
+      ['Specify the conductor grade and transition conditions', '/guides/thermocouple-wire-color-code/#extension-wire-and-compensating-cable'],
+      ['Check the actual stranded conductor and finished cable', '/temperature-sensors/accessories/extension-wire/stranded/#awg-conductor-dimensions'],
+      ['Select a detachable connection when service access requires it', '/temperature-sensors/accessories/connectors/#standard-type-k-connector-part-and-body-rating'],
+    ],
+  },
+];
+
+const pcbConnectorVariantReference = [
+  'PCB Thermocouple Connector: Mounting Variant, Hole Callout and Sensor Clip',
+  [
+    'The ',
+    ['Omega PCC-OST-SMP specification sheet', 'https://assets.dwyeromega.com/spec/PCC-OST-SMP_spec.pdf'],
+    ' separates horizontal PCC-SMP and vertical PCC-SMP-V constructions. Its page 2 drawings show different mounting layouts, while the ordering table identifies SMPW-series mating connectors. Review the mating interface and PCB pattern as separate drawings.',
+  ],
+  {
+    anchor: 'pcb-thermocouple-connector-mounting-variant-and-hole-callout',
+    drawing: {
+      src: '/assets/heatthermo-pcb-thermocouple-connector-mounting-variant-and-hole-callout.webp', width: 2304, height: 1776,
+      alt: 'PCB thermocouple connector reference comparing PCC-SMP horizontal and PCC-SMP-V vertical mounting, 20.8 and 26.0 mm shown-view dimensions and the optional TO-92 clip',
+      caption: 'The source drawings dimension the horizontal connector at 20.8 mm and the vertical version at 26.0 mm in the illustrated views. Each PCB pattern carries a Ø1.77 mm, four-places hole callout. This comparison does not reproduce a PCB footprint or supply hole coordinates, plating allowances or drill tolerances.',
+    },
+    table: [
+      ['Omega miniature PCB construction', 'Page 2 drawing reference', 'Optional cold-junction sensor retainer'],
+      ['PCC-SMP: horizontal', '20.8 mm shown-view dimension; separate PCB pattern', 'Optional -R clip accepts a TO-92-style transistor'],
+      ['PCC-SMP-V: vertical', '26.0 mm shown-view dimension; separate PCB pattern', 'The source does not offer the -R clip on the vertical version'],
+    ],
+    tableNote: 'The Ø1.77 mm callout belongs to the board-hole pattern, not the mating contact diameter. Obtain the selected revision’s complete footprint, terminal and support locations, board thickness, finished-hole requirements and assembly process. The cited family has a published -29 to 180 °C range; do not transfer a cable connector’s 200 °C rating to it or infer a soldering profile from the operating range. The retainer holds a sensing component and does not provide a complete cold-junction compensation circuit. Use the source ordering table and supplier confirmation for the full part number: the vertical suffix placement in the picture caption differs from the table. The cited Omega construction is not a HeatThermo production drawing or rating.',
+    links: [
+      ['Compare the mating-side view with the PCB footprint', '#pcb-thermocouple-connector-footprint'],
+      ['Read the manufacturer’s current PCC product description', 'https://www.dwyeromega.com/en-us/circuit-board-mountable-thermocouple-connectors/p/PCC-OST-SMP'],
+      ['Locate the circuit reference junction', '/glossary/#reference-junction'],
+      ['Specify the enclosure opening for a panel-supported jack', '/temperature-sensors/accessories/connectors/panel-jacks/#thermocouple-panel-jack-cutout-and-pitch'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['thermocouple-connectors', standardConnectorPartReference],
+  ['thermocouple-crimp-connectors', crimpSpliceAndSheathInsertReference],
+  ['pcb-thermocouple-connectors', pcbConnectorVariantReference],
   ['spring-loaded-thermocouple', adjustableBayonetLengthReference],
   ['thermocouple-bayonet-adapters', bayonetAdapterLengthReference],
   ['miniature-thermocouple-connectors', miniatureConnectorPitchReference],
