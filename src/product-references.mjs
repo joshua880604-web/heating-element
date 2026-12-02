@@ -2377,7 +2377,67 @@ const tempcoTubularCatalogPartMatch = [
   },
 ];
 
+const wikaTr33Pt1000CurrentAndRangeReference = [
+  'WIKA TR33 Direct Pt1000 Measuring Current and Temperature Range',
+  [
+    'The ',
+    ['WIKA TR33 data sheet TE 60.33, pp. 2–3', 'https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6033_en_co.pdf'],
+    ' specifies 0.1–0.3 mA for the direct Pt1000 TR33-Z-Sx version. Check the input current and process connection for the ordered probe.',
+  ],
+  {
+    anchor: 'wika-tr33-pt1000-measuring-current',
+    drawing: {
+      src: '/assets/heatthermo-pt1000-probe-current-limit.webp', width: 2304, height: 1776,
+      alt: 'WIKA TR33 direct Pt1000 measuring current from 0.10 to 0.30 milliamps with an illustrative 0.50 milliamp input outside that interval',
+      caption: 'For the direct Pt1000 TR33-Z-Sx, 0.30 mA is the listed upper measuring current. At the nominal 1,000 Ω at 0 °C, 0.30 mA gives 90 µW and an illustrative 0.50 mA gives 250 µW. These values are electrical power in the element.',
+    },
+    table: [
+      ['Check for the direct Pt1000 version', 'WIKA published specification'],
+      ['Measuring current', '0.1–0.3 mA'],
+      ['Connection methods and tolerance', '2-, 3- or 4-wire. Class B for the 2-wire version. WIKA includes Class A in the direct sensor specifications, subject to configuration and process connection.'],
+      ['Class A process range by construction', '−30 to +150 °C without a neck tube. −30 to +250 °C with a neck tube. −20 to +125 °C for the FKM O-ring version.'],
+      ['Temperature at the connector', '85 °C maximum for the direct Pt100 or Pt1000 version.'],
+    ],
+    tableNote: 'Check the exact order code and the input current across the sensor’s operating resistance range. Dissipated power depends on resistance and measuring current. Estimating the resulting temperature error requires thermal data for the installed probe.',
+    links: [
+      ['Check the taper-thread neck length and clearance', '/temperature-sensors/rtd/miniature/#wika-tr33-tapered-neck-reference'],
+      ['Check the TR33 pin groups by wire count', '/temperature-sensors/rtd/connectors/#wika-tr33-direct-rtd-m12-pin-groups'],
+      ['Compare the wire modes of specific temperature input modules', '/guides/pt100-vs-pt1000/#pt1000-input-module-wire-modes'],
+    ],
+  },
+];
+
+const wikaTr33DirectM12PinReference = [
+  'WIKA TR33 Direct RTD M12 Pin Groups by Wire Count',
+  [
+    'Page 5 of the ',
+    ['WIKA TR33 data sheet TE 60.33', 'https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6033_en_co.pdf'],
+    ' gives the two element ends for the direct Pt100 or Pt1000 output. A four-contact shell is shared by the 2-, 3- and 4-wire variants.',
+  ],
+  {
+    anchor: 'wika-tr33-direct-rtd-m12-pin-groups',
+    drawing: {
+      src: '/assets/heatthermo-tr33-rtd-m12-pin-groups.webp', width: 2304, height: 1776,
+      alt: 'Functional pin-number diagrams for WIKA TR33 direct RTD output with 2-wire pins 1 and 4, 3-wire pins 1 and 3 plus 4, and 4-wire pins 1 plus 2 and 3 plus 4',
+      caption: 'For the WIKA TR33 direct resistance output, the 2-wire version uses pins 1 and 4. The 3-wire version adds pin 3 to the same element end as pin 4. The 4-wire version adds pin 2 to the same element end as pin 1.',
+    },
+    table: [
+      ['TR33 direct output wiring', 'Pins at one element end', 'Pins at the other element end'],
+      ['2-wire', '1', '4'],
+      ['3-wire', '1', '3 and 4'],
+      ['4-wire', '1 and 2', '3 and 4'],
+    ],
+    tableNote: 'Use the exact model and output version. The diagram uses pin numbers and electrical groups. Check the connector drawing for the physical contact positions and which side is shown, then trace the harness to the instrument terminals.',
+    links: [
+      ['Check the TR33 direct Pt1000 measuring current', '/temperature-sensors/rtd/pt1000/#wika-tr33-pt1000-measuring-current'],
+      ['Compare a separate M12 example with a 4–20 mA output', '#wika-tr21a-m12-pin-reference'],
+    ],
+  },
+];
+
 const referenceEntries = [
+  ['pt1000-sensors', wikaTr33Pt1000CurrentAndRangeReference],
+  ['rtd-connectors', wikaTr33DirectM12PinReference],
   ['cartridge-heaters', tempcoCartridgeVoltageMatch],
   ['miniature-cartridge-heaters', tempcoMiniatureCatalogSizeMatch],
   ['screw-plug-immersion', tempcoScrewPlugImmersedLengthMatch],
