@@ -11434,7 +11434,7 @@ export const guides = [
           "table": [
             [
               "Independent example input or result",
-              "Calculation",
+              "Value",
               "Meaning under the chosen rule"
             ],
             [
