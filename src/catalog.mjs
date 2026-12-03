@@ -10010,6 +10010,7 @@ export const products = [
     ],
     use: 'Typical inquiries include multi-zone ovens, multipoint thermocouple assemblies and instrument panels with several dedicated thermocouple inputs.',
     questions: [
+      ["Does a 16 by 32 AWG cable description mean 16 thermocouple pairs?", "In the cited TC Inc XLPE construction, 16 × 32 AWG describes the stranding of each conductor. Specify the thermocouple pair count separately. Eight independent circuits plus two spare pairs would require 10 pairs and 20 signal conductors in the stated counting example, with any screens and drain wires specified in addition."],
       ['How do I specify the number of pairs for a multi-zone temperature system?', 'List one pair for each independent thermocouple channel and any required spares. Confirm the cable designation and polarity for each pair in the channel schedule.'],
       ['What data is needed for individually screened thermocouple pairs?', 'Give the pair construction, overall screen requirement if specified, drain wire and termination drawing. Include the permitted cable diameter, route, temperature and required breakout at both ends.'],
     ],
@@ -10829,6 +10830,7 @@ export const products = [
     ],
     use: 'Typical inquiries include heating pads attached to OEM surfaces, equipment cabinets and tooling with a defined thermostat position and switching cycle.',
     questions: [
+      ["Does an automatic-reset thermostat hold the load at its stated opening temperature?", "Check its sensing location, opening tolerance and reclose differential. The cited Tempco description says most of its automatic-reset thermostats close 20–30 °F below the opening setpoint. An illustrative 180 °F opening point with that differential would reclose at 150–160 °F. Those switching points are not a ± accuracy band or evidence that the heated object has the same temperature everywhere."],
       ['Does the thermostat setting equal the surface temperature everywhere?', 'The thermostat responds to the temperature where it is mounted. Provide the target temperature, heater layout, sensing location and operating load so temperature differences can be evaluated.'],
       ['What information is needed to quote a thermostatic silicone pad?', 'Send the pad and mounting drawings, voltage, power, switch action and reset requirements. Identify the intended temperature location and specify any independent temperature limit.'],
     ],
