@@ -608,6 +608,7 @@ export const products = [
     ],
     use: 'Typical inquiries include top-entry immersion assemblies for compatible intermediate bulk containers with a specified mounting support.',
     questions: [
+      ["Does a metal cage make a plastic IBC suitable for an immersion heater?", "The cage is structural support; the liquid still contacts the liner. Verify the actual container and liner limits, liquid compatibility, local heated-sheath exposure and protection arrangement. A drum heater installation example does not establish suitability for a plastic IBC."],
       ['What measurements should I send for an IBC tote immersion heater?', 'Send a drawing of the opening, cage or support, internal clearance and available withdrawal height. Include container material and lowest operating fill.'],
       ['What affects the rating of a tote immersion heater?', 'The liquid, target temperature and heat-up duty determine the heat requirement. Container suitability, tube clearances, submergence and sheath surface loading are part of selecting the assembly.'],
     ],
@@ -1250,6 +1251,7 @@ export const products = [
     ],
     use: 'Typical inquiries include compact air passages and equipment with wiring access at only one end of the heater.',
     questions: [
+      ["Can the same finned cartridge be used in air and oil?", "Confirm the specified medium and duty of the complete assembly. Air cooling depends on its convection conditions, while oil immersion also requires compatible wetted materials, a suitable liquid-tight termination and the specified submergence. Fin shape alone does not establish an interchangeable rating."],
       ['What measurements identify a replacement finned cartridge heater?', 'Send the body diameter and length, fin diameter and pitch, unheated lead end, and mount. Include airflow conditions and the original electrical rating.'],
       ['When should I compare a finned tubular heater?', 'Review available space and connection access. A straight finned cartridge places its leads at one end, and finned tubular elements can follow a formed profile. Send the air path and mounting envelope for either configuration.'],
     ],
@@ -3322,6 +3324,7 @@ export const products = [
     ],
     use: 'Typical inquiries include a control input and an independent monitoring input that use the same installed probe location.',
     questions: [
+      ["Does agreement between two elements prove that a duplex RTD is calibrated?", "Two readings can agree while sharing an installation or instrument error. Identify each circuit, verify its input configuration and compare against a suitable reference under documented conditions. Record the active locations and required isolation separately."],
       ['How many wires does a duplex Pt100 need?', 'Count the leads for each circuit separately. Two independent three-wire elements, for example, use six leads. Verify the two inputs and terminal assignments.'],
       ['What do I send for a replacement dual-element probe?', 'Send the sheath and mounting dimensions, both instrument inputs and the terminal diagram. Include the original lead identification, sensing positions and required isolation.'],
     ],
@@ -3424,6 +3427,7 @@ export const products = [
     ],
     use: 'Common applications include monitoring tooling, heated plates, enclosure walls and the outside of accessible pipes. For fluid or core temperature, define the measurement point within the process when selecting the probe.',
     questions: [
+      ["Does a Class A element specify the accuracy of an installed surface RTD?", "The element class does not include all errors from the surface mount. Contact, heat loss, lead routing and the reference measurement location affect installed agreement. Specify and verify the complete mounting arrangement under the required operating conditions."],
       ['What does a surface-mount RTD measure on a pipe?', 'It measures temperature at the outside wall. The relationship to fluid temperature depends on the wall, insulation, flow and ambient conditions. For direct fluid measurement, specify an insertion probe or a compatible thermowell assembly.'],
       ['What affects a surface RTD reading once installed?', 'Contact area and pressure, ambient airflow, heat conducted along the cable and temperature gradients across the equipment can all influence the reading. Include the required installed accuracy and response time with the mounting drawing.'],
       ['What do you need to quote a replacement surface-mount RTD?', 'Send a photo or drawing of the original pad and mount, the temperature range, cable length and connector. Identify the Pt100 or Pt1000 input, wire count and pinout used by the controller.'],
@@ -4084,6 +4088,7 @@ export const products = [
     ],
     use: 'Typical inquiries include temperature measurement in process piping or vessels with a specified threaded sensor port.',
     questions: [
+      ["Does a matching NPT thread establish the thermowell pressure rating?", "A matching thread is a fit requirement, not a rating for the complete thermowell. Verify the stem dimensions, material, connection and sealing arrangement against pressure, temperature and flow conditions, including the applicable mechanical assessment."],
       ['Which thread size should I specify for a threaded thermowell?', 'Specify two connections. Give the process port thread and seal separately from the thread or fitting that holds the measuring probe at the instrument end.'],
       ['What is the difference between insertion length and bore depth?', 'Insertion length locates the outer tip relative to the installed reference face. Bore depth is the usable internal length for the probe. Specify both on the drawing.'],
     ],
