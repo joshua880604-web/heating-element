@@ -2472,6 +2472,7 @@ export const products = [
       'Show the measurement point and direction of approach. Describe the needed repeatability and the available time at the measuring point.',
       { table: [
         ['Probe selection', 'Include in your inquiry'],
+        [['Check shaft, reduced tip and approved insertion dimensions', '#handheld-probe-shaft-tip-and-insertion-dimensions'], 'The 0602 2693 source has different shaft and tip diameters and separate length fields. Check the access path and permitted insertion on the selected assembly drawing.'],
         [['Surface contact tip', thermo + 'surface-mount/'], 'Give the accessible contact area, curvature, surface finish, temperature and clearance for the stem and handle.'],
         [['Insertion stem', thermo + 'needle-probes/'], 'Identify the medium, required insertion length, tip shape and usable approach space. Include cleaning conditions and grip clearance.'],
         [['Handheld meter input', '/temperature-controls/handheld-thermocouple-readers/#handheld-type-k-reader-comparison'], 'Give the instrument model or input type, connector format and polarity convention, plus lead length and routing requirements.'],
@@ -2480,6 +2481,10 @@ export const products = [
     ],
     use: 'Typical inquiries include industrial maintenance, equipment checks and spot readings during process setup.',
     questions: [
+      ["Will an opening that admits a reduced thermocouple tip also admit the full handheld probe?", "Not necessarily. The cited Testo 0602 2693 has a 1.5 mm shaft-tip diameter and a larger 5 mm shaft. Check the required clearance at every depth along the insertion path and obtain the actual transition and sensing-point geometry."],
+      ["Can I add the 60 mm shaft and 14 mm tip fields to specify overall probe length?", "Do not infer a combined length from these separate catalog fields. Confirm their endpoints on the selected drawing, along with the transition, sensor location, handle and stop. Use the approved assembly dimensions for the replacement."],
+      ["Does a listed 60 mm probe-shaft length authorize 60 mm immersion?", "No. Shaft length alone does not define the permitted insertion or immersion boundary. Confirm the drawing, medium, temperature, grip and cable restrictions, required sensing depth and operating clearance. Keep the measurement depth and stabilization method consistent when comparing readings."],
+
       ['Can I use the same handheld probe for surfaces and insertion?', 'Choose the tip for the measurement. A surface contact needs a face that sits against the material. An insertion probe needs the correct stem profile, immersion depth and compatibility with the medium.'],
       ['Will a handheld thermocouple probe fit my meter?', 'Match the thermocouple type as well as the plug format and polarity. Send the meter model and a photo of its input or the connector drawing.'],
     ],
@@ -4035,6 +4040,7 @@ export const products = [
       'Show the mating face, nozzle length and tip location in section. Include the mechanical evaluation requirements for the specified process.',
       { table: [
         ['Review item', 'Include in your inquiry'],
+        [['Separate nominal flange size from root, tip and bore dimensions', '#flanged-thermowell-nominal-size-and-stem-diameters'], 'The TW10 examples distinguish the flange designation from root diameter Q, tip diameter V and internal bore B. Equal stem diameters do not establish flange interchangeability.'],
         ['Flange interface', 'Identify the flange standard, nominal size, class, facing, bolt pattern and gasket requirements. Provide the mating nozzle drawing.'],
         ['Stem and probe fit', 'Show insertion from the specified reference face, nozzle clearance, outer stem profile, usable bore and sensor seat. Include space for probe withdrawal.'],
         [['Process and mechanical review', '/guides/thermowell-selection-guide/'], 'Give temperature, pressure, fluid properties and flow range. Include requirements for mechanical or wake-frequency evaluation and documentation.'],
@@ -4043,6 +4049,10 @@ export const products = [
     ],
     use: 'Typical inquiries include probe assemblies fitted to flanged nozzles in process piping and vessels.',
     questions: [
+      ["Does a nominal 1 inch flange mean a 1 inch thermowell stem or sensor bore?", "No. The cited TW10 Class 150 row has a nominal 1 in flange interface but lists a 22 mm root and 16 mm tip diameter. The sensor bore B is a separate field. Use the approved assembly and mating-nozzle drawings for the actual replacement."],
+      ["Can two flanged thermowells with identical root and tip diameters use the same mating flange?", "Not on that basis alone. The TW10 1 in Class 150 and Class 300 rows both list Q = 22 mm and V = 16 mm. Verify the flange standard, size, class, facing, bolt pattern and gasket, as well as the stem and probe fit."],
+      ["Does Class 150 alone establish a 150 psi working limit for the thermowell assembly?", "No. Confirm the applicable pressure-temperature rating for the flange material and standard, and evaluate the complete thermowell design and process conditions. Provide installed geometry, temperature, pressure, fluid properties and flow range for the required mechanical review."],
+
       ['What flange information is needed to quote a flanged thermowell?', 'Provide the mating flange standard, size, class, facing and bolt pattern with a section drawing showing the nozzle and intended tip position.'],
       ['What process data is needed for a wake-frequency review?', 'Supply line size, installed stem profile, fluid density and viscosity, normal and maximum flow, temperature and pressure, and the project evaluation criteria.'],
     ],
@@ -6012,6 +6022,7 @@ export const products = [
       'Identify each controlled zone and provide the existing circuit or control specification. List the required protective functions and external signals by zone.',
       { table: [
         ['Review item', 'What to provide'],
+        [['Read the contactor load category and coil field separately', '#heater-panel-contactor-load-category-and-coil'], 'The LC1D09BD example separates AC-1 and AC-3 operational currents from coil voltage. Calculate each load and review the actual circuit and complete panel conditions.'],
         ['Supply and load schedule', 'Give the incoming voltage and phase, heater loads and current per circuit, zone assignments and required duty.'],
         [['Sensor and control functions', '/temperature-controls/pid/'], 'Give the input type per zone, setpoint range, alarms, independent limits and how the controls interface with the equipment.'],
         ['Enclosure and documentation', 'Show the mounting envelope, cable entry, environmental conditions and service access. Include required drawings, test requirements and applicable project standards.'],
@@ -6020,6 +6031,10 @@ export const products = [
     ],
     use: 'Typical inquiries include control cabinets for industrial heaters, process tanks and OEM equipment with documented control and load requirements.',
     questions: [
+      ["Should I use the headline motor current to select a heater-panel contactor?", "Use the manufacturer’s rating for the actual utilization category and conditions. The LC1D09BD source lists 9 A for AC-3 and 25 A for AC-1 at ≤440 V AC and below 60°C. Calculate each heater circuit’s current and review duty, startup behavior, cabinet temperature, derating and the complete panel design."],
+      ["Does the contactor’s 24 V DC coil field specify heater supply voltage?", "No. For the cited LC1D09BD, 24 V DC is the control-circuit voltage. The heater power circuit has separate ratings and wiring. Verify the coil supply and control output separately from heater voltage, phase and current."],
+      ["Can I add the three 25 A pole ratings and call the heater panel 75 A?", "No. A multipole contactor rating applies to the specified current paths and conditions. Follow the approved connections and evaluate current per pole, branch and supply path. The complete panel rating also depends on wiring, terminals, thermal conditions and protective-device coordination."],
+
       ['What determines the heat load inside a heater control panel?', 'Estimate the heat dissipated inside the cabinet by relays, power controllers, transformers and other components at the expected load and duty. Use component loss data and the cabinet ambient and ventilation conditions to review cooling. The heater loads belong in the circuit schedule.'],
       ['What should I send when quoting a multi-zone heater control panel?', 'Provide a load schedule with supply, watts and current for each zone, sensor type, operator controls, alarm and interlock requirements, and an enclosure layout.'],
       ['Which project documents define the panel configuration?', 'Provide the circuit and control requirements, installation environment and applicable documentation or testing requirements. The panel configuration is reviewed against those inputs.'],
@@ -11119,6 +11134,7 @@ export const guides = [
           [['Heater circuit', '/temperature-controls/solid-state-relays/'], 'Match the SSR output to the AC or DC supply, operating voltage and current per switched channel. Include startup current where it differs from running current.'],
           [['AC switching behavior', '/glossary/#zero-cross-switching'], 'A zero-cross SSR waits until the AC voltage is near zero before turning on. A random-turn-on SSR can switch on during the AC cycle. Check the approved switching method for the load and control strategy.'],
         ],
+        links: [['For heater panels with contactors, distinguish the load category and coil voltage', '/temperature-controls/heater-control-panels/#heater-panel-contactor-load-category-and-coil']],
       }],
       ['Phase-Angle Control and Burst Firing', [
         'With phase-angle control, the ',
@@ -11534,6 +11550,7 @@ export const guides = [
       ['Match the mounting to the sensing point', 'For a threaded port, specify the thread and measure the desired insertion from the installed reference face. For spring-loaded contact, describe the mating feature and installed travel. A drawing that identifies the sensing point helps connect these dimensions to the probe design.', {
         links: [
           ['Type K probe drawing checklist', thermo + 'type-k/#type-k-probe-drawing'],
+          ['Check handheld probe shaft, reduced-tip and insertion dimensions', thermo + 'handheld-probes/#handheld-probe-shaft-tip-and-insertion-dimensions'],
           ['Separate the surface-probe mounting envelope, bore and complete length', thermo + 'surface-mount/#surface-thermocouple-mount-envelope-and-bore'],
           ['Compare multipoint layouts and mark each sensing depth', thermo + 'multipoint/#multipoint-thermocouple-layout'],
           ['Specify an Inconel-sheathed probe by alloy and atmosphere', thermo + 'mineral-insulated/inconel/#inconel-probe-sheath-selection'],
@@ -12753,7 +12770,7 @@ export const guides = [
       }],
       ['Review material and flow conditions', 'Provide fluid composition, temperature and pressure at normal and extreme operation. Include pipe diameter, flow velocity, density and viscosity. As fluid passes the well, shedding vortices can apply a repeating load. Wake frequency describes how often that load repeats. Where applicable, use a qualified evaluation under ASME PTC 19.3 TW for wake frequency and associated loading checks.', {
         anchor: 'review-material-and-flow-conditions',
-        links: [['Separate well lagging from the matched probe extension', accessories + 'thermowells/#thermowell-lagging-and-sensor-extension']],
+        links: [['Separate nominal flange size, stem diameters and sensor bore', accessories + 'thermowells/flanged/#flanged-thermowell-nominal-size-and-stem-diameters'], ['Separate well lagging from the matched probe extension', accessories + 'thermowells/#thermowell-lagging-and-sensor-extension']],
       }],
       ['Account for measurement response', 'A thermowell adds metal mass and an interface between the process and probe. Bore clearance, wall thickness, immersion and process flow affect response time. If a response limit applies, specify the medium and the definition of response time used in the acceptance test.', {
         anchor: 'account-for-measurement-response',

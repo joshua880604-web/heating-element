@@ -4354,7 +4354,98 @@ const platingProtectorServiceReference = [
     ],
   },
 ];
+const heaterPanelContactorCategoryReference = [
+  'Heater Panel Load Schedule: Distinguish Contactor Load Ratings from Coil Voltage',
+  [
+    'Page 1 of the ',
+    ['Schneider Electric LC1D09BD product data sheet', 'https://www.se.com/us/en/product/download-pdf/LC1D09BD/'],
+    ' lists 9 A for AC-3 motor duty and 25 A for AC-1 duty, each at power-circuit voltages up to 440 V AC and the stated temperature condition below 60°C. Its separate control-circuit field is 24 V DC. This third-party example shows why a heater panel inquiry needs the load category, circuit conditions and coil supply rather than one headline current number.',
+  ],
+  {
+    anchor: 'heater-panel-contactor-load-category-and-coil',
+    drawing: {
+      src: '/assets/heatthermo-heater-panel-contactor-load-category-and-coil.webp', width: 2304, height: 1776,
+      alt: 'Heater control panel reference separating LC1D09BD 9 A AC-3 and 25 A AC-1 power-circuit ratings from the 24 V DC coil, with an independent 4000 W at 230 V single-phase resistive-load current calculation',
+      caption: 'The LC1D09BD source sheet lists different operational currents by utilization category: AC-3 at 9 A and AC-1 at 25 A, with both cited rows stating ≤440 V AC and temperature below 60°C. The coil field is 24 V DC. Independently, an ideal single-phase resistive 4000 W load fully energized at 230 V draws 4000 / 230 ≈ 17.39 A. This is a load calculation, not an approved contactor wiring arrangement or panel rating.',
+    },
+    table: [
+      ['Source field or independent calculation', 'Value', 'Retain this condition'],
+      ['LC1D09BD AC-3 operational current', '9 A', 'Power circuit ≤440 V AC; source temperature condition below 60°C'],
+      ['LC1D09BD AC-1 operational current', '25 A', 'Power circuit ≤440 V AC; source temperature condition below 60°C'],
+      ['LC1D09BD control-circuit voltage Uc', '24 V DC', 'Coil supply; separate from the heater power circuit'],
+      ['Ideal single-phase resistive-load example', '4000 W / 230 V ≈ 17.39 A', 'Full-power calculation for the stated load and voltage'],
+    ],
+    tableNote: 'Use the manufacturer’s applicable utilization category and operating conditions for the actual heater and switching duty. Check cold-start behavior, switching frequency, electrical endurance and the ambient temperature at the device inside the cabinet, including required derating. The 24 V DC coil does not specify heater supply voltage. Likewise, three 25 A poles do not create a 75 A panel rating: follow the approved circuit and review current through each pole, zone and supply path. Do not parallel poles or adopt the source motor-kW table as a heater rating without an approved design. The complete panel also needs review of conductors, terminals, heat dissipation, simultaneous loads, protective-device coordination, interlocks and required tests. These component fields do not establish HeatThermo panel current, heater power, short-circuit rating or certification.',
+    links: [
+      ['Read the manufacturer’s LC1D09BD overview', 'https://www.se.com/us/en/product/LC1D09BD/'],
+      ['Distinguish control input and load output in the heater circuit', '/guides/solid-state-relay-heater-guide/#match-ssr-to-heater'],
+      ['Calculate current for the specified heater circuit', '/calculators/heater-amps/'],
+    ],
+  },
+];
+
+const flangedWellNominalAndStemReference = [
+  'Flanged Thermowell Replacement: Nominal Flange Size Is Separate from Stem and Bore Dimensions',
+  [
+    'The ASME-flange tapered-form table on page 6 of the ',
+    ['WIKA TW10 data sheet TW 95.10, 08/2026', 'https://www.wika.com/media/Data-sheets/Temperature/Thermowells/ds_tw9510_en_co.pdf'],
+    ' lists a nominal 1 in Class 150 interface with a 22 mm root diameter Q and 16 mm tip diameter V. Its 1½ in Class 150 row lists Q = 25 mm and V = 19 mm. Those are specific source configurations, not universal dimensions for every flanged thermowell or HeatThermo production specifications.',
+  ],
+  {
+    anchor: 'flanged-thermowell-nominal-size-and-stem-diameters',
+    drawing: {
+      src: '/assets/heatthermo-flanged-thermowell-nominal-size-and-stem-diameters.webp', width: 2304, height: 1776,
+      alt: 'Flanged thermowell outside-diameter envelopes comparing TW10 nominal 1 inch Class 150 with 22 mm root and 16 mm tip against 1.5 inch Class 150 with 25 mm root and 19 mm tip, separating flange label and internal bore',
+      caption: 'The same-scale circles show only the published outside-diameter envelopes at the root and tip for two TW10 table rows. They do not depict a full flange, bolt pattern, bore, taper length or sensing position. Millimetre dimensions are retained as published; the source’s approximate inch labels are not reverse-converted to replace those values.',
+    },
+    table: [
+      ['TW10 source interface row', 'Root diameter Q', 'Tip diameter V'],
+      ['ASME nominal 1 in, Class 150', '22 mm', '16 mm'],
+      ['ASME nominal 1½ in, Class 150', '25 mm', '19 mm'],
+      ['ASME nominal 1 in, Class 300', '22 mm', '16 mm'],
+    ],
+    tableNote: 'The nominal flange size is an interface designation; it is not the stem outside diameter or the internal sensor bore B. Page 3 lists bore B separately. Check the selected bore, usable depth, sensor seat, tip thickness, insertion U and connection length H on the approved assembly drawing. Equal Q and V values in the 1 in Class 150 and Class 300 rows do not make their flanges interchangeable. Verify the exact standard, size, class, facing, bolt pattern, gasket and mating nozzle. A Class 150 designation alone also does not mean a universal 150 psi working limit: the source lists process suitability as dependent on design, dimensions, materials, coating, flange rating and operating conditions. Evaluate the actual installed stem, unsupported length and flow conditions under the specified mechanical and wake-frequency criteria.',
+    links: [
+      ['Prepare material, pressure and flow data for thermowell evaluation', '/guides/thermowell-selection-guide/#review-material-and-flow-conditions'],
+      ['Keep well lagging and matched probe extension separate', '/temperature-sensors/accessories/thermowells/#thermowell-lagging-and-sensor-extension'],
+      ['Review insertion from the installed reference', '/guides/thermowell-selection-guide/#thermowell-insertion'],
+    ],
+  },
+];
+
+const handheldShaftTipDimensionsReference = [
+  'Handheld Probe Access: Check the Full Shaft, Reduced Tip and Approved Insertion Depth',
+  [
+    'The General technical data for the ',
+    ['Testo 0602 2693 Type K immersion/penetration probe', 'https://www.testo.com/en-US/fast-action-immersion/penetration-probe/p/0602-2693'],
+    ' lists a 5 mm shaft diameter and 1.5 mm shaft-tip diameter, with separate shaft-length and shaft-tip-length fields of 60 mm and 14 mm. Use these third-party fields to distinguish access dimensions. A narrow entry may admit the reduced tip while blocking the larger shaft; the selected probe and installation require a complete dimensional drawing.',
+  ],
+  {
+    anchor: 'handheld-probe-shaft-tip-and-insertion-dimensions',
+    drawing: {
+      src: '/assets/heatthermo-handheld-probe-shaft-tip-and-insertion-dimensions.webp', width: 2304, height: 1776,
+      alt: 'Handheld thermocouple probe access reference comparing a Testo 0602 2693 5 mm shaft with a 1.5 mm reduced tip at the same diameter scale, keeping the 60 mm shaft and 14 mm tip length fields separate from permitted insertion',
+      caption: 'Source fields: probe shaft diameter 5 mm; shaft-tip diameter 1.5 mm; shaft length 60 mm; shaft-tip length 14 mm. The circles compare outside-diameter envelopes only. No internal junction, axial transition geometry, combined overall length or permitted immersion depth is inferred from the four fields.',
+    },
+    table: [
+      ['0602 2693 source field', 'Published value', 'Check on the actual installation'],
+      ['Diameter, probe shaft', '5 mm', 'Access clearance wherever the larger shaft must pass'],
+      ['Diameter, probe shaft tip', '1.5 mm', 'Tip-entry clearance; not the diameter of the entire probe'],
+      ['Length, probe shaft', '60 mm', 'Selected drawing’s endpoints, stops and handle clearance'],
+      ['Length, probe shaft tip', '14 mm', 'Reduced-tip geometry and sensing-point position on the selected drawing'],
+    ],
+    tableNote: 'Do not add or subtract the two catalog length fields to invent an overall or transition length. Obtain the approved drawing and locate each dimension’s endpoints, the diameter transition, actual sensing junction and permitted insertion or immersion boundary. Measure the entry diameter and path at the depth needed to reach the target, including the handle approach and room to withdraw the probe. Confirm compatibility with the medium, local temperatures at the tip, grip and cable, and the cleaning method. A shaft-length field alone does not authorize immersion of the grip or cable. For a repeatable measurement, record the same insertion depth, medium, stabilization criterion and instrument connection. A catalog fast-response headline without the complete test definition and conditions does not establish the response in another medium or installation. These dimensions are source examples, not HeatThermo model specifications.',
+    links: [
+      ['Match surface contact or insertion to the real sensing point', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+      ['Define a consistent thermocouple comparison method', '/guides/how-to-test-a-thermocouple/#check-millivolt-polarity-and-response'],
+      ['Check the meter input and Type K connection', '/temperature-controls/handheld-thermocouple-readers/#handheld-type-k-reader-comparison'],
+    ],
+  },
+];
 const referenceEntries = [
+  ['heater-control-panels', heaterPanelContactorCategoryReference],
+  ['flanged-thermowells', flangedWellNominalAndStemReference],
+  ['handheld-thermocouple-probes', handheldShaftTipDimensionsReference],
   ['surface-mount-thermocouple', surfaceMountEnvelopeReference],
   ['low-density-cartridge-heaters', lowDensityActualDiameterReference],
   ['plating-tank-heaters', platingProtectorServiceReference],
