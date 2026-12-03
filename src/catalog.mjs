@@ -12690,32 +12690,32 @@ export const guides = [
               "Effect"
             ],
             [
-              "Original probe construction",
+              "Probe leads",
               "Two-wire pigtail remains between the element and splice",
               "Its lead resistance remains inside the sensed boundary"
             ],
             [
-              "Assumed original lead resistances",
+              "Lead values",
               "0.20 Ω each",
               "0.40 Ω total inside A–B"
             ],
             [
-              "Nominal element at 0°C",
+              "Pt100 at 0°C",
               "100 Ω",
               "Reference element value before lead contribution"
             ],
             [
-              "Ideal sensed equivalent at the splice",
+              "Sensed A–B",
               "100 + 0.20 + 0.20 = 100.40 Ω",
               "Includes both original pigtails"
             ],
             [
-              "Nominal temperature conversion",
+              "Curve result",
               "Approximately 1.024°C",
               "Independent ideal calculation; not a measured bearing or probe rise"
             ],
             [
-              "Four-wire extension outside A–B",
+              "Outer leads",
               "Ideal high-impedance sense and regulated excitation assumed",
               "Its excitation-lead voltage drops are outside this modeled voltage-sense boundary"
             ]
