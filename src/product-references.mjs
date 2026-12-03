@@ -4442,7 +4442,98 @@ const handheldShaftTipDimensionsReference = [
     ],
   },
 ];
+const extruderBandClampWidthReference = [
+  'Extruder Band Replacement: Check Axial Width When Changing the Clamp Style',
+  [
+    'Page 1-67, Rev. 1 (10-2020), of the ',
+    ['Tempco Ceramic Band Heaters catalog', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/CeramicBandsCatalogPages.pdf'],
+    ' lists different minimum widths for two-piece Type B built-in-bracket and Type F bent-up-flange constructions. Both list a 4 in minimum inside diameter, but their minimum widths are 1 in and 2.5 in respectively. These are source option limits, not universal dimensions or HeatThermo manufacturing specifications.',
+  ],
+  {
+    anchor: 'extruder-band-clamp-style-and-zone-width',
+    drawing: {
+      src: '/assets/heatthermo-extruder-band-clamp-style-and-zone-width.webp', width: 2304, height: 1776,
+      alt: 'Extruder barrel ceramic band reference comparing two-piece Type B bracket and Type F flange clamp minimum widths of 25.4 and 63.5 mm at a common 101.6 mm minimum inside diameter, with a 50.8 mm zone-width example',
+      caption: 'Source two-piece options: Type B has a minimum ID of 4 in (101.6 mm) and minimum width of 1 in (25.4 mm); Type F has the same minimum ID but a minimum width of 2.5 in (63.5 mm). The bars compare only axial minimum widths. No clamp projection, screw position, terminal envelope, gap or complete heater dimensions are inferred.',
+    },
+    table: [
+      ['Two-piece source clamp option', 'Minimum inside diameter', 'Minimum axial width'],
+      ['Type B — built-in bracket, standard', '4 in / 101.6 mm', '1 in / 25.4 mm'],
+      ['Type F — bent-up flange, ears', '4 in / 101.6 mm', '2.5 in / 63.5 mm'],
+      ['Independent available-zone example', 'Confirm the actual barrel fit separately', '2 in / 50.8 mm usable axial width'],
+    ],
+    tableNote: 'In the independent 2 in available-width example, Type F is short of its source minimum by 2.5 − 2 = 0.5 in, or 12.7 mm. Type B passes that minimum-width check only; it is not thereby a confirmed installation. Dimension the actual barrel outside diameter and tolerance, usable width between shoulders, adjacent zones and cooling hardware. Separately show the clamp’s radial and axial envelope, screw travel, wrench access, thermocouple openings, terminals and removal path. Check the complete selected construction rather than mixing limits from another clamp, insulation or termination option. Record voltage, watts and the approved connection for every heater section and zone. The dimensional comparison does not establish heat-transfer performance, energy savings or an interchangeable replacement.',
+    links: [
+      ['Read the manufacturer’s ceramic-band construction options', 'https://www.tempco.com/Products/Electric-Heaters-and-Elements/Band-Heaters/Ceramic-Band-Heaters.htm'],
+      ['Plan contact-heater mounting and service clearance', '/guides/choose-a-heating-element/#mount-contact-heaters'],
+      ['Map the barrel zones, heater loads and sensors', '/guides/choose-a-heating-element/#pid-controller-setup'],
+    ],
+  },
+];
+
+const thermocoupleFeedthroughContactCountReference = [
+  'Vacuum Feedthrough Selection: Count Thermocouple Pairs Separately from Power Contacts',
+  [
+    'The ',
+    ['Accu-Glass Type-K CF feedthrough description', 'https://www.accuglassproducts.com/thermocouple/cf-feedthroughs'],
+    ' distinguishes Thermo-D, with 4 thermocouple pairs, from TC Power-D, with 2 thermocouple pairs and 2 separate power contacts. A thermocouple channel uses a positive and negative signal path. Count those pairs rather than dividing every connector contact into temperature channels.',
+  ],
+  {
+    anchor: 'thermocouple-feedthrough-pairs-and-power-contacts',
+    drawing: {
+      src: '/assets/heatthermo-thermocouple-feedthrough-pairs-and-power-contacts.webp', width: 2304, height: 1776,
+      alt: 'Thermocouple vacuum feedthrough logical contact grouping comparing four Thermo-D thermocouple pairs with two TC Power-D pairs and two separate power contacts, showing four versus two temperature channels without assigning physical pin positions',
+      caption: 'Derived counts from the source family descriptions: 4 pairs use 8 thermocouple contacts and provide 4 TC channels. A mixed arrangement with 2 pairs uses 4 TC contacts plus 2 power contacts, or 6 used contacts, and provides 2 TC channels. This is a functional grouping, not a physical connector-face view, pin-number map or flange drawing.',
+    },
+    table: [
+      ['Source family or contact role', 'Published configuration or material', 'Channel-count implication'],
+      ['Thermo-D', '4 pairs of Type-K thermocouple contacts', '4 × 2 = 8 TC contacts; 4 thermocouple channels'],
+      ['TC Power-D', '2 pairs of Type-K contacts plus 2 power contacts', '4 TC + 2 power = 6 used contacts; 2 thermocouple channels'],
+      ['Thermocouple positive / negative', 'Chromel / Alumel', 'Retain the correct alloy and polarity for each pair'],
+      ['Separate power contacts', 'Gold-plated Ni-Fe', 'Not an additional Type-K pair'],
+    ],
+    tableNote: 'Request actual pin identifiers and mating connector drawings for both the vacuum and atmospheric sides, with the viewing direction stated. A logical grouping does not determine physical pin positions or whether a connector-face drawing has been mirrored. Match the Type-K positive and negative alloy paths through the intended cable and instrument, and keep power contacts assigned to their approved use. Two power contacts do not become a third thermocouple channel merely because they form a pair of conductors. The feedthrough carries a signal across the chamber wall; locate the actual sensing junction separately. Confirm complete-assembly flange, seal, temperature, bakeout and leak-test requirements for the selected model. Source contact counts and material fields alone do not establish HeatThermo vacuum, electrical-load or temperature ratings.',
+    links: [
+      ['Read the manufacturer’s thermocouple interface overview', 'https://www.accuglassproducts.com/thermocouple'],
+      ['Identify thermocouple pair polarity through a connection', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'],
+      ['Specify the mating CF flange interface separately', '/temperature-sensors/accessories/vacuum-feedthroughs/cf-flange/'],
+    ],
+  },
+];
+
+const bearingRtdLeadResistanceReference = [
+  'Bearing RTD Reads High After Cable Extension: Check the Two-Wire Lead Contribution',
+  [
+    'A short-lead bench check and a remote installed reading include different wiring conditions. ',
+    ['Texas Instruments’ A Basic Guide to RTD Measurements, SBAA275A', 'https://www.ti.com/lit/an/sbaa275/sbaa275.pdf'],
+    ' explains on page 4 that a two-wire input includes the resistance of both leads. Page 2 supplies the IEC 60751 Pt100 reference equation. The independent calculation below isolates that contribution; it is not a measurement of an operating bearing or a HeatThermo accuracy claim.',
+  ],
+  {
+    anchor: 'bearing-rtd-two-wire-lead-resistance-error',
+    drawing: {
+      src: '/assets/heatthermo-bearing-rtd-two-wire-lead-resistance-error.webp', width: 2304, height: 1776,
+      alt: 'Bearing Pt100 two-wire lead-resistance budget with a nominal 100 ohm element at zero C and two assumed 0.50 ohm leads, producing 101 ohms and an ideal apparent temperature of about 2.56 C on the IEC 60751 curve',
+      caption: 'Independent ideal example: an IEC 60751 Pt100 at a true 0°C is 100 Ω. If each of two leads adds 0.50 Ω, the input sees 101 Ω. Inverting the positive-temperature Callendar–Van Dusen reference equation gives about 2.5596°C, or 2.56°C. The example excludes element and instrument tolerances, self-heating and additional contact resistance. It does not show a real bearing-temperature rise.',
+    },
+    table: [
+      ['Example input or calculation', 'Value', 'Meaning'],
+      ['Nominal Pt100 element at true 0°C', '100 Ω', 'IEC 60751 reference value'],
+      ['Assumed first lead / second lead', '0.50 Ω / 0.50 Ω', 'Total assumed lead contribution: 1.00 Ω'],
+      ['Resistance presented to an ideal two-wire input', '100 + 0.50 + 0.50 = 101 Ω', 'Element and both lead resistances are included'],
+      ['Apparent temperature from 101 Ω', 'About +2.56°C', 'Calculated with the stated Pt100 reference curve, not an observed bearing event'],
+    ],
+    tableNote: 'For positive temperatures, use R = 100 × (1 + A·T + B·T²), with A = 3.9083 × 10⁻³ and B = −5.775 × 10⁻⁷ from SBAA275A, revised March 2023. Do not replace the assumed lead values with cable length alone or use the calculated 2.56°C as a permanent trim. Check each installed lead, connector and termination at known conditions and identify any temperature-dependent change along the route. Confirm the instrument’s configured Pt100 curve and two-, three- or four-wire mode. Three-wire compensation needs a compatible measurement circuit and matched relevant lead resistances; adding a conductor without matching the instrument topology is insufficient. Compare the sensor and input at stable reference conditions, then evaluate the installed sensing contact and bearing thermal path. Include other error sources before attributing a high indication solely to lead resistance or concluding that the bearing itself has heated.',
+    links: [
+      ['Identify the element leads and input wiring mode', '/guides/pt100-wiring-diagram/#two-wire-pt100-wiring'],
+      ['Compare readings at stable reference points', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'],
+      ['Look up nominal Pt100 resistance values', '/guides/pt100-resistance-chart/'],
+    ],
+  },
+];
 const referenceEntries = [
+  ['extruder-barrel-heaters', extruderBandClampWidthReference],
+  ['thermocouple-feedthroughs', thermocoupleFeedthroughContactCountReference],
+  ['bearing-rtd-probes', bearingRtdLeadResistanceReference],
   ['heater-control-panels', heaterPanelContactorCategoryReference],
   ['flanged-thermowells', flangedWellNominalAndStemReference],
   ['handheld-thermocouple-probes', handheldShaftTipDimensionsReference],

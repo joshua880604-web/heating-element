@@ -1598,6 +1598,7 @@ export const products = [
       'List each zone in order along the barrel. Use a section and an end view to tie the mounting and electrical requirements to the same zone.',
       { table: [
         ['Zone detail', 'What to provide'],
+        [['Check clamp-style minimum width against the usable zone', '#extruder-band-clamp-style-and-zone-width'], 'The two-piece Type B and Type F source options share a minimum inside diameter but require different minimum widths. Review the actual barrel and full clamp/terminal envelope.'],
         ['Barrel fit and cutouts', 'Give the actual outside diameter and axial width. Mark thermocouple ports, protrusions and openings for service.'],
         [['Mica or ceramic construction', band], 'State any specified construction and thickness limit. Include the temperature cycle, insulation and any forced-air cooling around the band.'],
         ['Clamp and wiring envelope', 'Show the split line, fastener access and cable exit relative to neighboring zones. State whether the band must be fitted around an assembled barrel.'],
@@ -1607,6 +1608,10 @@ export const products = [
     ],
     use: 'Typical inquiries include heater bands for plastic extrusion barrels with separately controlled heat zones and an established equipment drawing.',
     questions: [
+      ["Can changing the clamp style change the minimum width of a two-piece extruder band?", "Yes. In the cited Tempco ceramic-band options, two-piece Type B and Type F both list a 4 in minimum ID. Type B lists a 1 in minimum width, while Type F lists 2.5 in. Review the complete selected heater and machine envelope rather than using the diameter alone."],
+      ["Does a 2 inch available barrel zone meet the cited two-piece Type F minimum width?", "No. The source Type F minimum is 2.5 in, so an assumed 2 in usable zone is short by 0.5 in, or 12.7 mm. This compares only the source minimum width; the actual barrel fit, terminals, clamps and service access still require the approved drawing."],
+      ["Does meeting a heater band’s minimum width prove that the replacement fits the extruder?", "No. Check the actual barrel diameter and shoulders, adjacent zones, clamp and screw envelope, tool access, terminals, sensor openings, cooling shroud and removal path. Confirm the construction and electrical specification for each heater section."],
+
       ['What should I send for replacement extruder heater bands?', 'Send the original ratings, measured barrel diameter and zone widths, and photos of the cutouts, clamp and terminals. Identify which zones the replacement covers and any changes in cooling or wiring.'],
       ['Should I specify one band or separate sections for a zone?', 'Use the equipment drawing to identify installation access, clamp positions and heat coverage. Specify the total load and how each section is connected so the configuration can be reviewed.'],
     ],
@@ -3397,6 +3402,7 @@ export const products = [
       'Use the bearing or housing manufacturer’s drawing to locate the pocket and sensing point. Show where the probe seats and route the lead away from moving parts through the specified exit.',
       { table: [
         ['Selection detail', 'What to provide'],
+        [['Check the lead contribution after extending a two-wire bearing Pt100', '#bearing-rtd-two-wire-lead-resistance-error'], 'The ideal 0°C example adds both assumed 0.50 Ω leads to the element resistance. Verify the installed loop and input mode before attributing an increased indication to bearing temperature.'],
         ['Pocket and contact', 'Give the pocket diameter and depth, seating reference, tip geometry and required contact. Identify any retention feature and available withdrawal clearance.'],
         ['Lead route', 'Dimension the exit and clearance around the shaft and housing. Include cable length, strain relief and the interface to any sealed feedthrough.'],
         ['Operating conditions', 'State normal and peak temperatures, the lubricant and any exposure at the probe and lead transition. Mark vibration or clearance requirements on the drawing.'],
@@ -3406,6 +3412,10 @@ export const products = [
     ],
     use: 'Applications include monitoring stationary bearing shells and housings in motors, pumps and other rotating equipment with a specified sensor pocket.',
     questions: [
+      ["Why can a bearing Pt100 pass a short-lead bench check but read high after cable extension?", "A two-wire input includes the resistance of both leads and any additional series contacts. The installed extension can therefore raise the indicated resistance. Verify the input mode, each lead and the sensor at stable reference conditions, while also checking other electrical and installation errors."],
+      ["If each lead adds 0.50 ohm, is the total two-wire Pt100 lead error only 0.50 ohm?", "No. The two assumed leads add 1.00 Ω in total. A nominal IEC 60751 Pt100 at 0°C would then present 101 Ω to an ideal two-wire input, corresponding to about 2.56°C on the reference curve. This is an independent ideal calculation, not a measured bearing rise."],
+      ["Will adding a third wire automatically remove the installed bearing RTD error?", "No. Use a compatible three-wire input and its correct terminal arrangement. Compensation depends on the relevant lead resistances matching and on the measurement circuit. Verify the complete route and remaining error budget; a fixed offset or an extra conductor alone does not establish accuracy."],
+
       ['Where does a bearing RTD measure temperature?', 'It measures at the installed sensing point in the bearing shell or housing. The probe depth, contact and local thermal path affect the reading and response. Identify the intended measurement point on the drawing.'],
       ['What should I send for a replacement bearing RTD?', 'Send the bearing or housing drawing, existing probe dimensions and instrument input. Include the pocket depth, seated tip position, temperature and lubrication conditions, cable route, wire count and connector pinout.'],
     ],
@@ -3626,6 +3636,7 @@ export const products = [
       'Show the mating flange and distinguish the two sides of the chamber on the wiring drawing.',
       { table: [
         ['Selection detail', 'What to provide'],
+        [['Count thermocouple pairs separately from power contacts', '#thermocouple-feedthrough-pairs-and-power-contacts'], 'A mixed 2-pair / 2-power interface has two thermocouple channels, not three. Obtain labeled pin maps from both sides and confirm conductor materials.'],
         ['Flange and seal conditions', 'Give the mating standard, bolt arrangement and sealing face. State the required vacuum and leak-rate acceptance conditions.'],
         [['CF flange interfaces', accessories + 'vacuum-feedthroughs/cf-flange/'], 'Give the mating knife-edge flange, compatible gasket requirement, bolt pattern and pin map.'],
         [['UHV loop thermocouple feedthroughs', accessories + 'vacuum-feedthroughs/uhv-loop/'], 'Specify loop dimensions and polarity by side, permitted materials, bakeout and leak-test acceptance for the installed assembly.'],
@@ -3636,6 +3647,10 @@ export const products = [
     ],
     use: 'Typical inquiries include thermocouple wiring for vacuum furnaces and chambers with an established flange and specified sealing requirements.',
     questions: [
+      ["How many thermocouple channels are in a feedthrough with two TC pairs and two power contacts?", "Two thermocouple channels. Each TC pair uses a positive and negative contact, so the two pairs use four signal contacts. The two power contacts bring the used-contact count to six but do not add a third thermocouple channel."],
+      ["Can I use two spare power contacts as another Type K thermocouple pair?", "Do not assume that. The cited mixed feedthrough uses Chromel and Alumel for Type-K contacts and gold-plated Ni-Fe for power contacts. Match the approved alloy paths, polarity and instrument requirements. Obtain the selected model’s actual pin map and permitted uses."],
+      ["Is the vacuum feedthrough itself the thermocouple sensing point?", "A feedthrough carries the signal through the chamber wall. Locate and document the actual sensing junction separately. Map each positive and negative conductor through the feedthrough to the correct instrument channel, with the air-side and vacuum-side viewing directions identified."],
+
       ['Can an RTD use the same feedthrough as a thermocouple?', 'Review the feedthrough pin materials, conductor count, insulation, current and temperature ratings and connector wiring. An RTD circuit needs the specified number of conductors and lead arrangement. Confirm the proposed feedthrough with the chamber and instrument drawings.'],
       ['Which details identify a replacement thermocouple feedthrough?', 'Provide the original flange drawing, pin layout and contact specification, with required leak-rate test conditions and temperatures.'],
       ['How should I identify multiple thermocouple pairs?', 'Label each pair and its positive and negative contacts on both sides of the flange. Include the instrument input and conductor requirements for each channel.'],
@@ -12040,6 +12055,7 @@ export const guides = [
           ['Check a legacy metal drum band’s fit and three-heat control', '/heating-elements/metal-jacketed-drum-heaters/#metal-drum-heater-legacy-fit-and-three-heat-control'],
           ['Compare mica strip terminal layouts and their minimum widths', strip + 'mica/#mica-strip-heater-terminal-layout-and-width'],
           ['Compare nozzle-band lead positions and minimum widths', '/heating-elements/band-heaters/nozzle/#nozzle-band-lead-exit-and-width'],
+          ['Check extruder-band clamp style against available zone width', band + 'extruder-barrel/#extruder-band-clamp-style-and-zone-width'],
           ['Match a ceramic strip’s voltage, mounting tabs and terminals', '/heating-elements/strip-heaters/ceramic/#ceramic-strip-catalog-voltage-and-mounting'],
           ['Identify the sensing point on a band heater with a thermocouple', '/heating-elements/band-heaters/with-thermocouple/#band-heater-thermocouple-sensing-location'],
         ],
@@ -12307,6 +12323,7 @@ export const guides = [
       ], { anchor: 'pt100-element-ends' }],
       ['Two-wire Pt100 wiring', 'Two leads complete the measuring circuit. The instrument sees the element resistance plus the resistance of both leads. Check the expected lead resistance at the installed length when evaluating measurement error.', {
         diagram: ['One lead to each end of the element', ['A ──────────[ Pt100 ]────────── B']],
+        links: [['Check why an extended two-wire bearing Pt100 can indicate high', rtd + 'bearing-probes/#bearing-rtd-two-wire-lead-resistance-error']],
       }],
       ['Three-wire Pt100 wiring', 'Two leads connect to the same end of the element. A compatible three-wire input estimates lead resistance and compensates for it when the relevant lead resistances match. Use matched wire lengths and gauges through cable extensions and terminations.', {
         diagram: ['A1 and A2 connect to the same end', ['A1 ────────┐', 'A2 ────────┴──[ Pt100 ]──────── B']],
@@ -12573,6 +12590,7 @@ export const guides = [
           ['Match conductor polarity', 'Under the documented conventions, US yellow and IEC green are positive. US red and IEC white are negative. Match by polarity at each marked terminal.'],
           [['Verify the assembled channel', '/guides/how-to-test-a-thermocouple/'], 'Set the readout to Type K and check the response at a known temperature before returning the channel to service.'],
         ],
+        links: [['Count vacuum-feedthrough thermocouple pairs separately from power contacts', accessories + 'vacuum-feedthroughs/#thermocouple-feedthrough-pairs-and-power-contacts']],
       }],
       ['Extension wire and compensating cable', 'Extension-grade cable uses conductors of the same nominal composition as the corresponding thermocouple pair. Compensating cable uses different alloys chosen to reproduce the needed thermoelectric behavior over a specified temperature interval. Select an approved cable designation for the thermocouple and verify the range for the junctions and the insulation.', {
         links: [['Check a millivolt reading using the actual copper-transition temperature', accessories + 'extension-wire/#extension-wire-copper-transition-reference']],
