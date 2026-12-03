@@ -1192,6 +1192,7 @@ export const products = [
     ],
     use: 'Typical inquiries include dies, tooling and machine blocks with a specified square heater pocket.',
     questions: [
+      ["Can I use nominal square size to set the replacement pocket width?", "Use both heater face-to-face limits and both finished-pocket limits. For example, the cited Hotwatt 1/4 in square family lists 0.245–0.249 in on each face pair, not an exact 0.250 in body. Check cold clearance, corners, depth and the heated section against an approved drawing; a nominal size does not establish a machining allowance."],
       ['How should I measure a square cartridge heater?', 'Give dimensions across both pairs of flat faces, the length and corner radii. Measure the finished pocket separately and include its tolerance.'],
       ['What else do I need for a replacement quote?', 'Send the installed depth, heated and cold lengths, voltage, watts, lead arrangement and tool operating conditions. Include a drawing or photos of the original part.'],
     ],
@@ -2584,6 +2585,7 @@ export const products = [
     ],
     use: 'Typical inquiries include fixed point measurements on heater bands, molding tools, equipment housings and accessible surfaces with a designated fastener mount.',
     questions: [
+      ["Does continuity between a bolt sensor and its thermocouple wires prove a fault?", "First identify the junction construction. The cited Labfacility XE-5563-001 and XE-5564-001 examples specify grounded junctions, so a conducting path to the bolt is intentional. Compare the actual assembly drawing and instrument isolation before treating that path as a fault or selecting an ungrounded replacement."],
       ['Where does a bolt-on thermocouple measure temperature?', 'It measures near the junction housed in the sensing bolt or contact lug. Contact, mounting geometry and heat conducted through the fastener and lead affect the installed reading. Mark the required sensing point on the drawing.'],
       ['What do you need to quote a replacement bolt-on thermocouple?', 'Send the original shape and installed dimensions, including thread and seated length or lug and hole size. Include the thermocouple type, surface temperature, lead dimensions and connector.'],
     ],
@@ -9630,6 +9632,7 @@ export const products = [
     ],
     use: 'Applications include documented temperature measurement points in pressurized industrial equipment where the equipment specification defines the approved boundary and connection.',
     questions: [
+      ["Can I combine a seal’s maximum temperature with its room-temperature pressure rating?", "Obtain the combined pressure-temperature basis for the selected assembly. The cited Conax MPG-125 table gives 800 psig with Teflon or 2,000 psig with Lava under its 20 °C stainless steel rod test conditions. Its separate sealant temperature ranges do not establish those pressures at their maximum temperatures or rate a complete thermocouple probe."],
       ['Does thread size determine a thermocouple assembly pressure rating?', 'Pressure suitability depends on the complete approved boundary, materials, geometry, seal, load and temperature. Provide the equipment design and acceptance requirements.'],
       ['When should I supply the thermowell drawing?', 'Send it for any thermowell-mounted assembly. The well drawing defines the process connection, bore, probe seating and insertion geometry.'],
       ['What conditions should a replacement inquiry include?', 'Include the original assembly reference, approved connection, design and normal service pressures and temperatures, process medium and verification requirements.'],
@@ -10957,6 +10960,7 @@ export const products = [
     ],
     use: 'Typical inquiries include raw cable for fabricating metal-sheathed thermocouples, making preformed sensor runs and replacing cable stock on OEM builds.',
     questions: [
+      ["Should every MI thermocouple cable receive a 500 V insulation test?", "Use the approved method for the actual cable. The cited Tempco-Pak stock reference uses 50 VDC for 0.093 in O.D. and smaller and 100 VDC for 0.100 in O.D. and larger, with a 100 MΩ minimum at room temperature. Those conditions do not establish 500 V suitability or a hot insulation limit for another construction. Record test length, end condition and both wire-to-wire and wire-to-sheath results."],
       ['What is included when I request MI thermocouple cable stock?', 'Specify the metal-sheathed cable construction, cut lengths or coil form and end condition. Include any separate junction fabrication, sealing or fitting requirements in the request.'],
       ['Does cable diameter determine the smallest bend radius?', 'Diameter is one input. The allowed bend depends on the sheath, wall, insulation, conductors and fabrication process. Provide the intended shape and the construction to be reviewed.'],
     ],
