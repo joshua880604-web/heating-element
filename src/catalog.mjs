@@ -965,6 +965,7 @@ export const products = [
     ],
     use: 'Common inquiries include liquid baths and compact tanks that can accommodate a helical or spiral tubular heater.',
     questions: [
+      ["Can I use a catalog’s minimum tank clearance as the coil outside diameter?", "Use the dimension exactly as the manufacturer defines it. A required tank-clearance field can include installation space and is not automatically the coil outside diameter. Obtain the heater drawing with tube envelope, risers, supports and the path through the vessel opening."],
       ['What is the difference between coil height and heated length?', 'Coil height is the installed envelope along its axis. Heated length follows the tube centerline along the active turns. Provide both when available.'],
       ['What should I check when replacing a coil immersion heater?', 'Match the vessel opening, turn envelope, supports, flange or bracket, terminal locations and electrical rating. Show the lowest liquid level and conditions at the coil.'],
     ],
@@ -4290,6 +4291,7 @@ export const products = [
       ],
     },
     questions: [
+      ["Does a hygienic clamp fitting establish the complete heater’s rating or certification?", "The connection dimensions identify only part of the assembly. Verify the complete heater, ferrule, gasket, clamp, materials and electrical enclosure against the required operating and cleaning conditions. A thermowell or fitting data sheet does not establish the heater’s pressure rating or hygienic certification."],
       ['Is the nominal Tri-Clamp size enough to specify the heater connection?', 'Provide the matching ferrule drawing and standard, including flange outside diameter and seal face dimensions. Include the gasket and clamp details to confirm the complete connection.'],
       ['How is insertion depth measured for a clamp-mounted immersion heater?', 'Show the insertion dimension from the ferrule sealing face to the furthest point of the element on the installed drawing. Also mark the heated section, lowest liquid level and available removal clearance.'],
     ],
@@ -6185,6 +6187,7 @@ export const products = [
     ],
     use: 'Typical inquiries include heater OEM wiring, oven and machine heater connections, and power terminations in temperature-control equipment.',
     questions: [
+      ["Does a ceramic block’s maximum temperature also apply at its maximum listed current?", "Keep the current rating conditions, ambient temperature and maximum component temperature separate. Obtain the selected block’s applicable temperature and current evidence for the actual conductors, mounting and enclosure. Separately listed maxima do not establish a combined operating point."],
       ['What wire size fits a ceramic terminal block?', 'Check the conductor range and approved termination for the selected block. Provide the wire size, strand or lug style and insulation diameter on both sides when requesting a quote.'],
       ['What controls the usable temperature and current?', 'The complete terminal assembly, including contacts, conductor type, mounting and enclosure conditions, determines its usable limits. Specify the continuous current and the worst-case temperature at the block.'],
     ],
@@ -7559,6 +7562,7 @@ export const products = [
     ],
     use: 'Typical inquiries include cold-start warm-up and temperature maintenance for stationary hydraulic power units.',
     questions: [
+      ["Can a 40 °C oil viscosity value determine the heater setting for a cold start?", "Obtain the actual hydraulic oil’s viscosity-temperature data and the equipment maker’s permitted starting conditions. Review heat transfer and oil movement while the heater is enabled, including any period before the pump starts. A viscosity value alone does not specify a heater setting or allowed surface loading."],
       ['How do I select watt density for a hydraulic oil heater?', 'Use the oil supplier’s allowable film temperature and the heat transfer conditions at startup. Include cold viscosity, oil circulation and available heated area.'],
       ['Which oil level matters when specifying a tank heater?', 'Give the lowest level at which the heater may operate. The active section must stay submerged. Show the level relative to the element and define the protection requirements.'],
     ],
@@ -9586,6 +9590,7 @@ export const products = [
     ],
     use: 'Applications include equipment wiring, bend-constrained probe leads and extension runs with a specified multistrand thermocouple cable.',
     questions: [
+      ["Will stranded and solid thermocouple cables of the same gauge fit the same cable entry?", "Compare the finished cable dimensions and the approved termination, not only the gauge. Strand construction, individual insulation, overall insulation and any braid change the envelope and clamping requirements. Verify conductor preparation and strain relief for the selected cable and connector."],
       ['Does stranded wire have the same thermocouple type as solid wire?', 'Thermocouple type depends on the conductor alloy pair. Confirm the cable designation, wire size, polarity and termination when switching between conductor constructions.'],
       ['Can stranded wire be used for continuous flexing?', 'Request a cable construction specified for the expected movement, bend radius, number of cycles and environment. Strand construction is one part of that specification.'],
       ['What terminal details should I include?', 'Send the terminal model or drawing, permitted wire size, end preparation and clearance for strain relief and cable bends.'],

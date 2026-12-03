@@ -1,5 +1,6 @@
 import { referenceMillivolts, thermocoupleRangesC } from '../public/thermocouple-reference.js';
 import { productFitEvidence } from './product-fit-evidence.mjs';
+import { liquidAndWiringEvidence } from './liquid-and-wiring-evidence.mjs';
 
 const nistReference = 'https://doi.org/10.6028/NIST.MONO.175';
 export const typeKReferenceChart = {
@@ -5255,7 +5256,7 @@ const referenceEntries = [
 ];
 
 export const productReferences = new Map();
-for (const [id, section] of [...referenceEntries, ...productFitEvidence]) {
+for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }
