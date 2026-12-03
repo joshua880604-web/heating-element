@@ -1814,6 +1814,7 @@ export const products = [
     ],
     use: 'Ceramic bands are used on extrusion and injection molding barrels with space for the insulated construction and its terminations.',
     questions: [
+      ["Can I change a ceramic band heater from screw terminals to leads at the same wattage?", "Check the current of each actual circuit and the selected construction. The cited Tempco family lists 12.5 A per circuit for lead-wire termination and 25 A for screw termination. A hypothetical single 4,800 W, 240 V resistive circuit draws a nominal 20 A, so it exceeds that lead-wire field. The real assembly still needs its approved voltage, terminal, conductor, temperature and protection checks."],
       ['Can I tell how hot a ceramic band heater gets from its wattage?', 'Wattage tells you the electrical input. Surface temperature also depends on heated area, contact with the barrel, insulation, heat losses and cycling. Give the temperature target, barrel drawing and control details to review the configuration.'],
       ['How do I check whether a ceramic band will fit an existing barrel?', 'Send the barrel diameter and width, then measure the available space around the barrel including covers and nearby fittings. Show where the clamps and leads can be reached after installation.'],
       ['What information is needed for a multi-zone barrel?', 'Mark the length and location of each heating zone. Give the voltage, desired wattage and connection layout for each zone, and show any sensor or cooling features between the bands.'],
@@ -5866,6 +5867,7 @@ export const products = [
     ],
     use: 'Typical inquiries include traced industrial pipe or equipment runs with a defined heat load and temperature control plan.',
     questions: [
+      ["Does constant wattage mean the cable delivers the same W per foot at every voltage?", "Use the output at the actual service voltage. Thermon’s cited FP 10-2 is listed at 7.5 W/ft at 208 V and 10 W/ft at 240 V, with the same 30 in heating zone. Its product description does not make the output voltage-independent. Review the selected cable, supply, heat loss, circuit length and approved controls together."],
       ['Can a constant wattage cable be cut to length?', 'Check the construction and manufacturer’s instructions. A parallel-zone cable can have specified cut positions or zone increments. A series cable normally uses a designed circuit length and resistance.'],
       ['What needs to match when replacing a constant wattage cable?', 'Provide the original cable construction, supply voltage, watts per unit length, installed circuit length, jacket and terminations. Include the operating temperatures and circuit protection requirements.'],
       ['What is the difference between heating zone length and maximum circuit length?', 'On Thermon FP cable, zone length is the distance between bus connections and the minimum circuit length. The maximum circuit length is the upper limit for the complete run at the specified voltage. A cable can have a short heating zone and still support a much longer circuit.'],
@@ -7054,6 +7056,7 @@ export const products = [
     ],
     use: 'Typical inquiries cover insulated process piping, water lines and related equipment that use electric heat trace circuits for freeze protection or temperature maintenance.',
     questions: [
+      ["Do three temperature inputs mean a heat trace controller can control three heater circuits?", "Confirm the actual output architecture. The cited Elexant 4010i is a single-point controller with three sensor inputs; that input count does not establish three independent heater power channels. Its sensor inputs, main heater switching and Form-C alarm contact have distinct purposes. Use the exact model and project diagram."],
       ['How do I choose between ambient and pipe sensing?', 'Specify the control objective and installation conditions. Ambient sensing reacts to the air temperature at its sensor. Pipe sensing measures a defined point on the traced pipe. Provide the circuit layout and required maintenance temperature.'],
       ['Why does cold-start current matter with self-regulating cable?', 'A cold self-regulating cable can draw more current at startup than during normal operation. Use the cable manufacturer’s startup data for the circuit length and design ambient when specifying the switching and protection requirements.'],
       ['Can a heat trace controller marked 32 A carry that load at 60 °C?', 'Check the exact model’s maximum current at the controller ambient. For example, the Raychem Elexant 4010i is listed at 32 A at 40 °C and 16 A at 60 °C. Verify running current, startup conditions and the required protection for the actual circuit.'],
