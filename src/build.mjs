@@ -525,6 +525,21 @@ function selectionGuides(references) {
   }).join('')}</ul>`;
 }
 
+function productSectionWithAnchor(section, fallback) {
+  if (!section) return null;
+  const [title, copy, options = {}] = section;
+  return [title, copy, { ...options, anchor: options.anchor ?? fallback }];
+}
+
+function productContents(sections) {
+  return `<details class="guide-contents product-contents">
+    <summary>On this page</summary>
+    <nav aria-label="Product page sections"><ul>
+      ${sections.map(([title, anchor]) => `<li><a href="#${escape(anchor)}">${escape(title)}</a></li>`).join('')}
+    </ul></nav>
+  </details>`;
+}
+
 const referenceText = value => Array.isArray(value) ? `<a href="${escape(value[1])}">${escape(value[0])}</a>` : escape(value);
 
 function referenceTable(table, title, scrollable = false) {
@@ -769,15 +784,34 @@ for (const product of products) {
   const imageCaption = product.imageCaption ?? 'Illustrative configuration';
   const technicalReferences = productReferences.get(product.id) ?? [];
   const capacity = productionCapacity.find(([category]) => category === productCapacityCategories.get(product.id));
-  const comparison = product.comparison ? referenceSection(product.comparison, 'product-selection') : '';
+  const comparisonReference = productSectionWithAnchor(product.comparison, 'fit-comparison');
+  const selectionReference = productSectionWithAnchor(product.selection, 'selection-checklist');
+  const comparison = comparisonReference ? referenceSection(comparisonReference, 'product-selection') : '';
   const applicationDetails = product.applicationDetails;
+  const sectionLink = section => [section[0], section[2].anchor];
+  const contents = [
+    ['Specifications and Ordering', 'specifications'],
+    ...(product.comparisonBeforeSpecs && comparisonReference ? [sectionLink(comparisonReference)] : []),
+    ...(applicationDetails ? [['Typical Applications', 'typical-applications']] : []),
+    ...technicalReferences.filter(reference => reference[2]?.anchor).map(sectionLink),
+    ['Model and Verification Records', 'model-verification'],
+    ...(!product.comparisonBeforeSpecs && comparisonReference ? [sectionLink(comparisonReference)] : []),
+    ...(selectionReference ? [sectionLink(selectionReference)] : []),
+    ...(product.variants ? [[product.variants.title, 'product-variants-heading']] : []),
+    ...(capacity ? [['Typical Production & Ordering', 'production-and-ordering']] : []),
+    ...(!applicationDetails ? [['Typical Applications', 'typical-applications']] : []),
+    ...(product.photographs?.length ? [['Product Photos', 'product-photos-heading']] : []),
+    ['Ordering Questions', 'ordering-questions'],
+    ['Selection Guides', 'selection-guides'],
+    [children.length ? 'Configurations & Related Products' : 'Related Products', 'related-products'],
+  ];
   const applicationScenarios = applicationDetails ? `
     <div class="product-application-details">
       <dl class="ordering-questions">${applicationDetails.scenarios.map(([scenario, copy]) =>
         `<dt>${escape(scenario)}</dt><dd>${copy.map(referenceText).join('')}</dd>`).join('')}</dl>
       ${applicationDetails.photograph ? photoFigure(applicationDetails.photograph) : ''}
     </div>` : '';
-  const typicalApplications = `<section class="use-case"${applicationDetails ? ' id="typical-applications"' : ''}><h2>Typical Applications</h2><p>${escape(product.use)}</p>${applicationScenarios}</section>`;
+  const typicalApplications = `<section class="use-case" id="typical-applications"><h2>Typical Applications</h2><p>${escape(product.use)}</p>${applicationScenarios}</section>`;
   const usesSensorChecklist = product.path.startsWith(lookup.get('thermocouples').path)
     || (product.path.startsWith(lookup.get('rtd').path) && product.id !== 'rtd-connectors');
   await page(product.path, product.title, product.description, `
@@ -788,6 +822,7 @@ for (const product of products) {
     <h1>${escape(product.name)}</h1><p class="intro-copy">${escape(product.intro)}</p>
     <div class="actions">${btn('Request a Quote', quoteLink(product.id), 'primary', 'external')}${btn('View Specifications', '#specifications', 'secondary', '')}</div>
   </div>${image ? `<figure class="detail-image"${photoToneStyle(product)}><img src="${image}" alt="${escape(imageAlt)}" width="512" height="512">${imageCaption ? `<figcaption>${escape(imageCaption)}</figcaption>` : ''}</figure>` : ''}</div>
+  ${productContents(contents)}
 </div></section>
 <section class="section detail-section" id="specifications"><div class="container">
   ${sectionHead('', 'Specifications and Ordering', 'For a replacement, include the original part number or a label photo. For a new design, share the installation drawing and intended operating conditions.')}
@@ -806,7 +841,7 @@ for (const product of products) {
     },
   ], 'product-selection')}
   ${product.comparisonBeforeSpecs ? '' : comparison}
-  ${product.selection ? referenceSection(product.selection, 'product-selection') : ''}
+  ${selectionReference ? referenceSection(selectionReference, 'product-selection') : ''}
   ${product.variants ? `<section class="product-photos product-variants" aria-labelledby="product-variants-heading">
     <h2 id="product-variants-heading">${escape(product.variants.title)}</h2>
     <div class="product-photos-grid">${product.variants.photos.map(photoFigure).join('')}</div>
@@ -827,11 +862,11 @@ for (const product of products) {
     <div class="product-photos-grid">${product.photographs.map(photoFigure).join('')}</div>
   </section>` : ''}
   <div class="detail-support">
-    ${questionsSection('Ordering Questions', product.questions)}
-    <section class="use-case"><h2>Selection Guides</h2>${selectionGuides(product.guides)}</section>
+    ${questionsSection('Ordering Questions', product.questions, 'ordering-questions')}
+    <section class="use-case" id="selection-guides"><h2>Selection Guides</h2>${selectionGuides(product.guides)}</section>
   </div>
 </div></section>
-<section class="section related-section"><div class="container">
+<section class="section related-section" id="related-products"><div class="container">
   ${sectionHead('Product catalog', children.length ? 'Configurations & Related Products' : 'Related Products')}
   ${catalog(relatedProducts)}
 </div></section>

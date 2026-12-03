@@ -1398,6 +1398,12 @@ html:has([data-glossary]) {
   text-decoration: underline;
   text-underline-offset: 0.14em;
 }
+.product-contents {
+  margin-block: 26px 0;
+}
+.product-contents ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
 .guide-grid > .prose > section[id],
 .product-selection[id] {
   scroll-margin-top: 12px;

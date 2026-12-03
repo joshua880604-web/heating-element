@@ -873,7 +873,8 @@ export const products = [
       ['What should the installed drawing show?', 'Show the mounting face, heated length, lowest operating water level and clearance around the element. Include space to remove it and any specified pressure and temperature conditions.'],
     ],
     related: ['coffee-machine-heating-elements', 'copper-immersion-heaters', 'tankless-water-heater-elements', 'immersion-heaters', 'screw-plug-immersion', 'flanged-immersion', 'thermostatic-immersion-heaters', 'autoclave-heating-elements'],
-    guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
+    guides: [
+      ["heating-element-resistance", "cold-and-insulation-resistance", "Distinguish rated resistance, cold resistance and insulation tests"],'immersion-heater-sizing', 'heating-element-watt-density'],
   },
   {
     id: 'tankless-water-heater-elements', path: immersion + 'tankless-water-heaters/', parent: 'immersion-heaters', group: 'tubular',
@@ -3171,7 +3172,6 @@ export const products = [
       ['pt100-wiring-diagram', 'pt100-element-ends', 'Find 2-, 3- and 4-wire Pt100 diagrams'],
       ['pt100-vs-pt1000', 'lead-resistance-and-accuracy', 'Estimate lead-wire error for Pt100 and Pt1000'],
       'thermocouple-vs-rtd',
-      'temperature-sensor-calibration',
     ],
     questions: [
       ["Can a four-wire extension remove the resistance of an original two-wire RTD pigtail?", "It depends on the actual sense pickoff points. If current and sense leads branch at the remote splice, the original pigtail between that splice and the element remains inside the measured boundary. Use the approved probe and instrument diagrams and verify the complete installed circuit."],
@@ -3261,7 +3261,8 @@ export const products = [
       ['Is the thin-film RTD package length the same as the PCB footprint?', 'Use the manufacturer’s solder-pad drawing for the PCB. In the PTS 0805 example, the nominal package length is 2.00 mm and the recommended reflow lands occupy 2.70 mm end to end. Use the specified land pattern for the actual part and assembly method.'],
     ],
     related: ['rtd', 'wire-wound-rtd-elements', 'pt1000-sensors', 'surface-mount-rtd-probes', 'rtd-temperature-transmitters'],
-    guides: ['pt100-vs-pt1000', 'pt100-wiring-diagram'],
+    guides: [
+      ["pt100-resistance-chart", "pt100-resistance-table", "Look up the nominal Pt100 element curve"],'pt100-vs-pt1000', 'pt100-wiring-diagram'],
   },
   {
     id: 'spring-loaded-rtd-probes', path: rtd + 'spring-loaded/', parent: 'rtd', group: 'sensing',
@@ -3824,6 +3825,7 @@ export const products = [
     ],
     related: ['thermocouple-connectors', 'sensor-accessories', 'connection-head-thermocouples', 'type-k', 'type-n'],
     guides: [
+      ["how-to-test-a-thermocouple", "check-millivolt-polarity-and-response", "Check millivolt polarity and the reference connections"],
       ["thermocouple-wire-color-code", "us-iec-type-k-type-j-polarity-map", "US-to-IEC Thermocouple Colors: Preserve Type and Match Polarity"],
       ['thermocouple-wire-color-code', 'identify-thermocouple-wire-polarity', 'Match polarity across US and IEC cable colors'],
       'thermocouple-types',
@@ -3885,7 +3887,8 @@ export const products = [
       ['Can a physically matching plug be used with a different thermocouple type?', 'Choose a connector approved for the thermocouple type and wiring system. Check contact materials and terminal polarity as well as pin shape and spacing. For a replacement, send the existing markings or the instrument and probe drawings.'],
     ],
     related: ['rtd-connectors', 'sensor-accessories', 'thermocouple-extension-wire', 'connection-head-thermocouples', 'type-k'],
-    guides: ['thermocouple-wire-color-code', 'thermocouple-types'],
+    guides: [
+      ["how-to-test-a-thermocouple", "check-millivolt-polarity-and-response", "Verify connector polarity in the complete thermocouple circuit"],'thermocouple-wire-color-code', 'thermocouple-types'],
   },
   {
     id: 'thermocouple-terminal-blocks', path: accessories + 'terminal-blocks/', parent: 'sensor-accessories', group: 'sensing',
@@ -6080,7 +6083,8 @@ export const products = [
       ['What should I configure before tuning a PID temperature controller?', 'Confirm the sensor type and readings, heating control action, output and switching device, and required temperature limits. Establish the normal thermal load and use the controller manufacturer’s tuning sequence for that equipment.'],
     ],
     related: ['temperature-limit-controllers', 'hot-runner-temperature-controllers', 'type-k', 'rtd', 'solid-state-relays', 'heater-control-panels', 'capillary-thermostats', 'cartridge-heaters'],
-    guides: ['thermocouple-vs-rtd', 'choose-a-heating-element'],
+    guides: [
+      ["solid-state-relay-heater-guide", "match-ssr-to-heater", "Match the controller drive signal to the SSR input"],'thermocouple-vs-rtd', 'choose-a-heating-element'],
   },
   {
     id: 'heater-control-panels', path: '/temperature-controls/heater-control-panels/', group: 'controls',
@@ -6150,7 +6154,8 @@ export const products = [
       ['Can I specify manual reset after a limit trip?', 'Include the required manual reset and conditions for allowing a reset. Check that the selected model and complete circuit meet the equipment specification.'],
     ],
     related: ['heater-control-panels', 'pid-temperature-controllers', 'scr-power-controllers', 'rtd'],
-    guides: ['choose-a-heating-element', 'thermocouple-vs-rtd'],
+    guides: [
+      ["solid-state-relay-heater-guide", "check-a-heater-ssr", "Review SSR off-state leakage and fault symptoms"],'choose-a-heating-element', 'thermocouple-vs-rtd'],
   },
   {
     id: 'ceramic-power-terminal-blocks', path: '/temperature-controls/ceramic-terminal-blocks/', group: 'controls',
@@ -6298,7 +6303,8 @@ export const products = [
       ['Which temperatures should I give for the 4–20 mA span?', 'Provide the temperature corresponding to 4 mA and the temperature corresponding to 20 mA. Include the required process interval and confirm the same scaling in the receiving device.'],
     ],
     related: ['rtd-calibrators', 'rtd', 'pt1000-sensors', 'thermocouple-temperature-transmitters', 'pid-temperature-controllers'],
-    guides: ['pt100-wiring-diagram', 'pt100-vs-pt1000', 'temperature-sensor-calibration'],
+    guides: [
+      ["pt100-resistance-chart", "pt100-resistance-table", "Verify nominal Pt100 resistance before checking the input"],'pt100-wiring-diagram', 'pt100-vs-pt1000', 'temperature-sensor-calibration'],
   },
   {
     id: 'thermocouple-temperature-transmitters', path: '/temperature-controls/thermocouple-transmitters/', group: 'controls',
@@ -6351,7 +6357,8 @@ export const products = [
       ['Can I connect an RTD to a thermocouple transmitter?', 'Check which input modes the module supports. A thermocouple input measures millivolts with cold-junction compensation. A Pt100 or Pt1000 requires a resistance input and the appropriate wire configuration.'],
     ],
     related: ['thermocouple-calibrators', 'din-rail-temperature-transmitters', 'wireless-thermocouple-systems', 'thermocouple-data-loggers', 'type-k', 'connection-head-thermocouples', 'thermocouple-extension-wire', 'rtd-temperature-transmitters'],
-    guides: ['how-thermocouples-work', 'thermocouple-wire-color-code', 'thermocouple-vs-rtd', 'temperature-sensor-calibration'],
+    guides: [
+      ["type-k-thermocouple-chart", "how-to-read-type-k-chart", "Verify the Type K curve and reference-junction condition"],'how-thermocouples-work', 'thermocouple-wire-color-code', 'thermocouple-vs-rtd', 'temperature-sensor-calibration'],
   },
   {
     id: 'wireless-thermocouple-systems', path: '/temperature-controls/wireless-thermocouples/', group: 'controls',
@@ -6501,7 +6508,8 @@ export const products = [
       ['What is needed to check a complete thermocouple probe?', 'For a complete probe test, specify a suitable temperature source and reference measurement, test points and acceptance criteria. Signal simulation is used when checking the receiving instrument input.'],
     ],
     related: ['dry-block-calibrators', 'rtd-calibrators', 'handheld-thermocouple-readers', 'thermocouple-temperature-transmitters', 'thermocouple-data-loggers', 'thermocouple-connectors'],
-    guides: ['how-to-test-a-thermocouple', 'thermocouple-types', 'temperature-sensor-calibration'],
+    guides: [
+      ["type-k-thermocouple-chart", "how-to-read-type-k-chart", "Check Type K millivolts with the stated reference junction"],'how-to-test-a-thermocouple', 'thermocouple-types', 'temperature-sensor-calibration'],
   },
   {
     id: 'capillary-thermostats', path: '/temperature-controls/capillary-thermostats/', group: 'controls',
