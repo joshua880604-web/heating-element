@@ -563,6 +563,7 @@ export const products = [
     ],
     use: 'Typical projects include water tanks, oil reservoirs and process vessels where the elements can remain submerged during operation.',
     questions: [
+      ["Does immersion-heater nameplate power by itself determine water heat-up time?", "No. Confirm the actual heat input and the water mass, temperature rise, vessel heat capacity and heat losses. The linked guide separates an ideal water-only estimate from an independent example that includes an assumed average loss."],
       ["Will a 240 V, 3 kW immersion heater still provide 3 kW at 208 V?", "Not in the stated fixed-resistance example. The cited single-phase TSP01855 rating gives 19.2 Ω nominal. With unchanged wiring and resistance, 208 V across the same terminals gives approximately 2253.3 W, or 75.1% of 3000 W. Actual input requires the operating voltage, resistance and control conditions."],
       ["Can I apply the single-phase voltage-power example to any three-phase immersion heater?", "No. Identify the actual circuit, rated voltage across each branch and approved terminal arrangement first. Line-to-line and line-to-neutral values, separately switched stages and dual-voltage connections cannot be substituted without checking the selected circuit."],
       ["Can the voltage-power calculation alone predict tank warm-up time?", "No. Use the available operating power with the actual liquid mass and specific heat, starting and target temperatures, tank heating, losses and concurrent process duty. Controller output and temperature-dependent element resistance can also affect the input. The comparison is not an installed heating-time guarantee."],
@@ -577,6 +578,7 @@ export const products = [
     ],
     related: ['flanged-immersion', 'screw-plug-immersion', 'circulation-heaters', 'tubular-heaters'],
     guides: [
+      ["immersion-heater-sizing", "water-heating-time-net-power-and-loss", "Water Heating Time: Compare Heater Input With Net Heat Retained"],
       ['immersion-heater-sizing', 'water-heating-calculator', 'Calculate water heat-up power or time'],
       ['heating-element-watt-density', 'sheath-temperature-in-service', 'Review watt density and minimum liquid level'],
       'heating-element-resistance',
@@ -3158,6 +3160,7 @@ export const products = [
     use: 'RTDs are frequently considered for process monitoring where measurement stability and repeatability are important.',
     related: ['duct-temperature-sensors', 'rtd-temperature-transmitters', 'ntc-thermistor-probes', 'type-k', 'thermocouples', 'sensor-accessories', 'pid-temperature-controllers'],
     guides: [
+      ["pt100-resistance-chart", "pt100-nominal-curve-versus-fixed-slope", "Pt100 Chart: Use the Nominal Curve Instead of a Fixed 0.385 Ω/°C Slope"],
       ["temperature-sensor-calibration", "pt100-calibration-uncertainty-and-acceptance-rule", "Pt100 Calibration: Apply the Agreed Uncertainty and Acceptance Rule"],
       ['pt100-wiring-diagram', 'pt100-element-ends', 'Find 2-, 3- and 4-wire Pt100 diagrams'],
       ['pt100-vs-pt1000', 'lead-resistance-and-accuracy', 'Estimate lead-wire error for Pt100 and Pt1000'],
@@ -3165,6 +3168,7 @@ export const products = [
       'temperature-sensor-calibration',
     ],
     questions: [
+      ["Can a 100 ohm RTD be converted accurately by one fixed resistance-per-degree number?", "Use the actual specified resistance–temperature curve. The IEC-style nominal Pt100 relationship is not a straight line across its full range. Check curve selection, lead compensation and the probe specification rather than treating a single fixed slope as a universal conversion."],
       ["What is needed before declaring that an RTD calibration result conforms?", "Identify the item under test, allowed error, stable comparison setup, reference corrections, uncertainty budget and agreed decision rule. A measured deviation inside the tolerance does not by itself establish the required conformity statement. Keep as-found and any authorized as-left results separate."],
       ["Can increasing the RTD measuring current make the indicated temperature higher?", "Yes. Current dissipates power in the element. In the stated constant 100 Ω example, increasing current from 0.25 to 0.50 mA increases power from 0.00625 to 0.025 mW. The resulting installed temperature rise depends on the actual sensor and its heat transfer to the medium."],
       ["Can I use a self-heating coefficient in mW per °C as though it were °C per mW?", "No. If E is in mW/°C, divide power by E. If its reciprocal S is in °C/mW, multiply power by S. The conditional example E = 2.5 mW/°C is equivalent to S = 0.4°C/mW. Check the units and test conditions in the selected sensor data."],
@@ -3797,6 +3801,7 @@ export const products = [
     ],
     use: 'Used between thermocouple probes, connection heads, field panels and compatible instrument inputs in industrial equipment.',
     questions: [
+      ["Should replacement thermocouple extension conductors be joined by matching their colors?", "Verify the type and color convention on each cable, then match the documented polarity and compatible grade. For example, US Type J white is positive while IEC Type J white is negative. Check the actual terminal markings and instrument input configuration."],
       ["Should a 100°C Type K sensing junction always show 4.096 mV on a DC meter?", "Only under the stated 0°C reference-end condition in the nominal table. With both copper transitions at 25°C, the ideal uncompensated output is 4.096 − 1.000 = 3.096 mV; at 50°C it is 4.096 − 2.023 = 2.073 mV. Record actual transition temperatures and use the specified measurement method."],
       ["Which temperature should I record where extension wiring connects to copper meter leads?", "Record the actual electrical-transition temperature, with both polarity transitions at the same known temperature for the simplified calculation. A general room-temperature reading may not represent the terminals. For a CJC-enabled instrument, follow its input and simulation procedure and avoid applying compensation twice."],
       ["Does a nominal millivolt bench check certify thermocouple extension-wire grade?", "No. It can help investigate polarity and reference-end effects. Confirm the approved cable designation, thermoelectric interval and tolerance, conductor identity, insulation and terminations separately. An extension designation does not by itself qualify the cable to form the sensing junction or establish installed accuracy."],
@@ -3806,6 +3811,7 @@ export const products = [
     ],
     related: ['thermocouple-connectors', 'sensor-accessories', 'connection-head-thermocouples', 'type-k', 'type-n'],
     guides: [
+      ["thermocouple-wire-color-code", "us-iec-type-k-type-j-polarity-map", "US-to-IEC Thermocouple Colors: Preserve Type and Match Polarity"],
       ['thermocouple-wire-color-code', 'identify-thermocouple-wire-polarity', 'Match polarity across US and IEC cable colors'],
       'thermocouple-types',
     ],
@@ -12742,8 +12748,79 @@ export const guides = [
         anchor: 'how-to-read-pt100-chart',
         links: [['Compare Pt100 and Pt1000 curves and wiring', '/guides/pt100-vs-pt1000/']],
       }],
+      [
+        "Pt100 Chart: Use the Nominal Curve Instead of a Fixed 0.385 Ω/°C Slope",
+        [
+          "Section 1.1 of ",
+          [
+            "TI SBAA275A, A Basic Guide to RTD Measurements",
+            "https://www.ti.com/lit/an/sbaa275/sbaa275.pdf"
+          ],
+          " gives the positive-temperature Callendar–Van Dusen relationship R(T) = R₀(1 + AT + BT²), with R₀ = 100 Ω, A = 3.9083 × 10⁻³ and B = −5.775 × 10⁻⁷ for the stated IEC platinum curve. The comparison below uses only 0–400°C nominal values. A fixed 0.385 Ω/°C line is shown as an independently chosen approximation, not as the conversion used by the full resistance chart."
+        ],
+        {
+          "anchor": "pt100-nominal-curve-versus-fixed-slope",
+          "drawing": {
+            "src": "/assets/heatthermo-pt100-nominal-curve-versus-fixed-slope.webp",
+            "width": 2304,
+            "height": 1776,
+            "alt": "Pt100 nominal resistance plot from 0 to 400 C comparing the IEC-style Callendar Van Dusen curve with a fixed 0.385 ohm per C line, showing 175.8560 ohms at 200 C and an incorrect fixed-slope inverse of about 197.03 C",
+            "caption": "At 200°C, the nominal CVD relationship gives 175.8560 Ω, while R_linear = 100 + 0.385T gives 177.0000 Ω. Applying the inverse approximation (R − 100) / 0.385 to the unrounded 175.8560 Ω gives about 197.03°C, approximately 2.97°C below the nominal 200°C point. This is a conversion-method comparison, not a measured sensor error or a correction to apply to other readings."
+          },
+          "table": [
+            [
+              "Nominal T or input",
+              "CVD value",
+              "Linear value"
+            ],
+            [
+              "0°C",
+              "100.0000 Ω",
+              "100.0000 Ω"
+            ],
+            [
+              "100°C",
+              "138.5055 Ω",
+              "138.5000 Ω"
+            ],
+            [
+              "200°C",
+              "175.8560 Ω",
+              "177.0000 Ω"
+            ],
+            [
+              "400°C",
+              "247.0920 Ω",
+              "254.0000 Ω"
+            ],
+            [
+              "Inverse of 175.8560 Ω",
+              "200°C on the stated nominal curve",
+              "About 197.03°C using the fixed-slope inverse"
+            ]
+          ],
+          "tableNote": "The common 100 Ω value at 0°C does not make the complete resistance–temperature curve a straight line. Use the correct sensor curve and conversion, with lead compensation and reference corrections where required. The displayed extra digits show calculations before final rounding; they do not establish measurement accuracy or probe tolerance. The existing full table remains rounded to 0.01 Ω, so its 200°C entry is 175.86 Ω. This illustration uses the non-negative-temperature branch only; the negative-temperature relationship has an additional term and must not be replaced by this positive branch. Confirm the actual probe’s curve, working range and tolerance separately. Both “pt100 resistance chart” and “100 ohm platinum rtd chart” are served by this same guide and its existing reference dataset.",
+          "links": [
+            [
+              "Return to the nominal Pt100 resistance table",
+              "#pt100-resistance-table"
+            ],
+            [
+              "Read the element chart and lead-resistance conditions",
+              "#how-to-read-pt100-chart"
+            ],
+            [
+              "Specify the actual RTD curve and assembly",
+              "/temperature-sensors/rtd/#specifications"
+            ]
+          ]
+        }
+      ],
     ],
     faq: [
+      ["Can I convert every Pt100 resistance using 0.385 ohms per degree?", "A fixed slope is an approximation rather than the full nominal curve. For the stated curve, 200°C gives 175.8560 Ω; applying (R − 100) / 0.385 to that unrounded resistance gives about 197.03°C. Use the appropriate resistance–temperature relationship and actual input configuration."],
+      ["Do I need a separate chart for a 100 ohm platinum RTD and a Pt100?", "Pt100 identifies a platinum element with nominal 100 Ω at 0°C, but the full curve and specification still matter. For the same stated IEC nominal curve, those descriptions refer to the same chart here. Confirm the actual sensor curve, lead compensation, working range and tolerance."],
+
       ['How do I find temperature from Pt100 resistance?', 'Look up the element resistance in the Pt100 table and read the temperature on the same row. Between two rows, an interpolation gives an approximate temperature. Use a configured RTD instrument for precise conversion and the appropriate lead compensation.'],
       ['Does the Pt100 chart apply to a Pt1000?', 'On the same IEC 60751 nominal curve, a Pt1000 has ten times the Pt100 resistance at a given temperature. Configure the instrument for the correct sensor type and lead count.'],
     ],
@@ -12931,8 +13008,69 @@ export const guides = [
           ['Map each input pair on a thermocouple selector switch', '/temperature-controls/thermocouple-selector-switches/#thermocouple-selector-switch-channel-mapping'],
         ],
       }],
+      [
+        "US-to-IEC Thermocouple Colors: Preserve Type and Match Polarity",
+        [
+          "The conductor-color comparison in the ",
+          [
+            "DwyerOmega thermocouple-types guide",
+            "https://www.omega.com/en-us/resources/thermocouple-types"
+          ],
+          " lists US Type K as yellow positive and red negative, and IEC Type K as green positive and white negative. For Type J, US white is positive and red negative; IEC black is positive and white negative. The two diagrams keep each thermocouple type separate and show polarity correspondence. They are not physical connector pinouts."
+        ],
+        {
+          "anchor": "us-iec-type-k-type-j-polarity-map",
+          "drawing": {
+            "src": "/assets/heatthermo-us-iec-type-k-type-j-polarity-map.webp",
+            "width": 2304,
+            "height": 1776,
+            "alt": "Two labeled thermocouple conductor-color polarity maps: US Type K yellow positive to IEC green positive and red negative to white negative, and separately US Type J white positive to IEC black positive and red negative to white negative, with symbolic terminals",
+            "caption": "For the documented Type K conventions, map US yellow (+) to IEC green (+), and US red (−) to IEC white (−). In the separate Type J example, map US white (+) to IEC black (+), and US red (−) to IEC white (−). White therefore changes polarity between the two Type J conventions. Verify both cable types and grades before using a polarity map; identical colors alone do not establish a valid connection."
+          },
+          "table": [
+            [
+              "Same-type transition",
+              "Positive correspondence",
+              "Negative correspondence"
+            ],
+            [
+              "US Type K to IEC Type K",
+              "Yellow (+) ↔ Green (+)",
+              "Red (−) ↔ White (−)"
+            ],
+            [
+              "US Type J to IEC Type J",
+              "White (+) ↔ Black (+)",
+              "Red (−) ↔ White (−)"
+            ],
+            [
+              "Unknown type or undocumented cable",
+              "Identify the type, grade and polarity first",
+              "Do not infer a connection from color alone"
+            ]
+          ],
+          "tableNote": "These are insulated-conductor color examples, not outer-jacket identification or a drawing of actual connector contacts. The symbols mark logical polarity only; obtain the connector or terminal pinout and orientation from the actual assembly drawing. Keep Type K with a verified compatible Type K circuit, and Type J with a verified compatible Type J circuit. Do not use the white-wire examples to join different thermocouple types. Color and polarity do not independently certify conductor alloy, K/KX or J/JX grade, tolerance, insulation rating or connector-contact compatibility. Record the markings and documented convention at every transition, verify the instrument input type and reference-junction arrangement, and check the completed channel under the approved procedure.",
+          "links": [
+            [
+              "Return to pair-identification checks",
+              "#identify-thermocouple-wire-polarity"
+            ],
+            [
+              "Read the full US and IEC color table",
+              "#thermocouple-wire-colors"
+            ],
+            [
+              "Specify the extension-wire grade and termination",
+              "/temperature-sensors/accessories/extension-wire/"
+            ]
+          ]
+        }
+      ],
     ],
     faq: [
+      ["Can I match thermocouple conductors by color when changing from US to IEC cable?", "Identify the type and documented convention first, then match polarity. In the Type K examples, US yellow positive corresponds to IEC green positive; US red negative corresponds to IEC white negative. The cables and terminations must also have the appropriate compatible grades."],
+      ["Why can a white Type J conductor be positive on one cable and negative on another?", "The source comparison lists US Type J white as positive, while IEC Type J white is negative and black positive. The same color therefore cannot determine polarity without the cable’s documented convention and terminal markings."],
+
       ['Is the negative thermocouple wire always red?', 'For the common US convention shown in the chart the negative conductor is red. In the IEC convention shown it is white. Verify the applicable standard, alloy type and terminal markings.'],
       ['Can I identify the cable grade by jacket color alone?', 'Check the cable marking, part documentation and wiring standard. Jacket identification varies with grade and convention, and installed assemblies may have been repaired.'],
       ['What is the difference between extension and compensating wire?', 'Extension wire uses the same nominal alloys as the thermocouple type. Compensating cable uses alloys selected to reproduce the required voltage relationship over its specified range. Match the cable designation and transition temperatures.'],
@@ -13212,8 +13350,89 @@ export const guides = [
           [['12 V DC immersion heating', immersion + 'low-voltage-dc/#12v-immersion-heater-current-and-liquid-level'], 'Check load at the actual voltage and heat transfer at minimum fill.', 'Supply voltage and current, tank geometry, seal, liquid and fill protection.'],
         ],
       }],
+      [
+        "Water Heating Time: Compare Heater Input With Net Heat Retained",
+        [
+          "The heat-load breakdown in ",
+          [
+            "Spirax Sarco’s Energy Consumption of Tanks and Vats",
+            "https://www.spiraxsarco.com/learn-about-steam/steam-engineering-principles-and-heat-transfer/energy-consumption-of-tanks-and-vats"
+          ],
+          " includes liquid and vessel heating, losses from tank walls and the liquid surface, and cold articles introduced into the process. The independent example below shows why a water-only calculator can predict a shorter time than an installed tank. Its numerical inputs are assumptions, not measurements or an electric-heater selection copied from the steam tutorial."
+        ],
+        {
+          "anchor": "water-heating-time-net-power-and-loss",
+          "drawing": {
+            "src": "/assets/heatthermo-water-heating-time-net-power-and-loss.webp",
+            "width": 2304,
+            "height": 1776,
+            "alt": "Independent water heat-up comparison for 100 kg from 20 to 60 C using constant specific heat 4.186 kJ per kg C, showing 93.02 minutes at an assumed 3.0 kW without losses and 116.28 minutes when an assumed 0.6 kW average loss leaves 2.4 kW net",
+            "caption": "Assume 100 L of water as 100 kg, constant specific heat 4.186 kJ/(kg·°C), and a rise from 20°C to 60°C. Water energy is 16,744 kJ. At an assumed continuous 3.0 kW input with no losses, time is 93.02 min. With an independently assumed average heat loss of 0.6 kW and no vessel heat-capacity load, net water-heating power is 2.4 kW and time is 116.28 min. These simplified times are not installed performance guarantees."
+          },
+          "table": [
+            [
+              "Model item",
+              "No heat loss",
+              "With assumed loss"
+            ],
+            [
+              "Water mass and temperature rise",
+              "100 kg; 20°C to 60°C",
+              "100 kg; 20°C to 60°C"
+            ],
+            [
+              "Constant specific heat",
+              "4.186 kJ/(kg·°C)",
+              "4.186 kJ/(kg·°C)"
+            ],
+            [
+              "Water energy",
+              "16,744 kJ",
+              "16,744 kJ"
+            ],
+            [
+              "Assumed continuous heat input",
+              "3.0 kW",
+              "3.0 kW"
+            ],
+            [
+              "Assumed average loss",
+              "0 kW",
+              "0.6 kW"
+            ],
+            [
+              "Net power for water heating",
+              "3.0 kW",
+              "2.4 kW"
+            ],
+            [
+              "Calculated water heat-up time",
+              "93.02 min",
+              "116.28 min"
+            ]
+          ],
+          "tableNote": "The water mass and constant specific-heat assumptions match the site calculator. In this simplified model, time = water energy ÷ net power, with kJ divided by kW giving seconds. Neither 3.0 kW nor 0.6 kW is a measured value for a HeatThermo installation. Confirm actual delivered power at the operating voltage and control output rather than assuming the nameplate rating is continuously available. An actual heat balance also includes the vessel and fixtures, changing losses during warm-up, inflow or outflow, evaporation and mixing. The assumed average-loss model is not a universal efficiency factor. Use measured or justified heat-load inputs and the required heater fit, materials, surface loading and minimum liquid cover to select an assembly.",
+          "links": [
+            [
+              "Use the existing water-only calculator",
+              "#water-heating-calculator"
+            ],
+            [
+              "Choose the industrial immersion-heater configuration",
+              "/heating-elements/immersion-heaters/#industrial-immersion-heater-liquid-and-duty"
+            ],
+            [
+              "Check rated voltage versus actual input power",
+              "/heating-elements/immersion-heaters/#immersion-heater-rated-voltage-and-delivered-power"
+            ]
+          ]
+        }
+      ],
     ],
     faq: [
+      ["Why can my tank take longer to heat than the water calculator predicts?", "The calculator estimates an ideal water-only load. Vessel heat capacity, heat loss, additional process loads and reduced delivered power can increase the installed time. In the stated independent example, 3.0 kW heats the water in 93.02 min without losses; an assumed 0.6 kW average loss leaves 2.4 kW and gives 116.28 min before adding vessel heat capacity."],
+      ["Can I use 0.6 kW as the heat loss of any water tank?", "No. It is an independently assumed average for the example. Actual losses depend on temperature, ambient conditions, tank geometry, insulation and exposed surface. Obtain measured or justified losses for the intended installation."],
+
       ['Can I use the water calculator result as the heater rating?', 'Treat it as an ideal water-only estimate. Review the heat absorbed by the tank and other loads and the heat lost during warm-up. Then confirm available electrical power, compatible materials, surface loading and element fit.'],
       ['Can I use the water calculator for oil or a chemical solution?', 'Use the actual liquid mass and specific heat over the operating range to estimate the duty. Provide the fluid grade or composition, circulation conditions and any allowable film temperature for heater selection.'],
       ['Where do I measure the minimum operating liquid level?', 'Use the lowest liquid level expected during normal operation in the approved installation. Mark it on the drawing relative to the entire energized heated span, including the installed orientation and normal level changes.'],
