@@ -8541,6 +8541,7 @@ export const products = [
     ],
     use: 'Typical inquiries include sensor wiring through a CF port on vacuum test chambers, process equipment and furnaces with a specified channel layout.',
     questions: [
+      ['Does a 450 °C CF flange field permit a 450 °C bakeout of the complete thermocouple feedthrough?', 'No. Accu-Glass’s cited family page lists separate fields: CF flange 450 °C, feedthrough 250 °C, air-side Delrin connector 80 °C and vacuum-side PEEK connector 250 °C. These belong to different components. Confirm the exact part, supplied connectors and cables, local temperatures and approved bakeout cycle; the flange field alone does not rate the installed assembly.'],
       ['Which CF flange details are needed to quote a thermocouple feedthrough?', 'Provide the mating drawing, flange size, bolt pattern, gasket specification and clearance at both faces. Include any rotation or orientation requirements.'],
       ['What information is needed for multiple thermocouples?', 'List each sensor type, positive and negative conductors, pin assignments and termination. Supply the channel map for both sides of the boundary.'],
     ],
@@ -10251,6 +10252,7 @@ export const products = [
     ],
     use: 'Typical inquiries include furnaces, heated process equipment and instrumented industrial tooling with a nickel-alloy sheath requirement.',
     questions: [
+      ['Can alloy 600’s melting range be used as a thermocouple operating-temperature rating?', 'No. Special Metals SMC-027 lists 1,354–1,413 °C as a typical material melting range, not a probe service limit. The complete probe needs its actual sheath grade and construction, sensing conductors, insulation, junction, process exposure and transition and termination limits reviewed. The material bulletin is not a certificate or operating qualification for a delivered HeatThermo assembly.'],
       ['Does an Inconel sheath tell me which thermocouple input to select?', 'Use the thermocouple conductor designation to set the instrument, for example Type K or N where specified. The Inconel designation refers to the outer sheath.'],
       ['What determines the allowable temperature for an Inconel thermocouple assembly?', 'Review the specified sheath grade and process exposure, plus the sensing conductors, junction, sheath diameter, transition and termination. Give the temperature at each location and confirm the assembly limits for the duty.'],
     ],
