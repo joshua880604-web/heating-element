@@ -1,4 +1,5 @@
 import { awgSolidConductorTable, platinumRtdResistanceTable, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
+import { wireAndUnitsGuideAdditions } from './wire-and-units-evidence.mjs';
 
 const tubular = '/heating-elements/tubular-heaters/';
 const immersion = '/heating-elements/immersion-heaters/';
@@ -3827,6 +3828,7 @@ export const products = [
     ],
     use: 'Used between thermocouple probes, connection heads, field panels and compatible instrument inputs in industrial equipment.',
     questions: [
+      ["Is there one maximum length for thermocouple extension wire?", "Confirm the actual cable resistance, connection conditions and receiving input specification. WIKA’s cited T38 input lists a 10 kΩ thermocouple lead-resistance field and separately lists 6 µV per 1,000 Ω influence for Type K. Those fields are not a universal metre limit or a complete installed accuracy allowance. Obtain the actual positive/negative conductor resistance per length, grade, local temperatures, terminals and instrument documentation."],
       ["Should replacement thermocouple extension conductors be joined by matching their colors?", "Verify the type and color convention on each cable, then match the documented polarity and compatible grade. For example, US Type J white is positive while IEC Type J white is negative. Check the actual terminal markings and instrument input configuration."],
       ["Should a 100°C Type K sensing junction always show 4.096 mV on a DC meter?", "Only under the stated 0°C reference-end condition in the nominal table. With both copper transitions at 25°C, the ideal uncompensated output is 4.096 − 1.000 = 3.096 mV; at 50°C it is 4.096 − 2.023 = 2.073 mV. Record actual transition temperatures and use the specified measurement method."],
       ["Which temperature should I record where extension wiring connects to copper meter leads?", "Record the actual electrical-transition temperature, with both polarity transitions at the same known temperature for the simplified calculation. A general room-temperature reading may not represent the terminals. For a CJC-enabled instrument, follow its input and simulation procedure and avoid applying compensation twice."],
@@ -13590,3 +13592,11 @@ export const guides = [
     }],
   },
 ];
+
+// Keep shared engineering methods on their existing guide URLs.
+for (const addition of wireAndUnitsGuideAdditions) {
+  const guide = guides.find(item => item.slug === addition.slug);
+  if (!guide) throw new Error(`Missing engineering guide: ${addition.slug}`);
+  guide.sections.push(addition.section);
+  guide.faq.unshift(addition.faq);
+}

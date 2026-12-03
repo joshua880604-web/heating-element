@@ -1686,6 +1686,12 @@ html:has([data-glossary]) {
   :is(.product-selection, .heating-selection) .reference-table thead th:first-child {
     width: 34%;
   }
+  :is(#heater-resistance-alloy-resistivity-and-temperature, #watt-density-square-inch-square-centimetre-conversion) .reference-table table {
+    table-layout: fixed;
+  }
+  :is(#heater-resistance-alloy-resistivity-and-temperature, #watt-density-square-inch-square-centimetre-conversion) .reference-table thead th:first-child {
+    width: 34%;
+  }
   .workshop-gallery {
     grid-template-columns: 1fr;
   }
