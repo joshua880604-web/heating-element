@@ -2457,6 +2457,7 @@ export const products = [
       { table: [
         ['Selection detail', 'What to supply'],
         [['Separate mounting envelope, bore and complete probe length', '#surface-thermocouple-mount-envelope-and-bore'], 'Use the TC50 source dimensions to distinguish a contact block or sheet outline from the sensing probe diameter, hole details and complete length A.'],
+        [["Surface Thermocouple Bending: Rigid Tube and MI Sheath Are Different Constructions", "#surface-thermocouple-rigid-versus-mi-bending"], "Review the source construction and dimensional fields separately from the actual assembly drawing and installation limits."],
         ['Sensing surface', 'Mark the measurement location, contact area, surface material and shape. Include curvature or features that affect fit.'],
         [['Ring lug or sensing bolt', thermo + 'surface-mount/bolt-on/'], 'Dimension the fastener or pad footprint and the contact side. Show the available height and lead exit.'],
         [['Under-fastener washer sensor', thermo + 'surface-mount/bolt-on/washer/'], 'Measure clearance hole, outer diameter, permitted thickness, equipment contact face and space for a side-exit lead.'],
@@ -2473,6 +2474,10 @@ export const products = [
     ],
     use: 'Surface contact probes can be specified for heated plates, tooling, equipment housings and accessible pipe walls where the required measurement point is on the surface.',
     questions: [
+      ["Can I bend any 3 mm or 6 mm surface thermocouple to fit the equipment?", "No. In the TC50 source example, the tubular construction is rigid and must not be bent. The sheathed design has an MI section with a stated 3D radius rule, excluding the transition. Verify the selected construction, permitted bend region and approved drawing before forming."],
+      ["What do the 9 mm and 18 mm surface-probe bend examples represent?", "They are independent multiplications of the source 3D radius field for 3 mm and 6 mm MI sheath diameters. They apply only where the chosen MI design permits that rule. Confirm the radius reference, bend location and transition restrictions for the actual assembly."],
+      ["Can the cable transition be treated as part of the bendable MI sheath?", "No. The cited TC50 rule explicitly excludes the transition. Identify the rigid tip, approved MI portion, transition and connecting cable separately, and check support, contact and local temperature for the installed arrangement."],
+
       ["Are a surface thermocouple’s mounting-block dimensions the same as its probe diameter?", "No. In the TC50 source example, 30 × 40 × 8 mm describes the contact block’s width, length and height. Specify the sensing probe diameter, contact face, real junction position and complete assembly dimensions separately on the approved drawing."],
       ["Does a 6.5 mm mounting-bore field specify an M6 thread or the hole position?", "No. The cited TC50 field supplies a bore diameter. It does not by itself specify a thread, hole coordinates or the fastener arrangement. Obtain the selected mounting drawing and check the available equipment seating area and assembly access."],
       ["Can I calculate complete surface-probe length A from the mounting footprint?", "No. The TC50 sheet instructs the reader to interpret complete length A with the cable-end and formed-probe drawings on pages 8–9. A block or sheet footprint alone does not locate the sensing junction, lead transition or length references."],
@@ -3160,6 +3165,7 @@ export const products = [
     use: 'RTDs are frequently considered for process monitoring where measurement stability and repeatability are important.',
     related: ['duct-temperature-sensors', 'rtd-temperature-transmitters', 'ntc-thermistor-probes', 'type-k', 'thermocouples', 'sensor-accessories', 'pid-temperature-controllers'],
     guides: [
+      ["pt100-wiring-diagram", "pt100-extension-four-wire-sense-pickoff", "Pt100 Extension Cable: Four Wires at a Splice Do Not Move the Sense Points"],
       ["pt100-resistance-chart", "pt100-nominal-curve-versus-fixed-slope", "Pt100 Chart: Use the Nominal Curve Instead of a Fixed 0.385 Ω/°C Slope"],
       ["temperature-sensor-calibration", "pt100-calibration-uncertainty-and-acceptance-rule", "Pt100 Calibration: Apply the Agreed Uncertainty and Acceptance Rule"],
       ['pt100-wiring-diagram', 'pt100-element-ends', 'Find 2-, 3- and 4-wire Pt100 diagrams'],
@@ -3168,6 +3174,8 @@ export const products = [
       'temperature-sensor-calibration',
     ],
     questions: [
+      ["Can a four-wire extension remove the resistance of an original two-wire RTD pigtail?", "It depends on the actual sense pickoff points. If current and sense leads branch at the remote splice, the original pigtail between that splice and the element remains inside the measured boundary. Use the approved probe and instrument diagrams and verify the complete installed circuit."],
+
       ["Can a 100 ohm RTD be converted accurately by one fixed resistance-per-degree number?", "Use the actual specified resistance–temperature curve. The IEC-style nominal Pt100 relationship is not a straight line across its full range. Check curve selection, lead compensation and the probe specification rather than treating a single fixed slope as a universal conversion."],
       ["What is needed before declaring that an RTD calibration result conforms?", "Identify the item under test, allowed error, stable comparison setup, reference corrections, uncertainty budget and agreed decision rule. A measured deviation inside the tolerance does not by itself establish the required conformity statement. Keep as-found and any authorized as-left results separate."],
       ["Can increasing the RTD measuring current make the indicated temperature higher?", "Yes. Current dissipates power in the element. In the stated constant 100 Ω example, increasing current from 0.25 to 0.50 mA increases power from 0.00625 to 0.025 mW. The resulting installed temperature rise depends on the actual sensor and its heat transfer to the medium."],
@@ -3438,6 +3446,7 @@ export const products = [
       { table: [
         ['Selection detail', 'What to provide'],
         [['Check the lead contribution after extending a two-wire bearing Pt100', '#bearing-rtd-two-wire-lead-resistance-error'], 'The ideal 0°C example adds both assumed 0.50 Ω leads to the element resistance. Verify the installed loop and input mode before attributing an increased indication to bearing temperature.'],
+        [["Bearing RTD Fit: Separate Body Diameter, Flange Diameter and the Passing Route", "#bearing-rtd-body-flange-and-passage"], "Review the source construction and dimensional fields separately from the actual assembly drawing and installation limits."],
         ['Pocket and contact', 'Give the pocket diameter and depth, seating reference, tip geometry and required contact. Identify any retention feature and available withdrawal clearance.'],
         ['Lead route', 'Dimension the exit and clearance around the shaft and housing. Include cable length, strain relief and the interface to any sealed feedthrough.'],
         ['Operating conditions', 'State normal and peak temperatures, the lubricant and any exposure at the probe and lead transition. Mark vibration or clearance requirements on the drawing.'],
@@ -3447,6 +3456,10 @@ export const products = [
     ],
     use: 'Applications include monitoring stationary bearing shells and housings in motors, pumps and other rotating equipment with a specified sensor pocket.',
     questions: [
+      ["Why can a bearing RTD body fit a passage while the complete assembly cannot pass?", "A flange, stop, retainer or other feature can have a larger passing envelope. The source Case Style B lists a 0.188 in body and a 0.250 in flange. If the flange must pass through an assumed 0.200 in opening, the nominal body comparison alone is insufficient."],
+      ["Does the bearing sensor flange always have to fit inside the pocket?", "No. If the approved design retains the flange outside as a stop, it need not enter the pocket. Distinguish a seating pocket from an upstream opening that the full assembly must pass through, and check the assembly and withdrawal sequence."],
+      ["Can I add the source body and flange length fields to obtain installed sensing depth?", "No. Obtain the approved axial references, overall drawing and actual sensing location. The listed body and flange fields alone do not establish their overlap, the seat-to-tip dimension or installed thermal contact."],
+
       ["Why can a bearing Pt100 pass a short-lead bench check but read high after cable extension?", "A two-wire input includes the resistance of both leads and any additional series contacts. The installed extension can therefore raise the indicated resistance. Verify the input mode, each lead and the sensor at stable reference conditions, while also checking other electrical and installation errors."],
       ["If each lead adds 0.50 ohm, is the total two-wire Pt100 lead error only 0.50 ohm?", "No. The two assumed leads add 1.00 Ω in total. A nominal IEC 60751 Pt100 at 0°C would then present 101 Ω to an ideal two-wire input, corresponding to about 2.56°C on the reference curve. This is an independent ideal calculation, not a measured bearing rise."],
       ["Will adding a third wire automatically remove the installed bearing RTD error?", "No. Use a compatible three-wire input and its correct terminal arrangement. Compensation depends on the relevant lead resistances matching and on the measurement circuit. Verify the complete route and remaining error budget; a fixed offset or an extra conductor alone does not establish accuracy."],
@@ -11713,6 +11726,7 @@ export const guides = [
       }],
       ['Match the mounting to the sensing point', 'For a threaded port, specify the thread and measure the desired insertion from the installed reference face. For spring-loaded contact, describe the mating feature and installed travel. A drawing that identifies the sensing point helps connect these dimensions to the probe design.', {
         links: [
+          ['Distinguish rigid and MI constructions before bending a surface probe', thermo + 'surface-mount/#surface-thermocouple-rigid-versus-mi-bending'],
           ['Type K probe drawing checklist', thermo + 'type-k/#type-k-probe-drawing'],
           ['Check handheld probe shaft, reduced-tip and insertion dimensions', thermo + 'handheld-probes/#handheld-probe-shaft-tip-and-insertion-dimensions'],
           ['Separate the surface-probe mounting envelope, bore and complete length', thermo + 'surface-mount/#surface-thermocouple-mount-envelope-and-bore'],
@@ -12650,6 +12664,79 @@ export const guides = [
         tableNote: 'Instrument labels and pin numbers vary. Use the terminal drawing for the selected four-wire input. For an isolated single-element probe, the two same-end pairs have low resistance. The other four pairings include the element resistance. Verify the groups against the probe pinout before connecting.',
         diagram: ['I and V show current and voltage-sense roles. Both conductors at each end connect to that same end of the Pt100 element.', ['I+ ────────┐             ┌──────── I−', 'V+ ────────┴──[ Pt100 ]──┴──────── V−']],
       }],
+      [
+        "Pt100 Extension Cable: Four Wires at a Splice Do Not Move the Sense Points",
+        [
+          "Figure 1-3 on page 4 of ",
+          [
+            "TI SBAA275A, A Basic Guide to RTD Measurements",
+            "https://www.ti.com/lit/an/sbaa275/sbaa275.pdf"
+          ],
+          " describes four-wire measurement with separate excitation and voltage-sense connections at each RTD end. The sensed resistance depends on where those voltage connections actually attach. In the independent model below, a four-wire extension branches at splice points outside an original two-wire probe, so the original probe leads remain inside the measured boundary."
+        ],
+        {
+          "anchor": "pt100-extension-four-wire-sense-pickoff",
+          "drawing": {
+            "src": "/assets/heatthermo-pt100-extension-four-wire-sense-pickoff.webp",
+            "width": 2304,
+            "height": 1776,
+            "alt": "Conceptual Pt100 extension circuit with current and voltage-sense leads branching at external splice points A and B, leaving two assumed 0.20 ohm original pigtails and a nominal 100 ohm element inside the sensed boundary, giving 100.40 ohms in the ideal model",
+            "caption": "Assume an ideal four-wire input whose sense leads attach at external splice points A and B, with negligible sense current and sufficient excitation compliance. Between A and B are an original 0.20 Ω lead, a nominal 100 Ω Pt100 at 0°C, and another original 0.20 Ω lead. The input therefore senses 100.40 Ω in this model, corresponding to about 1.024°C on the stated nominal CVD curve. The extra four-wire extension does not remove resistance already inside A–B."
+          },
+          "table": [
+            [
+              "Model item",
+              "Value or condition",
+              "Effect"
+            ],
+            [
+              "Original probe construction",
+              "Two-wire pigtail remains between the element and splice",
+              "Its lead resistance remains inside the sensed boundary"
+            ],
+            [
+              "Assumed original lead resistances",
+              "0.20 Ω each",
+              "0.40 Ω total inside A–B"
+            ],
+            [
+              "Nominal element at 0°C",
+              "100 Ω",
+              "Reference element value before lead contribution"
+            ],
+            [
+              "Ideal sensed equivalent at the splice",
+              "100 + 0.20 + 0.20 = 100.40 Ω",
+              "Includes both original pigtails"
+            ],
+            [
+              "Nominal temperature conversion",
+              "Approximately 1.024°C",
+              "Independent ideal calculation; not a measured bearing or probe rise"
+            ],
+            [
+              "Four-wire extension outside A–B",
+              "Ideal high-impedance sense and regulated excitation assumed",
+              "Its excitation-lead voltage drops are outside this modeled voltage-sense boundary"
+            ]
+          ],
+          "tableNote": "Current and voltage-sense roles in the diagram are logical labels, not actual instrument pin numbers or a connector orientation. Identify the true element ends and the positions where current and sense paths separate. A four-core cable joined to a two-wire pigtail is not equivalent to bringing separate sense leads all the way to the platinum element. The ideal model neglects contact effects, sense input currents, noise, leakage, reference errors and self-heating, and assumes the current source remains within compliance. Actual instruments also limit lead resistance and supported wiring modes. Obtain the approved input diagram, cable specifications, splice layout and complete measurement checks before choosing the extension. Do not use 1.024°C as a fixed correction for another installation.",
+          "links": [
+            [
+              "Retain the four-wire terminal-role diagram",
+              "#four-wire-pt100-wiring"
+            ],
+            [
+              "Check the original element ends",
+              "#pt100-element-ends"
+            ],
+            [
+              "Specify the actual RTD input and lead arrangement",
+              "/temperature-sensors/rtd/#specifications"
+            ]
+          ]
+        }
+      ],
       ['How do I check an RTD sensor?', 'Isolate power to the instrument input and disconnect the sensor. Let the probe stabilize at a known temperature. Use a resistance meter across leads from opposite ends and compare the reading with the curve for that RTD. At 25 °C, a nominal IEC 60751 Pt100 measures about 109.7 Ω and a Pt1000 about 1,097 Ω, before lead resistance and tolerance. A spot check can identify common wiring faults. Verify calibration separately when the process requires it.', {
         anchor: 'check-rtd-sensor',
         table: [
@@ -12691,7 +12778,7 @@ export const guides = [
           [['Threaded RTD probe', rtd + 'threaded-probes/'], 'Match the thread, seal, insertion depth and lead clearance. Give the Pt100 input and wire count separately.'],
           [['Flanged RTD probe', rtd + 'flanged-probes/'], 'Match the bolt pattern and sealing face. Give the installed depth and confirm the curve and wire count used by the controller.'],
           [['Surface-mount RTD probe', rtd + 'surface-mount/#surface-rtd-mounting'], 'Match the pad footprint, surface contour, fastening and cable exit. Confirm the input curve and terminal assignments.'],
-          [['Bearing RTD probe', rtd + 'bearing-probes/'], 'Match the sensor pocket dimensions, seated tip position and cable route. Verify the input curve, wire count and pinout.'],
+          [['Bearing RTD probe', rtd + 'bearing-probes/#bearing-rtd-body-flange-and-passage'], 'Match the sensor pocket dimensions, seated tip position and cable route. Verify the input curve, wire count and pinout.'],
           [['Sanitary RTD probe', rtd + 'sanitary/'], 'Match the clamp geometry and probe depth, and give the wetted surface and cleaning requirements. Confirm the instrument curve and pinout.'],
           [['Spring-loaded RTD probe', rtd + 'spring-loaded/'], 'Match the installed seat, tip contact and working travel. Confirm the input and connector.'],
           [['Dual-element RTD probe', rtd + 'dual-element/'], 'Identify the two elements and check wire count, input curve and pinout for each.'],
@@ -12700,6 +12787,9 @@ export const guides = [
       }],
     ],
     faq: [
+      ["Does a four-core extension cable automatically turn a two-wire Pt100 into a full four-wire sensor?", "No. If current and sense paths branch at an external splice, the original two-wire pigtail remains inside the sensed boundary. In the stated ideal model, two assumed 0.20 Ω original leads add to a nominal 100 Ω element, so the input senses 100.40 Ω."],
+      ["Which lead resistances are excluded in the ideal four-wire extension model?", "Only the excitation-lead drops outside the actual sense points are excluded in the stated high-impedance, regulated-current model. Original pigtails and contacts inside the sense boundary can remain in the result. Check the real input topology, compliance and lead limits."],
+
       ['Can lead colors alone identify the Pt100 connections?', 'Use the probe drawing or the documented circuit to identify the ends of the element. Colors can vary across assemblies and standards. Confirm the instrument terminal diagram before connection.'],
       ['How does a three-wire Pt100 connection reduce lead error?', 'A compatible instrument uses the extra lead to estimate lead resistance. Compensation depends on the input method and on how closely the relevant lead resistances match.'],
       ['Can a four-wire probe be connected to a three-wire input?', 'Use the instrument’s documented wiring methods and the probe lead identification. The correct arrangement and any unused conductor depend on the device input and its supported modes.'],

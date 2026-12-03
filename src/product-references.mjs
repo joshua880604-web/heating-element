@@ -4900,7 +4900,142 @@ const immersionVoltagePowerReference = [
     ],
   },
 ];
+const surfaceConstructionBendingReference = [
+  "Surface Thermocouple Bending: Rigid Tube and MI Sheath Are Different Constructions",
+  [
+    "Page 4 of the ",
+    [
+      "WIKA TC50 datasheet TE 65.50, 02/2026",
+      "https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6550_en_co.pdf"
+    ],
+    " lists 3 or 6 mm metallic-probe diameters and separately describes two constructions. The tubular design is rigid to the metal probe tip and must not be bent. In the sheathed design, the flexible portion is mineral-insulated cable. For that design the source permits a radius of three times the sheath diameter, except at the transition. Identify the selected construction and its permitted bend region before fitting it around equipment."
+  ],
+  {
+    "anchor": "surface-thermocouple-rigid-versus-mi-bending",
+    "drawing": {
+      "src": "/assets/heatthermo-surface-thermocouple-rigid-versus-mi-bending.webp",
+      "width": 2304,
+      "height": 1776,
+      "alt": "Surface thermocouple construction reference separating the WIKA TC50 rigid tubular design from the bendable mineral-insulated sheath portion, with conditional source 3D radius examples of 9 mm for 3 mm sheath and 18 mm for 6 mm sheath while excluding the transition",
+      "caption": "The TC50 source states that the rigid tubular construction must not be bent. Its sheathed MI design allows the stated 3D radius except at the transition. Independent multiplication gives 9 mm for a 3 mm sheath and 18 mm for a 6 mm sheath, where that source rule and the selected drawing apply. No bend arc or radius datum is inferred from the diameter alone."
+    },
+    "table": [
+      [
+        "Item",
+        "Source field",
+        "Installation check"
+      ],
+      [
+        "Tubular design",
+        "Rigid construction; must not be bent",
+        "Confirm the supplied construction rather than relying on appearance"
+      ],
+      [
+        "Sheathed design",
+        "Flexible portion is MI cable; radius 3D except at the transition",
+        "Locate the permitted MI portion and transition on the approved drawing"
+      ],
+      [
+        "Conditional 3 mm MI example",
+        "3D = 9 mm",
+        "Confirm the applicable radius reference and forming restrictions"
+      ],
+      [
+        "Conditional 6 mm MI example",
+        "3D = 18 mm",
+        "Confirm the applicable radius reference and forming restrictions"
+      ]
+    ],
+    "tableNote": "The outside diameter does not identify the internal construction or authorize reshaping a finished assembly. Keep the rigid tip, MI section, transition, flexible connecting cable and contact mount distinct. Obtain the approved bend radius and its reference, angle, permitted forming location and any restrictions on repeated bending. Review the contact face, actual sensing point, mounting support, lead exit and local temperature after the geometry is defined. The illustration does not infer the bend shape, junction position, transition length or HeatThermo forming limits. The previously listed mounting-block dimensions and complete length A require their own drawing checks.",
+    "links": [
+      [
+        "Retain the mounting envelope and bore comparison",
+        "#surface-thermocouple-mount-envelope-and-bore"
+      ],
+      [
+        "Check contact and replacement access",
+        "#surface-contact-and-service"
+      ],
+      [
+        "Match mounting to the intended measurement point",
+        "/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point"
+      ]
+    ]
+  }
+];
+
+const bearingBodyFlangeReference = [
+  "Bearing RTD Fit: Separate Body Diameter, Flange Diameter and the Passing Route",
+  [
+    "Page 2 of ",
+    [
+      "Pyromation’s Miniature Temperature Sensors catalog",
+      "https://www.pyromation.com/Lit/BSCatalog.pdf"
+    ],
+    " lists the miniature RTD Case Style B body as 0.188 in diameter by 0.250 in length. Its lower Case Style B illustration separately identifies a flange 0.250 in diameter by 0.030 in axial length. Use those distinct fields to review the bearing pocket, stop face and any narrower passage that the assembly must travel through. These are third-party reference fields, not HeatThermo dimensions."
+  ],
+  {
+    "anchor": "bearing-rtd-body-flange-and-passage",
+    "drawing": {
+      "src": "/assets/heatthermo-bearing-rtd-body-flange-and-passage.webp",
+      "width": 2304,
+      "height": 1776,
+      "alt": "Bearing RTD nominal diameter comparison from Pyromation Case Style B showing a 0.188 inch body and 0.250 inch flange, with a separate assumed 0.200 inch passing opening that is larger than the body but smaller than the flange",
+      "caption": "The concentric circles compare only the published nominal diameters: 0.188 in body = 4.7752 mm, and 0.250 in flange = 6.35 mm. In an independent example with a 0.200 in (5.08 mm) passage through which the whole flange must travel, the body is smaller than the opening but the flange is larger. A flange intentionally retained outside the pocket as a stop has a different fit requirement."
+    },
+    "table": [
+      [
+        "Item",
+        "Nominal value",
+        "Check"
+      ],
+      [
+        "Case Style B body diameter",
+        "0.188 in = 4.7752 mm",
+        "Actual body limits and the pocket dimensions"
+      ],
+      [
+        "Case Style B body length field",
+        "0.250 in",
+        "Length reference and intended seated position"
+      ],
+      [
+        "Case Style B flange diameter",
+        "0.250 in = 6.35 mm",
+        "Whether this feature passes through an opening or remains outside as a stop"
+      ],
+      [
+        "Case Style B flange axial field",
+        "0.030 in",
+        "Approved axial references; do not infer the overall length by addition"
+      ],
+      [
+        "Independent assumed passing opening",
+        "0.200 in = 5.08 mm",
+        "Example only; not a recommended pocket or fit"
+      ]
+    ],
+    "tableNote": "Review the complete insertion and withdrawal route, including access holes, liners, steps, retainers, springs and cable attachments. Compare each feature that must pass with the smallest opening along that route, using its actual tolerances. If a flange is designed to stop at the pocket entrance, it need not pass into that pocket; identify the stop face and assembly sequence before judging fit. The source axial fields alone do not establish total length, shoulder position, sensing-tip location or installed contact depth. Obtain the bearing manufacturer’s approved pocket and attachment arrangement and the selected sensor drawing. This nominal diameter example does not establish a clearance tolerance, installed response, bearing temperature accuracy or a HeatThermo product rating.",
+    "links": [
+      [
+        "Retain the bearing RTD lead-resistance check",
+        "#bearing-rtd-two-wire-lead-resistance-error"
+      ],
+      [
+        "Match the replacement RTD to its installed pocket",
+        "/guides/pt100-wiring-diagram/#match-the-replacement-probe-to-the-installation"
+      ],
+      [
+        "Record stable-temperature comparison conditions",
+        "/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points"
+      ]
+    ]
+  }
+];
+
 const referenceEntries = [
+  ['surface-mount-thermocouple', surfaceConstructionBendingReference],
+  ['bearing-rtd-probes', bearingBodyFlangeReference],
   ['rtd', rtdExcitationSelfHeatingReference],
   ['threaded-thermocouple', threadedTypeKRangeClassReference],
   ['immersion-heaters', immersionVoltagePowerReference],
