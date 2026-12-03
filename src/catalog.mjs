@@ -159,6 +159,7 @@ export const products = [
     ],
     use: 'Typical integration points include heat-treatment furnaces, plastics machinery, process vessels, industrial ovens and heated tooling.',
     questions: [
+      ["Can I select a grounded thermocouple from the instrument’s millivolt range alone?", "No. Check the input manual for grounded probes, normal common-mode limits, input references and isolation arrangements. A small differential signal can still be outside permitted input-reference conditions. Keep protective earth connected and use the approved equipment wiring."],
       ['How should I specify a threaded or spring-loaded thermocouple?', 'For a threaded probe, identify the thread standard, sealing interface and insertion length from the seating face. For a spring-loaded assembly, include the installed travel and mating feature so the tip can stay in contact at the measurement point.'],
       ['What temperature does a pipe-clamp thermocouple measure?', 'A pipe-clamp probe measures the pipe wall. The relationship to fluid temperature depends on heat transfer, wall material, insulation and flow. If fluid temperature is the required measurement, assess an insertion point or verify the wall reading against a suitable process reference.'],
       ['What should I specify for a replacement thermocouple probe?', 'Match the instrument input and thermocouple type first. Then check the insertion length, sheath diameter, mounting thread or flange, junction and electrical termination. A drawing or label photo can help identify the original configuration.'],
@@ -168,6 +169,7 @@ export const products = [
     ],
     related: ['type-k', 'mineral-insulated', 'high-temperature', 'sensor-accessories'],
     guides: [
+      ["grounded-vs-ungrounded-thermocouples", "thermocouple-input-differential-and-common-mode-limits", "Grounded Thermocouple Compatibility: Differential, Common-Mode and Protection Limits"],
       'how-thermocouples-work',
       ['thermocouple-types', 'thermocouple-types-chart', 'Compare thermocouple types by application'],
       ['how-to-test-a-thermocouple', 'thermocouple-test-setup', 'Test a thermocouple with a multimeter'],
@@ -1148,12 +1150,14 @@ export const products = [
     },
     related: ['type-k', 'strip-heaters', 'coil-heaters'],
     guides: [
+      ["choose-a-heating-element", "cartridge-heater-bore-and-diameter-tolerance-stack", "Cartridge Heater Mounting: Combine Bore and Heater Diameter Limits"],
       ['choose-a-heating-element', 'cartridge-heater-installation', 'Check bore fit and cartridge heater installation'],
       ['choose-a-heating-element', 'stuck-cartridge-heater-replacement', 'Measure the bore and removal clearance for a replacement'],
       'heating-element-watt-density',
       ['heating-element-resistance', 'cold-and-insulation-resistance', 'Compare rated-load and measured cold resistance'],
     ],
     questions: [
+      ["Should cartridge heater mounting be specified from nominal diameter alone?", "No. Give the actual heater diameter limits and the finished bore limits at the same reference temperature. Calculate minimum and maximum diametral clearance, then check the approved fit against shape, operating temperature, active length, surface loading and removal access."],
       ['Can two 300 W cartridge heaters of the same size require different supply voltages?', 'Yes. Tempco HDC00074 and HDC00075 share the listed 4 in sheath length and 300 W rating, with 120 V and 240 V ratings respectively. Their calculated rated-load resistances are 48 Ω and 192 Ω. Match the original voltage and part number, then compare the isolated cold resistance with the specified cold value, temperature and tolerance.'],
       ['What is a cartridge heater?', 'A cartridge heater is a cylindrical electric heating element built to fit into a bore in a tool or machine part. Its sheath transfers heat to the surrounding solid, as in a mold, die or sealing jaw. The bore fit and location of the heated section affect heat transfer.'],
       ['What should I check before installing a cartridge heater?', 'For a replacement, isolate power and check the equipment installation drawing. Verify the actual bore diameter, tolerance and usable depth, and inspect the bore for damage or deposits. Match the installed depth and retention to the drawing so the active section aligns with the heating zone. Allow lead clearance and identify any thermocouple pair separately from the power leads.'],
@@ -3154,12 +3158,14 @@ export const products = [
     use: 'RTDs are frequently considered for process monitoring where measurement stability and repeatability are important.',
     related: ['duct-temperature-sensors', 'rtd-temperature-transmitters', 'ntc-thermistor-probes', 'type-k', 'thermocouples', 'sensor-accessories', 'pid-temperature-controllers'],
     guides: [
+      ["temperature-sensor-calibration", "pt100-calibration-uncertainty-and-acceptance-rule", "Pt100 Calibration: Apply the Agreed Uncertainty and Acceptance Rule"],
       ['pt100-wiring-diagram', 'pt100-element-ends', 'Find 2-, 3- and 4-wire Pt100 diagrams'],
       ['pt100-vs-pt1000', 'lead-resistance-and-accuracy', 'Estimate lead-wire error for Pt100 and Pt1000'],
       'thermocouple-vs-rtd',
       'temperature-sensor-calibration',
     ],
     questions: [
+      ["What is needed before declaring that an RTD calibration result conforms?", "Identify the item under test, allowed error, stable comparison setup, reference corrections, uncertainty budget and agreed decision rule. A measured deviation inside the tolerance does not by itself establish the required conformity statement. Keep as-found and any authorized as-left results separate."],
       ["Can increasing the RTD measuring current make the indicated temperature higher?", "Yes. Current dissipates power in the element. In the stated constant 100 Ω example, increasing current from 0.25 to 0.50 mA increases power from 0.00625 to 0.025 mW. The resulting installed temperature rise depends on the actual sensor and its heat transfer to the medium."],
       ["Can I use a self-heating coefficient in mW per °C as though it were °C per mW?", "No. If E is in mW/°C, divide power by E. If its reciprocal S is in °C/mW, multiply power by S. The conditional example E = 2.5 mW/°C is equivalent to S = 0.4°C/mW. Check the units and test conditions in the selected sensor data."],
       ["Does the example’s 0.010°C rise establish my RTD probe’s installed accuracy?", "No. It is a first-order calculation for constant 100 Ω, 0.50 mA and conditional E = 2.5 mW/°C. Obtain the actual excitation, dissipation conditions, element tolerance, wiring and instrument contributions, and verify the installed channel where a system accuracy claim is needed."],
@@ -11406,6 +11412,79 @@ export const guides = [
         ],
         tableNote: 'These readings illustrate the calculation. Use the acceptance limits, measurement uncertainty and decision rule specified for the equipment to determine whether it passes.',
       }],
+      [
+        "Pt100 Calibration: Apply the Agreed Uncertainty and Acceptance Rule",
+        [
+          "Sections 8.3.2.1–8.3.2.3 of ",
+          [
+            "JCGM 106:2012",
+            "https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf"
+          ],
+          " distinguish the tolerance interval from an acceptance interval placed inside it by guard bands. The document discusses a common choice w = U, where U is expanded uncertainty. The worked example below independently chooses that rule; it does not prescribe it for every Pt100 calibration. Agree the tolerance, uncertainty evaluation and reporting rule before judging the results."
+        ],
+        {
+          "anchor": "pt100-calibration-uncertainty-and-acceptance-rule",
+          "drawing": {
+            "src": "/assets/heatthermo-pt100-calibration-uncertainty-and-acceptance-rule.webp",
+            "width": 2304,
+            "height": 1776,
+            "alt": "Independent Pt100 calibration decision example with an assumed plus or minus 0.50 C tolerance, standard uncertainty 0.075 C, coverage factor two and expanded uncertainty 0.15 C, giving a plus or minus 0.35 C guarded acceptance interval for the explicitly chosen rule",
+            "caption": "Assume a procedure tolerance ±0.50°C, standard uncertainty u = 0.075°C and coverage factor k = 2. Then U = ku = 0.15°C. With the explicitly chosen rule |error| + U ≤ 0.50°C, the acceptance interval for the measured error is ±0.35°C. The assumed +0.20°C result is accepted under this rule; the assumed +0.40°C result does not demonstrate conformity under it. Neither result is a factory measurement."
+          },
+          "table": [
+            [
+              "Independent example input or result",
+              "Calculation",
+              "Meaning under the chosen rule"
+            ],
+            [
+              "Procedure-defined tolerance",
+              "±0.50°C",
+              "Assumed input; not an IEC Pt100 class limit"
+            ],
+            [
+              "Standard uncertainty and factor",
+              "u = 0.075°C; k = 2",
+              "Obtain both from the applicable evaluation and reporting procedure"
+            ],
+            [
+              "Expanded uncertainty",
+              "U = 2 × 0.075 = 0.15°C",
+              "Do not confuse standard u with expanded U"
+            ],
+            [
+              "Measured-error acceptance interval",
+              "±(0.50 − 0.15) = ±0.35°C",
+              "Chosen guarded-acceptance interval"
+            ],
+            [
+              "Assumed error +0.20°C",
+              "0.20 + 0.15 = 0.35°C ≤ 0.50°C",
+              "Accepted under the stated rule"
+            ],
+            [
+              "Assumed error +0.40°C",
+              "0.40 + 0.15 = 0.55°C > 0.50°C",
+              "Conformity not demonstrated under this rule"
+            ]
+          ],
+          "tableNote": "For this example, error is indicated temperature minus the corrected reference temperature. At +0.40°C, the measured error alone is inside ±0.50°C, but its stated uncertainty interval extends to +0.55°C, so it does not meet the chosen guarded-acceptance condition. That does not prove the true error is outside tolerance. Other agreed decision rules can produce different reporting outcomes; use the actual procedure and record the rule. Define whether the item under test is the sensing element, complete probe or measurement channel. Evaluate reference calibration and corrections, source stability and uniformity, immersion, lead effects, excitation and self-heating, readout, resolution and repeatability as applicable. Do not assume that k = 2 alone establishes a particular coverage probability without the underlying model. None of the numerical inputs here defines HeatThermo production tolerance, calibration uncertainty or a real test result.",
+          "links": [
+            [
+              "Return to stable-point comparison checks",
+              "#compare-readings-at-stable-test-points"
+            ],
+            [
+              "Retain the illustrative calibration record",
+              "#calibration-record-example"
+            ],
+            [
+              "Review the RTD excitation and self-heating contribution",
+              "/temperature-sensors/rtd/#rtd-excitation-current-and-self-heating-units"
+            ]
+          ]
+        }
+      ],
       ['Pt100 Calibration Record Template', 'Use one row per test point and sensing element. Match R1 and R2 to the probe wiring. The table shows example test points for a two-element probe. In each pair, enter the heating value first and the cooling value second.', {
         anchor: 'pt100-calibration-record-template',
         table: [
@@ -11434,6 +11513,9 @@ export const guides = [
       ['Record the as-found results and pass criteria', 'Record the reference and device identifiers, test conditions, points, deviations, uncertainty and acceptance limits. Calibration establishes the measurement relationship. If adjustment is authorized, document it and repeat the checks to record the as-left condition.'],
     ],
     faq: [
+      ["Does a Pt100 calibration error inside the tolerance automatically mean a pass?", "The outcome depends on the agreed decision rule and uncertainty. In the stated independent example, ±0.50°C tolerance and U = 0.15°C give a ±0.35°C acceptance interval when the chosen rule is |error| + U ≤ 0.50°C. A +0.40°C measured error does not demonstrate conformity under that rule."],
+      ["Are standard uncertainty u and expanded uncertainty U interchangeable?", "No. Expanded uncertainty is obtained using the selected coverage factor, U = ku. The example uses u = 0.075°C and k = 2, giving U = 0.15°C. The actual uncertainty budget, factor and reporting conditions must come from the applicable procedure."],
+
       ['When should I use a dry block or a liquid bath?', 'Choose a source with a working zone that accommodates the probe geometry and required immersion. Compare the source’s stability, uniformity, temperature range and uncertainty in the intended setup.'],
       ['Does a simulated input check the probe itself?', 'A simulated input checks the receiving instrument. Comparing the actual probe and reference in a controlled source checks the probe reading under the stated test conditions.'],
       ['What belongs in the calibration record?', 'Record the device and reference identifiers, setup, stable temperatures, measured readings, deviation and the procedure’s pass criteria. Include the applicable measurement uncertainty.'],
@@ -11897,6 +11979,74 @@ export const guides = [
         ],
         links: [['Specify sheath and junction options for a mineral insulated probe', thermo + 'mineral-insulated/#mi-sheath-and-junction-selection']],
       }],
+      [
+        "Grounded Thermocouple Compatibility: Differential, Common-Mode and Protection Limits",
+        [
+          "The specifications on page 8 of the ",
+          [
+            "Pico USB TC-08 datasheet",
+            "https://www.picotech.com/download/datasheets/usb-tc-08-thermocouple-data-logger-data-sheet.pdf"
+          ],
+          " separately list a voltage input range of ±70 mV, maximum common-mode voltage of ±7.5 V and overvoltage protection of ±30 V. A grounded probe can connect the signal circuit to the sheath and equipment. Its small differential output therefore does not, by itself, establish compatibility with an instrument input. Check the actual instrument-defined reference, normal input limits, grounding and isolation requirements."
+        ],
+        {
+          "anchor": "thermocouple-input-differential-and-common-mode-limits",
+          "drawing": {
+            "src": "/assets/heatthermo-thermocouple-input-differential-and-common-mode-limits.webp",
+            "width": 2304,
+            "height": 1776,
+            "alt": "Thermocouple input reference separating the TC-08 plus or minus 70 millivolt differential range, plus or minus 7.5 volt common-mode limit and plus or minus 30 volt protection field, with an algebra example showing a 4 millivolt difference between terminal levels above the normal reference limit",
+            "caption": "For independently assumed terminal levels V+ = 8.004 V and V− = 8.000 V relative to the instrument-defined input reference, the difference is 0.004 V = 4 mV. That fits the listed ±70 mV differential range, but both terminal levels exceed 7.5 V relative to the stated reference. The differential check alone is insufficient. The ±30 V protection field is not permission to measure normally at those levels."
+          },
+          "table": [
+            [
+              "TC-08 source field or independent example",
+              "Value",
+              "Interpretation"
+            ],
+            [
+              "Voltage input range",
+              "±70 mV",
+              "Differential measurement range"
+            ],
+            [
+              "Maximum common-mode voltage",
+              "±7.5 V",
+              "Separate input-reference condition"
+            ],
+            [
+              "Overvoltage protection",
+              "±30 V",
+              "Protection field; not a normal measurement range"
+            ],
+            [
+              "Independent terminal-level example",
+              "V+ = 8.004 V; V− = 8.000 V",
+              "Both levels are above 7.5 V relative to the assumed instrument reference"
+            ],
+            [
+              "Example differential signal",
+              "8.004 − 8.000 = 0.004 V = 4 mV",
+              "Passing this one range check does not establish input compatibility"
+            ]
+          ],
+          "tableNote": "This is an algebraic comparison, not a voltage-injection procedure or a wiring diagram for the TC-08. Use the actual manual’s reference definition and permissible grounded-probe arrangements. Review the sheath-to-equipment bond, any shared input references, channel-to-channel isolation, power or USB reference paths, shielding and input-to-ground conditions. The three source voltage fields do not, by themselves, establish those isolation properties. Changing to an ungrounded junction can remove a junction-to-sheath signal path, but it does not replace instrument compatibility checks or make every noise problem disappear. Keep protective earth connected and follow the approved equipment wiring and service procedure.",
+          "links": [
+            [
+              "Return to grounded and ungrounded selection checks",
+              "#choose-grounded-or-ungrounded-thermocouple"
+            ],
+            [
+              "Specify the industrial probe and measurement location",
+              "/thermocouples/#industrial-thermocouple-measurement-location"
+            ],
+            [
+              "Review noise that follows equipment switching",
+              "#ungrounded-thermocouple-noise"
+            ]
+          ]
+        }
+      ],
       ['When does an ungrounded thermocouple help reduce noise?', 'An ungrounded thermocouple can help when the junction-to-sheath bond in a grounded probe forms part of a ground loop between the equipment and the instrument. In an ungrounded probe, insulation separates the sensing junction from the sheath and removes that path. Before changing probes, check for a shared input reference or other signal ground paths. If the jumps follow equipment switching, review input isolation, cable routing and shield connections against the instrument wiring diagram. Keep protective earth connected.', {
         anchor: 'ungrounded-thermocouple-noise',
         links: [
@@ -11924,6 +12074,9 @@ export const guides = [
       }],
     ],
     faq: [
+      ["Is a thermocouple signal inside the millivolt range enough to confirm input compatibility?", "No. Also check the permitted common-mode and input-reference conditions, grounded-probe arrangements and isolation requirements. The TC-08 source example lists ±70 mV input range separately from ±7.5 V maximum common-mode voltage."],
+      ["Can I use an overvoltage-protection rating as the normal thermocouple measurement range?", "No. In the TC-08 source, ±30 V overvoltage protection is a separate field from the normal signal and common-mode limits. Use the actual input manual and approved wiring; a protection rating does not establish measurement compatibility."],
+
       ['Which junction responds fastest?', 'Direct thermal contact can improve response, but sheath dimensions and heat flow also matter. Compare candidates with the same measurement conditions, medium and response criterion.'],
       ['When is an exposed junction suitable?', 'Consider it where the medium and mechanical conditions suit direct exposure of the junction. Specify the conductor size, support and clearance as part of the assembly.'],
     ],
@@ -12021,6 +12174,74 @@ export const guides = [
           ['Check actual diameter limits for miniature catalog parts', '/heating-elements/cartridge-heaters/miniature/#tempco-miniature-cartridge-part-size-match'],
         ],
       }],
+      [
+        "Cartridge Heater Mounting: Combine Bore and Heater Diameter Limits",
+        [
+          "The ",
+          [
+            "Tempco low-density cartridge catalog, page 2-35",
+            "https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/LowDensityCartridgeCatalogPages.pdf"
+          ],
+          " lists 0.247 in actual diameter for its nominal 1/4 in group, with ±0.002 in diameter tolerance. Use the actual limits rather than treating the nominal fraction as the manufactured outside diameter. The example below independently assumes a finished bore of 0.2500–0.2510 in at the same reference temperature; that assumed bore is not a manufacturer recommendation."
+        ],
+        {
+          "anchor": "cartridge-heater-bore-and-diameter-tolerance-stack",
+          "drawing": {
+            "src": "/assets/heatthermo-cartridge-heater-bore-and-diameter-tolerance-stack.webp",
+            "width": 2304,
+            "height": 1776,
+            "alt": "Cartridge heater mounting tolerance example combining a source-derived 0.2450 to 0.2490 inch heater diameter with an independently assumed 0.2500 to 0.2510 inch bore, giving 0.0010 to 0.0060 inch diametral clearance at the same reference temperature",
+            "caption": "The source 0.247 in ±0.002 in heater diameter gives 0.2450–0.2490 in. With the independently assumed 0.2500–0.2510 in bore, minimum diametral clearance is 0.2500 − 0.2490 = 0.0010 in; maximum is 0.2510 − 0.2450 = 0.0060 in. These correspond to 0.0254 and 0.1524 mm by exact inch conversion. The example illustrates tolerance combinations, not an allowable installation fit."
+          },
+          "table": [
+            [
+              "Quantity at the same reference temperature",
+              "Independent calculation or stated input",
+              "Result"
+            ],
+            [
+              "Heater diameter interval",
+              "0.247 in ±0.002 in from the source group",
+              "0.2450–0.2490 in"
+            ],
+            [
+              "Assumed finished-bore interval",
+              "Independent example input",
+              "0.2500–0.2510 in"
+            ],
+            [
+              "Minimum diametral clearance",
+              "Smallest bore − largest heater",
+              "0.0010 in"
+            ],
+            [
+              "Maximum diametral clearance",
+              "Largest bore − smallest heater",
+              "0.0060 in"
+            ],
+            [
+              "Centered radial clearance",
+              "Half the diametral result",
+              "0.0005–0.0030 in"
+            ]
+          ],
+          "tableNote": "Pair opposite ends of the intervals when calculating the clearance extremes. Subtracting only nominal or central dimensions hides the possible range. The radial values assume a centered heater and ideal circular sections; an actual heater can touch one side. This cold geometric example excludes bore straightness, roundness, roughness, deposits, misalignment and operating thermal expansion. It also does not establish allowable surface loading, sheath temperature, heat transfer or removal force. Obtain the approved heater and tool drawings, both diameter limits and their reference temperatures, active and cold lengths, retention details and withdrawal space before specifying a fit. Keep the source inch dimensions together rather than mixing them with independently rounded metric catalog fields.",
+          "links": [
+            [
+              "Return to the cartridge heater installation checklist",
+              "#cartridge-heater-installation"
+            ],
+            [
+              "Provide the actual cartridge and bore dimensions",
+              "/heating-elements/cartridge-heaters/#custom-cartridge-heater-rfq"
+            ],
+            [
+              "Compare the low-density source diameter fields",
+              "/heating-elements/cartridge-heaters/low-density/#low-density-cartridge-nominal-and-actual-diameter"
+            ]
+          ]
+        }
+      ],
       ['What Should You Measure Before Replacing a Stuck Cartridge Heater?', 'Use the original heater drawing and the cleaned bore measurements to size the replacement. Record dimensions from a common point such as the face at the bore opening. Isolate power and let the tool cool before service. Follow the equipment’s approved removal procedure.', {
         anchor: 'stuck-cartridge-heater-replacement',
         table: [
@@ -12150,6 +12371,9 @@ export const guides = [
       }],
     ],
     faq: [
+      ["How do I calculate cartridge clearance when both bore and heater diameter have tolerances?", "Minimum diametral clearance is smallest bore minus largest heater; maximum is largest bore minus smallest heater. Use limits at the same reference temperature, then review shape, thermal expansion, surface loading and the approved installation fit separately."],
+      ["Is diametral clearance the gap on each side of a cartridge heater?", "No. For ideal circular sections with a centered heater, the radial gap is half the diameter difference. Actual contact or off-center positioning can leave unequal local gaps, so do not treat the centered calculation as a measured contact condition."],
+
       ['When should I use a cartridge heater or a tubular element?', 'A cartridge heater transfers heat into a close-fitting bore. A formed tubular heater can follow an equipment envelope for air, immersion or contact heating. Start with the heat transfer path and mounting.'],
       ['Can I select a replacement heater by voltage and wattage?', 'Compare the rating with the circuit, then verify active area, geometry, mount, connection, working medium and temperature limits against the drawing.'],
       ['What controls the allowable watt density?', 'Check heat removal by the working medium, compatible sheath or insulation, operating temperature, minimum flow or level and installation conditions. Share the application data for review.'],
