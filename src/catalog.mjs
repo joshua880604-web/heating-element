@@ -3118,6 +3118,7 @@ export const products = [
         ['Specification', 'Pt100', 'Pt1000'],
         [['Nominal element resistance at 0 °C', '/guides/pt100-vs-pt1000/'], '100 Ω', '1,000 Ω'],
         [['Instrument input', '/guides/pt100-wiring-diagram/#connect-rtd-to-plc'], 'Confirm the Pt100 curve and supported wire count.', ['Check Pt1000 wiring and lead resistance', rtd + 'pt1000/#pt1000-resistance-and-lead-wire']],
+        [['Three-wire compensation assumptions', '#three-wire-rtd-lead-mismatch-and-input-model'], 'State the input topology and the relevant lead-matching conditions. The TI dual-current example shows how a 0.10 Ω mismatch leaves a conditional residual.', 'Confirm the actual Pt1000 circuit separately; do not apply the Pt100 numerical result as a Pt1000 error.'],
         [['Three-wire probe drawing', '/guides/pt100-wiring-diagram/#three-wire-rtd-probe-drawing'], 'Check the A/B/B grouping and confirm the Pt100 curve from the probe record.', 'Use the same lead-group check and confirm the Pt1000 curve separately.'],
         [['Four-wire terminal mapping', '/guides/pt100-wiring-diagram/#four-wire-pt100-wiring'], 'Map the current and sense terminals to the lead pair at each end of the element. Include the actual probe pinout.', 'Use a supported four-wire Pt1000 input and the documented lead pair at each element end.'],
         [['Thin-film element', rtd + 'thin-film-elements/#thin-film-rtd-element-and-reflow-footprint'], 'Give the chip dimensions, curve, tolerance and terminal layout for the assembly.', 'Specify the Pt1000 element curve and dimensions separately from the complete probe wiring.'],
@@ -3143,6 +3144,10 @@ export const products = [
       'temperature-sensor-calibration',
     ],
     questions: [
+      ["Does a three-wire Pt100 connection automatically remove every lead-resistance error?", "No. Compensation depends on the input circuit and the relevant lead resistances matching. In the stated TI dual-current model with matched sources and reference scaling, the residual lead term is R_lead1 minus R_lead2. Confirm the actual instrument topology and terminal assignments."],
+      ["What does a 0.10 ohm lead mismatch do in the stated three-wire Pt100 example?", "With a nominal 100 Ω element at true 0°C, the TI matched-current example using 0.60 Ω and 0.50 Ω in the two relevant leads gives 100.10 Ω effective resistance. The IEC 60751 curve converts that to approximately 0.256°C. It is an independent conditional calculation, not a universal three-wire error specification."],
+      ["Can I use the 0.256°C example as a fixed correction for any three-wire RTD input?", "No. The result belongs to the stated circuit and lead values. Real lead resistance changes with temperature, while instrument topology, source matching, reference and ADC terms add conditions. Verify the installed channel and its error budget instead of adopting a universal offset."],
+
       ['How do I check a Pt100 sensor with a multimeter?', 'Isolate the probe, identify the lead pairs and measure at a known temperature. Compare the reading with the correct Pt100 resistance curve and account for lead resistance. Use a controlled temperature source and a reference for a calibration check.'],
       ['What is a Pt100 RTD sensor and how does it work?', 'A Pt100 is a platinum resistance temperature detector with a nominal resistance of 100 Ω at 0 °C. Its resistance increases with temperature. A compatible input applies a small measuring current, measures the resulting voltage and converts the resistance to temperature using the configured Pt100 curve.'],
       ['How do I choose the wiring for a Pt100 temperature sensor?', 'Match the instrument input first. Two-wire measurement includes lead resistance. Three-wire measurement can compensate for balanced lead resistance. Four-wire measurement separates the current and voltage paths. Send the wiring diagram, lead length and required tolerance.'],
@@ -6854,6 +6859,7 @@ export const products = [
       'Reference each sensing point to the same mounting face. Number the points on the process drawing and use those numbers in the wiring schedule.',
       { anchor: 'multipoint-channel-schedule', table: [
         ['Selection detail', 'What to provide'],
+        [['Match independent junctions to readout inputs and conversion timing', '#multipoint-junctions-logger-inputs-and-scan-time'], 'The TC-08 example separates eight external inputs from internal CJC. Record the point-to-input schedule and required per-point timing before choosing the acquisition configuration.'],
         [['Temperature profile', '/glossary/#multipoint-thermocouple'], 'Mark the number, position and target response of the sensing points and give the range expected at each one.'],
         [['Sensing construction', thermo + 'mineral-insulated/'], 'Identify the preferred probe layout, sheath material and junction arrangement. Give the environment and mechanical loads at the sensing points.'],
         [['Mount and clearance', thermo + 'flanged/'], 'Provide the nozzle or flange drawing, insertion envelope and support positions. Indicate the space needed to install and remove the assembly.'],
@@ -6863,6 +6869,10 @@ export const products = [
     ],
     use: 'Typical applications include temperature profiling across zones or depths in tanks, process vessels and industrial equipment.',
     questions: [
+      ["Can the TC-08 internal CJC reading serve as a ninth external multipoint junction?", "No. The source has eight direct thermocouple inputs. Its additional CJC reading comes from the internal reference-temperature sensor. Map external process junctions to physical inputs; an internal or calculated reading does not create another process input."],
+      ["Does ten measurements per second mean ten samples per second at every multipoint junction?", "Not for the cited eight-channel TC-08 example. Its source conversion field is 100 ms per thermocouple channel plus 100 ms for CJC. Eight enabled TC channels with CJC give a calculated 900 ms conversion budget. Actual logging and channel timestamps also depend on the software and capture mode."],
+      ["Can one eight-input TC-08 directly read twelve independent thermocouple junctions?", "No. Twelve junctions exceed eight direct inputs by four. Use a reviewed acquisition configuration with the required input capacity and type support. Do not join junctions to one input when independent readings are needed, and verify the point-to-input map and timing in a trial export."],
+
       ['How do I specify the spacing between sensing points?', 'List each junction distance from a common datum such as the sealing face. Mark the channel name and purpose at each location to keep the drawing and readout aligned.'],
       ['How should I identify the channels in a multipoint assembly?', 'Use the same channel tags for the junctions, terminal positions and input wiring. Confirm the thermocouple type and polarity for each pair before ordering.'],
     ],
@@ -10369,11 +10379,16 @@ export const products = [
         [['Sensor and control input', cartridge + 'with-thermocouple/'], 'Identify the intended sensor type and measurement point. A junction built into the cartridge reads near the heater. A separate probe can measure a different point in the tooling.'],
         [['Rated load and switching', '/temperature-controls/solid-state-relays/'], 'A single 120 V, 240 W resistive heater draws about 2 A at its stated rating. Two such heaters in parallel draw 4 A at rated conditions. Use the total per-zone current and the enclosure and heat sink conditions to review the switching device.'],
         [['SSR drive compatibility and load rating', '#cartridge-controller-catalog-drive-and-load'], 'Check the controller’s drive voltage and available output current against the SSR input. Separately check the SSR’s AC load rating at the installed temperature and with the specified heat sink.'],
+        [['Separate the OFF command from supply isolation', '#cartridge-controller-off-command-and-isolation'], 'The G3NA source lists AC-output leakage and discusses semiconductor failure. Confirm the real load state and approved isolation and shutdown functions separately from the controller indication.'],
         [['Controller and protection', '/temperature-controls/pid/'], 'Specify the controller input, output type and supply. List the required independent temperature limit, protective devices and components to include in the quotation.'],
       ] },
     ],
     use: 'Typical inquiries include temperature-controlled presses, sealing jaws and heated fixtures with a specified cartridge bore and control zone.',
     questions: [
+      ["Does an OFF indication on the cartridge controller prove that the heater supply is isolated?", "No. In the G3NA AC-output example, a snubber path can pass leakage current without a control input. The controller command, actual load state and approved supply-isolation function are separate checks. Use the equipment’s approved isolation and verification procedure before cartridge replacement."],
+      ["Does the G3NA 10 mA leakage limit predict how hot my cartridge stays after OFF?", "No. The cited value is a maximum leakage-current field at 200 V AC, not measured current or heating power in your kit. Review the actual circuit, command and load state, sensor location and thermal lag. A sustained heating problem requires the approved system diagnosis rather than a conclusion from this limit alone."],
+      ["Does a correct controller OFF command rule out failure of the SSR power output?", "No. The G3NA source discusses semiconductor failure, including output elements shorting under abnormal heating. Specify and verify the required independent limit, shutdown and isolation functions for the complete heater system. An indication or command alone does not prove interruption of load power."],
+
       ['Can a temperature controller power the cartridge directly?', 'Check the type and rating of the selected output. Some outputs provide only a control signal for a separately rated switching device. Send the controller and load details to review the circuit.'],
       ['What do I need to send for a cartridge heater and controller kit?', 'Send the tool drawing, heating duty, heater voltage and watts, sensor point and number of control zones. List which heater, sensor, controller and switching components you want included.'],
       ['What is the load current for two cartridge heaters in one control zone?', 'Add the currents of cartridges connected in parallel on the same output. In the example, each 120 V, 240 W cartridge draws 2 A at its rating, giving 4 A total. Confirm the actual circuit arrangement, operating current and available SSR cooling.'],
@@ -11568,6 +11583,7 @@ export const guides = [
           ['Check handheld probe shaft, reduced-tip and insertion dimensions', thermo + 'handheld-probes/#handheld-probe-shaft-tip-and-insertion-dimensions'],
           ['Separate the surface-probe mounting envelope, bore and complete length', thermo + 'surface-mount/#surface-thermocouple-mount-envelope-and-bore'],
           ['Compare multipoint layouts and mark each sensing depth', thermo + 'multipoint/#multipoint-thermocouple-layout'],
+          ['Check multipoint external-input count and conversion timing', thermo + 'multipoint/#multipoint-junctions-logger-inputs-and-scan-time'],
           ['Specify an Inconel-sheathed probe by alloy and atmosphere', thermo + 'mineral-insulated/inconel/#inconel-probe-sheath-selection'],
           ['Bayonet adapter fit for spring-loaded probes', accessories + 'bayonet-adapters/'],
           ['Separate adjustable bayonet insertion from catalog length', thermo + 'spring-loaded/#bayonet-probe-adjustment-and-catalog-length'],
@@ -11953,6 +11969,7 @@ export const guides = [
         ],
         links: [
           ['Check nominal and actual diameter limits for a low density cartridge', '/heating-elements/cartridge-heaters/low-density/#low-density-cartridge-nominal-and-actual-diameter'],
+          ['Keep cartridge-controller OFF commands separate from supply isolation', '/heating-elements/cartridge-heaters/with-controller/#cartridge-controller-off-command-and-isolation'],
           ['Compare cartridge part numbers with matching size and wattage', '/heating-elements/cartridge-heaters/#tempco-cartridge-heater-voltage-part-match'],
           ['Check actual diameter limits for miniature catalog parts', '/heating-elements/cartridge-heaters/miniature/#tempco-miniature-cartridge-part-size-match'],
         ],
@@ -12327,6 +12344,8 @@ export const guides = [
       }],
       ['Three-wire Pt100 wiring', 'Two leads connect to the same end of the element. A compatible three-wire input estimates lead resistance and compensates for it when the relevant lead resistances match. Use matched wire lengths and gauges through cable extensions and terminations.', {
         diagram: ['A1 and A2 connect to the same end', ['A1 ────────┐', 'A2 ────────┴──[ Pt100 ]──────── B']],
+        tableNote: 'In the TI Figure 1-5 dual-current example, matched excitation currents and the stated scaling leave R_RTD + R_lead1 − R_lead2. With a nominal Pt100 at 0°C and 0.60 Ω / 0.50 Ω in the two relevant leads, the independently calculated 100.10 Ω corresponds to about 0.256°C. This is a conditional circuit example, not the rule for every three-wire input. Identify the actual instrument topology and verify the installed leads.',
+        links: [['Read the three-wire lead-mismatch example and its assumptions', rtd + '#three-wire-rtd-lead-mismatch-and-input-model'], ['Read TI SBAA275A, Figure 1-5 and Equations 6–8', 'https://www.ti.com/lit/an/sbaa275/sbaa275.pdf']],
       }],
       ['Three-Wire RTD Probe Drawing With A, B and B Terminals', 'The supplied dimensional drawing labels one lead A and the other two B. The B leads share one element end in this three-wire connection. Match the groups to the instrument terminal drawing and confirm the nominal element resistance separately.', {
         anchor: 'three-wire-rtd-probe-drawing',

@@ -4530,7 +4530,103 @@ const bearingRtdLeadResistanceReference = [
     ],
   },
 ];
+const cartridgeControllerOffIsolationReference = [
+  'Cartridge Heater Controller: An OFF Command Is Separate from Supply Isolation',
+  [
+    'The ',
+    ['Omron G3NA data sheet', 'https://www.ia.omron.com/data_pdf/cat/g3na_j166-e1_2_12.pdf?id=992'],
+    ' lists nonzero leakage-current limits for the AC-output group that includes G3NA-210B-UTU. Page 17 explains that the snubber circuit can pass leakage current even without a control input. A controller’s OFF indication therefore does not establish that the cartridge-heater supply is isolated. Keep the operating command, actual load state and approved isolation function separate when specifying the kit.',
+  ],
+  {
+    anchor: 'cartridge-controller-off-command-and-isolation',
+    drawing: {
+      src: '/assets/heatthermo-cartridge-controller-off-command-and-isolation.webp', width: 2304, height: 1776,
+      alt: 'Cartridge heater controller reference distinguishing an OFF command from supply isolation, with G3NA-210B-UTU AC-output leakage limits of 5 mA at 100 V AC and 10 mA at 200 V AC under their stated source conditions',
+      caption: 'The cited AC-output leakage fields are 5 mA maximum at 100 V AC and 10 mA maximum at 200 V AC. They are manufacturer limits at stated conditions, not measured heater-kit current or heating power. The lower panel distinguishes a controller OFF request from approved supply isolation; it does not specify a terminal layout or protective circuit.',
+    },
+    table: [
+      ['Source field or system check', 'Published value or distinction', 'Application to the cartridge kit'],
+      ['G3NA-210B-UTU AC-output leakage at 100 V AC', '5 mA maximum', 'Retain the source AC condition; not an actual heater-current reading'],
+      ['G3NA-210B-UTU AC-output leakage at 200 V AC', '10 mA maximum', 'Do not extrapolate this field to 240 V AC or a DC-output model'],
+      ['Controller requests OFF', 'A control command to the switching device', 'Does not by itself verify the load-side electrical state or isolation'],
+      ['Isolation and protective functions', 'Approved complete-system design and procedure', 'Identify how the heater supply is interrupted and verified before service'],
+    ],
+    tableNote: 'Do not calculate actual heater wattage from these leakage-current limits alone or use them to diagnose a cartridge that remains hot. Review the selected SSR model, load circuit and command state, together with sensor location and thermal lag. Page 13 also discusses semiconductor failure and the possibility of output elements shorting under abnormal heating, so a correct OFF command alone cannot demonstrate that load power was interrupted. Specify the independent temperature-limit and shutdown functions required by the equipment design and the approved supply-isolation procedure for cartridge replacement. These source examples do not define a complete safety circuit, grant a kit rating or replace the selected components’ installation requirements. Retain the separate drive-current, load-current, ambient and heat-sink checks already given on this page.',
+    links: [
+      ['Read the manufacturer’s G3NA specifications', 'https://www.ia.omron.com/products/family/992/specification.html'],
+      ['Retain the controller drive and SSR load-rating checks', '#cartridge-controller-catalog-drive-and-load'],
+      ['Review the cartridge zone and sensing-point layout', '#cartridge-heater-controller-matching'],
+      ['Check the cartridge installation and system interfaces', '/guides/choose-a-heating-element/#cartridge-heater-installation'],
+    ],
+  },
+];
+
+const multipointLoggerInputsTimingReference = [
+  'Multipoint Readout Planning: Count External Inputs and Check the Conversion Budget',
+  [
+    'The ',
+    ['Pico USB TC-08 data sheet', 'https://www.picotech.com/download/datasheets/usb-tc-08-thermocouple-data-logger-data-sheet.pdf'],
+    ' specifies eight direct thermocouple inputs per unit. Its internal cold-junction-compensation temperature can also be displayed as a ninth reading, but that is not another external process junction. Use a point-to-input schedule for the multipoint assembly, then check the enabled-channel timing and capture mode. The TC-08 is a third-party readout example, not a supplied HeatThermo logger or a complete multipoint-system specification.',
+  ],
+  {
+    anchor: 'multipoint-junctions-logger-inputs-and-scan-time',
+    drawing: {
+      src: '/assets/heatthermo-multipoint-junctions-logger-inputs-and-scan-time.webp', width: 2304, height: 1776,
+      alt: 'Multipoint thermocouple planning reference separating eight USB TC-08 external thermocouple inputs from its internal CJC reading, showing a four-input shortfall for an independent twelve-point example and a 900 ms conversion budget for eight TC channels plus CJC',
+      caption: 'Source hardware fields: 8 external channels per unit and conversion time of 100 ms per thermocouple channel plus 100 ms for CJC. An independent eight-channel TC example with CJC enabled therefore budgets 8 × 100 + 100 = 900 ms for conversion. Separately, twelve independent process junctions exceed one unit’s eight direct inputs by four. Neither calculation establishes simultaneous acquisition or an actual logging interval.',
+    },
+    table: [
+      ['Source field or independent calculation', 'Value', 'Meaning for the point schedule'],
+      ['TC-08 external thermocouple inputs', '8 per unit', 'Map each independent process junction to a supported input'],
+      ['Internal CJC reading', 'Internal reference temperature, displayed separately', 'Not a ninth external multipoint junction'],
+      ['Source conversion-time field', '100 ms per TC channel + 100 ms for CJC', 'Use the enabled thermocouple channel count and retain the CJC condition'],
+      ['Eight enabled TC channels with CJC', '8 × 100 + 100 = 900 ms', 'Independent hardware-conversion budget; not a guaranteed file-update interval'],
+      ['Independent twelve-junction requirement', '12 − 8 = 4 additional inputs needed', 'One unit cannot directly provide twelve independent TC input channels'],
+    ],
+    tableNote: 'A headline maximum of ten measurements per second does not mean ten samples per second at every point in an eight-point thermocouple assembly. Check conversion timing, channel enablement, software settings, transport and actual timestamps. The source separately limits its cloud capture mode to up to 1 S/s per channel; do not treat the calculated 900 ms as the cloud logging period. Its option to disable CJC applies when all channels are voltage inputs, not as a shortcut to faster compensated thermocouple logging. Match supported thermocouple types, connectors and transition materials, input range, grounding and isolation requirements for the selected acquisition system. Do not join two junctions to one input when independent readings are required. Record each location, channel tag and permitted measurement-time difference, then verify the complete configuration with a trial export.',
+    links: [
+      ['Read the manufacturer’s TC-08 overview', 'https://www.picotech.com/data-logger/tc-08/thermocouple-data-logger'],
+      ['Retain the existing multipoint layout and datum example', '#multipoint-thermocouple-layout'],
+      ['Map each junction to the assembly channel schedule', '#multipoint-channel-schedule'],
+      ['Match the sensing positions to the measurement arrangement', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+    ],
+  },
+];
+
+const threeWireRtdMismatchModelReference = [
+  'Three-Wire Pt100 Lead Compensation: State the Circuit Model and Matching Assumptions',
+  [
+    ['Texas Instruments SBAA275A, revised March 2023', 'https://www.ti.com/lit/an/sbaa275/sbaa275.pdf'],
+    ' gives a dual-current-source example in Figure 1-5, page 5. With IDAC1 = IDAC2, the stated reference scaling and ideal remaining measurement terms, Equations 6–8 imply an effective resistance of R_RTD + R_lead1 − R_lead2. The two relevant lead terms cancel when they match. This conditional example is not a universal formula for every three-wire PLC, transmitter or readout.',
+  ],
+  {
+    anchor: 'three-wire-rtd-lead-mismatch-and-input-model',
+    drawing: {
+      src: '/assets/heatthermo-three-wire-rtd-lead-mismatch-and-input-model.webp', width: 2304, height: 1776,
+      alt: 'Three-wire Pt100 compensation example for the TI Figure 1-5 matched-current model, comparing balanced 0.50 ohm leads with 0.60 and 0.50 ohm leads that leave 0.10 ohm residual and about 0.256 C apparent error at a true zero C',
+      caption: 'Independent examples for the stated model: a 100 Ω Pt100 at true 0°C with R_lead1 = R_lead2 = 0.50 Ω leaves no residual lead term. With R_lead1 = 0.60 Ω and R_lead2 = 0.50 Ω, effective resistance is 100.10 Ω. Inverting the positive-temperature IEC 60751 CVD curve gives approximately 0.255875°C, or 0.256°C. No particular terminal colors or physical pin positions are assigned.',
+    },
+    table: [
+      ['Input or result in the stated model', 'Matched example', 'Mismatched example'],
+      ['Nominal Pt100 element at true 0°C', '100 Ω', '100 Ω'],
+      ['R_lead1 / R_lead2', '0.50 Ω / 0.50 Ω', '0.60 Ω / 0.50 Ω'],
+      ['Residual R_lead1 − R_lead2', '0 Ω', '+0.10 Ω'],
+      ['Derived effective resistance', '100 Ω', '100.10 Ω'],
+      ['Ideal indicated temperature', '0°C', 'Approximately +0.256°C'],
+    ],
+    tableNote: 'The positive-temperature conversion uses R = 100 × (1 + 0.0039083·T − 0.0000005775·T²), from the IEC 60751 coefficients on page 2 of SBAA275A. The effective-resistance equation assumes the matched excitation currents and scaling in Figure 1-5. Other three-wire circuits may estimate or compensate lead resistance differently, so identify the actual input topology and manufacturer terminal drawing before assigning lead roles. Include current-source mismatch, reference and ADC error, connector resistance, lead-temperature changes and the remaining sensor and installation error budget. Do not sum all three lead resistances as the compensated result, apply the example as a permanent temperature trim, or interpret a system wiring contribution as failure of the element’s declared tolerance class. Verify the selected instrument and installed channel at stable reference points.',
+    links: [
+      ['Identify three-wire Pt100 element ends and input terminals', '/guides/pt100-wiring-diagram/#three-wire-pt100-wiring'],
+      ['Retain nominal Pt100 and Pt1000 resistance references', '#reference-resistance'],
+      ['Keep element tolerance separate from the installed error budget', '#rtd-tolerance-classes'],
+      ['Compare readings at stable reference points', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'],
+    ],
+  },
+];
 const referenceEntries = [
+  ['cartridge-heaters-with-controllers', cartridgeControllerOffIsolationReference],
+  ['multipoint-thermocouples', multipointLoggerInputsTimingReference],
+  ['rtd', threeWireRtdMismatchModelReference],
   ['extruder-barrel-heaters', extruderBandClampWidthReference],
   ['thermocouple-feedthroughs', thermocoupleFeedthroughContactCountReference],
   ['bearing-rtd-probes', bearingRtdLeadResistanceReference],
