@@ -4005,6 +4005,7 @@ export const products = [
     ],
     use: 'Typical inquiries include replacement protection tubes and fitted probes for industrial furnaces, kilns and high-temperature equipment with defined operating conditions.',
     questions: [
+      ["Does a higher material thermal conductivity prove a faster thermocouple assembly?", "Compare the complete tube, probe fit, wall geometry and heat-transfer conditions. Material conductivity is one input; it does not by itself establish the response time of a protected thermocouple. Use the specified assembly test and exposure conditions."],
       ['Can I order a silicon carbide tube on its own?', 'A tube-only inquiry needs the grade, drawing, support and service conditions. For a complete probe, also include the thermocouple type, sensor dimensions and connection requirements.'],
       ['What temperature can a silicon carbide protection tube withstand?', 'Review the limit for the selected grade and assembly under the actual furnace atmosphere, loading and thermal cycle. Provide continuous and peak temperatures and time at peak.'],
     ],
@@ -6975,6 +6976,7 @@ export const products = [
     ],
     use: 'Typical inquiries include compatible molten-metal temperature probes and other industrial measurement points with a specified ceramic protection tube.',
     questions: [
+      ["Can a probe smaller than the nominal tube bore still fail the fit check?", "Check the tube’s minimum bore against the probe’s maximum diameter over the usable insertion path. An asymmetric bore tolerance can make the minimum much smaller than the nominal value. Include straightness, tip geometry and the clearance specified for the actual assembly."],
       ['Can a silicon nitride tube be specified for molten aluminum?', 'Some grades are used in molten aluminum service. Share the alloy, bath chemistry, temperature cycle and support arrangement for a compatibility review.'],
       ['What dimensions are needed for a replacement tube?', 'Provide the complete length, outside diameter, bore and wall thickness, tip shape, mounting interface and installed support. Include the probe diameter and how far it enters the tube.'],
     ],
@@ -7533,6 +7535,7 @@ export const products = [
     ],
     use: 'Typical inquiries include industrial furnace and laboratory sensing with a mechanically supported protective tube.',
     questions: [
+      ["Is the quartz softening temperature a permitted continuous operating temperature?", "Softening and working-temperature fields describe different conditions. Confirm the actual material grade, tube geometry, load, atmosphere, exposure time and assembly limits. A material softening value is not a continuous service rating for the protection tube."],
       ['What dimensions are needed for a replacement quartz thermocouple tube?', 'Send outside diameter, minimum bore, overall length, usable depth, wall thickness and end shape. Include the probe diameter and original support arrangement.'],
       ['Can a quartz protection tube form part of a pressure boundary?', 'Pressure service requires an assembly with a documented rating. For a pressure-rated barrier, provide the fluid, pressure, temperature and process connection for thermowell or assembly review.'],
     ],
@@ -9431,6 +9434,7 @@ export const products = [
     ],
     use: 'Applications include OEM noble-metal thermocouple assemblies and replacement sensing conductors specified by alloy and diameter.',
     questions: [
+      ["What must identify each spool in a platinum–rhodium wire acceptance record?", "Record the thermocouple designation, alloy leg and polarity, diameter, length, lot and applicable material or thermoelectric test specification. Identify the reference-junction and test conditions where relevant. A compensating cable’s insulation rating does not verify the precious-metal wire lot."],
       ['Can Type R and S use the same positive wire?', 'Type R and S use different rhodium contents in the positive leg. Identify the assembly type and required alloy for each leg before ordering.'],
       ['What is the difference between platinum sensing wire and compensating cable?', 'The sensing wire forms the thermocouple pair. A compatible compensating cable can use different alloys designed for a specified transition-temperature interval. Check the probe and instrument documentation for the required cable designation.'],
       ['What should I include when requesting a wire quote?', 'Provide the alloy, polarity, diameter, length and delivery form for each leg. Include any specified material documentation, test results and traceability requirements.'],
