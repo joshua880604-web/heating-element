@@ -349,6 +349,7 @@ export const products = [
       ['heating-element-watt-density', 'sheath-temperature-in-service', 'Check watt density and sheath temperature in moving air'],
     ],
     questions: [
+      ["What does derate to 83 percent mean in the cited finned-heater table?", "Multiply the applicable reference limit by 0.83. Tempco’s 0.315 in sheath row lists 84 W per linear inch for 3/8 in fins at 4.5–5 fins/in; its stated derating for 5/16 in fins or fewer than 4.5 fins/in gives 69.72 W per linear inch by arithmetic. These are supplier-specific screening conditions, not an installed airflow or temperature approval."],
       ['When does a finned tubular heater make sense?', 'Consider a finned element when the heater will transfer heat to moving air. Fins provide additional surface area. Specify the minimum airflow, maximum inlet temperature, mounting clearance and maximum fin diameter so the assembly can be evaluated in the duct.'],
       ['Why does minimum airflow matter for a finned tubular heater?', 'At the same electrical power, less air moving across the fins can raise the sheath temperature. Provide the lowest airflow expected while the heater is powered, including conditions at startup or with a loaded filter.'],
       ['What do I send for a replacement finned tubular heater?', 'Send the voltage and wattage markings, photos of the finned tube and its terminals, and the duct dimensions. Include fin diameter and pitch, mounting hole spacing, cold ends, minimum airflow and terminal clearance.'],
@@ -1780,6 +1781,7 @@ export const products = [
     ],
     use: 'Mica band heaters are used on injection molding barrels, extrusion equipment and nozzles with a defined cylindrical heating area.',
     questions: [
+      ["Does a two-piece mica band heater quote give watts per half or for the whole band?", "Obtain the selected manufacturer’s convention and assembly drawing. Tempco’s cited Duraband catalog specifies watts and volts per half when ordering two-piece bands. Another nameplate may describe the complete assembly. Record both levels and the approved terminal network before confirming replacement voltage and total power."],
       ['What determines how long a mica band heater takes to heat up a barrel?', 'Heat-up time depends on the barrel mass, starting and target temperatures, heater power, surface contact and process heat losses. Provide the barrel or nozzle drawing and heating cycle so the duty can be reviewed.'],
       ['What dimensions do you need to quote a mica band heater?', 'Send the outside diameter of the barrel or nozzle, band width, radial clearance and the position of clamps, terminals and cutouts. Include voltage, wattage and operating temperature.'],
       ['Can a mica band heater be made in two sections?', 'Specify where the joints and clamps can sit, how each section can be installed, and whether the sections need separate connections. The split layout is reviewed with the drawing.'],
@@ -4999,6 +5001,7 @@ export const products = [
       ],
     },
     questions: [
+      ["Does a silicone heater’s still-air temperature curve predict the temperature of a bonded process surface?", "Only use a curve with its stated test conditions. The cited Tempco graph was produced in still air without insulation or a load. A bonded assembly adds substrate, contact, insulation and process heat flow. Verify the actual process, bond-line and lead temperatures with the installed control and limit arrangement."],
       ['How should a silicone rubber heater pad be attached?', 'The attachment depends on the surface material, temperature cycle and whether the pad must be removable. Describe the surface finish, bonding or clamping arrangement, and how contact is maintained across the active area.'],
       ['What limits the operating temperature of a silicone rubber heater?', 'Check the ratings of the complete pad, its adhesive or retention system and the lead exit. Specify the continuous and peak temperatures, wattage, mounting surface and expected exposure. A local gap can reduce heat transfer and raise the pad temperature.'],
       ['Can the pad have holes or areas that stay cool?', 'Mark each cutout and unheated area on the drawing. Include the position of mounting screws and the lead outlet so the available heating area can be reviewed.'],
@@ -5827,6 +5830,7 @@ export const products = [
     ],
     use: 'Typical inquiries include freeze protection and temperature maintenance on insulated process lines and equipment.',
     questions: [
+      ["Can I use the same voltage adjustment for heat output and maximum circuit length?", "Check the separate fields for the selected cable. For example, the cited RAYCHEM 5BTV2-CR/CT row lists 0.91 for output and 0.94 for length at 208 V; at 277 V it lists 1.08 and 1.09. Review pipe heat loss and cold-start circuit protection separately using the applicable reference data and design instructions."],
       ['How does self-regulating heat trace work?', 'The resistance of the core increases as its temperature rises. That section then draws less current and produces less heat, while colder sections can draw more current. Cable output and circuit limits still depend on the selected product and operating conditions.'],
       ['Why does the lowest startup temperature matter?', 'The cable can draw more current when cold. Give the lowest expected startup temperature, voltage and run length to check the permissible circuit length and protection for the selected cable.'],
     ],
