@@ -7616,6 +7616,7 @@ export const products = [
     ],
     use: 'Typical inquiries include laminating tooling, heat-sealing dies and heated fixtures with a defined contact area.',
     questions: [
+      ['Can platens with the same dimensions and wattage be exchanged without checking voltage?', 'No. Tempco’s catalog lists CBH06162 and CBH06225 with the same 22.750 × 18.000 × 0.750 in outline and 10,000 W, but at 480 V and 240 V respectively, both noted as three phase. Match the full part drawing, nameplate, terminal diagram, hole coordinates and process requirements. The catalog’s shared hole count and outline do not establish interchangeability or the same temperature distribution.'],
       ['How do I specify temperature uniformity for a heating platen?', 'Give the measured area, locations, allowable variation and measurement method. State the load condition and when readings are taken after heat-up.'],
       ['Can a platen use replaceable cartridge heaters?', 'A machined plate can use cartridges when bore fit, depth and service access allow. Provide the plate drawing, heat zones and removal clearances.'],
     ],
@@ -10805,6 +10806,7 @@ export const products = [
     ],
     use: 'Typical inquiries include split heater sets for existing extrusion lines and custom casting designs for OEM barrel zones with a defined heating and cooling cycle.',
     questions: [
+      ['Can one cast barrel heater half be replaced using only its wattage and bore diameter?', 'Record both castings and the original pair drawing. Tempco D301 describes half-round castings machined as matched pairs and marked on the edge, and recommends installing matched pairs. Its CBH10362 catalog example lists 2,800 W at 240 V each half, rather than for the whole set. Obtain confirmation of the retained-half fit, clamping, circuit and cooling compatibility; the electrical rating alone does not identify a matched casting.'],
       ['What measurements are needed for a replacement cast barrel heater?', 'Send the original drawings or part reference and measure the barrel, zone width, split orientation, sensors and terminals. Give the cooling arrangement and required rating by zone.'],
       ['How should I specify an air-cooled barrel casting?', 'Show the maximum fin height, shroud profile, available airflow and clearance for removal. Identify the process cooling requirement and the fan enclosure and inlet conditions.'],
     ],
