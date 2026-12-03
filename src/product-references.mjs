@@ -4806,7 +4806,104 @@ const quartzGuardProtectionReference = [
     ],
   },
 ];
+const rtdExcitationSelfHeatingReference = [
+  'RTD Accuracy: Check Excitation Current and the Units of the Self-Heating Coefficient',
+  [
+    ['Texas Instruments SBAA275A, revised March 2023', 'https://www.ti.com/lit/an/sbaa275/sbaa275.pdf'],
+    ' explains RTD self-heating in section 1.5.2, page 7. Equation 14 uses ΔT = I²R / E, where E is expressed in mW/°C when power is in mW. The discussion includes 2.5 mW/°C for small thin-film elements and emphasizes that the coefficient varies with construction and measurement medium. The first-order examples below use that value conditionally, with constant 100 Ω resistance near nominal 0°C. They are calculations, not measurements of a selected probe.',
+  ],
+  {
+    anchor: 'rtd-excitation-current-and-self-heating-units',
+    drawing: {
+      src: '/assets/heatthermo-rtd-excitation-current-and-self-heating-units.webp', width: 2304, height: 1776,
+      alt: 'RTD self-heating calculation comparing 0.25 and 0.50 mA through a constant 100 ohm element, producing 0.00625 and 0.025 mW, with conditional rises of 0.0025 and 0.010 C for E equal to 2.5 mW per C and its reciprocal 0.4 C per mW',
+      caption: 'For the stated constant-resistance model, 0.25 mA gives (0.00025 A)² × 100 Ω = 0.00625 mW; 0.50 mA gives 0.025 mW. With conditional E = 2.5 mW/°C, the corresponding first-order rises are 0.0025°C and 0.010°C. Equivalently, S = 1 / E = 0.4°C/mW uses ΔT = P × S. Doubling current gives four times the power under the same assumptions.',
+    },
+    table: [
+      ['Independent constant-resistance example', '0.25 mA element current', '0.50 mA element current'],
+      ['Resistance used near nominal 0°C', '100 Ω', '100 Ω'],
+      ['Calculated power I²R', '0.00625 mW', '0.025 mW'],
+      ['Conditional dissipation coefficient E', '2.5 mW/°C', '2.5 mW/°C'],
+      ['Equivalent reciprocal coefficient S', '0.4°C/mW', '0.4°C/mW'],
+      ['First-order model rise P / E', '0.0025°C', '0.010°C'],
+    ],
+    tableNote: 'Check the units on the selected sensor’s data: a coefficient in mW/°C divides power, while a reciprocal coefficient in °C/mW multiplies power. Obtain the value for the actual element, sheath, medium, flow and mounting; do not use the TI discussion value as a HeatThermo assembly specification. Identify the current actually passing through the RTD, including any pulsed operation, rather than adding all current-source settings without checking the input circuit. These examples hold resistance and E constant and omit other errors. A different current can also change the input signal and noise performance, so use the instrument and sensor requirements when selecting excitation. Self-heating is separate from the element’s tolerance class, lead compensation and total installed accuracy. Verify the installed channel with stable reference conditions if a system accuracy claim is required.',
+    links: [
+      ['Retain the assembled RTD tolerance-class limits and intervals', '#rtd-tolerance-classes'],
+      ['Keep the three-wire matching assumptions separate', '#three-wire-rtd-lead-mismatch-and-input-model'],
+      ['Compare the installed measurement at stable test points', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'],
+    ],
+  },
+];
+
+const threadedTypeKRangeClassReference = [
+  'Threaded Type K Probe: Distinguish Assembly Working Range From the Tolerance-Class Interval',
+  [
+    'The ',
+    ['TC-64 datasheet, Oct-23', 'https://www.farnell.com/datasheets/4016083.pdf'],
+    ' lists a sensor range of −75°C to +250°C and describes the family as Type K Class 1. Its ordering table identifies FAA-ISK-6.0-100-PC4-1.0-C7-T as a Type K probe with a 6 mm sheath, 100 mm length and 1/4 in NPT connection. Separately, Table 3.3 in the ',
+    ['TC thermocouple guide', 'https://www.tc-inc.com/thermocouple-and-rtd-guide/thermocouple-types-detailed.html'],
+    ' summarizes the Type K Class 1 interval from −40°C to +1000°C. A working-range field and a tolerance-class interval must not be substituted for each other.',
+  ],
+  {
+    anchor: 'threaded-type-k-working-range-and-class-interval',
+    drawing: {
+      src: '/assets/heatthermo-threaded-type-k-working-range-and-class-interval.webp', width: 2304, height: 1776,
+      alt: 'Threaded Type K probe reference comparing the TC-64 assembly range of minus 75 to plus 250 C with the Type K Class 1 interval of minus 40 to plus 1000 C, showing their interval overlap without extending the probe rating or certifying low-temperature accuracy',
+      caption: 'The TC-64 working range is −75°C to +250°C. The summarized Type K Class 1 interval is −40°C to +1000°C; the intersection is −40°C to +250°C. This interval comparison is not a new conformity certificate. The Class 1 interval does not extend below −40°C, and its +1000°C upper end does not raise this assembly’s +250°C rating.',
+    },
+    table: [
+      ['Specification or check', 'Source field or comparison', 'Required interpretation'],
+      ['TC-64 assembly working range', '−75°C to +250°C', 'Retain the manufacturer’s assembly limit'],
+      ['Type K Class 1 interval', '−40°C to +1000°C', 'Use the applicable class interval and ordered-probe evidence'],
+      ['Intersection of the two intervals', '−40°C to +250°C', 'Interval comparison only; confirm actual declared conformity and acceptance conditions'],
+      ['A required point at −75°C', 'Within the stated TC-64 range, below the Class 1 interval', 'Request a specific low-temperature tolerance and calibration record'],
+      ['A required point at +300°C', 'Within the Class 1 interval, above this assembly’s range', 'Do not qualify this probe from the thermocouple class alone'],
+      ['Exact ordering-row example', 'FAA-ISK-6.0-100-PC4-1.0-C7-T; 6 mm; 100 mm; 1/4 in NPT', 'Confirm the selected drawing, installed reference and actual sensing position'],
+    ],
+    tableNote: 'For a low-temperature requirement, obtain the permitted deviation, applicable interval and traceable results for the actual probe. Do not extrapolate Class 1 below its interval or assume that a probe automatically meets a different class there. Conversely, a standard thermocouple class does not establish the permissible temperature of the complete sheath, transition, lead or connector assembly. TC-64 lists a 1 m PFA lead, but the material name alone does not supply all local cable or transition ratings. Confirm normal and peak exposure at those locations. The ordering table does not by itself locate the junction, establish the installed projection into a port, or provide a pressure rating. Keep the approved mating-port and sealing drawing with the range and tolerance documentation. These third-party fields are not HeatThermo model ratings or a calibration certificate.',
+    links: [
+      ['Retain the Type K class limits and full intervals', '/thermocouples/type-k/#iec-thermocouple-tolerance'],
+      ['Measure from the installed threaded-probe reference', '#threaded-probe-measurements'],
+      ['Confirm the complete screw-in probe specification', '#screw-in-type-k-thermocouple'],
+    ],
+  },
+];
+
+const immersionVoltagePowerReference = [
+  'Immersion Heater Output: Match the Rated Circuit to the Actual Terminal Voltage',
+  [
+    'Page 11-15 of the ',
+    ['Tempco screw plug immersion-heater catalog', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
+    ' lists TSP01855 in the 240 V single-phase column on the 3 kW row. Using that rating as an independent fixed-resistance example gives R_nom = 240² / 3000 = 19.2 Ω. At an assumed 208 V across the same terminals, with the same wiring and resistance, calculated input is 208² / 19.2 ≈ 2253.3 W. The rated kilowatt number alone therefore does not determine the input available for a tank duty at another voltage.',
+  ],
+  {
+    anchor: 'immersion-heater-rated-voltage-and-delivered-power',
+    drawing: {
+      src: '/assets/heatthermo-immersion-heater-rated-voltage-and-delivered-power.webp', width: 2304, height: 1776,
+      alt: 'Single-phase immersion heater input-power reference based on the TSP01855 240 V 3 kW catalog rating, deriving 19.2 ohms and comparing 3000 W at 240 V with about 2253.3 W at 208 V under unchanged fixed-resistance and full-conduction assumptions',
+      caption: 'The single-phase fixed-resistance model gives 3000 W at 240 V and approximately 2253.3 W at 208 V across the stated power terminals. The ratio is (208 / 240)² ≈ 75.1%. The 19.2 Ω value is derived from the rated operating point; it is not a specified cold-test limit. This is a calculated comparison, not measured output or approval to substitute a supply.',
+    },
+    table: [
+      ['Input or result in the independent model', 'Rated-voltage case', 'Lower-voltage comparison'],
+      ['Voltage across the same single-phase power terminals', '240 V', '208 V'],
+      ['Assumed constant resistance from 240² / 3000', '19.2 Ω', '19.2 Ω'],
+      ['Calculated continuous input V² / R', '3000 W', 'Approximately 2253.3 W'],
+      ['Fraction of the stated rated power', '100%', 'Approximately 75.1%'],
+      ['Actual installed input and tank heat-up time', 'Require operating and heat-duty evidence', 'Require operating and heat-duty evidence'],
+    ],
+    tableNote: 'The comparison assumes a constant resistance, unchanged connections and continuous full conduction. Actual element resistance changes with temperature, while switching duty and SCR or other power-control waveforms can change the average input. Verify the rated circuit, actual operating voltage and appropriate power measurements with the equipment documentation. This source example is single phase: do not substitute a line-to-neutral voltage for a line-to-line circuit, apply this simple two-terminal model to arbitrary three-phase or dual-voltage connections, or infer a permitted wiring change. Confirm any separate auxiliary supplies and control ratings. Use the resulting available power together with actual liquid mass and specific heat, vessel heating, losses and concurrent process loads when assessing warm-up. Do not infer installed temperature, minimum liquid cover or a guaranteed heating time from this electrical calculation.',
+    links: [
+      ['Calculate heat-up duty using the actual liquid inputs', '/guides/immersion-heater-sizing/#calculate-heat-up-power-or-time'],
+      ['Identify the circuit across the terminals before comparing resistance', '/guides/heating-element-resistance/#calculate-resistance-for-the-circuit-across-the-terminals'],
+      ['Retain liquid, duty and mounting checks', '#industrial-immersion-heater-liquid-and-duty'],
+    ],
+  },
+];
 const referenceEntries = [
+  ['rtd', rtdExcitationSelfHeatingReference],
+  ['threaded-thermocouple', threadedTypeKRangeClassReference],
+  ['immersion-heaters', immersionVoltagePowerReference],
   ['type-k-thermocouple-wire', typeKKxGradeReference],
   ['self-adhesive-thermocouples', adhesivePatchFootprintReference],
   ['quartz-immersion-heaters', quartzGuardProtectionReference],

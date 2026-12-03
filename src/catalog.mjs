@@ -520,6 +520,7 @@ export const products = [
       'Identify whether the heater warms a batch, holds a tank at temperature or raises the temperature of a continuous flow. Include the duties that run together. Use the actual liquid and operating conditions to review the wetted materials, heated area and mounting.',
       { anchor: 'industrial-immersion-heater-liquid-and-duty', table: [
         ['Liquid or service', 'Include in your inquiry', 'Selection check'],
+        [['Verify rated voltage and actual input power', '#immersion-heater-rated-voltage-and-delivered-power'], 'Provide the nameplate, approved circuit, actual operating supply and power-control conditions.', 'The single-phase 240 V to 208 V example shows why a rated kilowatt figure alone does not establish available heat input.'],
         [['Batch water tank heat-up', '/guides/immersion-heater-sizing/#water-heating-calculator'], 'Working volume, starting and target temperatures, warm-up time and water chemistry.', 'Account for tank heating and heat loss in addition to the water load. Mark the lowest operating level and highest heated point.'],
         [['Hot-water holding and makeup', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'Tank setpoint, insulation, heat loss estimate, and the flow and inlet temperature of any cold makeup water.', 'Estimate the load from losses and makeup during the period when they occur together. Use the resulting duty to review the power and control requirements.'],
         [['Continuous inline water heating', circulation + 'inline-water/'], 'Minimum, normal and maximum flow with inlet and target outlet temperatures. Give operating pressure and the connections.', 'Check the required rise at design flow and heat removal at minimum flow. Identify the specified flow and temperature protection for the equipment.'],
@@ -560,6 +561,10 @@ export const products = [
     ],
     use: 'Typical projects include water tanks, oil reservoirs and process vessels where the elements can remain submerged during operation.',
     questions: [
+      ["Will a 240 V, 3 kW immersion heater still provide 3 kW at 208 V?", "Not in the stated fixed-resistance example. The cited single-phase TSP01855 rating gives 19.2 Ω nominal. With unchanged wiring and resistance, 208 V across the same terminals gives approximately 2253.3 W, or 75.1% of 3000 W. Actual input requires the operating voltage, resistance and control conditions."],
+      ["Can I apply the single-phase voltage-power example to any three-phase immersion heater?", "No. Identify the actual circuit, rated voltage across each branch and approved terminal arrangement first. Line-to-line and line-to-neutral values, separately switched stages and dual-voltage connections cannot be substituted without checking the selected circuit."],
+      ["Can the voltage-power calculation alone predict tank warm-up time?", "No. Use the available operating power with the actual liquid mass and specific heat, starting and target temperatures, tank heating, losses and concurrent process duty. Controller output and temperature-dependent element resistance can also affect the input. The comparison is not an installed heating-time guarantee."],
+
       ['What is an industrial immersion heater and how does it work?', 'An industrial immersion heater uses electrical resistance to heat a metal sheath in direct contact with a compatible liquid. It can warm a tank or heat liquid as it flows through an assembly. Submergence and fluid movement help carry heat away from the active section. The vessel connection and liquid chemistry determine which construction to review.'],
       ['What size immersion heater do I need, and how long will it take to heat the tank?', 'Use the liquid volume or mass, specific heat, starting and target temperatures and allowed heat-up time to estimate power. If the available power is fixed, use it to estimate heat-up time. Include the tank, heat losses and process load when selecting wattage. Use the tank opening and minimum liquid level to check the installed element size.'],
       ['How can I check whether an immersion heater element needs replacing?', 'Use the equipment service procedure to isolate the element and check cold resistance at the specified power terminals. Compare the reading with the equipment specification, and have the required insulation test performed separately. For a replacement inquiry, send the rating label, connection drawing, readings and operating conditions.'],
@@ -2305,6 +2310,7 @@ export const products = [
         download: installationDrawings,
       }, table: [
         ['Dimension or feature', 'Where to measure or specify'],
+        [['Separate the assembly working range from the Type K tolerance interval', '#threaded-type-k-working-range-and-class-interval'], 'The TC-64 example distinguishes its −75°C to +250°C sensor range from Class 1 and identifies where specific low-temperature evidence is needed.'],
         ['Threaded body', 'Give the thread standard, size, pitch and usable length. Show the matching port and sealing method.'],
         [['Compare two PT 3/8 drawing lengths', '#pt-three-eighths-probe-drawing-comparison'], 'Check the distance from the threaded fitting front to the tip, then use the equipment port to establish where that datum sits after installation.'],
         [['Adjustable compression fitting', thermo + 'threaded-probes/compression-fitting/#compression-fitting-thermocouple-drawing'], 'Specify the sheath outside diameter, the mating thread, the fitting material and the required tip position after seating.'],
@@ -2331,6 +2337,10 @@ export const products = [
     related: ['thermocouples', 'type-k', 'type-j', 'mineral-insulated', 'sensor-accessories'],
     guides: [['how-to-test-a-thermocouple', 'thermocouple-reading-too-low', 'Diagnose a low reading after installing a replacement'], 'thermowell-selection-guide', 'thermocouple-types', 'grounded-vs-ungrounded-thermocouples'],
     questions: [
+      ["Does the TC-64 range of −75°C to +250°C mean Class 1 is guaranteed throughout that interval?", "Do not infer that from the label alone. The cited Type K Class 1 interval begins at −40°C. For a required point below that, obtain a specific permitted deviation and calibration evidence for the actual probe rather than extrapolating Class 1 or assuming another class."],
+      ["Can I use the cited TC-64 probe at 300°C because Type K Class 1 extends to 1000°C?", "No. A thermocouple tolerance interval does not raise the complete assembly’s stated temperature rating. The cited TC-64 sensor range ends at +250°C. Review the actual probe, transition, cable and connector ratings for the required exposure."],
+      ["What does the FAA-ISK-6.0-100-PC4-1.0-C7-T ordering row establish?", "The TC-64 row identifies Type K, 6 mm sheath diameter, 100 mm sheath length and a 1/4 in NPT connection. Use the selected assembly and mating-port drawings to establish the installed reference and sensing location; the row alone does not supply a pressure rating or junction coordinates."],
+
       ['Why can a replacement threaded thermocouple read low even when the thread fits?', 'Verify where the installed tip sits relative to the original measuring point. Thread engagement, seating position, sheath diameter and the length beyond the fitting all affect that position. If the probe agrees with a reference outside the equipment but reads low when installed, compare tip position, thermal contact and heat loss through the stem. Check the sensor type, extension wiring and input setting if the offset persists in a controlled test.'],
       ['Where do I measure the insertion length for a threaded probe?', 'Use the reference face shown on the installed drawing and measure along the probe axis to the tip. For a gasketed connection, identify the seated face. For a tapered thread, show the installed position and intended tip location in the mating port.'],
       ['When should I use a fixed thread or a compression fitting?', 'A fixed-thread probe is specified around a set installed position. A compression fitting can allow axial adjustment during assembly, depending on its design. Include the adjustment range, sealing requirements and where the tip must sit during operation.'],
@@ -3123,6 +3133,7 @@ export const products = [
         ['Specification', 'Pt100', 'Pt1000'],
         [['Nominal element resistance at 0 °C', '/guides/pt100-vs-pt1000/'], '100 Ω', '1,000 Ω'],
         [['Instrument input', '/guides/pt100-wiring-diagram/#connect-rtd-to-plc'], 'Confirm the Pt100 curve and supported wire count.', ['Check Pt1000 wiring and lead resistance', rtd + 'pt1000/#pt1000-resistance-and-lead-wire']],
+        [['Check excitation current and self-heating coefficient units', '#rtd-excitation-current-and-self-heating-units'], 'A conditional 100 Ω example separates element power from temperature rise and shows the fourfold change when current doubles.', 'Use the actual Pt1000 resistance, permitted excitation and installation-specific coefficient rather than copying the Pt100 result.'],
         [['Three-wire compensation assumptions', '#three-wire-rtd-lead-mismatch-and-input-model'], 'State the input topology and the relevant lead-matching conditions. The TI dual-current example shows how a 0.10 Ω mismatch leaves a conditional residual.', 'Confirm the actual Pt1000 circuit separately; do not apply the Pt100 numerical result as a Pt1000 error.'],
         [['Three-wire probe drawing', '/guides/pt100-wiring-diagram/#three-wire-rtd-probe-drawing'], 'Check the A/B/B grouping and confirm the Pt100 curve from the probe record.', 'Use the same lead-group check and confirm the Pt1000 curve separately.'],
         [['Four-wire terminal mapping', '/guides/pt100-wiring-diagram/#four-wire-pt100-wiring'], 'Map the current and sense terminals to the lead pair at each end of the element. Include the actual probe pinout.', 'Use a supported four-wire Pt1000 input and the documented lead pair at each element end.'],
@@ -3149,6 +3160,10 @@ export const products = [
       'temperature-sensor-calibration',
     ],
     questions: [
+      ["Can increasing the RTD measuring current make the indicated temperature higher?", "Yes. Current dissipates power in the element. In the stated constant 100 Ω example, increasing current from 0.25 to 0.50 mA increases power from 0.00625 to 0.025 mW. The resulting installed temperature rise depends on the actual sensor and its heat transfer to the medium."],
+      ["Can I use a self-heating coefficient in mW per °C as though it were °C per mW?", "No. If E is in mW/°C, divide power by E. If its reciprocal S is in °C/mW, multiply power by S. The conditional example E = 2.5 mW/°C is equivalent to S = 0.4°C/mW. Check the units and test conditions in the selected sensor data."],
+      ["Does the example’s 0.010°C rise establish my RTD probe’s installed accuracy?", "No. It is a first-order calculation for constant 100 Ω, 0.50 mA and conditional E = 2.5 mW/°C. Obtain the actual excitation, dissipation conditions, element tolerance, wiring and instrument contributions, and verify the installed channel where a system accuracy claim is needed."],
+
       ["Does a three-wire Pt100 connection automatically remove every lead-resistance error?", "No. Compensation depends on the input circuit and the relevant lead resistances matching. In the stated TI dual-current model with matched sources and reference scaling, the residual lead term is R_lead1 minus R_lead2. Confirm the actual instrument topology and terminal assignments."],
       ["What does a 0.10 ohm lead mismatch do in the stated three-wire Pt100 example?", "With a nominal 100 Ω element at true 0°C, the TI matched-current example using 0.60 Ω and 0.50 Ω in the two relevant leads gives 100.10 Ω effective resistance. The IEC 60751 curve converts that to approximately 0.256°C. It is an independent conditional calculation, not a universal three-wire error specification."],
       ["Can I use the 0.256°C example as a fixed correction for any three-wire RTD input?", "No. The result belongs to the stated circuit and lead values. Real lead resistance changes with temperature, while instrument topology, source matching, reference and ADC terms add conditions. Verify the installed channel and its error budget instead of adopting a universal offset."],
@@ -11379,7 +11394,7 @@ export const guides = [
           [['Thermocouple', '/guides/thermocouple-wire-color-code/'], 'Match the thermocouple type, polarity, extension wire and reference-junction treatment to the readout.'],
           [['Pt100 or Pt1000 RTD', '/guides/pt100-wiring-diagram/'], 'Confirm the resistance curve, wire count and measurement setup. Include lead resistance and self-heating in the review where they affect the result.'],
         ],
-        links: [['For an infrared thermocouple, retain calibration-band, emissivity and working-distance conditions', '/temperature-sensors/infrared-thermocouples/#infrared-thermocouple-calibration-band-and-target'], ['Check a bath holder’s access passage and loaded immersion conditions', '/temperature-controls/calibration-baths/#calibration-bath-opening-and-holder-passage']],
+        links: [['For an infrared thermocouple, retain calibration-band, emissivity and working-distance conditions', '/temperature-sensors/infrared-thermocouples/#infrared-thermocouple-calibration-band-and-target'], ['Check a bath holder’s access passage and loaded immersion conditions', '/temperature-controls/calibration-baths/#calibration-bath-opening-and-holder-passage'], ['Check RTD excitation current and the units of the self-heating coefficient', '/temperature-sensors/rtd/#rtd-excitation-current-and-self-heating-units']],
       }],
       ['Example calibration record at three temperatures', 'Use the measured reference temperature to calculate the deviation. For example, a device reading of 50.15 °C and a reference reading of 49.98 °C give a deviation of +0.17 °C.', {
         anchor: 'calibration-record-example',
@@ -11598,6 +11613,7 @@ export const guides = [
           [['Fixed flange', thermo + 'flanged/#flanged-thermocouple-drawing'], 'The installed mating flange face sets the reference for measuring to the tip.', 'Match the flange standard or drawing, facing, bolt pattern and seal. Verify nozzle depth and clearance to remove the probe.'],
         ],
         links: [
+          ['Compare a threaded probe working range with its Type K tolerance interval', thermo + 'threaded-probes/#threaded-type-k-working-range-and-class-interval'],
           ['Check ceramic-probe support diameter and the required passage', thermo + 'high-temperature/ceramic-sheathed/#ceramic-thermocouple-support-and-passage'],
           ['Check bayonet adapter length, thread and source probe selection', accessories + 'bayonet-adapters/#bayonet-adapter-length-and-probe-lookup'],
         ],
@@ -12907,6 +12923,7 @@ export const guides = [
         ],
         tableNote: 'The examples illustrate different operating duties. Evaluate the loads that occur together and verify heater construction at the lowest liquid level or flow.',
         links: [
+          ['Compare rated immersion-heater power with the actual terminal-voltage input', immersion + '#immersion-heater-rated-voltage-and-delivered-power'],
           ['Identify a spa heater assembly by its original part and control platform', immersion + 'hot-tub/#spa-heater-part-and-control-platform'],
           ['Separate oil heater process ports, thermostat scale and cold-flow requirements', circulation + 'inline-oil/#inline-oil-heater-process-ports-and-control-range'],
           ['Check a circulation heater order number and temperature boundaries', circulation + '#circulation-heater-order-and-temperature-boundaries'],
