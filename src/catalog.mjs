@@ -7156,6 +7156,7 @@ export const products = [
         caption: 'Tempco lists two KMH1 configurations with a 17 in vertical length. The 1,000 W configuration has a 7 in hot zone and the 2,000 W configuration has a 12 in hot zone. At an illustrative liquid level 8 in above the tip, the shorter zone is covered by 1 in and the longer zone has 4 in exposed. Verify the manufacturer’s required cover and low-level shutoff setting before operation.',
       }, table: [
         ['Selection detail', 'What to provide'],
+        [['Review the guard, protector service fields and replacement scope', '#quartz-heater-guard-and-protector-service-fields'], 'Use the KMH source to distinguish guard options and solution-service categories from actual trip data and complete-assembly approval.'],
         [['Quartz compatibility', '/glossary/#quartz-immersion-heater'], 'List all bath constituents and concentrations, temperature conditions and cleaning chemicals. Identify exposure to fluorides or strong alkalis for a compatibility review.'],
         [['Tube support and protection', immersion + 'plating-tanks/'], 'Give the support location, vessel lining and clearance from racks, tools and other parts that could strike or load the quartz.'],
         [['Heated zone and liquid level', '/glossary/#minimum-submergence'], 'Mark the heated section, lowest permitted operating level and conditions around the terminal enclosure.'],
@@ -7166,6 +7167,10 @@ export const products = [
     ],
     use: 'Typical inquiries include compatible plating, surface-treatment and chemical process baths with space to support and protect the quartz tube.',
     questions: [
+      ["Can a quartz tube’s temperature capability alone qualify a heater for a 90°C bath?", "No. In the KMH source example, the guard and thermal-protection fields need separate review. An assumed 90°C bath is 194°F, above the source’s 180°F guard-option condition. Confirm the actual guard, bath chemistry, component limits, liquid cover and complete approved assembly."],
+      ["Does KMH code 1M mean the protector trips at 220°F?", "No. The catalog describes 1M as a thermal-fuse option for solutions from 180°F to 220°F. That is a solution-service category, not a stated trip setting. Obtain the actual protector model and operating data, and keep low-liquid protection and the installed sensing location separate."],
+      ["Is ordering a replacement quartz tube the same as ordering a complete heater?", "No. The cited KMH worksheet distinguishes C complete assembly, H less guard, E element only and J tube only. Identify the needed supply scope and match the component drawing, interfaces, guard, terminals and protections to the actual assembly."],
+
       ['What information is needed to check quartz against my bath?', 'Provide the full composition and concentrations, normal and peak operating temperatures, replenishment additives and cleaning agents. Include any changes in chemistry or temperature through the cycle.'],
       ['Where should a quartz immersion tube be supported?', 'Use the mounting positions and clearances specified for the assembly. Show the tank, moving fixtures and support locations so tube loading and impact exposure can be reviewed.'],
       ['Can two quartz immersion heaters of the same length require different liquid levels?', 'Yes. The lower heated section can differ in length. Compare the upper edge of that section with the lowest working liquid level on the installed drawing and allow the required clearance to the liquid surface.'],
@@ -7743,6 +7748,7 @@ export const products = [
       { table: [
         ['Fit check', 'What to provide'],
         [['Separate the adhesive, cement-on sensor and lead-wire temperature fields', '#self-adhesive-thermocouple-component-temperature-limits'], 'The SA1XL reference assigns different limits to different components and mounting conditions. Use the selected bonding arrangement and local temperature map.'],
+        [['Check the patch footprint separately from the cable-end strip length', '#adhesive-thermocouple-patch-footprint-and-lead-strip'], 'The SA1XL example separates 25.4 × 9.5 mm patch dimensions from its strip and bare-wire fields. Confirm the real sensing point and available contact surface.'],
         ['Surface and adhesive', 'Give the material, finish, curvature and expected exposure. Confirm allowable bond temperature and surface preparation for the selected adhesive.'],
         [['Mounting and thermal contact', thermo + 'surface-mount/'], 'Show the sensing point and pad envelope. For a location that needs mechanical retention, include available fasteners or clamp clearance.'],
         [['Lead and instrument', '/guides/thermocouple-wire-color-code/'], 'Give the lead length, insulation, polarity and connector. Mark where the cable will be restrained.'],
@@ -7751,6 +7757,10 @@ export const products = [
     ],
     use: 'Typical inquiries include temperature mapping on fixtures, housings and equipment surfaces compatible with the specified adhesive.',
     questions: [
+      ["Are the SA1XL patch length and strip length the same physical dimension?", "No. The source lists a 25.4 mm patch length and 9.5 mm patch width. Its separate cable-end specification gives a 25.4 mm strip length with 12.7 mm bare wire. Confirm the actual termination drawing rather than using cable-end dimensions to locate the sensing patch."],
+      ["Does a 25.4 by 9.5 mm patch envelope locate the thermocouple junction?", "No. Obtain the actual junction coordinates, sensing face, lead exit, adhesive arrangement and approved tolerances. The envelope helps check the available mounting face but does not define the measurement point or usable adhesive contact area."],
+      ["Does the SA1XL fast-response claim guarantee the same response on my equipment?", "No. The quoted sheet advertises below 0.15 seconds, but predicting the installed response requires defined thermal-step conditions, surface contact, bonding, lead support and a response criterion. Verify the intended installation with an appropriate test rather than transferring the catalog claim as a guarantee."],
+
       ["Does the SA1XL lead-wire rating qualify the whole adhesive patch to 482°C?", "No. The cited sheet lists the specified fiberglass lead wire at 482°C, while the self-adhesive backing is rated to 260°C. Keep each component rating with its local conditions and verify the selected complete assembly."],
       ["Can any cement automatically extend an adhesive thermocouple installation to 315°C?", "No. The cited SA1XL sensor field applies when used as a cement-on installation under the specified arrangement. Confirm the compatible cement, substrate preparation, local temperatures, thermal cycle, lead support and connector limits for the actual assembly."],
 
@@ -10207,6 +10217,7 @@ export const products = [
       { anchor: 'type-k-wire-grade-and-polarity', table: [
         ['Circuit detail', 'What to confirm'],
         [['Measuring junction', thermo + 'type-k/'], 'For wire used to form the junction, identify the Type K sensing grade, conductor size, required tolerance and local exposure.'],
+        [['Check KX conductor grade and local cable temperature', '#type-k-kx-grade-and-cable-temperature'], 'Retain the source cable-temperature range, tolerance class and separate insulation and instrument-connection checks.'],
         ['KX extension cable', 'State the approved grade, cable length and expected temperatures at the two transitions. Specify connector or terminal details and whether the cable remains flexible in service.'],
         [['US and IEC color codes', '/guides/thermocouple-wire-color-code/#thermocouple-wire-colors'], 'The usual Type K convention is yellow positive and red negative in the US, and green positive and white negative under IEC. Verify the applicable cable standard and terminal marks.'],
         [['Shielding near power wiring', accessories + 'extension-wire/shielded/'], 'Show the cable route relative to heater circuits or motor drives and the specified shield and drain connection on the panel drawing.'],
@@ -10214,6 +10225,10 @@ export const products = [
     ],
     use: 'Typical inquiries include wiring oven and tooling probes, extending heater test channels and replacing cables between industrial connection heads and control panels.',
     questions: [
+      ["Does the Type K probe’s hot-end rating also apply to KX extension cable?", "No. The cited IEC-labeled KX source row gives a conductor cable-temperature range of −25°C to +200°C. The selected insulation can restrict the usable range further. Check the actual cable route, transitions, connectors and required grade separately from the probe’s hot-end exposure."],
+      ["Can green and white Type K conductors identify KX Class 1 rather than Class 2?", "No. Those colors identify the IEC polarity convention, not the tolerance class. The cited summary lists Class 1 ±1.5°C and Class 2 ±2.5°C for KX; obtain the actual grade certificate, required standard edition and applicable test conditions."],
+      ["Is a KX cable tolerance the complete temperature-measurement accuracy?", "No. It is one contribution to the chain. Review the sensing element, cable and transitions, instrument input and cold-junction compensation under their applicable conditions. Do not treat the cable’s tolerance field as a complete installed-system accuracy statement."],
+
       ['When should I specify KX extension wire?', 'Specify KX for a compatible Type K extension circuit where the equipment calls for that grade. Check both transition temperatures and the temperature limit of the selected insulation.'],
       ['Can I identify Type K polarity by the outer jacket?', 'Read the cable identification and verify conductor colors and terminal marks against the documented wiring standard. The outer jacket can vary with the construction and standard.'],
     ],
@@ -11621,6 +11636,7 @@ export const guides = [
           ['Bearing metal thermocouples for monitored bearing pockets', thermo + 'bearing-metal/'],
           ['Retractable melt bolt thermocouples for an adjustable sensing point', thermo + 'melt-bolt/retractable/'],
           ['Separate self-adhesive sensor bonding and lead-wire temperature limits', thermo + 'surface-mount/self-adhesive/#self-adhesive-thermocouple-component-temperature-limits'],
+          ['Check an adhesive thermocouple patch footprint separately from cable-end dimensions', thermo + 'surface-mount/self-adhesive/#adhesive-thermocouple-patch-footprint-and-lead-strip'],
           ['Pipe clamp thermocouples for wall temperature', thermo + 'surface-mount/pipe-clamp/'],
           ['Tube skin thermocouples with contact shoes', thermo + 'surface-mount/tube-skin/'],
           ['Protected thermocouples for molten metal baths', thermo + 'high-temperature/molten-metal/'],
@@ -12628,7 +12644,8 @@ export const guides = [
         links: [['Count vacuum-feedthrough thermocouple pairs separately from power contacts', accessories + 'vacuum-feedthroughs/#thermocouple-feedthrough-pairs-and-power-contacts']],
       }],
       ['Extension wire and compensating cable', 'Extension-grade cable uses conductors of the same nominal composition as the corresponding thermocouple pair. Compensating cable uses different alloys chosen to reproduce the needed thermoelectric behavior over a specified temperature interval. Select an approved cable designation for the thermocouple and verify the range for the junctions and the insulation.', {
-        links: [['Check a millivolt reading using the actual copper-transition temperature', accessories + 'extension-wire/#extension-wire-copper-transition-reference']],
+        links: [['Check a millivolt reading using the actual copper-transition temperature', accessories + 'extension-wire/#extension-wire-copper-transition-reference'],
+          ['Separate KX conductor range, tolerance grade and insulation limits', accessories + 'extension-wire/type-k/#type-k-kx-grade-and-cable-temperature']],
       }],
       ['Thermocouple Wire Insulation Types', 'Check the temperature and exposure along the cable route as well as the thermocouple type. Verify the insulation rating for both the individual conductors and the outer jacket on the specified cable.', {
         anchor: 'thermocouple-wire-insulation-types',
@@ -12932,6 +12949,7 @@ export const guides = [
       ], { anchor: 'immersion-heater-submergence',
         links: [
           ['Keep plating-heater protector service fields separate from trip and liquid-level data', immersion + 'plating-tanks/#plating-heater-protector-service-limit-and-liquid-level'],
+          ['Review quartz-heater guard options and protection service fields', immersion + 'quartz/#quartz-heater-guard-and-protector-service-fields'],
           ['Check the largest passing part through a flanged heater nozzle', '/heating-elements/immersion-heaters/flanged/#flanged-heater-reduced-nozzle-clearance'],
           ['Check immersion-thermostat contact ratings at the actual supply voltage', immersion + 'with-thermostat/#immersion-thermostat-contact-rating-and-load'],
           ['Compare screw plug immersed length and material by service', '/heating-elements/immersion-heaters/screw-plug/#tempco-screw-plug-immersed-length-by-medium'],

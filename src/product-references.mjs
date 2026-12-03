@@ -4714,7 +4714,102 @@ const flangedHeaterNetworkResistanceReference = [
     ],
   },
 ];
+const typeKKxGradeReference = [
+  'Type K Wire and KX Cable: Check Grade, Conductor Temperature and Insulation Separately',
+  [
+    'Table 3.4 in the ',
+    ['TC extension and compensating cable guide', 'https://www.tc-inc.com/thermocouple-and-rtd-guide/thermocouple-cable-colour-codes-and-tolerances.html'],
+    ' labels its IEC columns IEC 60584-3:2007. Its KX row gives a conductor cable-temperature range of −25°C to +200°C, with Class 1 ±1.5°C and Class 2 ±2.5°C. The manufacturer explicitly notes that the range refers to the conductors and that insulation can restrict the usable range further. Keep these extension-cable fields separate from the measuring junction’s exposure and from the rating of the selected jacket.',
+  ],
+  {
+    anchor: 'type-k-kx-grade-and-cable-temperature',
+    drawing: {
+      src: '/assets/heatthermo-type-k-kx-grade-and-cable-temperature.webp', width: 2304, height: 1776,
+      alt: 'Type K and KX cable selection reference showing the TC guide IEC-labeled KX conductor range of minus 25 to plus 200 C, Class 1 and Class 2 cable tolerances, and separate checks for sensing grade, insulation and instrument transitions',
+      caption: 'The manufacturer’s IEC-labeled KX summary lists −25°C to +200°C for the conductors, Class 1 ±1.5°C and Class 2 ±2.5°C. The selected insulation can impose a narrower usable range. The sensing junction, extension run and instrument connection each require their own local-temperature and specification review; a hot-tip rating does not qualify the extension run.',
+    },
+    table: [
+      ['KX source field', 'Published IEC-column value', 'Ordering or installation check'],
+      ['Conductor cable-temperature range', '−25°C to +200°C', 'Verify actual cable temperatures and the selected insulation limit'],
+      ['Class 1 cable tolerance', '±1.5°C in the source summary', 'Confirm the required standard edition, grade certificate and applicable test conditions'],
+      ['Class 2 cable tolerance', '±2.5°C in the source summary', 'Do not identify the tolerance class from conductor colors alone'],
+      ['Complete measurement accuracy', 'Not specified by these cable fields', 'Include sensor, transitions, instrument input and cold-junction compensation separately'],
+    ],
+    tableNote: 'This is an attributed manufacturer summary, not a reproduction of the full standard or a certificate for a HeatThermo cable. Confirm the standard edition required by the equipment, the ordered K or KX grade, conductor construction, tolerance documentation, insulation and connector limits. Use sensing-grade wire where a measuring junction requires it; do not transfer that junction’s temperature rating to a KX extension run. IEC Type K green-positive and white-negative identification does not distinguish Class 1 from Class 2. The source also compares historical ANSI columns; those values are not substituted into this IEC example. Cable tolerance is only one contribution to the measurement chain and must not be presented as the complete installed system accuracy.',
+    links: [
+      ['Verify the wiring convention and pair polarity', '/guides/thermocouple-wire-color-code/#thermocouple-wire-colors'],
+      ['Retain the millivolt check with a known reference connection temperature', '#wire-millivolt-check'],
+      ['Review insulation choices separately', '/guides/thermocouple-wire-color-code/#thermocouple-wire-insulation-types'],
+    ],
+  },
+];
+
+const adhesivePatchFootprintReference = [
+  'Adhesive Thermocouple Fit: Separate the Patch Footprint From Cable-End Dimensions',
+  [
+    'The specifications on page A-27 of the ',
+    ['Omega SA1XL datasheet', 'https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/SA1XL.pdf'],
+    ' list patch length 25.4 mm and patch width 9.5 mm. A separate cable-end field gives strip length 25.4 mm with 12.7 mm bare wire. The repeated 25.4 mm number describes two different features. Use the patch envelope to review the available mounting face and the termination drawing to review cable preparation.',
+  ],
+  {
+    anchor: 'adhesive-thermocouple-patch-footprint-and-lead-strip',
+    drawing: {
+      src: '/assets/heatthermo-adhesive-thermocouple-patch-footprint-and-lead-strip.webp', width: 2304, height: 1776,
+      alt: 'SA1XL adhesive thermocouple dimension reference showing a 25.4 by 9.5 mm patch bounding rectangle and separate 25.4 mm strip-length and 12.7 mm bare-wire fields, without assigning an undocumented sensing-junction or lead-exit position',
+      caption: 'The dimensioned rectangle represents only the published 25.4 × 9.5 mm patch envelope. It does not locate the junction, define the adhesive contact area, or reproduce a complete assembly drawing. The separate strip-length field is 25.4 mm, with 12.7 mm bare wire. The published 9.5 mm metric width is retained rather than assigning extra precision from its rounded inch equivalent.',
+    },
+    table: [
+      ['SA1XL source dimension', 'Published field', 'What it describes'],
+      ['Patch length', '25.4 mm (1.0 in)', 'Length of the patch envelope'],
+      ['Patch width', '9.5 mm (0.375 in)', 'Width of the patch envelope; use the selected drawing for fit tolerances'],
+      ['Strip length', '25.4 mm (1.0 in)', 'Separate cable-end preparation field'],
+      ['Bare wire', '12.7 mm (0.5 in)', 'Exposed-wire field within the specified termination arrangement'],
+      ['Actual sensing point and installed response', 'Not established by these dimensions', 'Obtain junction coordinates and a test defined for the intended surface installation'],
+    ],
+    tableNote: 'Provide the usable mounting area, surface material, curvature, finish, preparation and local thermal cycle. Obtain the approved patch outline and tolerances, actual junction location, sensing face, lead exit and adhesive arrangement before locating the measurement point. A cable-end strip length is not a junction coordinate or a patch thickness. Support the leads so cable movement does not peel the patch from the surface. The datasheet advertises response below 0.15 seconds, but the quoted pages do not establish the step conditions, contact arrangement or response-fraction criterion needed to predict a customer installation. Verify response with a defined test rather than treating the catalog claim as an installed guarantee. The previously listed adhesive, cement-on sensor and lead-wire temperature limits remain separate checks.',
+    links: [
+      ['Keep the adhesive, cement-on and lead-wire temperature limits separate', '#self-adhesive-thermocouple-component-temperature-limits'],
+      ['Check surface contact and replacement access', '/thermocouples/surface-mount/#surface-contact-and-service'],
+      ['Match the mounting to the real sensing point', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'],
+    ],
+  },
+];
+
+const quartzGuardProtectionReference = [
+  'Quartz Heater Replacement: Check the Guard and Thermal-Protection Service Fields',
+  [
+    'Page 11-103, Rev 2 (8-18), of the ',
+    ['Tempco KMH quartz-heater catalog', 'https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/Quartz1_3ElmntStrghtCatalogPages.pdf'],
+    ' specifies standard polypropylene guards and states that PTFE guards are available for chromic acid and temperatures above 180°F (82°C). It separately lists thermal-protector options by solution-service temperature. These fields explain why the quartz tube alone is insufficient to select a heater for a hot process bath. Confirm current component options and the complete assembly for the exact chemistry and cycle.',
+  ],
+  {
+    anchor: 'quartz-heater-guard-and-protector-service-fields',
+    drawing: {
+      src: '/assets/heatthermo-quartz-heater-guard-and-protector-service-fields.webp', width: 2304, height: 1776,
+      alt: 'Quartz immersion heater reference separating the KMH standard polypropylene guard, PTFE guard option above the stated 180 F condition, and 1L or 1M solution-service fields, with an independent 90 C equals 194 F example that is not a protector trip setting',
+      caption: 'The KMH source lists polypropylene as the standard guard and PTFE as available for chromic acid and above 180°F (82°C). Its thermal-fuse entries are 1L for solutions up to 180°F and 1M for solutions from 180°F to 220°F. Independently converting an assumed 90°C bath gives 194°F, within that stated 1M service band. This comparison does not establish an actual trip temperature, minimum liquid level or approval for the bath.',
+    },
+    table: [
+      ['KMH source field', 'Published description', 'Replacement check'],
+      ['Standard guard', 'Polypropylene', 'Identify the actual material and complete bath exposure'],
+      ['Available guard option', 'PTFE for chromic acid and temperatures above 180°F (82°C)', 'Confirm current guard selection, chemistry, temperature and assembly fit'],
+      ['Thermal-fuse code 1L', 'Solutions up to 180°F', 'Solution-service field; obtain the actual protector data separately'],
+      ['Thermal-fuse code 1M', 'Solutions from 180°F to 220°F', 'Solution-service field; not a stated trip setpoint'],
+      ['Independent 90°C bath example', '90 × 9 / 5 + 32 = 194°F', 'Review both guard and protection; the conversion alone does not select an approved heater'],
+      ['Source supply-scope codes', 'C: complete assembly; H: less guard; E: element only; J: tube only', 'Specify whether the replacement is the complete assembly or an individually matched component'],
+    ],
+    tableNote: 'The same source excludes use in hydrofluoric acid or alkaline solutions. Do not treat a PTFE guard option as universal chemical compatibility or a temperature approval for the quartz heater. Provide the full bath composition, concentrations, replenishment and cleaning chemicals, normal and peak temperature, liquid levels, circulation and tank layout. The 1L and 1M entries identify thermal-fuse solution-service categories; the source separately lists 2L and 2M bi-metal switch options. Confirm the actual protector model, operating characteristics, reset or replacement behavior, location and control interface rather than inferring them from the service band. Minimum cover over the hot zone and low-level protection require their own installation review. A replacement element or quartz tube is not automatically a replacement for the guard, terminal assembly or protective controls.',
+    links: [
+      ['Retain the hot-zone and minimum-liquid-level comparison', '#tempco-kmh1-hot-zone-reference'],
+      ['Review immersion-heater surface loading and submergence', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
+      ['Specify the complete bath and tank arrangement', '/heating-elements/immersion-heaters/plating-tanks/'],
+    ],
+  },
+];
 const referenceEntries = [
+  ['type-k-thermocouple-wire', typeKKxGradeReference],
+  ['self-adhesive-thermocouples', adhesivePatchFootprintReference],
+  ['quartz-immersion-heaters', quartzGuardProtectionReference],
   ['screw-plug-immersion', screwPlugNpsmSealReference],
   ['oil-immersion-heaters', oilVolumeMassDensityReference],
   ['flanged-immersion', flangedHeaterNetworkResistanceReference],
