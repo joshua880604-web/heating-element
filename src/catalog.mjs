@@ -2978,6 +2978,7 @@ export const products = [
     ],
     use: 'Typical inquiries include test fixtures, transient measurements and temperature mapping in a compatible medium.',
     questions: [
+      ["Can a slow logger verify a millisecond fine-wire thermocouple response?", "The acquisition system must resolve the specified response threshold and its timing uncertainty. Check per-channel conversion and scan timing with cold-junction compensation, active channels and filters configured for the test. Small wire diameter or high bit resolution does not establish that timing capability."],
       ['What is a fine-wire exposed junction thermocouple?', 'Two fine thermocouple conductors meet at an exposed measuring bead. The bead is directly exposed to the measurement environment, and its size and wire support are specified for the setup.'],
       ['What affects the response of a fine-wire thermocouple?', 'Wire diameter, bead size, local flow and how the lead wires conduct heat affect the reading and response time. Share the intended mounting, medium and temperature change used in the test.'],
       ['What details are needed if the junction touches a surface?', 'Provide the surface material, attachment method, location of the wire supports and electrical isolation requirements. Include the operating temperature and any motion at the contact point.'],
@@ -5941,6 +5942,7 @@ export const products = [
     related: ['duct-temperature-sensors', 'industrial-unit-heaters', 'industrial-convection-heaters', 'compressed-air-heaters', 'finned-tubular-heaters', 'tubular-heaters', 'open-coil-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
     questions: [
+      ["Does the heater line voltage also specify the fan or control-circuit voltage?", "Identify each circuit from the model-specific schematic. Element power, fan supply and any control or switching-device supply can be separate fields. Match the actual diagram and device labels rather than assigning the heater line voltage to every connection."],
       ['What is an electric duct heater used for?', 'An electric duct heater transfers heat from resistance elements to air moving through a duct. Specify the required outlet temperature, inlet conditions and normal and minimum airflow for the operating cycle. The mounting and controls depend on the duct and equipment design.'],
       ['What is required to size a duct heater for process air?', 'Provide the duct dimensions, minimum and maximum airflow, inlet and target outlet temperatures, supply and mounting. Include airflow proving and temperature-limit requirements for the system so the heater can be evaluated at reduced flow as well as normal operation.'],
       ['How should I report standard or actual airflow for a duct heater?', 'Label the flow as actual or standard and give the corresponding temperature and pressure. The actual density is used with actual volume flow to calculate mass flow, while standard volume flow uses its stated standard reference conditions.'],
@@ -10413,6 +10415,7 @@ export const products = [
     ],
     use: 'Typical inquiries include process air heaters, equipment drying modules and compact air passages that accept a flat finned element.',
     questions: [
+      ["Does a ceramic terminal insulator prove that the finned strip is internally ceramic-insulated?", "Confirm the actual internal construction from its section or material specification. The cited finned-strip catalog describes a resistance coil in a ceramic insulator, magnesium-oxide fill and a metal sheath. An external terminal insulator alone does not identify those internal parts."],
       ['What is the difference between a finned strip heater and a finned tubular heater?', 'A finned strip heater uses a flat channel and mounts through a strip-shaped envelope. A finned tubular heater has a round sheath. Compare the required mounting, fin space and airflow for the equipment.'],
       ['Do additional fins determine how much power the strip can carry?', 'Review fins together with the heated channel, minimum airflow, mounting and temperature limits. A crowded fin pack can increase pressure drop and reduce flow, depending on the system.'],
     ],
@@ -11067,6 +11070,7 @@ export const products = [
     ],
     use: 'Typical inquiries include heated duct sections for drying equipment, controlled ventilation and OEM process air with a defined fan operating range.',
     questions: [
+      ["Is a fan controller’s output percentage the same as the airflow through the heater?", "Use the actual fan curve, speed and installed system pressure, or a suitable flow measurement. A command percentage does not establish a matching percentage of airflow. Review the minimum delivered flow in each allowed heating mode and the required protective sequence."],
       ['How do I report the airflow needed for the fan?', 'Give the desired airflow at the estimated total static pressure in service. Include restrictions and the minimum flow required while heat is enabled.'],
       ['What should I include for a combined fan and heater quote?', 'Provide the duct drawings, flow and pressure data, required temperature rise and the components to include. Include the electrical supplies, fan control and required interlocks.'],
     ],
