@@ -2388,6 +2388,7 @@ export const products = [
     ],
     use: 'Typical inquiries include adjustable-depth probes in process equipment, heated fixtures and specified thermowell connections.',
     questions: [
+      ["Can a spring-loaded compression fitting automatically be used as a pressure seal?", "Check the selected construction. The cited WIKA TC40 spring-loaded metal-ferrule version is listed for use without pressure, with a 150 °C process-connection limit; its ferrule cannot slide along the sheath again after the initial lock. Spring pre-tension, re-adjustability and pressure suitability are separate requirements."],
       ['How do I choose a compression fitting for a thermocouple?', 'Use the actual probe sheath outside diameter and the mating port thread. Give the ferrule material requirement, the operating conditions and the intended insertion depth.'],
       ['Can I adjust the probe after tightening the fitting?', 'Check the ferrule design. A swaged metal ferrule can grip permanently at the installed position. State whether the probe must be repositioned so the fitting and assembly can be reviewed.'],
     ],
@@ -9847,6 +9848,7 @@ export const products = [
     ],
     use: 'Typical inquiries include separately ordered extension cable for instrumentation in machinery, heater controls and process skids.',
     questions: [
+      ["Will shielded cable of the same wire gauge fit the existing thermocouple cable gland?", "Check the complete jacket dimensions and gland range. Tempco’s cited 20-gauge solid KX PVC examples list 0.092 × 0.154 in for the unshielded cable and 0.169 in nominal round diameter with shield and drain. Conductor gauge alone does not establish entry fit, dimensional tolerance or sealing approval."],
       ['What should I send to quote shielded Type K thermocouple extension wire?', 'Give the cable designation, wire size, insulation and jacket, shield and drain requirements, length, temperature at each end and the terminal or connector drawing.'],
       ['How do I specify where the shield or drain wire connects?', 'Use the grounding and shield termination specified for the equipment. Include both ends of the cable and identify which contacts carry the thermocouple pair and which connection is for the screen.'],
     ],
@@ -10026,6 +10028,7 @@ export const products = [
     ],
     use: 'Typical inquiries include compatible chemical processing tanks, surface-treatment lines and industrial wash baths with specified materials and liquid levels.',
     questions: [
+      ["Does low watt density make a chemical immersion heater suitable for any bath?", "Provide the actual chemistry, concentration, operating and cleaning temperatures, viscosity, circulation and deposit history. The cited Process Technology 3HX example uses a 10 W/in² design but explicitly calls for lower densities for highly viscous solutions and technical acids. A watt-density value or PTFE sleeve alone does not approve the complete heater for another solution."],
       ['What process data is needed for a chemical immersion heater quote?', 'Provide the full bath and cleaning chemicals, concentration range and temperatures, tank lining and dimensions, minimum fill, circulation, control interfaces and required heat duty.'],
       ['How should I choose the sheath for a chemical tank?', 'Review material compatibility for the complete assembly, including the heater sheath or jacket, holder, fitting and seals exposed to the liquid. Use the actual concentration and temperature for both operation and cleaning.'],
     ],
@@ -10520,6 +10523,7 @@ export const products = [
     ],
     use: 'Typical inquiries include wiring from Type S probe heads on kilns and furnaces to a compatible temperature instrument or panel.',
     questions: [
+      ["Can glass-braid Type S compensating cable operate at its insulation temperature limit?", "Verify the compensating conductor interval separately. The cited Tempco TCW-123-104 construction lists 482 °C for glass-braid insulation, while the catalog’s SX compensating interval is 0–200 °C. The insulation figure does not qualify compensation at 482 °C or permit the cable to replace the Type S measuring junction."],
       ['Does Type S compensating wire use the same alloys as the measuring junction?', 'A compensating grade can use different alloys to match the Type S thermoelectric response over its specified interval. Request the sensing alloys separately for a measuring junction.'],
       ['Can the compensating cable run into the furnace hot zone?', 'Place the transition where the temperature is inside the approved interval of the cable grade and the limits of its insulation and termination. Provide the route and temperature profile for review.'],
     ],

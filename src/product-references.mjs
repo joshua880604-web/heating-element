@@ -5,6 +5,7 @@ import { protectionAndNobleWireEvidence } from './protection-and-noble-wire-evid
 import { airMeasurementEvidence } from './air-measurement-evidence.mjs';
 import { liquidDutyEvidence } from './liquid-duty-evidence.mjs';
 import { sensorFitEvidence } from './sensor-fit-evidence.mjs';
+import { cableAndMountEvidence } from './cable-and-mount-evidence.mjs';
 
 const nistReference = 'https://doi.org/10.6028/NIST.MONO.175';
 export const typeKReferenceChart = {
@@ -5260,7 +5261,7 @@ const referenceEntries = [
 ];
 
 export const productReferences = new Map();
-for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...sensorFitEvidence]) {
+for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...sensorFitEvidence, ...cableAndMountEvidence]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }
