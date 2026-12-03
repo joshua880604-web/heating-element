@@ -4623,7 +4623,101 @@ const threeWireRtdMismatchModelReference = [
     ],
   },
 ];
+const screwPlugNpsmSealReference = [
+  'Screw Plug Replacement: Read the Full NPSM Callout and Confirm the Selected Seal',
+  [
+    'The general-purpose hot-water family on page 11-19 of the ',
+    ['Tempco screw plug catalog', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
+    ' lists a 1–11½ NPSM brass plug with an O-ring gasket and explicitly identifies NPT as an option. Its TSP01286 row lists a brass foldback configuration at 240 V and 1.5 kW, with a catalog immersed length of 7⅜ in (187 mm). These third-party fields show why a replacement requires the complete connection callout and selected-option drawing, not just a nominal inch size.',
+  ],
+  {
+    anchor: 'screw-plug-npsm-callout-and-sealing-interface',
+    drawing: {
+      src: '/assets/heatthermo-screw-plug-npsm-callout-and-sealing-interface.webp', width: 2304, height: 1776,
+      alt: 'Screw plug heater interface reference keeping the Tempco 1 inch 11.5 TPI NPSM callout, O-ring gasket and optional NPT selection separate, with TSP01286 catalog fields and a requirement to confirm the actual mating seat and installed datum',
+      caption: 'The source family specifies 1–11½ NPSM with an O-ring gasket and lists NPT as an option. A calculated nominal pitch is 25.4 / 11.5 ≈ 2.209 mm. Pitch alone does not identify the complete thread or seal. TSP01286 is a source part example; confirm the ordered variant, mating seat and approved installed reference before using the catalog immersed-length field.',
+    },
+    table: [
+      ['Source field', 'Published value', 'Replacement check'],
+      ['General-purpose family connection', '1–11½ NPSM brass plug with O-ring gasket', 'Retain the full designation and confirm the mating seat and seal'],
+      ['Alternate connection', 'NPT optional', 'Request the exact selected-option drawing and order details'],
+      ['TSP01286 rating and construction', '240 V / 1.5 kW; brass plug; foldback element', 'Confirm the actual supplied configuration and electrical requirements'],
+      ['TSP01286 catalog immersed length', '7⅜ in (187 mm)', 'Source rounded field; not an independently established installed projection'],
+      ['Independent nominal pitch calculation', '25.4 / 11.5 ≈ 2.209 mm', 'A pitch-gauge result alone does not establish the thread standard or sealing method'],
+    ],
+    tableNote: 'A thread callout, nominal size and sealing arrangement are separate inputs to the replacement review. Do not assume that an optional NPT version is the same sealing interface as the listed NPSM-and-O-ring configuration. Obtain the actual ordered variant and mating-port drawing, including seal material, seat or groove dimensions, engagement and the installed reference face. Then verify wetted materials, liquid and pressure conditions, active-section position, minimum liquid level, wrench access and withdrawal clearance. The catalog’s epoxy-seal temperature field is not an O-ring rating or a complete-assembly fluid-temperature limit. No thread diameter, seal compression, tightening torque or permitted operating pressure is inferred from this example.',
+    links: [
+      ['Read the manufacturer’s screw plug construction options', 'https://www.tempco.com/Products/Electric-Heaters-and-Elements/Process-Heaters/Screw-Plug-Immersion-Heaters.htm'],
+      ['Retain the NPT and BSPP pitch-reference comparison', '#pipe-thread-pitch'],
+      ['Measure installed projection and the first heated point', '#screw-plug-heater-insertion'],
+      ['Match the heater to the actual tank opening', '/guides/immersion-heater-sizing/#match-the-heater-to-the-tank-opening'],
+    ],
+  },
+];
+
+const oilVolumeMassDensityReference = [
+  'Oil Heater Duty: Convert Working Volume to Mass at the Correct Temperature',
+  [
+    'The density table in the ',
+    ['ExxonMobil Mobiltherm 600 Series PDS, 10-2026', 'https://www.mobil.com/en-US/Industrial/pds/GL-XX-Mobiltherm-600-Series'],
+    ' lists 0.880 kg/L for Mobiltherm 610 and 0.906 kg/L for Mobiltherm 611 at 15°C, using ASTM D1298. Use the actual oil grade and density at the volume-measurement temperature when converting a tank load to mass. The examples below use an independently assumed 100 L working volume also measured at 15°C; they are not measurements of a customer tank.',
+  ],
+  {
+    anchor: 'oil-heater-volume-mass-and-density-reference',
+    drawing: {
+      src: '/assets/heatthermo-oil-heater-volume-mass-and-density-reference.webp', width: 2304, height: 1776,
+      alt: 'Oil immersion heater mass-input reference using Mobiltherm 610 and 611 densities of 0.880 and 0.906 kg per litre at 15 C, calculating 88 and 90.6 kg for separate assumed 100 litre loads measured at the same temperature',
+      caption: 'For the stated 15°C examples, mass = volume × density. A 100 L Mobiltherm 610 load gives 100 × 0.880 = 88 kg; a 100 L Mobiltherm 611 load gives 100 × 0.906 = 90.6 kg. The same-temperature condition matters. These typical-property calculations do not supply oil heat capacity, heater power or heat-up time.',
+    },
+    table: [
+      ['Source field or example input', 'Mobiltherm 610', 'Mobiltherm 611'],
+      ['Density at 15°C, ASTM D1298', '0.880 kg/L', '0.906 kg/L'],
+      ['Independent example working volume at 15°C', '100 L', '100 L'],
+      ['Calculated mass at the stated condition', '88 kg', '90.6 kg'],
+      ['Still needed for a warm-up calculation', 'Oil specific heat over the required temperature span', 'Oil specific heat over the required temperature span'],
+    ],
+    tableNote: 'Tank nominal capacity is not necessarily the working oil volume, and a volume measured hot should not simply be multiplied by a 15°C density. Obtain mass directly or use a density value for the same grade and measurement temperature. To estimate warm-up duty, also obtain oil specific heat over the starting-to-target temperature span, the allowed time, vessel and accessory heat capacity, and heat losses during warm-up. Do not substitute the water calculator’s density or specific-heat assumptions for the oil. Mass alone does not establish an installed heater rating. Review active sheath area, allowable film temperature, deposits, minimum oil level and circulation separately using the exact fluid and equipment requirements. The source typical properties do not establish HeatThermo power, warm-up performance or permitted surface loading.',
+    links: [
+      ['Keep oil viscosity and bulk/film temperature conditions in the review', '#oil-heater-grade-viscosity-and-film-limit'],
+      ['Check cold-start circulation and heated area', '#oil-heater-cold-start'],
+      ['Calculate heat-up duty using the correct liquid inputs', '/guides/immersion-heater-sizing/#calculate-heat-up-power-or-time'],
+    ],
+  },
+];
+
+const flangedHeaterNetworkResistanceReference = [
+  'Flanged Heater Resistance: Distinguish One Element, One Phase Bank and Two Line Terminals',
+  [
+    'The ',
+    ['anonymized electrical fields from the supplied 9 kW reference configuration', 'https://heatthermo.com/assets/heatthermo-9kw-heater-electrical-reference.pdf'],
+    ' describe nine nominal 1000 W, 220 V elements, with three in parallel per phase of a star connection. The assembly label is nominal 9 kW at 380 V three-phase. The calculation below consistently uses the individual element labels to illustrate different equivalent resistances. These are independent rated-operating-point calculations, not measured cold resistances or manufacturer acceptance limits.',
+  ],
+  {
+    anchor: 'flanged-heater-element-bank-and-line-resistance',
+    drawing: {
+      src: '/assets/heatthermo-flanged-heater-element-bank-and-line-resistance.webp', width: 2304, height: 1776,
+      alt: 'Flanged heater nominal resistance reference separating a 48.4 ohm element, a 16.13 ohm three-element parallel phase bank and a 32.27 ohm two-line-terminal equivalent under an isolated floating-star model, with cold acceptance treated separately',
+      caption: 'Using one 220 V / 1000 W label, R_nom = 220² / 1000 = 48.4 Ω. Three identical elements in parallel give 48.4 / 3 ≈ 16.13 Ω per phase bank. In the stated intact, isolated floating-star model with the third line terminal open and no external paths, two line terminals include two such banks: 2 × 48.4 / 3 ≈ 32.27 Ω. Round after the complete calculation. These values are not a cold-resistance test range.',
+    },
+    table: [
+      ['Circuit level in the independent model', 'Calculation from the individual element label', 'Nominal equivalent'],
+      ['One element', '220² / 1000', '48.4 Ω'],
+      ['One phase bank, three equal elements in parallel', '48.4 / 3', 'Approximately 16.13 Ω'],
+      ['Two line terminals, stated floating-star conditions', '2 × 48.4 / 3', 'Approximately 32.27 Ω'],
+      ['Actual cold acceptance', 'Obtain the selected manufacturer’s test temperature, circuit condition and allowed range', 'Not specified by the source labels'],
+    ],
+    tableNote: 'The line-terminal model assumes the star links remain intact, the star point floats, the third line terminal is open, and no external wiring or auxiliary path changes the network. Actual connections, separately switched stages, neutral or grounding arrangements and additional paths can change an observed equivalent. Do not infer the actual terminal pinout from this figure or modify the heater connections on that basis. Use the approved circuit and service procedure to identify the network being checked. Resistance inferred from rated voltage and power represents the chosen nominal operating-point basis; cold resistance depends on the element material, temperature and manufacturer tolerances. Assembly and component labels can also use rounded nominal values. Do not combine their different levels to invent an exact test limit. A network value alone does not establish that each element is within its individual specification.',
+    links: [
+      ['Retain the supplied configuration’s installation and bundle checks', '#flanged-heater-9kw-example'],
+      ['Identify the rated circuit across the actual terminals', '/guides/heating-element-resistance/#calculate-resistance-for-the-circuit-across-the-terminals'],
+      ['Keep cold resistance and insulation tests separate', '/guides/heating-element-resistance/#cold-and-insulation-resistance'],
+    ],
+  },
+];
 const referenceEntries = [
+  ['screw-plug-immersion', screwPlugNpsmSealReference],
+  ['oil-immersion-heaters', oilVolumeMassDensityReference],
+  ['flanged-immersion', flangedHeaterNetworkResistanceReference],
   ['cartridge-heaters-with-controllers', cartridgeControllerOffIsolationReference],
   ['multipoint-thermocouples', multipointLoggerInputsTimingReference],
   ['rtd', threeWireRtdMismatchModelReference],

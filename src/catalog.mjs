@@ -635,6 +635,7 @@ export const products = [
       'Send the oil datasheet and the tank drawing together. Include the cold-start conditions, the warm-up target and the lowest oil level while the heater is energized.',
       { table: [
         ['Design input', 'What to provide'],
+        [['Convert actual oil working volume to mass at the stated temperature', '#oil-heater-volume-mass-and-density-reference'], 'The Mobiltherm example distinguishes 100 L at 15°C from 100 kg. Oil specific heat and the rest of the heat-duty inputs are still required.'],
         ['Oil grade and viscosity', 'Identify the lubricant, hydraulic oil or heat-transfer fluid. Include the cold-start temperature and available viscosity and film-temperature data.'],
         [['Heat-up and surface loading', '/guides/heating-element-watt-density/'], 'Give oil mass or volume, required heat-up time, temperature rise and heat loss if known. Describe agitation, sludge or existing deposits.'],
         ['Tank fit and oil level', 'Show the process connection, active length, insertion depth and removal clearance. Mark the minimum oil level relative to the heated section.'],
@@ -655,6 +656,10 @@ export const products = [
       ],
     },
     questions: [
+      ["Can I treat 100 litres of heat-transfer oil as 100 kilograms for heater sizing?", "Use the exact grade and density at the volume-measurement temperature. In the stated examples, 100 L at 15°C gives 88 kg for Mobiltherm 610 and 90.6 kg for Mobiltherm 611. These are typical-property calculations, not measured loads in a customer tank."],
+      ["Can I use the published 15°C oil density with a volume measured at a higher temperature?", "Do not assume that density applies at the other temperature. Obtain mass directly or use the supplier’s density for the same grade and volume-measurement condition. Distinguish actual working volume from the tank’s nominal capacity."],
+      ["Is oil mass enough to calculate immersion-heater kilowatts or warm-up time?", "No. Also obtain oil specific heat over the temperature span, starting and target temperatures, allowed time, vessel and accessory heat capacity, and heat losses. Review liquid level, circulation, film temperature and active sheath loading separately before selecting the installed heater."],
+
       ['What determines the watt density for an oil immersion heater?', 'Review the oil supplier’s temperature limits together with viscosity, motion around the element, deposits and active sheath area. A cold or stagnant oil can remove heat more slowly, so include the lowest starting temperature and minimum agitation.'],
       ['How does film temperature affect an oil heater design?', 'Film temperature describes the temperature of the oil close to the heater surface. It depends on heat transfer from the sheath into the oil. Give the oil supplier’s limits for both the bulk liquid and the film so the allowable surface loading can be reviewed.'],
       ['What should the tank drawing show?', 'Identify the mounting reference face, available insertion length, the normal and minimum oil levels, and clearance for removal. Include any specified temperature-sensing, low-level or over-temperature protection interfaces.'],
@@ -4141,6 +4146,7 @@ export const products = [
           ['Round bolt pattern', 'In a four-hole example with equal 90° spacing, 100 mm between adjacent hole centers gives a bolt circle diameter of about 141.4 mm. Measure between opposite hole centers when possible, then record hole diameter and clocking.'],
           ['Square mounting plate', 'Record the center spacing in both directions, hole diameter and plate orientation. Mark the position of the terminal enclosure relative to the vessel so the bolt pattern and bundle orientation can be checked together.'],
           ['Sealing face and service conditions', 'Match the facing and gasket seat on the mating drawing. Confirm flange, gasket and complete assembly suitability at the specified pressure and temperature.'],
+          [['Distinguish element, phase-bank and line-terminal resistance', '#flanged-heater-element-bank-and-line-resistance'], 'The supplied 9 kW reference gives different nominal equivalents at different circuit levels. These calculations do not establish cold-resistance acceptance values.'],
           ['Nameplate and wiring drawing', 'Record rated voltage, supply phase, total wattage and power per circuit. Include the terminal identification and wiring drawing for each circuit or heating stage. Mark any unreadable nameplate data for review.'],
           ['Bundle and terminal enclosure', 'Check the projection from the mating face, maximum bundle envelope, clearance to withdraw the assembly and orientation of the cable entry.'],
           ['Rated power acceptance', 'Define the allowable power deviation at the assembly’s rated voltage and the circuits energized during the check. Record total power and power per circuit on the same wiring revision.'],
@@ -4194,6 +4200,10 @@ export const products = [
     related: ['immersion-heaters', 'screw-plug-immersion', 'over-the-side-immersion', 'circulation-heaters'],
     guides: [['immersion-heater-sizing', 'immersion-heater-submergence', 'Check the active span against the lowest liquid level'], 'heating-element-watt-density'],
     questions: [
+      ["Why do the example’s element, phase bank and line terminals have different nominal resistances?", "They describe different parts of the network. The individual 220 V, 1000 W label gives 48.4 Ω. Three equal elements in parallel give about 16.13 Ω per phase bank. Under the stated isolated floating-star model, two line terminals include two such banks and give about 32.27 Ω."],
+      ["Should a cold ohmmeter reading necessarily equal the example’s 32.27 ohms?", "No. That is a rated-operating-point network calculation, not a cold acceptance value. Confirm the actual circuit, temperature, element material, meter and lead effects, and the selected manufacturer’s allowed cold-resistance range."],
+      ["Can I apply the two-line-terminal resistance formula to any star-connected flanged heater?", "No. The example assumes intact star links, a floating star point, an open third line terminal and no external paths. Actual wiring, neutral or grounding arrangements, stages and auxiliary circuits can change the network. Use the approved circuit and service procedure for the selected assembly."],
+
       ['Why can a flange heater bundle fit the nozzle while its support plate gets stuck?', 'Check the largest feature that passes through the nozzle, including plates, spacers and any projecting fasteners. In the 9 kW configuration example, the tube bundle encloses about Ø80 mm and the support plate is Ø84 mm. The plate therefore sets the clearance. Compare its maximum size with the smallest opening along the full insertion and withdrawal path.'],
       ['What flange details are needed for a replacement immersion heater?', 'Provide the flange standard or drawing, nominal size, pressure class, facing and bolt pattern. Show the insertion length from the mounting face and the internal vessel clearance. Include the fluid, operating pressure and power requirements.'],
       ['What electrical details are needed for a flanged heater with multiple circuits?', 'Send the nameplate and wiring diagram with the supply voltage, phase and power per circuit. Identify separately switched stages, terminal designations and any temperature or level protection interfaces so the replacement can be checked against the vessel controls.'],
@@ -4416,6 +4426,7 @@ export const products = [
       'Use the port drawing to identify the thread and sealing interface before measuring the heater envelope. Include both the vessel-side clearance and the space for wiring outside the tank.',
       { anchor: 'screw-plug-water-and-oil-selection', table: [
         ['Fit check', 'What to confirm'],
+        [['Read the complete NPSM callout and selected sealing interface', '#screw-plug-npsm-callout-and-sealing-interface'], 'The Tempco source lists an O-ring family and optional NPT connection. Confirm the exact variant and mating seat rather than using nominal size or pitch alone.'],
         ['Thread and seal', 'Confirm the exact standard, such as NPT, BSPT or BSPP, where applicable. Mark the sealing method and installed reference face on the mating-port drawing.'],
         ['Inside clearance', 'Show the length to the nearest wall or internal obstruction, the bundle diameter and orientation, and the minimum operating liquid level.'],
         ['Terminal enclosure', 'Give the available envelope, cable-entry direction, ambient temperature and exposure to water, dust or cleaning. State the required enclosure rating if specified by the equipment design.'],
@@ -4435,6 +4446,10 @@ export const products = [
     related: ['immersion-heaters', 'thermostatic-immersion-heaters', 'flanged-immersion', 'over-the-side-immersion', 'circulation-heaters'],
     guides: [['immersion-heater-sizing', 'immersion-heater-submergence', 'Check the installed active span and liquid cover'], 'heating-element-watt-density'],
     questions: [
+      ["Does a 1 inch size or an 11.5 TPI check identify the complete screw plug sealing interface?", "No. The cited Tempco family lists 1–11½ NPSM with an O-ring gasket and NPT as an option. Retain the complete callout and confirm the ordered variant, mating seat and seal on the selected drawing. A pitch measurement alone does not establish the standard or sealing method."],
+      ["Does NPT optional mean I can replace the listed NPSM O-ring version without checking the port?", "No. Obtain the actual selected-option drawing and order details, then verify the mating thread and sealing arrangement. Also check engagement, installed position, wetted materials, liquid conditions and service access."],
+      ["Does the TSP01286 catalog length establish the installed heater projection into my tank?", "No. The source lists a 7⅜ in (187 mm) immersed-length field for the 240 V, 1.5 kW brass foldback example. Determine the actual installed reference and engagement from the chosen thread option and mating-port drawing, then check the active section and clearances."],
+
       ['Can I choose a replacement screw plug heater from its thread size and kilowatts?', 'Also match the liquid, wetted materials, immersed length, heated start and electrical configuration. Tempco lists TSP01881, TSP01787 and TSP01620 at 2 in NPT, 240 V three-phase and 3 kW, with catalog immersed lengths of 206, 248 and 635 mm for different services. Use the installed port reference to check clearance and minimum liquid cover for the selected assembly.'],
       ['Can threaded immersion heaters with similar-looking plugs be interchanged?', 'Confirm thread form, pitch, size and sealing method before choosing the plug. A tapered and a parallel thread can look similar while requiring different fittings. Also verify the immersion length and clearance from the threaded port to the vessel wall.'],
       ['Where do I measure screw plug heater insertion length?', 'Use the installed mounting or sealing reference defined on the vessel drawing and measure along the insertion axis to the farthest point of the sheath. Record the first heated point and inner wall position from the same reference.'],
@@ -12258,6 +12273,7 @@ export const guides = [
           ['240 V', '1,000 W', '57.6 Ω'],
         ],
         links: [
+          ['Distinguish a flanged heater element, parallel phase bank and line-terminal equivalent', immersion + 'flanged/#flanged-heater-element-bank-and-line-resistance'],
           ['Review an infrared element’s rated voltage, nominal resistance and lower-voltage input example', '/heating-elements/infrared-heaters/#infrared-heater-rated-voltage-and-input-power'], ['Calculate line current for a single-phase or three-phase heater', heaterAmpsCalculatorPath]],
       }],
       ['Example resistance for a parallel heater bank', 'Each of three identical 240 V, 1,200 W elements has a calculated resistance of 48 Ω at rated conditions. If all three elements are wired in parallel across the same two terminals, the nominal bank resistance is 16 Ω. If one branch is open, the two remaining 48 Ω branches give a nominal equivalent of 24 Ω.', {
@@ -12861,6 +12877,7 @@ export const guides = [
         ],
         links: [
           ['Calculate water heat-up power or time', '#water-heating-calculator'],
+          ['Convert oil volume to mass with the correct density temperature', immersion + 'oil/#oil-heater-volume-mass-and-density-reference'],
           ['Choose an industrial immersion heater by liquid and duty', immersion + '#industrial-immersion-heater-liquid-and-duty'],
         ],
       }],
@@ -12882,7 +12899,7 @@ export const guides = [
       ['Match the heater to the tank opening', 'Check the available opening, insertion clearance and how the heater can be removed for service.', {
         table: [
           ['Mount', 'What to supply'],
-          ['Screw plug', 'Thread standard and size, port clearance and seating or sealing details'],
+          [['Check the screw plug callout and sealing interface', immersion + 'screw-plug/#screw-plug-npsm-callout-and-sealing-interface'], 'Thread standard and size, port clearance and seating or sealing details'],
           ['Flanged', 'Flange drawing, pressure class, facing and bolt pattern'],
           [['Clamp-mounted', immersion + 'tri-clamp/'], 'Mating ferrule standard and size, seal and clamp details, operating temperature and pressure'],
           [['Over-the-side', immersion + 'over-the-side/#over-the-side-heater-tank-layout'], 'Rim geometry, tank depth, minimum liquid level and removal access'],
