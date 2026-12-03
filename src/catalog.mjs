@@ -9314,6 +9314,7 @@ export const products = [
     ],
     use: 'Applications include OEM laboratory and process water baths with a removable tubular immersion heater and a defined operating level.',
     questions: [
+      ["Is temperature stability the same as uniformity across a loaded water bath?", "Stability describes change with time under defined conditions; uniformity describes differences between positions. Define the loaded working zone, fluid, stirring, fill and reference locations, then verify each required metric for the complete bath after replacement."],
       ['Does heater wattage determine water bath uniformity?', 'Wattage is one input. Circulation, sensor placement, vessel insulation and load affect uniformity. Give the specified test conditions and bath layout.'],
       ['Where should the active tube sit in a shallow bath?', 'Show the active tube below the minimum specified operating level and give clearances to walls, trays and other components. The installed drawing defines the safe operating envelope.'],
       ['Can I dimension a replacement from the flange alone?', 'Provide the tube envelope, active span, terminal projection and rating as well as the flange and seal. Check fit against the installed tank and rack arrangement.'],
@@ -9530,6 +9531,7 @@ export const products = [
     ],
     use: 'Applications include documented OEM electric steam generator chambers with a replaceable tubular immersion bundle.',
     questions: [
+      ["Does heater kW alone establish the steam output in kg per hour?", "Steam output depends on feedwater and steam conditions, heat delivered, losses and operating duty. A complete boiler’s evaporation figure stated from and at 100 °C is a reference basis, not guaranteed production from cold feedwater or a rating of a standalone replacement element."],
       ['Can I specify the replacement from flange size and total watts?', 'Supply the flange facing, gasket, bundle geometry, active span, circuit connections and original ratings. Confirm them against the approved chamber drawing.'],
       ['Why show the lowest operating water level?', 'It defines where the active tube must remain immersed in the installed orientation. Include the equipment’s specified level and temperature protection requirements.'],
       ['How does feedwater affect the heater?', 'Water treatment, chemistry and deposits influence sheath compatibility and heat transfer. Give the design water conditions and approved cleaning procedure during selection.'],
@@ -10195,6 +10197,7 @@ export const products = [
     ],
     use: 'Typical inquiries include circulating water loops, process water preheating and OEM equipment requiring a separate inline heater chamber.',
     questions: [
+      ["Is the chamber’s maximum immersed length the same as the heater’s active length?", "The chamber field is an allowance for the immersed assembly. Obtain the actual element reach, unheated section and active length from its own drawing. Check supports and flow space inside the chamber as well as the connection dimensions."],
       ['What is the difference between an inline water heater and a tankless heater replacement element?', 'An inline water heater assembly includes a chamber and its piping connections. A replacement element must fit the existing heater chamber, seal and electrical circuit. Send the chamber or element drawing that matches your requirement.'],
       ['Is design pressure the same as pressure drop across the inline heater?', 'Design pressure defines the required chamber rating at a specified temperature. Pressure drop is the inlet-to-outlet loss at a stated flow rate. Specify both so the heater assembly and pump circuit can be reviewed.'],
     ],
@@ -11041,6 +11044,7 @@ export const products = [
     ],
     use: 'Typical inquiries include small tank heaters and compact process equipment designed for a specified low-voltage DC power source.',
     questions: [
+      ["Does a DC-input solid-state relay necessarily switch a DC heater load?", "The input designation describes the control side. Check the output type, rated load-voltage range, polarity, load current and thermal conditions separately. Some DC-controlled relays have AC-only outputs; a matching input voltage does not establish compatibility with a DC immersion heater."],
       ['What current does a 12 V immersion heater draw?', 'Divide rated watts by rated voltage to estimate current at the stated rating. Confirm actual load limits, voltage at the heater and any circuit requirements with the equipment specification.'],
       ['Can a 12 V immersion heater fit any small tank?', 'Give the port drawing, insertion depth, lowest fill level and liquid chemistry. Use those details to review the sheath, sealing arrangement and available heated surface.'],
     ],
