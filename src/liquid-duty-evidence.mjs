@@ -14,10 +14,12 @@ export const liquidDutyEvidence = [
       ', distinguish a dimensional drawing reference from its maximum immersed element length. Two clean-water examples below use different chamber references as their power increases. The maximum length field is not the heater’s active length or the piping face-to-face dimension.',
     ], {
       anchor: 'inline-water-heater-chamber-and-element-length',
+      answer: 'The catalog’s 457 mm and 660 mm fields are maximum immersed element lengths for chamber drawing references 1.1 and 1.2. They do not state the actual element reach, active heated length or piping face-to-face length. Match the element and chamber drawings before treating a higher-power unit as a replacement.',
       table: [
         ['Tempco clean-water example', 'Catalog rating and chamber fit reference'],
         ['CHF01860', '3 kW, 240 V single-phase, drawing reference 1.1. The chamber table lists a maximum immersed element length of 18.0 in, shown as 457 mm.'],
         ['CHF01863', '6 kW, 240 V single-phase, drawing reference 1.2. The chamber table lists a maximum immersed element length of 26.0 in, shown as 660 mm.'],
+        ['Read the rounded unit columns correctly', 'Using the exact inch conversion, 18.0 × 25.4 = 457.2 mm and 26.0 × 25.4 = 660.4 mm. The catalog prints 457 and 660 mm. These rounded columns do not add an inspection tolerance or establish the actual reach or heated length of either element.'],
         ['Maximum, actual and heated lengths', 'Use the chamber limit to screen the full immersed assembly. Obtain the actual element reach, cold section, supports and active length from its drawing. A maximum chamber allowance does not establish those dimensions.'],
         ['Hydraulic fit and lowest flow', 'Identify inlet and outlet connections separately from the removable heater interface. Review the actual flow range, heater pressure loss and temperature rise with the chamber full of liquid. A larger electrical rating does not establish acceptable cooling at the old minimum flow.'],
         ['Water and operating conditions', 'The cited examples use copper-sheath elements for the catalog’s clean-water application. Verify actual chemistry, deposits, materials, pressure, temperature and flow/temperature protection. Do not transfer that construction to another water treatment or fluid without review.'],

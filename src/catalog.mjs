@@ -4228,7 +4228,7 @@ export const products = [
         ['Round flange', 'Specify the outside diameter, bolt circle diameter and angular hole positions. Use the mating face as the depth reference.'],
         ['Square flange', 'Mark the outside width and length, hole spacing in both directions and the orientation of the bundle and terminals on the drawing.'],
         [['Inside the vessel', immersion + '#minimum-liquid-level-example'], 'Insertion length from the mating face, maximum bundle envelope, active section and the minimum liquid level in the installed orientation.'],
-        [['Clear passage through the nozzle', '#flanged-heater-9kw-example'], 'Check the bundle through the full opening, including spacers, support plates and any projecting sensor pocket. Dimension the narrowest opening and any obstructions along the installation path.'],
+        [['Clear passage through the nozzle', '#flanged-heater-reduced-nozzle-clearance'], 'Check the bundle through the full opening, including spacers, support plates and any projecting sensor pocket. Dimension the narrowest opening and any obstructions along the installation path.'],
         ['Top-mounted heater', 'Measure the available upward travel along the bundle axis from the installed position. Include overhead obstructions, the terminal enclosure, lifting gear and the route to move the bundle once it clears the opening.'],
         ['Side-mounted heater', 'Show the horizontal withdrawal path past platforms, guards and piping. Mark the terminal enclosure, bolt and wiring access, and any internal supports that affect how the bundle can be removed.'],
         ['Straight withdrawal example', 'If the furthest part of the heater extends 420 mm past the mating face and the assembly can travel only 390 mm before contacting an obstruction, the straight withdrawal path is at least 30 mm short. Check additional space for studs, handling and disconnection on the installed drawing.'],
@@ -4264,6 +4264,7 @@ export const products = [
     related: ['immersion-heaters', 'screw-plug-immersion', 'over-the-side-immersion', 'circulation-heaters'],
     guides: [['immersion-heater-sizing', 'immersion-heater-submergence', 'Check the active span against the lowest liquid level'], 'heating-element-watt-density'],
     questions: [
+      ['Does 2 mm of nominal radial clearance approve a flanged heater replacement?', 'No. In the Ø88 mm opening / Ø84 mm support-plate example, 2 mm per side assumes centered circular profiles without tolerances. Use the smallest finished opening, largest passing part and actual alignment. Check the entire insertion and withdrawal path and the clearance required by the approved assembly drawing.'],
       ["Why do the example’s element, phase bank and line terminals have different nominal resistances?", "They describe different parts of the network. The individual 220 V, 1000 W label gives 48.4 Ω. Three equal elements in parallel give about 16.13 Ω per phase bank. Under the stated isolated floating-star model, two line terminals include two such banks and give about 32.27 Ω."],
       ["Should a cold ohmmeter reading necessarily equal the example’s 32.27 ohms?", "No. That is a rated-operating-point network calculation, not a cold acceptance value. Confirm the actual circuit, temperature, element material, meter and lead effects, and the selected manufacturer’s allowed cold-resistance range."],
       ["Can I apply the two-line-terminal resistance formula to any star-connected flanged heater?", "No. The example assumes intact star links, a floating star point, an open third line terminal and no external paths. Actual wiring, neutral or grounding arrangements, stages and auxiliary circuits can change the network. Use the approved circuit and service procedure for the selected assembly."],
@@ -4626,6 +4627,7 @@ export const products = [
       'Estimate power delivered to the fluid by multiplying mass flow in kg/s by specific heat in kJ/(kg·°C) and the required temperature rise. Use fluid properties for the operating conditions and account for system losses when reviewing electrical power.',
       {
         anchor: 'circulation-heater-flow-and-power',
+        answer: 'For the stated steady-water example, reducing flow from 12 to 6 L/min doubles the ideal temperature rise at unchanged delivered power: a 20 °C inlet becomes about 70 °C instead of 45 °C. Holding the original 45 °C outlet instead requires half the delivered power. This energy balance does not establish a permitted minimum flow or an element-temperature limit.',
         drawing: {
           src: '/assets/heatthermo-circulation-heater-flow-and-power.webp', width: 2304, height: 1776,
           alt: 'Steady-flow water heater diagram comparing 12 and 6 litres per minute at the same delivered power and showing the reduced power needed to keep the outlet temperature fixed',
@@ -4637,10 +4639,14 @@ export const products = [
           ['Calculate power for the target rise', 'At 0.20 kg/s with a specific heat of 4.186 kJ/(kg·°C), a 25 °C rise requires about 20.9 kW delivered to the water before losses.'],
           ['Review the low-flow case', 'At half the flow and the same delivered power, the ideal temperature rise doubles to 50 °C. Use the specified minimum flow, outlet limit and approved protective controls for the actual equipment.'],
           ['Check required power at the same outlet target', 'At 6 L/min, about 10.5 kW delivered to the water gives the original 25 °C rise. Specify the design minimum flow, staging or modulation requirements and independent flow and temperature protections for the actual equipment.'],
+          ['Keep calculation precision separate from display rounding', 'Under these constant-property assumptions, 0.20 × 4.186 × 25 = 20.93 kW and 0.10 × 4.186 × 25 = 10.465 kW delivered to the water. The displayed 20.9 and 10.5 kW are rounded. The 70 °C low-flow result uses the unrounded 20.93 kW; it is not a measured outlet temperature or a trip setting.'],
           [['Check sheath temperature and pressure drop', '/guides/heating-element-watt-density/#sheath-temperature-in-service'], 'Review heat transfer at the lowest flow and the highest expected viscosity or fouling. Specify the allowable pressure drop at the stated flow separately from the chamber design pressure.'],
         ],
         tableNote: 'The drawing is a bulk-water energy balance at steady state. Check heat transfer at the element, allowable pressure drop and the manufacturer’s protective requirements separately.',
-        links: [['Check water density and heat capacity in the NIST Chemistry WebBook', 'https://webbook.nist.gov/cgi/fluid.cgi?TLow=20&THigh=70&TInc=5&Digits=5&ID=C7732185&Action=Data&Wide=on&Type=IsoBar&P=0.101325&TUnit=C&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF']],
+        links: [
+          ['Check water density and heat capacity in the NIST Chemistry WebBook', 'https://webbook.nist.gov/cgi/fluid.cgi?TLow=20&THigh=70&TInc=5&Digits=5&ID=C7732185&Action=Data&Wide=on&Type=IsoBar&P=0.101325&TUnit=C&PUnit=MPa&DUnit=kg%2Fm3&HUnit=kJ%2Fkg&WUnit=m%2Fs&VisUnit=uPa*s&STUnit=N%2Fm&RefState=DEF'],
+          ['Check flow proving, temperature protection and the shutdown sequence', '#circulation-heater-flow-permissive-and-shutdown'],
+        ],
       },
     ],
     selection: [
@@ -4648,7 +4654,7 @@ export const products = [
       'A circulation heater warms a process fluid as it passes through a chamber. Provide the normal duty and the lowest operating flow so the power and the conditions at the heating surface can both be reviewed.',
       { table: [
         ['Input', 'What to provide'],
-        [['Heating duty', '/guides/immersion-heater-sizing/'], 'Normal liquid flow, inlet temperature and required outlet temperature. Include density or specify whether the flow is measured by mass or volume.'],
+        [['Heating duty', '#circulation-heater-flow-and-power'], 'Normal liquid flow, inlet temperature and required outlet temperature. Include density or specify whether the flow is measured by mass or volume.'],
         [['In-line oil heating', circulation + 'inline-oil/'], 'Give the oil grade, cold-start viscosity, minimum flow, allowable pressure drop and any limit on oil film temperature.'],
         [['Industrial inline water heaters', circulation + 'inline-water/'], 'Give water treatment, the full flow range, target outlet temperature, chamber and port requirements, and allowed pressure drop.'],
         [['In-line process gas heating', circulation + 'process-gas/'], 'Give the gas composition, minimum and normal flow, inlet and outlet temperatures and allowable pressure drop. State the reference conditions for volumetric flow.'],
@@ -4662,6 +4668,7 @@ export const products = [
     related: ['immersion-heaters', 'flanged-immersion', 'rtd'],
     guides: ['immersion-heater-sizing', 'choose-a-heating-element', 'heating-element-watt-density'],
     questions: [
+      ['Does the 6 L/min and 10.5 kW water example establish a minimum operating flow?', 'No. The approximately 10.5 kW value is the calculated heat delivered to water for a 25 °C rise at 6 L/min under the stated assumptions. It does not establish acceptable sheath temperature, a flow-switch setting or permission to operate that assembly at 6 L/min. Obtain the selected equipment’s permitted flow-power range, flow proving and independent temperature protection.'],
       ['Can the circulation pump stop as soon as heater power is switched off?', 'Use the approved shutdown sequence for the actual unit and medium. Chromalox PD495 requires residual heat removal before eliminating flow. Confirm any continued circulation, temperature endpoint and other cooling provisions for the equipment; there is no universal run-on time. The heater also needs the specified flow permissive before energizing and a defined response to reduced or lost flow.'],
       ['How is a circulation heater different from a tank immersion heater?', 'A circulation heater transfers heat as fluid passes through a heater chamber. Power depends on flow and temperature rise, while the minimum operating flow affects element cooling. For a tank heater, the liquid inventory and time to reach temperature are also key sizing inputs.'],
       ['What changes if flow falls while the power stays the same?', 'The bulk fluid temperature rise increases as mass flow falls. Lower flow can also reduce heat removal at the sheath. Give the minimum flow, target outlet temperature, fluid properties and specified flow and temperature protections when selecting the heater.'],
@@ -10222,7 +10229,7 @@ export const products = [
         [['Flow and temperature rise', circulation + '#circulation-heater-flow-and-power'], 'At about 1 kg/L, 18 L/min of water is 0.30 kg/s. Using a specific heat of 4.18 kJ/(kg·°C), a 15 °C rise requires about 18.8 kW delivered to the water before heat losses.'],
         ['Chamber and piping', 'Provide the connection drawing, normal operating pressure and required design conditions. State the allowable pressure drop at the specified flow and the available removal, draining and venting access.'],
         ['Water and wetted parts', 'Give water hardness or treatment data where applicable, cleaning chemistry and required materials. Fouling and scale affect heat transfer at the heated surface.'],
-        [['Controls and minimum flow', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'Show where the assembly senses flow and temperature. Specify the required low-flow cutoff and independent temperature limit, and review the maximum enabled heating stage at the lowest permitted flow.'],
+        [['Controls and minimum flow', circulation + '#circulation-heater-flow-permissive-and-shutdown'], 'Show where the assembly senses flow and temperature. Specify the required low-flow cutoff and independent temperature limit, and review the maximum enabled heating stage at the lowest permitted flow.'],
       ] },
     ],
     use: 'Typical inquiries include circulating water loops, process water preheating and OEM equipment requiring a separate inline heater chamber.',

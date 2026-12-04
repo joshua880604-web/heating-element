@@ -221,6 +221,7 @@ const flangedReducedNozzleCheck = [
   'Compare every restriction along the service path with the largest part that must pass through it. In the 9 kW drawing example, the Ø84 mm support plate sets the clearance before the approximately Ø80 mm tube bundle does.',
   {
     anchor: 'flanged-heater-reduced-nozzle-clearance',
+    answer: 'Use the largest passing feature and the smallest opening along the installation path. In this configuration example, the Ø84 mm support plate controls before the approximately Ø80 mm tube bundle. An Ø88 mm opening leaves 4 mm total diametral room, or 2 mm per side only when circular and centered. Positive nominal room alone does not approve the fit.',
     drawing: {
       src: '/assets/heatthermo-flanged-heater-reduced-nozzle-clearance.webp', width: 2304, height: 1776,
       alt: 'Three circular nozzle openings compared with the same 84 millimetre flange heater support plate, showing nominal radial clearances of 8, 2 and minus 1 millimetres',
@@ -231,6 +232,8 @@ const flangedReducedNozzleCheck = [
       ['Ø100 mm, configuration example', '(100 − 84) ÷ 2 = 8 mm'],
       ['Ø88 mm, illustrative restriction', '(88 − 84) ÷ 2 = 2 mm'],
       ['Ø82 mm, illustrative restriction', '(82 − 84) ÷ 2 = −1 mm. The plate cannot pass straight through.'],
+      ['Diametral room is not clearance per side', 'At the Ø88 mm restriction, 88 − 84 = 4 mm is the total difference in diameters. Dividing by two gives 2 mm nominal radial clearance for centered circles; it does not give 4 mm on each side.'],
+      ['Use finished limits and actual alignment', 'For circular profiles with parallel axes, start with (smallest opening diameter − largest passing-part diameter) / 2. An axis offset e reduces the smallest local gap by e. In the nominal Ø88 / Ø84 mm example, that gap is 2 mm − e; 2 mm offset leaves contact on one side. Check tilt, ovality, projections and the complete service path separately.'],
     ],
     tableNote: 'For a real assembly, use the largest allowable plate and the smallest measured or specified opening through the lining, gasket, nozzle and vessel wall. Check alignment, ovality and handling space separately and verify the full withdrawal route.',
     links: [['Return to the 9 kW configuration and bundle dimensions', '#flanged-heater-9kw-example']],
