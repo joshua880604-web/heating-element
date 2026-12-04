@@ -16,18 +16,18 @@ export const threeProductSelectionEvidence = [
       drawing: {
         src: '/assets/heatthermo-threaded-probe-installed-projection-example.svg', width: 1440, height: 1040,
         download: ['Download the three selection diagrams (PDF)', '/assets/heatthermo-three-product-selection-diagrams.pdf'],
-        alt: 'Threaded thermocouple selection schematic showing a defined installed reference, assumed 75 mm tip length and 22 mm port stack, giving 53 mm nominal projection with 52.3 to 53.7 mm worst-case limits',
+        alt: 'Threaded thermocouple selection schematic showing a defined installed reference, assumed 90 mm tip length and 26.4 mm port stack, giving 63.6 mm nominal projection with 62.9 to 64.3 mm worst-case limits',
         caption: 'Original selection schematic with assumed dimensions and tolerances. I is the agreed installed reference-to-tip length; B is the stack to the inner wall. P = I − B. The diagram locates the tip, not a verified junction coordinate, and supplies no thread, pressure or service-temperature rating.',
       },
       table: [
         ['Length-stack input or result', 'Independent example and replacement check'],
-        ['Installed reference-to-tip length I', 'Assume I = 75.0 ± 0.4 mm, giving 74.6–75.4 mm. Obtain the corresponding dimension and tolerance on the actual probe drawing; do not substitute an unqualified overall or catalog sheath length.'],
-        ['Installed stack to the inner wall B', 'Assume B = 22.0 ± 0.3 mm, giving 21.7–22.3 mm. Its definition includes the installed port / wall geometry and the agreed compressed-seal reference. Confirm those surfaces on the mating drawing.'],
-        ['Projection P = I − B', 'Nominal P = 75.0 − 22.0 = 53.0 mm. Worst-case minimum is 74.6 − 22.3 = 52.3 mm; maximum is 75.4 − 21.7 = 53.7 mm. These limits use independent extremes, not a statistical tolerance estimate.'],
+        ['Installed reference-to-tip length I', 'Assume I = 90.0 ± 0.4 mm, giving 89.6–90.4 mm. Obtain the corresponding dimension and tolerance on the actual probe drawing; do not substitute an unqualified overall or catalog sheath length.'],
+        ['Installed stack to the inner wall B', 'Assume B = 26.4 ± 0.3 mm, giving 26.1–26.7 mm. Its definition includes the installed port / wall geometry and the agreed compressed-seal reference. Confirm those surfaces on the mating drawing.'],
+        ['Projection P = I − B', 'Nominal P = 90.0 − 26.4 = 63.6 mm. Worst-case minimum is 89.6 − 26.7 = 62.9 mm; maximum is 90.4 − 26.1 = 64.3 mm. These limits use independent extremes, not a statistical tolerance estimate.'],
         ['Fit and measuring-location acceptance', 'Compare the full projection interval with the required tip location and the nearest internal obstruction. Keep the actual sensing-junction location, diameter, flow, thermal contact, expansion and pressure boundary in the assembly review. The arithmetic does not approve the installation.'],
         ['Tapered-thread replacement', 'This example uses an agreed reference for a gasketed parallel connection. For NPT or another tapered connection, define the approved installed engagement and reference on its own drawing. Do not transfer this seat or stack directly to a different thread form.'],
       ],
-      tableNote: 'The 75.0 mm, 22.0 mm and tolerance inputs are assumptions chosen for this worked example, not altered manufacturer specifications or supplied-model dimensions. No minimum immersion, tightening torque, pressure acceptance or response time is inferred. Confirm the selected probe, mating port and seal in the intended operating condition before ordering a replacement.',
+      tableNote: 'The 90.0 mm and 26.4 mm nominal inputs and the independently assumed ±0.4 mm and ±0.3 mm tolerances define this worked example. The tolerances are not obtained by scaling a supplier drawing. These inputs are assumptions, not altered manufacturer specifications or supplied-model dimensions. No minimum immersion, tightening torque, pressure acceptance or response time is inferred. Confirm the selected probe, mating port and seal in the intended operating condition before ordering a replacement.',
       links: [
         ['Identify the actual installed measurement reference', '#threaded-probe-measurements'],
         ['Check thread form and sealing interface separately', '#pipe-thread-pitch'],
