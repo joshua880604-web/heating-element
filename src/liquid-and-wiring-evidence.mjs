@@ -15,9 +15,11 @@ export const liquidAndWiringEvidence = [
       ', lists minimum tank-clearance dimension B separately for straight and circular layouts. Use the source’s dimension definition before comparing it with a vessel drawing.',
     ], {
       anchor: 'coil-immersion-envelope-and-tube-length',
+      answer: 'Specify the complete installed envelope and the active length along the tube separately. In the cited Chromalox examples, the straight and circular assemblies have minimum tank-clearance B values of 12¼ in and 10⅝ in: a difference of 1⅝ in (41.275 mm), not a measured reduction in heated tube length. The independent four-turn helix example has about 2,516.1 mm of centreline length but only 120 mm of axial advance. That advance excludes the full tube envelope, risers and supports, and the calculated length is not automatically all heated.',
       table: [
         ['Dimension or calculation', 'Meaning for a replacement'],
         ['Catalog minimum tank clearance B', 'The 3 kW, 240 V, three-phase TLS-330A-036 and KTLS-330A-036 examples list B = 12¼ in (311.15 mm) and 10⅝ in (269.875 mm), respectively. B is a tank-clearance field, not a stated coil outside diameter or heated tube length.'],
+        ['Compare the catalog B fields without changing their meaning', '12¼ − 10⅝ = 1⅝ in; 1.625 × 25.4 = 41.275 mm. This is the difference between the source’s minimum tank-clearance fields. It does not establish a difference in active tube length, outside coil diameter or the complete withdrawal envelope.'],
         ['Uniform-helix teaching model', 'For N complete turns of constant centreline diameter D and axial pitch p per turn, centreline length L = N × √((πD)² + p²). This model excludes straight risers, connecting bends and terminations.'],
         ['Assumed four-turn example', 'With D = 200 mm, p = 30 mm and N = 4, L ≈ 2,516.1 mm along the helix centreline. The axial advance is only N × p = 120 mm. That advance is not the complete installed height, and the tube length is not automatically all active.'],
         ['Outside envelope and opening', 'The centreline diameter in the calculation is not the outside envelope. Check the actual tube diameter, leads, risers, supports and complete path through the vessel opening. Use the installed drawing to establish height, width and withdrawal space.'],

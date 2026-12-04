@@ -39,6 +39,7 @@ export const liquidDutyEvidence = [
       ', describes a complete stirred liquid calibration bath and treats accuracy, stability and temperature distribution as separate fields. It is an equipment example for defining a test, not a performance rating for a replacement immersion element.',
     ], {
       anchor: 'water-bath-element-stability-and-uniformity',
+      answer: 'Replacing the heater does not establish the complete bath’s stability, uniformity or accuracy. The cited WIKA CTB9100-225 lists ±0.05 K temperature stability and ±0.30 K accuracy as separate complete-instrument fields. Its stability footnote refers to the maximum temperature difference at a stable temperature over 30 minutes; axial and radial homogeneity depend on temperature, the probes and their number. Define the loaded working zone, fluid, fill, stirring and reference positions, then verify the required time variation and spatial differences separately after replacement.',
       table: [
         ['CTB9100-225 source field', 'What the field establishes'],
         ['Published temperature stability', '±0.05 K. The source footnote defines the stability field by the maximum temperature difference at a stable temperature over 30 minutes. This temporal field is not a spatial-uniformity specification.'],
