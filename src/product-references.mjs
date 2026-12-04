@@ -1567,6 +1567,32 @@ const tempcoQuartzHotZoneReference = [
       ['2,000 W', '17 in (432 mm)', '12 in (305 mm)'],
     ],
     tableNote: 'Use the actual heater drawing to locate the hot-zone upper edge and select the low-level shutoff position. Verify the manufacturer’s minimum coverage, mounting clearance, impact protection and bath chemistry for the complete installation.',
+    links: [['Calculate liquid cover for the two 17 in configurations', '#quartz-heater-same-length-and-liquid-cover']],
+  },
+];
+
+const quartzSameLengthCoverCheck = [
+  'Quartz Heater Replacement: Same Vertical Length, Different Liquid Cover',
+  [
+    'The KMH1 rows on ',
+    ['Tempco catalog p. 11-103, Rev. 2 (8-18)', 'https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/Quartz1_3ElmntStrghtCatalogPages.pdf'],
+    ', list 1,000 W and 2,000 W configurations with the same 17 in vertical length but different hot zones. The 8 in liquid height below is the independent example already used in this page’s illustration, measured upward from the installed tube tip. It is not a catalog minimum liquid level.',
+  ], {
+    anchor: 'quartz-heater-same-length-and-liquid-cover',
+    answer: 'At the assumed liquid height of 8 in above the tube tip, the 7 in hot zone has 1 in of geometric cover, while the 12 in hot zone extends 4 in above the liquid. Both catalog configurations have a 17 in vertical length. A replacement with that same catalog dimension still needs its hot-zone position, required cover and low-level protection checked.',
+    table: [
+      ['Independent replacement check', 'Calculation and meaning'],
+      ['1,000 W KMH1 reference at the assumed level', 'The source lists a 7 in hot zone. With both dimensions measured from the same installed tube-tip datum, 8 − 7 = 1 in (25.4 mm) of geometric cover. Compare that result with the actual unit’s required cover and operating-level margin.'],
+      ['2,000 W KMH1 reference at the same level', 'The source lists a 12 in hot zone. At 8 in above the same datum, 8 − 12 = −4 in: 4 in (101.6 mm) of the active span would be exposed. Matching the 17 in catalog vertical length does not resolve this difference.'],
+      ['Difference between the active spans', '12 − 7 = 5 in (127 mm). For the same tip position and required cover, the longer hot zone needs the liquid surface 5 in higher. Obtain the actual installed active-zone boundary and required margin before defining the permitted minimum level.'],
+      ['Use one installed height reference', 'If the liquid level is measured from the tank floor, first subtract the installed tube-tip elevation. Geometric cover = liquid height above the tip − hot-zone upper-edge height above that same tip. Include mounts, guards, supports and normal level changes on the drawing.'],
+      ['Keep rounded catalog conversions separate from tolerances', 'The exact conversions are 17 in = 431.8 mm, 7 in = 177.8 mm and 12 in = 304.8 mm. The source prints 432, 178 and 305 mm. These rounded labels do not establish manufacturing tolerances or an approved minimum-level setting.'],
+    ],
+    tableNote: 'The source dimensions belong to the cited single-tube KMH1 configurations. The 8 in liquid height is illustrative. Positive geometric cover is not approval of the installation or a universal low-level setting. Confirm the actual assembly drawing, required cover, detector and power-cutoff arrangement, guard, chemical compatibility and approved operating conditions; the same source excludes hydrofluoric acid and alkaline solutions.',
+    links: [
+      ['Retain the catalog vertical-length and hot-zone rows', '#tempco-kmh1-hot-zone-reference'],
+      ['Review the guard and thermal-protection service fields', '#quartz-heater-guard-and-protector-service-fields'],
+    ],
   },
 ];
 
@@ -4410,6 +4436,7 @@ const platingProtectorServiceReference = [
   ],
   {
     anchor: 'plating-heater-protector-service-limit-and-liquid-level',
+    answer: 'The cited 3HX table lists P1 for solutions up to 190°F, P8 up to 210°F and P3 up to 250°F. These are solution-service fields, not stated trip or reset temperatures. The option codes also supply no minimum liquid-level dimension. Obtain the selected device’s operating data and the actual heated-span, liquid-level and power-cutoff requirements separately.',
     drawing: {
       src: '/assets/heatthermo-plating-heater-protector-service-limit-and-liquid-level.webp', width: 2304, height: 1776,
       alt: 'Plating tank heater protector reference distinguishing the 3HX P1 190 F, P8 210 F and P3 250 F solution-service fields from separately required trip and reset data, approved minimum liquid level and power-cutoff verification',
@@ -4877,7 +4904,7 @@ const quartzGuardProtectionReference = [
     ],
     tableNote: 'The same source excludes use in hydrofluoric acid or alkaline solutions. Do not treat a PTFE guard option as universal chemical compatibility or a temperature approval for the quartz heater. Provide the full bath composition, concentrations, replenishment and cleaning chemicals, normal and peak temperature, liquid levels, circulation and tank layout. The 1L and 1M entries identify thermal-fuse solution-service categories; the source separately lists 2L and 2M bi-metal switch options. Confirm the actual protector model, operating characteristics, reset or replacement behavior, location and control interface rather than inferring them from the service band. Minimum cover over the hot zone and low-level protection require their own installation review. A replacement element or quartz tube is not automatically a replacement for the guard, terminal assembly or protective controls.',
     links: [
-      ['Retain the hot-zone and minimum-liquid-level comparison', '#tempco-kmh1-hot-zone-reference'],
+      ['Retain the hot-zone and minimum-liquid-level comparison', '#quartz-heater-same-length-and-liquid-cover'],
       ['Review immersion-heater surface loading and submergence', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
       ['Specify the complete bath and tank arrangement', '/heating-elements/immersion-heaters/plating-tanks/'],
     ],
@@ -5279,6 +5306,7 @@ const referenceEntries = [
   ['sauna-heating-elements', harviaSaunaElementRatingsReference],
   ['sanitary-thermowells', wikaTw22SealReference],
   ['quartz-immersion-heaters', tempcoQuartzHotZoneReference],
+  ['quartz-immersion-heaters', quartzSameLengthCoverCheck],
   ['capillary-thermostats', robertshawBulbFitReference],
   ['finned-tubular-heaters', tempcoFinnedFormingReference],
   ['ceramic-thermocouple-protection-tubes', wikaCeramicTubeStackReference],
