@@ -38,6 +38,7 @@ export const liquidAndWiringEvidence = [
       ', lists different viscosities for the hydraulic oils below, with separate values at 40 °C and 100 °C. These typical fluid properties help define an inquiry; they are not measured heater performance or permissible starting temperatures.',
     ], {
       anchor: 'hydraulic-oil-viscosity-and-heater-enable',
+      answer: 'The viscosity grade is not a cold-start viscosity or heater setpoint. The cited Mobil DTE 24 and 25 entries carry ISO VG 32 and 46 labels, while their typical viscosities at 40 °C are 31.5 and 44.2 mm²/s. For another starting temperature, obtain the exact fluid’s viscosity-temperature data and the equipment maker’s permitted starting conditions; these labels and table values do not establish a pump-start or heater-enable temperature.',
       table: [
         ['Published fluid property', 'Mobil DTE 24', 'Mobil DTE 25'],
         ['Viscosity grade', 'ISO VG 32', 'ISO VG 46'],

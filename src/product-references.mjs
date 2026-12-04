@@ -2482,6 +2482,32 @@ const drumImmersionLowLevelReference = [
     links: [
       ['Check the active span at minimum operating level', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
       ['Compare an external silicone drum band when the heater cannot contact the liquid', '/heating-elements/flexible-heaters/silicone-rubber/drum-heaters/#briskheat-drum-band-material-reference'],
+      ['Calculate low-fill cover at the upper heated-height limit', '#drum-heater-upper-heated-height-and-cover'],
+    ],
+  },
+];
+
+const drumUpperHeatedHeightCheck = [
+  'Drum Heater Low-Fill Check: Use the Upper Heated-Height Limit',
+  [
+    'The heated-height callout in the ',
+    ['Tempco drum-heater drawing, p. 11-123, Rev. 1 (8-18)', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/DrumImmrsnHtrCatalogPages.pdf'],
+    ', is 8 ± ½ in. The independent checks below expand the 200 mm and 230 mm liquid-height examples already shown on this page. Both liquid heights are measured upward from the element bottom, not the drum floor.',
+  ], {
+    anchor: 'drum-heater-upper-heated-height-and-cover',
+    answer: 'For the cited 8 ± ½ in heated height, use the 215.9 mm upper bound when screening minimum liquid cover. At an assumed liquid height of 200 mm above the element bottom, 15.9 mm of that maximum active span would be exposed. At 230 mm, the geometric cover is 14.1 mm before any required operating margin. Neither illustrative fill height is a universal level setting.',
+    table: [
+      ['Independent low-fill check', 'Calculation and installation meaning'],
+      ['Convert the full heated-height interval', '8 × 25.4 = 203.2 mm nominal; 0.5 × 25.4 = 12.7 mm tolerance. The interval is 190.5–215.9 mm. The 203.2 mm nominal value alone does not cover the full drawing limit.'],
+      ['Use the upper limit rather than the shortest allowed height', 'At an assumed 200 mm liquid height, using the 190.5 mm lower bound would show 9.5 mm cover. Using the 215.9 mm upper bound instead gives 200 − 215.9 = −15.9 mm: that active span would not stay fully immersed.'],
+      ['Read the 230 mm example as geometry', '230 − 215.9 = 14.1 mm of cover above the upper heated-height bound. Compare this with the selected heater’s required operating margin and normal level changes; positive geometric cover alone does not establish a permitted low-level setting.'],
+      ['Keep floor and element-bottom datums separate', 'If liquid level is measured from the drum floor and the element bottom is raised above that floor, subtract the bottom elevation first. Cover above the upper heated-height bound = liquid level from the floor − element-bottom elevation − upper heated height. Include the support and space above sludge on the installed drawing.'],
+      ['Request the actual installation record', 'Confirm the ordered part and drawing revision, active-height limit, installed bottom position, lowest energized level, required cover margin and level/temperature protection. Check the complete insertion and removal path separately from this vertical coverage calculation.'],
+    ],
+    tableNote: 'The source requires the complete heated portion to remain immersed. Its dimensional limits belong to the cited Tempco construction; they are not HeatThermo production tolerances. The 200 mm and 230 mm levels are illustrative assumptions already used in the existing figure. No low-level trip, fluid approval or operating margin is established by these subtractions.',
+    links: [
+      ['Retain the original catalog ratings and active-height illustration', '#drum-heater-catalog-and-low-level'],
+      ['Check full submergence in the installed orientation', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
     ],
   },
 ];
@@ -5142,6 +5168,7 @@ const referenceEntries = [
   ['duct-heaters', finnedDuctAirflowReference],
   ['infrared-heating-panels', infraredPanelLoadingReference],
   ['drum-immersion-heaters', drumImmersionLowLevelReference],
+  ['drum-immersion-heaters', drumUpperHeatedHeightCheck],
   ['shielded-thermocouples', thermocoupleShieldConnectionReference],
   ['thermowells', thermowellLaggingAndExtensionReference],
   ['pt1000-sensors', wikaTr33Pt1000CurrentAndRangeReference],
