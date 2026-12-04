@@ -4268,6 +4268,33 @@ const tanklessVoltageActivationReference = [
       ['Retain the source sizing guide’s voltage and inlet-temperature conditions', 'https://www.stiebel-eltron-usa.com/sites/default/files/pdf/sizing-guide-dhc-e-trend-plus.pdf'],
       ['Distinguish flow-through duty from warm-up and holding loads', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'],
       ['Identify the rated circuit before evaluating element resistance', '/guides/heating-element-resistance/'],
+      ['Compare the two configurations that both list 7.2 kW', '#tankless-heater-same-power-voltage-and-configuration'],
+    ],
+  },
+];
+
+const tanklessSamePowerConfigurationReference = [
+  'Tankless Element Replacement: The Same kW Can Mean a Different Voltage and Configuration',
+  [
+    'Page 1 of the ',
+    ['Stiebel Eltron DHC-E Trend & Plus technical specifications, revision 6.2025', 'https://www.stiebel-eltron-usa.com/sites/default/files/pdf/tech-specs-dhc-e-trend-plus.pdf'],
+    ' lists 7.2 kW twice for the DHC-E 8/10-2 Plus: at 240 V in low configuration and at 208 V in high configuration. Retain the voltage, jumper position and current from the same complete-appliance column when reviewing a replacement request.',
+  ],
+  {
+    anchor: 'tankless-heater-same-power-voltage-and-configuration',
+    answer: 'A 7.2 kW label alone does not identify the replacement element. For the cited DHC-E 8/10-2 Plus complete appliance, 7.2 kW corresponds to 240 V with jumper position 1 (low), listed at 30 A, or 208 V with jumper position 2 (high), listed at 34.6 A. Obtain the original part number and the approved circuit and chamber drawings. These complete-unit fields do not specify a loose element’s resistance, internal connections or interchangeability.',
+    table: [
+      ['Same-power field or replacement check', 'Keep the complete configuration attached'],
+      ['7.2 kW at 240 V', 'DHC-E 8/10-2 Plus, jumper position 1 (low); the source lists 30 A. The 240 V high configuration is separately listed at 9.6 kW.'],
+      ['7.2 kW at 208 V', 'The same named appliance, jumper position 2 (high); the source lists 34.6 A. The 208 V low configuration is separately listed at 5.4 kW.'],
+      ['Use the matching current column', 'The appliance table identifies single-phase service. Its 30 A and 34.6 A fields belong to different voltage/configuration combinations even though both list 7.2 kW. They are not a cable size, protective-device selection or permission to change an installed unit’s configuration.'],
+      ['Keep activation separate from delivered temperature', 'The family table lists 1.0 L/min minimum flow to activate the unit. This is not the flow that will necessarily reach a chosen outlet temperature and is not a cooling or dry-fire limit for a loose replacement element. Review inlet temperature, required outlet temperature, actual flow and the correct voltage data together.'],
+      ['Identify the actual spare element', 'Record the equipment model, original part number, drawing revision, supply and approved power configuration. Match chamber and seal dimensions, immersed and active lengths, terminals and voltage/watts per internal circuit using the original element documentation. Complete-appliance kW and current alone do not identify those fields.'],
+    ],
+    tableNote: 'All listed voltage, power, jumper-position and current fields are attributed complete-appliance data from the named source, not HeatThermo element ratings or measurements. No single element resistance or circuit allocation is inferred from them. Installation, switching, conductor and protective-device requirements must follow the selected equipment’s documentation and applicable requirements; this comparison does not authorize a voltage or configuration change.',
+    links: [
+      ['Retain the original voltage, low/high power and activation table', '#tankless-heater-voltage-stage-and-activation-flow'],
+      ['Match the heat load to the required flow and temperature rise', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'],
     ],
   },
 ];
@@ -5250,6 +5277,7 @@ const referenceEntries = [
   ['type-e', typeEIntervalSensitivityReference],
   ['thermocouple-calibrators', calibratorReferenceJunctionAccuracyReference],
   ['tankless-water-heater-elements', tanklessVoltageActivationReference],
+  ['tankless-water-heater-elements', tanklessSamePowerConfigurationReference],
   ['rtd-temperature-transmitters', rtdLowSupplyLoopBudgetReference],
   ['type-s', typeSInputOutputReference],
   ['thermocouple-extension-wire', extensionCopperTransitionReference],

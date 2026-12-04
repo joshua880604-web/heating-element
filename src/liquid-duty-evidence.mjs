@@ -86,6 +86,7 @@ export const liquidDutyEvidence = [
       ', lists relays with the same DC control-input range but different output types. A DC control label therefore does not prove that the output can switch a DC immersion-heater circuit.',
     ], {
       anchor: 'dc-immersion-heater-relay-input-and-load',
+      answer: 'A relay marked with a 5–24 V DC control input may still have an AC-only output. The cited G3NA-210B-UTU has a rated 24–240 V AC load output; G3NA-D210B-UTU has a rated 5–200 V DC load output. The illustrative 120 W, 12 V heater draws 10 A at its nominal rating: that equals the DC model’s listed upper current at 40°C with the specified heat sink and exceeds its 4 A upper current without one. It does not establish suitability in the actual enclosure; check the output type, ambient-temperature curve, mounting and cooling with the complete load and protection requirements.',
       table: [
         ['Omron component example', 'Input, load and thermal fields'],
         ['G3NA-210B-UTU DC5-24', 'Rated control input: 5–24 V DC. Rated load voltage: 24–240 V AC. The DC input suffix does not make this an output for a 12 V DC heater.'],
