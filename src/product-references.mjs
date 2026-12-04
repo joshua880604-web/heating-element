@@ -450,6 +450,7 @@ const ptfeClearanceReference = [
   ],
   {
     anchor: 'ptfe-heater-manufacturer-clearance-reference',
+    answer: 'The cited guide gives three separate checks: low-level shutoff at least 1 in (25.4 mm) above the top of the hot zone, at least 1 in between the heater sheath and tank at all points, and at least 2 in (50.8 mm) above accumulated parts or sludge. Measure the bottom gap from the highest expected accumulation, not just the bare tank floor. One clearance does not replace the other two; apply the selected heater’s installation instructions.',
     table: [
       ['Installation check', 'Reference guide minimum'],
       ['Low-level shutoff above the top of the hot zone', '1 in (25.4 mm)'],
@@ -1687,6 +1688,32 @@ const processTechnologyTitaniumMountReference = [
       ['Junction box width', '9.32 in (237 mm)'],
     ],
     tableNote: 'Measure the required access path, wall offset, conduit space and withdrawal clearance for the complete heater. Verify reaction to bath chemistry, the allowable immersion and any guard or support dimensions on the selected assembly drawing.',
+    links: [['Compare the complete width with the assumed service opening', '#titanium-heater-opening-and-enclosure-width']],
+  },
+];
+
+const titaniumOpeningWidthCheck = [
+  'Titanium Heater Service Opening: Check the Junction Box as Well as the Bracket',
+  [
+    'Page 2 of the ',
+    ['Process Technology MOTS data sheet DS_3MOTS_05172021', 'https://www.processtechnology.com/wp-content/uploads/2024/05/3mots-datasheet-2022-0517.pdf'],
+    ', separates mounting-hole centers, bracket width and junction-box width. The 9.10 in clear opening below is the same independent assumption used in the existing page illustration. It is not a catalog dimension or a measured customer opening.',
+  ], {
+    anchor: 'titanium-heater-opening-and-enclosure-width',
+    answer: 'If the junction box must pass straight through the assumed 9.10 in opening in the illustrated orientation, the 9.00 in bracket width alone gives the wrong conclusion. The bracket leaves 0.10 in total nominal width difference, but the 9.32 in box exceeds the opening by 0.22 in. Check the complete assembly and actual service route; the 8.00 in hole spacing is a mounting dimension.',
+    table: [
+      ['Independent width check', 'Calculation and interpretation'],
+      ['Mounting-hole centers', 'The source’s 8.00 in center-to-center spacing locates the mounting holes. It does not define the outer bracket, junction box or installed conduit envelope.'],
+      ['Bracket versus the assumed opening', '9.10 − 9.00 = 0.10 in total nominal width difference. If centered, that is 0.05 in per side for this width comparison only. It does not prove that the complete assembly can pass.'],
+      ['Junction box versus the same opening', '9.32 − 9.10 = 0.22 in of nominal width interference, equivalent to 5.588 mm by exact conversion. Under the stated straight-passage orientation, the box is too wide even though the bracket width is smaller than the opening.'],
+      ['Keep source dimensions and rounded conversions separate', 'The exact inch conversions are 8.00 in = 203.2 mm, 9.00 in = 228.6 mm and 9.32 in = 236.728 mm. The source drawing shows rounded metric labels of 203, 229 and 237 mm. These display differences do not establish manufacturing tolerances; use the selected assembly’s finished limits.'],
+      ['Review the full installed route', 'Identify whether the box actually travels through this opening, the opening’s other dimensions, passage orientation, conduit, supports, guards and handling space. The catalog calls for vertical installation. Verify the approved installed position and service procedure on the actual tank drawing; a nominal one-axis width comparison does not define the whole removal method.'],
+    ],
+    tableNote: 'The 8.00 / 9.00 / 9.32 in fields belong to the cited manufacturer drawing. The 9.10 in opening is illustrative. This is a nominal width screen, not a HeatThermo assembly dimension, chemical-compatibility approval or complete installation-clearance calculation. Review actual tolerances, other protrusions, wetted materials, hot-zone immersion and the service route separately.',
+    links: [
+      ['Retain the original source mounting dimensions', '#process-technology-3t-mount-reference'],
+      ['Review operating and cleaning exposures for the complete heater', '/heating-elements/immersion-heaters/chemical-tanks/#chemical-immersion-heater-chemistry-and-surface-loading'],
+    ],
   },
 ];
 
@@ -5259,6 +5286,7 @@ const referenceEntries = [
   ['thermocouple-connection-heads', wikaConnectionHeadPortReference],
   ['right-angle-cartridge-heaters', tempcoRightAngleElbowReference],
   ['titanium-immersion-heaters', processTechnologyTitaniumMountReference],
+  ['titanium-immersion-heaters', titaniumOpeningWidthCheck],
   ['fine-wire-thermocouples', omegaFineWireDiameterReference],
   ['high-temperature-thermocouple-connectors', omegaHighTempConnectorEnvelopeReference],
   ['split-sheath-cartridge-heaters', daltonWattFlexBoreReference],
