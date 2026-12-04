@@ -3775,6 +3775,32 @@ const copperWaterWettedMaterialReference = [
       ['Specify sheath material against the actual working medium', '/guides/choose-a-heating-element/#specify-the-sheath-material-for-the-working-medium'],
       ['Separate surface-loading calculations from water compatibility', '/heating-elements/immersion-heaters/low-watt-density-water/#low-watt-density-water-heater-active-area'],
       ['Compare screw plug immersed length and material by service', '/heating-elements/immersion-heaters/screw-plug/#tempco-screw-plug-immersed-length-by-medium'],
+      ['Compare equal electrical ratings with different replacement interfaces', '#copper-heater-equal-load-and-replacement-fit'],
+    ],
+  },
+];
+
+const copperEqualLoadReplacementCheck = [
+  'Copper Heater Replacement: Equal Electrical Ratings Do Not Establish Fit',
+  [
+    'Pages 11-15 and 11-16 of the ',
+    ['Tempco screw plug catalog', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
+    ', list TSP01881 and TSP01823 at 3 kW, 240 V, three phase. The immersed-length fields, screw plugs and wetted materials differ. The calculation below separates a nominal electrical comparison from the mechanical and fluid-service review.',
+  ], {
+    anchor: 'copper-heater-equal-load-and-replacement-fit',
+    answer: 'The two cited assemblies have the same 3 kW / 240 V / three-phase fields, but TSP01881 uses a 2 in NPT brass plug and copper sheath, while TSP01823 uses a 2½ in NPT screw plug and sheath both made from 316 stainless steel. Their catalog immersed lengths are 8⅛ and 7⅝ in. Equal electrical ratings therefore do not identify an interchangeable replacement.',
+    table: [
+      ['Replacement check', 'Source field or independent calculation'],
+      ['Nominal electrical comparison', 'Assume a balanced 3 kW resistive load at 240 V line-to-line with power factor 1. Calculated line current is 3,000 / (√3 × 240) ≈ 7.22 A for either nominal load. This is not a measured cold or operating current, a cable-size selection or proof of mechanical interchangeability.'],
+      ['TSP01881 catalog assembly', 'Clean-water label; copper sheath and brass 2 in NPT screw plug; immersed length 8⅛ in, printed as 206 mm. Confirm actual water chemistry, mounting position and the selected drawing.'],
+      ['TSP01823 catalog assembly', 'Deionized/demineralized-water label; 316 stainless steel sheath and 316 stainless steel 2½ in NPT screw plug; immersed length 7⅝ in, printed as 194 mm. This is a different nominal port, not an interchangeable 2 in connection.'],
+      ['Compare catalog lengths without inventing a tolerance', '8⅛ − 7⅝ = ½ in = 12.7 mm. The printed metric-column difference is 206 − 194 = 12 mm because those individual labels are rounded. Neither subtraction establishes the actual installed tip clearance or a manufacturing tolerance; the catalog dimension sketch has a separate immersed-length tolerance note. Obtain the selected assembly drawing and its limits.'],
+      ['Check the seated assembly and fluid conditions', 'Match the complete thread and seal, installed reference face, actual immersed reach, first heated point, minimum liquid level and removal path. Verify the sheath, plug, seals and other wetted parts against operating and cleaning chemistry. A water-service label supplies no universal purity threshold or potable-water certification.'],
+    ],
+    tableNote: 'The manufacturer part numbers and dimensional fields remain third-party reference data, not HeatThermo stock or manufacturing dimensions. The current calculation is an explicitly assumed balanced resistive case. Compare actual nameplate, wiring and supply conditions separately. Do not use equal kW, calculated current, catalog loading or a rounded length difference as evidence that the tank connection, active span or fluid approval matches.',
+    links: [
+      ['Retain the original wetted-material and water-service comparison', '#copper-water-heater-wetted-materials'],
+      ['Measure the installed port datum and first heated point', '/heating-elements/immersion-heaters/screw-plug/#screw-plug-heater-insertion'],
     ],
   },
 ];
@@ -5180,6 +5206,7 @@ const referenceEntries = [
   ['high-temperature-thermocouple-wire', highWireModelInsulationReference],
   ['bare-wire-thermocouples', bareWireDiameterLoopReference],
   ['copper-immersion-heaters', copperWaterWettedMaterialReference],
+  ['copper-immersion-heaters', copperEqualLoadReplacementCheck],
   ['low-watt-density-water-heating-elements', waterLoadingActiveAreaReference],
   ['thermostatic-immersion-heaters', immersionThermostatContactLoadReference],
   ['food-thermocouple-probes', foodTipThreadDepthReference],

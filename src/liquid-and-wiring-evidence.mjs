@@ -60,6 +60,7 @@ export const liquidAndWiringEvidence = [
       ', groups several nominal clamp sizes under the same outside diameter ØD. The source describes a hygienic thermowell connection, not a heater. Its table illustrates why a measured flange diameter alone cannot identify the vessel opening or the complete mating connection.',
     ], {
       anchor: 'tri-clamp-flange-and-clear-passage',
+      answer: 'A flange outside diameter does not identify the clear passage. In the cited TW22 connection table, nominal Tri-Clamp sizes from 1 in through 1½ in share ØD = 50.5 mm, while nominal 2 in uses ØD = 64.0 mm. Obtain the actual mating ferrule, seal profile and smallest installed bore; the thermowell fitting reference does not establish a complete heater’s pressure rating or hygienic certification.',
       table: [
         ['TW22 source connection group', 'Published ØD and fit implication'],
         ['Tri-Clamp, nominal 1 in through 1½ in', 'ØD = 50.5 mm for the group. The same outside flange diameter does not distinguish those nominal tube sizes or establish the bore of the installed ferrule.'],
