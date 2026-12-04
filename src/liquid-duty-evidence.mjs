@@ -74,6 +74,7 @@ export const liquidDutyEvidence = [
       links: [
         ['Keep the active section covered at the specified operating level', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
         ['Identify heat-up, holding and continuous flow loads separately', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'],
+        ['Compare capacity units while retaining the feedwater basis', '#steam-heater-capacity-units-and-feedwater-basis'],
       ],
     },
   ]],
@@ -98,6 +99,33 @@ export const liquidDutyEvidence = [
         ['Review the source’s current-versus-ambient specifications', 'https://www.ia.omron.com/products/family/992/specification.html'],
         ['Keep electrical power and resistance fields configuration-specific', '/guides/heating-element-resistance/'],
         ['Check the active span against minimum liquid level', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
+      ],
+    },
+  ]],
+];
+
+export const steamCapacityUnitEvidence = [
+  ['steam-generator-heating-elements', [
+    'Steam Generator Element Inquiry: Keep Capacity Units and Feedwater Basis Together',
+    [
+      'Page 1 of the ',
+      ['Reimers RV60–RV210 brochure, Rev. 0, dated 3/07/2018', steamSource],
+      ', gives complete-boiler capacity in lb/h with parenthetical kg/h values. The independent conversions below use 1 lb = 0.45359237 kg and retain the source’s “from and at 212°F, at 0 psig” capacity basis. The calculated metric values are not revised manufacturer ratings or performance measurements.',
+    ], {
+      anchor: 'steam-heater-capacity-units-and-feedwater-basis',
+      answer: 'The source’s 60 kW boiler row lists 205.0 lb/h on a from-and-at-212°F, 0 psig basis. An independent exact-unit conversion gives about 93.0 kg/h; the brochure’s own parenthetical field is 92.9 kg/h. Retain that distinction and the capacity basis. Its approximate 15% reduction for 50°F feedwater gives about 174.3 lb/h, or about 79.0 kg/h calculated from the unrounded intermediate, not a guaranteed output of a replacement element.',
+      table: [
+        ['Capacity field or unit check', 'Published condition and independent calculation'],
+        ['Source capacity basis', 'The brochure states evaporation from and at 212°F (100°C), at 0 psig. Its separate 0–85 psig operating-pressure range is not a statement that this capacity applies unchanged throughout the range. Record the actual feedwater and steam conditions for the equipment.'],
+        ['60 kW complete-boiler row', 'The source prints 205.0 lb/h and 92.9 kg/h. Independently, 205.0 × 0.45359237 = 92.98643585 kg/h, displayed here as about 93.0 kg/h. This is a conversion of the lb/h field, not a replacement for the manufacturer’s printed kg/h rating.'],
+        ['90 kW complete-boiler row', 'The source prints 307.5 lb/h and 139.3 kg/h. Independently, 307.5 × 0.45359237 = 139.479653775 kg/h, or about 139.5 kg/h. Ask the manufacturer to confirm the required unit basis and applicable capacity before using a metric rating for equipment acceptance.'],
+        ['Approximate cold-feed estimate for the 60 kW row', 'Using the brochure’s approximate 15% reduction at 50°F (10°C) feedwater: 205.0 × 0.85 = 174.25 lb/h, displayed as about 174.3 lb/h. Converting the unrounded 174.25 gives about 79.0 kg/h. The approximate source correction does not establish a precise production tolerance or a general factor for other steam conditions.'],
+        ['What a replacement-element inquiry still needs', 'Identify the original element and boiler configuration, voltage and power per circuit, vessel interface, immersed envelope and working water level. Include feedwater temperature, required steam mass flow and pressure, duty and losses, and the equipment’s level and pressure/temperature protections. Complete-boiler capacity does not identify an interchangeable loose element or authorize a capacity upgrade.'],
+      ],
+      tableNote: 'Published lb/h and parenthetical kg/h fields are retained as source values even where the independent exact-unit conversions differ. The arithmetic is explicitly labelled and is not silently substituted as a corrected specification. These are third-party complete-boiler references, not HeatThermo steam-output tests, vessel ratings or certification. Confirm the selected manufacturer’s current capacity data and required operating basis for the actual equipment.',
+      links: [
+        ['Retain the original steam-capacity and cold-feed reference', '#steam-element-feedwater-and-capacity-basis'],
+        ['Distinguish flow-through loads from warm-up and holding duty', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'],
       ],
     },
   ]],

@@ -3,7 +3,7 @@ import { productFitEvidence } from './product-fit-evidence.mjs';
 import { liquidAndWiringEvidence } from './liquid-and-wiring-evidence.mjs';
 import { protectionAndNobleWireEvidence } from './protection-and-noble-wire-evidence.mjs';
 import { airMeasurementEvidence } from './air-measurement-evidence.mjs';
-import { liquidDutyEvidence } from './liquid-duty-evidence.mjs';
+import { liquidDutyEvidence, steamCapacityUnitEvidence } from './liquid-duty-evidence.mjs';
 import { sensorFitEvidence } from './sensor-fit-evidence.mjs';
 import { cableAndMountEvidence } from './cable-and-mount-evidence.mjs';
 import { keywordProductEvidence } from './keyword-product-evidence.mjs';
@@ -2801,6 +2801,7 @@ const spaHeaterPlatformReference = [
   ],
   {
     anchor: 'spa-heater-part-and-control-platform',
+    answer: 'The cited Gecko listings identify complete heat.wav assemblies, not bare heating elements. Codes 0613-421009 and 9920-102283 are both listed at 4 kW with a nominal 2 in designation, but the first names in.yj and the second names in.xe, in.ye and in.yt. Match the exact original part, control-pack generation, connectors, sensors and seals; equal power and the nominal connection description alone do not establish interchangeability.',
     drawing: {
       src: '/assets/heatthermo-spa-heater-part-and-control-platform.webp', width: 2304, height: 1776,
       alt: 'Gecko heat.wav catalog comparison showing two 4 kW assemblies for different controller platforms and a separate 5.5 kW assembly, with original part codes and nominal 2 inch designation',
@@ -5443,7 +5444,7 @@ const referenceEntries = [
 ];
 
 export const productReferences = new Map();
-for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence]) {
+for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }
