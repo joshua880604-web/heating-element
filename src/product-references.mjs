@@ -16,6 +16,7 @@ import { coilAndHoseEvidence } from './coil-and-hose-evidence.mjs';
 import { castInterfaceEvidence } from './cast-interface-evidence.mjs';
 import { alloyAndCfEvidence } from './alloy-and-cf-evidence.mjs';
 import { terminalAndAirQualityEvidence } from './terminal-and-air-quality-evidence.mjs';
+import { threeProductSelectionEvidence } from './three-product-selection-evidence.mjs';
 
 const nistReference = 'https://doi.org/10.6028/NIST.MONO.175';
 export const typeKReferenceChart = {
@@ -5271,7 +5272,7 @@ const referenceEntries = [
 ];
 
 export const productReferences = new Map();
-for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence]) {
+for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }

@@ -2352,6 +2352,7 @@ export const products = [
     related: ['thermocouples', 'type-k', 'type-j', 'mineral-insulated', 'sensor-accessories'],
     guides: [['how-to-test-a-thermocouple', 'thermocouple-reading-too-low', 'Diagnose a low reading after installing a replacement'], 'thermowell-selection-guide', 'thermocouple-types', 'grounded-vs-ungrounded-thermocouples'],
     questions: [
+      ['Can a catalog sheath length alone confirm the installed tip projection?', 'No. Define the installed reference-to-tip length I and the port / wall stack B on the actual drawings. In the expressly assumed gasketed parallel-thread example, I = 75.0 ± 0.4 mm and B = 22.0 ± 0.3 mm give nominal projection P = 53.0 mm, with worst-case limits 52.3–53.7 mm. Those assumptions are not dimensions for a supplied model or a tapered-thread installation.'],
       ["Does the TC-64 range of −75°C to +250°C mean Class 1 is guaranteed throughout that interval?", "Do not infer that from the label alone. The cited Type K Class 1 interval begins at −40°C. For a required point below that, obtain a specific permitted deviation and calibration evidence for the actual probe rather than extrapolating Class 1 or assuming another class."],
       ["Can I use the cited TC-64 probe at 300°C because Type K Class 1 extends to 1000°C?", "No. A thermocouple tolerance interval does not raise the complete assembly’s stated temperature rating. The cited TC-64 sensor range ends at +250°C. Review the actual probe, transition, cable and connector ratings for the required exposure."],
       ["What does the FAA-ISK-6.0-100-PC4-1.0-C7-T ordering row establish?", "The TC-64 row identifies Type K, 6 mm sheath diameter, 100 mm sheath length and a 1/4 in NPT connection. Use the selected assembly and mating-port drawings to establish the installed reference and sensing location; the row alone does not supply a pressure rating or junction coordinates."],
@@ -6468,6 +6469,7 @@ export const products = [
     ],
     use: 'Typical inquiries include process trials, thermal profiling, equipment verification and multi-point temperature monitoring.',
     questions: [
+      ['Does one CSV row prove all thermocouple channels were sampled simultaneously?', 'No. A shared row timestamp can contain values acquired at different times. For five active thermocouple channels, the cited TC-08 allowances add to 0.60 s including CJC, before other delays. Verify the actual acquisition order, per-channel offsets, requested record interval and export mode; the planning calculation is not a measured scan.'],
       ['How do I connect a thermocouple to a data logger?', 'Use a channel that supports the thermocouple type and cold-junction compensation. Match the connector, polarity and extension-wire type to the instrument drawing. Confirm the input setting and compare the logged value with a reference before recording the process.'],
       ['How do I select the channel count for a thermocouple data logger?', 'Count the inputs that must be recorded during the same test. Specify the thermocouple type at each point and any spare channels or isolation needed for the installation.'],
       ['What recording rate should I specify?', 'State how quickly the process changes and give the required interval for each channel. The time to scan all channels can differ from the time to convert one input.'],
@@ -10870,6 +10872,7 @@ export const products = [
     ],
     use: 'Typical inquiries include control panels, furnace monitoring points and test fixtures where operators select an individual probe for observation.',
     questions: [
+      ['Is a break-before-make transfer the same as the switch OFF position?', 'No. Break-before-make describes the contact transfer between channels. A separate OFF position can have its own connection arrangement; the cited Omega catalog says its two-pole OFF position may be left open or shorted for the readout. Confirm the actual model, suffix, wiring and instrument recovery behavior rather than assuming a universal OFF state or waiting time.'],
       ['Can I connect different thermocouple types through one selector switch?', 'Provide the type of every probe and the instrument input and contact requirements for each channel. The readout must use the response for the selected thermocouple type.'],
       ['How many poles should the selector switch have?', 'Use the wiring specification for the installation. Switching both leads keeps each selected pair together. Include any isolation or other circuit requirements on the drawing.'],
     ],

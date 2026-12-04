@@ -1,0 +1,98 @@
+// Manufacturer specifications are retained, not numerically altered.
+// The length stack and record plan are independent, explicitly assumed examples.
+const probeSource = 'https://www.farnell.com/datasheets/4016083.pdf';
+const loggerSource = 'https://www.picotech.com/download/datasheets/usb-tc-08-thermocouple-data-logger-data-sheet.pdf';
+const switchSource = 'https://assets.omega.com/pdf/process-switches/selector-switch/OSW_SW14.pdf';
+
+export const threeProductSelectionEvidence = [
+  ['threaded-thermocouple', [
+    'Threaded Thermocouple Replacement: Check Installed Projection and Its Tolerance Stack',
+    [
+      'A catalog length does not by itself establish how far the tip reaches beyond the installed port. The ',
+      ['Labfacility TC-64 data sheet, Oct-23, pages 2–3', probeSource],
+      ', separates process-connection and sheath-length options. Use the actual assembly and mating-port drawings to locate their installed references. The independent example below uses an assumed gasketed parallel-thread connection; it is not a TC-64 variant or a HeatThermo production drawing.',
+    ], {
+      anchor: 'threaded-probe-installed-projection-and-tolerance-stack',
+      drawing: {
+        src: '/assets/heatthermo-threaded-probe-installed-projection-example.svg', width: 1440, height: 1040,
+        download: ['Download the three selection diagrams (PDF)', '/assets/heatthermo-three-product-selection-diagrams.pdf'],
+        alt: 'Threaded thermocouple selection schematic showing a defined installed reference, assumed 75 mm tip length and 22 mm port stack, giving 53 mm nominal projection with 52.3 to 53.7 mm worst-case limits',
+        caption: 'Original selection schematic with assumed dimensions and tolerances. I is the agreed installed reference-to-tip length; B is the stack to the inner wall. P = I − B. The diagram locates the tip, not a verified junction coordinate, and supplies no thread, pressure or service-temperature rating.',
+      },
+      table: [
+        ['Length-stack input or result', 'Independent example and replacement check'],
+        ['Installed reference-to-tip length I', 'Assume I = 75.0 ± 0.4 mm, giving 74.6–75.4 mm. Obtain the corresponding dimension and tolerance on the actual probe drawing; do not substitute an unqualified overall or catalog sheath length.'],
+        ['Installed stack to the inner wall B', 'Assume B = 22.0 ± 0.3 mm, giving 21.7–22.3 mm. Its definition includes the installed port / wall geometry and the agreed compressed-seal reference. Confirm those surfaces on the mating drawing.'],
+        ['Projection P = I − B', 'Nominal P = 75.0 − 22.0 = 53.0 mm. Worst-case minimum is 74.6 − 22.3 = 52.3 mm; maximum is 75.4 − 21.7 = 53.7 mm. These limits use independent extremes, not a statistical tolerance estimate.'],
+        ['Fit and measuring-location acceptance', 'Compare the full projection interval with the required tip location and the nearest internal obstruction. Keep the actual sensing-junction location, diameter, flow, thermal contact, expansion and pressure boundary in the assembly review. The arithmetic does not approve the installation.'],
+        ['Tapered-thread replacement', 'This example uses an agreed reference for a gasketed parallel connection. For NPT or another tapered connection, define the approved installed engagement and reference on its own drawing. Do not transfer this seat or stack directly to a different thread form.'],
+      ],
+      tableNote: 'The 75.0 mm, 22.0 mm and tolerance inputs are assumptions chosen for this worked example, not altered manufacturer specifications or supplied-model dimensions. No minimum immersion, tightening torque, pressure acceptance or response time is inferred. Confirm the selected probe, mating port and seal in the intended operating condition before ordering a replacement.',
+      links: [
+        ['Identify the actual installed measurement reference', '#threaded-probe-measurements'],
+        ['Check thread form and sealing interface separately', '#pipe-thread-pitch'],
+        ['Compare fixed mounting with an adjustable compression fitting', '/thermocouples/threaded-probes/compression-fitting/'],
+      ],
+    },
+  ]],
+  ['thermocouple-data-loggers', [
+    'Thermocouple Data Logger Timing: A Five-Channel Budget and Record-Count Example',
+    [
+      'A recording interval, a channel-conversion allowance and a row in an exported file describe different parts of a test. Page 8 of the ',
+      ['Pico TC-08 data sheet, MM001.en-12', loggerSource],
+      ', specifies 100 ms per thermocouple channel plus 100 ms for cold-junction compensation. Keep those source values unchanged when estimating a different active-channel count; verify the complete operating cycle and file timestamps on the chosen instrument.',
+    ], {
+      anchor: 'thermocouple-logger-five-channel-timing-and-record-plan',
+      drawing: {
+        src: '/assets/heatthermo-thermocouple-logger-timing-and-record-plan.svg', width: 1440, height: 1040,
+        download: ['Download the three selection diagrams (PDF)', '/assets/heatthermo-three-product-selection-diagrams.pdf'],
+        alt: 'Thermocouple data logger planning diagram with five 100 ms input allowances plus 100 ms cold-junction compensation, and a separate three-hour ten-second record plan totaling 5400 temperature values',
+        caption: 'Original planning diagram. The 0.60 s conversion budget is calculated from the cited TC-08 fields for five active thermocouple channels with CJC; it is not a measured scan or a drawing of firmware execution order. The three-hour record-count example uses separately assumed logging requirements.',
+      },
+      table: [
+        ['Timing or storage quantity', 'Calculation and required interpretation'],
+        ['Five-channel conversion budget', '5 × 100 ms + 100 ms CJC = 600 ms = 0.60 s. This adds the stated allowances; it does not include every software, USB, scheduling or file-writing delay, and does not establish simultaneous acquisition.'],
+        ['Independent requested record plan', 'Assume five channels, one complete row every 10 s, and a 3 h run. This is a test-plan request, not a claim that a particular software mode has been configured or verified.'],
+        ['Per-channel and total values', '3 h = 10,800 s. For requested times 0, 10, …, 10,790 s, there are 10,800 / 10 = 1,080 values per channel, or 5 × 1,080 = 5,400 temperature values. A complete row at exactly 10,800 s adds five values.'],
+        ['CSV rows and memory units', 'If the chosen export puts five channel values in each row, this plan has 1,080 complete data rows, before headers or extra endpoint records. Other layouts can use more rows. Neither a value count nor a row count establishes bytes used, timestamp accuracy or instrument memory capacity.'],
+        ['Actual recording acceptance', 'Retain the instrument model, enabled channels and thermocouple types, CJC and input settings, requested interval, recording mode and original export. Check same-channel revisit times, missing or repeated values and any per-channel time offsets. One shared row timestamp does not prove simultaneous sampling.'],
+      ],
+      tableNote: 'The 100 ms fields belong to Pico’s TC-08 data sheet. The five-channel timing sum and the 3 h / 10 s record count are independent calculations, not HeatThermo instrument ratings or acquired test data. Confirm the actual logger, probes, software mode, input limits, uncertainty and timestamp behavior before specifying an acceptance test or storage guarantee.',
+      links: [
+        ['Compare the existing manufacturer logger examples', '#thermocouple-logger-catalog-comparison'],
+        ['Separate scanning hardware from the recording task', '/temperature-controls/thermocouple-multiplexers/#thermocouple-multiplexer-model-comparison'],
+        ['Check probe wiring and reference-junction conditions', '/guides/thermocouple-wire-color-code/'],
+      ],
+    },
+  ]],
+  ['thermocouple-selector-switches', [
+    'Thermocouple Switch Contact Action: Distinguish Transfer States From a Settled Reading',
+    [
+      'Contact action is part of the ordered switch, not a property to infer from channel count or a shared housing. Pages G-72 and G-73 of the ',
+      ['Omega OSW / SW14 selector-switch catalog', switchSource],
+      ', distinguish make-before-break and break-before-make configurations. The SW14 ordering note specifies B for break-before-make and M for make-before-break. Use the selected switch and readout diagrams to determine the actual terminals and behavior during a change of channel.',
+    ], {
+      anchor: 'thermocouple-selector-two-pole-transfer-and-off-state',
+      drawing: {
+        src: '/assets/heatthermo-thermocouple-selector-two-pole-transfer.svg', width: 1440, height: 1040,
+        download: ['Download the three selection diagrams (PDF)', '/assets/heatthermo-three-product-selection-diagrams.pdf'],
+        alt: 'Logical two-pole thermocouple selector schematic keeping probe A positive and negative paths together, with break-before-make open transfer and make-before-break overlap states shown separately',
+        caption: 'Original functional schematic with two logical probe pairs, not a supplier’s terminal numbering or a two-channel product specification. The settled A state connects both A paths to the shared readout. Transfer-state illustrations do not specify actual inter-pole timing, contact bounce or an approved installation.',
+      },
+      table: [
+        ['Contact or readout state', 'What to verify for thermocouple measurement'],
+        ['Settled channel A or B', 'The intended positive and negative paths belong to the same selected probe. Check the exact terminal map, contact materials, extension wiring, reference-junction conditions and instrument thermocouple-type setting.'],
+        ['Break-before-make transfer', 'The previous contact opens before the next closes. The logical intermediate state has neither pair selected. Determine how the actual readout handles an open input, including break detection and recovery; no universal settling delay is supplied by this schematic.'],
+        ['Make-before-break transfer', 'The next contact closes before the previous opens. The logical overlap can connect the two input pairs during transfer. A reading during that overlap is not evidence of either probe’s settled temperature. Verify actual pole timing and the readout’s acceptance behavior.'],
+        ['Independent OFF position', 'A detented OFF position is separate from a brief transfer state. Catalog page G-71 says the two-pole OFF position may be left open or shorted for the intended instrument arrangement. Confirm the supplied configuration; do not assume OFF always means an open thermocouple input.'],
+        ['Source examples, unchanged', 'The G-72 table places OSW3-12 in the 12-position, make-before-break group. For the SW14 two-pole family, the B / M suffix selects the specified action. Keep the actual model and suffix on the approved drawing instead of changing a source value to create a new specification.'],
+      ],
+      tableNote: 'These are low-level temperature-signal selection checks, not heater-power switching instructions. The Omega model and suffix fields retain their source meanings. The A/B diagram is an independent explanation, not a HeatThermo model drawing, contact rating or isolation certificate. Establish valid settled readings and any required alarm handling using the actual switch, readout and installation conditions.',
+      links: [
+        ['Retain the model-specific panel and terminal comparison', '#thermocouple-selector-switch-catalog-comparison'],
+        ['Compare automatic channel scanning separately', '/temperature-controls/thermocouple-multiplexers/'],
+        ['Review terminal contact materials and local temperature', '/temperature-sensors/accessories/terminal-blocks/#thermocouple-terminal-block-contact-alloy-and-temperature'],
+      ],
+    },
+  ]],
+];
