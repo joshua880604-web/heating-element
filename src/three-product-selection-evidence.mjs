@@ -36,28 +36,30 @@ export const threeProductSelectionEvidence = [
     },
   ]],
   ['thermocouple-data-loggers', [
-    'Thermocouple Data Logger Timing: A Five-Channel Budget and Record-Count Example',
+    'Thermocouple Data Logger Timing: A Six-Channel Budget and Record-Count Example',
     [
       'A recording interval, a channel-conversion allowance and a row in an exported file describe different parts of a test. Page 8 of the ',
       ['Pico TC-08 data sheet, MM001.en-12', loggerSource],
       ', specifies 100 ms per thermocouple channel plus 100 ms for cold-junction compensation. Keep those source values unchanged when estimating a different active-channel count; verify the complete operating cycle and file timestamps on the chosen instrument.',
     ], {
-      anchor: 'thermocouple-logger-five-channel-timing-and-record-plan',
+      anchor: 'thermocouple-logger-channel-timing-and-record-plan',
+      aliases: ['thermocouple-logger-five-channel-timing-and-record-plan'],
       drawing: {
         src: '/assets/heatthermo-thermocouple-logger-timing-and-record-plan.svg', width: 1440, height: 1040,
         download: ['Download the three selection diagrams (PDF)', '/assets/heatthermo-three-product-selection-diagrams.pdf'],
-        alt: 'Thermocouple data logger planning diagram with five 100 ms input allowances plus 100 ms cold-junction compensation, and a separate three-hour ten-second record plan totaling 5400 temperature values',
-        caption: 'Original planning diagram. The 0.60 s conversion budget is calculated from the cited TC-08 fields for five active thermocouple channels with CJC; it is not a measured scan or a drawing of firmware execution order. The three-hour record-count example uses separately assumed logging requirements.',
+        alt: 'Thermocouple data logger planning diagram with six 100 ms input allowances plus 100 ms cold-junction compensation, and a separate four-hour fifteen-second record plan totaling 5760 temperature values',
+        caption: 'Original planning diagram. The 0.70 s conversion budget is calculated from the cited TC-08 fields for six active thermocouple channels with CJC; it is not a measured scan or a drawing of firmware execution order. The four-hour record-count example uses separately assumed logging requirements.',
       },
       table: [
         ['Timing or storage quantity', 'Calculation and required interpretation'],
-        ['Five-channel conversion budget', '5 × 100 ms + 100 ms CJC = 600 ms = 0.60 s. This adds the stated allowances; it does not include every software, USB, scheduling or file-writing delay, and does not establish simultaneous acquisition.'],
-        ['Independent requested record plan', 'Assume five channels, one complete row every 10 s, and a 3 h run. This is a test-plan request, not a claim that a particular software mode has been configured or verified.'],
-        ['Per-channel and total values', '3 h = 10,800 s. For requested times 0, 10, …, 10,790 s, there are 10,800 / 10 = 1,080 values per channel, or 5 × 1,080 = 5,400 temperature values. A complete row at exactly 10,800 s adds five values.'],
-        ['CSV rows and memory units', 'If the chosen export puts five channel values in each row, this plan has 1,080 complete data rows, before headers or extra endpoint records. Other layouts can use more rows. Neither a value count nor a row count establishes bytes used, timestamp accuracy or instrument memory capacity.'],
+        ['Six-channel conversion budget', '6 × 100 ms + 100 ms CJC = 700 ms = 0.70 s. This adds the stated allowances; it does not include every software, USB, scheduling or file-writing delay, and does not establish simultaneous acquisition.'],
+        ['Independent requested record plan', 'Assume six channels, one complete row every 15 s, and a 4 h run. This is a test-plan request, not a claim that a particular software mode has been configured or verified.'],
+        ['Per-channel and total values', '4 h = 14,400 s. For requested times 0, 15, …, 14,385 s, there are 14,400 / 15 = 960 values per channel, or 6 × 960 = 5,760 temperature values. A complete row at exactly 14,400 s adds six values, giving 5,766.'],
+        ['CSV rows and memory units', 'If the chosen export puts six channel values in each row, this plan has 960 complete data rows, before headers or extra endpoint records. Other layouts can use more rows. Neither a value count nor a row count establishes bytes used, timestamp accuracy or instrument memory capacity.'],
+        ['A missing row versus a blank channel value', 'In a hypothetical complete-row export, one missing row leaves 959 rows and 959 × 6 = 5,754 values. One blank channel cell with all 960 rows present leaves 5,759 populated temperature values. Check timestamps and each required channel field; do not replace a missing measurement with zero or treat these examples as an acquired file.'],
         ['Actual recording acceptance', 'Retain the instrument model, enabled channels and thermocouple types, CJC and input settings, requested interval, recording mode and original export. Check same-channel revisit times, missing or repeated values and any per-channel time offsets. One shared row timestamp does not prove simultaneous sampling.'],
       ],
-      tableNote: 'The 100 ms fields belong to Pico’s TC-08 data sheet. The five-channel timing sum and the 3 h / 10 s record count are independent calculations, not HeatThermo instrument ratings or acquired test data. Confirm the actual logger, probes, software mode, input limits, uncertainty and timestamp behavior before specifying an acceptance test or storage guarantee.',
+      tableNote: 'The 100 ms fields belong to Pico’s TC-08 data sheet. The six-channel timing sum and the 4 h / 15 s record count are independent calculations, not HeatThermo instrument ratings or acquired test data. Confirm the actual logger, probes, software mode, input limits, uncertainty and timestamp behavior before specifying an acceptance test or storage guarantee.',
       links: [
         ['Compare the existing manufacturer logger examples', '#thermocouple-logger-catalog-comparison'],
         ['Separate scanning hardware from the recording task', '/temperature-controls/thermocouple-multiplexers/#thermocouple-multiplexer-model-comparison'],
@@ -66,7 +68,7 @@ export const threeProductSelectionEvidence = [
     },
   ]],
   ['thermocouple-selector-switches', [
-    'Thermocouple Switch Contact Action: Distinguish Transfer States From a Settled Reading',
+    'Thermocouple Selector Switch: Three Probe Positions, Two Poles and Contact Transfer',
     [
       'Contact action is part of the ordered switch, not a property to infer from channel count or a shared housing. Pages G-72 and G-73 of the ',
       ['Omega OSW / SW14 selector-switch catalog', switchSource],
@@ -76,18 +78,19 @@ export const threeProductSelectionEvidence = [
       drawing: {
         src: '/assets/heatthermo-thermocouple-selector-two-pole-transfer.svg', width: 1440, height: 1040,
         download: ['Download the three selection diagrams (PDF)', '/assets/heatthermo-three-product-selection-diagrams.pdf'],
-        alt: 'Logical two-pole thermocouple selector schematic keeping probe A positive and negative paths together, with break-before-make open transfer and make-before-break overlap states shown separately',
-        caption: 'Original functional schematic with two logical probe pairs, not a supplier’s terminal numbering or a two-channel product specification. The settled A state connects both A paths to the shared readout. Transfer-state illustrations do not specify actual inter-pole timing, contact bounce or an approved installation.',
+        alt: 'Logical two-pole thermocouple selector schematic selecting probe B from three logical probe pairs and keeping its positive and negative paths together, with break-before-make open transfer and make-before-break overlap states shown separately',
+        caption: 'Original functional schematic with three logical probe pairs and two linked poles, not a supplier’s terminal numbering or a three-channel product specification. The settled B state connects both B paths to the shared readout; A and C are unselected. Transfer-state illustrations do not specify actual inter-pole timing, contact bounce or an approved installation.',
       },
       table: [
-        ['Contact or readout state', 'What to verify for thermocouple measurement'],
-        ['Settled channel A or B', 'The intended positive and negative paths belong to the same selected probe. Check the exact terminal map, contact materials, extension wiring, reference-junction conditions and instrument thermocouple-type setting.'],
+        ['Channel, pole or readout check', 'What to verify for thermocouple measurement'],
+        ['Three probe selections, two switched paths', 'A, B and C identify three measuring-point selections in this functional example. Two linked poles select the positive and negative conductor paths of the same probe. Pole count is not channel count; a separate OFF position and all actual terminal connections must be confirmed on the ordered switch.'],
+        ['Settled channel A, B or C', 'The intended positive and negative paths belong to the same selected probe. Check the exact terminal map, contact materials, extension wiring, reference-junction conditions and instrument thermocouple-type setting.'],
         ['Break-before-make transfer', 'The previous contact opens before the next closes. The logical intermediate state has neither pair selected. Determine how the actual readout handles an open input, including break detection and recovery; no universal settling delay is supplied by this schematic.'],
         ['Make-before-break transfer', 'The next contact closes before the previous opens. The logical overlap can connect the two input pairs during transfer. A reading during that overlap is not evidence of either probe’s settled temperature. Verify actual pole timing and the readout’s acceptance behavior.'],
         ['Independent OFF position', 'A detented OFF position is separate from a brief transfer state. Catalog page G-71 says the two-pole OFF position may be left open or shorted for the intended instrument arrangement. Confirm the supplied configuration; do not assume OFF always means an open thermocouple input.'],
         ['Source examples, unchanged', 'The G-72 table places OSW3-12 in the 12-position, make-before-break group. For the SW14 two-pole family, the B / M suffix selects the specified action. Keep the actual model and suffix on the approved drawing instead of changing a source value to create a new specification.'],
       ],
-      tableNote: 'These are low-level temperature-signal selection checks, not heater-power switching instructions. The Omega model and suffix fields retain their source meanings. The A/B diagram is an independent explanation, not a HeatThermo model drawing, contact rating or isolation certificate. Establish valid settled readings and any required alarm handling using the actual switch, readout and installation conditions.',
+      tableNote: 'These are low-level temperature-signal selection checks, not heater-power switching instructions. The Omega model and suffix fields retain their source meanings. The A/B/C diagram is an independent explanation, not a HeatThermo model drawing, contact rating or isolation certificate. Establish valid settled readings and any required alarm handling using the actual switch, readout and installation conditions.',
       links: [
         ['Retain the model-specific panel and terminal comparison', '#thermocouple-selector-switch-catalog-comparison'],
         ['Compare automatic channel scanning separately', '/temperature-controls/thermocouple-multiplexers/'],
