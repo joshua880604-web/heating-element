@@ -1689,12 +1689,13 @@ const tempcoRightAngleElbowReference = [
   ],
   {
     anchor: 'tempco-r1-copper-elbow-reference',
+    answer: 'At the source’s 3/4 in catalog diameter entry, the high-density R1 elbow lists axial A = 1¾ in and the low-density construction lists A = ¾ in; both list B = 1¼ in across the outlet. For the existing independent example of 1½ in axial space measured from the applicable A reference, the high-density elbow exceeds the space by ¼ in (6.35 mm), while the low-density elbow leaves a nominal ¾ in (19.05 mm). This screens the listed axial dimension only. Confirm the actual body diameter, insertion-length endpoint, outlet orientation, leads and complete removal path on the selected drawing.',
     table: [
-      ['Tempco R1 construction', 'Sheath outside diameter', 'Dimension A along the insertion axis', 'Dimension B across the outlet'],
+      ['Tempco R1 construction', 'Catalog diameter entry', 'Dimension A along the insertion axis', 'Dimension B across the outlet'],
       ['High-density, Figure 1', '3/4 in (19.05 mm)', '1-3/4 in (44.45 mm)', '1-1/4 in (31.75 mm)'],
       ['Low-density, Figure 2', '3/4 in (19.05 mm)', '3/4 in (19.05 mm)', '1-1/4 in (31.75 mm)'],
     ],
-    tableNote: 'Use the manufacturer’s dimension references and the installed outlet orientation. Verify available space for the leads beyond the elbow, insulation temperature at the cold end, heated length and electrical rating.',
+    tableNote: 'The diameter entries identify catalog size groups; confirm the actual sheath diameter and tolerance for the selected heater. Use the manufacturer’s dimension references and the installed outlet orientation. Verify available space for the leads beyond the elbow, insulation temperature at the cold end, heated length and electrical rating.',
   },
 ];
 
@@ -4518,6 +4519,7 @@ const lowDensityActualDiameterReference = [
   ],
   {
     anchor: 'low-density-cartridge-nominal-and-actual-diameter',
+    answer: 'The nominal 1/2 in label is not a 0.500 in actual heater body. The cited Tempco group lists 0.496 in ±0.002 in, giving body limits of 0.494–0.498 in. With the existing independently assumed exact 0.500 in bore, the total diametral clearance is 0.002–0.006 in, or 0.0508–0.1524 mm by exact conversion. These are cold arithmetic limits without bore tolerance or shape errors, not a per-side gap, recommended bore or verified hot fit.',
     drawing: {
       src: '/assets/heatthermo-low-density-cartridge-nominal-and-actual-diameter.webp', width: 2304, height: 1776,
       alt: 'Low density cartridge heater diameter reference separating nominal half-inch size from a listed 0.496 inch body and plus-or-minus 0.002 inch tolerance, with calculated diametral clearance bounds for an assumed exact 0.500 inch bore',
@@ -4529,6 +4531,7 @@ const lowDensityActualDiameterReference = [
       ['Listed actual diameter and tolerance', '0.496 in ±0.002 in', 'Derived heater body range: 0.494–0.498 in'],
       ['Source part example LDC00097', '3 in sheath length; 150 W; 120 V', 'Sheath length is not a statement of active heated length'],
       ['Assumed exact bore / calculated diametral clearance', '0.500 in / 0.002–0.006 in', 'Bore minus heater diameter; nominal difference 0.004 in'],
+      ['Independent conversion of the inch-limit example', 'Body: 0.494–0.498 in = 12.5476–12.6492 mm; diametral clearance: 0.002–0.006 in = 0.0508–0.1524 mm', 'Exact conversions of the stated inch limits, not extra manufacturing precision or new tolerances. The assumed bore remains exact 0.500 in (12.7000 mm); an actual bore requires its own limits and measurement conditions.'],
     ],
     tableNote: 'The smallest diametral clearance uses the largest heater: 0.500 − 0.498 = 0.002 in. The largest uses the smallest heater: 0.500 − 0.494 = 0.006 in. This example excludes bore tolerance and shape errors and does not specify hot clearance. For an actual bore range, minimum diametral clearance uses the smallest bore minus the largest heater; maximum uses the largest bore minus the smallest heater. Measure clean components at a common stated temperature and review roundness, straightness, finish, tool material and thermal expansion. Confirm active-length and cold-end locations, operating loading, retention and removal space on the approved heater and tool drawings before selecting a fit.',
     links: [
