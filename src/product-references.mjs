@@ -1905,6 +1905,32 @@ const boilCoilKettleEnvelopeReference = [
       [['BoilCoil 30', 'https://morebeer.com/products/blichmann-boilcoil-30-gal-240'], '5,750 W', '18.4 in', '17.4 in', '9.7 in'],
     ],
     tableNote: 'Use the mounting reference on the manufacturer’s drawing. Check the reach, transverse clearance and path for insertion and removal with the actual vessel, fittings and internals. Verify minimum liquid coverage for the selected heater.',
+    links: [['Calculate reach and compare it with the assumed obstruction', '#brew-kettle-reach-width-and-obstruction-check']],
+  },
+];
+
+const brewKettleObstructionCheck = [
+  'Brew Kettle Element Fit: Check Forward Reach and Transverse Width Separately',
+  [
+    'The ',
+    ['Blichmann BoilCoil General Dimension Drawing, dated April 14, 2014', 'https://morebeer.com/cdn/shop/files/boilcoil_dimensional_drawing_v2_8a69f95f-27f7-4946-862b-b6044494d724.PDF?v=6666761576329324797'],
+    ', uses D for reach from the illustrated mounting reference, d for transverse width and CL for the coil-center position. The 17.0 in obstruction distance below is the independent example already used in this page’s illustration, not a catalog vessel dimension.',
+  ], {
+    anchor: 'brew-kettle-reach-width-and-obstruction-check',
+    answer: 'Against the assumed obstruction 17.0 in from the same mounting reference, BoilCoil 10’s 12.4 in reach leaves 4.6 in of nominal axial room. BoilCoil 30’s 18.4 in reach exceeds that distance by 1.4 in. Check the separate 11.4 and 17.4 in transverse widths and the complete installation path before accepting either assembly.',
+    table: [
+      ['Independent fit check', 'Calculation and installation meaning'],
+      ['BoilCoil 10: forward reach', 'Using the source D = 12.4 in and the assumed 17.0 in obstruction distance, 17.0 − 12.4 = 4.6 in (116.84 mm) nominal axial room. This does not establish adequate transverse space, operating clearance or a route for insertion.'],
+      ['BoilCoil 30: forward reach', 'With source D = 18.4 in, 17.0 − 18.4 = −1.4 in: the coil reaches 1.4 in (35.56 mm) beyond the assumed obstruction. Under this same-datum axial screen, it conflicts even though another dimension may look small enough.'],
+      ['Transverse width is a different direction', 'The source d values are 11.4 in and 17.4 in. Compare each with the available width across the coil at its installed location. The assumed 17.0 in forward obstruction distance is not a stated transverse opening width.'],
+      ['Coil-center position is not the far edge', 'The source CL values are 6.7 in and 9.7 in. For these circular envelopes, 6.7 + 11.4 / 2 = 12.4 in and 9.7 + 17.4 / 2 = 18.4 in. The source values are consistent with the far-edge reach; measuring only to the center omits the remaining half-width. This geometry relation is not a rule for every formed heater.'],
+      ['Review the installed assembly', 'Obtain the actual vessel and heater drawings, finished dimensional limits, mounting reference, wall and fitting offsets, screens or baskets, liquid level and full service route. Verify the active section remains covered at the smallest operating batch. Positive nominal axial room does not establish full fit or minimum submergence.'],
+    ],
+    tableNote: 'The model dimensions remain Blichmann reference fields, not HeatThermo manufacturing dimensions or a compatible-replacement claim. The 17.0 in distance is illustrative. Exact inch-to-millimetre conversions in the arithmetic do not establish inspection tolerances. Use the selected complete assembly and actual kettle layout for fit, electrical, cleaning and operating review.',
+    links: [
+      ['Retain the original reach, width and center-position table', '#blichmann-boilcoil-envelope-reference'],
+      ['Check the entire active section at minimum liquid level', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
+    ],
   },
 ];
 
@@ -3842,6 +3868,7 @@ const immersionThermostatContactLoadReference = [
   ],
   {
     anchor: 'immersion-thermostat-contact-rating-and-load',
+    answer: 'Use the contact-rating column for the actual supply voltage. For two separate 6,000 W single-phase resistive heaters, each rated at its stated voltage, current is 25 A at 240 V and 12.5 A at 480 V. Against the cited TST-110-102 fields, the first is within the 30 A current field only; the second exceeds the 10 A field. This is not one heater moved between supplies, and the current comparison does not qualify the complete control or protective system.',
     drawing: {
       src: '/assets/heatthermo-immersion-thermostat-contact-rating-and-load.webp', width: 2304, height: 1776,
       alt: 'Immersion heater thermostat comparison showing TST-110-102 contact fields of 30 A at 240 Vac and 10 A at 480 Vac against two separately rated 6 kW single-phase load examples',
@@ -5351,6 +5378,7 @@ const referenceEntries = [
   ['needle-thermocouples', testoNeedleTipReference],
   ['thermocouple-terminal-blocks', omegaTerminalBlockRailReference],
   ['brew-kettle-heating-elements', boilCoilKettleEnvelopeReference],
+  ['brew-kettle-heating-elements', brewKettleObstructionCheck],
   ['ptc-air-heating-elements', stegoPtcFanHeaterDepthReference],
   ['heated-hoses', gracoHeatedHoseBendReference],
   ['miniature-cartridge-heaters', tempcoMiniatureColdEndReference],
