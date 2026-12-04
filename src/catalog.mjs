@@ -4668,7 +4668,8 @@ export const products = [
       { table: [
         ['Input', 'What to provide'],
         [['Heating duty', '#circulation-heater-flow-and-power'], 'Normal liquid flow, inlet temperature and required outlet temperature. Include density or specify whether the flow is measured by mass or volume.'],
-        [['In-line oil heating', circulation + 'inline-oil/'], 'Give the oil grade, cold-start viscosity, minimum flow, allowable pressure drop and any limit on oil film temperature.'],
+        [['In-line oil heating', circulation + 'inline-oil/#inline-oil-heater-process-ports-and-control-range'], 'Give the oil grade, cold-start viscosity, minimum flow, allowable pressure drop and any limit on oil film temperature.'],
+        [['In-line compressed air heating', circulation + 'compressed-air/#compressed-air-heater-flow-and-heated-length'], 'State the reference basis and minimum air flow, inlet and target outlet temperatures, pressure and air-quality requirements. Check heated length and flow-dependent loading separately from the required heat duty.'],
         [['Industrial inline water heaters', circulation + 'inline-water/'], 'Give water treatment, the full flow range, target outlet temperature, chamber and port requirements, and allowed pressure drop.'],
         [['In-line process gas heating', circulation + 'process-gas/'], 'Give the gas composition, minimum and normal flow, inlet and outlet temperatures and allowable pressure drop. State the reference conditions for volumetric flow.'],
         ['Minimum flow and liquid properties', 'Low-flow conditions, fluid grade, viscosity and deposit history, plus any limit on liquid or film temperature.'],
@@ -4710,7 +4711,7 @@ export const products = [
         caption: 'In the dry-air example, 120 m³/h referenced to 20 °C and 1.01325 bar absolute represents about 17.4 m³/h at a 20 °C heater inlet at 7.00 bar absolute. Both represent about 0.0401 kg/s. Heating that flow from 20 °C to 80 °C requires about 2.42 kW delivered to the air, before losses.',
       }, table: [
         ['Review input', 'Include in your inquiry'],
-        ['Air flow and temperature rise', 'Give mass flow or the reference pressure and temperature for a volumetric rate. State minimum and maximum flow, supply temperature and target outlet temperature.'],
+        [['Air flow and temperature rise', '#compressed-air-heater-flow-and-heated-length'], 'Give mass flow or the reference pressure and temperature for a volumetric rate. State minimum and maximum flow, supply temperature and target outlet temperature.'],
         ['Chamber and connections', 'Give operating and design pressures, the allowable pressure drop, inlet and outlet connection sizes, air quality and space for the heater.'],
         [['Controls and documentation', '/temperature-controls/heater-control-panels/'], 'Specify voltage, phase, airflow and temperature sensing, required interlocks and limits, and project documentation and testing requirements.'],
         [['Provide airflow on a defined basis', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'State whether flow is quoted at standard conditions or at the heater inlet. Give the reference temperature and pressure for standard flow, or actual inlet temperature and pressure for volumetric flow at the heater.'],
@@ -4752,7 +4753,7 @@ export const products = [
         ['Sizing input', 'Include in your inquiry'],
         ['Oil grade and heat duty', 'Give the oil specification, inlet and outlet temperatures, flow units and required temperature rise. Include viscosity data and the oil supplier’s film temperature limit if applicable.'],
         [['Separate the process ports from the removable heater connection', '#inline-oil-heater-process-ports-and-control-range'], 'The cited NWHMTO drawing labels 1 in pipe inlet/outlet and a 2½ NPT heater screw plug. Keep these interfaces and the control scale separate from oil and pressure limits.'],
-        ['Flow and mechanical fit', 'Give the lowest operating flow, allowable pressure drop, chamber design pressure, connection drawing and access for removal or inspection.'],
+        [['Flow and mechanical fit', '#inline-oil-heater-process-ports-and-control-range'], 'Give the lowest operating flow, allowable pressure drop, chamber design pressure, connection drawing and access for removal or inspection.'],
         [['Controls and sensing', '/temperature-controls/heater-control-panels/'], 'Specify the supply, flow proving, temperature sensor positions, required shutdown interfaces and project documentation.'],
         [['Check the cold operating case at the heater inlet', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'Provide minimum flow at the coldest oil temperature, viscosity and inlet pressure. Give the sensor position, control range and available pump data so heating duty and pressure-drop limits can be reviewed together.'],
       ] },

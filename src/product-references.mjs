@@ -2978,6 +2978,7 @@ const airHeaterFlowAndHeatedLengthReference = [
   ],
   {
     anchor: 'compressed-air-heater-flow-and-heated-length',
+    answer: 'Check required air-heating duty and flow-dependent loading separately. In the cited 1/2 in Tempco LDA column, 2 SCFM permits up to 80 W per inch of heated length, while 10 SCFM permits up to 250 W per heated inch. The illustrative 600 W load therefore requires at least 7.5 in or 2.4 in of heated length under those respective loading conditions. The catalog A dimension is not a stated active length, and these linear-loading fields do not establish a compressed-air pressure rating or the flow needed for a chosen outlet temperature.',
     drawing: {
       src: '/assets/heatthermo-air-heater-flow-and-minimum-heated-length.webp', width: 2304, height: 1776,
       alt: 'Air heater heated-length calculation for 600 W at 2 and 10 SCFM, giving 7.5 and 2.4 in using Tempco LDA loading limits',
@@ -2987,6 +2988,7 @@ const airHeaterFlowAndHeatedLengthReference = [
       ['Tempco LDA reference', 'Published value or calculated check'],
       ['1/2 in diameter at 2 SCFM', '80 W per inch maximum; 600/80 = 7.5 in heated length'],
       ['1/2 in diameter at 10 SCFM', '250 W per inch maximum; 600/250 = 2.4 in heated length'],
+      ['Keep linear loading separate from surface loading', 'The 80 and 250 figures are watts per inch of heated length, not W/in² or W/cm². Converting to surface loading requires the actual active heating-surface geometry and area. The catalog heater diameter and A dimension alone do not identify that internal active surface.'],
       ['LDA00197 / LDA00198', 'Both 600 W, 1/2 in diameter, A = 5.5 in (139.7 mm), three-pin male insert; 120 V / 240 V, respectively'],
     ],
     tableNote: 'The source labels its flow values as standard cubic feet per minute; retain the manufacturer’s reference basis when reviewing an actual line flow. Its A dimension is a catalog drawing span, not a stated active length. Obtain the heated length and unheated sections for the chosen part. Tempco requires air flowing through this family and horizontal operation; the cited inlet limit is 250 °F (121 °C) and outlet limit 1,000 °F (538 °C). Confirm flow, pressure-temperature limits and the complete installation with the selected manufacturer. These LDA examples do not establish interchangeability or a HeatThermo pressure rating.',
@@ -3581,6 +3583,7 @@ const inlineOilInterfaceControlReference = [
   ],
   {
     anchor: 'inline-oil-heater-process-ports-and-control-range',
+    answer: 'Identify the process connections, removable heater interface and control scale separately. The cited Omega NWHMTO has 1 in pipe inlet/outlet labels and a 2½ NPT heater screw plug. Its 200–550°F integral thermostat scale converts to about 93.3–287.8°C; that is not an allowable oil inlet-temperature range or a fluid bulk/film-temperature rating. The listed 23 W/in² element loading also gives no numerical minimum cold-oil flow: review the exact oil, cold-start viscosity, available flow, pressure drop and protective controls for the selected assembly.',
     drawing: {
       src: '/assets/heatthermo-inline-oil-heater-process-ports-and-control-range.webp', width: 2304, height: 1776,
       alt: 'In-line oil circulation heater functional map separating 1 in process inlet and outlet from the 2.5 NPT heater screw plug, with thermostat scale and cold-start flow checks',
@@ -3591,6 +3594,7 @@ const inlineOilInterfaceControlReference = [
       ['Process inlet and outlet', '1 in pipe inlet; 1 in pipe outlet', 'Mating connection standard, pressure-temperature documentation and actual pipe layout'],
       ['Removable heater connection', '2½ NPT steel screw plug', 'Heater extraction envelope, seat and installed assembly drawing'],
       ['Integral thermostat', '200–550°F', 'Sensing point, oil bulk and film limits, independent limit and control sequence'],
+      ['Independent thermostat-scale conversion', '(200 − 32) × 5/9 ≈ 93.3°C; (550 − 32) × 5/9 ≈ 287.8°C', 'Scale conversion only. Oil operating limits, inlet minimum, chosen setpoint and independent trip require separate confirmation.'],
       ['Element surface loading', '23 W/in²', 'Oil viscosity at cold startup, available flow, heat transfer and permitted pressure drop'],
     ],
     tableNote: 'Nominal pipe/thread designations are not measured flow-bore diameters. The thermostat range is a control field, not a statement that the fluid must enter at 200°F or is permitted to operate at 550°F. Likewise, “150 Lb Construction” does not establish a universal 150 psi operating rating; obtain pressure-temperature qualification for the complete selected unit. The sheet gives no numerical minimum cold-oil flow. Provide the exact oil grade, viscosity versus temperature, supplier bulk/film limits, minimum inlet temperature, pump flow at that condition, allowable pressure drop, enabled heating stages, flow proving and independent temperature limits. A bulk energy balance using mass flow, specific heat and temperature rise supports duty sizing but does not establish a safe element film temperature or minimum flow. The cited light/medium oil example is not approval for every hydraulic or heat-transfer fluid, enclosure or pressure service.',
