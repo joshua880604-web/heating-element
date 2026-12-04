@@ -3933,6 +3933,7 @@ export const products = [
     ],
     use: 'Typical applications include field wiring in industrial thermocouple heads with a replaceable insert and a specified wiring diagram.',
     questions: [
+      ['Are Omega DRTB-K and DRTB-U equivalent because they use the same housing?', 'The cited ordering table lists CHROMEGA/ALOMEGA contacts for DRTB-K and copper/copper contacts for DRTB-U. They are different contact configurations. Review the actual thermocouple, transition temperatures and reference-junction compensation before substituting one for the other. The DRTB family temperature rating of −40 to 85 °C is also separate from the measuring tip’s temperature capability.'],
       ['Can a terminal block affect a thermocouple reading?', 'Dissimilar metals form thermoelectric junctions. The temperature at each transition and the terminal materials determine whether the added voltages cancel. Specify the thermocouple type, approved terminal materials and expected temperature gradients.'],
       ['How many terminal channels are needed for a duplex thermocouple?', 'A duplex probe has two separate sensing pairs, normally requiring four separate paths through the block. Identify both pairs and their polarities on the wiring diagram and include any isolation requirements.'],
     ],
@@ -4700,6 +4701,7 @@ export const products = [
     ],
     use: 'Typical inquiries include compressed air preheating and industrial equipment with a defined air flow and temperature requirement.',
     questions: [
+      ['Will heating compressed air reduce its pressure dew point?', 'A process heater alone does not remove water vapor. At unchanged pressure and water-vapor content, heating can reduce relative humidity without lowering the pressure dew point. Later cooling below the dew point can still cause condensation. Specify outlet temperature and required dryness separately, including pressure reference, sampling location and any moisture-removal equipment.'],
       ['What flow value is needed for a compressed air heater?', 'Give minimum, normal and maximum flow. Specify the temperature and pressure if the rate is volumetric, and identify whether it is referenced to standard conditions or actual line conditions.'],
       ['Do I use gauge pressure to convert a compressed-air volume rate?', 'Use absolute pressure and absolute temperature. Add the local atmospheric pressure to a gauge pressure before using it in the ideal-gas calculation. Record the reference conditions of the meter or compressor data.'],
       ['What else is needed for an in-line heater quote?', 'Provide the operating and design pressures, target outlet temperature, allowable pressure drop and connection drawings. Include the required flow proving, temperature limits and test documentation.'],
