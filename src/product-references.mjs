@@ -716,6 +716,7 @@ const tempcoCartridgeJunctionReference = [
   ],
   {
     anchor: 'cartridge-heater-tempco-junction-reference',
+    answer: 'Choose the sensing position as well as the thermocouple type and sheath connection. In the cited Tempco examples, TK1 is grounded at the disc end, TK2 is ungrounded 1/8 in behind the end disc, and TK3 is ungrounded at the heater’s center. The manufacturer describes TK3 as a heater-core measurement and advises against using it to control process temperature. Mark the required tool or process measurement point and confirm how the selected junction relates to it; a built-in Type K label alone does not establish that the intended point is being measured.',
     table: [
       ['Tempco option', 'Junction location', 'Sheath connection'],
       ['TK1', 'At the disc end', 'Grounded'],
@@ -2366,6 +2367,7 @@ const tempcoHighTempCartridgeLeadLimitsReference = [
   ],
   {
     anchor: 'tempco-high-temp-cartridge-lead-limits',
+    answer: 'Verify the selected sheath construction and each termination component at its own location. For the cited Tempco Type N termination, the lead wire is listed at 250°C and the splice sleeve at 200°C. At the existing illustrative 220°C splice position, the sleeve is 20°C above its listed rating, even though 220°C is 30°C below the wire’s separate rating. That local arithmetic does not qualify the assembly. Type N here is the manufacturer’s lead-termination code, not a thermocouple alloy designation; general sheath-temperature guidance cannot replace the actual component and installation limits.',
     drawing: {
       src: '/assets/heatthermo-cartridge-heater-lead-temperature-zones.webp', width: 2304, height: 1776,
       alt: 'Separate Type N cartridge heater thermal limits for the Tempco sheath, lead wires, and splice sleeve, with an illustrative hot splice.',
@@ -2376,6 +2378,7 @@ const tempcoHighTempCartridgeLeadLimitsReference = [
       ['Hi-Density heater sheath, application guidance p. 2-7', 'Up to 760 °C (1,400 °F)'],
       ['Type N standard fiberglass leads on HDC/HDM', '250 °C (482 °F)'],
       ['Type N silicone-coated fiberglass splice sleeving', '200 °C (392 °F)'],
+      ['Independent check at the illustrative 220°C splice position', '220 − 200 = 20°C above the sleeve rating; 250 − 220 = 30°C below the wire rating at that same comparison temperature. These are local arithmetic differences, not a verified thermal profile, a general operating margin or an approved setpoint.'],
       ['Type F standard lead wires on HDC/HDM', '450 °C (842 °F)'],
     ],
     tableNote: 'For an illustrative Type N splice position at 220 °C, the splice is above the listed 200 °C sleeving rating even though the wire is below its 250 °C rating. Confirm bore fit, duty, sheath temperature, cold-end projection and the temperature at each transition for the approved heater.',
