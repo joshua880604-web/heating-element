@@ -2359,6 +2359,7 @@ const tempcoScrewPlugImmersedLengthMatch = [
   ],
   {
     anchor: 'tempco-screw-plug-immersed-length-by-medium',
+    answer: 'Against the assumed 400 mm axial space, the catalog lengths of 206 and 248 mm leave nominal differences of 194 and 152 mm, while 635 mm exceeds the space by 235 mm. These subtractions apply only if the catalog dimension and available space use the same installed reference. They do not establish thread compatibility, liquid cover or suitability for the other service.',
     drawing: {
       src: '/assets/heatthermo-screw-plug-immersed-length-by-medium.webp', width: 2304, height: 1776,
       alt: 'Three Tempco 2 inch NPT screw plug heater catalog immersed lengths of 206, 248 and 635 millimetres compared with an illustrative 400 millimetre available depth',
@@ -2369,6 +2370,7 @@ const tempcoScrewPlugImmersedLengthMatch = [
       ['TSP01881', 'Clean water', 'Brass plug, copper sheath', '8⅛ in (206 mm)'],
       ['TSP01787', 'Process water', '304 stainless steel plug, Incoloy 800 sheath', '9¾ in (248 mm)'],
       ['TSP01620', 'Medium-weight oils and heat-transfer oils', 'Steel plug, steel sheath', '25 in (635 mm)'],
+      ['Independent 400 mm space screen', 'Same installed datum assumed; not a source model dimension', 'Check the full passing envelope, active start, fluid and sealing interface separately', '400 − 206 = 194 mm; 400 − 248 = 152 mm; 400 − 635 = −235 mm'],
     ],
     tableNote: 'For an illustrative 400 mm axial space referenced to the same datum, the 635 mm assembly exceeds that space by 235 mm. Check the mounted position, rotation and withdrawal path, first heated point, chemistry and minimum liquid level for the selected heater.',
     links: [['Check the installed port datum and heated start point', '#screw-plug-heater-insertion']],

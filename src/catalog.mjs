@@ -631,7 +631,9 @@ export const products = [
     comparison: [
       'Check Oil Heater Loading During Cold Start',
       'Review the conditions at the sheath for every state in which the heater can be on. If the heater runs before the pump starts, evaluate the stationary cold oil. For circulating operation, use the minimum flow or agitation that actually reaches the sheath.',
-      { anchor: 'oil-heater-cold-start', drawing: {
+      { anchor: 'oil-heater-cold-start',
+        answer: 'In this loading example, 1,200 W over 400 cm² is 3 W/cm². To reach the assumed comparison value of 2 W/cm², either reduce power to 800 W at the same active area or increase active area to 600 cm² while retaining 1,200 W. The 2 W/cm² value is an example condition, not an allowable loading for every oil or permission to heat with circulation stopped.',
+        drawing: {
         src: '/assets/heatthermo-oil-immersion-heater-cold-start.webp', width: 2304, height: 1776,
         alt: 'Oil reservoir illustration marking the minimum energized oil level and a worked comparison of heater watt density at 400 and 600 square centimeters',
         caption: 'In the worked comparison, 1,200 W over 400 cm² gives 3 W/cm². Increasing active sheath area to 600 cm² gives 2 W/cm² at the same power. Confirm suitable loading against the oil, cold-start circulation and actual installed clearances.',
@@ -640,8 +642,12 @@ export const products = [
         ['Before circulation starts', 'State whether the heater can be energized with the pump stopped. Give the exact oil grade, coldest oil temperature, viscosity at that temperature and lowest energized oil level.'],
         ['During circulating operation', 'Show the pickup, return and baffles on the tank drawing. Give the minimum circulation past the element so tank-wide flow can be related to local oil movement at the sheath.'],
         ['Compare power and heated area', 'At 400 cm², 800 W gives 2 W/cm² and 1,200 W gives 3 W/cm². If the design review calls for 2 W/cm² while retaining 1,200 W, the worked example requires 600 cm² of active sheath area. Check whether the larger bundle fits and stays submerged.'],
+        ['Different changes with the same calculated surface loading', 'Reducing 1,200 W to 800 W cuts total power by one third at unchanged active area. Increasing 400 cm² to 600 cm² adds 50% active area at unchanged total power. Both give 2 W/cm² in this example. One changes total power; the other requires more active area inside the tank. Review heat-up time and the actual bundle fit separately.'],
+        ['An unheated extension does not add active sheath area', 'For a cylindrical sheath, use π × sheath outside diameter × total active length with consistent units. Exclude unheated drops and cold ends. Increasing only the mounting stand-off or unheated length does not reduce the calculated watts per active square centimetre. Check the actual active-zone drawing, not overall length alone.'],
         [['Check the heated section at the lowest fill', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'Show the highest point of the active sheath and the lowest level at which heating is enabled from the same tank reference. Include the required level and high-temperature protection.'],
-      ], tableNote: 'These figures compare geometry and power for an example. Confirm the allowable surface loading and the bulk and film temperature limits for the specified oil and equipment.' },
+      ], tableNote: 'These figures compare geometry and power for an example. Confirm the allowable surface loading and the bulk and film temperature limits for the specified oil and equipment.',
+        links: [['Check the oil supplier’s circulation and temperature conditions', '#oil-heater-grade-viscosity-and-film-limit']],
+      },
     ],
     selection: [
       'Size an Oil Immersion Heater for the Reservoir',
@@ -650,7 +656,7 @@ export const products = [
         ['Design input', 'What to provide'],
         [['Convert actual oil working volume to mass at the stated temperature', '#oil-heater-volume-mass-and-density-reference'], 'The Mobiltherm example distinguishes 100 L at 15°C from 100 kg. Oil specific heat and the rest of the heat-duty inputs are still required.'],
         ['Oil grade and viscosity', 'Identify the lubricant, hydraulic oil or heat-transfer fluid. Include the cold-start temperature and available viscosity and film-temperature data.'],
-        [['Heat-up and surface loading', '/guides/heating-element-watt-density/'], 'Give oil mass or volume, required heat-up time, temperature rise and heat loss if known. Describe agitation, sludge or existing deposits.'],
+        [['Heat-up and surface loading', '#oil-heater-cold-start'], 'Give oil mass or volume, required heat-up time, temperature rise and heat loss if known. Describe agitation, sludge or existing deposits.'],
         ['Tank fit and oil level', 'Show the process connection, active length, insertion depth and removal clearance. Mark the minimum oil level relative to the heated section.'],
         [['Hydraulic tank immersion heaters', immersion + 'oil/hydraulic-tanks/'], 'For a hydraulic power unit, give the lowest running oil level, cold-start conditions and clearance from the pickup and return lines.'],
         [['Deep fryer heating elements', immersion + 'oil/deep-fryer/'], 'For a commercial fryer, send the oil well drawing, heater profile, basket clearance and original rating for each element.'],
@@ -669,6 +675,7 @@ export const products = [
       ],
     },
     questions: [
+      ['Will a longer unheated drop reduce an oil heater’s calculated watt density?', 'No. The calculation uses the active heated sheath area. An unheated extension may change the installed position, but it adds no active area. At the same 1,200 W, increasing actual active area from 400 to 600 cm² changes the example from 3 to 2 W/cm². Confirm oil-specific loading, circulation, full submergence and the revised bundle fit.'],
       ["Can I treat 100 litres of heat-transfer oil as 100 kilograms for heater sizing?", "Use the exact grade and density at the volume-measurement temperature. In the stated examples, 100 L at 15°C gives 88 kg for Mobiltherm 610 and 90.6 kg for Mobiltherm 611. These are typical-property calculations, not measured loads in a customer tank."],
       ["Can I use the published 15°C oil density with a volume measured at a higher temperature?", "Do not assume that density applies at the other temperature. Obtain mass directly or use the supplier’s density for the same grade and volume-measurement condition. Distinguish actual working volume from the tank’s nominal capacity."],
       ["Is oil mass enough to calculate immersion-heater kilowatts or warm-up time?", "No. Also obtain oil specific heat over the temperature span, starting and target temperatures, allowed time, vessel and accessory heat capacity, and heat losses. Review liquid level, circulation, film temperature and active sheath loading separately before selecting the installed heater."],
@@ -4494,7 +4501,7 @@ export const products = [
         ['Fit check', 'What to confirm'],
         [['Read the complete NPSM callout and selected sealing interface', '#screw-plug-npsm-callout-and-sealing-interface'], 'The Tempco source lists an O-ring family and optional NPT connection. Confirm the exact variant and mating seat rather than using nominal size or pitch alone.'],
         ['Thread and seal', 'Confirm the exact standard, such as NPT, BSPT or BSPP, where applicable. Mark the sealing method and installed reference face on the mating-port drawing.'],
-        ['Inside clearance', 'Show the length to the nearest wall or internal obstruction, the bundle diameter and orientation, and the minimum operating liquid level.'],
+        [['Inside clearance', '#tempco-screw-plug-immersed-length-by-medium'], 'Show the length to the nearest wall or internal obstruction, the bundle diameter and orientation, and the minimum operating liquid level.'],
         ['Terminal enclosure', 'Give the available envelope, cable-entry direction, ambient temperature and exposure to water, dust or cleaning. State the required enclosure rating if specified by the equipment design.'],
         [['Water tank service', immersion + 'low-watt-density-water/'], 'Provide the water chemistry and treatment, operating temperature, scale history and cleaning method. Use these conditions and the lowest operating level to review the wetted materials and usable heated area.'],
         [['Oil tank service', immersion + 'oil/'], 'Provide the exact oil grade, cold-start and operating temperatures, and circulation around the elements. Include the fluid supplier’s film temperature limit if available. Use these inputs to review local overheating and surface loading.'],
@@ -4538,13 +4545,16 @@ export const products = [
       'Use the rim or support face as the dimension reference and measure down into the tank. Check both the installed position during operation and the full path the heater takes during removal.',
       {
         anchor: 'over-the-side-rim-and-lift-clearance',
+        answer: 'The rim-layout example gives 245 − 210 = 35 mm of liquid cover above the highest active sheath. This geometry example does not meet the cited PD411 manual’s 6–8 in cover guidance: 6 in is 152.4 mm, already 117.4 mm more than the example. Confirm the selected heater’s applicable requirement separately from its riser length, bottom clearance and lift-out height.',
         table: [
           ['Fit check', 'How to read the installed drawing'],
           [['Liquid cover at the highest heated point', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'In a tank example, the lowest liquid surface while heating is 210 mm below the rim and the highest active sheath surface is 245 mm below it. The difference is 35 mm of liquid cover. Compare that value with the specified minimum.'],
+          ['Compare the geometry example with the cited manual', 'PD411 gives 6–8 in above the effective heated portion, equivalent to 152.4–203.2 mm. Compared with 35 mm in this separate rim-layout example, the shortfall is 117.4 mm at the 6 in end and 168.2 mm at the 8 in end. Do not use the example’s positive cover as installation acceptance; obtain the selected unit’s required cover and operating-level protection.'],
           ['Clearance below the heater', 'If the lowest point of the sheath is 390 mm below the rim and a rack immediately beneath it is 420 mm below the rim, the vertical gap is 30 mm. Check the closest clearances to walls, racks and baskets in each operating position.'],
           ['Lift-out path above the rim', 'In the worked straight-lift example, the lowest sheath point is 390 mm below the rim and the top of the terminal enclosure starts 120 mm above it. The top reaches 510 mm above the rim when the lowest point reaches rim level. Check the opening and allow additional clearance for full withdrawal, handling and lifting equipment.'],
           ['Maximum fill and splashing', 'Check the highest liquid level and splash or cleaning exposure at the support, lead entry and terminal enclosure. Compare those conditions with the specified protection for the assembly.'],
         ],
+        links: [['Compare liquid cover with the cited installation guidance', '#over-the-side-heater-catalog-tank-clearance']],
       },
     ],
     selection: [
@@ -4561,7 +4571,7 @@ export const products = [
         ['Formed leg below the work area', 'Show the horizontal reach, clearance under the rack, and the path the full element must follow to lift out. Identify obstructions in both the normal and lowered rack positions.'],
         [['Drum or pail installation', immersion + 'drum/'], 'Give the container opening or rim profile, available insertion depth and clearances to the walls and bottom.'],
         [['Concrete curing tank installation', immersion + 'over-the-side/curing-tanks/'], 'Give the rim profile, bath fill range, specimen rack and loading path, and the heat-up and holding duty.'],
-        [['Minimum liquid level', '/glossary/#minimum-submergence'], 'Lowest operating level, including drawdown and other normal level changes. Mark the clearance above the entire heated span.'],
+        [['Minimum liquid level', '#over-the-side-rim-and-lift-clearance'], 'Lowest operating level, including drawdown and other normal level changes. Mark the clearance above the entire heated span.'],
         ['Heated section and bottom clearance', 'Start and end of the active zone, tank bottom, baskets, racks and any parts the heater must clear during use and removal.'],
         [['Compare straight and circular catalog clearances', '#over-the-side-heater-catalog-tank-clearance'], 'The TLS and KTLS reference parts have the same power, supply and riser length but different minimum tank-clearance dimensions. Check liquid cover and bottom support separately.'],
       ] },
@@ -4570,6 +4580,7 @@ export const products = [
     related: ['plating-tank-heaters', 'immersion-heaters', 'flanged-immersion', 'screw-plug-immersion', 'circulation-heaters'],
     guides: ['immersion-heater-sizing', 'choose-a-heating-element', 'heating-element-watt-density'],
     questions: [
+      ['Does the rim drawing’s 35 mm cover satisfy the cited PD411 guidance?', 'No. The 35 mm value belongs to a geometry example. PD411 gives 6–8 in, or 152.4–203.2 mm, above the effective heated portion. Even the 6 in end exceeds the example by 117.4 mm. Establish the applicable cover and level protection for the actual heater rather than treating the diagram as an approved installation.'],
       ['When does an over-the-side heater suit a process tank?', 'Consider this mounting when the vessel can be accessed from above and the rim or an independent support can carry the assembly. Confirm the path for insertion and removal. A flanged or screw plug design uses a compatible tank connection instead.'],
       ['How do I specify immersion depth and the cold zone?', 'Show the mounting reference, minimum liquid level, tank bottom and the boundaries of the heated section on the drawing. These dimensions define where the unheated section passes through the liquid surface and where the active section remains submerged.'],
       ['What must be checked before choosing the sheath and power?', 'Provide the liquid composition, volume, operating temperature range and warm-up target. Include agitation or flow, possible deposits, minimum level and the available electrical supply so the element surface loading and materials can be evaluated.'],
