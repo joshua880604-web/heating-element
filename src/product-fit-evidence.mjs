@@ -15,6 +15,7 @@ export const productFitEvidence = [
       ', require the heated section to remain immersed and restrict use to metal drums, containers or heat-resistant tanks. Those instructions do not establish approval for a plastic IBC. Check the actual tote, liquid and heater configuration together.',
     ], {
       anchor: 'ibc-material-and-minimum-level',
+      answer: 'An opening that admits the heater and an external metal cage do not establish approval for direct immersion heating in a plastic IBC liner. Check the actual tote, liner, liquid and heater together. In this page’s separate geometry example, 180 − 140 = 40 mm of cover only describes the height difference; it does not establish container suitability, required submergence or a low-level cutoff setting.',
       table: [
         ['Installation question', 'How to check it'],
         ['Is this container suitable?', 'Identify the tote, liner and seal materials and their permitted service conditions. Review the local heated-sheath exposure and installed separation from the wall, not only the target bulk-liquid temperature. A metal cage does not change the liner material.'],

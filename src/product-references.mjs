@@ -3855,6 +3855,32 @@ const waterLoadingActiveAreaReference = [
       ['Calculate tubular loading from diameter and active centerline length', '/guides/heating-element-watt-density/#tubular-watt-density-examples'],
       ['Check water-service and wetted-material fields separately', '/heating-elements/immersion-heaters/copper/#copper-water-heater-wetted-materials'],
       ['Check the active span at the lowest liquid level', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
+      ['Compare loading reduction with the active-area increase', '#water-heater-loading-percent-and-active-area'],
+    ],
+  },
+];
+
+const waterLoadingPercentageCheck = [
+  'Water Heater Loading: A 20% Reduction Requires 25% More Active Area at the Same Power',
+  [
+    'The 3 kW / 60 W/in² and 3 kW / 48 W/in² fields in the ',
+    ['Tempco screw plug catalog, pp. 11-15 and 11-14', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
+    ', are the source inputs already compared on this page. The percentages below use different denominators: loading changes relative to the original 60 W/in², while required area changes relative to the original 50 in². Keep the original power fixed for this arithmetic.',
+  ], {
+    anchor: 'water-heater-loading-percent-and-active-area',
+    answer: 'At the same 3,000 W, reducing nominal loading from 60 to 48 W/in² is a 20% loading reduction. Required active area changes from 50 to 62.5 in², which is a 25% increase. These are reciprocal comparisons, not conflicting percentages, and they do not establish an energy saving or an allowable loading for every water condition.',
+    table: [
+      ['Independent comparison', 'Calculation and interpretation'],
+      ['Change in nominal surface loading', '(60 − 48) / 60 = 0.20, or a 20% reduction relative to the original loading. The new value is 0.80 times the original; the total power in this comparison stays 3,000 W.'],
+      ['Area at each displayed loading', 'Area = power / loading. At 60 W/in²: 3,000 / 60 = 50 in². At 48 W/in²: 3,000 / 48 = 62.5 in². These are areas implied by nominal catalog fields, not measured manufacturing areas.'],
+      ['Change in required active area', '(62.5 − 50) / 50 = 0.25, or 25% more area. Equivalently, at fixed power, 1 / 0.80 = 1.25 times the original area. A 20% loading reduction therefore does not mean only 20% more active area.'],
+      ['Keep area separate from installed length', 'Using 1 in² = 6.4516 cm², the calculated areas are 322.58 and 403.225 cm². Obtain actual tube outside diameters and active centerline lengths, including active bends and excluding cold ends. These areas do not determine the axial insertion length or folded bundle envelope by themselves.'],
+      ['What this comparison cannot establish', 'Both nominal power fields remain 3 kW. The source examples also differ in materials and water-service labels. These calculations alone do not demonstrate a fixed energy saving, heat-up-time change, scale reduction or longer life. Review chemistry, temperature, circulation, deposits, actual surface loading, tank fit and minimum liquid cover for the selected heater.'],
+    ],
+    tableNote: 'The source examples are TSP01881 in the clean-water family and TSP01787 in the process-water family. Their nominal fields support the stated arithmetic, not a controlled performance test or HeatThermo manufacturing specification. Neither 48 nor 60 W/in² is adopted here as a universal allowable value. Confirm the actual assembly drawing, material and operating conditions before selecting the design.',
+    links: [
+      ['Retain the source models and original 50 / 62.5 in² comparison', '#low-watt-density-water-heater-active-area'],
+      ['Calculate actual tubular surface area from the active centerline', '/guides/heating-element-watt-density/#tubular-watt-density-examples'],
     ],
   },
 ];
@@ -5235,6 +5261,7 @@ const referenceEntries = [
   ['copper-immersion-heaters', copperWaterWettedMaterialReference],
   ['copper-immersion-heaters', copperEqualLoadReplacementCheck],
   ['low-watt-density-water-heating-elements', waterLoadingActiveAreaReference],
+  ['low-watt-density-water-heating-elements', waterLoadingPercentageCheck],
   ['thermostatic-immersion-heaters', immersionThermostatContactLoadReference],
   ['food-thermocouple-probes', foodTipThreadDepthReference],
   ['waterproof-thermocouples', waterproofM12BoundaryReference],
