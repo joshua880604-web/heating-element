@@ -2916,6 +2916,7 @@ const oilGradeViscosityReference = [
   ],
   {
     anchor: 'oil-heater-grade-viscosity-and-film-limit',
+    answer: 'Matching oil temperature limits do not establish the same permissible heater loading. The cited Mobiltherm 610 and 611 both have recommended closed-system bulk and oil-film maxima of 315°C and 330°C, but their listed viscosities at 40°C are 113 and 490 mm²/s. ExxonMobil specifies forced circulation for these heat-transfer oils. Use the exact grade’s viscosity at the actual starting temperature and verify local oil movement, deposits and film-temperature limits before selecting active sheath area or enabling heat before circulation starts.',
     drawing: {
       src: '/assets/heatthermo-oil-grade-viscosity-and-temperature-limits.webp', width: 2304, height: 1776,
       alt: 'Oil immersion heater selection chart comparing Mobiltherm 610 and 611 viscosity at 40 °C and their closed-system bulk and film temperature limits',
@@ -4875,6 +4876,7 @@ const oilVolumeMassDensityReference = [
   ],
   {
     anchor: 'oil-heater-volume-mass-and-density-reference',
+    answer: 'Use the oil grade and the temperature at which its working volume is measured. With the cited 15°C densities and an independently assumed 100 L also measured at 15°C, Mobiltherm 610 gives 88 kg and Mobiltherm 611 gives 90.6 kg. Neither load is 100 kg. A hot measured volume requires the appropriate same-condition density or a direct mass measurement; mass alone still does not provide oil heat capacity, heat losses, heater kW or warm-up time.',
     drawing: {
       src: '/assets/heatthermo-oil-heater-volume-mass-and-density-reference.webp', width: 2304, height: 1776,
       alt: 'Oil immersion heater mass-input reference using Mobiltherm 610 and 611 densities of 0.880 and 0.906 kg per litre at 15 C, calculating 88 and 90.6 kg for separate assumed 100 litre loads measured at the same temperature',
