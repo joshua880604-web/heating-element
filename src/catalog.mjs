@@ -1132,8 +1132,8 @@ export const products = [
         [['3D printer hotend cartridge', cartridge + '3d-printer/#hotend-heater-cartridge-resistance-check'], 'Include the heater block drawing, per-cartridge electrical rating and hotend harness connection.'],
         [['Right-angle lead exit', cartridge + 'right-angle/#tempco-r1-copper-elbow-reference'], 'Mark the bore entry, cold-end length and exit direction. Show the space for the elbow, wires and service access.'],
         [['Ceramic cartridge construction', cartridge + 'ceramic/'], 'Give the body material, installed interface, heating zone and lead protection.'],
-        [['Square cartridge profile', cartridge + 'square/'], 'Give the finished opening dimensions, corner geometry, face contact and lead clearance.'],
-        [['Finned cartridge for moving air', cartridge + 'finned/'], 'Give the fin envelope, mounting, available airflow and electrical rating.'],
+        [['Square cartridge profile', cartridge + 'square/#square-cartridge-heater-face-and-pocket-fit'], 'Give the finished opening dimensions, corner geometry, face contact and lead clearance.'],
+        [['Finned cartridge for moving air', cartridge + 'finned/#finned-cartridge-air-and-liquid-duty'], 'Give the fin envelope, mounting, available airflow and electrical rating.'],
         [['Low-voltage DC cartridge heaters', cartridge + 'low-voltage-dc/'], 'Give the voltage at the heater, watts per circuit, harness current and cold-end dimensions.'],
         [['Low density cartridge heaters', cartridge + 'low-density/#low-density-cartridge-nominal-and-actual-diameter'], 'Give the active diameter and length, power and bore fit to compare average sheath loading and heat-up duty.'],
         [['High-temperature cartridge heaters', cartridge + 'high-temperature/'], 'Provide bore fit, circuit load and tool temperatures. Locate the heated span, cold end and lead transition on the same drawing.'],
@@ -1195,7 +1195,7 @@ export const products = [
       'Show the heater and the finished pocket in section. Mark contact faces, corner clearance, installed depth and room at the lead end.',
       { table: [
         ['Drawing detail', 'What to provide'],
-        ['Section and corners', 'Give the body and pocket dimensions across flats, corner geometry and both sets of tolerances. Mark the faces intended to transfer heat.'],
+        [['Section and corners', '#square-cartridge-heater-face-and-pocket-fit'], 'Give the body and pocket dimensions across flats, corner geometry and both sets of tolerances. Mark the faces intended to transfer heat.'],
         ['Length and access', 'Dimension the pocket depth, seated length, active section and cold end. Show the lead exit, orientation and removal path.'],
         [['Electrical and thermal duty', '/guides/heating-element-resistance/'], 'Give watts per heater, supply voltage, tool material, operating temperatures and duty cycle.'],
         [['Match the pocket corner profile at depth', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Give the width across flats and the corner radius along the usable pocket, including at the bottom. Compare the heater insertion and removal paths so corner interference can be checked with the drawing.'],
@@ -1256,7 +1256,7 @@ export const products = [
       'Show a section through the air path and mark the supported body and lead exit. Include clearances around the fins and wiring.',
       { table: [
         ['Design detail', 'What to provide'],
-        ['Finned envelope', 'Give body diameter, maximum fin diameter, pitch and active length. Mark bare areas at supports and the lead transition.'],
+        [['Finned envelope', '#finned-cartridge-air-and-liquid-duty'], 'Give body diameter, maximum fin diameter, pitch and active length. Mark bare areas at supports and the lead transition.'],
         ['Airflow and duty', 'Give the air direction, minimum airflow while energized, normal flow and inlet conditions. Include target outlet temperature and duty cycle.'],
         ['Single-end termination', 'Show mounting and lead clearance, exit direction, supply voltage, watts per heater and terminal position.'],
         [['Check the active airflow through the fins', '/guides/heating-element-watt-density/#surface-watt-density'], 'Dimension the section of each fin pack inside the air stream and any open bypass around it. Provide minimum flow through the installed housing, along with the heat load and clearance for cleaning.'],
