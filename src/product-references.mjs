@@ -846,8 +846,9 @@ const handheldThermocoupleReaderReference = [
   'Testo lists a Type K instrument range of −50 to +1,000 °C for both readers. Check the probe’s temperature limits, contact geometry and connector separately before choosing the complete measurement setup.',
   {
     anchor: 'handheld-type-k-reader-comparison',
+    answer: 'Choose the handheld reader by input count, then check the actual probe and measurement conditions. Testo 925 has one Type K input; Testo 922 has two inputs and a differential display. Both readers list a −50 to +1,000 °C instrument range, but that range does not rate every attached probe. The optional 0602 0393 surface probe lists −60 to +300 °C and a short-term limit of +500 °C; the short-term limit does not establish suitability for sustained measurements at 350 °C. Testo specifies reader accuracy separately from probe accuracy. Keep the selected model’s units, accuracy conditions and digit allowance, and evaluate probe tolerance and surface contact separately. Readings of 80 °C and 65 °C differ by 15 K; this subtraction does not establish the accuracy of the difference.',
     table: [
-      ['Testo model', 'Channels and display', 'Probes listed in the kit'],
+      ['Testo model', 'Inputs / display', 'Included probes'],
       [['testo 925 (0563 0925)', 'https://www.testo.com/en-US/testo-925/p/0563-0925'], 'One Type K input for spot readings at one location.', 'One Class 1 Type K probe, part 0602 4093.'],
       [['testo 922 (0563 0922)', 'https://www.testo.com/en-US/testo-922/p/0563-0922'], 'Two Type K inputs with a differential temperature display for comparing two points.', 'Two Class 1 Type K probes, part 0602 4093.'],
     ],
@@ -866,14 +867,15 @@ const wirelessThermocoupleSystemReference = [
   'Specify how often the logger must record a temperature and how soon that reading must reach the receiving system. Check both intervals with the receiver, network and alarm settings you intend to use.',
   {
     anchor: 'wireless-thermocouple-receiver-and-reporting',
+    answer: 'Select the receiving architecture and distinguish measurement time from data delivery. In the cited local MadgeTech RFTCTemp2000A setup, a separate RFC1000 transceiver connects to a Windows PC running MadgeTech 4; Testo Saveris 2-T3 uses Wi-Fi and the Testo Cloud. Saveris measurement and communication intervals are separate and depend on the cited Cloud plan. With a supported Advanced configuration measuring every 5 minutes and communicating every 15 minutes, three measurements per channel are scheduled in each upload period. That calculation does not guarantee delivery time or recovery after a dropout. Verify the actual receiver, licence and network configuration, then compare original measurement timestamps with arrival times, missing records, duplicates and stale-value indications during a controlled interruption test.',
     table: [
-      ['Manufacturer model', 'Thermocouple input and receiving system', 'Recording and reporting settings'],
+      ['Model', 'Input / receiver', 'Timing / memory'],
       ['MadgeTech RFTCTemp2000A', 'One external thermocouple input plus an internal ambient channel. The local PC setup uses a separate RFC1000 transceiver connected by USB to a Windows PC running MadgeTech 4.', 'The listed measurement interval is 1 second to 24 hours, with 16,128 stored readings per channel. Verify the update time at the PC during the site trial.'],
       ['Testo Saveris 2-T3 (0572 2033)', 'Two external J, K or T thermocouple inputs. The logger sends readings to the Testo Cloud over Wi-Fi.', 'Measurement and communication intervals are configured separately. Testo lists 15 minutes to 24 hours for each interval on Basic and 1 minute to 24 hours on Advanced. The operating manual lists memory for 10,000 readings per channel.'],
     ],
     tableNote: 'On Testo Advanced, a 5-minute measuring interval and a 15-minute communication interval schedule three measurements per channel in each upload period. Record both the measurement times and when the data becomes available. In a test setup, interrupt the link briefly and check which readings are available after reconnection.',
     links: [
-      ['Compare thermocouple logger recording intervals', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-catalog-comparison'],
+      ['Compare measurement timing and record plans', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-channel-timing-and-record-plan'],
       ['View the MadgeTech RFTCTemp2000A specifications', 'https://www.madgetech.com/download/rftctemp2000a-specification-sheet/?wpdmdl=201638'],
       ['View the MadgeTech RFTCTemp2000A receiver setup', 'https://www.madgetech.com/download/rftctemp2000a-product-user-guide/?wpdmdl=201634'],
       ['View the Testo Saveris 2 data sheet', 'https://static.testo.com/image/upload/US/testo-saveris-2-datasheet-us.pdf'],
