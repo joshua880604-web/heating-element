@@ -15,6 +15,7 @@ export const airMeasurementEvidence = [
       ', describe a resistance coil inside a ceramic insulator, housed in rectangular stainless steel tubing with remaining voids filled with magnesium oxide. This identifies the internal construction; the appearance of a ceramic terminal insulator alone does not establish it.',
     ], {
       anchor: 'ceramic-finned-strip-construction-and-slots',
+      answer: 'Confirm internal construction and mounting hardware before substituting a finned ceramic strip heater. Tempco describes a ceramic-insulated coil and magnesium-oxide fill inside a metal sheath; an external ceramic terminal does not identify that construction. Its nominal 2 × 1⅜ in fin envelope excludes tabs, terminals and wiring space. This family lists a 5/16 × 1/2 in standard slot and a 1/2 × 5/8 in secondary-bushing slot for 300 V and above. Verify the actual voltage, selected bushing, fastener, mounting centers and allowed movement together. These catalog dimensions do not establish an interchangeable assembly or its permitted loading at the installed airflow.',
       table: [
         ['Published construction or dimension', 'Replacement check'],
         ['Internal insulation and outer fins', 'The source specifies the internal ceramic and magnesium-oxide fill separately from the 304 stainless steel sheath and nickel-plated steel fins, with stainless steel fins optional. Identify the actual section and materials rather than selecting by the terminal’s appearance.'],

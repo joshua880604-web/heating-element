@@ -356,8 +356,9 @@ const finnedStripReplacementReference = [
   ],
   {
     anchor: 'finned-strip-catalog-replacement-examples',
+    answer: 'Match voltage as well as power when replacing a finned strip heater. The cited Tempco CSF00519 and CSF00520 both have a 10½ in catalog length, 350 W rating and T1 terminals, but require 120 V and 240 V respectively. Independently calculated nominal resistance is about 41.14 Ω and 164.57 Ω at those rated points; these are not measured cold-resistance acceptance limits. Catalog length and terminal type alone do not confirm active length, mounting centers, fin clearance or the actual airflow through the installed heater.',
     table: [
-      ['Tempco part number', 'Catalog length', 'Rated power', 'Rated voltage'],
+      ['Tempco part', 'Catalog length', 'Power', 'Voltage'],
       ['CSF00519', '266.7 mm', '350 W', '120 V'],
       ['CSF00520', '266.7 mm', '350 W', '240 V'],
     ],
@@ -374,6 +375,7 @@ const stripSlotReference = [
   ],
   {
     anchor: 'strip-heater-channel-slot-reference',
+    answer: 'Slot length is not the available one-way expansion travel. In the independent example, a 1/4 in shank centered in a 1/2 in long slot leaves (1/2 − 1/4) ÷ 2 = 1/8 in, or 3.175 mm, in either direction before tolerances. Measure the actual starting position and compare available movement with relative heater-to-support growth. The separate 0.96 mm free-growth example does not approve the mount. For the cited Tempco family, tab support permits movement at the opposite end from the fixed terminal end, while surface heating uses full-length contact clamping; follow the instructions for the selected arrangement.',
     table: [
       ['Tempco slot configuration', 'Width × length, in', 'Width × length, mm'],
       ['Standard', '5/16 × 1/2', '7.94 × 12.70'],

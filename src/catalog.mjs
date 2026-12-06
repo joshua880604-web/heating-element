@@ -5160,6 +5160,7 @@ export const products = [
       { anchor: 'strip-heater-mounting-layout', table: [
         ['Drawing detail', 'What to mark'],
         ['Heated surface', 'Mating surface dimensions and finish, tool material, heated length and any cold ends.'],
+        [['Slot length versus one-way movement', '#strip-heater-channel-slot-reference'], 'Record slot length and width, shank diameter, installed starting position and the direction of relative expansion. The centered-shank example assumes equal travel both ways; the full slot length is not expansion clearance. Verify tolerances and that the selected fastening arrangement actually permits the required movement.'],
         [['Clamps and holes', contactHeaterMounting], 'Hole and slot positions, allowable contact pressure or retention method, and clearance for thermal expansion.'],
         ['Terminals and leads', 'Terminal position, lead exit direction, space for tools and operating temperature near the termination.'],
         [['Mica-insulated contact strip', strip + 'mica/#mica-strip-heater-terminal-layout-and-width'], 'Show the flat mating area, heater thickness, clamping points and clearance around the electrical terminals.'],
@@ -5272,7 +5273,7 @@ export const products = [
           ['Average approach air speed', 'For a 200 × 100 mm duct carrying 180 m³/h, divide 0.05 m³/s by the gross area of 0.020 m² to get 2.5 m/s. This is the average before the heater bank. To assess local flow over the fins, review the open area and flow distribution at the bank.'],
           [['Temperature rise at reduced airflow', '/heating-elements/duct-heaters/#duct-heater-power-and-staging'], 'If 1.5 kW is transferred to air at an inlet density of 1.20 kg/m³ and a specific heat of 1.005 kJ/(kg·°C), the estimated mixed-air temperature rise is 24.9 °C at 180 m³/h and 37.3 °C at 120 m³/h. Specify the minimum airflow and permitted watts for each power stage.'],
           ['Flow through each row', 'Mark fin spacing, row layout, baffles and gaps around the bank. Air bypass or uneven flow can leave part of the heater with less cooling than the duct average suggests.'],
-          [['Finned ceramic strip heaters', strip + 'finned/ceramic/'], 'Give the specified ceramic insulation construction, channel profile, fin envelope and allowed pressure drop.'],
+          [['Finned ceramic strip heaters', strip + 'finned/ceramic/#ceramic-finned-strip-construction-and-slots'], 'Give the specified ceramic insulation construction, channel profile, fin envelope and allowed pressure drop.'],
           [['Fan and airflow limits', '/heating-elements/duct-heaters/'], 'Use measured or specified flow at operating conditions, including the filter and damper states that limit flow. Include available fan pressure and any airflow or independent overtemperature protection specified for the equipment.'],
         ],
       },
@@ -5290,6 +5291,7 @@ export const products = [
         ['Mounting', 'Show the support surface, slot width and length, and the distance between the centers of the slots. Mark the locating end and any movement allowed by the assembly.', 'Show the tube centerline, overall shape and support locations.'],
         ['Air path', 'Show the opening across the strip and clearance above the fins.', 'Show the clearance around the tube and any spacing between runs.'],
         ['Replacement circuit', 'Confirm voltage, watts, circuit separation and terminal positions against the strip drawing.', 'Confirm voltage, number of circuits and terminal access at the mounting flange or supports.'],
+        [['Voltage-specific replacement load', '#finned-strip-catalog-replacement-examples'], 'For the cited 350 W strips, independently calculated rated-load current is 350/120 ≈ 2.92 A or 350/240 ≈ 1.46 A per strip. These values do not specify cold current, terminal capacity or complete circuit protection.', 'Use the selected tubular heater’s own voltage, watts per circuit and circuit drawing; a matching power or footprint does not identify the load.'],
       ], links: [
         ['Check the catalog length, terminal format and voltage examples', '#finned-strip-catalog-replacement-examples'],
         ['Review U-shaped, W-shaped and flange-mounted tubular profiles', tubular + 'finned/#finned-heater-drawing'],
@@ -10484,6 +10486,7 @@ export const products = [
       'Use the installed view to check how much air passes through the fins and how the terminal end is supported. Send the original heater and housing drawings for a replacement.',
       { anchor: 'finned-ceramic-strip-air-path', table: [
         ['Assembly detail', 'What to verify'],
+        [['Bushing, slot and fastener basis', '#ceramic-finned-strip-construction-and-slots'], 'Identify the rated heater-circuit voltage, required insulating bushing and matching slot/fastener on the same drawing. Give mounting-center coordinates and permitted thermal movement. A higher-voltage replacement cannot be assumed to retain the standard-slot hardware.'],
         [['Ceramic and channel construction', strip + 'ceramic/'], 'Specify the channel profile and required internal insulation construction. Give the active length and temperature at the termination separately.'],
         [['Fin pack and air path', strip + 'finned/'], 'Mark fin height, width and pitch, minimum airflow through the pack, available pressure drop and clearance for cleaning or removal.'],
         ['Mounting and clearances', 'Give mounting ear dimensions and hole centers and show the positions of nearby metal panels and other heater stages. Allow for expansion and approved electrical clearances.'],
