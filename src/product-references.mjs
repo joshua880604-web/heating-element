@@ -2040,8 +2040,9 @@ const tempcoTubularElectricalByDiameterReference = [
   ],
   {
     anchor: 'tempco-tubular-electrical-by-diameter',
+    answer: 'Check voltage and current independently for the selected diameter and construction. In the cited Tempco table, the 0.260 in group lists 250 V maximum and 15 A maximum; the 0.315 in group lists 480 V and 30 A. A proposed 480 V circuit therefore fails the 0.260 in voltage screen even if its current is below 15 A. A larger-diameter row that passes these two screens still requires review of actual part ratings, heated length, resistance, surface loading, formation and terminations. The table does not establish that every product of that diameter can use the maximum voltage and current together.',
     table: [
-      ['Nominal sheath diameter', 'Listed maximum voltage', 'Listed maximum current', 'Listed range of sheath length'],
+      ['Nominal OD', 'Max. voltage', 'Max. current', 'Sheath length'],
       ['0.260 in (6.6 mm)', '250 V', '15 A', '11–200 in'],
       ['0.315 in (8.0 mm)', '480 V', '30 A', '11–200 in'],
       ['0.375 in (9.5 mm)', '600 V', '30 A', '11–200 in'],
@@ -2484,13 +2485,14 @@ const tempcoTubularCatalogPartMatch = [
   ],
   {
     anchor: 'tempco-tubular-same-length-part-match',
+    answer: 'Matching sheath length and heated length does not establish the same fit or electrical load. The cited Tempco THE04009 and THE04019 both list 30 in sheath length, 25 in heated length and 240 V, but their listed diameters and powers are 0.260 in / 600 W and 0.315 in / 800 W. Against the independently assumed 0.300 in local opening, the nominal diameter differences are +0.040 in and −0.015 in respectively. These local comparisons omit tolerances and the full formed installation path. Confirm the exact part, complete profile, terminals and permitted equipment load before choosing a replacement.',
     drawing: {
       src: '/assets/heatthermo-tubular-same-length-part-match.webp', width: 2304, height: 1776,
       alt: 'Tempco THE04009 and THE04019 tubular elements with the same 30 inch sheath and 25 inch heated length but different diameters and wattages',
       caption: 'The two catalog models share the 30 in sheath length, 25 in heated length and 240 V rating. THE04009 is listed at Ø0.260 in and 600 W. THE04019 is listed at Ø0.315 in and 800 W.',
     },
     table: [
-      ['Tempco part number', 'Listed sheath outside diameter', 'Rated voltage and power', 'Sheath and heated lengths'],
+      ['Tempco part', 'Sheath OD', 'Rating', 'Sheath / heated length'],
       ['THE04009', 'Ø0.260 in', '240 V, 600 W', '30 in sheath, 25 in heated'],
       ['THE04019', 'Ø0.315 in', '240 V, 800 W', '30 in sheath, 25 in heated'],
     ],

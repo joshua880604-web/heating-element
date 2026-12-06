@@ -79,6 +79,7 @@ export const keywordProductEvidence = [
       ', attach fin-width and pitch conditions to their maximum linear power-density table. A replacement with the same sheath diameter and wattage cannot be screened from diameter alone if its fins have changed.',
     ], {
       anchor: 'finned-tubular-heater-fin-width-pitch-and-loading',
+      answer: 'Keep fin width and fins per inch with the linear-loading value. For the cited Tempco 0.315 in sheath, 84 W per linear inch applies to 3/8 in fins at 4.5–5 fins/in. The source calls for 83% of that value with 5/16 in fins or fewer than 4.5 fins/in: 84 × 0.83 = 69.72 W/in. The existing hypothetical 900 W over 12 active inches gives 75 W/in, above that derated comparison value. A nominal fin-envelope fit does not settle this loading check. Verify the selected construction, finish, actual airflow and inlet conditions separately; W/in is neither sheath W/in² nor a required fan flow.',
       table: [
         ['Tempco source condition or screening example', 'Value and how to use it'],
         ['0.315 in sheath reference', 'The source lists 84 W per linear inch for this diameter. Its table values are for 3/8 in fins at 4.5–5 fins/in. This is a linear loading field, not 84 W/in² or an airflow requirement.'],
