@@ -1620,12 +1620,16 @@ const robertshawBulbFitReference = [
   'These two listed models have 36 in capillaries. Their sensing bulbs have different diameters and lengths.',
   {
     anchor: 'robertshaw-5300-bulb-dimensions',
+    answer: 'Match the sensing bulb and contact duty separately when replacing a capillary thermostat. Robertshaw 5300-711 and 5300-761 both have 36 in capillaries, but their bulbs are 3/8 × 5-5/8 in and 3/16 × 12-5/8 in respectively. In the independent 7 in usable straight-pocket example, length subtraction leaves 1-3/8 in for the shorter bulb; the longer bulb exceeds the pocket by 5-5/8 in. These figures do not verify the bore, stop, fitting or sensing position. Both listings specify 120/277 V AC, 50 VA pilot duty. That is a control-circuit rating, not a 50 A contact rating or approval to switch the heater directly. Match the actual control load, switching action, setpoint range, capillary route and mounting drawing.',
     table: [
-      ['Robertshaw model', 'Capillary length', 'Bulb diameter × length', 'Adjustable range'],
+      ['Robertshaw model', 'Capillary', 'Bulb Ø × length', 'Setpoint range'],
       [['5300-711', 'https://www.robertshaw.com/parts/hot-thermostats/5300-series-electric-thermostat/5300-711/'], '36 in', '3/8 × 5-5/8 in', '200–400 °F'],
       [['5300-761', 'https://www.robertshaw.com/parts/hot-thermostats/5300-series-electric-thermostat/5300-761/'], '36 in', '3/16 × 12-5/8 in', '100–450 °F'],
     ],
     tableNote: 'Both OEM listings specify 120/277 V AC, 50 VA pilot duty. Confirm the switch action, circuit rating, usable pocket depth, sensing position and capillary routing when selecting a replacement.',
+    links: [
+      ['Compare automatic switching and reset conditions', '/temperature-controls/bimetal-switches/#wika-tfs135-switch-reset-reference'],
+    ],
   },
 ];
 
@@ -2035,13 +2039,17 @@ const wikaTfs135ResetReference = [
   ],
   {
     anchor: 'wika-tfs135-switch-reset-reference',
+    answer: 'Specify the opening point, automatic reset and connector-dependent contact load separately. WIKA TFS135 has a fixed nominal switching temperature selected in 5 K steps from 50 to 130 °C, with ±5 K switch-point accuracy. Its normally closed contact opens on rising temperature and returns after cooling; the cited reset difference is typically 15–30 K. A measured opening at 100 °C therefore gives a typical 70–85 °C reset estimate, not a guaranteed reset tolerance. At 250 V AC, 50 Hz and resistive load, WIKA lists 2.5 A for the rectangular connector version and 1 A for M12 × 1. An independent 400 W, 250 V resistive-load calculation gives 1.6 A, above the M12 rating. Passing a current comparison alone does not approve the application. Check the actual connector temperature, mounting, circuit and permitted equipment restart behavior.',
     table: [
-      ['Specification', 'WIKA published data'],
+      ['Field', 'Published condition'],
       ['Nominal switching temperature choices', '50–130 °C, in 5 K steps'],
       ['Switch point accuracy', '±5 K'],
       ['Reset relative to the switching temperature', 'Typically 15–30 K lower'],
     ],
     tableNote: 'The example uses a measured switching temperature of 100 °C, giving a typical reset estimate of 70–85 °C. Verify actual opening and closing points, mounting, contact rating and required equipment reset behavior.',
+    links: [
+      ['Compare remote sensing-bulb fit and pilot-duty contacts', '/temperature-controls/capillary-thermostats/#robertshaw-5300-bulb-dimensions'],
+    ],
   },
 ];
 
