@@ -3371,13 +3371,14 @@ const nozzleBandLeadWidthReference = [
   ],
   {
     anchor: 'nozzle-band-lead-exit-and-width',
+    answer: 'Keep the lead position with the width and construction type. The cited one-piece Tempco W2 and W4 both have a 7/8 in minimum inside diameter, but W2 needs at least 1⅛ in width with its lead exit opposite the gap, while W4 needs at least 1 in with its exit next to the gap. The existing assumed 1 in axial land is 1/8 in short of the W2 minimum and exactly at the W4 minimum. That exact nominal match provides no allowance relative to the stated minimum; it does not confirm an installed fit. Check the actual band width, tolerances, shoulders, clamp and lead envelope. The cited W2 option excludes two-piece and one-piece expandable constructions.',
     drawing: {
       src: '/assets/heatthermo-nozzle-band-lead-exit-and-width.webp', width: 2304, height: 1776,
       alt: 'Nozzle band heater reference showing W2 lead exit 180 degrees from the gap and comparing one-piece W2 and W4 minimum widths of 1-1/8 and 1 in',
       caption: 'In the cited one-piece constructions, W2 exits opposite the gap and requires at least 1-1/8 in width, while W4 exits next to the gap and requires at least 1 in. A 1 in usable axial land meets the W4 width minimum but is 1/8 in short of the W2 minimum. This checks a catalog minimum, not the complete installed fit.',
     },
     table: [
-      ['Tempco one-piece termination', 'Minimum inside diameter', 'Minimum width / lead location'],
+      ['One-piece type', 'Min. ID', 'Min. width / lead exit'],
       ['W2', '7/8 in', '1-1/8 in = 28.575 mm; 180° from the gap, edge of width'],
       ['W4', '7/8 in', '1 in = 25.4 mm; next to the gap, edge of width'],
     ],
@@ -4692,13 +4693,14 @@ const extruderBandClampWidthReference = [
   ],
   {
     anchor: 'extruder-band-clamp-style-and-zone-width',
+    answer: 'Check the minimum axial width again when the clamp style changes. The cited Tempco two-piece ceramic Type B bracket and Type F flange options both have a 4 in minimum inside diameter, but their minimum widths are 1 in and 2.5 in respectively. The existing independent 2 in usable-zone example is 1 in above the Type B minimum and 0.5 in below the Type F minimum. These differences compare construction minima; the first is not spare installed clearance or proof that a selected band fits. Confirm its ordered width, diameter and tolerances, then show clamp and terminal projections, tool access, adjacent zones and the removal path.',
     drawing: {
       src: '/assets/heatthermo-extruder-band-clamp-style-and-zone-width.webp', width: 2304, height: 1776,
       alt: 'Extruder barrel ceramic band reference comparing two-piece Type B bracket and Type F flange clamp minimum widths of 25.4 and 63.5 mm at a common 101.6 mm minimum inside diameter, with a 50.8 mm zone-width example',
       caption: 'Source two-piece options: Type B has a minimum ID of 4 in (101.6 mm) and minimum width of 1 in (25.4 mm); Type F has the same minimum ID but a minimum width of 2.5 in (63.5 mm). The bars compare only axial minimum widths. No clamp projection, screw position, terminal envelope, gap or complete heater dimensions are inferred.',
     },
     table: [
-      ['Two-piece source clamp option', 'Minimum inside diameter', 'Minimum axial width'],
+      ['Two-piece type', 'Min. ID', 'Min. axial width'],
       ['Type B — built-in bracket, standard', '4 in / 101.6 mm', '1 in / 25.4 mm'],
       ['Type F — bent-up flange, ears', '4 in / 101.6 mm', '2.5 in / 63.5 mm'],
       ['Independent available-zone example', 'Confirm the actual barrel fit separately', '2 in / 50.8 mm usable axial width'],
