@@ -3115,13 +3115,14 @@ const micaStripTerminationReference = [
   ],
   {
     anchor: 'mica-strip-heater-terminal-layout-and-width',
+    answer: 'Select the termination before using a general strip-width minimum. Tempco’s cited family lists 5/8 in as a general minimum that may vary with termination; its T1 and T2 screw-terminal layouts require at least 7/8 in, while T3 requires 2 in. The shown T2/T3 post-terminal spacing A is 3/4 in for 8-32 posts and 7/8 in for 10-32 posts. That is terminal center spacing, not a mounting-slot pattern. Confirm the selected post type, actual terminal coordinates, connector and insulation space, and the mounting and heated-track drawing. The source requires full-length contact and suitable clamping for surface heating; the minimum-width table alone does not establish an installed fit.',
     drawing: {
       src: '/assets/heatthermo-mica-strip-heater-terminal-layout-and-width.webp', width: 2304, height: 1776,
       alt: 'Mica strip heater terminal layouts T1, T2 and T3 with minimum strip widths and separate center-to-center spacing for 8-32 and 10-32 posts',
       caption: 'The cited T1 and T2 layouts require at least 7/8 in (22.225 mm) width, while T3 requires 2 in (50.8 mm). The sketches identify termination arrangements rather than production dimensions. Terminal spacing and mounting-slot centers are separate requirements.',
     },
     table: [
-      ['Tempco termination style', 'Screw-terminal arrangement', 'Published minimum width'],
+      ['Terminal type', 'Post arrangement', 'Min. strip width'],
       ['T1', 'At opposite ends', '7/8 in = 22.225 mm'],
       ['T2', 'Tandem at one end', '7/8 in = 22.225 mm'],
       ['T3', 'Parallel at one end', '2 in = 50.8 mm'],
@@ -3401,13 +3402,14 @@ const ceramicStripVoltageMountReference = [
   ],
   {
     anchor: 'ceramic-strip-catalog-voltage-and-mounting',
+    answer: 'Match the voltage and mounting construction as well as the length and watts. Tempco lists CSH00024 at 120 V and CSH00025 at 240 V, both 400 W with a 12 in catalog length, T2 terminals and mounting tabs. Their calculated rated-load resistances are 36 Ω and 144 Ω; these do not define cold-resistance acceptance limits. Check the actual part marking, supply, tab pattern, terminal projection and active span on the selected drawing. A Type L end-exit lead option is not the same tabbed assembly: the cited catalog excludes mounting tabs with that termination. Apply the appropriate tab-supported or surface-clamped installation instructions.',
     drawing: {
       src: '/assets/heatthermo-ceramic-strip-catalog-voltage-and-mounting.webp', width: 2304, height: 1776,
       alt: 'Ceramic channel strip heater comparison of CSH00024 at 120 V and CSH00025 at 240 V, both 400 W with T2 terminals, mounting tabs and 12 in catalog length',
       caption: 'The cited nominal section is 1 in × 5/16 in, and the catalog length is 12 in (304.8 mm). Calculating V²/P gives 36 Ω for CSH00024 and 144 Ω for CSH00025 at their respective rated conditions. These derived values are not a cold-resistance acceptance range, and the outline does not supply tab-hole coordinates or an active length.',
     },
     table: [
-      ['Tempco ceramic channel strip', 'Catalog voltage and power', 'Derived V²/P at rated conditions'],
+      ['Tempco part', 'Listed rating / length', 'Nominal V²/P'],
       ['CSH00024', '120 V; 400 W; 12 in catalog length', '120² / 400 = 36 Ω'],
       ['CSH00025', '240 V; 400 W; 12 in catalog length', '240² / 400 = 144 Ω'],
     ],
