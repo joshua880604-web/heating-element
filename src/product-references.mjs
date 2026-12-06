@@ -585,6 +585,7 @@ const scrPhaseConfigurationReference = [
   ],
   {
     anchor: 'scr-power-controller-phase-configuration',
+    answer: 'Specify the load connection and current in each supply line before selecting a three-phase SCR controller. Eurotherm describes EPack 2PH as two-leg control for three-phase loads, particularly balanced loads; EPack 3PH controls all three legs and is described for unbalanced loads as well. In the independent balanced 18 kW, 400 V delta example at full conduction, each 6 kW branch carries 15 A while each supply line carries about 26.0 A. Use the line-current basis for the controller review, then check the selected topology, firing mode, cold-load behavior and thermal ratings. The example is not a wiring diagram or an unbalanced-load calculation.',
     table: [
       ['Eurotherm variant', 'Manufacturer description', 'What to confirm on the equipment drawing'],
       ['EPack 2PH', 'Three-phase, two-leg control, described as suited to balanced loads.', 'Confirm the load balance during operation and that the proposed wiring and firing mode are supported.'],
@@ -4114,6 +4115,7 @@ const limitRelayResetTimerReference = [
   ],
   {
     anchor: 'temperature-limit-relay-reset-and-fault-timer',
+    answer: 'Specify the complete heater shutdown and restart sequence, not only a normally open or normally closed contact. Omega CN7430 and CN7434 have different relay arrangements, while the manual separately configures output state, reset and power-restoration behavior. Its InPt input-fault timer is OFF or 0.1–540.0 minutes. Independently converting 0.1 minute gives 6 seconds; this is neither a recommended delay nor the total time to remove heater power. The timer acts on a fault recognized by the controller. Verify detection, output action, the external cutoff device and the actual heater state through trip, power return, reset and restart.',
     drawing: {
       src: '/assets/heatthermo-temperature-limit-relay-reset-and-fault-timer.webp', width: 2304, height: 1776,
       alt: 'Temperature limit controller reference comparing CN7430 NO and CN7434 NO plus NC relays, separate automatic and manual reset settings and input fault timing in minutes before verified heater cutoff',
