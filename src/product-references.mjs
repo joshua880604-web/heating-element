@@ -1029,6 +1029,7 @@ const pidControllerOutputReference = [
   'These Omron E5CC-U examples share a 48 × 48 mm front panel, a nominal 45 × 45 mm cutout for individual mounting and a 100–240 V AC supply. Check the socket and wiring clearance behind the panel when replacing the controller.',
   {
     anchor: 'pid-controller-output-model-comparison',
+    answer: 'Match the complete PID controller order code to the receiving device. The cited Omron E5CC-U versions offer a 3 A, 250 V AC resistive relay contact, a 12 V DC ±20% SSR drive limited to 21 mA, or a linear current output with a 500 Ω maximum load. In the independent 1,200 W at 230 V example, rated heater current is about 5.22 A, above the relay contact rating. Use the SSR drive to operate a compatible control input, and select the external power device for the heater circuit. Confirm the actual output terminals, supply and mounting details before replacing the controller.',
     table: [
       ['Omron order code', 'Main control output', 'What to check on the receiving device'],
       ['E5CC-RW2AUM-000', 'SPDT relay contact rated 3 A at 250 V AC for a resistive load.', 'Check the load and switching duty. For a contactor coil, confirm coil voltage, inrush and the applicable inductive contact rating.'],
@@ -1423,6 +1424,7 @@ const omronSsrHeatSinkReference = [
   ],
   {
     anchor: 'omron-g3na-ssr-heatsink-reference',
+    answer: 'Check an SSR’s load rating at the installed air temperature and with the specified heat sink. Omron lists G3NA-225B-UTU at up to 25 A with its specified heat-sink arrangement and up to 4 A without a heat sink, both at 40 °C. The independent 2.88 kW, 240 V resistive-heater example draws 12 A at rated conditions and exceeds the no-heat-sink limit by 8 A. Being below 25 A is only one comparison: verify the exact relay variant, control input, heat sink, mounting, neighboring devices and current-versus-ambient curve for the installed assembly.',
     table: [
       ['Omron model', 'With specified heat sink', 'Without heat sink'],
       ['G3NA-210B-UTU', '0.1–10 A', '0.1–4 A'],
