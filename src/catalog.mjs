@@ -1719,10 +1719,10 @@ export const products = [
         caption: 'The section is a geometry example. With a tube centerline 14.0 ± 0.5 mm below the finished face, a tube outside diameter of 8.0 ± 0.1 mm and a hole depth of 7.0 ± 0.3 mm including the drill point, the minimum separation along the illustrated axis is 2.15 mm. Confirm the required clearance on the approved drawing.',
       }, table: [
         ['Configuration', 'What to include'],
-        [['Aluminum heating platens', '/heating-elements/cast-in-heaters/aluminum-platens/'], 'Give the plate outline, thickness, contact-face dimensions, flatness and hole or slot positions. Mark machined areas and active zones.'],
+        [['Aluminum heating platens', '/heating-elements/cast-in-heaters/aluminum-platens/#aluminum-platen-part-number-voltage-and-hole-layout'], 'Give the plate outline, thickness, contact-face dimensions, flatness and hole or slot positions. Mark machined areas and active zones.'],
         [['Cast-in steam iron soleplates', '/heating-elements/cast-in-heaters/steam-irons/'], 'Show the heat path, steam passages, mounting points, finish and original temperature control interfaces.'],
         ['Cast aluminum band', 'Give barrel diameter and profile, axial width, split or clamp locations and bolt access. Include radial space at the terminals.'],
-        [['Cast barrel extrusion heaters', '/heating-elements/cast-in-heaters/extruder-barrel/'], 'Provide the split casting and barrel drawings, power zones, fin envelope and cooling-air path.'],
+        [['Cast barrel extrusion heaters', '/heating-elements/cast-in-heaters/extruder-barrel/#cast-barrel-matched-halves-and-per-half-rating'], 'Provide the split casting and barrel drawings, power zones, fin envelope and cooling-air path.'],
         ['Electrical rating and control by zone', 'For each zone, record rated voltage and watts, circuit terminals, heated footprint and sensor bore on the same drawing. Include the surface temperature at the control point, the allowed temperature variation and where that variation is measured.'],
         ['Blind-hole depth over a buried tube', 'Dimension the deepest point of the hole and the tube envelope from the finished face. In the example, the shallowest tube surface is 13.5 − 8.1 ÷ 2 = 9.45 mm deep. The hole can reach 7.30 mm, leaving 2.15 mm along the shown axis. Check lateral clearance over the full tube route and the required separation for the actual assembly.'],
         [['Machined contact face and buried element clearance', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Show the machining allowance, hole depths and buried element layout from the contact face. Specify the required flatness with its measurement temperature and support condition. Include the control sensor location and where surface uniformity will be checked.'],
@@ -7651,6 +7651,7 @@ export const products = [
       { table: [
         ['Design input', 'What to specify'],
         ['Working face and attachment', 'Give the contact area, flatness, tool load, clamping conditions and mounting references.'],
+        [['Supply rating versus matching outline', '#aluminum-platen-part-number-voltage-and-hole-layout'], 'Record voltage, phase, watts per zone and actual terminal assignments alongside the mechanical drawing. The cited 10 kW platens have calculated rated line currents of 12.03 A at 480 V and 24.06 A at 240 V; this does not reveal their internal connection or select circuit protection. Obtain hole coordinates and the buried-element route separately.'],
         [['Replaceable cartridge layout and service', cartridge], 'Show available bore depth and removal clearance for the cartridges.'],
         [['Machining over a cast-in element', '/heating-elements/cast-in-heaters/#cast-in-heater-machining-clearance'], 'Use the finished face to dimension hole depth and the buried element envelope. Include the terminals and machining restrictions on the platen drawing.'],
         [['Temperature uniformity', contactHeaterMounting], 'Define measuring locations, setpoint, tool contact conditions, stabilization time and permissible variation.'],
@@ -10854,6 +10855,7 @@ export const products = [
       'Dimension each zone from the same barrel reference. Mark which surfaces are machined for contact and which dimensions limit the shroud or wiring.',
       { anchor: 'cast-barrel-heater-zone-and-cooling', table: [
         ['Design detail', 'What to provide'],
+        [['Matched halves and per-half load', '#cast-barrel-matched-halves-and-per-half-rating'], 'Record the identifying marks and drawings for both halves, each half’s voltage and watts, and the actual circuit connections. Retaining one half requires confirmation of the paired bore, clamping and cooling interfaces; two equal electrical ratings do not prove a matched casting. Use the actual supplier’s fastening procedure for that assembly.'],
         [['Barrel fit and split orientation', band + 'extruder-barrel/'], 'Give the barrel diameter, axial zone width, clear installation envelope, split orientation and how each half can be removed.'],
         [['Casting and embedded heater', '/heating-elements/cast-in-heaters/'], 'Show machining, bosses, fasteners, terminal exits and heated spans. Give the specified casting and element materials if the equipment drawing calls for them.'],
         [['Air-cooling layout', '/heating-elements/duct-heaters/'], 'Show the fins, air direction and opening, shroud and fan arrangement. Include minimum airflow and surroundings where cooling is required.'],
