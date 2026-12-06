@@ -1528,6 +1528,7 @@ const harviaSaunaElementRatingsReference = [
   'Check the published parts list for the exact stove and supply. Harvia lists two voltage and wattage pairs for the same Cilindro replacement element in this example.',
   {
     anchor: 'harvia-cilindro-dual-rating-reference',
+    answer: 'Match the exact replacement part to the stove parts list and the voltage across each element. Harvia publishes 2,000 W at 208 V and 2,650 W at 240 V for SPY10-0017I. A fixed-resistance estimate from the 240 V rating gives about 1,990 W at 208 V; retain the published 2,000 W rating for that part rather than replacing it with the estimate. The separate 3,500 W references SPY10-0006 and SPY10-0007 are listed for 208 V and 240 V respectively. Matching watts alone therefore does not identify a replacement. Confirm the connection diagram, tube profile, supports and terminals for the selected stove.',
     table: [
       ['Harvia catalog reference', 'Voltage across one element', 'Published power per element'],
       [['SPY10-0017I', 'https://www.harvia.com/en-US/products/SPY10-0017I/heating-element-2650w-240v-2000w208v-hitemp'], '208 V / 240 V', '2,000 W at 208 V / 2,650 W at 240 V'],
@@ -2137,8 +2138,9 @@ const tempcoIncoloy800And840Reference = [
   ],
   {
     anchor: 'tempco-incoloy-800-and-840',
+    answer: 'Specify the full alloy designation and material record with the actual heating duty. Tempco lists Alloy 800 at 30–35% nickel and 19–23% chromium, and Alloy 840 at 18–20% nickel and 18–22% chromium. Both carry a listed 1,600°F (871°C) sheath maximum in that catalog; this common ceiling does not establish interchangeability or an allowable process-fluid temperature. The cited Special Metals bulletin identifies Alloy 800 as UNS N08800 and distinguishes it from 800H and 800HT. Confirm the specified grade, product form and applicable material requirements, then review sheath temperature, medium, deposits, active area and loading separately.',
     table: [
-      ['Tempco sheath grade', 'Listed nickel', 'Listed chromium', 'Listed maximum sheath temperature'],
+      ['Tempco grade', 'Ni (%)', 'Cr (%)', 'Sheath limit'],
       ['Alloy 800', '30–35%', '19–23%', '1,600 °F (871 °C)'],
       ['Alloy 840', '18–20%', '18–22%', '1,600 °F (871 °C)'],
     ],
