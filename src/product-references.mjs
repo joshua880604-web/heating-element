@@ -696,12 +696,14 @@ const tempcoCartridgeHeatedLengthReference = [
   ],
   {
     anchor: 'high-density-cartridge-tempco-heated-length',
+    answer: 'Use the active heated length rather than the full body when calculating sheath loading. In the cited standard Hi-Density Type N lead-termination example, 6 − 3/8 − 1/4 = 5⅜ in of effective heated length. With the drawing’s independently assumed actual diameter of 0.500 in and 300 W, that gives about 35.53 W/in²; using the full 6 in instead gives about 31.83 W/in². These are calculation results, not permitted loadings for an arbitrary bore. Cold sections vary with the selected construction and termination.',
     table: [
       ['Dimension', 'Catalog example'],
       ['Overall heater body length', '6 in'],
       ['Unheated lead end', '3/8 in'],
       ['Unheated disc end', '1/4 in'],
       ['Effective heated length', '5-3/8 in'],
+      ['Independent loading calculation used in the drawing', 'For the assumed actual 0.500 in diameter and 300 W: 300 ÷ (π × 0.500 × 5.375) ≈ 35.53 W/in². Substituting the full 6 in body gives about 31.83 W/in² and includes unheated surface. The diameter and power are illustrative inputs, not a selected Tempco part or a HeatThermo rating.'],
     ],
     tableNote: 'The illustrated diameter and wattage are calculation inputs. The catalog’s maximum recommended watt density chart uses an oxidized mild steel block and a thermocouple 1/2 in from the heater. Review the actual bore fit, tool material, sensor placement and operating temperature for the proposed loading.',
   },
@@ -1977,12 +1979,13 @@ const tempcoMiniatureColdEndReference = [
   ],
   {
     anchor: 'tempco-miniature-cartridge-cold-end-reference',
+    answer: 'A minimum unheated lead-end length does not state the actual active length. For the cited 1/8 in series, Type M3 requires at least 0.50 in at the lead end and Type W at least 0.25 in. On a nominal 1.25 in body, subtracting those minima leaves upper bounds of 0.75 in (19.05 mm) and 1.00 in (25.40 mm) before any tip or other cold sections are deducted. A longer actual cold section reduces the remaining span further. These nominal-body bounds exclude sheath-length tolerance. Confirm the selected size and termination’s winding drawing before calculating heated area.',
     table: [
       ['Termination for the 1/8 in series', 'Minimum lead-end unheated section', 'Remaining length on a 1.25 in body'],
       ['Type M3, fluoropolymer end plug and leads', '0.50 in', '0.75 in before any other unheated length'],
       ['Type W, stainless steel braid', '0.25 in', '1.00 in before any other unheated length'],
     ],
-    tableNote: 'The remaining length is a dimensional upper bound before the tip and any other cold sections are allowed for. Verify the active length, lead clearance and surface loading of the approved configuration.',
+    tableNote: 'The remaining length is a dimensional upper bound before the tip and any other cold sections are allowed for. Verify the active length, lead clearance and surface loading of the approved configuration. These are nominal-body calculations; actual sheath-length tolerance is not included and must be considered separately.',
   },
 ];
 
@@ -2418,6 +2421,7 @@ const tempcoMiniatureCatalogSizeMatch = [
   ],
   {
     anchor: 'tempco-miniature-cartridge-part-size-match',
+    answer: 'Matching voltage, watts and sheath length does not establish the same bore fit. The cited Type M3 parts HDC35002 and HDC35016 both list 24 V, 25 W and a 1¼ in sheath, but their derived body limits are 0.151–0.155 in and 0.182–0.186 in. In the existing independently assumed exact 0.160 in bore, the first has 0.005–0.009 in total cold diametral clearance; the second exceeds the bore by 0.022–0.026 in. This compares cold dimensions only, without bore tolerance, shape errors or hot-fit acceptance.',
     drawing: {
       src: '/assets/heatthermo-miniature-cartridge-part-size-match.webp', width: 2304, height: 1776,
       alt: 'Miniature Tempco cartridge heaters HDC35002 and HDC35016 showing their diameter limits against an illustrative 0.160 inch bore',
