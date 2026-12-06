@@ -1563,8 +1563,8 @@ export const products = [
       { table: [
         ['Configuration', 'Confirm before quoting'],
         [['Band construction and installation access', '#band-heater-construction-fit'], 'Check whether the barrel end is accessible and how much radial room is available for the selected clamp and band.'],
-        [['Mica band heaters', band + 'mica/'], 'Check the available radial space, surface fit and clamp arrangement for the thinner layered construction.'],
-        [['Ceramic band heaters', band + 'ceramic/'], 'Account for the thickness of the ceramic insulation, outer cover and clamping hardware. Provide the target barrel temperature and surrounding clearance.'],
+        [['Mica band heaters', band + 'mica/#tempco-mica-band-clamp-limits'], 'Check the available radial space, surface fit and clamp arrangement for the thinner layered construction.'],
+        [['Ceramic band heaters', band + 'ceramic/#tempco-ceramic-band-radial-build'], 'Account for the thickness of the ceramic insulation, outer cover and clamping hardware. Provide the target barrel temperature and surrounding clearance.'],
         [['Nozzle band heaters', band + 'nozzle/'], 'For a compact injection or extrusion nozzle, show the contact diameter, usable width, clamping gap and lead exit.'],
         [['Extruder barrel heaters', band + 'extruder-barrel/'], 'Give the barrel outside diameter, axial width and power of each zone, including cutouts and clamp clearance.'],
         [['Band heaters with a thermocouple', band + 'with-thermocouple/'], 'Mark the sensing point and identify the heater and sensor connections separately.'],
@@ -1790,7 +1790,8 @@ export const products = [
       { table: [
         ['Drawing detail', 'What to confirm'],
         ['Barrel contact', 'Measure the outside diameter at the heating zone and mark grooves, steps or gaps that could interrupt band contact.'],
-        ['Installation access', 'Show how the heater will pass over the barrel or how a split band will be fitted around it.'],
+        [['Installation access', '#tempco-mica-band-clamp-limits'], 'Show how the heater will pass over the barrel or how a split band will be fitted around it.'],
+        [['Per-half ratings and installed circuit', '#mica-band-heater-two-piece-half-ratings'], 'For a two-piece replacement, give each half’s marking, voltage and watts, the complete assembly rating and the actual terminal-link diagram. Identify whether the quoted rating belongs to a half or the whole band; two mechanical halves alone do not identify the electrical network.'],
         ['Leads and terminals', 'Mark the terminal position relative to the clamp. Include the available cable bend space and any cover or guard.'],
       ] },
     ],
@@ -1822,7 +1823,8 @@ export const products = [
       { table: [
         ['Installation detail', 'What to confirm'],
         ['Heated zone', 'Provide the usable width and show adjacent heater bands, probe openings and mounting features.'],
-        ['Radial envelope', 'Include clearance for the band construction, the fasteners and access to tighten or remove the clamp.'],
+        [['Radial envelope', '#tempco-ceramic-band-radial-build'], 'Include clearance for the band construction, the fasteners and access to tighten or remove the clamp.'],
+        [['Per-circuit load at each termination', '#ceramic-band-heater-terminal-current-per-circuit'], 'Give the voltage, watts and terminal assignment for each circuit, the selected lead-wire or screw termination and its installed temperature. Include the cover, conductor route and access; an acceptable body-to-guard fit does not establish electrical or terminal compatibility.'],
         ['Electrical connections', 'Identify the voltage and power per band or section, lead exit location and any terminal enclosure.'],
         [['Check the space above each terminal and clamp', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Dimension from the barrel surface to the inner guard and mark the clamp and terminal positions. Use their installed maximum projection and cable bend envelope to verify access, including where adjacent bands are close together.'],
       ] },

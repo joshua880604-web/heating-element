@@ -12,6 +12,7 @@ export const ceramicAndTraceEvidence = [
       ', gives different maximum currents for lead-wire and screw terminations. Confirm the electrical circuit as well as the band’s mechanical fit when replacing a heater or changing its termination.',
     ], {
       anchor: 'ceramic-band-heater-terminal-current-per-circuit',
+      answer: 'Compare the current of the actual electrical circuit with the selected termination’s limit. Tempco lists 12.5 A per circuit for lead-wire termination and 25 A for screw termination in the cited ceramic-band family. The existing hypothetical single 4,800 W circuit at 240 V gives 20 A nominally: above the lead-wire field and below the screw-terminal field. That comparison alone does not approve either the heater or its wiring. Verify the circuit diagram, voltage and tolerances, terminal temperature, conductor and enclosure requirements; mechanical halves or extra terminals do not establish how the load is connected.',
       table: [
         ['Tempco source field or nominal example', 'Termination and circuit check'],
         ['Lead-wire termination', 'The cited family lists 12.5 A maximum per circuit for lead-wire termination. This is not a statement that any fitted lead, connector or junction box can carry that current at every temperature.'],

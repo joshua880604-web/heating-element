@@ -2199,13 +2199,14 @@ const tempcoMicaBandClampLimitsReference = [
   ],
   {
     anchor: 'tempco-mica-band-clamp-limits',
+    answer: 'Check both construction minima before selecting the strap and termination. For the existing illustrative 1½ in barrel diameter and 1 in usable width, only SB among the three cited Tempco rows meets both minimum-size screens; NB and NS exceed the available diameter and width. These are construction limits, not the ordered band diameter. Match the actual band fit to the measured barrel and confirm its gap, clamp, termination and installation path. Tempco notes that actual minima depend on the combination of termination and construction or strap style.',
     drawing: {
       src: '/assets/heatthermo-mica-band-heater-clamp-envelope.webp', width: 2304, height: 1776,
       alt: 'Comparison of Tempco Duraband SB, NB and NS minimum bore and width against an illustrative one and a half inch barrel land.',
       caption: 'The example has a 1½ in diameter and 1 in of usable width. Of the three Tempco Duraband rows shown, SB is the only one whose diameter and width minima both fit.',
     },
     table: [
-      ['Duraband style', 'Minimum inside diameter', 'Minimum width'],
+      ['Duraband style', 'Min. ID', 'Min. width'],
       ['SB', '7/8 in', '3/4 in'],
       ['NB', '2 in', '1¼ in'],
       ['NS', '3 in', '1¼ in'],
@@ -2223,13 +2224,14 @@ const tempcoCeramicBandRadialBuildReference = [
   ],
   {
     anchor: 'tempco-ceramic-band-radial-build',
+    answer: 'Use the selected radial build on both sides of the barrel, then check hardware separately. In the cited Tempco default thickness column, a standard-insulation 4 in inside-diameter band has 5/8 in build per side: 4 + 2 × 0.625 = 5.25 in nominal body outside diameter. The existing assumed concentric 5.5 in guard opening leaves (5.5 − 5.25)/2 = 0.125 in radial room to the body. This excludes clamps, terminals, tolerances and removal space. Confirm the selected insulation and thickness option on the actual drawing; the body-only calculation does not establish a complete installed envelope.',
     drawing: {
       src: '/assets/heatthermo-ceramic-band-heater-guard-clearance.webp', width: 2304, height: 1776,
       alt: 'Concentric section showing a four inch barrel, five and one-quarter inch ceramic heater body and five and one-half inch guard opening.',
       caption: 'Adding Tempco’s listed 5/8 in standard radial thickness on each side of a nominal 4 in barrel gives 5¼ in body outside diameter. The example 5½ in guard opening leaves 1/8 in radial clearance to that body.',
     },
     table: [
-      ['Inside diameter band', 'Standard insulation overall thickness', 'Double insulation overall thickness'],
+      ['Inside diameter', 'Standard radial build', 'Double radial build'],
       ['Less than 4 in', '1/2 in', '11/16 in'],
       ['4 in or greater, standard column', '5/8 in', '3/4 in'],
     ],

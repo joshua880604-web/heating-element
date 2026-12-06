@@ -57,6 +57,7 @@ export const keywordProductEvidence = [
       ', describes a two-piece construction for cylinders where the heater cannot be slipped over the end. It states that two-piece band heaters are rated in watts and volts per half when ordering. Keep that supplier-specific convention separate from a complete assembly’s electrical drawing and nameplate.',
     ], {
       anchor: 'mica-band-heater-two-piece-half-ratings',
+      answer: 'Record the rating of each half and the complete circuit rather than inferring the electrical arrangement from a physical split. Tempco’s cited Duraband ordering convention states watts and volts per half. In the existing hypothetical pair rated 500 W at 240 V per half, each nominal resistance is 115.2 Ω. With 240 V across each half, total nominal power is 1,000 W; a mathematical series representation of the same resistances across 240 V gives 250 W total. These are different hypothetical circuits, not a terminal-link instruction. Use the actual nameplates and approved connection diagram, and confirm another manufacturer’s own rating convention.',
       table: [
         ['Replacement question', 'Source condition or explicitly hypothetical circuit'],
         ['One piece or two pieces?', 'The source’s one-piece design can be fitted where it slips over the end of the cylinder. Its two-piece design addresses installations without that access. Check room for each half, hinges, straps, terminals and tools; matching band inside diameter and width alone does not establish an installation path.'],
