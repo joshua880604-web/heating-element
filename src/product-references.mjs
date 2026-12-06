@@ -902,14 +902,15 @@ const thermocoupleMultiplexerReference = [
   'Both Keysight modules fit the DAQ970A and DAQ973A mainframes and have built-in thermocouple reference junctions. Use the temperature scan rate when estimating how often each probe will be read.',
   {
     anchor: 'thermocouple-multiplexer-model-comparison',
+    answer: 'Use thermocouple-capable channel count and temperature-mode scanning rate when selecting a thermocouple multiplexer. Keysight DAQM901A has 20 thermocouple-capable channels plus two dedicated current inputs; DAQM902A has 16 thermocouple-capable channels. In the cited DAQ970A/DAQ973A systems, nominal temperature rates are 50 and 150 channels/s respectively. Dividing 16 enabled thermocouple channels by those rates gives about 0.32 s and 0.11 s per scan. These are count/rate estimates, not guaranteed revisit intervals or simultaneous samples. Verify consecutive timestamps for the same probe with the actual scan list, integration settings, settling delays and triggers enabled.',
     table: [
-      ['Keysight module', 'Thermocouple channels and relays', 'Nominal scan rates'],
+      ['Keysight module', 'TC inputs / relays', 'Nominal rates'],
       ['DAQM901A', '20 thermocouple-capable channels switched by armature relays. Two additional inputs are dedicated to current measurements.', '50 channels/s in temperature mode and 80 channels/s for DC voltage or resistance.'],
       ['DAQM902A', '16 thermocouple-capable channels switched by reed relays.', '150 channels/s in temperature mode and 250 channels/s for DC voltage or resistance.'],
     ],
     tableNote: 'At the listed temperature rates, a scan of 16 thermocouple inputs takes about 0.32 s on the DAQM901A or 0.11 s on the DAQM902A. These estimates use channel count divided by the nominal rate. To verify the actual revisit interval, compare consecutive timestamps for the same channel with the intended scan list, integration settings, triggers and delays enabled.',
     links: [
-      ['Compare portable thermocouple logger intervals', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-catalog-comparison'],
+      ['Compare logger channel timing and record intervals', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-channel-timing-and-record-plan'],
       ['Verify the instrument input during calibration', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
       ['View the Keysight DAQ970A and DAQ973A technical overview (pp. 12 and 21)', 'https://www.keysight.com/content/dam/keysight/en/doc/ungate/technical-overviews/5992-3168.pdf'],
     ],
@@ -956,8 +957,9 @@ const thermocoupleConditionerInputReference = [
   'Both PR electronics modules use a separate 16.8–31.2 V DC supply. For 0–10 V output, the manuals specify a receiving input impedance above 10 kΩ. For 4–20 mA output, the total load can be up to 600 Ω.',
   {
     anchor: 'thermocouple-conditioner-model-comparison',
+    answer: 'Identify whether the signal conditioner receives a thermocouple pair or an analog signal from another instrument. PR electronics 3114 supports direct thermocouple input, including K, J and T, with internal cold-junction compensation; 3104 converts standard current or voltage signals. The cited manuals specify a separate 16.8–31.2 V DC supply, a voltage-output load above 10 kΩ and a current-output load up to 600 Ω. For the stated 3104 configuration of 4–20 mA input to 0–10 V output, an independent ideal linear calculation gives 5 V at 12 mA. Match the actual input type, output range, receiving load, supply and PLC scaling.',
     table: [
-      ['PR electronics model', 'Signal at the input', 'What to set up'],
+      ['PR model', 'Input signal', 'Setup check'],
       ['3114 universal converter', 'Accepts a direct thermocouple input, including Types K, J and T, with internal cold-junction compensation.', 'Select the thermocouple type and assign a temperature to each output endpoint. Verify the PLC response to an open sensor.'],
       ['3104 isolated converter', 'Accepts standard analog signals such as 4–20 mA from an existing temperature transmitter or 0–10 V from another instrument.', 'Select the incoming and outgoing spans with the DIP switches. Match the PLC channel to the selected output.'],
     ],
