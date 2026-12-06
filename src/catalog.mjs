@@ -1129,8 +1129,8 @@ export const products = [
         ['Sheath material', 'Identify the required alloy if specified. Include the tool material and exposure to moisture or chemicals around the heater body and lead end.'],
         [['High watt density in a compact bore', cartridge + 'high-density/#high-density-cartridge-tempco-heated-length'], 'Include active surface area and bore tolerance so the power and heat transfer can be reviewed together.'],
         [['Miniature cartridge heaters', cartridge + 'miniature/#tempco-miniature-cartridge-part-size-match'], 'Match the selected part’s actual diameter limits, body length and termination. Keep bore fit and the remaining length after minimum cold-end allowances separate from the confirmed active winding.'],
-        [['Split-sheath cartridge', cartridge + 'split-sheath/#split-sheath-cartridge-cold-bore-fit'], 'Send the finished bore tolerance and cold insertion envelope along with the tool temperature and removal access.'],
-        [['3D printer hotend cartridge', cartridge + '3d-printer/#hotend-heater-cartridge-resistance-check'], 'Include the heater block drawing, per-cartridge electrical rating and hotend harness connection.'],
+        [['Split-sheath cartridge', cartridge + 'split-sheath/#dalton-watt-flex-bore-reference'], 'Send the finished bore tolerance and cold insertion envelope along with the tool temperature and removal access.'],
+        [['3D printer hotend cartridge', cartridge + '3d-printer/#e3d-v6-cartridge-resistance-reference'], 'Include the heater block drawing, per-cartridge electrical rating and hotend harness connection.'],
         [['Right-angle lead exit', cartridge + 'right-angle/#tempco-r1-copper-elbow-reference'], 'Mark the bore entry, cold-end length and exit direction. Show the space for the elbow, wires and service access.'],
         [['Ceramic cartridge construction', cartridge + 'ceramic/'], 'Give the body material, installed interface, heating zone and lead protection.'],
         [['Square cartridge profile', cartridge + 'square/#square-cartridge-heater-face-and-pocket-fit'], 'Give the finished opening dimensions, corner geometry, face contact and lead clearance.'],
@@ -1373,17 +1373,13 @@ export const products = [
     selection: [
       'Match the Split Sheath to the Tool Bore',
       'Use the finished bore dimensions and the intended temperature cycle to review cold insertion and hot contact. Show any shoulder or obstruction along the insertion path.',
-      { anchor: 'split-sheath-cartridge-cold-bore-fit', drawing: {
-        src: '/assets/heatthermo-split-sheath-cartridge-cold-bore-fit.webp', width: 2304, height: 1776,
-        alt: 'Dalton one-half-inch split-sheath cartridge example with 0.495 inch sheath and 0.507 inch bore giving 0.012 inch diametral clearance before heating',
-        caption: 'For the 1/2 in Watt-Flex example, Dalton lists a 0.495 in sheath and a general bore guideline 0.007 in above the 0.500 in size designation. The resulting 0.507 in example bore gives 0.012 in nominal diametral clearance before heating. Include the actual heater and finished bore tolerances when checking cold insertion.',
-      }, table: [
+      { anchor: 'split-sheath-cartridge-cold-bore-fit', table: [
         ['Drawing or operating input', 'What to provide'],
         [['Split-sheath fit and gauging', '/glossary/#cartridge-heater-bore-clearance'], 'Give the minimum and maximum finished bore diameters, usable depth and tool material. For the split body, state how diameter is checked, including the measuring directions and whether it is free or held in a fixture at a specified force.'],
         [['Heated span and electrical acceptance', '/guides/heating-element-watt-density/'], 'Mark active and cold lengths on the installation drawing. Record rated voltage, wattage and allowed power variation for the same design. Give the acceptable cold resistance and measurement temperature if included in the acceptance plan.'],
         ['Lead exit and removal', 'Show clearance for lead routing and service access from the insertion side of the tool.'],
         [['Review extraction after temperature cycling', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Show the finished bore, entry condition and available straight pulling space. For replacements, include bore deposits or deformation and note any specified extraction method for the original heater.'],
-        [['Calculate cold clearance from the listed sheath diameter', '#dalton-watt-flex-bore-reference'], 'Start with the manufacturer’s bore-sizing rule for the specific heater design. Subtract the listed sheath diameter from the finished bore diameter. Use the maximum sheath and minimum bore to check the tightest fit.'],
+        [['Calculate cold clearance from the listed sheath diameter', '#dalton-watt-flex-bore-reference'], 'Confirm the selected manufacturer’s bore-guidance basis first. The 0.507 in exact bore on this page is an independent example, not a recommended machining size. Subtract the applicable sheath limits from the actual finished bore limits; use the maximum sheath and minimum bore for the tightest cold fit.'],
       ] },
     ],
     use: 'Typical inquiries include heated molds, dies, sealing jaws and other tooling with an accessible heater bore.',
@@ -1475,7 +1471,8 @@ export const products = [
       }, table: [
         ['Fit check', 'What to provide'],
         ['Cartridge fit and hot-zone location', 'Record the cartridge diameter × body length and the tolerances for the heater and bore. Mark the cold length from the lead end, the usable bore depth and where the retaining screw or clamp contacts the body.'],
-        ['Power and duty', 'Voltage and wattage per cartridge, operating block temperature and warm-up target. Include the sensor and control arrangement.'],
+        [['Power and duty', '#e3d-v6-cartridge-resistance-reference'], 'Voltage and wattage per cartridge, operating block temperature and warm-up target. Include the sensor and control arrangement.'],
+        ['Nominal resistance is not the verification tolerance', 'At 40 W, 12²/40 = 3.6 Ω and 24²/40 = 14.4 Ω. These are nominal electrical calculations. Use the selected part’s marking and published pre-installation resistance range for verification; matching wattage or bore dimensions does not establish voltage compatibility.'],
         ['Lead and connector for the selected rating', 'For each voltage and wattage pair, list the lead length, wire insulation, connector part number and pinout on the same drawing. Show bend clearance and movement along the hotend harness.'],
         [['Compare the published 40 W resistance ranges', '#e3d-v6-cartridge-resistance-reference'], 'Match the rated voltage and power to the supply and control hardware. Calculate nominal resistance with V²/P and refer to the manufacturer’s pre-installation resistance range for the acceptance check.'],
       ] },

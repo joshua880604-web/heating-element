@@ -1381,6 +1381,7 @@ const e3dV6HeaterResistanceReference = [
   ],
   {
     anchor: 'e3d-v6-cartridge-resistance-reference',
+    answer: 'The two cited E3D cartridges are both rated 40 W but use different supply voltages and verification ranges: 12 V corresponds to 3.1–3.8 Ω before installation, while 24 V corresponds to 12.3–15.1 Ω. The nominal V²/P calculations give 3.6 Ω and 14.4 Ω; they do not replace the manufacturer’s test ranges. Match the part and voltage marking to the supply and control hardware, then check resistance with the cartridge disconnected. A resistance reading alone does not establish the voltage rating of every unmarked heater.',
     table: [
       ['E3D part number', 'Rated voltage and power', 'E3D pre-installation resistance range'],
       ['E-HEATER-12V-40W', '12 V, 40 W', '3.1–3.8 Ω'],
@@ -1789,18 +1790,20 @@ const daltonWattFlexBoreReference = [
   [
     'The ',
     ['Dalton Watt-Flex cartridge heater specification', 'https://daltonelectric.com/cartridge-heaters'],
-    ' lists the nominal sheath diameter and tolerance. Dalton gives a general bore-sizing guideline of approximately 0.007 in above the nominal heater size.',
+    ' places 1/2 in under “Available Diameters” and 0.495 in under “Nominal Diameters”, with a ±0.002 in tolerance for that size group. Its separate bore guidance says approximately 0.007 in larger than the “nominal heater diameter”. Confirm which dimension that guidance uses for the selected design before specifying a bore. The exact 0.507 in bore below is an independent calculation input, not a manufacturer-selected bore.',
   ],
   {
     anchor: 'dalton-watt-flex-bore-reference',
+    answer: 'Keep the size label, published sheath field and selected bore separate. The cited 1/2 in size group lists a 0.495 in sheath field with ±0.002 in tolerance, giving 0.493–0.497 in. In an independently assumed exact 0.507 in bore, total cold diametral clearance is 0.010–0.014 in, nominally 0.012 in. The assumed bore is not a recommendation derived from the source’s approximate 0.007 in guidance: its nominal-diameter basis must be confirmed for the selected heater. Include actual bore limits and the specified gauging condition before evaluating fit.',
     table: [
       ['Dimension', 'Published value or derived result'],
-      ['Nominal heater size', '1/2 in (0.500 in)'],
-      ['Listed sheath diameter', '0.495 in ±0.002 in'],
-      ['Bore using the catalog guideline', '0.500 + 0.007 = 0.507 in'],
-      ['Diametral clearance in an exact 0.507 in bore', '0.012 in nominal. The heater tolerance alone gives 0.010–0.014 in.'],
+      ['Available size designation in the source', '1/2 in (0.500 in)'],
+      ['Published “Nominal Diameters” sheath field', '0.495 in ±0.002 in; derived limits 0.493–0.497 in'],
+      ['Independently assumed exact bore', '0.507 in for this arithmetic example; not a manufacturer-selected or recommended bore'],
+      ['Calculated total cold diametral clearance', '0.507 − 0.497 = 0.010 in minimum; 0.507 − 0.493 = 0.014 in maximum. Nominal difference: 0.507 − 0.495 = 0.012 in.'],
+      ['Bore-guidance basis to confirm', 'The source’s approximate 0.007 in allowance refers to “nominal heater diameter”, while its table has separate size and sheath fields. Obtain the applicable dimension, finished-bore limits and installation drawing for the actual design rather than inferring a machining size here.'],
     ],
-    tableNote: 'This calculation applies to the illustrated Watt-Flex size before heating. Add the actual bore tolerance and check straightness, entry condition, thermal duty and extraction space according to the selected heater specification.',
+    tableNote: 'The 0.507 in exact bore is independently assumed, with no bore tolerance or shape error. It is not presented as Dalton’s recommended bore, a machining allowance or an approved hot fit. Retain the selected manufacturer’s written bore basis and gauging method, then check cold insertion, straightness, entry condition, thermal duty and extraction space. This source-specific split-sheath example does not define a fit for solid-sheath cartridges or a HeatThermo specification.',
   },
 ];
 
