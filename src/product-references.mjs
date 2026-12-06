@@ -936,14 +936,16 @@ const thermocoupleTransmitterMountReference = [
   'Both WIKA T16 models use a 4–20 mA output. The standard versions use a 10–35 V DC loop supply. The listed Type K factory setting assigns 0 °C to 4 mA and 600 °C to 20 mA.',
   {
     anchor: 'thermocouple-transmitter-mounting-reference',
+    answer: 'Select a thermocouple transmitter by its configured input, mounting and complete loop. WIKA T16.H has a Ø44 × 24.5 mm module and 33 mm mounting-hole centers; T16.R is 17.5 mm wide, 113.5 mm high and 99 mm deep. Check lid clearance, terminal access and cable routing separately from these module dimensions. The cited Type K factory setting maps 0–600 °C to 4–20 mA; an independent linear-scaling calculation gives 300 °C at 12 mA. Confirm the actual unit’s sensor type, polarity, cold-junction compensation, configured span and receiver scaling before treating those factory settings as the installed configuration.',
     table: [
-      ['WIKA model', 'Mounting and dimensions', 'What to check before installation'],
+      ['WIKA model', 'Module dimensions', 'Installed fit check'],
       ['T16.H', 'DIN Form B connection head with extended mounting space. Ø44 × 24.5 mm module with 33 mm between mounting-hole centers.', 'Check the head drawing for mounting-hole spacing, lid clearance and room to route the sensor leads.'],
       ['T16.R', 'Rail mounting per IEC 60715. Module is 17.5 mm wide, 113.5 mm high and 99 mm deep.', 'Allow space on the rail and clearance for terminal wiring. Check where the thermocouple or matching extension cable terminates.'],
     ],
     tableNote: 'Use the actual configured input and span when setting up the receiver. At the listed factory scaling, 12 mA corresponds to 300 °C. Verify the loop voltage at the highest specified current.',
     links: [
       ['Check the 4–20 mA loop voltage budget', '#thermocouple-transmitter-loop-voltage'],
+      ['Check independent analog loops and rail-module conditions', '/temperature-controls/din-rail-temperature-transmitters/#din-rail-transmitter-width-and-channels'],
       ['View WIKA data sheet TE 16.01 (pp. 5–6 and 11)', 'https://www.wika.com/media/Data-sheets/Temperature/Temperature-transmitters/ds_te1601_en_co.pdf'],
     ],
   },
@@ -1072,8 +1074,9 @@ const dinRailTransmitterReference = [
   'Start with the number of independent analog values the PLC needs. Then check the rail profile, module depth and terminal clearance for the selected transmitter.',
   {
     anchor: 'din-rail-transmitter-width-and-channels',
+    answer: 'Count sensor inputs and independent analog outputs separately when choosing a DIN-rail transmitter. PR electronics 3331 has one isolated 4–20 mA output. WIKA T38.R accepts dual-sensor configurations but provides one configured 4–20 mA process value; in its sensor-2 digital mode, the second value is queried via HART. Eight independent, simultaneous 4–20 mA readings require eight analog loops. The existing eight-housing width totals exclude installation clearances. For the 3331 input/supply isolation, the manual separately lists a 2.5 kVAC test and working voltage of 300 VAC reinforced or 250 VAC for Zone 2/Div. 2 conditions. Match the applicable field and installation requirements; the test voltage is not a continuous working rating.',
     table: [
-      ['Model', 'Cabinet fit', 'Sensor inputs and current output'],
+      ['Model', 'Width / depth', 'Inputs / output'],
       ['PR electronics 3331', '6.1 mm wide and 115 mm deep. The manual specifies a 35 × 15 mm DIN rail per EN 60715.', 'One Pt100 or one type J or K thermocouple input. One isolated 4–20 mA output powered by the loop.'],
       ['WIKA T38.R', '17.6 mm wide and 99 mm deep. Clips onto a 35 mm DIN rail per EN 60715.', 'Supports dual-sensor configurations, such as two 3-wire RTDs. Its single 4–20 mA output carries the configured process value. A compatible HART host can read the second sensor in digital mode.'],
     ],
