@@ -2064,6 +2064,7 @@ const tempcoStraightTubularLengthsReference = [
   ],
   {
     anchor: 'tempco-straight-tubular-lengths',
+    answer: 'A nominal sheath length minus two minimum cold ends is a length balance, not a guaranteed heated span. In the cited Tempco 20–50 in band, sheath tolerance is ±1/8 in, heated-length tolerance is ±1/2 in and the minimum unheated length is 1¼ in at each end. For the existing 24 in nominal example, 24 − 2 × 1.25 = 21.5 in remains between the minimum allowances. Actual cold ends can be longer. Specify the active length and its datum on the approved drawing; do not apply the heated-length tolerance to 21.5 in as though that arithmetic alone established the nominal active length.',
     drawing: {
       src: '/assets/heatthermo-straight-tubular-heater-length-datums.webp', width: 2304, height: 1776,
       alt: 'Straight tubular heater dimensional diagram showing a nominal 24 inch sheath, two minimum 1.25 inch cold ends and a 21.5 inch nominal balance.',
@@ -2088,6 +2089,7 @@ const tempcoUShapedBendReference = [
   ],
   {
     anchor: 'tempco-u-shaped-bend',
+    answer: 'Keep the radius definition and forming method with the diameter. Tempco’s bend guide describes its table in terms of inside bending radius. For the cited 0.315 in sheath group, minimum R is 1/2 in for factory bending and 1 in for field bending. The existing R = 3/4 in example is 1/4 in above the factory minimum but 1/4 in below the field minimum when using that same inside-radius convention. This screens one dimension only; it does not approve a finished part or a field bend. Confirm the actual profile, pin-to-winding transition, forming instructions and any required recompaction before manufacture.',
     table: [
       ['Sheath diameter', 'Factory minimum R', 'Field minimum R'],
       ['0.260 in', '3/8 in', '3/4 in'],
