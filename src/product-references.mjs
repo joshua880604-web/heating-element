@@ -4148,13 +4148,14 @@ const rtdLowSupplyLoopBudgetReference = [
   ],
   {
     anchor: 'rtd-transmitter-low-supply-loop-budget',
+    answer: 'Check the RTD transmitter loop at the lowest supply voltage and the higher output-current condition in the selected model’s load formula. WIKA’s cited T15 formula uses 21.5 mA and an 8 V requirement; its T38 with-HART formula uses 22 mA and 10.5 V. In the independent 18 V, 350 Ω example with no other voltage drops, 20 mA leaves 11.000 V at the transmitter, but 22 mA leaves only 10.300 V, below the T38 formula’s requirement. A normal span-end check therefore misses that shortfall. These are loop currents, not RTD sensor excitation currents; verify the actual variant, fault setting and complete circuit.',
     drawing: {
       src: '/assets/heatthermo-rtd-transmitter-low-supply-loop-budget.webp', width: 2304, height: 1776,
       alt: 'RTD transmitter loop budget at 18 V and 350 ohms comparing WIKA T15 and T38 load-formula currents and showing why the T38 20 mA voltage check does not cover its 22 mA condition',
       caption: 'With 18 V supply, 350 Ω total series resistance and no other fixed voltage drops, 21.5 mA leaves 10.475 V at the transmitter and 22 mA leaves 10.300 V. Compare those values with the respective source-formula requirements of 8 V for T15 and 10.5 V for T38. At 20 mA the same loop leaves 11.000 V, so that check alone would miss the T38’s 22 mA load-budget shortfall. These are loop-current values, not RTD sensor excitation currents.',
     },
     table: [
-      ['18 V / 350 Ω example', 'Voltage remaining at transmitter', 'Comparison with the cited formula'],
+      ['Example current', 'Voltage left', 'Formula check'],
       ['T15 at 21.5 mA', '18 − 0.0215 × 350 = 10.475 V', 'Above the formula’s 8 V requirement'],
       ['T38 at 22 mA', '18 − 0.022 × 350 = 10.300 V', 'Below the formula’s 10.5 V requirement'],
       ['T38 checked only at 20 mA', '18 − 0.020 × 350 = 11.000 V', 'Above 10.5 V here; does not establish the 22 mA condition'],
@@ -4164,6 +4165,7 @@ const rtdLowSupplyLoopBudgetReference = [
       ['Compare source RTD input wiring, excitation and loop-load fields', '#rtd-transmitter-wiring-and-loop-load'],
       ['Use the existing five-point RTD and loop-current check', '#rtd-loop-test-points'],
       ['Record the transmitter and receiving-instrument checks separately', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
+      ['Check resistance-source excitation across the test span', '/temperature-controls/rtd-calibrators/#rtd-calibrator-span-and-excitation-current'],
     ],
   },
 ];
@@ -4408,13 +4410,14 @@ const rtdSpanExcitationReference = [
   ],
   {
     anchor: 'rtd-calibrator-span-and-excitation-current',
+    answer: 'Check the RTD calibrator’s source-current limits at every required resistance, using the excitation supplied by the instrument under test. The cited Fluke 712B Ohms Source table permits 0.05–0.8 mA at 400–1500 Ω and 0.05–0.4 mA at 1500–4000 Ω. In the independent nominal Pt1000 example, 100 °C is about 1385.1 Ω and 200 °C about 1758.6 Ω. An assumed continuous 0.60 mA is within the first point’s current band but exceeds the second point’s 0.4 mA maximum. This checks the stated excitation envelope only; verify the actual curve, mode, wiring, waveform and accuracy conditions separately.',
     drawing: {
       src: '/assets/heatthermo-rtd-calibrator-span-and-excitation-current.webp', width: 2304, height: 1776,
       alt: 'RTD calibrator span example comparing nominal Pt1000 1385.1 and 1758.6 ohm points with Fluke 712B resistance-source excitation bands, showing different compatibility at continuous 0.60 mA',
       caption: 'For the nominal IEC 60751 Pt1000 (385) example, 100°C corresponds to about 1385.1 Ω and 200°C to about 1758.6 Ω, rounded to 0.1 Ω. The cited 712B Ohms Source table permits 0.05–0.8 mA in the 400–1500 Ω band and 0.05–0.4 mA in the 1500–4000 Ω band. The same assumed 0.60 mA is within the first point’s current band and above the second point’s listed maximum. This evaluates the stated current envelope only.',
     },
     table: [
-      ['Nominal Pt1000 example point', '712B Ohms Source excitation field', 'Check at continuous 0.60 mA'],
+      ['Nominal Pt1000', 'Source current band', 'At 0.60 mA'],
       ['100°C → 1385.1 Ω', '400–1500 Ω: 0.05–0.8 mA', 'Within this listed current band'],
       ['200°C → 1758.6 Ω', '1500–4000 Ω: 0.05–0.4 mA', 'Exceeds the 0.4 mA maximum'],
     ],
@@ -4424,6 +4427,7 @@ const rtdSpanExcitationReference = [
       ['Retain the nominal RTD and loop-current points', '#rtd-loop-test-points'],
       ['Review the nominal IEC platinum resistance curve', '/guides/pt100-resistance-chart/'],
       ['Define and verify the receiving-instrument input', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
+      ['Keep the transmitter loop-current budget separate', '/temperature-controls/rtd-transmitters/#rtd-transmitter-low-supply-loop-budget'],
     ],
   },
 ];
