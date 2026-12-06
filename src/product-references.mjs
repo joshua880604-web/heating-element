@@ -2112,6 +2112,7 @@ const tempcoTubularFieldFormingReference = [
   ],
   {
     anchor: 'tempco-tubular-field-forming',
+    answer: 'A developed centerline route does not establish that a heater can be field formed. Tempco’s cited 0.375 in sheath group has a 2 in minimum field-bend R and a separate 5/8 in minimum S on its layout; the guide describes the tabulated radii as inside bending radii. It also locates a restricted bending region within 1/2 in of the terminal pin-to-resistance-wire junction, with a stated exception for a minimum 3 in bend radius. Locate that internal junction on the selected drawing, confirm the applicable forming instructions and any required recompaction, and specify whether the formed heater remains fixed in service. The existing 40 mm centerline route example is geometry, not field-forming approval.',
     table: [
       ['Feature on Tempco’s drawing', 'Catalog instruction'],
       ['Pin-to-resistance-wire junction', 'Avoid bending within 1/2 in of the junction unless the bend radius is at least 3 in.'],
@@ -2154,6 +2155,7 @@ const tempcoTubularStainlessSheathReference = [
   ],
   {
     anchor: 'tempco-tubular-stainless-sheath',
+    answer: 'The cited Tempco limits of 1,200°F (649°C) apply to the stainless heater sheath, not directly to the liquid, air, lead insulation or controller setpoint. Its 304, 316 and 321 rows share that listed maximum but describe different compositions, including 2–3% molybdenum for 316 and a titanium-modified 321. A common temperature ceiling does not make the grades interchangeable or establish chemical compatibility. Confirm the exact material and actual medium, contaminants and cleaning conditions, then review expected sheath temperature with active area, loading, flow and deposits. The catalog advises consulting the medium supplier for chemical/sheath compatibility.',
     table: [
       ['Listed grade', 'Distinguishing detail in the catalog', 'Listed maximum sheath temperature'],
       ['304 stainless steel', '18–20% chromium and 8–11% nickel', '1,200 °F (649 °C)'],
