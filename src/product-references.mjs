@@ -2354,6 +2354,7 @@ const hakkoHeatingElementPartsReferenceReference = [
   ],
   {
     anchor: 'hakko-heating-element-parts-reference',
+    answer: 'Identify the iron and its voltage version before choosing a replacement core. Hakko lists A1560 at 65 W (26 V) for the FX-8801 iron used with the FX-888DX station. Its FX-600 parts list instead separates A1600 for 100–120 V from A1601 for 220–240 V. These are equipment-specific part matches, not interchangeable generic ceramic heaters. Use the specified heater circuit voltage rather than assuming the station’s mains input is the core voltage; confirm tip engagement, sensor circuit and connector pinout separately.',
     table: [
       ['Hakko equipment', 'Heater part number', 'Listed heater specification'],
       ['FX-888DX with FX-8801 iron', 'A1560', '65 W (26 V)'],
@@ -2400,6 +2401,7 @@ const tempcoCartridgeVoltageMatch = [
   ],
   {
     anchor: 'tempco-cartridge-heater-voltage-part-match',
+    answer: 'Matching body size and watts does not establish supply compatibility. The cited Tempco HDC00074 and HDC00075 both list a 4 in sheath and 300 W, but their ratings are 120 V and 240 V. Calculated at the respective ratings, V²/P gives 48 Ω and 192 Ω, while P/V gives 2.5 A and 1.25 A per cartridge. These calculated rated-load values are not specified cold-test tolerances. Match the original part and heater supply first, then verify disconnected cold resistance against the exact part’s test conditions; check bore fit, active span and termination separately.',
     drawing: {
       src: '/assets/heatthermo-cartridge-heater-voltage-part-match.webp', width: 2304, height: 1776,
       alt: 'Tempco HDC00074 and HDC00075 cartridges with the same body length and 300 watts but different voltage ratings and derived nominal resistances',

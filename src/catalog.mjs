@@ -1118,8 +1118,9 @@ export const products = [
       'For a replacement, send the original part information and the dimensions of the installed bore. For a new design, send the tool drawing and the required heat-up and operating temperatures. Identify any changes from the original configuration.',
       { anchor: 'custom-cartridge-heater-rfq', table: [
         ['Quote input', 'What to include'],
-        ['Replacement part and nameplate', 'Provide the original part number or marking and a photo of the lead exit. Record any changes to voltage, wattage, bore, retention or wiring on the replacement drawing.'],
+        [['Replacement part and nameplate', '#tempco-cartridge-heater-voltage-part-match'], 'Provide the original part number or marking and a photo of the lead exit. Record any changes to voltage, wattage, bore, retention or wiring on the replacement drawing.'],
         [['Compare catalog voltage variants', '#tempco-cartridge-heater-voltage-part-match'], 'Check the nameplate voltage and original part number even if the sheath length and wattage match.'],
+        ['Rated current follows the selected voltage', 'For the cited 300 W catalog variants, 300/120 = 2.5 A and 300/240 = 1.25 A per cartridge at the respective ratings. These are rated-load calculations, not measured cold current or a complete branch-circuit, wire or protection sizing specification.'],
         [['Bore and fit', cartridge + 'miniature/#miniature-cartridge-heater-bore-fit'], 'Measured bore diameter and tolerance, usable depth, tool material and clearance for removal. For a small bore, check the full clearance range against the heater diameter tolerance.'],
         [['Installation checks', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Check the bore and heater fit, insertion depth, retention, wiring clearance and sensor position against the equipment drawing.'],
         ['Body and heating zone', 'Heater diameter and overall body length, locations of active and cold sections, and installed depth.'],
@@ -1227,7 +1228,7 @@ export const products = [
       { table: [
         ['Drawing detail', 'What to provide'],
         ['Ceramic body', 'Give the body shape, length, outer dimensions, tolerances and any required ceramic material. Label the active and unheated zones.'],
-        [['Soldering iron heater cores', cartridge + 'ceramic/soldering-iron/'], 'Give the tip engagement, ceramic dimensions, rated power circuit and any independent sensor connections.'],
+        [['Soldering iron heater cores', cartridge + 'ceramic/soldering-iron/#hakko-heating-element-parts-reference'], 'Give the tip engagement, ceramic dimensions, rated power circuit and any independent sensor connections.'],
         ['Installation fit', 'Show the mount, supports, contact area and clearances. Include the mating material and any movement at operating temperature.'],
         [['Electrical and thermal duty', '/guides/heating-element-resistance/'], 'Provide the voltage, watts per heater, temperature range, cycle and existing resistance specification if available.'],
         ['Lead transition', 'Mark the exit and clearance, lead insulation, connector and expected temperature at the termination.'],
@@ -10188,6 +10189,7 @@ export const products = [
       { anchor: 'soldering-iron-heater-core-fit', table: [
         ['Fit or circuit detail', 'What to provide'],
         ['Tip and holder', 'Give the inside dimensions of the tip or its seat, the engagement length and the location that stops the core from moving. Include the space for the lead exit.'],
+        [['Identify the original iron and voltage variant', '#hakko-heating-element-parts-reference'], 'Record the station and handpiece model, heater part marking and voltage version. Match the documented heater supply, tip engagement and sensor circuit on the same assembly drawing; a station mains label or similar ceramic body alone does not identify the correct core.'],
         [['Heater supply and resistance', '/guides/heating-element-resistance/#cold-and-insulation-resistance'], 'A 24 V, 48 W resistive circuit corresponds to 12 Ω at rated load and 2 A. Compare a cold reading with the specified cold resistance and test temperature.'],
         ['Temperature feedback', 'Identify the specified sensor and its position. For a design with separate heater and sensor contacts, mark both circuits and the applicable sensor polarity on the wiring drawing.'],
         [['Lead handling and assembly', cartridge + 'ceramic/#specifications'], 'Give the lead length, bend clearance, connector end view and areas exposed to heat in the assembled handpiece.'],
