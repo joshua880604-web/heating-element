@@ -2180,6 +2180,7 @@ const bandHeaterConstructionFitReference = [
   ],
   {
     anchor: 'band-heater-construction-fit',
+    answer: 'Start with the installation and removal path, then match the body, clamp and termination. Tempco’s cited Duraband catalog describes a one-piece band that slips over the cylinder end and a two-piece option where that end access is unavailable. Its specific one-piece expandable design should not be opened and closed more than twice; this is a construction-specific installation restriction, not a general flexibility or service-life rating for band heaters. The ceramic catalog separately identifies construction, insulation, clamping and termination choices. Confirm the selected combination’s dimensions, hardware access and instructions. Mechanical sections alone do not establish the electrical circuit or the rating convention.',
     table: [
       ['Installation decision', 'Check next'],
       [['Small barrel or nozzle with a narrow land', '/heating-elements/band-heaters/mica/#tempco-mica-band-clamp-limits'], 'Compare the installed diameter and useful width with the minimum for the actual strap and terminal style.'],
@@ -3429,13 +3430,14 @@ const bandThermocoupleSensingReference = [
   ],
   {
     anchor: 'band-heater-thermocouple-sensing-location',
+    answer: 'Identify the intended thermal contact before choosing the thermocouple arrangement. Tempco describes built-in Type J or K thermocouples for heater-temperature control. Its external mount without a through hole is specified for heater sensing; the through-hole version is specified for load sensing. The actual probe and contact surface still need to be shown on the assembly drawing: a through-hole mount alone does not establish direct melt measurement, junction depth or accuracy. The source’s standard 90° adapter position locates the mount relative to the gap. For bands less than 1 in wide, its bayonet-adapter instruction calls for separate strap clamping and use of the gap for the thermocouple. Confirm the selected construction and controller input.',
     drawing: {
       src: '/assets/heatthermo-band-heater-thermocouple-sensing-location.webp', width: 2304, height: 1776,
       alt: 'Band heater thermocouple schematic distinguishing built-in heater sensing from external sensing with and without a through hole, with source adapter position and width restriction',
       caption: 'The source describes built-in Type J or K heater sensing. For an external sensor mount, it specifies no through hole for heater sensing and a through hole for load sensing. The sections are functional schematics: they do not define an internal junction depth, an adapter design or a probe insertion dimension.',
     },
     table: [
-      ['Duraband source arrangement', 'Intended sensing reference', 'Selection detail'],
+      ['Arrangement', 'Sensing reference', 'Confirm on drawing'],
       ['Built-in thermocouple, page 1-48', 'Heater temperature; Type J or K', 'Confirm the actual junction location, isolation, leads and controller input'],
       ['External mount without through hole, page 1-46', 'Heater sensing', 'Specify the selected adapter or coupling and sensor contact'],
       ['External mount with through hole, page 1-46', 'Load sensing', 'Show access through the band and the intended load contact; define the full probe assembly'],
