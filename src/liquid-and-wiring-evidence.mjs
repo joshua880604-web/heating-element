@@ -86,6 +86,7 @@ export const liquidAndWiringEvidence = [
       ', lists different limits for different terminal constructions. A ceramic body does not supply one universal current or temperature rating for the contacts, screws and installed wiring.',
     ], {
       anchor: 'ceramic-terminal-current-and-ambient',
+      answer: 'Keep the terminal’s current condition, ambient temperature and maximum-temperature field together for the exact construction. Tempco lists 44 A at 104 °F (40 °C) ambient for the EHD-108-106 family; its separate 240 °C maximum does not establish 44 A operation at 240 °C. EHD-108-114 has separately listed 50 A and 200 °C maxima, while EHD-108-101 lists 20 A and 450 °C maxima. These fields cannot be combined into a 50 A, 450 °C rating or treated as simultaneous operating points. Obtain the selected block’s conductor, termination, mounting and applicable current-versus-temperature evidence for the actual circuit.',
       table: [
         ['Tempco catalog construction', 'Published fields and their conditions'],
         ['EHD-108-101, internal-wiring block', 'The family lists maxima of 600 V AC, 20 A and 450 °C; 20–12 gauge wire and #8 screw terminals. These separately listed maxima do not provide a current-versus-temperature derating curve.'],
@@ -98,6 +99,7 @@ export const liquidAndWiringEvidence = [
       links: [
         ['Check the heater current for the specified supply and phase', '/calculators/heater-amps/'],
         ['Keep thermocouple signal terminal selection separate', '/temperature-sensors/accessories/terminal-blocks/'],
+        ['Review the complete heater panel load schedule', '/temperature-controls/heater-control-panels/#heater-panel-contactor-load-category-and-coil'],
       ],
     },
   ]],

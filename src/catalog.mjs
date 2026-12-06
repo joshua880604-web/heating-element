@@ -6172,6 +6172,7 @@ export const products = [
         ['Review item', 'What to provide'],
         [['Read the contactor load category and coil field separately', '#heater-panel-contactor-load-category-and-coil'], 'The LC1D09BD example separates AC-1 and AC-3 operational currents from coil voltage. Calculate each load and review the actual circuit and complete panel conditions.'],
         ['Supply and load schedule', 'Give the incoming voltage and phase, heater loads and current per circuit, zone assignments and required duty.'],
+        [['Per-pole current versus complete panel rating', '#heater-panel-contactor-load-category-and-coil'], 'Identify current through every pole, branch and shared supply path under simultaneous operation. The cited 25 A AC-1 component field does not become a 75 A cabinet rating by adding three poles. Keep the 24 V DC coil circuit separate and verify conductors, terminals, switching duty and cabinet thermal conditions for the actual design.'],
         [['Sensor and control functions', '/temperature-controls/pid/'], 'Give the input type per zone, setpoint range, alarms, independent limits and how the controls interface with the equipment.'],
         ['Enclosure and documentation', 'Show the mounting envelope, cable entry, environmental conditions and service access. Include required drawings, test requirements and applicable project standards.'],
         [['List which heater stages run together', '/guides/solid-state-relay-heater-guide/#match-ssr-to-heater'], 'On the load schedule, show which zones energize at startup, which operate simultaneously and which share a supply. Include the circuit voltage and current per stage so the panel can be reviewed for the combined load.'],
@@ -6243,6 +6244,7 @@ export const products = [
       { table: [
         ['Selection detail', 'Include in your inquiry'],
         ['Electrical load and spacing', 'Give the pole count, voltage and current per circuit, isolation requirements and applicable equipment requirements.'],
+        [['Current and temperature from the same construction', '#ceramic-terminal-current-and-ambient'], 'Record the full part number and retain any ambient condition attached to its current rating. Do not combine the higher current of one block with the higher temperature field of another. Separately listed maxima do not establish a combined operating point; request the applicable evidence for the actual conductors and installation.'],
         [['Wire fit and temperature', '/heating-elements/high-temperature-lead-wire/'], 'Give the wire size and strand or lug style at each side, insulation diameter and continuous and peak temperatures at the block.'],
         ['Mounting and access', 'Show mounting holes, clearance to metalwork, terminal access and lead bend space after the block is installed.'],
         [['Allow clearance for terminated cables', '/guides/heating-element-resistance/#cold-and-insulation-resistance'], 'Measure with the finished ring lugs or ferrules in place. Show the tool approach for tightening, wire bend space and the cable insulation rating near the ceramic body.'],

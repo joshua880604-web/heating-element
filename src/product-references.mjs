@@ -4617,6 +4617,7 @@ const heaterPanelContactorCategoryReference = [
   ],
   {
     anchor: 'heater-panel-contactor-load-category-and-coil',
+    answer: 'Read the contactor’s utilization category, operating conditions and coil supply separately when specifying a heater panel. Schneider Electric lists LC1D09BD at 9 A for AC-3 and 25 A for AC-1, with both cited rows applying up to 440 V AC and below 60 °C; the coil is 24 V DC. An independent ideal 4,000 W, 230 V single-phase resistive load draws about 17.39 A. That calculation does not approve a contactor or panel. Review the applicable duty, current through each pole and supply path, simultaneous loads and cabinet conditions. Three 25 A poles do not establish a 75 A panel rating.',
     drawing: {
       src: '/assets/heatthermo-heater-panel-contactor-load-category-and-coil.webp', width: 2304, height: 1776,
       alt: 'Heater control panel reference separating LC1D09BD 9 A AC-3 and 25 A AC-1 power-circuit ratings from the 24 V DC coil, with an independent 4000 W at 230 V single-phase resistive-load current calculation',
@@ -4634,6 +4635,7 @@ const heaterPanelContactorCategoryReference = [
       ['Read the manufacturer’s LC1D09BD overview', 'https://www.se.com/us/en/product/LC1D09BD/'],
       ['Distinguish control input and load output in the heater circuit', '/guides/solid-state-relay-heater-guide/#match-ssr-to-heater'],
       ['Calculate current for the specified heater circuit', '/calculators/heater-amps/'],
+      ['Check terminal current and temperature conditions', '/temperature-controls/ceramic-terminal-blocks/#ceramic-terminal-current-and-ambient'],
     ],
   },
 ];
