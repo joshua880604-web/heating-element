@@ -491,6 +491,7 @@ const hotRunnerCoilReference = [
   ],
   {
     anchor: 'hot-runner-coil-catalog-example',
+    answer: 'Check sensor configuration separately from the coil heater’s size and electrical load. Tempco HRN00103 is heater-only; HRY00113 includes a Type J thermocouple. Both listed axial cam-clamp versions have a 0.750 in inside diameter, 2.00 in catalog length and 323 W rating at 240 V. Independently calculated rated-load current is about 1.35 A and nominal V²/P resistance about 178.33 Ω; these are not measured cold-resistance limits. For the Type J version, verify sensor polarity, input configuration, sensing location and connector pins separately from the heater power leads. The catalog dimensions do not establish the complete nozzle fit or pinout.',
     table: [
       ['Tempco part number', 'Sensor configuration'],
       ['HRN00103', 'Heater only'],
@@ -1322,6 +1323,7 @@ const moldMastersHotRunnerCardReference = [
   ],
   {
     anchor: 'hot-runner-controller-mold-masters-card-reference',
+    answer: 'Select a hot runner control card by each zone’s load and sensor input, as well as the number of zones. Mold-Masters lists its four-zone M2+ card at 15 A per zone and its two-zone option at 20 A per zone. In the independent 240 V resistive-load example, 2.40 kW draws 10 A and 4.32 kW draws 18 A: the latter exceeds a 15 A zone by 3 A even if other channels are unused. A 20 A zone clears only that current comparison. Verify simultaneous rack loading, connectors, wiring and the matching Type J or K input before selecting the complete controller.',
     table: [
       ['Zones per card', 'Current per zone'],
       ['6', '5 A'],
