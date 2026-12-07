@@ -1121,6 +1121,7 @@ export const products = [
       'For a replacement, send the original part information and the dimensions of the installed bore. For a new design, send the tool drawing and the required heat-up and operating temperatures. Identify any changes from the original configuration.',
       { anchor: 'custom-cartridge-heater-rfq', table: [
         ['Quote input', 'What to include'],
+        [["Source cold-ohm compensation and tolerances", '#cartridge-cold-ohm-compensation-and-tolerance'], "Tempco separately lists cold-ohm compensation, power tolerance and resistance tolerance. Use the ordered heater\u2019s reference basis and acceptance record."],
         [['Replacement part and nameplate', '#tempco-cartridge-heater-voltage-part-match'], 'Provide the original part number or marking and a photo of the lead exit. Record any changes to voltage, wattage, bore, retention or wiring on the replacement drawing.'],
         [['Compare catalog voltage variants', '#tempco-cartridge-heater-voltage-part-match'], 'Check the nameplate voltage and original part number even if the sheath length and wattage match.'],
         ['Rated current follows the selected voltage', 'For the cited 300 W catalog variants, 300/120 = 2.5 A and 300/240 = 1.25 A per cartridge at the respective ratings. These are rated-load calculations, not measured cold current or a complete branch-circuit, wire or protection sizing specification.'],
@@ -1874,6 +1875,7 @@ export const products = [
         caption: 'The probe drawing specifies an Inconel 600 sheath of Ø2.0 ± 0.1 mm, a tip-to-transition length of 232 mm (+2/0 mm) and a 43 ± 0.3 mm transition. Confirm the installed insertion length from the equipment mounting reference.',
       }, table: [
         ['Assembly decision', 'What to specify'],
+        [["Measuring insert fit and bottom contact", '#type-k-insert-dimensions-and-bottom-contact'], "Review the source TC10-A diameter and length tolerances and its thermowell/spring conditions. Keep the selected Type K version and complete assembly limits explicit."],
         [['Compact sheathed probe', thermo + 'mineral-insulated/inconel/#inconel-probe-sheath-selection'], 'Use the diameter tolerance to check the bore. Mark the installed tip dimension from the mounting face and confirm the available space at the transition.'],
         [['Check the sheath and sleeve diameters', '#type-k-probe-sheath-and-transition-clearance'], 'Identify which part must pass through the opening. Compare the maximum outside diameter for that part with the minimum bore.'],
         [['Long-insertion probe with a connection head', typeKLongInsertionDrawingPath], 'The drawing specifies 1,600 mm insertion, a 20 mm outside diameter AISI 310 protection tube and an ungrounded junction. Check usable depth and the position of the head and cable entry.'],
@@ -2345,6 +2347,7 @@ export const products = [
         download: installationDrawings,
       }, table: [
         ['Dimension or feature', 'Where to measure or specify'],
+        [["Protection tube versus internal insert", '#threaded-probe-protection-tube-and-insert-diameters'], "Compare WIKA TC10-C construction rows: the outside protection tube and internal measuring insert can have different diameters despite a shared process-thread option."],
         [['Separate the assembly working range from the Type K tolerance interval', '#threaded-type-k-working-range-and-class-interval'], 'The TC-64 example distinguishes its −75°C to +250°C sensor range from Class 1 and identifies where specific low-temperature evidence is needed.'],
         ['Threaded body', 'Give the thread standard, size, pitch and usable length. Show the matching port and sealing method.'],
         [['Compare two PT 3/8 drawing lengths', '#pt-three-eighths-probe-drawing-comparison'], 'Check the distance from the threaded fitting front to the tip, then use the equipment port to establish where that datum sits after installation.'],
@@ -4242,6 +4245,7 @@ export const products = [
       'Use the vessel flange face as the reference for bundle dimensions. Check the flange and complete heater assembly against the actual fluid, temperature and operating pressure.',
       { anchor: 'flanged-heater-installation-drawing', table: [
         ['Drawing area', 'What to mark'],
+        [["Square flange source parts and supply versions", '#flanged-heater-square-plate-and-source-voltage'], "The cited Tempco TPN01400 and TPN01401 share nominal watts and B dimension but have different three-phase supply ratings. Match the actual plate and circuit drawing."],
         ['Flange interface', 'Standard and pressure class where applicable, face type, thickness, gasket seat, and bolt hole count and diameter.'],
         [['PTFE flanged immersion heaters', immersion + 'flanged/ptfe/'], 'Mark the required PTFE coverage, wetted metals and seals. Include vessel and flange drawings and complete bath chemistry.'],
         ['Round flange', 'Specify the outside diameter, bolt circle diameter and angular hole positions. Use the mating face as the depth reference.'],
@@ -4511,6 +4515,7 @@ export const products = [
       'Use the port drawing to identify the thread and sealing interface before measuring the heater envelope. Include both the vessel-side clearance and the space for wiring outside the tank.',
       { anchor: 'screw-plug-water-and-oil-selection', table: [
         ['Fit check', 'What to confirm'],
+        [["Complete heater package and control power", '#screw-plug-heater-load-voltage-and-control-coil'], "Read the selected self-contained source assembly\u2019s load voltage, contactor coil, thermostat and manual-reset cutout as separate fields."],
         [['Read the complete NPSM callout and selected sealing interface', '#screw-plug-npsm-callout-and-sealing-interface'], 'The Tempco source lists an O-ring family and optional NPT connection. Confirm the exact variant and mating seat rather than using nominal size or pitch alone.'],
         ['Thread and seal', 'Confirm the exact standard, such as NPT, BSPT or BSPP, where applicable. Mark the sealing method and installed reference face on the mating-port drawing.'],
         [['Inside clearance', '#tempco-screw-plug-immersed-length-by-medium'], 'Show the length to the nearest wall or internal obstruction, the bundle diameter and orientation, and the minimum operating liquid level.'],
