@@ -5604,8 +5604,28 @@ const priorityAirBlanketBaseEvidence = [
   ]],
 ];
 
+const flatRingAreaEvidence = [
+  ['ring-heaters', [
+    'Flat Ring Heater Dimensions: Annular Face, Holes and Active Area',
+    ['The ', ['Tempco mica strip heater catalog, p. 8-26', 'https://www.tempco.com/Tempco/Resources/08-Strip-Resources/MicaStripCatalogPages.pdf'], ' requests inside and outside diameters, electrical ratings and termination type for ring heaters, plus mounting-hole locations and sizes when needed. The geometry below is an independent hypothetical example, not a Tempco or HeatThermo model, an offered size or an approved power rating.'],
+    {
+      anchor: 'flat-ring-heater-annular-area-and-cutouts',
+      answer: 'Specify a flat ring heater by the inner and outer diameters, thickness, hole pattern, working face and terminals. For one annular face, A = π × (OD² − ID²) / 4. In an independent hypothetical example with OD 200 mm and ID 100 mm, the geometric face is about 235.62 cm². Four non-overlapping Ø8 mm holes located wholly within that annulus remove about 2.01 cm², leaving 233.61 cm² of geometric face. An assumed 300 W divided by this remaining area gives about 1.28 W/cm². This quotient does not establish active winding area or allowable watt density: cold margins, terminal cutouts and the heating layout remain unspecified. Use the actual active-area drawing and verify contact, retention, heat transfer and temperatures before setting the electrical rating.',
+      table: [
+        ['Field', 'Source or independent example', 'What to verify'],
+        ['Order dimensions', 'Tempco p. 8-26: ID, OD, electrical rating, termination type; hole locations and sizes', 'Add thickness, datum face, contact and service access on the selected assembly drawing.'],
+        ['One annular face', 'Assumed OD 200 mm, ID 100 mm: area ≈ 23,561.94 mm² = 235.62 cm²', 'Use π × (OD² − ID²) / 4 with same-unit diameters; exclude the center opening. This is one geometric face, not both faces or an approved winding area.'],
+        ['Mounting holes', 'Assumed four Ø8 mm holes: total ≈ 2.01 cm²; remaining face ≈ 233.61 cm²', 'This subtraction assumes separate holes wholly inside the annulus. Check all actual cutouts and inactive regions.'],
+        ['Illustrative area quotient', 'Assumed 300 W / 233.61 cm² ≈ 1.28 W/cm²', 'Arithmetic only; no offered ring, thermal test or allowable surface loading is established.'],
+      ],
+      tableNote: 'The example dimensions and wattage are explicit assumptions and must not be used as production specifications. A rectangular strip’s area formula or catalog watt-density limit cannot simply be transferred to this annular geometry. Obtain the selected heater’s active layout, construction limits, mating surface, mounting details and operating conditions; the inner opening and the complete terminal envelope also need their own fit checks.',
+      links: [['Use the defined active area for surface loading', '/guides/heating-element-watt-density/#surface-watt-density']],
+    },
+  ]],
+];
+
 export const productReferences = new Map();
-for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence]) {
+for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }

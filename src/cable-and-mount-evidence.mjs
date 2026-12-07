@@ -57,6 +57,7 @@ export const cableAndMountEvidence = [
       ', lists a 0–200 °C cable-temperature range for its ANSI-labeled SX compensating pair. Its R/SX construction table separately lists PVC, FEP and glass-braid insulation temperatures. Those are different fields, not interchangeable operating limits.',
     ], {
       anchor: 'type-s-compensating-wire-grade-versus-insulation',
+      answer: 'Select Type S compensating cable by its approved conductor grade and its separate insulation limit at the actual cable temperatures. Tempco lists an ANSI SX compensating interval of 0–200 °C, while its R/SX construction table lists PVC at 105 °C, FEP at 204 °C and glass braid at 482 °C. Two independent route examples show why both checks matter: 150 °C is inside that SX interval but above the cited PVC limit; 250 °C is below the glass-braid limit but outside the SX interval. Neither example qualifies an installation. Confirm the ordered designation, governing standard, transition temperatures and terminations. These source fields do not establish an IEC SCA/SCB grade, a whole-system accuracy or permission to use compensating cable as the platinum-rhodium/platinum measuring junction.',
       table: [
         ['Tempco source field', 'What it does and does not establish'],
         ['SX compensating conductor pair', 'Page 14-106 identifies copper positive and copper-alloy negative conductors with a 32–392 °F / 0–200 °C range. The pair is not the platinum-rhodium/platinum measuring junction and is not qualified here to enter the furnace hot zone.'],
