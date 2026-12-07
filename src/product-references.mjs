@@ -979,13 +979,15 @@ const thermocoupleCalibratorReference = [
   'Both Fluke instruments can simulate a Type K input and measure the transmitter’s loop current. The listed source accuracies apply at 18–28 °C ambient after a five-minute warm-up, on a one-year calibration cycle.',
   {
     anchor: 'thermocouple-calibrator-type-k-comparison',
+    answer: 'Use a thermocouple signal calibrator to check the receiving instrument or transmitter input; checking the complete probe requires a temperature source and reference measurement. Keep the source function and reference-junction conditions with every accuracy figure. For the cited 714B Type K one-year source row covering −100 to +400 °C, the external-junction limit is ±0.3 °C; the stated internal-junction addition gives ±0.5 °C. Retain the 18–28 °C ambient and five-minute warm-up conditions. These are source limits, not complete probe accuracy or calibration uncertainty. For an independently specified linear transmitter span of 100–300 °C to 4–20 mA, the nominal check points are 4 mA at 100 °C, 12 mA at 200 °C and 20 mA at 300 °C. Set acceptance criteria separately and follow the selected instrument’s connection and compensation procedure.',
     table: [
-      ['Fluke model', 'Source and loop functions', 'Type K source accuracy at 100–300 °C'],
+      ['Fluke model', 'Source / loop functions', 'K source limit (100–300 °C)'],
       ['714B thermocouple calibrator', 'Sources and measures 17 thermocouple types and −10 to +75 mV. Its separate current input measures 0–24 mA.', '±0.3 °C with an external reference junction. Add 0.2 °C to the limit when using internal compensation.'],
       ['725 multifunction process calibrator', 'Sources and measures thermocouples, RTDs and DC current. Its 24 V loop supply can power a compatible two-wire transmitter and is rated up to 22 mA.', '±0.8 °C. The instrument uses automatic reference-junction compensation.'],
     ],
     tableNote: 'Select the same thermocouple type on the source and the instrument under test. Use matching thermocouple leads and follow the specified reference-junction setup. For a transmitter set to 100–300 °C with a linear 4–20 mA output, the nominal outputs are 4 mA at 100 °C, 12 mA at 200 °C and 20 mA at 300 °C. For a display check, compare the indicated temperature with each simulated setpoint using the test plan’s acceptance limits.',
     links: [
+      ['Keep the reference-junction accuracy conditions', '#thermocouple-calibrator-reference-junction-accuracy'],
       ['Verify a transmitter or controller input', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input'],
       ['Check the voltage budget for a loop-powered transmitter', '/temperature-controls/thermocouple-transmitters/#thermocouple-transmitter-loop-voltage'],
       ['View the Fluke 714B manual', 'https://media.fluke.com/beab1716-14dd-40d8-977b-b10800c246d2_original%20file.pdf'],
@@ -999,13 +1001,15 @@ const dryBlockCalibratorReference = [
   'Choose a dry well that covers the required test points, then check whether both the test probe and reference can reach its working zone. WIKA specifies stability over 30 minutes at a steady temperature in a standard insert.',
   {
     anchor: 'dry-block-calibrator-model-comparison',
+    answer: 'Choose a dry-block calibrator by test temperature, insert fit and the complete probe-comparison requirements. WIKA lists −50 to +200 °C for CTD9100-COOL and +40 to +650 °C for CTD9100-650. At setpoints up to 100 °C, the cited stability figure for each is ±0.05 K, defined over 30 minutes at a stable temperature in a standard insert. WIKA separately lists accuracy of ±0.25 K for COOL and ±0.50 K for 650. The stability figure alone is not a ±0.05 K accuracy claim for an inserted probe. Include the reference, axial and radial temperature differences, immersion and probe loading in the comparison assessment. The drilled inserts list 150 mm overall length and 145 mm drilling depth; neither dimension alone locates the sensing regions or verifies the loaded working zone.',
     table: [
-      ['WIKA model', 'Temperature range and stability', 'Insert size and material'],
+      ['WIKA model', 'Range / time stability', 'Insert Ø × length'],
       ['CTD9100-COOL', '−50 to +200 °C, with ±0.05 K stability. Active cooling supports test points below ambient.', 'Ø28 × 150 mm aluminum insert.'],
       ['CTD9100-650', '+40 to +650 °C. Stability is ±0.05 K up to 100 °C, and WIKA lists ±0.10 K at 600 °C.', 'Ø28 × 150 mm brass insert.'],
     ],
     tableNote: 'For the drilled inserts on both models, WIKA lists a 150 mm insert length and a 145 mm bore depth. One two-bore option pairs a 5.0 mm bore with a 6.5 mm bore. Check the actual sheath diameters and how far each probe can enter, then place both sensing regions at the same depth in the verified working zone. Include temperature gradients and reference uncertainty when assessing the probe comparison.',
     links: [
+      ['Check insert depth and nominal bore clearance', '#dry-block-insert-length-and-bore-clearance'],
       ['Check the source and reference arrangement', '/guides/temperature-sensor-calibration/#calibration-reference-and-source'],
       ['View WIKA data sheet CT 41.28 (pp. 3, 8 and 10)', 'https://www.wika.com/media/Data-sheets/Calibration/Portable-temperature-calibrators/ds_ct4128_en_co.pdf'],
     ],
