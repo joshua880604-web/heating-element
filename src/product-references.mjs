@@ -5551,8 +5551,61 @@ const referenceEntries = [
   ...rtdElementToleranceReferences,
 ];
 
+const priorityAirBlanketBaseEvidence = [
+  ['ptc-air-heating-elements', [
+    'PTC Air Heater Rating: Retain Inlet Temperature, Flow and Startup Current',
+    ['The ', ['DBK PTC Pre-Heater Module data sheet (2022)', 'https://datasheets.dbk-worldwide.com/EN/Datasheets/PTCFinnedResistorHeaters/DBKITM_PTC%20Pre-Heater%20Module_en.pdf'], ' gives a heating-capacity point and a separate maximum inrush field. These are published DBK module examples for reviewing an air heater, not HeatThermo ratings or results for an untested air path.'],
+    {
+      anchor: 'ptc-air-heater-rated-flow-and-inrush',
+      answer: 'Select a PTC air heater against the actual supply and airflow conditions, and check startup separately. DBK lists 1,550 W for its PTC Pre-Heater Module at 10 °C and 250 m³/h, a 220–240 V AC/DC rating and a separate 17 A maximum inrush at 230 V. An independent 1,550/230 calculation gives about 6.74 A; it does not replace the specified inrush or define its duration. The listed module outline is 120 × 228 × 52 mm, ordered as length × width × height. Specify whether the required supply includes a fan, and establish delivered flow at the installed system pressure. A catalog capacity point or a complete fan-heater example does not establish the performance of every bare core or enclosure.',
+      table: [
+        ['DBK source field', 'Published condition', 'Selection check'],
+        ['Heating capacity', '1,550 W at 10 °C and 250 m³/h', 'Retain both air conditions; verify actual flow through the fins.'],
+        ['Supply / startup', '220–240 V AC/DC; maximum inrush 17 A at 230 V', 'Check cold-start waveform and duration, supply and switching separately from steady duty.'],
+        ['Module outline', '120 × 228 × 52 mm (L × W × H)', 'Include mounting, wires, air passage and the fan or air source.'],
+      ],
+      tableNote: 'The source states that its data do not replace independent application tests. Confirm the complete selected module and rating conditions. Do not transfer the dimensions or heating capacity of the separate STEGO fan assemblies to this DBK module, or infer a guaranteed outlet temperature from the wattage alone.',
+      links: [['Review a fan and heater at the installed operating point', '/heating-elements/duct-heaters/inline/with-fan/#fan-heater-operating-point-and-power-basis']],
+    },
+  ]],
+  ['composite-repair-heating-blankets', [
+    'Composite Curing Blanket Fit: Heated Area, Cold Outline and Vacuum Seal',
+    ['The ', ['BriskHeat SRV catalog sheet, p. 204', 'https://www.briskheat.com/cdn/shop/files/srv_silicone_rubber_composite_curing_heating_blankets_with_vacuum_seal-catalog_1.pdf?v=2088793886233646695'], ' separates heated area from blanket size. Its ', ['composite curing blanket instructions, pp. 5–6', 'https://www.briskheat.com/cdn/shop/files/10362-08-curing-blanket-instructions-rev_h.pdf?v=13982077056596852313'], ' address surface contact, sensor placement and the vacuum-sealing region. These are manufacturer reference conditions, not our product dimensions or an approved resin cure recipe.'],
+    {
+      anchor: 'composite-curing-blanket-heated-area-and-seal',
+      answer: 'Size a composite curing blanket by the active heated footprint and the complete installed outline. BriskHeat’s SRV catalog example lists a 6 × 6 in heated area, a 9 × 12 in blanket size and 180 W. Using the entire blanket outline as the heated area would include unheated regions. Seal construction also changes the listed flexibility: 3 in (76 mm) radii with the blanket seal, versus 0.25 in (6 mm) without it. Keep the catalog’s nominal units and confirm the actual port, border and seal drawing. The instructions place the control sensing device between the blanket and the surface to be cured and require good contact. Follow the approved resin or repair schedule and verify the loaded arrangement; the 450 °F (232 °C) maximum exposure field is not a cure setting or a uniformity result.',
+      table: [
+        ['SRV source field', 'Catalog example', 'What to keep separate'],
+        ['Active heated area', '6 × 6 in (152 × 152 mm)', 'Repair coverage and actual temperature-monitoring locations.'],
+        ['Overall blanket size', '9 × 12 in (229 × 305 mm)', 'Unheated outline, ports, seal and lead clearance.'],
+        ['Listed power', '180 W; catalog density 5 W/in²', 'Actual voltage, zones and hot-bonder connection; not a universal cure duty.'],
+        ['Flexibility', 'With seal: 3 in (76 mm) radii; without seal: 0.25 in (6 mm)', 'The selected seal construction and installed contour.'],
+      ],
+      tableNote: 'The inch/mm pairs above are the source’s nominal labels, not new tolerances. Do not infer individual border widths, port positions or a drawing scale from total dimensions. The instruction manual distinguishes the unheated vacuum-sealing region from the heated section. Review the exact blanket, contact, control and independent monitoring positions, insulation and the approved cure procedure; neither a catalog density nor an exposure limit establishes cure uniformity.',
+      links: [['Plan channel timing and records for the cure', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-channel-timing-and-record-plan']],
+    },
+  ]],
+  ['drum-base-heaters', [
+    'Drum Base Heater Fit: Platen, Base and Complete Unit Dimensions',
+    ['The ', ['HBD Base Drum Heater technical sheet published by Thorne & Derrick, pp. 2–3', 'https://www.heatingandprocess.com/wp-content/uploads/2016/09/Drum-Heater-%E2%80%93-Base-Drum-Heater-HBD-Spec-Sheet.pdf'], ' describes a catalog heater for metal drums and lists the platen, base and control enclosure separately. Use it as a selection example, not as HeatThermo dimensions, load capacity or a heating-time test.'],
+    {
+      anchor: 'drum-base-heater-platen-and-overall-envelope',
+      answer: 'Check the full drum base heater and container interface before selecting by drum capacity. The cited HBD sheet describes 200–210 litre metal drums, a 550 mm platen top, a 600 mm base and an overall unit measuring 880 × 600 × 105 mm. The control enclosure therefore matters to floor space and access even when the drum fits the top. The sheet lists 900 W, 110 V or 230 V versions and a 0–150 °C thermostat. Match the selected supply version and verify the drum bottom profile, contact, filled mass and allowed local temperature. The thermostat range does not guarantee a contents temperature or heating time. The catalog’s metal-drum application also does not qualify plastic containers; actual container and load approval require their own evidence.',
+      table: [
+        ['HBD source field', 'Published example', 'Installation review'],
+        ['Container', '200–210 litre metal drums', 'Actual bottom profile, material, loaded mass and handling.'],
+        ['Platen / base', 'Top Ø550 mm; base Ø600 mm; platen height 70 mm', 'Contact surface and supporting envelope are separate fields.'],
+        ['Complete unit', '880 mm long × 600 mm wide × 105 mm high', 'Include control access, cable route and service space.'],
+        ['Electrical / control', '900 W; 110 V or 230 V; thermostat 0–150 °C', 'Select the voltage version; verify process and contact temperatures independently.'],
+      ],
+      tableNote: 'These dimensions and ratings belong to the cited HBD configuration. A nominal 200 litre label does not specify the permitted filled mass, base fit or compatibility of another drum. The source’s separate heating graph uses an HBD together with an HIJD insulated jacket; it is not a standalone heating-time guarantee for another material, fill or installation.',
+      links: [['Review contact, retention and temperature sensing', '/guides/choose-a-heating-element/#mount-contact-heaters']],
+    },
+  ]],
+];
+
 export const productReferences = new Map();
-for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence]) {
+for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }
