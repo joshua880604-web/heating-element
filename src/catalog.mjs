@@ -1,5 +1,6 @@
 import { awgSolidConductorTable, platinumRtdResistanceTable, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { wireAndUnitsGuideAdditions } from './wire-and-units-evidence.mjs';
+import { compressionFittingSizeGuide, threeWireIdentificationSection } from './question-guides.mjs';
 
 const tubular = '/heating-elements/tubular-heaters/';
 const immersion = '/heating-elements/immersion-heaters/';
@@ -13699,6 +13700,16 @@ export const guides = [
 ];
 
 // Keep shared engineering methods on their existing guide URLs.
+guides.push(compressionFittingSizeGuide);
+guides.find(guide => guide.slug === 'thermocouple-vs-rtd').sections.push(threeWireIdentificationSection);
+for (const id of ['compression-fitting-thermocouples', 'threaded-thermocouple']) {
+  products.find(product => product.id === id).guides.unshift([
+    compressionFittingSizeGuide.slug,
+    'probe-size-versus-process-thread',
+    'Does a quarter-inch fitting fit a 6 mm probe?',
+  ]);
+}
+
 for (const addition of wireAndUnitsGuideAdditions) {
   const guide = guides.find(item => item.slug === addition.slug);
   if (!guide) throw new Error(`Missing engineering guide: ${addition.slug}`);
