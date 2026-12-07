@@ -96,8 +96,46 @@ export const threeWireIdentificationSection = [
     ['Instrument function', 'Compatible resistance input and excitation, with the correct lead mode.', 'Compatible thermocouple input and reference-junction arrangement.'],
     ['Meaning of an extra conductor', 'Confirm the element-end assignments for the selected 2-, 3- or 4-wire connection.', 'Use the actual drawing to identify a shield, drain or any other conductor; do not assign it by color or count.'],
     ['Replacement decision', 'Match the curve, wiring and physical assembly.', 'Match the thermocouple type, polarity, extension wiring and physical assembly.'],
+    ['A “3” in the product name', 'Check whether it means three leads, a dimension or a model suffix.', 'A three-inch probe or a dual-element assembly does not establish a three-conductor pinout.'],
   ], tableNote: 'A controller family that lists both RTD and thermocouple options may use different ordered input versions, terminals or configuration. Check the actual order code and terminal diagram. Continuity, color or one room-temperature resistance reading alone does not establish the sensor type or calibration.', links: [
     ['Review the Pt100 identification and wiring checks', '/guides/pt100-wiring-diagram/#check-rtd-sensor'],
     ['Review thermocouple input and signal checks', '/guides/how-to-test-a-thermocouple/#thermocouple-test-setup'],
   ] },
+];
+
+export const pt100ControllerReplacementSection = [
+  'Can a Pt100 Replacement Sensor Connect to a Thermocouple Input?',
+  'A bare Pt100 cannot directly replace a thermocouple on an input that accepts only thermocouple signals. A Pt100 needs a compatible resistance-measurement input with excitation. A thermocouple input measures a small voltage and uses the specified reference-junction compensation. Changing the plug or adding a wire does not convert one signal into the other.',
+  { anchor: 'pt100-replacement-thermocouple-input', table: [
+    ['Actual installed input', 'Replacement decision', 'Evidence to check'],
+    ['Thermocouple-only input', 'Use the specified thermocouple, or review a compatible input module or signal-conversion arrangement.', 'Actual controller or module order code, supported thermocouple type, terminal drawing and extension wiring.'],
+    ['Configurable RTD/thermocouple input', 'A Pt100 can be considered only when the installed hardware supports it and the input is wired and configured accordingly.', 'Supported RTD curve, two-, three- or four-wire mode, range and the terminal assignment for that mode.'],
+    ['Product family lists several input options', 'Identify the fitted version before choosing a sensor. A family-level list is insufficient.', 'Complete order code, hardware options and the manual revision for that unit.'],
+    ['Controller receives a transmitter output', 'Match the transmitter to the sensor and its output to the receiving input.', 'For example, a Pt100 transmitter with a 4–20 mA output needs a compatible current input and matching range scaling; its output is not a thermocouple signal.'],
+  ], tableNote: 'Keep the controller supply voltage, sensor input and heater-control output as separate fields. A matching supply voltage or a controller display that powers on does not establish sensor compatibility. For an actual conversion, review the complete measurement and control chain, including its limits and required verification.', links: [
+    ['Identify a three-wire replacement probe first', '#identify-three-wire-replacement-probe'],
+    ['Check the Pt100 input and terminal arrangement', '/guides/pt100-wiring-diagram/#connect-rtd-to-plc'],
+    ['Review RTD temperature transmitter requirements', '/temperature-controls/rtd-transmitters/'],
+  ] },
+];
+
+export const heaterContinuityNoHeatSection = [
+  'Why Does an Industrial Heating Element Have Continuity but No Heat?',
+  'Continuity only shows that the meter detects a conducting path between the tested points. It does not establish the correct element resistance, power reaching the heater during a heat demand, or the condition of every branch in a heater bank. Identify the tested circuit before deciding that the heater or controller needs replacement.',
+  { anchor: 'heater-continuity-but-no-heat', table: [
+    ['Observation', 'What it can mean', 'Next evidence to obtain'],
+    ['The complete bank has continuity, but one zone or branch stays cold.', 'Other connected branches can provide a path around an open element.', 'The wiring diagram and isolated resistance readings for each individual element or branch, with the tested terminals identified.'],
+    ['An isolated element has continuity, but its resistance is unexpected.', 'The audible continuity threshold is meter-specific. A beep does not establish the specified resistance or voltage rating.', 'A numerical resistance reading at a known temperature, the actual part rating and its specified cold-resistance limits.'],
+    ['Isolated cold resistance is within specification, but the heater does not heat during a demand.', 'The power circuit may not be delivering energy through the element. A controller output indication alone does not prove power-stage conduction.', 'The demand and interlock state, fault indications, circuit drawing and qualified operating measurements for the actual heater branch.'],
+    ['The heater is energized, but the process temperature barely rises.', 'Available power, duty cycle or heat transfer may differ from the process requirement.', 'Actual branch power or suitable voltage/current records, the control mode, heated zone, sensor location, flow or liquid level, and the process load.'],
+  ], tableNote: 'Resistance and continuity checks require isolation, disconnection as specified and verification that the circuit is de-energized. Energized voltage/current measurements belong to qualified personnel following the equipment procedure. For SCR or SSR control, record the switching mode and use instruments suitable for the waveform and measurement interval; a single unsynchronized reading can be misleading.', links: [
+    ['See why a bank can still conduct with one open branch', '#parallel-heater-bank-resistance'],
+    ['Separate the element, phase bank and line-terminal readings', '/heating-elements/immersion-heaters/flanged/#flanged-heater-element-bank-and-line-resistance'],
+    ['Keep conductor resistance and insulation checks separate', '#cold-and-insulation-resistance'],
+  ] },
+];
+
+export const heaterContinuityNoHeatFaq = [
+  'Does continuity prove that a heating element will heat?',
+  'No. Check the numerical cold resistance of the isolated circuit against its specification, then verify that the power circuit delivers the required energy during a heat demand. A connected heater bank can retain continuity through other branches even when one element is open. Insulation to the sheath requires a separate specified test.',
 ];

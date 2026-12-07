@@ -1,6 +1,6 @@
 import { awgSolidConductorTable, platinumRtdResistanceTable, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { wireAndUnitsGuideAdditions } from './wire-and-units-evidence.mjs';
-import { compressionFittingSizeGuide, threeWireIdentificationSection } from './question-guides.mjs';
+import { compressionFittingSizeGuide, threeWireIdentificationSection, pt100ControllerReplacementSection, heaterContinuityNoHeatSection, heaterContinuityNoHeatFaq } from './question-guides.mjs';
 
 const tubular = '/heating-elements/tubular-heaters/';
 const immersion = '/heating-elements/immersion-heaters/';
@@ -13701,7 +13701,10 @@ export const guides = [
 
 // Keep shared engineering methods on their existing guide URLs.
 guides.push(compressionFittingSizeGuide);
-guides.find(guide => guide.slug === 'thermocouple-vs-rtd').sections.push(threeWireIdentificationSection);
+guides.find(guide => guide.slug === 'thermocouple-vs-rtd').sections.push(threeWireIdentificationSection, pt100ControllerReplacementSection);
+const heaterResistanceGuide = guides.find(guide => guide.slug === 'heating-element-resistance');
+heaterResistanceGuide.sections.push(heaterContinuityNoHeatSection);
+heaterResistanceGuide.faq.push(heaterContinuityNoHeatFaq);
 for (const id of ['compression-fitting-thermocouples', 'threaded-thermocouple']) {
   products.find(product => product.id === id).guides.unshift([
     compressionFittingSizeGuide.slug,
