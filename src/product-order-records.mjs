@@ -262,7 +262,42 @@ const generalRecords = [
   ['Specification or inspection record', 'Match the required ratings, measurement conditions and acceptance limits to the same configuration.'],
 ];
 
+// These exact-page checklists tie an order to its own assembly evidence.
+// Descendant configurations retain their existing, separately selected profiles.
+const assemblyRecordsByProduct = new Map([
+  ['threaded-thermocouple', [
+    ['Probe and mating-port drawings', 'Keep the probe order code and drawing revision with the port drawing. Match the full thread designation, seal, installed reference face, sheath diameter and reference-to-tip length. Locate the sensing junction when its position is specified separately from the tip.'],
+    ['Assembly range and calibration record', 'Match the actual probe identification, thermocouple type, declared tolerance and applicable temperature interval. For required calibration points, retain the results and reference information, with uncertainty and the acceptance rule where specified. A class interval alone does not rate the complete assembly.'],
+    ['Termination and service layout', 'Show lead and connector assignments, temperatures at the head and cable transition, wrench access and the withdrawal path. For a process seal, obtain the rated pressure and temperature conditions for the complete selected connection.'],
+  ]],
+  ['type-k', [
+    ['Sheath, transition and installation drawing', 'Match the Type K order code and drawing revision. Check the maximum sheath and transition diameters against every opening they must pass through. Keep insertion, junction position, cold transition and lead exit on the same assembly drawing.'],
+    ['Complete assembly temperature limits', 'Confirm continuous and peak exposure at the sheath, transition, lead and connector separately. Retain the limits for the selected construction; a Type K reference curve or tolerance-class interval does not set the working range of the complete probe.'],
+    ['Calibration and input configuration', 'Tie the probe identification to the required calibration points, declared class and applicable interval. Match Type K polarity, extension wiring, connector assignments and the instrument input with its reference-junction configuration. Keep the required result, reference and uncertainty information together.'],
+  ]],
+  ['cartridge-heaters', [
+    ['Heater and finished-tool drawings', 'Use the same heater order code and revision for body diameter and tolerances, active length, cold ends, retention and lead exit. Compare those limits with the finished bore drawing and measured condition; an oxidized or distorted removed heater does not establish the original fit.'],
+    ['Nameplate and circuit assignment', 'Match rated voltage and watts per cartridge to the actual zone wiring. Identify any built-in thermocouple separately from the power leads, including its type, junction position and terminal assignment.'],
+    ['Cold resistance and insulation acceptance', 'Obtain the selected heater’s permitted cold-resistance range and reference temperature. Keep insulation test voltage, duration, acceptance limit and test connections with the inspection record. Resistance calculated from rated voltage and power is not automatically a cold acceptance limit.'],
+    ['Installed duty and replacement access', 'Record tool material, operating temperature, contact and retention conditions, lead-transition exposure and room to withdraw the cartridge. Compare life or heat-up results only with their actual mounting, control and test conditions.'],
+  ]],
+  ['flanged-immersion', [
+    ['Flange and complete withdrawal-path drawings', 'Match the flange standard and edition, size, pressure class, face, bolt pattern, hole sizes and seal. Compare the largest passing feature, including support plates, with the smallest installed opening, including liners or reducers. Retain dimensions and tolerances for the same assembly revision.'],
+    ['Active zone and installed liquid-level drawing', 'Mark the sealing-face datum, insertion length, cold section, active span and support positions. Show the highest active point and lowest permitted liquid surface from a common installed datum. Verify orientation and the full withdrawal space; a tip or total-length field alone does not establish active-section coverage.'],
+    ['Nameplate and approved circuit diagram', 'Match total and per-element voltage and power, phase, frequency, stage assignment and star or delta links to the actual terminals. Separate individual-element, phase-bank and line-terminal values, and obtain cold-resistance limits at the stated reference conditions.'],
+    ['Materials, service limits and assembly records', 'Tie wetted materials and seals to the actual liquid, concentration, temperatures and heat-removal conditions. Obtain the required pressure, enclosure and electrical inspection evidence for the same assembly. Keep low-level and independent temperature-limit functions with the equipment’s approved control documentation.'],
+  ]],
+  ['screw-plug-immersion', [
+    ['Selected plug and mating-seal drawing', 'Retain the full thread designation and selected option, not only nominal inch size or pitch. Match the port, engagement, seating face, seal material and seal dimensions. An alternate connection in a catalog needs its own selected-option drawing.'],
+    ['Installed position and active-section coverage', 'From the approved installed datum, show tip projection, cold section and the first and last heated points. Locate the lowest permitted liquid level on that same installed view. Include the narrowest nozzle opening, wrench access and withdrawal path.'],
+    ['Rating and liquid-service conditions', 'Match voltage, watts and circuit arrangement to the selected wetted materials, actual liquid, concentration, operating temperature and heat-removal conditions. Check the complete plug, seal, enclosure and lead limits separately from any one material-temperature field.'],
+    ['Acceptance record for the selected assembly', 'Keep the order code and revision with the specified cold-resistance range and reference temperature, insulation test conditions and any required pressure or leak-test record. A nominal thread size or a calculated resistance alone does not qualify the complete assembly.'],
+  ]],
+]);
+
 export function productModelRecords(product, productsById) {
+  const assemblyRecords = assemblyRecordsByProduct.get(product.id);
+  if (assemblyRecords) return assemblyRecords;
   for (let current = product; current; current = productsById.get(current.parent)) {
     const records = recordsByProduct.get(current.id);
     if (records) return records;
