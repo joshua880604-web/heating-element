@@ -1021,13 +1021,15 @@ const calibrationBathReference = [
   'A stirred calibration bath can hold short-stem probes or probes of different diameters in a common working zone. Check the opening with the holder fitted and measure the available immersion at the operating fill level.',
   {
     anchor: 'calibration-bath-model-comparison',
+    answer: 'Select the bath and calibration fluid together, then check probe access and the loaded working zone. The cited WIKA CTB9100-225 version covers +40 to +255 °C, but its fluid table recommends DC 200.50 silicone oil in that bath from +80 to +255 °C. A 60 °C test point lies inside the bath range but below that cited fluid-use band; confirm a suitable fluid and operating procedure for the required points. Fluke 7102 lists a Ø48 mm access opening, a Ø64 mm internal well and 139 mm mechanical depth. That depth alone does not specify operating fluid height or usable probe immersion. Place the reference and test sensing regions in the verified zone, allow circulation and assess stability and uniformity with the intended holder and probe loading. Published bath stability is not the uncertainty of the complete comparison.',
     table: [
-      ['Model', 'Temperature range and published stability', 'Probe access and depth'],
+      ['Model', 'Range / time stability', 'Probe access / depth'],
       ['Fluke 7102 Micro-Bath', '−5 to +125 °C at 23 °C ambient. With Fluke 5010 oil, stability is ±0.015 °C at −5 °C and ±0.03 °C at 121 °C.', 'Ø48 mm access opening. The well is 64 mm in diameter and 139 mm deep.'],
       ['WIKA CTB9100-225 (255 °C version)', '+40 to +255 °C with a suitable fluid. WIKA lists ±0.05 K stability over 30 minutes at a stable temperature.', 'Ø60 mm working area with a listed insertion depth of 150 mm. Check access with the intended probe fixture fitted.'],
     ],
     tableNote: 'Place the reference and test sensing regions at the same depth in the verified working zone. For multiple probes, leave space for liquid circulation and wait for the loaded bath to stabilize. Check the manufacturer’s fluid limits for the test temperatures and allow for thermal expansion and probe displacement when setting the fill level.',
     links: [
+      ['Check reference readout and probe accuracy together', '/temperature-sensors/digital-thermometers/reference/#reference-thermometer-readout-and-probe-accuracy'],
       ['Check the calibration source and reference arrangement', '/guides/temperature-sensor-calibration/#calibration-reference-and-source'],
       ['View the Fluke 7102 user guide', 'https://media.fluke.com/710d4a5d-e77f-4568-8148-b10800c24057_original%20file.pdf'],
       ['View WIKA data sheet CT 46.30', 'https://www.wika.com/media/Data-sheets/Calibration/Calibration-baths/ds_ct4630_en_co.pdf'],
@@ -4104,18 +4106,20 @@ const referenceReadoutProbeAccuracyReference = [
   ],
   {
     anchor: 'reference-thermometer-readout-and-probe-accuracy',
+    answer: 'Specify the reference probe and readout as an identified combination at the required test points. For Fluke 1524 PRT operation, the published readout-only accuracy is ±0.015 °C at 0 °C and ±0.019 °C at 100 °C. The cited 1524 with 5615-6 PRT combination instead lists ±0.021 °C and ±0.028 °C at those points, including readout accuracy, probe calibration and probe drift. Retain the brochure’s 13–33 °C ambient condition for best accuracy. Neither the readout-only figure nor the named combination figure is the uncertainty of a particular bath comparison. Review the actual identifiers, calibration results and corrections, drift, immersion, source stability and uniformity, and the procedure’s acceptance requirements. Do not subtract the published accuracy bounds to invent a probe uncertainty.',
     drawing: {
       src: '/assets/heatthermo-reference-thermometer-readout-and-probe-accuracy.webp', width: 2304, height: 1776,
       alt: 'Reference thermometer accuracy comparison at 0 and 100 degrees Celsius showing Fluke 1524 PRT readout-only specifications versus the 1524 and 5615-6 probe combination and separate calibration setup effects',
       caption: 'At 0°C the published 1524 PRT readout-only field is ±0.015°C, while the 1524 + 5615-6 PRT combination is ±0.021°C. At 100°C they are ±0.019°C and ±0.028°C respectively. The combination footnote includes readout accuracy, probe calibration and probe drift. The brochure states 13–33°C ambient for best accuracy. These are accuracy specifications, not the uncertainty of a particular calibration comparison.',
     },
     table: [
-      ['Published Fluke configuration and scope', 'At 0°C', 'At 100°C'],
+      ['Fluke configuration', 'At 0 °C', 'At 100 °C'],
       ['1524 PRT equivalent temperature accuracy, readout only', '±0.015°C', '±0.019°C'],
       ['1524 with 5615-6 PRT, selected readout/probe combination', '±0.021°C', '±0.028°C'],
     ],
     tableNote: 'Keep the probe type and curve, point, readout configuration and environmental conditions with each field. The separate ±0.002°C thermistor readout-only value at 0°C is not the PRT combination accuracy. A published combination specification is also not a standard uncertainty, expanded certificate uncertainty or the uncertainty of the complete comparison. Do not subtract the readout-only bound from the combination bound, or apply root-sum-square to those bounds, to invent a probe uncertainty. Review the actual probe/readout identifiers, applicable calibration data and corrections, drift, immersion and ambient conditions. Include source stability, working-zone uniformity, loading and the test arrangement in the comparison’s uncertainty evaluation. Apply the selected manufacturer’s full conditions outside the best-accuracy ambient band. Obtain the required documentation for the actual configuration rather than assigning a manufacturer’s best-case headline or certificate scope to every probe.',
     links: [
+      ['Check bath access before choosing a probe holder', '/temperature-controls/calibration-baths/#calibration-bath-opening-and-holder-passage'],
       ['Specify the reference, source and uncertainty required by the comparison', '/guides/temperature-sensor-calibration/#calibration-reference-and-source'],
       ['Review dry-block working depth and insert fit', '/temperature-controls/dry-block-calibrators/#dry-block-calibrator-model-comparison'],
       ['Review a liquid bath’s working zone and probe support', '/temperature-controls/calibration-baths/#calibration-bath-model-comparison'],
