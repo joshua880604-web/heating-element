@@ -1419,13 +1419,17 @@ const flukePyrometerSpotReference = [
   ],
   {
     anchor: 'fluke-62-max-spot-chart-reference',
+    answer: 'Use the exact model’s optical chart to check a small infrared target. At 900 mm, the Fluke manual lists a 100 mm spot for 62 MAX and an 85 mm spot for 62 MAX+, despite nominal ratios of 10:1 and 12:1. Fluke defines those optical-resolution ratios at 90% energy. In the independent example of a centered, circular 95 mm target viewed normally, the target is smaller than the 100 mm spot. The 85 mm spot fits the illustrated outline with only 5 mm nominal radial margin. That geometric comparison does not guarantee temperature accuracy. Allow for aiming variation, target movement and the projected area at an angled view, then assess emissivity, reflections and the optical path separately. A ratio calculation alone does not replace the model’s chart.',
     table: [
-      ['Working distance', '62 MAX spot diameter (nominal 10:1)', '62 MAX+ spot diameter (nominal 12:1)'],
+      ['Distance', '62 MAX (10:1)', '62 MAX+ (12:1)'],
       ['300 mm', '38 mm', '33 mm'],
       ['600 mm', '60 mm', '50 mm'],
       ['900 mm', '100 mm', '85 mm'],
     ],
     tableNote: 'Use the optical chart for your exact model. Allow for aiming variation and the projected target size at the viewing angle. Confirm emissivity and reflected radiation independently of the geometric spot check.',
+    links: [
+      ['Review fixed IR sensor band and target conditions', '/temperature-sensors/infrared-thermocouples/#infrared-thermocouple-calibration-band-and-target'],
+    ],
   },
 ];
 
@@ -4076,18 +4080,20 @@ const infraredCalibrationTargetReference = [
   ],
   {
     anchor: 'infrared-thermocouple-calibration-band-and-target',
+    answer: 'Select an infrared thermocouple by its calibrated temperature band and installed optical conditions, not only the receiving instrument’s Type K range. Omega’s cited OS36 chart gives 10–49 °C for OS36-K-80F and 25–80 °C for OS36-K-140F in the 2% accuracy band. An independent 60 °C test point is outside the 80F band and inside the 140F band; band inclusion alone does not approve the measurement. For the base OS36, the source qualifies accuracy for target emissivity 0.8–1.0 and distances up to 12.7 mm, with a 60° field of view. It states accuracy as ±2% of nominal range using a blackbody source, separately from ±1% of reading repeatability. Retain those definitions, verify the output curve and reference compensation, and compare the actual target against an appropriate reference.',
     drawing: {
       src: '/assets/heatthermo-infrared-thermocouple-calibration-band-and-target.webp', width: 2304, height: 1776,
       alt: 'Infrared thermocouple OS36 Type K calibration bands for 80F and 140F range codes, with separate 60 degree field of view, 12.7 mm qualified distance and target emissivity conditions',
       caption: 'The source OS36-K-(*) ordering pattern selects a range code: OS36-K-80F corresponds to 10–49°C and OS36-K-140F to 25–80°C in its 2% accuracy range chart. For the cited base OS36, the source specifies 60° field of view, accuracy conditions for target distances up to 12.7 mm and target emissivity 0.8–1.0. The band plot uses one temperature scale; it is not a spot-size or mechanical drawing.',
     },
     table: [
-      ['Omega source configuration', 'Output and selected range code', 'Source 2% accuracy band'],
+      ['Omega configuration', 'Output / range code', 'Published 2% band'],
       ['OS36-K-80F', 'Type K-compatible output / 80F code', '10–49°C (50–120°F)'],
       ['OS36-K-140F', 'Type K-compatible output / 140F code', '25–80°C (80–180°F)'],
     ],
     tableNote: 'The accuracy statement is ±2% of nominal range with a blackbody source; repeatability is separately ±1% of reading. Do not substitute one denominator for the other or infer an absolute temperature error without the applicable definition. The range code does not mean a fixed target temperature, and the readout’s full Type K range does not extend the sensor’s calibrated band. A 60° field of view alone does not establish a precise spot diameter or accuracy at a longer distance. Retain the selected optic’s target-size and distance specification, surface emissivity, alignment and background reflection. The stated emissivity range does not by itself establish a user-adjustable emissivity function. Include any window, dust or steam in the optical review. The same datasheet separates operating body ambient of −18–85°C from a 27–93°C temperature-compensation statement; do not treat those as the same field. Confirm the actual output curve, polarity and reference compensation with the receiving instrument, then compare the installed target against an appropriate reference. Conditions for the base OS36 must not be transferred to OS36-2, -5 or -10 variants.',
     links: [
+      ['Compare a handheld optical spot chart', '/temperature-sensors/handheld-infrared-pyrometers/#fluke-62-max-spot-chart-reference'],
       ['Read the manufacturer’s base OS36 product overview', 'https://www.dwyeromega.com/en-us/stainless-steel-housing-ir-sensor-with-thermocouple-outputs/p/OS36'],
       ['Define repeatable targets and comparison conditions', '/guides/temperature-sensor-calibration/#compare-readings-at-stable-test-points'],
       ['Review spot size and the target at the installed distance', '/glossary/#infrared-spot-size'],
