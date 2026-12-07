@@ -1,22 +1,17 @@
 // Manufacturer specifications are retained, not numerically altered.
 // The length stack and record plan are independent, explicitly assumed examples.
-const probeSource = 'https://www.farnell.com/datasheets/4016083.pdf';
 const loggerSource = 'https://www.picotech.com/download/datasheets/usb-tc-08-thermocouple-data-logger-data-sheet.pdf';
 const switchSource = 'https://assets.omega.com/pdf/process-switches/selector-switch/OSW_SW14.pdf';
 
 export const threeProductSelectionEvidence = [
   ['threaded-thermocouple', [
     'Threaded Thermocouple Replacement: Check Installed Projection and Its Tolerance Stack',
-    [
-      'A catalog length does not by itself establish how far the tip reaches beyond the installed port. The ',
-      ['Labfacility TC-64 data sheet, Oct-23, pages 2–3', probeSource],
-      ', separates process-connection and sheath-length options. Use the actual assembly and mating-port drawings to locate their installed references. The independent example below uses an assumed gasketed parallel-thread connection; it is not a TC-64 variant or a HeatThermo production drawing.',
-    ], {
+    'Use the actual probe and mating-port drawings to locate the installed references. The independent example below uses an assumed gasketed parallel-thread connection and illustrates a length stack; it is not a production drawing or a supplied-model specification.', {
       anchor: 'threaded-probe-installed-projection-and-tolerance-stack',
       answer: 'In this independent design example, installed projection P = I − B = 90.0 − 26.4 = 63.6 mm. The assumed ±0.4 mm and ±0.3 mm tolerances give worst-case limits of 62.9–64.3 mm. Compare that complete interval, not just the nominal value, with the required tip location.',
       drawing: {
         src: '/assets/heatthermo-threaded-probe-installed-projection-example.svg', width: 1440, height: 1040,
-        download: ['Download the three selection diagrams (PDF)', '/assets/heatthermo-three-product-selection-diagrams.pdf'],
+        download: ['Download this projection schematic (SVG)', '/assets/heatthermo-threaded-probe-installed-projection-example.svg'],
         alt: 'Threaded thermocouple selection schematic showing a defined installed reference, assumed 90 mm tip length and 26.4 mm port stack, giving 63.6 mm nominal projection with 62.9 to 64.3 mm worst-case limits',
         caption: 'Original selection schematic with assumed dimensions and tolerances. I is the agreed installed reference-to-tip length; B is the stack to the inner wall. P = I − B. The diagram locates the tip, not a verified junction coordinate, and supplies no thread, pressure or service-temperature rating.',
       },

@@ -18,7 +18,6 @@ import { alloyAndCfEvidence } from './alloy-and-cf-evidence.mjs';
 import { terminalAndAirQualityEvidence } from './terminal-and-air-quality-evidence.mjs';
 import { threeProductSelectionEvidence } from './three-product-selection-evidence.mjs';
 import { heaterCircuitAndFitEvidence } from './heater-circuit-and-fit-evidence.mjs';
-import { peerProductBenchmarks } from './peer-product-benchmarks.mjs';
 
 const nistReference = 'https://doi.org/10.6028/NIST.MONO.175';
 export const typeKReferenceChart = {
@@ -2435,30 +2434,6 @@ const tempcoHighTempCartridgeLeadLimitsReference = [
   },
 ];
 
-const tempcoCartridgeVoltageMatch = [
-  'Tempco Cartridge Heater Replacement by Voltage and Part Number',
-  [
-    'The ',
-    ['Tempco Hi-Density cartridge heater catalog, p. 2-14', 'https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityCartridgeCatalogPages.pdf'],
-    ' lists two 300 W cartridges with the same 4 in sheath length, 0.246 in listed sheath diameter and Type N termination. Check the original equipment voltage to identify the part.',
-  ],
-  {
-    anchor: 'tempco-cartridge-heater-voltage-part-match',
-    answer: 'Matching body size and watts does not establish supply compatibility. The cited Tempco HDC00074 and HDC00075 both list a 4 in sheath and 300 W, but their ratings are 120 V and 240 V. Calculated at the respective ratings, V²/P gives 48 Ω and 192 Ω, while P/V gives 2.5 A and 1.25 A per cartridge. These calculated rated-load values are not specified cold-test tolerances. Match the original part and heater supply first, then verify disconnected cold resistance against the exact part’s test conditions; check bore fit, active span and termination separately.',
-    drawing: {
-      src: '/assets/heatthermo-cartridge-heater-voltage-part-match.webp', width: 2304, height: 1776,
-      alt: 'Tempco HDC00074 and HDC00075 cartridges with the same body length and 300 watts but different voltage ratings and derived nominal resistances',
-      caption: 'Both models are listed at 300 W with a 4 in sheath. HDC00074 is rated 120 V and HDC00075 is rated 240 V. The nominal resistances calculated from the ratings are 48 Ω and 192 Ω.',
-    },
-    table: [
-      ['Tempco part number', 'Listed voltage and power', 'Rated-load resistance calculated from V² ÷ P'],
-      ['HDC00074', '120 V, 300 W', '48 Ω'],
-      ['HDC00075', '240 V, 300 W', '192 Ω'],
-    ],
-    tableNote: 'Use the rating and equipment wiring first. Check disconnected cold resistance against the specified cold value, test temperature and tolerance for the exact part. Match the bore, heated span and lead exit separately.',
-    links: [['Check nominal and cold heater resistance', '/guides/heating-element-resistance/#cold-and-insulation-resistance']],
-  },
-];
 
 const tempcoMiniatureCatalogSizeMatch = [
   'Tempco Miniature Cartridge Part Numbers by Bore Diameter',
@@ -2485,32 +2460,6 @@ const tempcoMiniatureCatalogSizeMatch = [
   },
 ];
 
-const tempcoScrewPlugImmersedLengthMatch = [
-  'Tempco 2 in NPT Screw Plug Immersed Length by Service',
-  [
-    'The ',
-    ['Tempco screw plug immersion catalog, pp. 11-11, 11-14 and 11-15', 'https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
-    ' lists these three-element assemblies at 2 in NPT, 240 V three-phase and 3 kW. Compare immersed length and wetted construction before selecting a replacement.',
-  ],
-  {
-    anchor: 'tempco-screw-plug-immersed-length-by-medium',
-    answer: 'Against the assumed 400 mm axial space, the catalog lengths of 206 and 248 mm leave nominal differences of 194 and 152 mm, while 635 mm exceeds the space by 235 mm. These subtractions apply only if the catalog dimension and available space use the same installed reference. They do not establish thread compatibility, liquid cover or suitability for the other service.',
-    drawing: {
-      src: '/assets/heatthermo-screw-plug-immersed-length-by-medium.webp', width: 2304, height: 1776,
-      alt: 'Three Tempco 2 inch NPT screw plug heater catalog immersed lengths of 206, 248 and 635 millimetres compared with an illustrative 400 millimetre available depth',
-      caption: 'Tempco lists TSP01881 for clean water at 206 mm, TSP01787 for process water at 248 mm and TSP01620 for medium-weight and heat-transfer oils at 635 mm. The 400 mm available depth is an illustrative screening value.',
-    },
-    table: [
-      ['Tempco part number', 'Catalog application', 'Plug and element sheath', 'Catalog immersed length'],
-      ['TSP01881', 'Clean water', 'Brass plug, copper sheath', '8⅛ in (206 mm)'],
-      ['TSP01787', 'Process water', '304 stainless steel plug, Incoloy 800 sheath', '9¾ in (248 mm)'],
-      ['TSP01620', 'Medium-weight oils and heat-transfer oils', 'Steel plug, steel sheath', '25 in (635 mm)'],
-      ['Independent 400 mm space screen', 'Same installed datum assumed; not a source model dimension', 'Check the full passing envelope, active start, fluid and sealing interface separately', '400 − 206 = 194 mm; 400 − 248 = 152 mm; 400 − 635 = −235 mm'],
-    ],
-    tableNote: 'For an illustrative 400 mm axial space referenced to the same datum, the 635 mm assembly exceeds that space by 235 mm. Check the mounted position, rotation and withdrawal path, first heated point, chemistry and minimum liquid level for the selected heater.',
-    links: [['Check the installed port datum and heated start point', '#screw-plug-heater-insertion']],
-  },
-];
 
 const tempcoTubularCatalogPartMatch = [
   'Tempco Tubular Replacement Elements With the Same Sheath and Heated Lengths',
@@ -3867,7 +3816,7 @@ const copperWaterWettedMaterialReference = [
     links: [
       ['Specify sheath material against the actual working medium', '/guides/choose-a-heating-element/#specify-the-sheath-material-for-the-working-medium'],
       ['Separate surface-loading calculations from water compatibility', '/heating-elements/immersion-heaters/low-watt-density-water/#low-watt-density-water-heater-active-area'],
-      ['Compare screw plug immersed length and material by service', '/heating-elements/immersion-heaters/screw-plug/#tempco-screw-plug-immersed-length-by-medium'],
+      ['Check screw plug installation dimensions and records', '/heating-elements/immersion-heaters/screw-plug/#model-verification'],
       ['Compare equal electrical ratings with different replacement interfaces', '#copper-heater-equal-load-and-replacement-fit'],
     ],
   },
@@ -4914,37 +4863,6 @@ const threeWireRtdMismatchModelReference = [
     ],
   },
 ];
-const screwPlugNpsmSealReference = [
-  'Screw Plug Replacement: Read the Full NPSM Callout and Confirm the Selected Seal',
-  [
-    'The general-purpose hot-water family on page 11-19 of the ',
-    ['Tempco screw plug catalog', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
-    ' lists a 1–11½ NPSM brass plug with an O-ring gasket and explicitly identifies NPT as an option. Its TSP01286 row lists a brass foldback configuration at 240 V and 1.5 kW, with a catalog immersed length of 7⅜ in (187 mm). These third-party fields show why a replacement requires the complete connection callout and selected-option drawing, not just a nominal inch size.',
-  ],
-  {
-    anchor: 'screw-plug-npsm-callout-and-sealing-interface',
-    drawing: {
-      src: '/assets/heatthermo-screw-plug-npsm-callout-and-sealing-interface.webp', width: 2304, height: 1776,
-      alt: 'Screw plug heater interface reference keeping the Tempco 1 inch 11.5 TPI NPSM callout, O-ring gasket and optional NPT selection separate, with TSP01286 catalog fields and a requirement to confirm the actual mating seat and installed datum',
-      caption: 'The source family specifies 1–11½ NPSM with an O-ring gasket and lists NPT as an option. A calculated nominal pitch is 25.4 / 11.5 ≈ 2.209 mm. Pitch alone does not identify the complete thread or seal. TSP01286 is a source part example; confirm the ordered variant, mating seat and approved installed reference before using the catalog immersed-length field.',
-    },
-    table: [
-      ['Source field', 'Published value', 'Replacement check'],
-      ['General-purpose family connection', '1–11½ NPSM brass plug with O-ring gasket', 'Retain the full designation and confirm the mating seat and seal'],
-      ['Alternate connection', 'NPT optional', 'Request the exact selected-option drawing and order details'],
-      ['TSP01286 rating and construction', '240 V / 1.5 kW; brass plug; foldback element', 'Confirm the actual supplied configuration and electrical requirements'],
-      ['TSP01286 catalog immersed length', '7⅜ in (187 mm)', 'Source rounded field; not an independently established installed projection'],
-      ['Independent nominal pitch calculation', '25.4 / 11.5 ≈ 2.209 mm', 'A pitch-gauge result alone does not establish the thread standard or sealing method'],
-    ],
-    tableNote: 'A thread callout, nominal size and sealing arrangement are separate inputs to the replacement review. Do not assume that an optional NPT version is the same sealing interface as the listed NPSM-and-O-ring configuration. Obtain the actual ordered variant and mating-port drawing, including seal material, seat or groove dimensions, engagement and the installed reference face. Then verify wetted materials, liquid and pressure conditions, active-section position, minimum liquid level, wrench access and withdrawal clearance. The catalog’s epoxy-seal temperature field is not an O-ring rating or a complete-assembly fluid-temperature limit. No thread diameter, seal compression, tightening torque or permitted operating pressure is inferred from this example.',
-    links: [
-      ['Read the manufacturer’s screw plug construction options', 'https://www.tempco.com/Products/Electric-Heaters-and-Elements/Process-Heaters/Screw-Plug-Immersion-Heaters.htm'],
-      ['Retain the NPT and BSPP pitch-reference comparison', '#pipe-thread-pitch'],
-      ['Measure installed projection and the first heated point', '#screw-plug-heater-insertion'],
-      ['Match the heater to the actual tank opening', '/guides/immersion-heater-sizing/#match-the-heater-to-the-tank-opening'],
-    ],
-  },
-];
 
 const oilVolumeMassDensityReference = [
   'Oil Heater Duty: Convert Working Volume to Mass at the Correct Temperature',
@@ -5128,39 +5046,6 @@ const rtdExcitationSelfHeatingReference = [
   },
 ];
 
-const threadedTypeKRangeClassReference = [
-  'Threaded Type K Probe: Distinguish Assembly Working Range From the Tolerance-Class Interval',
-  [
-    'The ',
-    ['TC-64 datasheet, Oct-23', 'https://www.farnell.com/datasheets/4016083.pdf'],
-    ' lists a sensor range of −75°C to +250°C and describes the family as Type K Class 1. Its ordering table identifies FAA-ISK-6.0-100-PC4-1.0-C7-T as a Type K probe with a 6 mm sheath, 100 mm length and 1/4 in NPT connection. Separately, Table 3.3 in the ',
-    ['TC thermocouple guide', 'https://www.tc-inc.com/thermocouple-and-rtd-guide/thermocouple-types-detailed.html'],
-    ' summarizes the Type K Class 1 interval from −40°C to +1000°C. A working-range field and a tolerance-class interval must not be substituted for each other.',
-  ],
-  {
-    anchor: 'threaded-type-k-working-range-and-class-interval',
-    drawing: {
-      src: '/assets/heatthermo-threaded-type-k-working-range-and-class-interval.webp', width: 2304, height: 1776,
-      alt: 'Threaded Type K probe reference comparing the TC-64 assembly range of minus 75 to plus 250 C with the Type K Class 1 interval of minus 40 to plus 1000 C, showing their interval overlap without extending the probe rating or certifying low-temperature accuracy',
-      caption: 'The TC-64 working range is −75°C to +250°C. The summarized Type K Class 1 interval is −40°C to +1000°C; the intersection is −40°C to +250°C. This interval comparison is not a new conformity certificate. The Class 1 interval does not extend below −40°C, and its +1000°C upper end does not raise this assembly’s +250°C rating.',
-    },
-    table: [
-      ['Specification or check', 'Source field or comparison', 'Required interpretation'],
-      ['TC-64 assembly working range', '−75°C to +250°C', 'Retain the manufacturer’s assembly limit'],
-      ['Type K Class 1 interval', '−40°C to +1000°C', 'Use the applicable class interval and ordered-probe evidence'],
-      ['Intersection of the two intervals', '−40°C to +250°C', 'Interval comparison only; confirm actual declared conformity and acceptance conditions'],
-      ['A required point at −75°C', 'Within the stated TC-64 range, below the Class 1 interval', 'Request a specific low-temperature tolerance and calibration record'],
-      ['A required point at +300°C', 'Within the Class 1 interval, above this assembly’s range', 'Do not qualify this probe from the thermocouple class alone'],
-      ['Exact ordering-row example', 'FAA-ISK-6.0-100-PC4-1.0-C7-T; 6 mm; 100 mm; 1/4 in NPT', 'Confirm the selected drawing, installed reference and actual sensing position'],
-    ],
-    tableNote: 'For a low-temperature requirement, obtain the permitted deviation, applicable interval and traceable results for the actual probe. Do not extrapolate Class 1 below its interval or assume that a probe automatically meets a different class there. Conversely, a standard thermocouple class does not establish the permissible temperature of the complete sheath, transition, lead or connector assembly. TC-64 lists a 1 m PFA lead, but the material name alone does not supply all local cable or transition ratings. Confirm normal and peak exposure at those locations. The ordering table does not by itself locate the junction, establish the installed projection into a port, or provide a pressure rating. Keep the approved mating-port and sealing drawing with the range and tolerance documentation. These third-party fields are not HeatThermo model ratings or a calibration certificate.',
-    links: [
-      ['Retain the Type K class limits and full intervals', '/thermocouples/type-k/#iec-thermocouple-tolerance'],
-      ['Measure from the installed threaded-probe reference', '#threaded-probe-measurements'],
-      ['Confirm the complete screw-in probe specification', '#screw-in-type-k-thermocouple'],
-    ],
-  },
-];
 
 const immersionVoltagePowerReference = [
   'Immersion Heater Output: Match the Rated Circuit to the Actual Terminal Voltage',
@@ -5329,12 +5214,10 @@ const referenceEntries = [
   ['surface-mount-thermocouple', surfaceConstructionBendingReference],
   ['bearing-rtd-probes', bearingBodyFlangeReference],
   ['rtd', rtdExcitationSelfHeatingReference],
-  ['threaded-thermocouple', threadedTypeKRangeClassReference],
   ['immersion-heaters', immersionVoltagePowerReference],
   ['type-k-thermocouple-wire', typeKKxGradeReference],
   ['self-adhesive-thermocouples', adhesivePatchFootprintReference],
   ['quartz-immersion-heaters', quartzGuardProtectionReference],
-  ['screw-plug-immersion', screwPlugNpsmSealReference],
   ['oil-immersion-heaters', oilVolumeMassDensityReference],
   ['flanged-immersion', flangedHeaterNetworkResistanceReference],
   ['cartridge-heaters-with-controllers', cartridgeControllerOffIsolationReference],
@@ -5418,9 +5301,7 @@ const referenceEntries = [
   ['thermowells', thermowellLaggingAndExtensionReference],
   ['pt1000-sensors', wikaTr33Pt1000CurrentAndRangeReference],
   ['rtd-connectors', wikaTr33DirectM12PinReference],
-  ['cartridge-heaters', tempcoCartridgeVoltageMatch],
   ['miniature-cartridge-heaters', tempcoMiniatureCatalogSizeMatch],
-  ['screw-plug-immersion', tempcoScrewPlugImmersedLengthMatch],
   ['tubular-heaters', tempcoTubularCatalogPartMatch],
   ['tubular-heaters', tempcoTubularElectricalByDiameterReference],
   ['straight-tubular-heating-elements', tempcoStraightTubularLengthsReference],
@@ -5626,7 +5507,7 @@ const flatRingAreaEvidence = [
 ];
 
 export const productReferences = new Map();
-for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence, ...peerProductBenchmarks]) {
+for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }

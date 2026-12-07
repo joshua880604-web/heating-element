@@ -1121,10 +1121,8 @@ export const products = [
       'For a replacement, send the original part information and the dimensions of the installed bore. For a new design, send the tool drawing and the required heat-up and operating temperatures. Identify any changes from the original configuration.',
       { anchor: 'custom-cartridge-heater-rfq', table: [
         ['Quote input', 'What to include'],
-        [["Source cold-ohm compensation and tolerances", '#cartridge-cold-ohm-compensation-and-tolerance'], "Tempco separately lists cold-ohm compensation, power tolerance and resistance tolerance. Use the ordered heater\u2019s reference basis and acceptance record."],
-        [['Replacement part and nameplate', '#tempco-cartridge-heater-voltage-part-match'], 'Provide the original part number or marking and a photo of the lead exit. Record any changes to voltage, wattage, bore, retention or wiring on the replacement drawing.'],
-        [['Compare catalog voltage variants', '#tempco-cartridge-heater-voltage-part-match'], 'Check the nameplate voltage and original part number even if the sheath length and wattage match.'],
-        ['Rated current follows the selected voltage', 'For the cited 300 W catalog variants, 300/120 = 2.5 A and 300/240 = 1.25 A per cartridge at the respective ratings. These are rated-load calculations, not measured cold current or a complete branch-circuit, wire or protection sizing specification.'],
+        [['Replacement part and nameplate', '#model-verification'], 'Provide the original part number or marking and a photo of the lead exit. Record any changes to voltage, wattage, bore, retention or wiring on the replacement drawing.'],
+        ['Rated current and circuit assignment', 'Give voltage and watts per heater, the number of heaters per zone and their actual connection. Confirm operating current and switching requirements separately from the specified cold-resistance acceptance range.'],
         [['Bore and fit', cartridge + 'miniature/#miniature-cartridge-heater-bore-fit'], 'Measured bore diameter and tolerance, usable depth, tool material and clearance for removal. For a small bore, check the full clearance range against the heater diameter tolerance.'],
         [['Installation checks', '/guides/choose-a-heating-element/#cartridge-heater-installation'], 'Check the bore and heater fit, insertion depth, retention, wiring clearance and sensor position against the equipment drawing.'],
         ['Body and heating zone', 'Heater diameter and overall body length, locations of active and cold sections, and installed depth.'],
@@ -1180,7 +1178,7 @@ export const products = [
     ],
     questions: [
       ["Should cartridge heater mounting be specified from nominal diameter alone?", "No. Give the actual heater diameter limits and the finished bore limits at the same reference temperature. Calculate minimum and maximum diametral clearance, then check the approved fit against shape, operating temperature, active length, surface loading and removal access."],
-      ['Can two 300 W cartridge heaters of the same size require different supply voltages?', 'Yes. Tempco HDC00074 and HDC00075 share the listed 4 in sheath length and 300 W rating, with 120 V and 240 V ratings respectively. Their calculated rated-load resistances are 48 Ω and 192 Ω. Match the original voltage and part number, then compare the isolated cold resistance with the specified cold value, temperature and tolerance.'],
+      ['Can cartridge heaters of the same size and wattage require different supply voltages?', 'Yes. Match the rated voltage and power of the actual heater to the equipment circuit. Size and watts alone do not establish supply compatibility. Use the same part and drawing revision when checking the specified cold resistance, test temperature and permitted range.'],
       ['What is a cartridge heater?', 'A cartridge heater is a cylindrical electric heating element built to fit into a bore in a tool or machine part. Its sheath transfers heat to the surrounding solid, as in a mold, die or sealing jaw. The bore fit and location of the heated section affect heat transfer.'],
       ['What should I check before installing a cartridge heater?', 'For a replacement, isolate power and check the equipment installation drawing. Verify the actual bore diameter, tolerance and usable depth, and inspect the bore for damage or deposits. Match the installed depth and retention to the drawing so the active section aligns with the heating zone. Allow lead clearance and identify any thermocouple pair separately from the power leads.'],
       ['Why can a cartridge heater overheat inside the bore?', 'Poor fit or deposits can reduce heat transfer from the sheath into the tool. Excess power for the active area or a sensor that misses the hot zone can also raise the sheath temperature. Provide the measured bore and heater diameters, active length, wattage and sensor location when investigating repeated failures.'],
@@ -1875,7 +1873,6 @@ export const products = [
         caption: 'The probe drawing specifies an Inconel 600 sheath of Ø2.0 ± 0.1 mm, a tip-to-transition length of 232 mm (+2/0 mm) and a 43 ± 0.3 mm transition. Confirm the installed insertion length from the equipment mounting reference.',
       }, table: [
         ['Assembly decision', 'What to specify'],
-        [["Measuring insert fit and bottom contact", '#type-k-insert-dimensions-and-bottom-contact'], "Review the source TC10-A diameter and length tolerances and its thermowell/spring conditions. Keep the selected Type K version and complete assembly limits explicit."],
         [['Compact sheathed probe', thermo + 'mineral-insulated/inconel/#inconel-probe-sheath-selection'], 'Use the diameter tolerance to check the bore. Mark the installed tip dimension from the mounting face and confirm the available space at the transition.'],
         [['Check the sheath and sleeve diameters', '#type-k-probe-sheath-and-transition-clearance'], 'Identify which part must pass through the opening. Compare the maximum outside diameter for that part with the minimum bore.'],
         [['Long-insertion probe with a connection head', typeKLongInsertionDrawingPath], 'The drawing specifies 1,600 mm insertion, a 20 mm outside diameter AISI 310 protection tube and an ungrounded junction. Check usable depth and the position of the head and cable entry.'],
@@ -2347,8 +2344,6 @@ export const products = [
         download: installationDrawings,
       }, table: [
         ['Dimension or feature', 'Where to measure or specify'],
-        [["Protection tube versus internal insert", '#threaded-probe-protection-tube-and-insert-diameters'], "Compare WIKA TC10-C construction rows: the outside protection tube and internal measuring insert can have different diameters despite a shared process-thread option."],
-        [['Separate the assembly working range from the Type K tolerance interval', '#threaded-type-k-working-range-and-class-interval'], 'The TC-64 example distinguishes its −75°C to +250°C sensor range from Class 1 and identifies where specific low-temperature evidence is needed.'],
         ['Threaded body', 'Give the thread standard, size, pitch and usable length. Show the matching port and sealing method.'],
         [['Compare two PT 3/8 drawing lengths', '#pt-three-eighths-probe-drawing-comparison'], 'Check the distance from the threaded fitting front to the tip, then use the equipment port to establish where that datum sits after installation.'],
         [['Adjustable compression fitting', thermo + 'threaded-probes/compression-fitting/#compression-fitting-thermocouple-drawing'], 'Specify the sheath outside diameter, the mating thread, the fitting material and the required tip position after seating.'],
@@ -2376,9 +2371,6 @@ export const products = [
     guides: [['how-to-test-a-thermocouple', 'thermocouple-reading-too-low', 'Diagnose a low reading after installing a replacement'], 'thermowell-selection-guide', 'thermocouple-types', 'grounded-vs-ungrounded-thermocouples'],
     questions: [
       ['Can a catalog sheath length alone confirm the installed tip projection?', 'No. Define the installed reference-to-tip length I and the port / wall stack B on the actual drawings. In the expressly assumed gasketed parallel-thread example, I = 90.0 ± 0.4 mm and B = 26.4 ± 0.3 mm give nominal projection P = 63.6 mm, with worst-case limits 62.9–64.3 mm. Those assumptions are not dimensions for a supplied model or a tapered-thread installation.'],
-      ["Does the TC-64 range of −75°C to +250°C mean Class 1 is guaranteed throughout that interval?", "Do not infer that from the label alone. The cited Type K Class 1 interval begins at −40°C. For a required point below that, obtain a specific permitted deviation and calibration evidence for the actual probe rather than extrapolating Class 1 or assuming another class."],
-      ["Can I use the cited TC-64 probe at 300°C because Type K Class 1 extends to 1000°C?", "No. A thermocouple tolerance interval does not raise the complete assembly’s stated temperature rating. The cited TC-64 sensor range ends at +250°C. Review the actual probe, transition, cable and connector ratings for the required exposure."],
-      ["What does the FAA-ISK-6.0-100-PC4-1.0-C7-T ordering row establish?", "The TC-64 row identifies Type K, 6 mm sheath diameter, 100 mm sheath length and a 1/4 in NPT connection. Use the selected assembly and mating-port drawings to establish the installed reference and sensing location; the row alone does not supply a pressure rating or junction coordinates."],
 
       ['Why can a replacement threaded thermocouple read low even when the thread fits?', 'Verify where the installed tip sits relative to the original measuring point. Thread engagement, seating position, sheath diameter and the length beyond the fitting all affect that position. If the probe agrees with a reference outside the equipment but reads low when installed, compare tip position, thermal contact and heat loss through the stem. Check the sensor type, extension wiring and input setting if the offset persists in a controlled test.'],
       ['Where do I measure the insertion length for a threaded probe?', 'Use the reference face shown on the installed drawing and measure along the probe axis to the tip. For a gasketed connection, identify the seated face. For a tapered thread, show the installed position and intended tip location in the mating port.'],
@@ -4245,7 +4237,6 @@ export const products = [
       'Use the vessel flange face as the reference for bundle dimensions. Check the flange and complete heater assembly against the actual fluid, temperature and operating pressure.',
       { anchor: 'flanged-heater-installation-drawing', table: [
         ['Drawing area', 'What to mark'],
-        [["Square flange source parts and supply versions", '#flanged-heater-square-plate-and-source-voltage'], "The cited Tempco TPN01400 and TPN01401 share nominal watts and B dimension but have different three-phase supply ratings. Match the actual plate and circuit drawing."],
         ['Flange interface', 'Standard and pressure class where applicable, face type, thickness, gasket seat, and bolt hole count and diameter.'],
         [['PTFE flanged immersion heaters', immersion + 'flanged/ptfe/'], 'Mark the required PTFE coverage, wetted metals and seals. Include vessel and flange drawings and complete bath chemistry.'],
         ['Round flange', 'Specify the outside diameter, bolt circle diameter and angular hole positions. Use the mating face as the depth reference.'],
@@ -4505,7 +4496,7 @@ export const products = [
           [['Active section at the lowest fill', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'Mark the minimum operating liquid level and the highest point of the active sheath in the installed orientation. Verify the required cover for the complete heated section.'],
         ],
         links: [
-          ['Compare catalog immersed lengths for water and oil', '#tempco-screw-plug-immersed-length-by-medium'],
+          ['Check the installed heater dimensions and records', '#model-verification'],
           ['Compare screw plug and flanged mounting', immersion + '#screw-plug-vs-flanged-immersion-heater'],
         ],
       },
@@ -4515,10 +4506,9 @@ export const products = [
       'Use the port drawing to identify the thread and sealing interface before measuring the heater envelope. Include both the vessel-side clearance and the space for wiring outside the tank.',
       { anchor: 'screw-plug-water-and-oil-selection', table: [
         ['Fit check', 'What to confirm'],
-        [["Complete heater package and control power", '#screw-plug-heater-load-voltage-and-control-coil'], "Read the selected self-contained source assembly\u2019s load voltage, contactor coil, thermostat and manual-reset cutout as separate fields."],
-        [['Read the complete NPSM callout and selected sealing interface', '#screw-plug-npsm-callout-and-sealing-interface'], 'The Tempco source lists an O-ring family and optional NPT connection. Confirm the exact variant and mating seat rather than using nominal size or pitch alone.'],
+        [['Confirm the complete connection and seal', '#model-verification'], 'Use the full thread designation, selected connection drawing and mating port. Confirm the actual sealing arrangement and installed reference.'],
         ['Thread and seal', 'Confirm the exact standard, such as NPT, BSPT or BSPP, where applicable. Mark the sealing method and installed reference face on the mating-port drawing.'],
-        [['Inside clearance', '#tempco-screw-plug-immersed-length-by-medium'], 'Show the length to the nearest wall or internal obstruction, the bundle diameter and orientation, and the minimum operating liquid level.'],
+        [['Inside clearance', '#screw-plug-heater-insertion'], 'Show the length to the nearest wall or internal obstruction, the bundle diameter and orientation, and the minimum operating liquid level.'],
         ['Terminal enclosure', 'Give the available envelope, cable-entry direction, ambient temperature and exposure to water, dust or cleaning. State the required enclosure rating if specified by the equipment design.'],
         [['Water tank service', immersion + 'low-watt-density-water/'], 'Provide the water chemistry and treatment, operating temperature, scale history and cleaning method. Use these conditions and the lowest operating level to review the wetted materials and usable heated area.'],
         [['Oil tank service', immersion + 'oil/'], 'Provide the exact oil grade, cold-start and operating temperatures, and circulation around the elements. Include the fluid supplier’s film temperature limit if available. Use these inputs to review local overheating and surface loading.'],
@@ -4536,11 +4526,9 @@ export const products = [
     related: ['immersion-heaters', 'thermostatic-immersion-heaters', 'flanged-immersion', 'over-the-side-immersion', 'circulation-heaters'],
     guides: [['immersion-heater-sizing', 'immersion-heater-submergence', 'Check the installed active span and liquid cover'], 'heating-element-watt-density'],
     questions: [
-      ["Does a 1 inch size or an 11.5 TPI check identify the complete screw plug sealing interface?", "No. The cited Tempco family lists 1–11½ NPSM with an O-ring gasket and NPT as an option. Retain the complete callout and confirm the ordered variant, mating seat and seal on the selected drawing. A pitch measurement alone does not establish the standard or sealing method."],
-      ["Does NPT optional mean I can replace the listed NPSM O-ring version without checking the port?", "No. Obtain the actual selected-option drawing and order details, then verify the mating thread and sealing arrangement. Also check engagement, installed position, wetted materials, liquid conditions and service access."],
-      ["Does the TSP01286 catalog length establish the installed heater projection into my tank?", "No. The source lists a 7⅜ in (187 mm) immersed-length field for the 240 V, 1.5 kW brass foldback example. Determine the actual installed reference and engagement from the chosen thread option and mating-port drawing, then check the active section and clearances."],
+      ['Does nominal thread size or pitch alone identify the screw plug sealing interface?', 'No. Retain the complete thread designation and confirm the selected connection, mating seat, seal and engagement on the actual drawing. Similar nominal sizes or pitch measurements do not establish the same thread standard or sealing arrangement.'],
 
-      ['Can I choose a replacement screw plug heater from its thread size and kilowatts?', 'Also match the liquid, wetted materials, immersed length, heated start and electrical configuration. Tempco lists TSP01881, TSP01787 and TSP01620 at 2 in NPT, 240 V three-phase and 3 kW, with catalog immersed lengths of 206, 248 and 635 mm for different services. Use the installed port reference to check clearance and minimum liquid cover for the selected assembly.'],
+      ['Can I choose a replacement screw plug heater from its thread size and kilowatts?', 'Also match the actual liquid, wetted materials, installed projection, first and last heated points and electrical configuration. Use the selected assembly and mating-port drawings to check the full installation path and the heated section at the lowest permitted liquid level.'],
       ['Can threaded immersion heaters with similar-looking plugs be interchanged?', 'Confirm thread form, pitch, size and sealing method before choosing the plug. A tapered and a parallel thread can look similar while requiring different fittings. Also verify the immersion length and clearance from the threaded port to the vessel wall.'],
       ['Where do I measure screw plug heater insertion length?', 'Use the installed mounting or sealing reference defined on the vessel drawing and measure along the insertion axis to the farthest point of the sheath. Record the first heated point and inner wall position from the same reference.'],
       ['What should I check if the tank port has a deep nozzle?', 'Measure the nozzle stand-off and usable bore. Check which part of the element sits within the nozzle, where the active section begins and how the bundle clears the nozzle and tank internals during installation and removal.'],
@@ -11880,7 +11868,7 @@ export const guides = [
           [['Fixed flange', thermo + 'flanged/#flanged-thermocouple-drawing'], 'The installed mating flange face sets the reference for measuring to the tip.', 'Match the flange standard or drawing, facing, bolt pattern and seal. Verify nozzle depth and clearance to remove the probe.'],
         ],
         links: [
-          ['Compare a threaded probe working range with its Type K tolerance interval', thermo + 'threaded-probes/#threaded-type-k-working-range-and-class-interval'],
+          ['Check the threaded probe range and verification records', thermo + 'threaded-probes/#model-verification'],
           ['Check ceramic-probe support diameter and the required passage', thermo + 'high-temperature/ceramic-sheathed/#ceramic-thermocouple-support-and-passage'],
           ['Check bayonet adapter length, thread and source probe selection', accessories + 'bayonet-adapters/#bayonet-adapter-length-and-probe-lookup'],
         ],
@@ -12356,7 +12344,7 @@ export const guides = [
         links: [
           ['Check nominal and actual diameter limits for a low density cartridge', '/heating-elements/cartridge-heaters/low-density/#low-density-cartridge-nominal-and-actual-diameter'],
           ['Keep cartridge-controller OFF commands separate from supply isolation', '/heating-elements/cartridge-heaters/with-controller/#cartridge-controller-off-command-and-isolation'],
-          ['Compare cartridge part numbers with matching size and wattage', '/heating-elements/cartridge-heaters/#tempco-cartridge-heater-voltage-part-match'],
+          ['Check cartridge nameplate and circuit records', '/heating-elements/cartridge-heaters/#model-verification'],
           ['Check actual diameter limits for miniature catalog parts', '/heating-elements/cartridge-heaters/miniature/#tempco-miniature-cartridge-part-size-match'],
         ],
       }],
@@ -12750,7 +12738,7 @@ export const guides = [
           [['Insulation resistance to the sheath', '/glossary/#heater-insulation-resistance'], 'A separate measurement from the live conductors to the metal sheath. Follow the equipment’s specified method, test voltage and acceptance limits.'],
         ],
         links: [
-          ['Compare 120 V and 240 V cartridge ratings and derived resistance', '/heating-elements/cartridge-heaters/#tempco-cartridge-heater-voltage-part-match'],
+          ['Check cartridge cold-resistance acceptance conditions', '/heating-elements/cartridge-heaters/#model-verification'],
           ['Compare pellet igniter cold-resistance specifications and mounting features', '/heating-elements/pellet-stove-igniters/#pellet-igniter-mounting-and-resistance'],
         ],
       }],
@@ -13551,7 +13539,7 @@ export const guides = [
       ['Match the heater to the tank opening', 'Check the available opening, insertion clearance and how the heater can be removed for service.', {
         table: [
           ['Mount', 'What to supply'],
-          [['Check the screw plug callout and sealing interface', immersion + 'screw-plug/#screw-plug-npsm-callout-and-sealing-interface'], 'Thread standard and size, port clearance and seating or sealing details'],
+          [['Check the screw plug callout and sealing interface', immersion + 'screw-plug/#model-verification'], 'Thread standard and size, port clearance and seating or sealing details'],
           ['Flanged', 'Flange drawing, pressure class, facing and bolt pattern'],
           [['Clamp-mounted', immersion + 'tri-clamp/'], 'Mating ferrule standard and size, seal and clamp details, operating temperature and pressure'],
           [['Over-the-side', immersion + 'over-the-side/#over-the-side-heater-tank-layout'], 'Rim geometry, tank depth, minimum liquid level and removal access'],
@@ -13587,7 +13575,7 @@ export const guides = [
           ['Review quartz-heater guard options and protection service fields', immersion + 'quartz/#quartz-heater-guard-and-protector-service-fields'],
           ['Check the largest passing part through a flanged heater nozzle', '/heating-elements/immersion-heaters/flanged/#flanged-heater-reduced-nozzle-clearance'],
           ['Check immersion-thermostat contact ratings at the actual supply voltage', immersion + 'with-thermostat/#immersion-thermostat-contact-rating-and-load'],
-          ['Compare screw plug immersed length and material by service', '/heating-elements/immersion-heaters/screw-plug/#tempco-screw-plug-immersed-length-by-medium'],
+          ['Check screw plug installation dimensions and material records', '/heating-elements/immersion-heaters/screw-plug/#model-verification'],
           ['Check a drum heater heated-height tolerance at low fill', immersion + 'drum/#drum-heater-catalog-and-low-level'],
           ['Compare over-the-side tank clearance with the required liquid cover', immersion + 'over-the-side/#over-the-side-heater-catalog-tank-clearance'],
         ],
