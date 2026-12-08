@@ -36,10 +36,10 @@ export const replacementChecklists = [
     rows: [
       ['Identification and circuit', 'Original part or drawing revision, nameplate photo, wiring diagram, phase and separately controlled zones.'],
       ['Rating and existing checks', 'Voltage and watts for the same identified circuit; numerical cold-resistance readings, tested terminal pairs and measurement temperature if available.'],
-      ['Installation and duty', 'Body or bundle dimensions, mount, active and cold lengths, installed depth, withdrawal space, medium and operating temperature.'],
+      ['Installation and duty', 'Body or bundle dimensions, mount, active and cold lengths, installed depth, withdrawal space, medium and operating temperature. For liquid service, include lowest and highest levels and terminal-side exposure.'],
       ['Observed issue', 'Whole unit or one group not heating, controller demand and fault indication, timing, recent changes and any existing operating or insulation-test records.'],
     ],
-    prompt: 'Heater replacement/no-heat review\nOriginal part/drawing reference and nameplate:\nWiring diagram, phase and affected element/branch/zone:\nVoltage and watts for that same circuit:\nExisting cold-resistance reading, tested terminals and temperature:\nMount, dimensions, active/cold lengths and removal space:\nMedium, operating temperature, observed issue and recent changes:\nExisting service records, photos and details still to confirm:',
+    prompt: 'Heater replacement/no-heat review\nOriginal part/drawing reference and nameplate:\nWiring diagram, phase and affected element/branch/zone:\nVoltage and watts for that same circuit:\nExisting cold-resistance reading, tested terminals and temperature:\nMount, dimensions, active/cold lengths and removal space:\nFor liquid service: lowest/highest levels and terminal-side exposure:\nMedium, operating temperature, observed issue and recent changes:\nExisting service records, photos and details still to confirm:',
     guide: ['/guides/heating-element-resistance/#heater-continuity-but-no-heat', 'Check continuity without assuming every branch heats'],
   },
 ];

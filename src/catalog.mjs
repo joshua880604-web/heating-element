@@ -3,6 +3,7 @@ import { wireAndUnitsGuideAdditions } from './wire-and-units-evidence.mjs';
 import { compressionFittingSizeGuide, threeWireIdentificationSection, pt100ControllerReplacementSection, heaterContinuityNoHeatSection, heaterContinuityNoHeatFaq } from './question-guides.mjs';
 import { replacementProductRoutes } from './replacement-review.mjs';
 import { probeFitSections, probeFitFaq } from './probe-fit-questions.mjs';
+import { immersionUseSections, immersionUseFaq } from './immersion-use-questions.mjs';
 
 const tubular = '/heating-elements/tubular-heaters/';
 const immersion = '/heating-elements/immersion-heaters/';
@@ -13727,6 +13728,19 @@ rtdWiringGuide.faq.push([
   'Does a room-temperature resistance reading verify a Pt100 accuracy class?',
   'No. A spot check can help identify a wrong curve, an open circuit or a wiring fault. Verifying an accuracy class requires known temperatures, an appropriate reference and readout, lead treatment, measurement uncertainty and the agreed acceptance rule over the specified interval.',
 ]);
+const immersionSizingGuide = guides.find(guide => guide.slug === 'immersion-heater-sizing');
+immersionSizingGuide.sections.push(...immersionUseSections);
+immersionSizingGuide.faq.push(...immersionUseFaq);
+for (const [id, question] of [
+  ['flanged-immersion', ['Does liquid above the flange opening prove the whole heater bundle is covered?', 'No. Use the installed orientation and the highest energized part of the active span, not just the port centerline. Mark the lowest operating level and required liquid cover on the assembly drawing. Review nozzle geometry, flow and the separate exposure requirements for the terminal side.']],
+  ['screw-plug-immersion', ['Can I drop the whole screw plug heater into the liquid?', 'Do not treat a screw plug heater as a free-standing drop-in unit. Secure it through the specified mating connection and seal. Keep the energized active section under its required liquid cover, and verify the permitted exposure of the terminals, enclosure and cable entries separately.']],
+]) {
+  const product = products.find(item => item.id === id);
+  const index = product.guides.findIndex(item => Array.isArray(item) && item[0] === immersionSizingGuide.slug && item[1] === 'immersion-heater-submergence');
+  if (index < 0) throw new Error(`Missing immersion level guide: ${id}`);
+  product.guides[index] = [immersionSizingGuide.slug, immersionUseSections[0][2].anchor, 'Separate the submerged heated span from terminal-side exposure'];
+  product.questions.unshift(question);
+}
 for (const id of ['compression-fitting-thermocouples', 'threaded-thermocouple']) {
   products.find(product => product.id === id).guides.unshift([
     compressionFittingSizeGuide.slug,

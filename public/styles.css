@@ -1051,6 +1051,7 @@ svg.photo-filters {
     #compare-thermocouple-mounts, #thermowell-construction, #thermowell-insertion,
     #sensor-rfq-checklist, #replacement-checklists, #can-you-bend-a-thermocouple-probe,
     #can-you-cut-a-thermocouple-probe, #thermocouple-reading-jumping, #thermocouple-reading-too-low,
+    #immersion-heater-wet-and-dry-boundary, #immersion-heater-empty-tank-and-level-protection,
     #heater-current-12kw-380v, #stuck-cartridge-heater-replacement
   ) .reference-table :is(th, td) {
     overflow-wrap: normal;
@@ -1058,6 +1059,7 @@ svg.photo-filters {
   :is(
     #compare-thermocouple-mounts, #thermowell-insertion, #sensor-rfq-checklist, #replacement-checklists,
     #can-you-bend-a-thermocouple-probe, #can-you-cut-a-thermocouple-probe,
+    #immersion-heater-wet-and-dry-boundary, #immersion-heater-empty-tank-and-level-protection,
     #thermocouple-reading-jumping, #thermocouple-reading-too-low, #heater-current-12kw-380v,
     #stuck-cartridge-heater-replacement
   ) .reference-table thead th:first-child {
