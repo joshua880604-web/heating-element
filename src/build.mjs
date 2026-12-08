@@ -1148,7 +1148,8 @@ ${pageIntro('Selection guide', guide.name, guide.description, trail)}
 <section class="section"><div class="container guide-grid">
   <article class="prose">
     <p class="guide-byline">By <a href="/about-us/">${escape(brand)}</a></p>
-    <section class="use-case guide-answer"><h2>${escape(guide.answer[0])}</h2><p>${escape(guide.answer[1])}</p></section>
+    <section class="use-case guide-answer"><h2>${escape(guide.answer[0])}</h2><p>${escape(guide.answer[1])}</p></section>${guide.quickLinks?.length ? `
+    <nav aria-label="Guide task shortcuts"><ul class="link-list">${guide.quickLinks.map(([label, href]) => `<li><a href="${escape(href)}">${escape(label)} ${icon('arrow')}</a></li>`).join('')}</ul></nav>` : ''}
     <details class="guide-contents">
       <summary>On this page</summary>
       <nav aria-label="Guide sections"><ul>
