@@ -794,10 +794,11 @@ for (const product of products) {
     ['Specifications and Ordering', 'specifications'],
     ...(product.comparisonBeforeSpecs && comparisonReference ? [sectionLink(comparisonReference)] : []),
     ...(applicationDetails ? [['Typical Applications', 'typical-applications']] : []),
+    ...(product.selectionBeforeReferences && selectionReference ? [sectionLink(selectionReference)] : []),
     ...technicalReferences.filter(reference => reference[2]?.anchor).map(sectionLink),
     ['Model and Verification Records', 'model-verification'],
     ...(!product.comparisonBeforeSpecs && comparisonReference ? [sectionLink(comparisonReference)] : []),
-    ...(selectionReference ? [sectionLink(selectionReference)] : []),
+    ...(!product.selectionBeforeReferences && selectionReference ? [sectionLink(selectionReference)] : []),
     ...(product.variants ? [[product.variants.title, 'product-variants-heading']] : []),
     ...(capacity ? [['Typical Production & Ordering', 'production-and-ordering']] : []),
     ...(!applicationDetails ? [['Typical Applications', 'typical-applications']] : []),
@@ -833,7 +834,7 @@ for (const product of products) {
       <ul class="link-list"><li><a href="${escape(`${quoteLink(product.id)}#${sensorRfqChecklistAnchor}`)}">View the sensor RFQ checklist ${icon('arrow')}</a></li></ul>` : ''}</article>
   </div>
   ${applicationDetails ? typicalApplications : ''}
-  ${technicalReferences.map(reference => `${referenceSection(reference, 'product-selection')}\n  `).join('')}${referenceSection([
+  ${product.selectionBeforeReferences && selectionReference ? referenceSection(selectionReference, 'product-selection') : ''}${technicalReferences.map(reference => `${referenceSection(reference, 'product-selection')}\n  `).join('')}${referenceSection([
     'Model and Verification Records',
     'Use the drawing revision and specification for the same configuration to check model fit and rated conditions.',
     {
@@ -842,7 +843,7 @@ for (const product of products) {
     },
   ], 'product-selection')}
   ${product.comparisonBeforeSpecs ? '' : comparison}
-  ${selectionReference ? referenceSection(selectionReference, 'product-selection') : ''}
+  ${!product.selectionBeforeReferences && selectionReference ? referenceSection(selectionReference, 'product-selection') : ''}
   ${product.variants ? `<section class="product-photos product-variants" aria-labelledby="product-variants-heading">
     <h2 id="product-variants-heading">${escape(product.variants.title)}</h2>
     <div class="product-photos-grid">${product.variants.photos.map(photoFigure).join('')}</div>
