@@ -164,8 +164,20 @@ if (quote) {
   }
   setSpecHint();
   product.addEventListener('change', setSpecHint);
+  const legacyChecklistByProduct = {
+    'threaded-thermocouple': 'replacement-fitting-checklist',
+    'threaded-rtd-probes': 'replacement-input-checklist',
+  };
   function openReplacementChecklist() {
-    const target = document.getElementById(location.hash.slice(1));
+    let checklistId = location.hash.slice(1);
+    const currentChecklist = product.selectedOptions[0].dataset.replacementChecklist;
+    if (checklistId && checklistId === legacyChecklistByProduct[product.value] && currentChecklist) {
+      checklistId = currentChecklist;
+      const current = new URL(location.href);
+      current.hash = checklistId;
+      history.replaceState(history.state, '', current);
+    }
+    const target = document.getElementById(checklistId);
     if (target?.matches('[data-replacement-checklist]')) target.open = true;
   }
   openReplacementChecklist();

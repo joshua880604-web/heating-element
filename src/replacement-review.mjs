@@ -3,7 +3,7 @@ export const replacementChecklists = [
   {
     id: 'replacement-fitting-checklist',
     title: 'Compression Fitting Replacement Checklist',
-    products: ['compression-fitting-thermocouples', 'threaded-thermocouple'],
+    products: ['compression-fitting-thermocouples'],
     intro: 'Keep the sheath gripping size and equipment-side thread separate. Identify which existing components must remain in place.',
     rows: [
       ['Original parts', 'Existing probe and fitting references, markings or photos; state whether the body, nut or ferrule must be retained.'],
@@ -17,7 +17,7 @@ export const replacementChecklists = [
   {
     id: 'replacement-input-checklist',
     title: 'Sensor and Controller Input Replacement Checklist',
-    products: ['rtd', 'threaded-rtd-probes', 'pid-temperature-controllers'],
+    products: ['rtd', 'pid-temperature-controllers'],
     intro: 'Use the actual sensor designation and installed instrument version. A shared connector, wire count or product-family title does not establish electrical compatibility.',
     rows: [
       ['Original identification', 'Sensor markings, equipment and controller or input-module order code, and the applicable terminal diagram.'],
@@ -41,6 +41,21 @@ export const replacementChecklists = [
     ],
     prompt: 'Heater replacement/no-heat review\nOriginal part/drawing reference and nameplate:\nWiring diagram, phase and affected element/branch/zone:\nVoltage and watts for that same circuit:\nExisting cold-resistance reading, tested terminals and temperature:\nMount, dimensions, active/cold lengths and removal space:\nFor liquid service: lowest/highest levels and terminal-side exposure:\nMedium, operating temperature, observed issue and recent changes:\nExisting service records, photos and details still to confirm:',
     guide: ['/guides/heating-element-resistance/#heater-continuity-but-no-heat', 'Check continuity without assuming every branch heats'],
+  },
+  {
+    id: 'replacement-threaded-probe-checklist',
+    title: 'Threaded Thermocouple and RTD Replacement Checklist',
+    products: ['threaded-thermocouple', 'threaded-rtd-probes'],
+    intro: 'Identify the process mount and electrical connection separately. State whether the assembly has a fixed thread or an adjustable fitting, then locate the measuring tip from the installed reference.',
+    rows: [
+      ['Original assembly', 'Original probe and equipment reference, markings and drawing revision; fixed threaded body or adjustable fitting, and which parts must be retained.'],
+      ['Process connection', 'Full thread designation, pitch, usable engagement, sealing face and mating-port drawing. Connector coupling details do not define this interface.'],
+      ['Installed measuring point', 'Sheath diameter, seated reference-to-tip length, nozzle or wall stack, required sensing position and space for tightening, wiring and removal.'],
+      ['Electrical connection', 'Thermocouple type or RTD curve and wire mode, actual instrument input or transmitter output, connector reference and keying, contact count, male/female halves and pinout with viewing direction.'],
+      ['Service and existing issue', 'Medium, operating temperatures and pressure where applicable, cable/connector exposure, observed fault and documented checks already available.'],
+    ],
+    prompt: 'Threaded probe replacement\nOriginal probe/equipment reference and drawing revision:\nFixed thread or adjustable fitting; retained parts:\nComplete process thread, sealing face and mating port:\nSheath diameter, installed reference-to-tip length and wall/nozzle stack:\nRequired sensing position and installation/removal clearance:\nSensor type/curve, wire mode and actual instrument input/output:\nConnector reference, keying, mating halves and pinout viewing direction:\nMedium, temperatures, pressure if applicable and connector exposure:\nObserved issue, existing records and details still to confirm:',
+    guide: ['/guides/thermocouple-vs-rtd/#identify-three-wire-replacement-probe', 'Identify the sensor type and actual instrument input'],
   },
 ];
 

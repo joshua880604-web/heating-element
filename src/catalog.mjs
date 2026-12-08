@@ -13766,6 +13766,23 @@ for (const route of replacementProductRoutes) {
   } else if (route.question) product.questions.unshift(route.question);
 }
 
+// Process mounting, installed reach and connector wiring are separate interfaces.
+for (const id of ['threaded-thermocouple', 'threaded-rtd-probes']) {
+  const product = products.find(item => item.id === id);
+  product.selection[2].table.push(
+    ['Process mount and electrical connector', 'Identify which interface each label describes. An M12 connector designation does not identify the process-port thread, seal or probe diameter. Confirm the mounting drawing and connector specification independently.'],
+    ['Connector and input assignment', 'Give the actual connector reference, keying, contact count and mating halves. Show the pinout from the stated viewing side and identify the thermocouple type, RTD lead groups or transmitter signal accepted by the instrument.'],
+  );
+  product.selection[2].links = [
+    ...(product.selection[2].links || []),
+    ['Prepare a threaded probe replacement inquiry', `/request-a-quote/?product=${id}#replacement-threaded-probe-checklist`],
+  ];
+}
+products.find(product => product.id === 'threaded-thermocouple').questions.push([
+  'Does an M12 connector label identify the mounting thread of a thermocouple?',
+  'No. Identify the process connection and electrical connector as separate fields. Match the actual port thread, seal and installed tip position, then verify connector keying, contact assignment, polarity and the configured sensor input. A connector label alone does not establish mechanical or electrical interchangeability.',
+]);
+
 for (const addition of wireAndUnitsGuideAdditions) {
   const guide = guides.find(item => item.slug === addition.slug);
   if (!guide) throw new Error(`Missing engineering guide: ${addition.slug}`);
