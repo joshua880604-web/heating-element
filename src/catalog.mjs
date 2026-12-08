@@ -13782,6 +13782,22 @@ products.find(product => product.id === 'threaded-thermocouple').questions.push(
   'Does an M12 connector label identify the mounting thread of a thermocouple?',
   'No. Identify the process connection and electrical connector as separate fields. Match the actual port thread, seal and installed tip position, then verify connector keying, contact assignment, polarity and the configured sensor input. A connector label alone does not establish mechanical or electrical interchangeability.',
 ]);
+const cartridgeProduct = products.find(product => product.id === 'cartridge-heaters');
+const cartridgeFitRow = cartridgeProduct.selection[2].table.find(row => Array.isArray(row[0]) && row[0][0] === 'Bore and fit');
+cartridgeFitRow[0][1] = '/guides/choose-a-heating-element/#cartridge-heater-bore-and-diameter-tolerance-stack';
+cartridgeFitRow[1] = 'Give the finished bore limits, usable depth and condition, together with the actual heater diameter limits and reference temperature. Keep nominal size, measured values and drawing tolerances separate. Include removal access and identify any dimensions still to be confirmed.';
+cartridgeProduct.selection[2].links = [
+  ...(cartridgeProduct.selection[2].links || []),
+  ['Prepare a cartridge heater bore-fit inquiry', '/request-a-quote/?product=cartridge-heaters#replacement-cartridge-checklist'],
+];
+const heatingSelectionGuide = guides.find(guide => guide.slug === 'choose-a-heating-element');
+for (const anchor of ['cartridge-heater-installation', 'cartridge-heater-bore-and-diameter-tolerance-stack', 'stuck-cartridge-heater-replacement']) {
+  const section = heatingSelectionGuide.sections.find(item => item[2]?.anchor === anchor);
+  section[2].links = [
+    ...(section[2].links || []),
+    ['Send the cartridge and bore limits for a replacement review', '/request-a-quote/?product=cartridge-heaters#replacement-cartridge-checklist'],
+  ];
+}
 
 for (const addition of wireAndUnitsGuideAdditions) {
   const guide = guides.find(item => item.slug === addition.slug);

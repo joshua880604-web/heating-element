@@ -31,7 +31,7 @@ export const replacementChecklists = [
   {
     id: 'replacement-heater-checklist',
     title: 'Heater Replacement and No-Heat Checklist',
-    products: ['tubular-heaters', 'cartridge-heaters', 'flanged-immersion', 'screw-plug-immersion'],
+    products: ['tubular-heaters', 'flanged-immersion', 'screw-plug-immersion'],
     intro: 'Identify the element, branch or complete bank covered by each rating and reading. Include existing records; measurements require the equipment service procedure.',
     rows: [
       ['Identification and circuit', 'Original part or drawing revision, nameplate photo, wiring diagram, phase and separately controlled zones.'],
@@ -56,6 +56,21 @@ export const replacementChecklists = [
     ],
     prompt: 'Threaded probe replacement\nOriginal probe/equipment reference and drawing revision:\nFixed thread or adjustable fitting; retained parts:\nComplete process thread, sealing face and mating port:\nSheath diameter, installed reference-to-tip length and wall/nozzle stack:\nRequired sensing position and installation/removal clearance:\nSensor type/curve, wire mode and actual instrument input/output:\nConnector reference, keying, mating halves and pinout viewing direction:\nMedium, temperatures, pressure if applicable and connector exposure:\nObserved issue, existing records and details still to confirm:',
     guide: ['/guides/thermocouple-vs-rtd/#identify-three-wire-replacement-probe', 'Identify the sensor type and actual instrument input'],
+  },
+  {
+    id: 'replacement-cartridge-checklist',
+    title: 'Cartridge Heater Bore-Fit Replacement Checklist',
+    products: ['cartridge-heaters'],
+    intro: 'For a cartridge installed in a tool bore, identify the heater and bore as two separately specified parts. State a different mounting or construction if applicable. Compare diameter limits in consistent units at a common reference temperature. Use approved part limits and clean bore measurements; a damaged old heater is not the dimensional specification for its replacement. Mark inaccessible dimensions as unverified.',
+    rows: [
+      ['Original heater and circuit', 'Original part or drawing revision, voltage and watts per cartridge, heater count and connection in each zone. Include existing cold-resistance readings only with tested terminals and measurement temperature.'],
+      ['Bore and heater diameters', 'Finished bore limits, usable depth, surface condition and measurements along the bore; actual heater outside-diameter limits, units and the applicable reference temperature. Distinguish nominal sizes, drawing limits and measured values.'],
+      ['Length and heating zone', 'Overall body length, installed insertion and the first and last heated points from the bore-mouth reference. Locate cold sections, the sensing point if fitted and the lead transition.'],
+      ['Removal and lead access', 'Blind or through bore, retainers, available straight withdrawal travel and gripping-tool space. Give lead exit direction, connector and bend clearance.'],
+      ['Tool and operating duty', 'Tool material, normal and peak temperature, operating cycle, heating target and sensor location. Identify changes from the original installation and any acceptance records required.'],
+    ],
+    prompt: 'Cartridge heater bore-fit replacement\nOriginal part/drawing revision, voltage and watts per cartridge:\nHeater count, zone connection and existing electrical records:\nFinished bore limits, units, condition, usable depth and measurement temperature:\nActual heater diameter limits, units and reference temperature:\nBody length, installed insertion, active/cold sections and common reference:\nBlind/through bore, retainers and straight withdrawal/tool space:\nLead exit, connector, sensor if fitted and routing clearance:\nTool material, temperatures, operating duty and changes from the original:\nPhotos, drawings and dimensions still to confirm:',
+    guide: ['/guides/choose-a-heating-element/#cartridge-heater-bore-and-diameter-tolerance-stack', 'Compare bore and heater diameter limits before specifying the fit'],
   },
 ];
 

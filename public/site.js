@@ -167,6 +167,7 @@ if (quote) {
   const legacyChecklistByProduct = {
     'threaded-thermocouple': 'replacement-fitting-checklist',
     'threaded-rtd-probes': 'replacement-input-checklist',
+    'cartridge-heaters': 'replacement-heater-checklist',
   };
   function openReplacementChecklist() {
     let checklistId = location.hash.slice(1);
