@@ -139,6 +139,12 @@ if (quote) {
   function setSpecHint() {
     specs.textContent = product.selectedOptions[0].dataset.specs ||
       'Include dimensions, operating conditions and any required materials.';
+    const reviewLink = quote.querySelector('[data-replacement-checklist-link]');
+    const checklistId = product.selectedOptions[0].dataset.replacementChecklist;
+    if (reviewLink) {
+      reviewLink.hidden = !checklistId;
+      if (checklistId) reviewLink.querySelector('a').href = '#' + checklistId;
+    }
   }
 
   function extension(name) {
@@ -158,6 +164,33 @@ if (quote) {
   }
   setSpecHint();
   product.addEventListener('change', setSpecHint);
+  function openReplacementChecklist() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('[data-replacement-checklist]')) target.open = true;
+  }
+  openReplacementChecklist();
+  window.addEventListener('hashchange', openReplacementChecklist);
+  document.querySelectorAll('[data-add-replacement-checklist]').forEach(button => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const requirements = quote.elements.requirements;
+      const prompt = button.dataset.checklistPrompt;
+      const status = button.closest('[data-replacement-checklist]').querySelector('[data-replacement-checklist-status]');
+      if (requirements.value.includes(prompt)) {
+        status.textContent = 'This checklist is already in Technical requirements.';
+        return;
+      }
+      const next = (requirements.value ? requirements.value + '\n\n' : '') + prompt + '\n';
+      if (next.length > requirements.maxLength) {
+        status.textContent = 'There is not enough space to add the checklist. Your existing requirements have been kept. Add only the relevant details from the table.';
+        return;
+      }
+      requirements.value = next;
+      requirements.dispatchEvent(new Event('input', { bubbles: true }));
+      status.textContent = 'Checklist added. Fill in known details and leave unknown items blank.';
+      requirements.focus();
+    });
+  });
   trackInquiry('rfq_view', product.value, sourcePage);
   quote.addEventListener('input', () => trackInquiry('rfq_start', product.value, sourcePage), { once: true });
   quote.addEventListener('invalid', event => {
@@ -191,7 +224,7 @@ if (quote) {
   function inquiryText(fields, productName) {
     return [
       `Product family: ${productName}`,
-      ...[['Name', 'name'], ['Work email', 'email'], ['Company', 'company'], ['Destination country', 'country'], ['Quantity', 'quantity'], ['Application', 'application']]
+      ...[['Name', 'name'], ['Work email', 'email'], ['Company', 'company'], ['Destination country', 'country'], ['Quantity', 'quantity'], ['Application', 'application'], ['Equipment model or original part reference', 'partReference'], ['Observed issue or requested change', 'replacementIssue']]
         .filter(([, key]) => fields.get(key)?.trim())
         .map(([label, key]) => `${label}: ${fields.get(key).trim()}`),
       '', 'Technical requirements', fields.get('requirements').trim(),

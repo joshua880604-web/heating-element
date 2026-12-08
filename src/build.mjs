@@ -8,6 +8,7 @@ import { glossary } from './glossary.mjs';
 import { productModelRecords } from './product-order-records.mjs';
 import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
+import { replacementChecklists } from './replacement-review.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const staticRoot = resolve(root, 'public');
@@ -1324,7 +1325,8 @@ ${pageIntro(`${companyCity}, ${companyCountry}`, 'About Lichengda', 'Xiamen Lich
 </div></div>
 `, { trail: aboutTrail, type: 'AboutPage', image: factoryPhoto, photos: [factoryExterior, receptionPhoto, ...workshopPhotos] });
 
-const productOptions = Object.entries(groups).map(([id, label]) => `<optgroup label="${label}">${products.filter(p => p.group === id).map(p => `<option value="${p.id}" data-specs="${escape(p.specs.join(' · '))}">${escape(p.name)}</option>`).join('')}</optgroup>`).join('');
+const replacementChecklistByProduct = new Map(replacementChecklists.flatMap(checklist => checklist.products.map(id => [id, checklist.id])));
+const productOptions = Object.entries(groups).map(([id, label]) => `<optgroup label="${label}">${products.filter(p => p.group === id).map(p => `<option value="${p.id}" data-specs="${escape(p.specs.join(' · '))}"${replacementChecklistByProduct.has(p.id) ? ` data-replacement-checklist="${replacementChecklistByProduct.get(p.id)}"` : ''}>${escape(p.name)}</option>`).join('')}</optgroup>`).join('');
 
 await page('/request-a-quote/', 'Request a Quote for Custom Thermocouples or Heaters', 'Share an RFQ for a custom industrial sensor, heating element or temperature controller by WhatsApp or email. Include operating conditions and any drawings.', `
 ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment specifications in WhatsApp or email. Include the quantity, dimensions or wiring requirements, and any drawings you have.', quoteTrail)}
@@ -1334,9 +1336,17 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
     <p class="form-hint">Fields marked * are required.</p><noscript><p>Use the email or WhatsApp link under Contact Sales to send your specifications.</p></noscript>
     <div class="form-grid">
       <label class="full">Product family *<select name="product" id="quote-product" required><option value="">Select a product family</option>${productOptions}<option value="other">Other custom product</option></select></label>
-      <div class="full"><label>Technical requirements *<textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><p class="form-hint" id="calculation-hint" hidden>Review the calculator estimate and add any installation and operating details.</p><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p></div>
+      <div class="full"><label>Technical requirements *<textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><p class="form-hint" id="calculation-hint" hidden>Review the calculator estimate and add any installation and operating details.</p><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p><p class="form-hint" data-replacement-checklist-link hidden><a href="#replacement-checklists">View the matching replacement checklist</a></p></div>
       <label>Your name *<input name="name" autocomplete="name" required maxlength="120"></label>
       <label>Work email<input name="email" type="email" autocomplete="email" maxlength="160"></label>
+      <details class="quote-details full">
+        <summary>Replacing an existing part? (optional)</summary>
+        <p class="form-hint">Leave unknown details blank. Photos of the markings, mounting and terminal diagram can help identify what still needs to be confirmed.</p>
+        <div class="form-grid">
+          <label class="full">Equipment model or original part reference<input name="partReference" maxlength="240"></label>
+          <label class="full">Observed issue or requested change<textarea name="replacementIssue" rows="3" maxlength="800"></textarea></label>
+        </div>
+      </details>
       <details class="quote-details full">
         <summary>Company, quantity and other project details</summary>
         <div class="form-grid">
@@ -1359,6 +1369,18 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
   </form>
   <aside class="spec-card quote-aside"><h2>What to Include</h2><h3>Thermocouples &amp; RTDs</h3><p>Sensor type, working temperature, probe dimensions, sheath and termination.</p><p><a class="capacity-link" href="#${sensorRfqChecklistAnchor}">View the sensor RFQ checklist</a></p><h3>Heating elements</h3><p>Voltage, wattage, heating medium, installation geometry and mounting.</p><h3>Temperature controls</h3><p>Sensor input, control output, controller supply and panel cutout.</p><p class="capacity-jump"><a class="capacity-link" href="${capacityPath}">Check lead times and minimum order quantities</a></p><div class="quote-contact"><h3>Contact Sales</h3>${salesContacts()}</div></aside>
 </div><div class="container">
+  <section class="use-case" id="replacement-checklists">
+    <h2>Replacement Inquiry Checklists</h2>
+    <p>Use the checklist that matches your question. Fill in the known details and leave unknown items blank; keep labels, dimensions and test records tied to the actual part. The checklist helps prepare an inquiry and does not establish interchangeability.</p>
+    ${replacementChecklists.map(checklist => `<details class="quote-details" id="${escape(checklist.id)}" data-replacement-checklist>
+      <summary>${escape(checklist.title)}</summary>
+      <p>${escape(checklist.intro)}</p>
+      ${referenceTable([['Check', 'Details to provide'], ...checklist.rows], checklist.title)}
+      <div class="actions"><button class="button button-primary" type="button" data-add-replacement-checklist data-checklist-prompt="${escape(checklist.prompt)}" hidden>Add checklist to requirements</button>${btn('Back to technical requirements', '#technical-requirements', 'secondary', '')}</div>
+      <p class="form-hint" data-replacement-checklist-status role="status" aria-live="polite"></p>
+      <ul class="link-list"><li><a href="${escape(checklist.guide[0])}">${escape(checklist.guide[1])} ${icon('arrow')}</a></li></ul>
+    </details>`).join('')}
+  </section>
   <section class="use-case" id="${sensorRfqChecklistAnchor}" data-sensor-rfq-checklist>
     <h2>Thermocouple &amp; RTD RFQ Checklist</h2>
     <p>Copy the checklist into Technical requirements or an email and fill in the details that apply. For a replacement, attach the original drawing or a photo of the part and its markings.</p>

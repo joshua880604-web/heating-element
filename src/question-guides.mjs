@@ -83,7 +83,7 @@ export const compressionFittingSizeGuide = {
       ['Installed position', 'Required reference-to-tip length, wall or nozzle stack, adjustment need and withdrawal access.'],
       ['Service and records', 'Medium, normal and peak temperature, pressure where applicable, and required acceptance or leak-test evidence.'],
       ['Existing parts', 'Original fitting, nut and ferrule identification; explain which components must remain in the equipment.'],
-    ], links: [['Request a matched compression fitting thermocouple', '/request-a-quote/?product=compression-fitting-thermocouples']] },
+    ], links: [['Request a matched compression fitting thermocouple', '/request-a-quote/?product=compression-fitting-thermocouples#replacement-fitting-checklist']] },
   ],
 };
 
@@ -116,6 +116,8 @@ export const pt100ControllerReplacementSection = [
     ['Identify a three-wire replacement probe first', '#identify-three-wire-replacement-probe'],
     ['Check the Pt100 input and terminal arrangement', '/guides/pt100-wiring-diagram/#connect-rtd-to-plc'],
     ['Review RTD temperature transmitter requirements', '/temperature-controls/rtd-transmitters/'],
+    ['Send the probe and input details for an RTD review', '/request-a-quote/?product=rtd#replacement-input-checklist'],
+    ['Send the installed controller requirements', '/request-a-quote/?product=pid-temperature-controllers#replacement-input-checklist'],
   ] },
 ];
 
@@ -132,6 +134,7 @@ export const heaterContinuityNoHeatSection = [
     ['See why a bank can still conduct with one open branch', '#parallel-heater-bank-resistance'],
     ['Separate the element, phase bank and line-terminal readings', '/heating-elements/immersion-heaters/flanged/#flanged-heater-element-bank-and-line-resistance'],
     ['Keep conductor resistance and insulation checks separate', '#cold-and-insulation-resistance'],
+    ['Prepare a replacement heater inquiry with existing circuit records', '/request-a-quote/?product=tubular-heaters#replacement-heater-checklist'],
   ] },
 ];
 

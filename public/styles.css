@@ -1049,13 +1049,13 @@ svg.photo-filters {
 @media (max-width: 600px) {
   :is(
     #compare-thermocouple-mounts, #thermowell-construction, #thermowell-insertion,
-    #sensor-rfq-checklist, #thermocouple-reading-jumping, #thermocouple-reading-too-low,
+    #sensor-rfq-checklist, #replacement-checklists, #thermocouple-reading-jumping, #thermocouple-reading-too-low,
     #heater-current-12kw-380v, #stuck-cartridge-heater-replacement
   ) .reference-table :is(th, td) {
     overflow-wrap: normal;
   }
   :is(
-    #compare-thermocouple-mounts, #thermowell-insertion, #sensor-rfq-checklist,
+    #compare-thermocouple-mounts, #thermowell-insertion, #sensor-rfq-checklist, #replacement-checklists,
     #thermocouple-reading-jumping, #thermocouple-reading-too-low, #heater-current-12kw-380v,
     #stuck-cartridge-heater-replacement
   ) .reference-table thead th:first-child {

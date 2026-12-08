@@ -1,6 +1,7 @@
 import { awgSolidConductorTable, platinumRtdResistanceTable, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { wireAndUnitsGuideAdditions } from './wire-and-units-evidence.mjs';
 import { compressionFittingSizeGuide, threeWireIdentificationSection, pt100ControllerReplacementSection, heaterContinuityNoHeatSection, heaterContinuityNoHeatFaq } from './question-guides.mjs';
+import { replacementProductRoutes } from './replacement-review.mjs';
 
 const tubular = '/heating-elements/tubular-heaters/';
 const immersion = '/heating-elements/immersion-heaters/';
@@ -13711,6 +13712,23 @@ for (const id of ['compression-fitting-thermocouples', 'threaded-thermocouple'])
     'probe-size-versus-process-thread',
     'Does a quarter-inch fitting fit a 6 mm probe?',
   ]);
+}
+
+for (const route of replacementProductRoutes) {
+  const product = products.find(item => item.id === route.id);
+  if (!product) throw new Error(`Missing replacement product: ${route.id}`);
+  if (route.replaceGuide) {
+    const index = product.guides.findIndex(item => (Array.isArray(item) ? item[0] : item) === route.replaceGuide);
+    if (index < 0) throw new Error(`Missing replacement guide: ${route.id}`);
+    product.guides[index] = route.guide;
+  } else if (!product.guides.some(item => Array.isArray(item) && item[0] === route.guide[0] && item[1] === route.guide[1])) {
+    product.guides.unshift(route.guide);
+  }
+  if (route.replaceQuestion) {
+    const index = product.questions.findIndex(item => item[0] === route.replaceQuestion);
+    if (index < 0) throw new Error(`Missing replacement question: ${route.id}`);
+    product.questions[index] = route.question;
+  } else if (route.question) product.questions.unshift(route.question);
 }
 
 for (const addition of wireAndUnitsGuideAdditions) {
