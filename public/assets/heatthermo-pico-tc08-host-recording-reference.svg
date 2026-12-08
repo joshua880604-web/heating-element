@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="829.44pt" height="639.36pt" viewBox="0 0 829.44 639.36" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Pico TC-08 eight-input host-dependent recording reference</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Pico TC-08 eight-input host-dependent recording reference</dc:title>
+    <dc:date>2026-12-08T06:04:34.295073</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 639.36 
+L 829.44 639.36 
+L 829.44 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 50.4576 407.0592 
+L 170.7264 407.0592 
+Q 176.256 407.0592 176.256 401.376 
+L 176.256 152.736 
+Q 176.256 147.0528 170.7264 147.0528 
+L 50.4576 147.0528 
+Q 44.928 147.0528 44.928 152.736 
+L 44.928 401.376 
+Q 44.928 407.0592 50.4576 407.0592 
+z
+" clip-path="url(#p98f4e57c77)" style="fill: #f3f7f8; stroke: #c6d8de; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 178.257375 282.7392 
+Q 203.904437 282.7392 227.539039 282.7392 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 221.939039 279.9392 
+L 227.539039 282.7392 
+L 221.939039 285.5392 
+z
+" clip-path="url(#p98f4e57c77)" style="fill: #087d86; stroke: #087d86; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 240.5376 378.6432 
+L 391.9104 378.6432 
+Q 397.44 378.6432 397.44 372.96 
+L 397.44 190.3872 
+Q 397.44 184.704 391.9104 184.704 
+L 240.5376 184.704 
+Q 235.008 184.704 235.008 190.3872 
+L 235.008 372.96 
+Q 235.008 378.6432 240.5376 378.6432 
+z
+" clip-path="url(#p98f4e57c77)" style="fill: #f3f7f8; stroke: #c6d8de; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 517.7088 378.6432 
+L 756.864 378.6432 
+Q 762.3936 378.6432 762.3936 372.96 
+L 762.3936 190.3872 
+Q 762.3936 184.704 756.864 184.704 
+L 517.7088 184.704 
+Q 512.1792 184.704 512.1792 190.3872 
+L 512.1792 372.96 
+Q 512.1792 378.6432 517.7088 378.6432 
+z
+" clip-path="url(#p98f4e57c77)" style="fill: #f3f7f8; stroke: #c6d8de; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 403.584989 246.5088 
+Q 454.809223 246.5088 504.020995 246.5088 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 498.420995 243.7088 
+L 504.020995 246.5088 
+L 498.420995 249.3088 
+z
+" clip-path="url(#p98f4e57c77)" style="fill: #087d86; stroke: #087d86; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 506.034211 328.9152 
+Q 454.809977 328.9152 405.598205 328.9152 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c8592a; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 411.198205 331.7152 
+L 405.598205 328.9152 
+L 411.198205 326.1152 
+z
+" clip-path="url(#p98f4e57c77)" style="fill: #c8592a; stroke: #c8592a; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 637.2864 384.19255 
+Q 637.2864 411.67586 637.2864 437.14671 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 640.0864 431.54671 
+L 637.2864 437.14671 
+L 634.4864 431.54671 
+z
+" clip-path="url(#p98f4e57c77)" style="fill: #087d86; stroke: #087d86; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 519.0912 518.592 
+L 756.1728 518.592 
+Q 761.7024 518.592 761.7024 512.9088 
+L 761.7024 449.6832 
+Q 761.7024 444 756.1728 444 
+L 519.0912 444 
+Q 513.5616 444 513.5616 449.6832 
+L 513.5616 512.9088 
+Q 513.5616 518.592 519.0912 518.592 
+z
+" clip-path="url(#p98f4e57c77)" style="fill: #f3f7f8; stroke: #c6d8de; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 50.4576 518.592 
+L 464.4864 518.592 
+Q 470.016 518.592 470.016 512.9088 
+L 470.016 448.2624 
+Q 470.016 442.5792 464.4864 442.5792 
+L 50.4576 442.5792 
+Q 44.928 442.5792 44.928 448.2624 
+L 44.928 512.9088 
+Q 44.928 518.592 50.4576 518.592 
+z
+" clip-path="url(#p98f4e57c77)" style="fill: #f3f7f8; stroke: #c6d8de; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 34.56 107.9808 
+L 794.88 107.9808 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c6d8de; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 115.4304 200.3328 
+L 167.2704 200.3328 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 115.4304 204.5952 
+L 167.2704 204.5952 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c8592a; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 115.4304 225.1968 
+L 167.2704 225.1968 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 115.4304 229.4592 
+L 167.2704 229.4592 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c8592a; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 115.4304 250.0608 
+L 167.2704 250.0608 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 115.4304 254.3232 
+L 167.2704 254.3232 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c8592a; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 115.4304 274.9248 
+L 167.2704 274.9248 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 115.4304 279.1872 
+L 167.2704 279.1872 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c8592a; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 115.4304 299.7888 
+L 167.2704 299.7888 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 115.4304 304.0512 
+L 167.2704 304.0512 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c8592a; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 115.4304 324.6528 
+L 167.2704 324.6528 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 115.4304 328.9152 
+L 167.2704 328.9152 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c8592a; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_14">
+    <path d="M 115.4304 349.5168 
+L 167.2704 349.5168 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_15">
+    <path d="M 115.4304 353.7792 
+L 167.2704 353.7792 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c8592a; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_16">
+    <path d="M 115.4304 374.3808 
+L 167.2704 374.3808 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #087d86; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 115.4304 378.6432 
+L 167.2704 378.6432 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c8592a; stroke-width: 1.4; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_18">
+    <path d="M 34.56 574.7136 
+L 794.88 574.7136 
+" clip-path="url(#p98f4e57c77)" style="fill: none; stroke: #c6d8de; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526b77" x="34.56" y="34.016975" transform="rotate(-0 34.56 34.016975)">HEATTHERMO  /  MANUFACTURER REFERENCE</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173d4b" x="34.56" y="69.889212" transform="rotate(-0 34.56 69.889212)">Pico TC-08: inputs, host and stored records</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526b77" x="34.56" y="93.828544" transform="rotate(-0 34.56 93.828544)">Manufacturer model reference · eight thermocouple inputs · USB-connected and powered</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173d4b" x="110.592" y="174.51765" transform="rotate(-0 110.592 174.51765)">Thermocouples</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173d4b" x="71.8848" y="205.223375" transform="rotate(-0 71.8848 205.223375)">TC 1</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173d4b" x="71.8848" y="230.087375" transform="rotate(-0 71.8848 230.087375)">TC 2</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173d4b" x="71.8848" y="254.951375" transform="rotate(-0 71.8848 254.951375)">TC 3</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173d4b" x="71.8848" y="279.815375" transform="rotate(-0 71.8848 279.815375)">TC 4</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173d4b" x="71.8848" y="304.679375" transform="rotate(-0 71.8848 304.679375)">TC 5</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173d4b" x="71.8848" y="329.543375" transform="rotate(-0 71.8848 329.543375)">TC 6</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173d4b" x="71.8848" y="354.407375" transform="rotate(-0 71.8848 354.407375)">TC 7</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173d4b" x="71.8848" y="379.271375" transform="rotate(-0 71.8848 379.271375)">TC 8</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173d4b" x="315.8784" y="229.6118" transform="rotate(-0 315.8784 229.6118)">Pico TC-08</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #173d4b" transform="translate(284.994181 258.872634)">8 TC inputs</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #173d4b" transform="translate(263.655041 273.697712)">Internal CJC sensor</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #173d4b" transform="translate(278.309962 288.522791)">USB interface</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173d4b" x="637.2864" y="224.742838" transform="rotate(-0 637.2864 224.742838)">Host running PicoLog</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #173d4b" transform="translate(559.209603 260.293434)">Computer or supported host</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #173d4b" transform="translate(577.723978 275.118512)">acquires the readings</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #173d4b" transform="translate(561.271244 289.943591)">and manages the recording</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #087d86" x="454.8096" y="234.922206" transform="rotate(-0 454.8096 234.922206)">readings</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #c8592a" x="454.8096" y="317.328606" transform="rotate(-0 454.8096 317.328606)">USB power</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #173d4b" transform="translate(574.993016 476.918773)">Host-managed records</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #173d4b" transform="translate(550.988953 491.743852)">CSV export / supported storage</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173d4b" x="60.1344" y="469.286775" transform="rotate(-0 60.1344 469.286775)">Check the full recording arrangement</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #173d4b" transform="translate(60.1344 489.748703)">Host, software, power and destination must remain available</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #173d4b" transform="translate(60.1344 503.226047)">for the intended host-dependent recording mode.</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526b77" x="34.56" y="595.667438" transform="rotate(-0 34.56 595.667438)">Source: Pico TC-08 product information. USB connectivity alone does not establish internal standalone recording.</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.7px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526b77" x="34.56" y="614.055056" transform="rotate(-0 34.56 614.055056)">Original functional diagram. Use the actual model manual for terminals, mounting and complete-system design.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p98f4e57c77">
+   <rect x="0" y="0" width="829.44" height="639.36"/>
+  </clipPath>
+ </defs>
+</svg>

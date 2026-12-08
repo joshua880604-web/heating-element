@@ -889,6 +889,12 @@ const thermocoupleLoggerCatalogReference = [
   'Compare how each manufacturer specifies timing and data storage. For a test plan, give the required interval between readings on the same channel with all intended channels enabled.',
   {
     anchor: 'thermocouple-logger-catalog-comparison',
+    drawing: {
+      src: '/assets/heatthermo-pico-tc08-host-recording-reference.png', width: 2304, height: 1776,
+      alt: 'Original Pico TC-08 reference diagram with eight thermocouple inputs, host acquisition, USB power from the host and host-managed CSV records',
+      caption: 'Pico TC-08 is the manufacturer reference in this original functional diagram. Its eight inputs feed a USB-connected instrument; the illustrated PicoLog host acquires and stores the records and supplies USB power. The arrows show data and power roles, not a USB connector pinout or a HeatThermo model.',
+      download: ['Download the original TC-08 reference diagram (PDF)', '/assets/heatthermo-pico-tc08-host-recording-reference.pdf'],
+    },
     table: [
       ['Manufacturer model', 'Inputs and timing', 'Recording and retrieval'],
       [['PicoLog USB TC-08', 'https://www.picotech.com/data-logger/picolog-tc-08-thermocouple-data-logger'], '8 thermocouple inputs. The specified conversion time adds 100 ms per channel and 100 ms for cold-junction compensation. That totals about 0.9 s for a scan of all eight inputs with compensation enabled.', 'USB connection and power. PicoLog 6 supports CSV export.'],
@@ -919,11 +925,61 @@ const thermocoupleMultiplexerReference = [
   },
 ];
 
+const campbellRemoteReferenceBlock = [
+  'AM25T Manufacturer Reference: Locate the Remote Reference Block',
+  ['The ', ['Campbell Scientific AM25T product description', 'https://www.campbellsci.com/products/am25t'], ' describes 25 thermocouple selections connected sequentially to a common differential measurement path. A PRT attached to the module grounding bar provides the temperature reference used with the measurements. Keep the actual module and compatible logger instruction together when reviewing cold-junction compensation.'],
+  {
+    anchor: 'am25t-remote-reference-block',
+    drawing: {
+      src: '/assets/heatthermo-campbell-am25t-reference-block.png', width: 2304, height: 1776,
+      alt: 'Original Campbell AM25T functional reference with 25 thermocouple selections, a PRT at the module grounding bar and a compatible logger using the selected millivolt and reference-temperature measurements',
+      caption: 'Original functional reference for Campbell AM25T. The dashed reference path represents a value used in compensation, not an additional physical terminal. Use the manufacturer instruction for the PRT measurement, selected-channel sequence, control, power and actual connections. These are manufacturer-specific features, not specifications for every multiplexer.',
+      download: ['Download the original AM25T reference diagram (PDF)', '/assets/heatthermo-campbell-am25t-reference-block.pdf'],
+    },
+    table: [
+      ['AM25T source feature', 'System review'],
+      ['25 thermocouple selections', 'The module switches the low-level measurement path in sequence. Confirm the actual logger, channel assignments and programming instruction.'],
+      ['Common differential output path', 'The selected thermocouple signal reaches a compatible differential input. This is a raw measurement path, not a universal Modbus temperature-output claim.'],
+      ['PRT at the module grounding bar', 'Use the documented reference-temperature measurement for that module. The receiving instrument location can have a different temperature from the module reference block.'],
+      ['Reference block and thermal gradients', 'The manufacturer describes the block, ground plane and cover as measures to reduce thermal gradients. Preserve the documented installation conditions and verify the assembled path.'],
+    ],
+    tableNote: 'This example explains the reference-temperature location. It does not assign AM25T channel count, timing or compatibility to another module, and it is not a terminal wiring drawing. Specify the exact module, logger and firmware or program before reviewing the installed system.',
+    links: [['Read the AM25T manufacturer product and compatibility information', 'https://www.campbellsci.com/products/am25t']],
+  },
+];
+
+const omronSsrAcDcOutputReference = [
+  'Omron SSR Model Reference: DC Input and Heater Output Are Separate',
+  ['Page 4 of the ', ['Omron G3NA data sheet', 'https://www.ia.omron.com/data_pdf/cat/g3na_j166-e1_2_12.pdf?id=992'], ' lists input ratings separately from load ratings. The DC-input versions of G3NA-210B-UTU and G3NA-D210B-UTU share a 5–24 V DC rated input and a 4–32 V DC operating input range, while their load outputs are different. Compare the complete model and input version when specifying a cartridge-heater zone.'],
+  {
+    anchor: 'cartridge-controller-ac-dc-ssr-model-reference',
+    drawing: {
+      src: '/assets/heatthermo-omron-g3na-ac-dc-output-reference.png', width: 2304, height: 1776,
+      alt: 'Original Omron G3NA comparison showing 4 to 32 volt DC operating inputs for two DC-input versions, a 19 to 264 volt AC output range for G3NA-210B-UTU and a 4 to 220 volt DC output range for G3NA-D210B-UTU',
+      caption: 'Two independent manufacturer-model comparisons, not a proposed parallel drive or complete heater circuit. The DC-input versions have the same listed operating input-voltage range; the source gives different AC and DC load-voltage ranges. Input-table conditions are 25 °C. Check load current, heat sink, cabinet ambient and required protective functions separately.',
+      download: ['Download the original AC and DC SSR comparison (PDF)', '/assets/heatthermo-omron-g3na-ac-dc-output-reference.pdf'],
+    },
+    table: [
+      ['Omron model / DC-input version', 'Input rating at 25 °C', 'Load-voltage fields'],
+      ['G3NA-210B-UTU', 'Rated 5–24 V DC; operating 4–32 V DC', 'Rated 24–240 V AC; operating 19–264 V AC'],
+      ['G3NA-D210B-UTU', 'Rated 5–24 V DC; operating 4–32 V DC', 'Rated 5–200 V DC; operating 4–220 V DC'],
+    ],
+    tableNote: 'These voltage fields belong to the cited input versions and manufacturer models. They do not establish a complete cartridge-kit rating, load-current allowance, cooling arrangement or shutdown function. For a 12 V DC heater, identify the actual DC source and the selected output’s DC load capability; a matching control-input voltage alone is not the load-side review.',
+    links: [['Read Omron G3NA input and output specifications', 'https://www.ia.omron.com/products/family/992/specification.html']],
+  },
+];
+
 const thermocoupleSelectorOemReference = [
   'Catalog Examples of Two-Pole Thermocouple Selector Switches',
   'Use these Omega catalog examples to compare channel count, contact action and panel fit. Both switches select a thermocouple pair and include a separate off position.',
   {
     anchor: 'thermocouple-selector-switch-catalog-comparison',
+    drawing: {
+      src: '/assets/heatthermo-omega-sw142g-six-channel-reference.png', width: 2304, height: 1776,
+      alt: 'Original Omega SW142G-6-B functional reference showing six probe selections and two linked paths carrying CH3 positive and negative to a compatible thermocouple readout',
+      caption: 'The Omega SW142G-6-B catalog reference has six measuring selections, two poles and break-before-make action. This original diagram illustrates the settled CH3 pair only. Check the actual terminal map, separate OFF arrangement and readout recovery from the ordered documents. Line colors distinguish paths and are not thermocouple wire-color codes.',
+      download: ['Download the original six-channel selection diagram (PDF)', '/assets/heatthermo-omega-sw142g-six-channel-reference.pdf'],
+    },
     table: [
       ['Omega model', 'Channels and contacts', 'Mount and terminals'],
       ['OSW3-12', '12 positions plus off, two poles, silver-plated contacts and make-before-break action.', '76 mm (3 in) size with screw terminals. Use the model mounting template to mark the panel opening.'],
@@ -5347,6 +5403,7 @@ const referenceEntries = [
   ['silicon-carbide-heating-elements', kanthalGlobarSdReference],
   ['ptfe-immersion-heaters', ptfeClearanceReference],
   ['cartridge-heaters-with-controllers', cartridgeControllerReference],
+  ['cartridge-heaters-with-controllers', omronSsrAcDcOutputReference],
   ['finned-strip-heaters', finnedStripReplacementReference],
   ['coil-heaters', hotRunnerCoilReference],
   ['duct-temperature-sensors', ductSensorLengthReference],
@@ -5410,6 +5467,7 @@ const referenceEntries = [
   ['wireless-thermocouple-systems', wirelessThermocoupleSystemReference],
   ['thermocouple-data-loggers', thermocoupleLoggerCatalogReference],
   ['thermocouple-multiplexers', thermocoupleMultiplexerReference],
+  ['thermocouple-multiplexers', campbellRemoteReferenceBlock],
   ['thermocouple-selector-switches', thermocoupleSelectorOemReference],
   ['thermocouple-temperature-transmitters', thermocoupleTransmitterMountReference],
   ['thermocouple-signal-conditioners', thermocoupleConditionerInputReference],
