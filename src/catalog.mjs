@@ -2,6 +2,7 @@ import { awgSolidConductorTable, platinumRtdResistanceTable, pt100ReferenceChart
 import { wireAndUnitsGuideAdditions } from './wire-and-units-evidence.mjs';
 import { compressionFittingSizeGuide, threeWireIdentificationSection, pt100ControllerReplacementSection, heaterContinuityNoHeatSection, heaterContinuityNoHeatFaq } from './question-guides.mjs';
 import { replacementProductRoutes } from './replacement-review.mjs';
+import { probeFitSections, probeFitFaq } from './probe-fit-questions.mjs';
 
 const tubular = '/heating-elements/tubular-heaters/';
 const immersion = '/heating-elements/immersion-heaters/';
@@ -13706,6 +13707,26 @@ guides.find(guide => guide.slug === 'thermocouple-vs-rtd').sections.push(threeWi
 const heaterResistanceGuide = guides.find(guide => guide.slug === 'heating-element-resistance');
 heaterResistanceGuide.sections.push(heaterContinuityNoHeatSection);
 heaterResistanceGuide.faq.push(heaterContinuityNoHeatFaq);
+const thermocoupleSelectionGuide = guides.find(guide => guide.slug === 'thermocouple-types');
+thermocoupleSelectionGuide.sections.push(...probeFitSections);
+thermocoupleSelectionGuide.faq.push(...probeFitFaq);
+for (const [id, anchors] of [
+  ['mineral-insulated', [0, 1]],
+  ['flexible-sheathed-thermocouples', [0]],
+  ['mineral-insulated-thermocouple-cables', [1]],
+]) {
+  const product = products.find(item => item.id === id);
+  product.guides.unshift(...anchors.map(index => [thermocoupleSelectionGuide.slug, probeFitSections[index][2].anchor, probeFitSections[index][0]]));
+}
+const rtdWiringGuide = guides.find(guide => guide.slug === 'pt100-wiring-diagram');
+rtdWiringGuide.sections.find(section => section[2]?.anchor === 'check-rtd-sensor')[2].links.push([
+  'Check Pt100 accuracy with a defined calibration setup and acceptance rule',
+  '/guides/temperature-sensor-calibration/#pt100-calibration-uncertainty-and-acceptance-rule',
+]);
+rtdWiringGuide.faq.push([
+  'Does a room-temperature resistance reading verify a Pt100 accuracy class?',
+  'No. A spot check can help identify a wrong curve, an open circuit or a wiring fault. Verifying an accuracy class requires known temperatures, an appropriate reference and readout, lead treatment, measurement uncertainty and the agreed acceptance rule over the specified interval.',
+]);
 for (const id of ['compression-fitting-thermocouples', 'threaded-thermocouple']) {
   products.find(product => product.id === id).guides.unshift([
     compressionFittingSizeGuide.slug,
