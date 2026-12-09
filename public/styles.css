@@ -1408,6 +1408,60 @@ html:has([data-glossary]) {
 .product-contents ul {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
 }
+.factory-photo-link {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  max-width: 620px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  text-decoration: none;
+}
+.factory-photo-link:hover {
+  border-color: var(--accent-dark);
+}
+.factory-photo-thumbnails {
+  display: flex;
+  gap: 4px;
+}
+.factory-photo-thumbnails img {
+  display: block;
+  width: 56px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.factory-photo-copy strong {
+  display: block;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.factory-photo-copy small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.factory-photo-link > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-dark);
+}
+@media (max-width: 600px) {
+  .factory-photo-link {
+    gap: 8px;
+  }
+  .factory-photo-thumbnails img {
+    width: 36px;
+    height: 32px;
+  }
+}
 .guide-grid > .prose > section[id],
 .product-selection[id] {
   scroll-margin-top: 12px;

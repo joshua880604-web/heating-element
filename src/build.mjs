@@ -541,6 +541,19 @@ function productContents(sections) {
   </details>`;
 }
 
+function factoryPhotoLink() {
+  const photos = [
+    ['lichengda-workshop', 960, 720, 'Workshop equipment and workstations'],
+    ['lichengda-cable-assembly', 960, 720, 'Cable assembly at the workbench'],
+    ['lichengda-probe-crating', 720, 960, 'Packing long temperature probes in a wooden crate'],
+  ];
+  return `<a class="factory-photo-link" href="/about-us/#workshop-heading" aria-label="View factory photos: workshop, assembly and packing">
+    <span class="factory-photo-thumbnails">${photos.map(([image, width, height, alt]) => `<img src="/assets/${image}.webp" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${escape(alt)}">`).join('')}</span>
+    <span class="factory-photo-copy"><strong>Factory photos</strong><small>View gallery</small></span>
+    ${icon('arrow')}
+  </a>`;
+}
+
 const referenceText = value => Array.isArray(value) ? `<a href="${escape(value[1])}">${escape(value[0])}</a>` : escape(value);
 
 function referenceTable(table, title, scrollable = false) {
@@ -825,6 +838,7 @@ for (const product of products) {
     <div class="actions">${btn('Request a Quote', quoteLink(product.id), 'primary', 'external')}${btn('View Specifications', '#specifications', 'secondary', '')}</div>
   </div>${image ? `<figure class="detail-image"${photoToneStyle(product)}><img src="${image}" alt="${escape(imageAlt)}" width="512" height="512">${imageCaption ? `<figcaption>${escape(imageCaption)}</figcaption>` : ''}</figure>` : ''}</div>
   ${productContents(contents)}
+  ${factoryPhotoLink()}
 </div></section>
 <section class="section detail-section" id="specifications"><div class="container">
   ${sectionHead('', 'Specifications and Ordering', 'For a replacement, include the original part number or a label photo. For a new design, share the installation drawing and intended operating conditions.')}
