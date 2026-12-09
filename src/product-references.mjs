@@ -5564,8 +5564,46 @@ const flatRingAreaEvidence = [
   ]],
 ];
 
+const transitionAndHeadInstallationEvidence = [
+  ['inconel-thermocouples', [
+    'Keep the Cable Transition Outside Its Temperature Limit',
+    ['The ', ['WIKA TC50 data sheet TE 65.50, 02/2026, pages 4–5', 'https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6550_en_co.pdf'], ' includes an Alloy 600 sheath option for its MI construction and separates the sensor, connecting cable, transition and connector temperature limits. This construction example explains which locations to check; it does not supply a service rating for every Inconel-sheathed probe.'],
+    {
+      anchor: 'inconel-probe-transition-hot-zone',
+      answer: 'For a furnace-wall or heated-tool installation, mark the hot-zone boundary and the sheath-to-cable transition on the same drawing. Where the selected TC50 MI design has temperature-limited connecting components, the source requires enough metal length to place them outside the hot zone. It also excludes the transition from immersion, bending and compression-fitting attachment. Establish the actual local temperatures and approved geometry for the replacement; moving the transition outside a wall is not by itself proof that it stays within its limit.',
+      table: [
+        ['Location to mark', 'Selection or replacement check'],
+        ['Sensing tip and exposed sheath', 'Retain the required sensing depth from the installed mounting reference. Review the actual sheath alloy, thermocouple type, atmosphere, continuous exposure and cycling.'],
+        ['Mounting and hot-zone boundary', 'Locate the wall, insulation, clamp or fitting and any heat-conducting path toward the termination. Do not infer a safe stand-off distance from insertion length alone.'],
+        ['Sheath-to-cable transition', 'Check the seal and transition temperature limit at that location. For the cited TC50 design, keep this region out of the process and do not bend it or attach a compression fitting to it.'],
+        ['Lead and connector', 'Check the installed temperature along the lead route and at the connector, as well as the matching thermocouple circuit and polarity. A higher-temperature sheath does not upgrade these components.'],
+      ],
+      tableNote: 'Use the selected assembly drawing and component specifications. No universal furnace stand-off length, allowable probe temperature, response time or service life is established by this reference. The existing Type K drawing dimensions and Alloy 600 material data remain separate checks.',
+      links: [['Specify sheath, junction, geometry and lead conditions', '#inconel-probe-sheath-selection'], ['Distinguish alloy material properties from a probe rating', '#inconel-600-material-identity-and-probe-temperature']],
+    },
+  ]],
+  ['thermocouple-connection-heads', [
+    'Check the Transmitter Fit and Complete Head Sealing',
+    ['The ', ['WIKA TC10-B data sheet TE 65.02, 08/2025, pages 4, 13 and 17', 'https://www.wika.com/media/Data-sheets/Temperature/Thermocouples/ds_te6502_en_co.pdf'], ' distinguishes the connection-head protection from that of the complete instrument, gives assembly sealing conditions and requires the built-in transmitter limits and approvals to be checked separately. Use the BSZ-H port examples above to identify interfaces, then review the complete installed configuration.'],
+    {
+      anchor: 'thermocouple-head-transmitter-fit-and-sealing',
+      answer: 'A replacement housing must accommodate the selected insert or transmitter, its terminals and its wiring with the cover closed. Match both external threads and the internal mounting drawing. Check the hottest expected temperature inside the head against the installed electronics limits. The head model or thread size alone does not establish either transmitter compatibility or complete-assembly ingress protection.',
+      table: [
+        ['Replacement question', 'Evidence to check'],
+        ['Will the insert or transmitter fit?', 'Compare its mounting pattern and installed height with the head drawing. Include terminals, wire-bend clearance, cover seal and access for tightening the connections.'],
+        ['Will the electronics remain within their limits?', 'Use the actual transmitter operating instructions and local head-temperature conditions. Keep medium temperature, head ambient conditions and electronics limits separate.'],
+        ['Will the cable entry seal?', 'Match the cable gland to the port and the actual cable outside size. Follow the selected assembly instructions for seals, threaded connections and tightening.'],
+        ['Does the head rating apply to the complete probe?', 'Not automatically. The TC10-B source states that complete-instrument protection can differ from the head and conditions it on the suitable thermowell, gland, cable size and threaded assembly.'],
+        ['Are hazardous-area approvals interchangeable?', 'No. Check the complete ordered configuration and applicable documentation. The source notes that transmitters have their own hazardous-area certificates; the housing name is not approval for every combination.'],
+      ],
+      tableNote: 'These are selection checks from a manufacturer reference, not an IP test result or approval for a HeatThermo housing. Use the actual housing, insert or transmitter, cable gland, seals and assembled-probe documentation. Confirm what is included in the quoted supply.',
+      links: [['Identify the separate cable and neck threads', '#wika-bsz-h-head-port-reference'], ['Specify a terminal block', '/temperature-sensors/accessories/terminal-blocks/'], ['Specify a complete probe with connection head', '/thermocouples/connection-head/']],
+    },
+  ]],
+];
+
 export const productReferences = new Map();
-for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence]) {
+for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence, ...transitionAndHeadInstallationEvidence]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }
