@@ -541,6 +541,34 @@ function productContents(sections) {
   </details>`;
 }
 
+function enclosureDewPointCheck() {
+  return `<section class="spec-card product-selection" id="enclosure-dew-point-check" aria-labelledby="enclosure-dew-point-heading">
+    <h2 id="enclosure-dew-point-heading">Check Cabinet Dew Point</h2>
+    <p>Compare the measured surface temperature with the dew point of nearby air. Check normal operation and shutdown separately. Heater wattage requires a separate heat-loss calculation.</p>
+    <form class="engineering-calculator" data-enclosure-dew-point aria-labelledby="enclosure-dew-point-heading">
+      <fieldset disabled>
+        <div class="form-grid">
+          <label>Temperature units<select name="units"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option></select></label>
+          <label><span>Air temperature near surface (<span data-enclosure-unit>°C</span>)</span><input name="air" type="number" inputmode="decimal" min="0" max="50" step="any" value="20" required></label>
+          <label>Relative humidity near surface (%)<input name="humidity" type="number" inputmode="decimal" min="1" max="100" step="any" value="70" required></label>
+          <label><span>Measured surface temperature (<span data-enclosure-unit>°C</span>)</span><input name="surface" type="number" inputmode="decimal" min="0" max="80" step="any" value="12" required></label>
+        </div>
+        <div class="form-actions"><button class="button button-primary" type="submit">Calculate</button></div>
+      </fieldset>
+      <output class="calculator-result" aria-live="polite" aria-atomic="true">Example: 20 °C air at 70% relative humidity gives a dew point of about 14.4 °C. A 12 °C surface is about 2.4 °C below it.</output>
+      <a class="button button-secondary calculator-quote" data-enclosure-quote href="${quoteLink('enclosure-heaters')}" hidden>Use in RFQ ${icon('arrow')}</a>
+      <p class="form-hint">Include cabinet dimensions, construction, ventilation, voltage and equipment heat during operation and shutdown in the inquiry.</p>
+      <noscript><p class="form-hint">The example and formula remain available without JavaScript. Use them for a manual check and include your measured conditions in the inquiry.</p></noscript>
+    </form>
+    <details class="quote-details">
+      <summary>Formula, source and calculation limits</summary>
+      <p>Based on the liquid-water equations used by the <a href="https://www.weather.gov/epz/wxcalc_rh">US National Weather Service El Paso dew-point calculator</a>: e = 6.112 × exp[17.67T / (T + 243.5)] × RH / 100; Td = 243.5 × ln(e / 6.112) / [17.67 − ln(e / 6.112)]. T and Td are in °C, RH is a percentage and e is in hPa.</p>
+      <p>This check accepts air temperatures of 0–50 °C (32–122 °F), surface temperatures of 0–80 °C (32–176 °F) and 1–100% RH. These are calculation input limits, not heater ratings. A subzero dew point or a surface at freezing requires a separate frost-point review. Allow for measurement uncertainty, temperature gradients and changing conditions; an above-dew-point result is not a guarantee against condensation elsewhere or later.</p>
+    </details>
+    <script type="module" src="/enclosure-dew-point.js"></script>
+  </section>`;
+}
+
 function factoryPhotoLink() {
   const photos = [
     ['lichengda-workshop', 960, 720, 'Workshop equipment and workstations'],
@@ -808,6 +836,7 @@ for (const product of products) {
     ...(product.comparisonBeforeSpecs && comparisonReference ? [sectionLink(comparisonReference)] : []),
     ...(applicationDetails ? [['Typical Applications', 'typical-applications']] : []),
     ...(product.selectionBeforeReferences && selectionReference ? [sectionLink(selectionReference)] : []),
+    ...(product.dewPointCheck ? [['Check Cabinet Dew Point', 'enclosure-dew-point-check']] : []),
     ...technicalReferences.filter(reference => reference[2]?.anchor).map(sectionLink),
     ['Model and Verification Records', 'model-verification'],
     ...(!product.comparisonBeforeSpecs && comparisonReference ? [sectionLink(comparisonReference)] : []),
@@ -848,7 +877,7 @@ for (const product of products) {
       <ul class="link-list"><li><a href="${escape(`${quoteLink(product.id)}#${sensorRfqChecklistAnchor}`)}">View the sensor RFQ checklist ${icon('arrow')}</a></li></ul>` : ''}</article>
   </div>
   ${applicationDetails ? typicalApplications : ''}
-  ${product.selectionBeforeReferences && selectionReference ? referenceSection(selectionReference, 'product-selection') : ''}${technicalReferences.map(reference => `${referenceSection(reference, 'product-selection')}\n  `).join('')}${referenceSection([
+  ${product.selectionBeforeReferences && selectionReference ? referenceSection(selectionReference, 'product-selection') : ''}${product.dewPointCheck ? enclosureDewPointCheck() : ''}${technicalReferences.map(reference => `${referenceSection(reference, 'product-selection')}\n  `).join('')}${referenceSection([
     'Model and Verification Records',
     'Use the drawing revision and specification for the same configuration to check model fit and rated conditions.',
     {

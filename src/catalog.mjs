@@ -6024,6 +6024,8 @@ export const products = [
     intro: 'An electrical enclosure heater adds heat inside a cabinet to help limit condensation as conditions change. The required wattage depends on how the enclosure loses heat and the conditions inside and around it. Send the cabinet drawing, minimum ambient temperature, humidity exposure and the required temperature or humidity control.',
     options: ['Finned heater envelope, mounting and lead exit by cabinet layout', 'Supply voltage and required watts by project conditions', 'Thermostat or humidity control interface reviewed with the enclosure circuit'],
     specs: ['Cabinet dimensions, material, installation location, ventilation and insulation', 'Minimum outside temperature, humidity, target internal conditions and installed equipment heat load', 'Mounting orientation, clearance, permissible nearby component temperatures and cable routing', 'Supply voltage, wattage if known, control scheme and applicable project requirements'],
+    selectionBeforeReferences: true,
+    dewPointCheck: true,
     selection: [
       'Size the Heater for the Cabinet and Control Conditions',
       'Include the enclosure conditions during shutdown as well as normal operation. Compare the dew point of the air near the cold surface with the temperature of that surface. Mark the heater, air sensor, cold surface and any airflow restrictions on the cabinet drawing.',
@@ -6047,6 +6049,8 @@ export const products = [
       ['Can an enclosure heater be controlled by a thermostat?', 'Yes. Check the thermostat switch-on and switch-off values and where it senses temperature. Where the cabinet humidity varies, review whether humidity control is needed and verify cold surface temperatures under the expected conditions.'],
       ['Can a cabinet still have condensation when the air sensor reads 20 °C?', 'Yes. At 20 °C and 70% relative humidity the dew point is about 14.4 °C, so a 12 °C surface may collect condensation. Check the coldest panel or component during the operating and shutdown cycles.'],
       ['What does an anti-condensation heater do?', 'It raises the temperature inside an enclosure to help keep exposed surfaces above the local dew point. Moisture entry, airflow and colder surfaces still affect condensation risk.'],
+      ['Does an enclosure heater remove water from the cabinet?', 'Heating can lower relative humidity by raising air temperature, but it does not by itself remove water from a closed cabinet. Check moisture ingress, seals, wet materials and the required moisture-management arrangement as well as cold surface temperatures.'],
+      ['Does the dew-point check determine the heater wattage?', 'No. It compares the entered surface temperature with an estimated dew point for the nearby air. Heater sizing still needs enclosure dimensions and construction, ambient exposure, ventilation, target conditions, equipment heat and shutdown duty.'],
     ],
     related: ['industrial-convection-heaters', 'heater-control-panels', 'ceramic-power-terminal-blocks', 'capillary-thermostats', 'high-temperature-lead-wire'],
     guides: ['choose-a-heating-element'],
