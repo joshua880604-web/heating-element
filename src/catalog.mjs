@@ -2402,7 +2402,7 @@ export const products = [
         caption: 'The example uses a 1/2 NPT fitting on a Ø6 mm sheath. The source drawing shows 100 mm from the fitting nose to the tip and 150 ± 2 mm from the head-side face to the tip. Check actual insertion from the equipment reference once the fitting is seated.',
       }, table: [
         ['Selection detail', 'Include in your inquiry'],
-        ['Sheath and ferrule', 'Give the actual sheath diameter and tolerance at the grip point and the usable straight length. Confirm that the specified ferrule fits this size and sheath material. State whether later adjustment is required.'],
+        [['Sheath and ferrule: 6 mm versus a 1/4-inch designation', '/guides/thermocouple-compression-fitting-size/#probe-size-versus-process-thread'], 'Give the actual sheath diameter and tolerance at the grip point and the usable straight length. Confirm that the specified ferrule fits this size and sheath material. State whether later adjustment is required.'],
         ['Process connection', 'Give the port thread and sealing face, medium, operating and peak temperatures, and any required pressure and leak-test criteria.'],
         ['Insertion from the installed reference', 'Check the fitting nose position after seating, then measure from the equipment reference face to the tip. If the probe sits in a thermowell, also give the usable depth from the probe seat and the available bore diameter.'],
         [['Check before the ferrule locks', '/guides/thermocouple-types/#match-the-mounting-to-the-sensing-point'], 'Mark the intended grip point on the straight sheath and confirm the tip and head clearance there. Ask whether the specified ferrule can be released or repositioned after tightening.'],
@@ -10203,6 +10203,7 @@ export const products = [
     intro: 'A Type J measuring junction uses an iron positive leg and a copper–nickel negative leg. For wiring from a finished Type J probe to an instrument, specify the approved JX extension grade and the temperatures at the transition points. The required conductor grade and insulation depend on where the cable will be used.',
     options: ['Type J sensing wire or JX extension cable by required grade', 'Solid or stranded conductors, insulation and optional shielding by routing requirements', 'Cut lengths and end preparation by wiring drawing'],
     specs: ['Type J input, required conductor grade and governing wiring standard', 'Conductor size and construction, total length and any shield requirement', 'Temperature at both transitions, routing exposure and jacket or insulation type', 'Terminations at the probe and instrument, polarity markings and quantity'],
+    selectionBeforeReferences: true,
     selection: [
       'Match Type J Conductors to the Signal Path',
       'Identify whether the wire forms the sensing junction or extends an existing probe circuit. Mark the grade and polarity at each connection.',

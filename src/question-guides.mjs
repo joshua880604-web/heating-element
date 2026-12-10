@@ -2,7 +2,7 @@ export const compressionFittingSizeGuide = {
   slug: 'thermocouple-compression-fitting-size',
   group: 'sensing',
   name: 'Does a 1/4-Inch Thermocouple Fitting Fit a 6 mm Probe?',
-  description: 'Check whether 1/4 inch means the probe size or process thread. Compare a 6 mm sheath with a 6.35 mm probe bore before ordering a replacement fitting.',
+  description: 'Does a 1/4-inch fitting fit a 6 mm thermocouple? Separate the probe diameter, ferrule size and process thread before choosing a replacement.',
   quoteProduct: 'compression-fitting-thermocouples',
   terms: ['thermocouple'],
   related: ['compression-fitting-thermocouples', 'threaded-thermocouple', 'thermowells'],
