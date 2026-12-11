@@ -1539,6 +1539,141 @@ html:has([data-glossary]) {
 .form-grid textarea {
   resize: vertical;
 }
+.quote-category-fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.quote-category-fieldset legend,
+.quote-type-field > label {
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.quote-category-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.form-grid .quote-category {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 450;
+}
+.quote-category:has(input:checked) {
+  background: #fff4ed;
+  border-color: #bf3e0c;
+}
+.quote-category:focus-within {
+  outline: 2px solid #246b8e;
+  outline-offset: 2px;
+}
+.form-grid .quote-category input {
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0;
+  flex: 0 0 16px;
+  accent-color: #c33f0b;
+}
+.quote-category strong,
+.quote-category small,
+.quote-selected strong,
+.quote-selected small,
+.quote-search-results strong,
+.quote-search-results small {
+  display: block;
+}
+.quote-category small,
+.quote-selected small,
+.quote-search-results small {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 450;
+  margin-top: 3px;
+}
+.quote-type-field {
+  margin-top: 16px;
+}
+.quote-type-field > label {
+  display: block;
+}
+.quote-selected {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 11px 12px;
+  background: var(--soft);
+  border-left: 3px solid #246b8e;
+  font-size: 0.85rem;
+}
+.quote-selected[hidden],
+.quote-type-field[hidden],
+.quote-product-picker[hidden],
+[data-quote-product-fallback][hidden] {
+  display: none;
+}
+.quote-text-button {
+  border: 0;
+  background: transparent;
+  color: #a52e05;
+  text-decoration: underline;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 0.8rem;
+}
+.quote-product-search {
+  margin-top: 12px;
+}
+.quote-product-search summary {
+  padding: 8px 0;
+  cursor: pointer;
+  color: #a52e05;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.quote-product-search label {
+  margin: 7px 0 5px;
+}
+.quote-search-results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.quote-search-results button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin-bottom: 5px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.quote-search-results button:hover,
+.quote-search-results button:focus-visible {
+  background: #fff4ed;
+  outline-offset: -2px;
+}
+@media (max-width: 420px) {
+  .quote-category-grid { grid-template-columns: 1fr; }
+  .form-grid .quote-category { padding: 9px 11px; }
+  .quote-category small { margin-top: 0; }
+  .quote-selected { align-items: start; flex-direction: column; gap: 0; }
+}
 .quote-details {
   border-block: 1px solid var(--line);
 }

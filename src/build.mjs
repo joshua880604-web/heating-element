@@ -9,6 +9,7 @@ import { productModelRecords } from './product-order-records.mjs';
 import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
 import { replacementChecklists } from './replacement-review.mjs';
+import { quoteCategories, quoteFamilies, quoteProductCatalog } from './quote-products.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const staticRoot = resolve(root, 'public');
@@ -1373,7 +1374,8 @@ ${pageIntro(`${companyCity}, ${companyCountry}`, 'About Lichengda', 'Xiamen Lich
 `, { trail: aboutTrail, type: 'AboutPage', image: factoryPhoto, photos: [factoryExterior, receptionPhoto, ...workshopPhotos] });
 
 const replacementChecklistByProduct = new Map(replacementChecklists.flatMap(checklist => checklist.products.map(id => [id, checklist.id])));
-const productOptions = Object.entries(groups).map(([id, label]) => `<optgroup label="${label}">${products.filter(p => p.group === id).map(p => `<option value="${p.id}" data-specs="${escape(p.specs.join(' · '))}"${replacementChecklistByProduct.has(p.id) ? ` data-replacement-checklist="${replacementChecklistByProduct.get(p.id)}"` : ''}>${escape(p.name)}</option>`).join('')}</optgroup>`).join('');
+const quoteCatalog = quoteProductCatalog(products, replacementChecklistByProduct);
+const productOptions = quoteCategories.filter(category => category.id !== 'other').map(category => `<optgroup label="${escape(category.name)}">${quoteFamilies.filter(type => type.category === category.id).map(type => `<option value="family:${type.id}">${escape(type.name)}</option>`).join('')}</optgroup>`).join('');
 
 await page('/request-a-quote/', 'Request a Quote for Custom Thermocouples or Heaters', 'Share an RFQ for a custom industrial sensor, heating element or temperature controller by WhatsApp or email. Include operating conditions and any drawings.', `
 ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment specifications in WhatsApp or email. Include the quantity, dimensions or wiring requirements, and any drawings you have.', quoteTrail)}
@@ -1382,7 +1384,30 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
     <h2>Project Details</h2>
     <p class="form-hint">Fields marked * are required.</p><noscript><p>Use the email or WhatsApp link under Contact Sales to send your specifications.</p></noscript>
     <div class="form-grid">
-      <label class="full">Product family *<select name="product" id="quote-product" required><option value="">Select a product family</option>${productOptions}<option value="other">Other custom product</option></select></label>
+      <div class="full quote-product-picker" data-quote-picker hidden>
+        <fieldset class="quote-category-fieldset">
+          <legend>What do you need? *</legend>
+          <div class="quote-category-grid">${quoteCategories.map(category => `<label class="quote-category"><input type="radio" name="productCategory" value="${category.id}" disabled><span><strong>${escape(category.name)}</strong><small>${escape(category.hint)}</small></span></label>`).join('')}</div>
+        </fieldset>
+        <div data-quote-type-field class="quote-type-field">
+          <label for="quote-family">Product type *</label>
+          <select id="quote-family" disabled required aria-describedby="quote-type-hint"><option value="">Choose a category above</option></select>
+          <p class="form-hint" id="quote-type-hint">A product type is enough to start. You can add an exact product below.</p>
+        </div>
+        <div class="quote-selected" data-quote-selected hidden>
+          <span><small>Selected product</small><strong data-quote-selected-name></strong></span>
+          <button type="button" class="quote-text-button" data-quote-clear>Use type only</button>
+        </div>
+        <p class="form-hint quote-unknown" data-quote-unknown hidden>Tell us what the part does, where it is installed and any known dimensions. You can add a drawing or photo below.</p>
+        <details class="quote-product-search" data-quote-search>
+          <summary>Know the product name? Search all products</summary>
+          <label for="quote-product-search">Product name or type</label>
+          <input type="search" id="quote-product-search" placeholder="e.g. Type K, Pt100, cartridge heater" autocomplete="off" maxlength="120" aria-describedby="quote-search-status" aria-controls="quote-search-results">
+          <p class="form-hint" id="quote-search-status" role="status" aria-live="polite">Enter a product name, or choose a type above.</p>
+          <ul id="quote-search-results" class="quote-search-results" aria-label="Matching products"></ul>
+        </details>
+      </div>
+      <label class="full" data-quote-product-fallback>Product type *<select name="product" id="quote-product" required><option value="">Select a product type</option>${productOptions}<option value="other">Not sure / custom product</option></select></label>
       <div class="full"><label>Technical requirements *<textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><p class="form-hint" id="calculation-hint" hidden>Review the calculator estimate and add any installation and operating details.</p><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p><p class="form-hint" data-replacement-checklist-link hidden><a href="#replacement-checklists">View the matching replacement checklist</a></p></div>
       <label>Your name *<input name="name" autocomplete="name" required maxlength="120"></label>
       <label>Work email<input name="email" type="email" autocomplete="email" maxlength="160"></label>
@@ -1449,6 +1474,7 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
     ['Can I request a quote without a finished drawing?', 'Yes. Include the equipment model or part number if known, the installed dimensions, the application, and any photos of markings or mounting. State the required operating conditions and which dimensions are still to be confirmed.'],
   ])}
 </div></section>
+<script type="application/json" id="quote-product-data">${JSON.stringify({ categories: quoteCategories, families: quoteFamilies.map(({ prefixes, ids, ...type }) => type), products: quoteCatalog }).replaceAll('<', '\\u003c')}</script>
 `, { trail: quoteTrail, type: 'ContactPage' });
 
 const robots = 'User-agent: *\nAllow: /\n' + (origin ? `Sitemap: ${origin}/sitemap.xml\n` : '');

@@ -152,6 +152,26 @@ if (quote) {
   }
 
   const initialProduct = new URLSearchParams(location.search).get('product');
+  try {
+    const data = JSON.parse(document.querySelector('#quote-product-data').textContent);
+    // Preserve existing exact-product links even if the enhanced picker fails to load.
+    const initial = data.products.find(item => item.id === initialProduct);
+    if (initial) {
+      const option = new Option(initial.name, initial.id);
+      option.dataset.specs = initial.specs;
+      option.dataset.replacementChecklist = initial.checklist;
+      product.add(option);
+    }
+    const { setupQuoteProducts } = await import('./quote-products.js');
+    setupQuoteProducts(quote, data, initialProduct || '');
+  } catch (error) {
+    const picker = quote.querySelector('[data-quote-picker]');
+    picker.hidden = true;
+    picker.querySelectorAll('input, select').forEach(field => { field.disabled = true; });
+    quote.querySelector('[data-quote-product-fallback]').hidden = false;
+    product.required = true;
+    console.error('Product picker unavailable; using product types.', error);
+  }
   if (initialProduct && [...product.options].some(option => option.value === initialProduct)) {
     product.value = initialProduct;
     const requirements = quote.elements.requirements;
@@ -236,7 +256,7 @@ if (quote) {
 
   function inquiryText(fields, productName) {
     return [
-      `Product family: ${productName}`,
+      `Product: ${productName}`,
       ...[['Name', 'name'], ['Work email', 'email'], ['Company', 'company'], ['Destination country', 'country'], ['Quantity', 'quantity'], ['Application', 'application'], ['Equipment model or original part reference', 'partReference'], ['Observed issue or requested change', 'replacementIssue']]
         .filter(([, key]) => fields.get(key)?.trim())
         .map(([label, key]) => `${label}: ${fields.get(key).trim()}`),
@@ -315,7 +335,7 @@ if (quote) {
     try {
       const content = await draft(files, subject, text);
       const link = document.createElement('a');
-      link.download = `RFQ-${productId}.eml`;
+      link.download = `RFQ-${productId.replace(/[^a-z0-9_-]/gi, '-')}.eml`;
       link.href = URL.createObjectURL(new Blob([content], { type: 'message/rfc822' }));
       document.body.append(link);
       link.click();
