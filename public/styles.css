@@ -1058,7 +1058,10 @@ svg.photo-filters {
 @media (max-width: 600px) {
   body:not(.enhanced) :is(
     #industrial-immersion-heater-tank-connection, #pt1000-wiring-and-input-setting,
-    #dual-element-rtd-wiring, #four-wire-pt100-wiring, #pt100-element-ends
+    #dual-element-rtd-wiring, #four-wire-pt100-wiring, #pt100-element-ends,
+    #silicone-heater-clamping-pressure-and-lead-relief,
+    #polyimide-heater-continuous-temperature-and-adhesive,
+    #pt100-class-a-temperature-range-and-wiring
   ) {
     scroll-margin-top: 72px;
   }
