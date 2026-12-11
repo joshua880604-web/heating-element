@@ -1061,7 +1061,9 @@ svg.photo-filters {
     #dual-element-rtd-wiring, #four-wire-pt100-wiring, #pt100-element-ends,
     #silicone-heater-clamping-pressure-and-lead-relief,
     #polyimide-heater-continuous-temperature-and-adhesive,
-    #pt100-class-a-temperature-range-and-wiring
+    #pt100-class-a-temperature-range-and-wiring,
+    #immersion-cartridge-heater-wet-sheath-and-dry-lead-end,
+    #high-temperature-cartridge-sensor-location-and-active-span
   ) {
     scroll-margin-top: 72px;
   }
