@@ -4,6 +4,7 @@ import { compressionFittingSizeGuide, threeWireIdentificationSection, pt100Contr
 import { replacementProductRoutes } from './replacement-review.mjs';
 import { probeFitSections, probeFitFaq } from './probe-fit-questions.mjs';
 import { immersionUseSections, immersionUseFaq } from './immersion-use-questions.mjs';
+import { pt1000WiringSection, dualElementRtdWiringSection } from './rtd-wiring-tasks.mjs';
 
 const tubular = '/heating-elements/tubular-heaters/';
 const immersion = '/heating-elements/immersion-heaters/';
@@ -509,6 +510,22 @@ export const products = [
     intro: 'Industrial immersion heaters transfer heat directly into water, oil or another compatible process fluid. Start with the fluid composition, target temperature and tank connection. Those inputs inform the sheath, surface watt density and mounting style.',
     options: ['Flanged assemblies', 'Screw plug assemblies', 'Clamp-mounted assemblies by connection drawing', 'Over-the-side mounting', 'Tank and circulation system integration'],
     specs: ['Liquid composition, starting and target temperatures, and warm-up time', 'Tank volume, minimum liquid level or circulation flow', 'Voltage, phase and wattage if known', 'Port or rim drawing, operating pressure, insertion depth and removal clearance', 'For a clamp mount, the mating ferrule standard, connection dimensions and gasket requirements'],
+    entrySelection: [
+      'Match the Immersion Heater to the Tank Connection',
+      'For an industrial water tank, give the water chemistry, working volume, temperature rise and lowest operating level. For oil, include the grade, viscosity and thermal limits. Match the existing vessel connection, then review the wetted materials, heat load and available removal space for the selected assembly.',
+      { anchor: 'industrial-immersion-heater-tank-connection', table: [
+        ['Tank connection and configuration', 'Check before selecting'],
+        [['Threaded port: screw plug heater', immersion + 'screw-plug/'], 'Full thread designation, sealing face, usable insertion and liquid coverage over the active section.'],
+        [['Flanged nozzle: flanged heater', immersion + 'flanged/'], 'Flange standard and class, bolt pattern, gasket, clear opening, bundle insertion and withdrawal space.'],
+        [['Open tank: over-the-side heater', immersion + 'over-the-side/'], 'Rim geometry, support, lowest energized liquid level, clearances and lift-out path.'],
+        [['Clamp-and-ferrule connection', immersion + 'tri-clamp/'], 'Mating ferrule, clamp and gasket drawing, insertion, pressure and temperature requirements.'],
+        [['Pumped flow: circulation heater', '/heating-elements/circulation-heaters/'], 'Fluid, minimum and design flow, inlet/outlet temperatures, pressure, connections and control requirements.'],
+      ], tableNote: 'A connection that fits does not by itself establish fluid compatibility, heat output, pressure acceptance or low-level protection. Use the actual heater and vessel drawings and operating requirements.', links: [
+        ['Estimate water tank heat-up power or time', '/guides/immersion-heater-sizing/#water-heating-calculator'],
+        ['Review liquid, heat-up, holding and flow duties', '#industrial-immersion-heater-liquid-and-duty'],
+        ['Check minimum liquid level from a common reference', '#minimum-liquid-level-example'],
+      ] },
+    ],
     comparison: [
       'Check the Minimum Liquid Level',
       [
@@ -12806,7 +12823,13 @@ export const guides = [
       text: 'Send the instrument model, wire count and pinout, along with the installed probe drawing and temperature range, for a replacement or OEM review.',
     },
     quoteProduct: 'rtd',
-    description: 'Use 2-, 3- and 4-wire Pt100 diagrams to identify leads, check RTD resistance and match the sensor to your transmitter, PLC input or controller.',
+    description: 'Identify Pt100 2-, 3- and 4-wire leads, Pt1000 input settings and dual-element RTD circuits. Match sensor lead groups to the instrument terminal diagram.',
+    quickLinks: [
+      ['Go to the four-wire current and sense diagram', '#four-wire-pt100-wiring'],
+      ['Check Pt1000 wiring and the input setting', '#pt1000-wiring-and-input-setting'],
+      ['Identify dual-element or duplex RTD circuits', '#dual-element-rtd-wiring'],
+      ['Look up Pt100 resistance values', '/guides/pt100-resistance-chart/'],
+    ],
     related: ['rtd', 'rtd-connectors', 'threaded-rtd-probes', 'flanged-rtd-probes', 'surface-mount-rtd-probes', 'rtd-temperature-transmitters', 'rtd-calibrators', 'sensor-accessories'],
     readNext: ['pt100-vs-pt1000', 'temperature-sensor-calibration', 'thermocouple-vs-rtd'],
     terms: ['pt100', 'rtd', 'rtd-self-heating'],
@@ -12851,6 +12874,8 @@ export const guides = [
         tableNote: 'Instrument labels and pin numbers vary. Use the terminal drawing for the selected four-wire input. For an isolated single-element probe, the two same-end pairs have low resistance. The other four pairings include the element resistance. Verify the groups against the probe pinout before connecting.',
         diagram: ['I and V show current and voltage-sense roles. Both conductors at each end connect to that same end of the Pt100 element.', ['I+ ────────┐             ┌──────── I−', 'V+ ────────┴──[ Pt100 ]──┴──────── V−']],
       }],
+      pt1000WiringSection,
+      dualElementRtdWiringSection,
       [
         "Pt100 Extension Cable: Four Wires at a Splice Do Not Move the Sense Points",
         [
@@ -12978,6 +13003,8 @@ export const guides = [
       ["Which lead resistances are excluded in the ideal four-wire extension model?", "Only the excitation-lead drops outside the actual sense points are excluded in the stated high-impedance, regulated-current model. Original pigtails and contacts inside the sense boundary can remain in the result. Check the real input topology, compliance and lead limits."],
 
       ['Can lead colors alone identify the Pt100 connections?', 'Use the probe drawing or the documented circuit to identify the ends of the element. Colors can vary across assemblies and standards. Confirm the instrument terminal diagram before connection.'],
+      ['Can I connect a Pt1000 using a Pt100 input setting?', 'Only use an input that supports and is configured for the specified Pt1000 curve and wire mode. Pt100 and Pt1000 can use similar lead arrangements, but their nominal element resistances differ. Matching the wire count or connector does not establish input compatibility.'],
+      ['Do six RTD leads always identify one six-wire sensor?', 'No. The cited dual three-wire arrangement uses two separate sets of three element leads. Check the assembly drawing to identify each circuit, and distinguish sensor leads from shields or other cable functions before assigning the input terminals.'],
       ['How does a three-wire Pt100 connection reduce lead error?', 'A compatible instrument uses the extra lead to estimate lead resistance. Compensation depends on the input method and on how closely the relevant lead resistances match.'],
       ['Can a four-wire probe be connected to a three-wire input?', 'Use the instrument’s documented wiring methods and the probe lead identification. The correct arrangement and any unused conductor depend on the device input and its supported modes.'],
     ],

@@ -1046,7 +1046,22 @@ svg.photo-filters {
 .reference-table tbody tr {
   border-top: 1px solid var(--line);
 }
+:is(#pt1000-wiring-and-input-setting, #dual-element-rtd-wiring) .reference-table table {
+  table-layout: fixed;
+}
+:is(#pt1000-wiring-and-input-setting, #dual-element-rtd-wiring) .reference-table thead th:first-child {
+  width: 34%;
+}
+:is(#pt1000-wiring-and-input-setting, #dual-element-rtd-wiring) .reference-table :is(th, td) {
+  overflow-wrap: normal;
+}
 @media (max-width: 600px) {
+  body:not(.enhanced) :is(
+    #industrial-immersion-heater-tank-connection, #pt1000-wiring-and-input-setting,
+    #dual-element-rtd-wiring, #four-wire-pt100-wiring, #pt100-element-ends
+  ) {
+    scroll-margin-top: 72px;
+  }
   :is(
     #compare-thermocouple-mounts, #thermowell-construction, #thermowell-insertion,
     #sensor-rfq-checklist, #replacement-checklists, #can-you-bend-a-thermocouple-probe,

@@ -827,12 +827,14 @@ for (const product of products) {
   const technicalReferences = productReferences.get(product.id) ?? [];
   const capacity = productionCapacity.find(([category]) => category === productCapacityCategories.get(product.id));
   const comparisonReference = productSectionWithAnchor(product.comparison, 'fit-comparison');
+  const entrySelectionReference = productSectionWithAnchor(product.entrySelection, 'start-selection');
   const selectionReference = productSectionWithAnchor(product.selection, 'selection-checklist');
   const comparison = comparisonReference ? referenceSection(comparisonReference, 'product-selection') : '';
   const applicationDetails = product.applicationDetails;
   const sectionLink = section => [section[0], section[2].anchor];
   const contents = [
     ['Specifications and Ordering', 'specifications'],
+    ...(entrySelectionReference ? [sectionLink(entrySelectionReference)] : []),
     ...(product.comparisonBeforeSpecs && comparisonReference ? [sectionLink(comparisonReference)] : []),
     ...(applicationDetails ? [['Typical Applications', 'typical-applications']] : []),
     ...(product.selectionBeforeReferences && selectionReference ? [sectionLink(selectionReference)] : []),
@@ -871,7 +873,7 @@ for (const product of products) {
 </div></section>
 <section class="section detail-section" id="specifications"><div class="container">
   ${sectionHead('', 'Specifications and Ordering', 'For a replacement, include the original part number or a label photo. For a new design, share the installation drawing and intended operating conditions.')}
-  ${product.comparisonBeforeSpecs ? `${comparison}\n  ` : ''}<div class="spec-grid">
+  ${entrySelectionReference ? `${referenceSection(entrySelectionReference, 'product-selection')}\n  ` : ''}${product.comparisonBeforeSpecs ? `${comparison}\n  ` : ''}<div class="spec-grid">
     <article class="spec-card"><h3>Configuration Options</h3><ul>${product.options.map(item => `<li>${escape(item)}</li>`).join('')}</ul></article>
     <article class="spec-card"><h3>Include in Your RFQ</h3><ul>${product.specs.map(item => `<li>${escape(item)}</li>`).join('')}</ul>${usesSensorChecklist ? `
       <ul class="link-list"><li><a href="${escape(`${quoteLink(product.id)}#${sensorRfqChecklistAnchor}`)}">View the sensor RFQ checklist ${icon('arrow')}</a></li></ul>` : ''}</article>
