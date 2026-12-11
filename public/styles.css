@@ -1063,7 +1063,8 @@ svg.photo-filters {
     #polyimide-heater-continuous-temperature-and-adhesive,
     #pt100-class-a-temperature-range-and-wiring,
     #immersion-cartridge-heater-wet-sheath-and-dry-lead-end,
-    #high-temperature-cartridge-sensor-location-and-active-span
+    #high-temperature-cartridge-sensor-location-and-active-span,
+    #enclosure-heater-power-inrush-and-mounting, #bimetal-heating-nc-and-cooling-no
   ) {
     scroll-margin-top: 72px;
   }
