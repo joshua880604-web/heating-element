@@ -3854,6 +3854,7 @@ export const products = [
       { table: [
         ['Selection detail', 'What to specify'],
         [['Locate and measure the transitions to copper', '#extension-wire-copper-transition-reference'], 'For a DC millivolt check, use the actual same-temperature copper transitions as the reference end; a nominal table value at 0°C is not automatically the expected room-temperature meter reading.'],
+        [['Copper extension and the active CJC location', '#thermocouple-copper-extension-and-cjc-location'], 'Locate both transitions to copper and the temperature sensor used by the input. A local CJC sensor does not measure a remote terminal block at a different temperature.'],
         ['Extension wire', 'Extension-grade conductors use the same nominal alloys as the corresponding thermocouple pair. Provide the cable designation and expected transition temperatures.'],
         ['Compensating cable', 'Compensating alloys reproduce the required thermoelectric behavior over a specified temperature interval. Confirm the approved grade for the sensor circuit.'],
         [['High temperature thermocouple wire', accessories + 'extension-wire/high-temperature/'], 'Give the cable designation, temperature profile, insulation, junctions and terminal conditions along the route.'],
@@ -3884,6 +3885,8 @@ export const products = [
 
       ['What is the difference between thermocouple extension wire and compensating cable?', 'Extension wire uses conductors of the same nominal alloys as the thermocouple pair. Compensating cable uses different alloys to match the required output over a specified temperature interval. Check the designation and transition temperatures for the circuit.'],
       ['Which color code should I specify for Type K extension wire?', 'Specify the standard used by the assembly. Type K positive and negative conductors are yellow and red under US ANSI/ASTM conventions, and green and white under IEC 60584-3. Check cable and terminal markings before connecting.'],
+      ['Can ordinary copper extension cause an error even when the instrument has CJC?', 'Yes, if the compensation temperature does not represent the actual thermocouple-to-copper transitions. In the stated ideal Type K example, a 100 °C tip with remote copper transitions at 35 °C and local CJC at 25 °C indicates about 90.18 °C. Identify the real material transitions and use the instrument’s documented reference arrangement.'],
+      ['Can I fix a copper-extension CJC error with a constant temperature offset?', 'Do not adopt the example’s difference as a universal correction. The result depends on the thermocouple reference function, tip temperature, actual transition temperatures and CJC configuration. Those conditions can change during service; correct and verify the reference arrangement for the installed circuit.'],
     ],
     related: ['thermocouple-connectors', 'sensor-accessories', 'connection-head-thermocouples', 'type-k', 'type-n'],
     guides: [
@@ -11310,7 +11313,7 @@ export const products = [
         [['Housing and temperature exposure', thermo + 'high-temperature/'], 'Give normal and peak connector temperatures, dwell and atmosphere. Check both housing halves and the rear cable insulation for the installed exposure.'],
         [['Contact material and polarity', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'Specify the thermocouple type, contact alloys and marked polarity. Identify where the conductor or extension grade changes in the assembly.'],
         [['Mating dimensions', accessories + 'connectors/miniature/'], 'Provide pin or blade dimensions, spacing, keying, engagement and body clearance. Include the space for removal.'],
-        ['Cable transition and retention', 'Give the cable diameter, conductor size, acceptable strain relief and terminal geometry. Include the expected cable movement and the temperature at the clamp.'],
+        [['Cable transition and retention', '#high-temperature-connector-mating-half-and-cable-limits'], 'Give the cable diameter, conductor size, acceptable strain relief and terminal geometry. Check the exact mating half and cable limits at their local temperatures, including the clamp.'],
         [['Dimension the plug with its blades exposed', '#omega-shx-ceramic-connector-reference'], 'Check body length and blade projection separately. Show the plug in its unmated and installed positions with the cable route. Check blade dimensions, polarity and available travel to connect or separate the two halves.'],
       ] },
     ],
@@ -11318,6 +11321,8 @@ export const products = [
     questions: [
       ['Which temperature should I provide for the connector?', 'Give the temperature at the mating contacts, housing and wire entry, including peaks and dwell. Specify the complete installed connection, including the cable and both connector halves.'],
       ['Will a ceramic connector fit the existing socket?', 'Check the actual blade or pin geometry, body clearance and polarity. Also confirm contact compatibility for the thermocouple type and the temperature rating of both halves.'],
+      ['Does a 650 °C ceramic connector make the mating socket and cable suitable for 650 °C?', 'Check every selected component at its own location. The cited SHX/USHX range does not upgrade another socket or the cable insulation. Verify the exact mechanical pair, compatible thermocouple contacts, polarity and local temperatures rather than inferring a complete-assembly rating from the ceramic part.'],
+      ['Is the cited SMPW-CC connector rated to 200 °C?', 'Its cited specification sheet gives −29 to 180 °C for the glass-filled nylon construction with an integral cable-clamp cap. Keep the complete part designation and use its own data rather than a temperature value from a different miniature connector family.'],
     ],
     related: ['thermocouple-connectors', 'miniature-thermocouple-connectors', 'thermocouple-panel-jacks', 'high-temperature-thermocouple-wire'],
     guides: ['thermocouple-wire-color-code', 'thermocouple-types'],

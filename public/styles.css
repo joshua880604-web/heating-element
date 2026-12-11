@@ -1064,7 +1064,9 @@ svg.photo-filters {
     #pt100-class-a-temperature-range-and-wiring,
     #immersion-cartridge-heater-wet-sheath-and-dry-lead-end,
     #high-temperature-cartridge-sensor-location-and-active-span,
-    #enclosure-heater-power-inrush-and-mounting, #bimetal-heating-nc-and-cooling-no
+    #enclosure-heater-power-inrush-and-mounting, #bimetal-heating-nc-and-cooling-no,
+    #thermocouple-copper-extension-and-cjc-location,
+    #high-temperature-connector-mating-half-and-cable-limits
   ) {
     scroll-margin-top: 72px;
   }
