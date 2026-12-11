@@ -1066,7 +1066,8 @@ svg.photo-filters {
     #high-temperature-cartridge-sensor-location-and-active-span,
     #enclosure-heater-power-inrush-and-mounting, #bimetal-heating-nc-and-cooling-no,
     #thermocouple-copper-extension-and-cjc-location,
-    #high-temperature-connector-mating-half-and-cable-limits
+    #high-temperature-connector-mating-half-and-cable-limits,
+    #scr-burst-duty-average-power-and-rms, #ssr-control-input-versus-load-output
   ) {
     scroll-margin-top: 72px;
   }
