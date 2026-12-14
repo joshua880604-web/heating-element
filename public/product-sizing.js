@@ -1,5 +1,55 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  crankcaseBand: {
+    product: 'crankcase-heaters',
+    title: 'Compressor shell and belt seat',
+    button: 'Check belt dimensions',
+    fields: [
+      ['circumference', 'Shell circumference at belt seat (mm)', 560, 0.001, 100000],
+      ['low', 'Minimum shell diameter listed for belt (mm)', 170, 0.001, 50000],
+      ['high', 'Maximum shell diameter listed for belt (mm)', 180, 0.001, 50000],
+      ['seat', 'Clear axial seat width (mm)', 23, 0.001, 10000],
+      ['belt', 'Required axial space for belt (mm)', 25, 0.001, 10000],
+    ],
+    calculate: crankcaseBand,
+  },
+  foilCycle: {
+    product: 'aluminum-foil-heaters',
+    title: 'Foil pad energy per defrost cycle',
+    button: 'Calculate cycle energy',
+    fields: [
+      ['watts', 'Input per pad while energized (W)', 24, 0.001, 100000],
+      ['minutes', 'Total energized minutes per cycle', 10, 0, 1440],
+      ['interval', 'Minutes between cycle starts', 360, 0.001, 1440],
+    ],
+    calculate: foilCycle,
+  },
+  filmFit: {
+    product: 'polyimide-heaters',
+    title: 'Rectangular film heater edge clearance',
+    button: 'Check both axes',
+    fields: [
+      ['landWidth', 'Minimum flat width (mm)', 51, 0.001, 10000],
+      ['landLength', 'Minimum flat length (mm)', 102, 0.001, 10000],
+      ['width', 'Maximum film width (mm)', 50.3, 0.001, 10000],
+      ['length', 'Maximum film length (mm)', 100.3, 0.001, 10000],
+      ['offset', 'Maximum shift from center on each axis (mm)', 0.2, 0, 10000],
+      ['edge', 'Required clearance at each edge (mm)', 0.25, 0, 10000],
+    ],
+    calculate: filmFit,
+  },
+  siliconeExit: {
+    product: 'silicone-rubber-heaters',
+    title: 'Cover gap above the reinforced lead exit',
+    button: 'Check minimum gap',
+    fields: [
+      ['cover', 'Minimum surface-to-cover height (mm)', 4.7, 0.001, 10000],
+      ['bond', 'Maximum installed bond layer (mm)', 0.25, 0, 10000],
+      ['exit', 'Maximum total pad thickness at exit (mm)', 4, 0.001, 10000],
+      ['required', 'Required clear gap (mm)', 0.5, 0, 10000],
+    ],
+    calculate: siliconeExit,
+  },
   uBend: {
     product: 'tubular-heaters',
     title: 'U-bend length and average watt density',
@@ -147,6 +197,65 @@ export const sizingTools = {
 // Geometry inputs have a resolution of 0.001 mm. Compare limits before display rounding.
 const micrometres = mm => Math.round(mm * 1000);
 
+function crankcaseBand({ circumference, low, high, seat, belt }) {
+  if (low > high) throw new RangeError('Maximum shell diameter must be at least the minimum.');
+  const diameter = circumference / Math.PI;
+  const range = diameter < low ? 'below' : diameter > high ? 'above' : 'within';
+  const margin = (micrometres(seat) - micrometres(belt)) / 1000;
+  const axial = margin < 0 ? `Seat is ${-margin} mm too narrow.`
+    : margin === 0 ? 'No extra axial space.' : `Extra axial space is ${margin} mm.`;
+  return {
+    diameter, margin, range,
+    message: `Equivalent shell diameter ≈ ${format(diameter)} mm, ${range} the listed range. ${axial}`,
+    note: 'Round shell only. Verify tolerances, clamp space, lead route and the approved heater rating.',
+  };
+}
+
+function foilCycle({ watts, minutes, interval }) {
+  if (minutes > interval) throw new RangeError('Energized time cannot exceed the interval between starts.');
+  const energy = watts * minutes / 60;
+  const average = watts * minutes / interval;
+  return {
+    energy, average,
+    message: `Per pad, input ≈ ${format(energy)} Wh per cycle. Average power ≈ ${format(average)} W. Equivalent energy over 24 hours ≈ ${format(average * 24)} Wh.`,
+    note: 'Assumes constant on-state power and repeating cycles. Electrical input does not establish heat delivered to ice.',
+  };
+}
+
+function filmFit({ landWidth, landLength, width, length, offset, edge }) {
+  // Halve the difference after subtracting in micrometres to keep half steps.
+  const nearest = (land, film) =>
+    (micrometres(land) - micrometres(film) - 2 * micrometres(offset)) / 2000;
+  const across = nearest(landWidth, width);
+  const along = nearest(landLength, length);
+  const describe = gap => gap < 0 ? `${-gap} mm overhang` :
+    `${gap} mm gap (${gap < edge ? 'below' : gap === edge ? 'at' : 'above'} requirement)`;
+  return {
+    across, along,
+    message: `Width direction, ${describe(across)}. Length direction, ${describe(along)}.`,
+    note: 'Aligned rectangles only. Verify cutouts, lead tab and thermal contact separately.',
+  };
+}
+
+function gapComparison(margin) {
+  return margin < 0 ? `Short of the required gap by ${-margin} mm.`
+    : margin === 0 ? 'No margin above the required gap.' : `Margin above the required gap is ${margin} mm.`;
+}
+
+function siliconeExit({ cover, bond, exit, required }) {
+  const stack = micrometres(bond) + micrometres(exit);
+  const space = micrometres(cover) - stack;
+  const gap = space / 1000;
+  const margin = (space - micrometres(required)) / 1000;
+  const clearance = gap < 0 ? `Potential interference of ${-gap} mm.`
+    : gap === 0 ? 'Potential contact with the cover.' : `Minimum gap is ${gap} mm.`;
+  return {
+    gap, margin,
+    message: `Maximum installed height is ${stack / 1000} mm. ${clearance} ${gapComparison(margin)}`,
+    note: 'Check the cable bend, cover deflection and temperature conditions separately.',
+  };
+}
+
 function uBend({ width, reach, diameter, cold, watts }) {
   const w = micrometres(width);
   if (w <= 2 * micrometres(diameter)) throw new RangeError('Outside width must exceed twice the sheath diameter for separated legs.');
@@ -200,10 +309,8 @@ function coilClearance({ pocket, coil, offset, required }) {
   const status = gap < 0 ? `Potential interference of ${-gap} mm.`
     : gap === 0 ? 'Potential contact at the closest point.'
     : `Minimum radial gap is ${gap} mm.`;
-  const comparison = margin < 0 ? `Short of the required gap by ${-margin} mm.`
-    : margin === 0 ? 'No margin above the required gap.' : `Margin above the required gap is ${margin} mm.`;
   return {
-    gap, margin, message: `${status} ${comparison}`,
+    gap, margin, message: `${status} ${gapComparison(margin)}`,
     note: 'Round envelopes at the same temperature condition. Check the lead outlet and installation path separately.',
   };
 }

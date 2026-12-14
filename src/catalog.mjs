@@ -5090,6 +5090,25 @@ export const products = [
     text: 'Low-profile foil heater pads made to drawing for equipment surface warming and defrost applications.',
     intro: 'An aluminum foil heater uses an insulated resistance element with a foil facing that helps spread heat into an equipment surface. Send the surface material, outline and required heated area. Include voltage, power and any condensation or cleaning exposure.',
     options: ['Foil laminate size and cutouts by equipment drawing', 'Heated pattern, unheated borders and lead exit by layout', 'Adhesive or mechanical retention reviewed for the surface and duty'],
+    entrySelection: [
+      'How much energy does a 24 W aluminum foil heater use during defrost?',
+      'Suppose the pad shown in the footprint drawing draws 24 W for 10 minutes every 6 hours. Each cycle uses 24 × 10 ÷ 60 = 4 Wh. Four cycles use 16 Wh per day, equivalent to an average of about 0.67 W over the full day.',
+      {
+        anchor: 'foil-heater-defrost-cycle-energy', sizingTool: 'foilCycle',
+        answer: 'Multiply the input power of one pad by the hours it actually draws power. If a thermostat ends heating early, count only the energized minutes within the defrost window.',
+        table: [
+          ['Timing on the refrigeration unit', 'What changes for the same 24 W pad'],
+          ['Timer allows 15 minutes but power stops at 10 minutes', 'The pad uses 4 Wh. Using all 15 minutes would predict 6 Wh, 50% above the actual input in this example.'],
+          ['Heating repeats every 3 hours instead of every 6 hours', 'With the same 10 minutes on, eight cycles use 32 Wh per day. The input while energized remains 24 W.'],
+          ['Replacement pad on a different drain pan', 'Compare the contact footprint, insulation, frost load and water drainage. Equal electrical energy can produce different thaw times.'],
+        ],
+        tableNote: 'Enter minutes from one cycle start to the next, including the on time. The daily estimate assumes a repeating schedule and constant power when on. Check the on-state wattage and active footprint for the replacement. Average power over the day cannot establish the peak pad temperature or the amount of ice melted.',
+        links: [
+          ['Check the 24 W pad layout and active area', '#foil-heater-footprint-and-mounting'],
+          ['Compare refrigeration foil heater configurations', '#foil-heater-refrigeration-catalog-reference'],
+        ],
+      },
+    ],
     specs: ['Outline, thickness and contact area, with holes, cutouts and any unheated zones', 'Surface material, finish and shape, installation method and available lead clearance', 'Supply voltage, watts per pad or zone, target surface temperature and duty cycle', 'Ambient and surface temperature, moisture and cleaning exposure, insulation details and quantity'],
     selection: [
       'Define the Heated Footprint and Mounting Surface',
@@ -5131,6 +5150,19 @@ export const products = [
     text: 'Low-profile polyimide film heaters patterned for confined spaces and defined heating zones.',
     intro: 'A polyimide film heater can fit a compact assembly with limited space for a heating layer. The film can carry an etched resistive foil pattern shaped to the required heating area. Send the available thickness, drawing of the contact surface, and position of the leads and cutouts.',
     options: ['Etched foil pattern and active area by drawing', 'Custom outline, holes and unheated keep-out areas', 'Lead tab, mounting and electrical connections specified for the assembly'],
+    entrySelection: [
+      'Will a polyimide film heater stay inside the bonding area after placement shift?',
+      'A film up to 50.3 × 100.3 mm fits a flat area at least 51 × 102 mm when centered. A possible 0.20 mm shift along each axis leaves just 0.15 mm at the closest width edge and 0.65 mm at the closest length edge. A 0.25 mm edge requirement fails across the width.',
+      {
+        anchor: 'polyimide-film-edge-clearance', sizingTool: 'filmFit',
+        answer: 'For each axis, subtract the largest film dimension from the smallest usable flat dimension. Divide by two and subtract the maximum placement shift from center. Check the smaller remaining edge gap against the drawing requirement.',
+        tableNote: 'In this example, meeting the width requirement needs at least 50.3 + 2 × (0.20 + 0.25) = 51.2 mm of usable width. These are example dimensions. The check assumes parallel edges, no rotation and the same shift limit on both axes. Exclude chamfers from the usable area. Verify the lead tab, holes and bond pattern separately. Do not trim the finished circuit to gain clearance.',
+        links: [
+          ['Check outline tolerances and lead-tab orientation', '#polyimide-film-heater-outline-tolerance-and-lead-exit'],
+          ['Compare the film outline, heated pattern and cutouts', '#polyimide-heater-replacement-fit'],
+        ],
+      },
+    ],
     specs: ['Heater outline, thickness limit, position and dimensions of holes or cutouts', 'Active heating zones and areas to remain clear, available voltage and power by zone', 'Mating surface material, finish, curvature, attachment and working temperatures', 'Lead tab location, exit direction, available clearance and required termination'],
     selection: [
       'Specify the Polyimide Film Heater and Active Pattern',
@@ -5172,6 +5204,25 @@ export const products = [
     text: 'Silicone rubber heater pads configured for contact heating on flat and contoured surfaces.',
     intro: 'A silicone rubber heater pad transfers heat into the equipment surface it contacts. Specify the panel, tool or enclosure shape, the active heating area, and how the pad will stay in contact during operation. Include the working temperatures and what the pad and leads will be exposed to.',
     options: ['Flat or contoured mounting surface review', 'Pad outline, cutouts and heated zones by drawing', 'Attachment, lead exit and temperature-sensing requirements by assembly'],
+    entrySelection: [
+      'Can the cover pinch the lead exit on a silicone rubber heater pad?',
+      'The mounting drawing shows a 5.0 mm cover height, a 3.8 mm reinforced exit and a 0.2 mm bond layer. That leaves 1.0 mm nominal clearance. Suppose the cover can sit as low as 4.70 mm, the exit can reach 4.00 mm and the installed bond can reach 0.25 mm. The remaining gap falls to 0.45 mm.',
+      {
+        anchor: 'silicone-heater-cover-gap', sizingTool: 'siliconeExit',
+        answer: 'Check the thickest part of the lead termination directly under the cover. Subtract the maximum local pad thickness and installed bond thickness from the minimum cover height, all measured from the same mounting surface.',
+        table: [
+          ['Drawing check', 'Avoid counting a layer twice'],
+          ['Local thickness at the lead exit', 'Use the full thickness through the reinforced area. If the dimension includes the pad body, do not add the flat pad thickness again.'],
+          ['Bond or adhesive layer', 'Enter zero for a dry mount or when the installed bond is already included in the local thickness. Otherwise use the maximum installed bond thickness.'],
+          ['Cover above the exit', 'Use the lowest inside surface at the termination, including ribs. Check deflection, cable bend space and the lead route beyond the reinforcement.'],
+        ],
+        tableNote: 'For an illustrative 0.50 mm required gap, the minimum cover height would be 4.75 mm. The example is short by 0.05 mm. Use approved tolerance limits at the same operating condition. This dimensional check assumes no compression and does not establish a permissible clamp load.',
+        links: [
+          ['Compare the nominal lead-exit section', '#silicone-rubber-heater-mounting'],
+          ['Review clamp relief and contact at the reinforced exit', '#silicone-heater-clamping-pressure-and-lead-relief'],
+        ],
+      },
+    ],
     specs: ['Contact surface shape and material, surface finish, thickness limits and any bend radius', 'Heater outline, heated area, holes, unheated margins, voltage and wattage', 'Retention or bonding requirements, temperature cycle, moisture and cleaning exposure', 'Lead exit location, insulation, length, termination and sensing or control requirements'],
     comparison: [
       'Calculate Silicone Rubber Heater Watt Density From the Heated Area',
@@ -6282,6 +6333,25 @@ export const products = [
     text: 'Compressor crankcase heaters configured for the installation and electrical supply.',
     intro: 'Specify compressor geometry and supply conditions for a replacement or OEM crankcase heater. Include the mounting interface and any available original part reference.',
     options: ['Band and inserted configurations by drawing', 'Lead insulation and connector options', 'Heater length and fit to compressor'],
+    entrySelection: [
+      'Why can a crankcase heater belt fit the shell diameter but miss the mounting seat?',
+      'A round compressor shell measuring 560 mm around the belt seat has an equivalent diameter of about 178.3 mm. That falls within an example belt range of 170 to 180 mm. If a weld leaves only 23 mm of clear axial width and the belt needs 25 mm, the seat is 2 mm too narrow.',
+      {
+        anchor: 'crankcase-belt-seat-width', sizingTool: 'crankcaseBand',
+        answer: 'Check the circumference at the specified belt position and the uninterrupted width along the shell axis. A belt can wrap around the shell and still sit on a weld, step or bracket that interrupts contact.',
+        table: [
+          ['What to send for a replacement', 'How it affects the fit check'],
+          ['Circumference at the original seat', 'Divide the circumference by π for a round shell. Compare with the shell diameter range on the belt drawing. A loose belt length includes closure details and cannot substitute for shell circumference.'],
+          ['Narrowest clear width around the shell', 'Measure between obstructions at the approved mounting location. Use the full axial space required by the belt assembly, including any specified side clearances.'],
+          ['Photo of the clamp and lead outlet', 'Mark the available space around the closure and where the leads pass nearby tubes. Confirm the heater circuit rating and compressor model separately.'],
+        ],
+        tableNote: 'The dimensions above are illustrative. Range checks use the unrounded diameter. Confirm measurement tolerances and the compressor manufacturer’s specified seat. For an inserted heater, use the pocket dimensions instead.',
+        links: [
+          ['Compare the band seat and inserted heater pocket on the drawing', '#crankcase-heater-fit-and-wiring'],
+          ['Match the heater voltage to its part reference', '#crankcase-heater-oem-voltage-reference'],
+        ],
+      },
+    ],
     specs: ['Compressor make, model and original heater reference if available', 'Shell diameter and band space, or pocket dimensions and insertion depth', 'Supply voltage, required power and compressor control cycle', 'Clamp, lead length, connector and exposure to ambient conditions'],
     selection: [
       'Compressor Crankcase Heater Fit and Wiring',

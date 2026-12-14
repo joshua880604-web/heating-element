@@ -200,3 +200,64 @@ test('coil check distinguishes contact and interference with half-micron resolut
   assert.match(clash.message, /interference/);
   assert.throws(() => check('coilClearance', { offset: -0.1 }), RangeError);
 });
+
+test('crankcase belt diameter and axial width are independent checks', () => {
+  const r = check('crankcaseBand');
+  assert.ok(Math.abs(r.diameter - 178.253536) < 1e-6);
+  assert.equal(r.range, 'within');
+  assert.equal(r.margin, -2);
+  assert.equal(check('crankcaseBand', { seat: 25 }).margin, 0);
+  assert.equal(check('crankcaseBand', { seat: 25.001 }).margin, 0.001);
+});
+
+test('shell diameter classification uses the unrounded circumference result', () => {
+  assert.equal(check('crankcaseBand', { circumference: 565.487 }).range, 'above');
+  assert.equal(check('crankcaseBand', { circumference: 565.486 }).range, 'within');
+  assert.equal(check('crankcaseBand', { circumference: 534.07 }).range, 'below');
+  assert.throws(() => check('crankcaseBand', { low: 181 }), RangeError);
+});
+
+test('foil heater duty uses energized time and the full start-to-start interval', () => {
+  const { energy, average } = check('foilCycle');
+  assert.equal(energy, 4);
+  assert.equal(average * 24, 16);
+  assert.equal(check('foilCycle', { interval: 180 }).average * 24, 32);
+  assert.equal(check('foilCycle', { minutes: 15 }).energy, 6);
+});
+
+test('foil input covers zero to continuous duty and rejects overlapping cycles', () => {
+  assert.equal(check('foilCycle', { minutes: 0 }).average, 0);
+  assert.equal(check('foilCycle', { minutes: 360 }).average, 24);
+  assert.throws(() => check('foilCycle', { minutes: 360.001 }), /interval/);
+  assert.throws(() => check('foilCycle', { interval: 0 }), RangeError);
+});
+
+test('film placement subtracts the entire shift on each worst-case edge', () => {
+  const r = check('filmFit');
+  assert.equal(r.across, 0.15);
+  assert.equal(r.along, 0.65);
+  assert.equal(check('filmFit', { offset: 0 }).across, 0.35);
+  assert.match(check('filmFit', { landWidth: 51.2 }).message, /at requirement/);
+});
+
+test('film fit separates overhang from lack of edge clearance', () => {
+  assert.equal(check('filmFit', { landWidth: 50.701 }).across, 0.0005);
+  assert.equal(check('filmFit', { landWidth: 50.7 }).across, 0);
+  assert.match(check('filmFit', { landWidth: 50.699 }).message, /0.0005 mm overhang/);
+  assert.throws(() => check('filmFit', { offset: -0.1 }), RangeError);
+});
+
+test('silicone exit reproduces the nominal drawing and the tolerance example', () => {
+  assert.equal(check('siliconeExit', { cover: 5, bond: 0.2, exit: 3.8 }).gap, 1);
+  assert.equal(check('siliconeExit').gap, 0.45);
+  assert.equal(check('siliconeExit').margin, -0.05);
+  assert.equal(check('siliconeExit', { cover: 4.75 }).margin, 0);
+  assert.equal(check('siliconeExit', { exit: 4.25, bond: 0 }).gap, 0.45);
+});
+
+test('silicone exit distinguishes contact, interference and positive clearance', () => {
+  assert.match(check('siliconeExit', { cover: 4.25 }).message, /contact/);
+  assert.match(check('siliconeExit', { cover: 4.249 }).message, /interference/);
+  assert.equal(check('siliconeExit', { cover: 4.251 }).gap, 0.001);
+  assert.throws(() => check('siliconeExit', { bond: -0.001 }), RangeError);
+});
