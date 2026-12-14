@@ -4746,6 +4746,24 @@ export const products = [
     text: 'Submersible drum heater elements for direct heating of compatible liquid in drums, buckets and pails.',
     intro: 'A drum immersion heater transfers heat directly from the submerged active sheath to the liquid. Send the drum or pail drawing, the liquid specification and the planned mounting and withdrawal path. The available opening, insertion depth and minimum fill level determine which tube layouts can be reviewed.',
     options: ['Container opening or supported rim mounting reviewed by drawing', 'Tube profile, sheath and wetted materials by liquid and geometry', 'Active length, load and terminal enclosure by installed conditions'],
+    entrySelection: [
+      'Does a 230 mm liquid level cover a drum heater mounted above the floor?',
+      'Take the 215.9 mm upper heated-height limit in the example below. If the heater bottom sits 20 mm above the floor, the highest active point reaches 235.9 mm above the floor. At a floor-based liquid level of 230 mm, that point is 5.9 mm above the liquid.',
+      {
+        anchor: 'drum-heater-floor-datum', sizingTool: 'drumCover',
+        answer: 'Use the same reference for the liquid and the heater. Subtract the heater bottom elevation and the maximum height to the top of the active section from the lowest liquid level. A negative result means part of the active section is exposed.',
+        table: [
+          ['Where the 230 mm measurement starts', 'Result for the same heated height'],
+          ['At the heater bottom', '230 − 215.9 = 14.1 mm of geometric cover. The mounting offset has already been excluded.'],
+          ['At the drum floor, with a 20 mm offset', '230 − 20 − 215.9 = −5.9 mm. The active section would be partly exposed.'],
+        ],
+        tableNote: 'With an illustrative 25 mm cover requirement, the minimum geometric level is 20 + 215.9 + 25 = 260.9 mm above the floor. Use the selected heater’s specified cover and include operating drawdown and measurement uncertainty in the design review. This calculation does not set the low-level cutoff. Never energize an exposed active section.',
+        links: [
+          ['Review the heated-height tolerance and bottom reference', '#drum-heater-upper-heated-height-and-cover'],
+          ['Check the opening and insertion path', '#selection-checklist'],
+        ],
+      },
+    ],
     specs: ['Container size and material, opening or rim dimensions, fitting or support drawing and service access', 'Insertion depth and clearance around the tube, supports and lowest operating liquid level', 'Liquid composition, working volume, starting and target temperatures and heat-up time', 'Voltage, power, terminal location and liquid-level, process-temperature or limit interfaces where specified'],
     selection: [
       'Review the Drum Opening, Insertion Path and Lowest Fill Level',
@@ -6707,6 +6725,19 @@ export const products = [
     text: 'Temperature transmitters configured to a thermocouple input and a 4–20 mA receiving circuit.',
     intro: 'A thermocouple transmitter reads the sensor’s millivolt signal, applies cold-junction compensation, and converts the measured temperature to a 4–20 mA signal over a specified span. For a custom configuration, send the thermocouple type, temperature span, loop circuit and available mounting space.',
     options: ['Input configured for the specified thermocouple type and temperature span', '4–20 mA output scaled to the receiving instrument', 'Head-mount or enclosure fit reviewed against the assembly drawing'],
+    entrySelection: [
+      'Can a thermocouple transmitter reach 20 mA but fall short at its high alarm current?',
+      'Consider a loop with a minimum supply of 21.6 V, 550 Ω of total series resistance and a transmitter requiring 10 V. At 20 mA, the load drops 11 V and leaves 10.6 V at the transmitter. At an assumed 21.5 mA alarm current, the load drops 11.825 V and leaves only 9.775 V.',
+      {
+        anchor: 'thermocouple-transmitter-alarm-margin', sizingTool: 'loopDrop',
+        answer: 'Yes. In this example the loop has 0.6 V of margin at full scale but a 0.225 V shortfall at the requested alarm current. Check the largest current the receiver must recognize at the lowest available supply voltage.',
+        tableNote: 'Subtract current in amperes times total series resistance, any separate fixed voltage drops and the transmitter minimum from the supply. Include both cable conductors and the receiver. Count each device drop once. Verify the actual failure-current setting, permitted load and any current-dependent barrier drops on the selected data sheets. A shortfall indicates insufficient voltage budget, not a prediction of the actual signal.',
+        links: [
+          ['Compare the 600 Ω example at two supply voltages', '#thermocouple-transmitter-loop-voltage'],
+          ['Check head and rail mounting dimensions and input range', '#thermocouple-transmitter-mounting-reference'],
+        ],
+      },
+    ],
     specs: ['Thermocouple type, polarity, junction grounding and extension wire details', 'Temperature at 4 mA and 20 mA, accuracy target and required response to an open sensor', 'Loop supply, load at PLC or panel meter, wiring and any required isolation', 'Head or enclosure dimensions, terminal access and ambient temperature at the module'],
     comparison: [
       'Check the Voltage Budget for a 4–20 mA Thermocouple Transmitter',
@@ -6811,6 +6842,19 @@ export const products = [
     text: 'Thermocouple temperature recording instruments configured to the measurement points and reporting requirements.',
     intro: 'A thermocouple data logger records temperatures over time from compatible inputs. For a process test, define which probes must be logged, how often each channel needs a valid reading and how long the run lasts. State whether recording must continue without a computer, the required export format and any isolation or timing requirements between channels.',
     options: ['Multi-channel configurations and input types by measurement plan', 'Recording, display and export requirements by application', 'Probe connections, power and enclosure by operating conditions'],
+    entrySelection: [
+      'Will a 23,040-reading thermocouple logger capture the end of an eight-hour test?',
+      'With four channels recorded every five seconds, a first reading at 00:00:00 and a last reading at 07:59:55 produce 5,760 values per channel. The next scheduled reading at 08:00:00 adds four more values. A memory rated for 23,040 individual readings would be four readings short.',
+      {
+        anchor: 'thermocouple-logger-memory-endpoint', sizingTool: 'loggerMemory',
+        answer: 'To include both the start and the exact eight-hour endpoint, allow 23,044 individual temperature readings, or 5,761 complete four-channel records. Confirm whether the logger counts individual values or complete scans.',
+        tableNote: 'Count scheduled timestamps from zero. Multiply by enabled channels. If the duration is not a whole multiple of the recording interval, the two counts agree and the last scheduled reading falls before the endpoint. Confirm whether the instrument forces a final sample. Allow for extra channels, timestamps and other storage overhead before entering usable capacity.',
+        links: [
+          ['See the four-channel plan ending before the stop time', '#thermocouple-logger-recording-requirements'],
+          ['Check scan timing with all required channels enabled', '#thermocouple-logger-channel-timing-and-record-plan'],
+        ],
+      },
+    ],
     specs: ['Number of measurement points, thermocouple type and temperature range for each channel', 'Required recording interval per channel, logging duration and time-stamp requirements', 'Probe junctions, connectors, channel isolation and measurement uncertainty requirements', 'Storage capacity, export format or communication method, supply, mounting and environment'],
     selectionBeforeReferences: true,
     selection: [
@@ -10957,6 +11001,24 @@ export const products = [
     text: 'Specify a cartridge heater with controller, temperature sensor and switching components for an OEM tooling circuit.',
     intro: 'For a cartridge heater with controller, define each heated zone and list the components required in the quotation. Give the bore drawing, heater voltage and watts, sensor location and controller input. Match the control output to the switching device and review load, cooling and protective interfaces as a complete zone.',
     options: ['Cartridge diameter, active length, cold ends and leads by tool drawing', 'Separate or integrated sensor with a compatible controller input', 'Controller and switching components listed by zone and requested scope'],
+    entrySelection: [
+      'Do four cartridge heaters need four temperature controllers?',
+      'Consider two mold halves that need different temperatures. Each half has its own sensor and two identical 120 V, 240 W cartridges in parallel. Each zone draws 480 W and 4 A at rated voltage. The four cartridges draw 960 W when both zones are fully on.',
+      {
+        anchor: 'cartridge-heater-zone-count', sizingTool: 'cartridgeZones',
+        answer: 'Count the temperatures that must be controlled independently. Two independently regulated mold halves need two control loops. One dual-loop instrument can provide both if each loop has its own compatible sensor input and control output.',
+        table: [
+          ['What the tool needs', 'What to specify in the quote'],
+          ['Two halves with the same setpoint but different heat losses', 'Use separate loops if each half must correct its own temperature error. One sensor can miss a cold or overheated region on the other half.'],
+          ['Several cartridges heating one common block', 'For a proposed single loop, verify temperature uniformity at the working surfaces through startup and production. Mark the feedback sensor and any separate limit sensor.'],
+        ],
+        tableNote: 'For identical resistive cartridges at rated voltage, add the watts within one zone and divide by the voltage to get that zone’s current. For unequal zones, calculate each separately. Full heating power excludes controller consumption. Select switching devices, cooling and protection separately.',
+        links: [
+          ['Check the single-zone drawing and sensor location', '#cartridge-heater-controller-matching'],
+          ['Separate the controller drive signal from heater current', '#cartridge-controller-drive-voltage-and-zone-load'],
+        ],
+      },
+    ],
     specs: ['Finished bore dimensions and material, active span, installed depth and lead routing', 'Voltage and watts per heater, number of heaters per zone and supply phase', 'Setpoint, allowed temperature variation, sensor type and installed sensing point', 'Controller output, switching load, enclosure conditions and required protective interfaces'],
     selectionBeforeReferences: true,
     selection: [

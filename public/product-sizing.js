@@ -1,5 +1,54 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  cartridgeZones: {
+    product: 'cartridge-heaters-with-controllers',
+    title: 'Identical cartridge heater zones',
+    button: 'Check zone loads',
+    fields: [
+      ['zones', 'Independent control zones', 2, 1, 1000],
+      ['count', 'Parallel cartridges per zone', 2, 1, 1000],
+      ['voltage', 'Rated voltage per cartridge (V)', 120, 0.001, 10000],
+      ['power', 'Rated power per cartridge (W)', 240, 0.001, 1000000],
+    ],
+    calculate: cartridgeZones,
+  },
+  loggerMemory: {
+    product: 'thermocouple-data-loggers',
+    title: 'Thermocouple logger memory',
+    button: 'Check storage',
+    fields: [
+      ['channels', 'Enabled channels', 4, 1, 10000],
+      ['interval', 'Recording interval per channel (s)', 5, 0.001, 86400],
+      ['hours', 'Test duration (h)', 8, 0.001, 100000],
+      ['capacity', 'Usable capacity in individual readings', 23040, 1, 1000000000000],
+    ],
+    calculate: loggerMemory,
+  },
+  drumCover: {
+    product: 'drum-immersion-heaters',
+    title: 'Liquid cover from a common drum datum',
+    button: 'Check liquid cover',
+    fields: [
+      ['level', 'Lowest liquid level above drum floor (mm)', 230, 0, 100000],
+      ['lift', 'Maximum heater bottom height above floor (mm)', 20, 0, 100000],
+      ['height', 'Heater bottom to highest active point, maximum (mm)', 215.9, 0.001, 100000],
+      ['required', 'Specified minimum cover above active point (mm)', 25, 0.001, 100000],
+    ],
+    calculate: drumCover,
+  },
+  loopDrop: {
+    product: 'thermocouple-temperature-transmitters',
+    title: 'Two-wire loop voltage margin',
+    button: 'Check both currents',
+    fields: [
+      ['supply', 'Minimum supply voltage (V)', 21.6, 0.001, 1000],
+      ['minimum', 'Transmitter minimum terminal voltage (V)', 10, 0.001, 1000],
+      ['ohms', 'Total series resistance including both leads (Ω)', 550, 0, 100000],
+      ['fixed', 'Additional fixed voltage drops (V)', 0, 0, 1000],
+      ['peak', 'Highest required loop current (mA)', 21.5, 20, 100],
+    ],
+    calculate: loopDrop,
+  },
   crankcaseBand: {
     product: 'crankcase-heaters',
     title: 'Compressor shell and belt seat',
@@ -196,6 +245,66 @@ export const sizingTools = {
 
 // Geometry inputs have a resolution of 0.001 mm. Compare limits before display rounding.
 const micrometres = mm => Math.round(mm * 1000);
+
+function cartridgeZones({ zones, count, voltage, power }) {
+  if (!Number.isInteger(zones) || !Number.isInteger(count)) throw new RangeError('Enter whole numbers of zones and cartridges.');
+  const watts = power * count;
+  const amps = watts / voltage;
+  return {
+    watts, amps,
+    message: `Per zone ≈ ${format(watts)} W and ${format(amps)} A. Across ${zones} independent control loops, ${zones * count} cartridges draw ≈ ${format(zones * watts)} W at full power.`,
+    note: 'Identical resistive heaters at rated voltage. Review sensor placement, switching and protection for each zone.',
+  };
+}
+
+function loggerMemory({ channels, interval, hours, capacity }) {
+  if (!Number.isInteger(channels) || !Number.isInteger(capacity)) throw new RangeError('Enter whole numbers of channels and stored readings.');
+  // Count timestamps in [0, duration) and [0, duration] using integer milliseconds.
+  const duration = Math.round(hours * 1000) * 3600;
+  const period = Math.round(interval * 1000);
+  const perChannel = Math.ceil(duration / period);
+  const before = channels * perChannel;
+  const inclusive = before + (duration % period === 0 ? channels : 0);
+  const balance = total => total > capacity ? `short by ${total - capacity}` : `${capacity - total} spare`;
+  return {
+    perChannel, before, inclusive,
+    message: `Before the stop time, ${perChannel} per channel, ${before} readings total (${balance(before)}). Including any scheduled reading at the stop time, ${inclusive} total (${balance(inclusive)}).`,
+    note: 'First sample at zero. One stored value per enabled channel per interval. Verify memory units and scan timing.',
+  };
+}
+
+function drumCover({ level, lift, height, required }) {
+  const top = micrometres(lift) + micrometres(height);
+  const cover = (micrometres(level) - top) / 1000;
+  const minimum = (top + micrometres(required)) / 1000;
+  const margin = (micrometres(level) - top - micrometres(required)) / 1000;
+  const status = cover < 0 ? `Highest active point is ${-cover} mm above the liquid.`
+    : cover === 0 ? 'Liquid is level with the highest active point.' : `Liquid cover is ${cover} mm.`;
+  return {
+    cover, margin, minimum,
+    message: `${status} Required geometric level is ${minimum} mm above the floor. ${margin < 0 ? `Cover shortfall is ${-margin} mm.` : `Extra cover is ${margin} mm.`}`,
+    note: 'Geometry only. Confirm heater-specific cover, level protection, drawdown and operating limits separately.',
+  };
+}
+
+function loopDrop({ supply, minimum, ohms, fixed, peak }) {
+  // Milliohms × microamps gives nanovolts. Keep exact margins at the input resolution.
+  const nano = volts => Math.round(volts * 1000) * 1000000;
+  const available = nano(supply) - nano(fixed);
+  const point = current => {
+    const left = available - Math.round(ohms * 1000) * Math.round(current * 1000);
+    const margin = (left - nano(minimum)) / 1e9;
+    const label = margin < 0 ? `${format(-margin)} V shortfall` : margin === 0 ? 'zero margin' : `${format(margin)} V margin`;
+    return { margin, text: `At ${current} mA, ${label}.` };
+  };
+  const full = point(20);
+  const high = point(peak);
+  return {
+    full, high,
+    message: peak === 20 ? full.text : `${full.text} ${high.text}`,
+    note: 'Voltage budget at the requested currents. Confirm actual device drops, permitted load and high-current behavior.',
+  };
+}
 
 function crankcaseBand({ circumference, low, high, seat, belt }) {
   if (low > high) throw new RangeError('Maximum shell diameter must be at least the minimum.');

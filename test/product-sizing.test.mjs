@@ -261,3 +261,65 @@ test('silicone exit distinguishes contact, interference and positive clearance',
   assert.equal(check('siliconeExit', { cover: 4.251 }).gap, 0.001);
   assert.throws(() => check('siliconeExit', { bond: -0.001 }), RangeError);
 });
+
+test('two zones double heater watts without doubling the load on each output', () => {
+  const result = check('cartridgeZones');
+  assert.equal(result.watts, 480);
+  assert.equal(result.amps, 4);
+  assert.match(result.message, /960 W/);
+  assert.equal(check('cartridgeZones', { zones: 1 }).amps, 4);
+});
+
+test('device and memory counts must be whole numbers', () => {
+  for (const field of ['count', 'zones']) assert.throws(() => check('cartridgeZones', { [field]: 1.1 }), /whole/);
+  for (const field of ['channels', 'capacity']) assert.throws(() => check('loggerMemory', { [field]: 1.5 }), /whole/);
+  assert.throws(() => check('cartridgeZones', { voltage: 0 }), RangeError);
+});
+
+test('a scheduled final scan adds one value per enabled channel', () => {
+  const result = check('loggerMemory');
+  assert.equal(result.perChannel, 5760);
+  assert.equal(result.before, 23040);
+  assert.equal(result.inclusive, 23044);
+  assert.match(result.message, /short by 4/);
+  assert.match(check('loggerMemory', { capacity: 23044 }).message, /23044 total \(0 spare\)/);
+});
+
+test('logger does not invent a reading between scheduled timestamps', () => {
+  const result = check('loggerMemory', { hours: 0.001, interval: 1 });
+  assert.equal(result.before, 16);
+  assert.equal(result.inclusive, result.before);
+  assert.equal(check('loggerMemory', { hours: 0.001, interval: 0.1 }).inclusive, 148);
+  assert.equal(check('loggerMemory', { hours: 0.001, interval: 5 }).inclusive, 4);
+  assert.throws(() => check('loggerMemory', { interval: 0 }), RangeError);
+});
+
+test('drum liquid cover changes with mounting height and preserves the bottom datum example', () => {
+  assert.equal(check('drumCover', { lift: 0 }).cover, 14.1);
+  const result = check('drumCover');
+  assert.equal(result.cover, -5.9);
+  assert.equal(result.minimum, 260.9);
+  assert.equal(result.margin, -30.9);
+});
+
+test('liquid reaching the active point differs from meeting required cover', () => {
+  assert.match(check('drumCover', { level: 235.9 }).message, /level with/);
+  assert.equal(check('drumCover', { level: 260.9 }).margin, 0);
+  assert.equal(check('drumCover', { level: 260.899 }).margin, -0.001);
+  assert.throws(() => check('drumCover', { required: 0 }), RangeError);
+});
+
+test('loop voltage at high alarm can fall below minimum despite positive full-scale margin', () => {
+  const result = check('loopDrop');
+  assert.equal(result.full.margin, 0.6);
+  assert.equal(result.high.margin, -0.225);
+  assert.equal(check('loopDrop', { ohms: 600 }).high.margin, -1.3);
+  assert.equal(check('loopDrop', { ohms: 600, supply: 24 }).high.margin, 1.1);
+});
+
+test('fixed drops are counted once and the 20 mA case is not repeated', () => {
+  const result = check('loopDrop', { fixed: 0.6, peak: 20 });
+  assert.equal(result.high.margin, 0);
+  assert.equal(result.message, 'At 20 mA, zero margin.');
+  assert.throws(() => check('loopDrop', { peak: 19.999 }), RangeError);
+});
