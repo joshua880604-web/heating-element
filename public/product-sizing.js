@@ -1,5 +1,44 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  tankDepth: {
+    product: 'over-the-side-immersion',
+    title: 'Vertical space below the tank rim',
+    button: 'Check available depth',
+    fields: [
+      ['surface', 'Rim to lowest operating liquid level (mm)', 210, 0, 100000],
+      ['obstruction', 'Rim to top of rack or tank floor (mm)', 420, 0.001, 100000],
+      ['cover', 'Required liquid cover above active sheath (mm)', 152.4, 0.001, 100000],
+      ['height', 'Highest active surface to lowest heater point (mm)', 145, 0.001, 100000],
+      ['gap', 'Required gap below heater (mm)', 20, 0, 100000],
+    ],
+    calculate: tankDepth,
+  },
+  mixedWater: {
+    product: 'industrial-inline-water-heaters',
+    title: 'Return and makeup water at the heater inlet',
+    button: 'Calculate water duty',
+    fields: [
+      ['returnFlow', 'Return flow before mixing (L/min)', 15, 0, 100000],
+      ['returnTemp', 'Return temperature (°C)', 54, 1, 95],
+      ['makeupFlow', 'Makeup flow (L/min)', 3, 0, 100000],
+      ['makeupTemp', 'Makeup temperature (°C)', 18, 1, 95],
+      ['target', 'Heater outlet target (°C)', 60, 1, 95],
+    ],
+    calculate: mixedWater,
+  },
+  gasVolume: {
+    product: 'process-gas-heaters',
+    title: 'Gas flow at heater inlet conditions',
+    button: 'Convert gas flow',
+    fields: [
+      ['flow', 'Volume flow at reference conditions (m³/h)', 100, 0.001, 10000000],
+      ['refTemp', 'Reference temperature (°C)', 0, -100, 500],
+      ['refPressure', 'Reference pressure (kPa absolute)', 101.325, 0.001, 100000],
+      ['inletTemp', 'Inlet temperature (°C)', 30, -100, 1000],
+      ['inletPressure', 'Inlet pressure (kPa absolute)', 300, 0.001, 100000],
+    ],
+    calculate: gasVolume,
+  },
   pt1000: {
     product: 'pt1000-sensors',
     title: 'Two-wire Pt1000 cable length',
@@ -54,6 +93,49 @@ export const sizingTools = {
     calculate: conditioner,
   },
 };
+
+// Keep comparisons exact at the 0.001 mm input resolution.
+function tankDepth({ surface, obstruction, cover, height, gap }) {
+  const microns = mm => Math.round(mm * 1000);
+  const shallow = microns(surface) + microns(cover);
+  const deep = microns(obstruction) - microns(gap) - microns(height);
+  const margin = (deep - shallow) / 1000;
+  const message = margin < 0
+    ? `No vertical fit. The cover, heater and bottom gap need ${-margin} mm more space between the liquid surface and the obstruction.`
+    : margin === 0
+      ? `Only one nominal depth for the highest active surface, ${shallow / 1000} mm below the rim. No tolerance margin.`
+      : `Highest active surface can lie ${shallow / 1000} to ${deep / 1000} mm below the rim. Nominal adjustment window is ${margin} mm.`;
+  return {
+    margin, message,
+    note: 'Geometry only. Verify actual mounting depth, tolerances, cover, level controls and removal path.',
+  };
+}
+
+function mixedWater({ returnFlow, returnTemp, makeupFlow, makeupTemp, target }) {
+  // Millilitres per minute times millidegrees keeps the energy balance exact at zero duty.
+  const milli = value => Math.round(value * 1000);
+  const total = milli(returnFlow) + milli(makeupFlow);
+  if (!total) throw new RangeError('Supply at least one positive inlet flow.');
+  const sum = milli(returnFlow) * milli(returnTemp) + milli(makeupFlow) * milli(makeupTemp);
+  const demand = total * milli(target) - sum;
+  if (demand < 0) throw new RangeError('Mixed inlet exceeds the outlet target. This case requires cooling.');
+  const inlet = sum / total / 1000;
+  const power = demand * 4.18 / 60000000;
+  return {
+    inlet, power,
+    message: `Heater flow is ${total / 1000} L/min. Mixed inlet ≈ ${format(inlet)} °C. Required rise ≈ ${format(demand / total / 1000)} °C. Heat delivered to water ≈ ${format(power)} kW.`,
+    note: 'Steady liquid water at 1 kg/L and 4.18 kJ/(kg·K), excluding losses. Confirm minimum flow and electrical rating separately.',
+  };
+}
+
+function gasVolume({ flow, refTemp, refPressure, inletTemp, inletPressure }) {
+  const actual = flow * (refPressure / inletPressure) * ((inletTemp + 273.15) / (refTemp + 273.15));
+  return {
+    actual,
+    message: `Estimated inlet flow ≈ ${format(actual)} actual m³/h at ${inletTemp} °C and ${inletPressure} kPa absolute. Mass flow is unchanged.`,
+    note: 'Ideal gas estimate only. Verify composition, phase and real-gas properties before sizing.',
+  };
+}
 
 // Compare in millipascals so decimal inputs cannot produce a spurious shortfall.
 function fanPressure({ flow, available, heater, other, clean, loaded }) {

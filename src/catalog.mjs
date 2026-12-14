@@ -4660,6 +4660,19 @@ export const products = [
     text: 'Top-entry immersion elements configured for open tanks and compatible process liquids.',
     intro: 'An over-the-side immersion heater enters an open tank from above and mounts at the rim or on a support. It can suit tanks with top access. The layout must keep the active section submerged at the minimum operating liquid level and leave enough clearance to remove the assembly.',
     options: ['Rim or support mounting by tank drawing', 'Vertical drop and formed active section by tank geometry', 'Sheath and cold-zone length selected for the medium and liquid level', 'Lead or terminal enclosure placement above the intended liquid level'],
+    entrySelection: [
+      'Will a longer riser put the heater too close to the tank rack?',
+      'In the rim drawing example below, the lowest liquid surface is 210 mm below the rim and the rack starts at 420 mm. That leaves 210 mm between them. The heater extends 145 mm from its highest active surface to its lowest point (390 − 245 mm).',
+      {
+        anchor: 'over-the-side-heater-depth-window', sizingTool: 'tankDepth',
+        answer: 'Add the required liquid cover, the vertical height from the top of the active sheath to the bottom of the heater, and the required gap beneath it. If their sum exceeds the space available at low level, changing the riser length alone cannot make the heater fit.',
+        tableNote: 'With an illustrative 152.4 mm cover and 20 mm bottom gap, the assembly needs 317.4 mm. The drawing shows 35 mm of cover, a 117.4 mm deficit. Its 30 mm rack gap leaves only 10 mm for downward adjustment, so the remaining shortfall is 107.4 mm. Replace both allowances with the requirements for your unit. Measure down from the same rim face and use the closest obstruction directly below the heater. Check the actual fixed mounting depth and worst-case tolerances against the resulting interval.',
+        links: [
+          ['Check the current mounting depth and the lift-out path', '#over-the-side-rim-and-lift-clearance'],
+          ['Review minimum liquid level and submergence', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
+        ],
+      },
+    ],
     specs: ['Tank dimensions, rim profile and mounting details', 'Minimum and maximum liquid levels, including operating changes', 'Liquid chemistry, working temperatures and warm-up time', 'Riser length, tank clearance, active-section depth, removal clearance, voltage, phase and target power'],
     comparison: [
       'Check Submergence and Lift-Out Clearance From the Tank Rim',
@@ -4754,6 +4767,26 @@ export const products = [
     text: 'Flow-through process heating assemblies for specified flow and temperature rise.',
     intro: 'An electric circulation heater transfers heat to a process fluid as it passes through a chamber. Specify the medium, flow range and required temperature rise, along with the line connections and design and operating pressures.',
     options: ['In-line heating assembly', 'Flanged or threaded connections by drawing', 'Sensing and control interface requirements'],
+    entrySelection: [
+      'Does the highest flow always require the most heating power?',
+      'Consider two operating points for a water loop with a 50 °C outlet target. The colder supply occurs only at the lower flow. Using 4.18 kJ/(kg·K) for water, the cold-feed case requires twice as much heat as the higher-flow case.',
+      {
+        anchor: 'circulation-heater-peak-duty',
+        answer: 'Compare the mass flow and temperature rise that occur together in each operating mode. Multiplying the highest flow by the largest rise can overstate the load if those conditions never coincide.',
+        table: [
+          ['Operating point', 'Mass flow and inlet', 'Heat delivered to water'],
+          ['Warm return at high flow', '0.40 kg/s at 40 °C', '0.40 × 4.18 × (50 − 40) = 16.72 kW'],
+          ['Cold feed at reduced flow', '0.20 kg/s at 10 °C', '0.20 × 4.18 × (50 − 10) = 33.44 kW'],
+          ['Only if cold feed and high flow coincide', '0.40 kg/s at 10 °C', '0.40 × 4.18 × (50 − 10) = 66.88 kW'],
+        ],
+        tableNote: 'For this example, 33.44 kW covers the larger of the first two steady loads before losses. Confirm whether startup, flushing or changeover adds a third case. Send one row per operating mode with the fluid, flow, temperatures, pressure and duration. Review the lowest allowed flow and element limits separately.',
+        links: [
+          ['Calculate inlet temperature for blended return and makeup water', circulation + 'inline-water/#inline-water-mixed-inlet'],
+          ['Convert reference gas volume to inlet flow', circulation + 'process-gas/#process-gas-reference-flow'],
+          ['Check temperature rise when flow changes at fixed power', '#circulation-heater-flow-and-power'],
+        ],
+      },
+    ],
     specs: ['Process fluid composition, viscosity if known, and minimum, normal and maximum flow', 'Inlet and target outlet temperatures across the flow range', 'Normal and maximum operating pressure, unit design pressure-temperature rating, port sizes and flow direction', 'Full order number or original nameplate, electrical supply, sensor locations and required low-flow and temperature controls'],
     comparison: [
       'Calculate Flow-Through Heating Power and Temperature Rise',
@@ -7952,6 +7985,25 @@ export const products = [
     text: 'Electric flow-through heaters configured for specified industrial gas streams.',
     intro: 'An inline process gas heater transfers heat to gas flowing through a chamber. Select power from gas composition, mass flow and the required temperature rise. Review the chamber and element limits at the lowest operating flow as well as normal duty.',
     options: ['Heating zones and surface loading by gas flow and duty', 'Gas connections and chamber materials by project drawing', 'Temperature monitoring and flow permissive interfaces by control specification'],
+    entrySelection: [
+      'Is 100 Nm³/h the same as 100 m³/h at the heater inlet?',
+      'For dry nitrogen reported at 0 °C and 101.325 kPa absolute, 100 Nm³/h corresponds to about 37.48 actual m³/h at 30 °C and 300 kPa absolute under the ideal gas assumption. The gas mass passing through each hour stays the same.',
+      {
+        anchor: 'process-gas-reference-flow', sizingTool: 'gasVolume',
+        answer: 'Check the reference conditions on the meter sheet. A normalized volume describes flow at a specified temperature and pressure. Use the actual inlet volume for inlet velocity and the mass flow for heat duty.',
+        table: [
+          ['Meter or process record', 'What to confirm before ordering'],
+          ['Reference flow', 'Copy the reference temperature, absolute pressure and dry or wet basis. The letters N or S alone may leave the reference conditions unclear.'],
+          ['Inlet pressure', 'Enter absolute pressure. If the gauge reads 200 kPa above a local atmospheric pressure of 100 kPa, the inlet is at 300 kPa absolute.'],
+          ['Mass flow', 'Multiply the reference volume flow by density at the same reference conditions, or use inlet volume flow with inlet density. Keep the gas composition and moisture basis consistent.'],
+        ],
+        tableNote: 'Multiply reference flow by reference pressure divided by inlet pressure, then by inlet temperature divided by reference temperature. Convert °C to kelvin by adding 273.15 before taking the ratio. This estimate assumes the same single-phase ideal gas at both states. For appreciable real-gas effects, use validated densities or apply the inlet-to-reference compressibility factor ratio.',
+        links: [
+          ['Specify gas composition, pressure drop and minimum flow', '#selection-checklist'],
+          ['Review the mass-flow basis for heater power', circulation + '#circulation-heater-flow-and-power'],
+        ],
+      },
+    ],
     specs: ['Gas composition, moisture or contaminants and minimum, normal and maximum mass flow', 'Inlet and target outlet temperatures, allowable sheath temperature and warm-up duty', 'Operating and design pressure, allowable pressure drop, connection sizes and installation orientation', 'Voltage, phase, temperature limits, shutdown and applicable project documentation'],
     selection: [
       'Define the Gas, Flow Range and Mechanical Interfaces',
@@ -10473,6 +10525,19 @@ export const products = [
     text: 'Industrial inline water heaters with a flow-through chamber and electrical connections for process water systems.',
     intro: 'An industrial inline water heater transfers heat to moving water inside an enclosed chamber. To specify the complete assembly, provide the flow range, required temperature rise, water quality and piping layout. Review heater controls and hydraulic requirements alongside the electrical load.',
     options: ['Chamber and wetted materials reviewed with the water and cleaning chemistry', 'Inlet and outlet connections and service orientation by drawing', 'Element staging, temperature sensing and flow protection interfaces by system requirements'],
+    entrySelection: [
+      'Which inlet temperature should I use when makeup water joins the return line?',
+      'Suppose 15 L/min returns at 54 °C and 3 L/min of makeup enters at 18 °C. After mixing, the heater receives 18 L/min at (15 × 54 + 3 × 18) ÷ 18 = 48 °C. Raising that stream to 60 °C takes about 15.05 kW delivered to the water.',
+      {
+        anchor: 'inline-water-mixed-inlet', sizingTool: 'mixedWater',
+        answer: 'Use the temperature and total flow just after the streams mix, upstream of the heater. If the flowmeter already measures the combined stream, adding the makeup flow again will overstate the heating duty.',
+        tableNote: 'For steady liquid water, this estimate assumes 1 kg/L, 4.18 kJ/(kg·K), complete mixing and no heat loss. Multiply combined L/min by the rise in °C and by 4.18, then divide by 60 for kW. Enter zero flow for an absent branch. For intermittent refill, check the peak and normal conditions separately. Use actual properties for glycol mixtures or other fluids.',
+        links: [
+          ['Compare loads across operating modes', circulation + '#circulation-heater-peak-duty'],
+          ['Check chamber, piping and water quality', '#inline-water-heater-sizing'],
+        ],
+      },
+    ],
     specs: ['Water source, treatment, deposits and cleaning conditions', 'Minimum, normal and maximum flow, inlet temperature range and target outlet temperature', 'Operating and design pressure and temperature, allowable pressure drop, port sizes and installed orientation', 'Voltage, phase, power stages, sensor and protection requirements, and required documentation'],
     selection: [
       'Size the Flow-Through Assembly and Check the Piping',

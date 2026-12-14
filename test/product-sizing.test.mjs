@@ -97,3 +97,47 @@ test('reject reversed, empty, impossible and out-of-span inputs', () => {
     assert.throws(() => check('conditioner', data), RangeError);
   }
 });
+
+test('rim dimensions allow only 10 mm of movement toward the rack', () => {
+  const { margin, message } = check('tankDepth');
+  assert.equal(margin, -107.4);
+  assert.match(message, /No vertical fit/);
+  assert.equal(check('tankDepth', { gap: 30 }).margin, -117.4);
+  assert.match(check('tankDepth', { cover: 35 }).message, /245 to 255 mm/);
+});
+
+test('a single possible depth has no tolerance allowance', () => {
+  assert.match(check('tankDepth', { obstruction: 527.4 }).message, /No tolerance margin/);
+  assert.equal(check('tankDepth', { obstruction: 527.399 }).margin, -0.001);
+  assert.equal(check('tankDepth', { obstruction: 527.401 }).margin, 0.001);
+  assert.throws(() => check('tankDepth', { cover: 0 }), RangeError);
+});
+
+test('mixed inlet duty equals the sum of both stream loads', () => {
+  const { inlet, power } = check('mixedWater');
+  assert.equal(inlet, 48);
+  assert.ok(Math.abs(power - (15 * 6 + 3 * 42) * 4.18 / 60) < 1e-10);
+  assert.equal(check('mixedWater', { makeupFlow: 0 }).inlet, 54);
+  assert.equal(check('mixedWater', { returnFlow: 0 }).inlet, 18);
+});
+
+test('mixed inlet distinguishes zero heat, cooling and no flow', () => {
+  assert.equal(check('mixedWater', { target: 48 }).power, 0);
+  assert.equal(check('mixedWater', { returnFlow: 0.1, makeupFlow: 0.2, returnTemp: 40.1, makeupTemp: 10.1, target: 20.1 }).power, 0);
+  assert.throws(() => check('mixedWater', { target: 47.999 }), /cooling/);
+  assert.throws(() => check('mixedWater', { returnFlow: 0, makeupFlow: 0 }), /positive/);
+  assert.throws(() => check('mixedWater', { returnFlow: -0.001 }), RangeError);
+});
+
+test('gas flow uses absolute pressures and kelvin temperatures', () => {
+  assert.ok(Math.abs(check('gasVolume').actual - 37.484500275) < 1e-8);
+  assert.equal(check('gasVolume', { inletTemp: 0, inletPressure: 101.325 }).actual, 100);
+  assert.ok(Math.abs(check('gasVolume', { refTemp: -73.15, inletTemp: 126.85, refPressure: 100, inletPressure: 400 }).actual - 50) < 1e-10);
+});
+
+test('gas conversion rejects zero flow and nonpositive absolute pressure', () => {
+  for (const key of ['flow', 'inletPressure', 'refPressure']) {
+    assert.throws(() => check('gasVolume', { [key]: 0 }), RangeError);
+    assert.throws(() => check('gasVolume', { [key]: -1 }), RangeError);
+  }
+});
