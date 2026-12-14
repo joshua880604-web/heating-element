@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { applicationPhotoExamples, applications, groups, guides, heaterAmpsCalculatorPath, products, thermocoupleCalculatorPath } from './catalog.mjs';
+import { contentFingerprinter, sitemapDates } from './sitemap.mjs';
 import { glossary } from './glossary.mjs';
 import { productModelRecords } from './product-order-records.mjs';
 import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
@@ -83,6 +84,10 @@ const productCapacityCategories = new Map([
   ['pt1000-sensors', 'Thermocouples & RTDs'],
 ]);
 const pageDescriptions = new Map();
+const pageHashes = new Map();
+const fingerprint = contentFingerprinter(staticRoot);
+const revisionArgs = process.argv.slice(2);
+const recording = revisionArgs[0] === '--record-lastmod';
 const nav = [
   ['/', 'Home', navPath => navPath === '/'],
   ['/products/', 'Products', navPath => /^\/(products|heating-elements|thermocouples|temperature-sensors|temperature-controls)\//.test(navPath)],
@@ -491,6 +496,7 @@ async function page(path, title, description, body, {
   trail = [], type = 'WebPage', article, image, photos = [], items = [], terms = [], faq = [], quoteProduct,
 } = {}) {
   pageDescriptions.set(path, description);
+  if (origin || recording) pageHashes.set(path, fingerprint(body));
   const destination = resolve(dist, '.' + path, 'index.html');
   await mkdir(dirname(destination), { recursive: true });
   await writeFile(destination, layout({ path, title, description, body, trail, type, article, image, photos, items, terms, faq, quoteProduct }));
@@ -1479,8 +1485,13 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
 
 const robots = 'User-agent: *\nAllow: /\n' + (origin ? `Sitemap: ${origin}/sitemap.xml\n` : '');
 await writeFile(resolve(dist, 'robots.txt'), robots);
+const dates = origin || recording ? sitemapDates(pageHashes, revisionArgs) : new Map();
 if (origin) {
-  const urlset = [...pageDescriptions.keys()].map(path => `<url><loc>${escape(origin + path)}</loc></url>`).join('\n');
+  const urlset = [...pageDescriptions.keys()].map(path => {
+    const date = dates.get(path);
+    const lastmod = date ? `<lastmod>${date}</lastmod>` : '';
+    return `<url><loc>${escape(origin + path)}</loc>${lastmod}</url>`;
+  }).join('\n');
   await writeFile(resolve(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urlset + '\n</urlset>\n');
 
   const sections = [
