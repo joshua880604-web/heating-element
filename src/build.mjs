@@ -9,6 +9,7 @@ import { glossary } from './glossary.mjs';
 import { productModelRecords } from './product-order-records.mjs';
 import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
+import { sizingTools } from '../public/product-sizing.js';
 import { replacementChecklists } from './replacement-review.mjs';
 import { quoteCategories, quoteFamilies, quoteProductCatalog } from './quote-products.mjs';
 
@@ -672,14 +673,30 @@ function projectionForm() {
   </div>`;
 }
 
-function referenceSection([title, copy, { answer, table, tableNote, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck } = {}], className = '') {
+function sizingForm(key) {
+  const tool = sizingTools[key];
+  return `<form class="engineering-calculator spec-card form-actions" data-sizing="${key}" aria-label="${escape(tool.title)}" hidden>
+    <fieldset>
+      <legend><strong>${escape(tool.title)}</strong> · Replace the example values below.</legend>
+      <div class="form-grid">
+        ${tool.fields.map(([name, label, value, min, max]) => `<label>${escape(label)}<input name="${name}" type="number" inputmode="decimal" min="${min}" max="${max}" step="0.001" value="${value}" required></label>`).join('')}
+        <div class="form-actions"><button class="button button-primary" type="submit">${escape(tool.button)}</button></div>
+      </div>
+    </fieldset>
+    <output class="calculator-result" aria-live="polite" aria-atomic="true"></output>
+    <a class="button button-secondary calculator-quote" href="${quoteLink(tool.product)}" hidden>Use in RFQ ${icon('arrow')}</a>
+  </form>
+  <script type="module" src="/product-sizing.js"></script>`;
+}
+
+function referenceSection([title, copy, { answer, table, tableNote, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}<p>${paragraph}</p>
     ${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
     </figure>
-    ` : ''}${finClearanceCheck ? finClearanceForm() : projectionCheck ? projectionForm() : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
+    ` : ''}${finClearanceCheck ? finClearanceForm() : projectionCheck ? projectionForm() : ''}${sizingTool ? sizingForm(sizingTool) : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
     <div class="actions" id="${escape(anchor)}-dataset">${btn(chartLink[0], chartLink[1], 'secondary')}</div>` : ''}${tableNote ? `
     <p class="reference-note">${escape(tableNote)}</p>` : ''}
     ${diagram ? `<figure class="reference-diagram">

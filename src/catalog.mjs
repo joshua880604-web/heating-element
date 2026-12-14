@@ -386,6 +386,25 @@ export const products = [
     intro: 'An industrial oven heating element is a metal-sheathed resistance heater shaped to fit a heating zone in an oven or dryer. Send the mounting and tube profile drawing with the zone power and operating temperature. Include minimum airflow for forced convection or the spacing to the load for a radiant arrangement.',
     options: ['Straight, U-shaped or multi-bend tube profiles by drawing', 'Plain or finned construction by air path and heater envelope', 'Mounting plates, brackets and terminal orientation to suit the equipment'],
     specs: ['Tube diameter, centerline bend radii, mounting hole spacing and inside support points', 'Active heated length, cold ends, terminal projection and wiring clearance', 'Supply voltage, phase, total power and power per element or zone', 'Chamber temperature, duty cycle, minimum airflow for convection and any cleaning or exposure conditions'],
+    entrySelection: [
+      'Can I replace an industrial oven element with one of the same wattage?',
+      'Consider two plain round elements rated at 1,800 W with a 10 mm sheath diameter. The replacement has longer cold ends to pass through an insulated wall. Its heated length is 2,000 mm instead of 2,400 mm, even though both elements have the same overall length.',
+      {
+        anchor: 'oven-element-heated-length',
+        answer: 'Check the heated length and its position inside the oven. Equal watts and mounting dimensions can hide a higher surface load or leave part of the chamber with less heat.',
+        table: [
+          ['Drawing check', 'Original element', 'Proposed replacement'],
+          ['Active centerline length', '2,400 mm', '2,000 mm'],
+          ['Active sheath area', 'π × 1 cm × 240 cm ≈ 754 cm²', 'π × 1 cm × 200 cm ≈ 628 cm²'],
+          ['Average surface load', 'About 2.39 W/cm²', 'About 2.86 W/cm², a 20% increase using unrounded values'],
+        ],
+        tableNote: 'Use active tube length along the centerline, including heated bends. Exclude cold ends. Mark the first heated point on each leg relative to the chamber liner, then compare airflow at full load or spacing to the workpiece. Confirm the element voltage, circuit arrangement and allowable sheath temperature before accepting a substitute.',
+        links: [
+          ['Check a round tubular element with the watt density calculator', '/guides/heating-element-watt-density/#watt-density-calculator'],
+          ['Locate the supports, baffles and terminals on the oven drawing', '#oven-heater-zone-and-mounting'],
+        ],
+      },
+    ],
     selection: [
       'Specify the Oven Heating Zone and Mounting',
       'Use the oven wall or mounting plate as the reference for the installed tube dimensions. Show the space to install or withdraw the element and any nearby sheet metal or airflow baffles.',
@@ -3397,6 +3416,25 @@ export const products = [
     intro: 'A dual-element RTD houses two resistance sensing elements in one probe. Each element has its own identified wiring circuit. Send the two instrument inputs and show the sensing positions and mounting on the same drawing.',
     options: ['Two separately identified resistance circuits', 'Element positions, sheath and installation by drawing', 'Wire count, isolation and termination requirements for each circuit'],
     specs: ['RTD curve, wire count and tolerance for each element', 'Position of both elements, sheath diameter, mounted depth and process connection', 'Required isolation, process temperatures and medium', 'Lead group identification, connector pinout, cable length and quantity'],
+    entrySelection: [
+      'How closely should the two elements in a duplex Pt100 agree?',
+      'Assume two Class A circuits at the same stable 100.00 °C reference. Each has a tolerance of ±0.35 °C at this point. These examples isolate the sensor limits and ignore measurement uncertainty.',
+      {
+        anchor: 'duplex-pt100-channel-agreement',
+        answer: 'Specify the tolerance of each element and any maximum difference between the two readings separately. Two elements can meet their individual limits yet differ by more than your process allows.',
+        table: [
+          ['Example readings', 'Difference', 'What the comparison shows'],
+          ['99.70 °C and 100.30 °C', '0.60 °C', 'Both are within 0.35 °C of the reference. A separate requirement for agreement within 0.20 °C would be missed.'],
+          ['100.45 °C and 100.50 °C', '0.05 °C', 'The two readings are close, yet both exceed the upper limit of 100.35 °C. Comparing only the channels would miss the shared offset.'],
+        ],
+        tableNote: 'For a matched pair, specify the test temperatures, maximum difference at each point and acceptance rule. Request results for both identified elements against the same reference at the same immersion depth. In service, check input configuration, lead balance and temperature gradients before attributing a difference to the probe.',
+        links: [
+          ['Check the declared RTD class and valid temperature interval', '#rtd-tolerance-classes'],
+          ['Identify the two lead groups on the wiring diagram', '/guides/pt100-wiring-diagram/#dual-element-rtd-wiring'],
+          ['Account for uncertainty in an acceptance decision', '/guides/temperature-sensor-calibration/#pt100-calibration-uncertainty-and-acceptance-rule'],
+        ],
+      },
+    ],
     selection: [
       'Identify Both Elements and Their Lead Groups',
       'Use one probe drawing with a separate circuit designation for each element. If the element positions differ, mark them clearly.',
@@ -3404,8 +3442,7 @@ export const products = [
         ['Selection detail', 'What to provide'],
         ['Inputs and lead groups', 'Give the controller or monitor model, configured RTD curve, wire count and terminal mapping for each circuit.'],
         ['Probe and sensing positions', 'Mark both elements, the installed depth and the available sheath diameter. Describe the medium and temperature range.'],
-        [['Wiring and isolation', '/guides/pt100-wiring-diagram/'], 'Label the lead groups separately and give the required isolation between circuits and from the sheath.'],
-        [['Identify the lead groups before wiring either loop', '/guides/pt100-wiring-diagram/#pt100-element-ends'], 'Label the wires and wire count for each element on the drawing. Provide the required insulation or isolation between elements and the instrument input assigned to each group.'],
+        [['Wiring and isolation', '#dual-rtd-independent-circuits'], 'For a duplex three-wire probe, assign three signal leads to each input and identify any shield separately. Give the required isolation between circuits and from the sheath.'],
       ] },
     ],
     use: 'Typical inquiries include a control input and an independent monitoring input that use the same installed probe location.',
@@ -3607,6 +3644,19 @@ export const products = [
     intro: 'A Pt1000 temperature sensor is a platinum RTD with a nominal resistance of 1,000 Ω at 0 °C. For a custom probe, confirm the instrument input curve and wire count, then supply the sheath, insertion and mounting dimensions. Include the required measuring range and tolerance.',
     options: ['Two-, three- or four-wire circuit by instrument input', 'Sheathed insertion probe and mounting by drawing', 'Lead length, insulation and connector or stripped ends by specification'],
     specs: ['Instrument model and Pt1000 curve, wire count and terminal or pinout drawing', 'Required temperature interval, tolerance class or installed accuracy target', 'Sheath material and diameter, installed length from the mounting reference and process medium', 'Mount type, lead length, insulation, transition temperature and termination'],
+    entrySelection: [
+      'How long can the cable be on a two-wire Pt1000 probe?',
+      'For example, at a probe temperature of 25 °C, allowing 0.25 °C for wiring gives about 0.97 Ω in total. With 0.10 Ω at the connections and 50 Ω/km per conductor, that leaves about 8.7 m one way. A 10 m run adds 1.10 Ω including the connections and exceeds that allowance.',
+      {
+        anchor: 'pt1000-cable-length', sizingTool: 'pt1000',
+        answer: 'Start with the error you can allocate to both leads and their connections. A cable length alone cannot tell you the error. Use the resistance of one conductor at the expected cable temperature.',
+        tableNote: 'For an uncompensated IEC 60751 Pt1000, the wiring allowance is the resistance change from the sensor temperature to that temperature plus the allowed error. Subtract connection resistance and divide by twice the resistance per meter. The calculator uses the 0 to 850 °C portion of the nominal curve. Check the actual probe range, input limits, self-heating and sensor tolerance separately.',
+        links: [
+          ['See the two-wire Pt1000 drawing and resistance example', '#pt1000-resistance-and-lead-wire'],
+          ['Check the Pt1000 input setting and supported wire modes', '/guides/pt100-wiring-diagram/#pt1000-wiring-and-input-setting'],
+        ],
+      },
+    ],
     comparison: [
       'Check Pt1000 Resistance and Lead-Wire Error',
       'Start with the nominal resistance for the instrument curve at the actual probe temperature. The example below uses an IEC 60751 Pt1000 at 25 °C and shows how uncompensated lead resistance affects a two-wire reading.',
@@ -4849,6 +4899,19 @@ export const products = [
     intro: 'Start with the available contact surface, power and operating temperature. The substrate, pattern and attachment method depend on the assembly.',
     options: ['Silicone rubber pads', 'Polyimide insulation and etched-foil element options', 'Custom outlines and cutouts'],
     specs: ['Surface outline, thickness, curvature, holes and cutouts', 'Surface material, finish and adhesive or mechanical retention requirement', 'Voltage, power, heated zones, lead exit and temperature sensor location if required', 'Operating temperature, moisture exposure and any flexing during use'],
+    entrySelection: [
+      'How do cutouts and unheated edges change flexible heater watt density?',
+      'A 120 × 80 mm pad with a 20 × 30 mm internal cutout has 90 cm² left. At 18 W, heating all of it would average 0.20 W/cm². A 5 mm unheated border on all four outside edges reduces the active rectangle to 110 × 70 mm. After the same cutout, 71 cm² remains and the average rises to about 0.254 W/cm².',
+      {
+        anchor: 'flexible-heater-active-area', sizingTool: 'pad',
+        answer: 'At the same wattage, a smaller heated area raises the average load on that area. Use the active footprint of each heating zone and count each unheated region once.',
+        tableNote: 'Use one rectangular zone with a uniform outer border. Subtract only the combined unheated area inside that border, including any clearance around holes or lead tabs. Count overlapping exclusions once. For an irregular outline, obtain the active area from the pattern drawing. This average cannot predict local hot spots or establish a safe operating limit.',
+        links: [
+          ['Compare silicone rubber, polyimide and aluminum foil constructions', '#flexible-heater-material-selection'],
+          ['Mark the active outline, mounting surface and lead exit', '#flexible-heater-drawing'],
+        ],
+      },
+    ],
     comparison: [
       'Silicone Rubber, Polyimide and Aluminum Foil Heater Selection',
       'Compare the installed heater and attachment together. Measure the space for the heater body, bonding layer and lead reinforcement, then review temperature and exposure at the mounting interface.',
@@ -4874,7 +4937,7 @@ export const products = [
         [['Flexible heating tape with controller', flexible + 'heating-tapes-with-controller/#heating-tape-duty-and-thermostat'], 'For a controlled tape assembly, give the contact path, active width, sensor position and temperature limits.'],
         [['Separate element construction from insulation and installed thickness', '#flexible-heater-construction-and-thickness'], 'Compare the cited SHS and SHK nominal thickness fields, then obtain the selected body, bond, lead-root and sensor sections.'],
         ['Outline and heated area', 'Dimension the outer shape, holes, cutouts and any separate heating zones. Identify sections that need to stay unheated.'],
-        [['Active-area calculation', '/glossary/#watt-density'], 'In a 120 × 80 mm outline with a 20 × 30 mm cutout, the remaining area is 90 cm². If that entire area is heated, 18 W gives an average of 0.20 W/cm². Subtract any unheated margins when calculating the actual active area.'],
+        [['Active-area calculation', '#flexible-heater-active-area'], 'For multiple zones, give the watts and active area of each zone. A pad-wide average can conceal a small zone carrying a higher load.'],
         ['Attachment', 'Describe the mating surface and any adhesive, clamp pressure or removable mounting requirement. State whether the heater flexes while installed.'],
         ['Leads and sensing point', 'Mark lead exit direction, bend clearance, supply requirements and the preferred temperature measurement location.'],
       ] },
