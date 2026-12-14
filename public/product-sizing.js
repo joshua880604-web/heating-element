@@ -1,5 +1,55 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  uBend: {
+    product: 'tubular-heaters',
+    title: 'U-bend length and average watt density',
+    button: 'Check U-bend',
+    fields: [
+      ['width', 'Outside width across both legs (mm)', 48, 0.001, 100000],
+      ['reach', 'Sheath ends to outside of bend (mm)', 174, 0.001, 100000],
+      ['diameter', 'Sheath outside diameter (mm)', 8, 0.001, 1000],
+      ['cold', 'Cold length from each sheath end (mm)', 25, 0, 100000],
+      ['watts', 'Power per U-shaped element (W)', 240, 0.001, 10000000],
+    ],
+    calculate: uBend,
+  },
+  stripGrowth: {
+    product: 'strip-heaters',
+    title: 'Strip movement relative to its support',
+    button: 'Compare expansion',
+    fields: [
+      ['span', 'Fixed datum to sliding point (mm)', 300, 0.001, 100000],
+      ['stripRate', 'Strip expansion coefficient (µm/(m·K))', 16, 0, 1000],
+      ['stripRise', 'Strip temperature rise (°C)', 200, 0, 2000],
+      ['baseRate', 'Support expansion coefficient (µm/(m·K))', 12, 0, 1000],
+      ['baseRise', 'Support temperature rise (°C)', 100, 0, 2000],
+    ],
+    calculate: stripGrowth,
+  },
+  infraredTime: {
+    product: 'infrared-heaters',
+    title: 'Exposure on a moving line',
+    button: 'Compare exposure',
+    fields: [
+      ['length', 'First zone entry to last zone exit (mm)', 700, 0.001, 1000000],
+      ['gaps', 'Total unexposed length within that span (mm)', 100, 0, 1000000],
+      ['speed', 'Trial line speed (m/min)', 6, 0.001, 10000],
+      ['newSpeed', 'Proposed line speed (m/min)', 12, 0.001, 10000],
+    ],
+    calculate: infraredTime,
+  },
+  coilClearance: {
+    product: 'coil-heaters',
+    title: 'Nozzle heater clearance in a round pocket',
+    button: 'Check radial gap',
+    fields: [
+      ['pocket', 'Minimum pocket inside diameter (mm)', 28, 0.001, 10000],
+      ['coil', 'Maximum installed coil outside diameter (mm)', 26.8, 0.001, 10000],
+      ['offset', 'Maximum radial axis offset (mm)', 0.25, 0, 10000],
+      ['required', 'Required minimum radial gap (mm)', 0.4, 0, 10000],
+    ],
+    calculate: coilClearance,
+  },
   tankDepth: {
     product: 'over-the-side-immersion',
     title: 'Vertical space below the tank rim',
@@ -94,11 +144,72 @@ export const sizingTools = {
   },
 };
 
-// Keep comparisons exact at the 0.001 mm input resolution.
+// Geometry inputs have a resolution of 0.001 mm. Compare limits before display rounding.
+const micrometres = mm => Math.round(mm * 1000);
+
+function uBend({ width, reach, diameter, cold, watts }) {
+  const w = micrometres(width);
+  if (w <= 2 * micrometres(diameter)) throw new RangeError('Outside width must exceed twice the sheath diameter for separated legs.');
+  const straight = (2 * micrometres(reach) - w) / 2000;
+  if (straight <= 0) throw new RangeError('Reach must exceed half the outside width to leave straight legs.');
+  if (cold > straight) throw new RangeError('Each cold end must stay within its straight leg for this model.');
+  const radius = (w - micrometres(diameter)) / 2000;
+  const active = 2 * (straight - cold) + Math.PI * radius;
+  const density = watts * 100 / (Math.PI * diameter * active);
+  return {
+    straight, radius, active, density,
+    message: `Straight length per leg is ${straight} mm. Centerline radius is ${radius} mm. Active length ≈ ${format(active)} mm. Average load ≈ ${format(density)} W/cm².`,
+    note: 'Equal straight legs and cold ends, fully heated semicircular bend. Verify bend feasibility and allowable watt density separately.',
+  };
+}
+
+function stripGrowth({ span, stripRate, stripRise, baseRate, baseRise }) {
+  // Compare the two strain products in thousandths of each input unit.
+  const strain = (rate, rise) => Math.round(rate * 1000) * Math.round(rise * 1000);
+  const strip = strain(stripRate, stripRise);
+  const base = strain(baseRate, baseRise);
+  const growth = value => span * value / 1e12;
+  const relative = growth(strip - base);
+  const movement = relative === 0 ? 'No differential movement in this model.'
+    : `Strip moves ≈ ${format(Math.abs(relative))} mm ${relative > 0 ? 'away from' : 'toward'} the fixed end relative to the support.`;
+  return {
+    relative,
+    message: `Strip growth ≈ ${format(growth(strip))} mm. Support growth ≈ ${format(growth(base))} mm. ${movement}`,
+    note: 'Free expansion from a common datum. Compare with actual slot travel in the direction of motion.',
+  };
+}
+
+function infraredTime({ length, gaps, speed, newSpeed }) {
+  const lit = (micrometres(length) - micrometres(gaps)) / 1000;
+  if (lit <= 0) throw new RangeError('Unexposed gaps must leave some illuminated length.');
+  const trial = lit * 0.06 / speed;
+  const proposed = lit * 0.06 / newSpeed;
+  const needed = lit * newSpeed / speed;
+  return {
+    trial, proposed, needed,
+    message: `Effective length is ${lit} mm. Trial exposure ≈ ${format(trial)} s. Proposed exposure ≈ ${format(proposed)} s. Matching trial time at the proposed speed takes ≈ ${format(needed)} mm of effective length.`,
+    note: 'Constant speed and distinct exposure zones. Matching time alone cannot predict the final surface temperature.',
+  };
+}
+
+function coilClearance({ pocket, coil, offset, required }) {
+  // Keep twice the radial gap to preserve half-micrometre differences.
+  const twiceGap = micrometres(pocket) - micrometres(coil) - 2 * micrometres(offset);
+  const gap = twiceGap / 2000;
+  const margin = (twiceGap - 2 * micrometres(required)) / 2000;
+  const status = gap < 0 ? `Potential interference of ${-gap} mm.`
+    : gap === 0 ? 'Potential contact at the closest point.'
+    : `Minimum radial gap is ${gap} mm.`;
+  const comparison = margin < 0 ? `Short of the required gap by ${-margin} mm.`
+    : margin === 0 ? 'No margin above the required gap.' : `Margin above the required gap is ${margin} mm.`;
+  return {
+    gap, margin, message: `${status} ${comparison}`,
+    note: 'Round envelopes at the same temperature condition. Check the lead outlet and installation path separately.',
+  };
+}
 function tankDepth({ surface, obstruction, cover, height, gap }) {
-  const microns = mm => Math.round(mm * 1000);
-  const shallow = microns(surface) + microns(cover);
-  const deep = microns(obstruction) - microns(gap) - microns(height);
+  const shallow = micrometres(surface) + micrometres(cover);
+  const deep = micrometres(obstruction) - micrometres(gap) - micrometres(height);
   const margin = (deep - shallow) / 1000;
   const message = margin < 0
     ? `No vertical fit. The cover, heater and bottom gap need ${-margin} mm more space between the liquid surface and the obstruction.`

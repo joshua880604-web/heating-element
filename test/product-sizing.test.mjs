@@ -141,3 +141,62 @@ test('gas conversion rejects zero flow and nonpositive absolute pressure', () =>
     assert.throws(() => check('gasVolume', { [key]: -1 }), RangeError);
   }
 });
+
+test('outside U-bend dimensions reproduce the published centerline and load', () => {
+  const result = check('uBend');
+  assert.equal(result.straight, 150);
+  assert.equal(result.radius, 20);
+  assert.ok(Math.abs(result.active - 312.831853) < 1e-6);
+  assert.ok(Math.abs(result.density - 3.052533) < 1e-6);
+  assert.equal(check('uBend', { cold: 150 }).active, 20 * Math.PI);
+});
+
+test('U-bend rejects touching legs, missing straight sections and cold ends in the arc', () => {
+  assert.throws(() => check('uBend', { width: 16 }), /width/);
+  assert.throws(() => check('uBend', { reach: 24 }), /Reach/);
+  assert.throws(() => check('uBend', { cold: 150.001 }), /cold/);
+  assert.equal(check('uBend', { width: 47.999 }).straight, 150.0005);
+});
+
+test('differential movement is relative to a common datum and reverses with support growth', () => {
+  assert.equal(check('stripGrowth').relative, 0.6);
+  assert.equal(check('stripGrowth', { baseRise: 0 }).relative, 0.96);
+  const reverse = check('stripGrowth', { baseRise: 300 });
+  assert.equal(reverse.relative, -0.12);
+  assert.match(reverse.message, /toward/);
+  assert.throws(() => check('stripGrowth', { stripRate: -1 }), RangeError);
+});
+
+test('equal thermal strain leaves zero nominal strip movement', () => {
+  const result = check('stripGrowth', { stripRate: 12.3, stripRise: 200, baseRate: 24.6, baseRise: 100 });
+  assert.equal(result.relative, 0);
+  assert.match(result.message, /No differential/);
+});
+
+test('conveyor dwell excludes dark gaps and scales inversely with speed', () => {
+  const { trial, proposed, needed } = check('infraredTime');
+  assert.deepEqual([trial, proposed, needed], [6, 3, 1200]);
+  assert.equal(check('infraredTime', { gaps: 0 }).trial, 7);
+  assert.equal(check('infraredTime', { newSpeed: 3 }).needed, 300);
+});
+
+test('conveyor model requires movement and positive illuminated length', () => {
+  assert.throws(() => check('infraredTime', { gaps: 700 }), /gaps/);
+  assert.throws(() => check('infraredTime', { gaps: 701 }), /gaps/);
+  for (const key of ['speed', 'newSpeed']) assert.throws(() => check('infraredTime', { [key]: 0 }), RangeError);
+});
+
+test('installed coil radial clearance applies axis offset after halving the diameter difference', () => {
+  assert.equal(check('coilClearance').gap, 0.35);
+  assert.equal(check('coilClearance').margin, -0.05);
+  assert.equal(check('coilClearance', { offset: 0 }).margin, 0.2);
+  assert.equal(check('coilClearance', { offset: 0.2 }).margin, 0);
+});
+
+test('coil check distinguishes contact and interference with half-micron resolution', () => {
+  assert.match(check('coilClearance', { offset: 0.6, required: 0 }).message, /contact/);
+  const clash = check('coilClearance', { coil: 27.501 });
+  assert.equal(clash.gap, -0.0005);
+  assert.match(clash.message, /interference/);
+  assert.throws(() => check('coilClearance', { offset: -0.1 }), RangeError);
+});

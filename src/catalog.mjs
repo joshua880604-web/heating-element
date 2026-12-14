@@ -192,6 +192,19 @@ export const products = [
     text: 'Straight and formed tubular heating elements configured for your geometry and operating conditions.',
     intro: 'For a replacement tubular heating element, match the tube profile, supports and terminal positions to the equipment. Then check where the sheath must heat and where it must stay unheated. Include the operating medium, voltage and watts per circuit.',
     options: ['Straight, U-shaped and multi-bend forms', 'Single-ended and double-ended layouts', 'Sheath and terminal choices by application', 'Mounting brackets, fittings and flanges'],
+    entrySelection: [
+      'How do I find the heated length of a U-shaped tubular heater from its outside dimensions?',
+      'For the U-bend drawing below, the outside width is 48 mm and the sheath diameter is 8 mm. A 174 mm reach from the two sheath ends to the outside of the bend leaves 150 mm of straight tube per leg. The centerline radius is (48 − 8) ÷ 2 = 20 mm.',
+      {
+        anchor: 'tubular-heater-u-bend-length', sizingTool: 'uBend',
+        answer: 'Measure from the metal sheath ends, excluding terminal pins. Subtract half the outside width from the reach to find each straight leg. Add both legs and the semicircular centerline arc, then subtract the two cold ends shown on the element drawing.',
+        tableNote: 'With 25 mm cold at each end, the active path is 2 × (150 − 25) + π × 20 ≈ 312.8 mm. Divide 240 W by the active sheath area (π × diameter × active length in cm² after unit conversion) for about 3.05 W/cm². This model assumes equal legs, equal cold ends and a fully heated semicircle. Confirm the cold boundaries, minimum forming radius and allowable surface load with the element drawing and service conditions.',
+        links: [
+          ['Compare these dimensions with the U-bend drawing', '#low-watt-density'],
+          ['Review other shapes and terminal positions', '#tubular-heater-drawing'],
+        ],
+      },
+    ],
     specs: ['Sheath outside diameter, overall envelope, bend centerline radii, leg spacing and mounting hole centers', 'Supply voltage and phase, voltage and watts per heating circuit, and connection diagram', 'Active length and cold ends measured along the tube centerline, terminal projection and wiring clearance', 'Medium and flow conditions, normal and peak temperatures, sheath material if specified and required quantity'],
     comparison: [
       'Check the Bend, Cold Ends and Heated Span',
@@ -5290,6 +5303,25 @@ export const products = [
     text: 'Flat or finned heating strips for solid surfaces and air heating assemblies.',
     intro: 'Choose a strip configuration by defining how the heater transfers heat, how it mounts and where the termination fits.',
     options: ['Flat and finned strip formats', 'Mounting holes and slots', 'Terminal placement to match equipment'],
+    entrySelection: [
+      'How much slot travel does a strip heater need if the mounting plate also expands?',
+      'Consider a 300 mm span from a common fixed end to a sliding mount. With an assumed expansion coefficient of 16 µm/(m·K) and a 200 °C rise, the strip grows 0.96 mm. A support at 12 µm/(m·K) with a 100 °C rise grows 0.36 mm. The strip moves 0.60 mm farther than the support.',
+      {
+        anchor: 'strip-heater-relative-expansion', sizingTool: 'stripGrowth',
+        answer: 'Calculate free growth for the strip and the support over the same span. Subtract support growth from strip growth. The sign tells you which end of the slot needs clearance.',
+        table: [
+          ['If the slot is in the strip', 'Where to check the gap around a shank fixed to the support'],
+          ['Strip grows more', 'The slot moves away from the fixed end. The shank approaches the end of the slot nearest the fixed end.'],
+          ['Support grows more', 'The shank approaches the far end of the slot. Check travel there even if the near end has ample clearance.'],
+          ['Same calculated growth', 'Check installation tolerances and transient temperatures. The strip can heat faster than the support during startup.'],
+        ],
+        tableNote: 'Multiply the span in mm by the mean expansion coefficient in µm/(m·K) and the temperature rise, then divide by one million for growth in mm. Use each part’s own temperature change. This estimate assumes uniform heating and free movement. Check actual mounting tolerances, clamp design and contact pressure separately.',
+        links: [
+          ['See slot length, shank diameter and centered travel', '#strip-heater-contact-and-expansion'],
+          ['Check terminal position and mounting layout', '#strip-heater-mounting-layout'],
+        ],
+      },
+    ],
     specs: ['Overall and heated lengths, strip width and thickness', 'Mounting-hole and slot dimensions, clamp positions and contact surface', 'Terminal orientation, lead clearance, voltage and wattage', 'Working surface temperature or airflow and duty cycle'],
     comparison: [
       'Check Strip Heater Contact and Thermal Expansion',
@@ -5473,6 +5505,25 @@ export const products = [
     text: 'Coiled heating elements specified around hot runner nozzles and compact tooling.',
     intro: 'A hot runner coil heater wraps around a mold nozzle to transfer heat into a defined zone. Specify the nozzle diameter and profile, where the heat is needed, and the lead exit orientation. Mark the sensing point when the heater includes a thermocouple.',
     options: ['Helical nozzle heaters', 'Custom coil geometry and cold section', 'Integrated sensor requirements'],
+    entrySelection: [
+      'Will the hot runner coil clear the mold pocket if the nozzle is off center?',
+      'A 28 mm minimum pocket diameter around a 26.8 mm maximum installed coil gives 0.60 mm radial clearance when centered. With 0.25 mm of axis offset, the closest gap falls to 0.35 mm. That misses an illustrative 0.40 mm clearance requirement by 0.05 mm.',
+      {
+        anchor: 'coil-heater-pocket-clearance', sizingTool: 'coilClearance',
+        answer: 'Subtract the installed coil outside diameter from the pocket inside diameter, divide by two, then subtract the radial distance between their axes. Compare the smallest gap with the mold drawing requirement.',
+        table: [
+          ['Dimension on the mold drawing', 'What to confirm for a replacement coil'],
+          ['Installed outside envelope', 'Use the largest outside diameter of the fitted heater body, including its retaining sleeve if present. The nozzle diameter alone cannot establish this dimension.'],
+          ['Axis offset', 'Use radial center displacement at the section being checked. A diametrical position tolerance and a radial offset have different meanings. Confirm the tolerance interpretation on the tool drawing.'],
+          ['Lead outlet and shoulders', 'Check the lead transition against the local relief at its actual exit angle. Repeat the clearance check at each pocket step and along the withdrawal path.'],
+        ],
+        tableNote: 'This check assumes round sections with parallel axes. Compare dimensions at the same operating condition and check cold assembly and hot operation separately. A negative calculated gap indicates possible interference. A positive gap alone cannot confirm fit at the lead outlet.',
+        links: [
+          ['Locate the coil turns and lead exit on the nozzle drawing', '#hot-runner-coil-fit-and-pitch'],
+          ['Review the replacement drawing checklist', '#selection-checklist'],
+        ],
+      },
+    ],
     specs: ['Nozzle diameter and tolerance, available outside envelope and mounting drawing', 'Active heated length, coil pitch or turn count, and cold section', 'Voltage, wattage, nozzle temperature and operating cycle', 'Lead exit direction, clearance and thermocouple type and location if required'],
     comparison: [
       'Check Nozzle Fit, Coil Pitch and Lead Exit',
@@ -5595,6 +5646,19 @@ export const products = [
     text: 'Quartz and ceramic radiant elements for process equipment and drying systems.',
     intro: 'Radiant heating inquiries depend on the target surface, distance and required exposure pattern. Provide machine layout and cycle time where available.',
     options: ['Quartz, ceramic and halogen formats', 'Specified lead and mounting configuration', 'Single element or assembly inquiries'],
+    entrySelection: [
+      'How long is a moving part exposed to infrared heat between separate emitter banks?',
+      'Two 300 mm exposure zones with a 100 mm unexposed gap occupy 700 mm along the conveyor. At 6 m/min, a point on the part takes 7 seconds to cross the assembly but receives 6 seconds of direct exposure. At 12 m/min, direct exposure drops to 3 seconds.',
+      {
+        anchor: 'infrared-heater-conveyor-time', sizingTool: 'infraredTime',
+        answer: 'Measure the illuminated length at the workpiece surface along the direction of travel. Count overlapping footprints once for exposure time and subtract only gaps where the target receives no direct irradiation. A gap between housings may still be illuminated.',
+        tableNote: 'At constant speed, exposure in seconds equals effective length in mm × 0.06 divided by speed in m/min. Matching the original 6 seconds at 12 m/min takes 1,200 mm of effective length. Equal time can give different temperatures if irradiance, spacing, material or cooling between banks changes. Verify the process on representative parts at the proposed speed.',
+        links: [
+          ['Check working distance and temperature uniformity', '#infrared-working-distance-and-exposure'],
+          ['Check the measurement spot on a moving surface', '/temperature-sensors/handheld-infrared-pyrometers/#pyrometer-spot-size-by-distance'],
+        ],
+      },
+    ],
     specs: ['Target surface material, heated area and required surface temperature', 'Emitter-to-target distance, reflector layout and installation envelope', 'Line speed or exposure time, duty cycle and operating environment', 'Supply voltage, power by zone, mounting orientation and terminal layout'],
     comparison: [
       'Check Infrared Heater Working Distance and Exposure Time',
