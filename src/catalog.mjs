@@ -845,6 +845,24 @@ export const products = [
     text: 'PTFE immersion heater configurations for compatible chemical baths and process tanks.',
     intro: 'Consider a PTFE immersion heater when the process calls for a fluoropolymer surface in contact with the bath. Share the liquid composition and concentration, process and cleaning temperatures, and tank drawing. These inputs determine which construction can be quoted for your installation.',
     options: ['Wetted PTFE construction by chemical compatibility review', 'Active section geometry and mounting matched to the tank', 'Terminal head or lead arrangement by application'],
+    entrySelection: [
+      'Will a rim-mounted PTFE heater stay covered after a rack leaves the bath?',
+      'In a straight-sided tank with 0.80 m² of clear horizontal area, removing 24 L of submerged displacement lowers the level by 0.024 ÷ 0.80 = 0.030 m. That is a 30 mm drop before any liquid carried out on the rack.',
+      {
+        anchor: 'ptfe-heater-drawdown',
+        answer: 'Use the lowest level with the rack out. An immersed rack and parts displace liquid. Removing them can uncover the upper heated section even when the tank looked full during production.',
+        table: [
+          ['Example rack position', 'Liquid above the highest active point'],
+          ['Rack submerged', '25 mm of liquid cover.'],
+          ['Rack removed', '25 − 30 = −5 mm. The active section would extend 5 mm above the surface.'],
+        ],
+        tableNote: 'Check actual displacement, drag-out, evaporation, agitation and any level-control delay. Verify required cover and independent low-level protection for the selected assembly. Do not energize an exposed heated section.',
+        links: [
+          ['Check clearance above sediment and around the hot zone', '#ptfe-heater-hot-zone-clearance'],
+          ['Review a vessel-mounted PTFE flange interface', '/heating-elements/immersion-heaters/flanged/ptfe/'],
+        ],
+      },
+    ],
     specs: ['Bath constituents and concentrations, operating and peak temperatures, and cleaning agents', 'Tank dimensions, minimum liquid level, agitation and clearance around the active section', 'Mounting and support drawing, with insertion depth and access for removal', 'Voltage, phase, target wattage or heat-up time, and level and temperature control requirements'],
     selection: [
       'Specify a PTFE Heater for the Bath',
@@ -1048,6 +1066,23 @@ export const products = [
     text: 'Spiral tubular heating elements configured for the available space in liquid tanks and baths.',
     intro: 'A coil immersion heater uses a tubular element formed into a helix or spiral to fit a liquid tank. Send the tank drawing and fluid conditions. Show how the coil fits through the opening and where the heated turns sit relative to the lowest operating liquid level.',
     options: ['Coil diameter, turns and pitch by installed envelope', 'Mounting bracket and tube supports by vessel layout', 'Sheath material, cold ends and terminals reviewed for the fluid and wattage'],
+    entrySelection: [
+      'Can a coil immersion heater fit inside the tank but fail to pass through the opening?',
+      'Consider a top-entry assembly in a 450 mm tank with a 220 mm clear neck. A centered 200 mm coil has 10 mm of nominal radial clearance. If the rigid support spans 228 mm across the same path, straight insertion through the neck is blocked.',
+      {
+        anchor: 'coil-heater-tank-neck',
+        answer: 'Yes. Compare the maximum assembly width along the insertion path with the smallest clear opening. A support or offset riser can extend beyond the coil even when the coil itself fits.',
+        table: [
+          ['Dimension to measure', 'What it controls'],
+          ['Smallest neck opening', 'Whether the complete assembly can enter.'],
+          ['Tank free space at operating depth', 'Clearance to the wall, agitator, drains and supports after installation.'],
+        ],
+        tableNote: 'Check the actual swept envelope through the lid, neck and internal baffles. Allow for tolerances and removal access. Request a revised assembly drawing if any feature conflicts.',
+        links: [
+          ['Separate coil height, tube length and tank clearance', '#coil-immersion-envelope-and-tube-length'],
+        ],
+      },
+    ],
     specs: ['Coil outline, tube diameter, turn spacing, total depth and insertion opening', 'Heated span along the tube, cold ends, mounting and terminal clearance', 'Fluid composition, minimum liquid level, circulation, operating temperatures and deposits', 'Voltage, wattage per circuit, any required heat-up duty and quantity'],
     selection: [
       'Dimension the Coil and Its Position in the Vessel',
@@ -1423,6 +1458,19 @@ export const products = [
     text: 'High watt density cartridge heating for molds, dies and sealing jaws with limited bore space.',
     intro: 'A high density cartridge heater delivers electrical power over a small active sheath area in a tool bore. Review the bore tolerance, heated length and required power together. The achievable loading depends on how well the installed heater transfers heat into the tooling.',
     options: ['Active and unheated lengths by tooling drawing', 'Body dimensions and bore fit reviewed for the operating temperature', 'Lead exit, insulation and termination matched to the installation'],
+    entrySelection: [
+      'Can the short end of a high-density cartridge run at twice the average watt density?',
+      'Calculate each section from its assigned watts divided by π × sheath diameter × active length, using centimetres. The longer section averages 7.96 W/cm². For the overall average, divide total watts by total active area.',
+      {
+        anchor: 'cartridge-heater-local-density', sizingTool: 'cartridgeSegments',
+        answer: 'Yes. If a 10 mm cartridge delivers 150 W over the first 20 mm and 150 W over the next 60 mm, the short section averages 23.87 W/cm². The full active surface averages only 11.94 W/cm².',
+        tableNote: 'Use the actual power distribution from the winding drawing. Exclude cold ends and inactive gaps. Check local bore fit, contact, tool temperature and permitted sheath loading at each section. Average loading cannot predict the hottest point.',
+        links: [
+          ['Locate the cold ends on the cartridge drawing', '#high-density-cartridge-tempco-heated-length'],
+          ['Compare bore and heater tolerance limits', '/heating-elements/cartridge-heaters/#custom-cartridge-heater-bore-limits'],
+        ],
+      },
+    ],
     specs: ['Measured bore diameter and tolerance, usable depth, surface condition and tool material', 'Heater diameter, active length, unheated ends and available clearance for extraction', 'Voltage, watts per heater, target temperature, warm-up time and operating duty', 'Lead routing and exit temperature, temperature sensor position and control cycling'],
     comparison: [
       'Compare Cartridge Heater Watt Density at the Same Power',
@@ -1837,6 +1885,19 @@ export const products = [
     text: 'Cast aluminum bands and heating platens configured to the tool and its zones.',
     intro: 'A cast-in aluminum heater uses an element embedded in an aluminum casting to heat a shaped tool or surface. The casting outline, mating surface and electrical zones are reviewed together. Send both the casting and equipment drawings where available.',
     options: ['Flat heating platen or curved band construction by drawing', 'Machined mating surfaces, mounting holes and clearances by assembly', 'Heated zones, terminals and sensor locations by layout'],
+    entrySelection: [
+      'How much does the attached tool add to cast-in heater warm-up duty?',
+      'Use the mass of the parts heated during that interval. For each material, multiply mass by mean specific heat and temperature rise, then divide by elapsed seconds. A heater tested on a bare bench can take longer to warm up once bolted to a die.',
+      {
+        anchor: 'cast-in-heater-tooling-mass', sizingTool: 'castingWarmup',
+        answer: 'An 8 kg aluminum casting needs about 0.80 kW of average useful heat to rise 100 °C in 15 minutes. Heating a 12 kg steel tool through the same rise adds about 0.67 kW. Together they require about 1.47 kW before losses.',
+        tableNote: 'The example assumes 0.90 kJ/(kg·K) for aluminum and 0.50 for steel. Use actual alloy properties for final sizing. Include contact resistance, heat lost to the machine, temperature gradients and ongoing production loads in the design review.',
+        links: [
+          ['Mark the casting contact face and embedded zones', '#cast-in-heater-machining-clearance'],
+          ['Check platen temperature uniformity', '/heating-elements/cast-in-heaters/aluminum-platens/#platen-spread-and-setpoint'],
+        ],
+      },
+    ],
     specs: ['Casting outline, thickness, mating surface and any specified alloy or finish', 'Plate flatness or barrel outside diameter, split lines, fastening points and machining allowances', 'Voltage, wattage per zone, working temperature, duty and warm-up target', 'Terminal position, lead clearance and temperature sensor or control requirements'],
     selection: [
       'Specify the Casting, Contact Surface and Heater Zones',
@@ -3154,6 +3215,24 @@ export const products = [
     text: 'Complete thermocouple probes with a connection head for field wiring.',
     intro: 'A thermocouple with a connection head combines the sensing probe with a terminal enclosure for field wiring. Show the process mounting, installed insertion length, head orientation and available service clearance in the equipment drawing.',
     options: ['Threaded or flanged installation by the mating drawing', 'Direct process insertion or matched thermowell configuration by application', 'Terminal, cable entry and head clearance to suit the installation'],
+    entrySelection: [
+      'Can I raise the connection head without moving the thermocouple tip?',
+      'Suppose the head base is 100 mm above the seat and the tip is 300 mm below it. A thicker insulation jacket requires another 50 mm of external extension. The two replacement drawings below place the junction at different depths if the tip construction stays the same.',
+      {
+        anchor: 'complete-head-probe-extension',
+        answer: 'Yes, if the process mounting face and face-to-tip insertion stay fixed while the extension above the mount increases. Holding the overall length fixed instead moves the tip toward the mounting face.',
+        table: [
+          ['Head base to tip', 'Extension above seat', 'Tip insertion'],
+          ['450 mm', '150 mm', '300 mm, original depth retained.'],
+          ['400 mm', '150 mm', '250 mm, tip now 50 mm shallower.'],
+        ],
+        tableNote: 'Dimension the seat, insulation surface, head base and tip separately. Confirm neck support, head temperature, cover access, cable entry direction and insert length on the complete assembly drawing.',
+        links: [
+          ['Locate the insertion reference on the probe section', '#type-k-long-insertion-drawing'],
+          ['Check a replacement head housing only', '/temperature-sensors/accessories/connection-heads/'],
+        ],
+      },
+    ],
     specs: ['Sensor type, junction, process medium and continuous and peak temperatures', 'Mating thread or flange, installed insertion length and sheath dimensions', 'Head size, orientation, cable entry size and thread, and working temperature at the head', 'Terminal layout and instrument input, with thermowell bore and depth for thermowell installations'],
     comparison: [
       'Long-Insertion Type K Thermocouple Drawing',
@@ -3489,6 +3568,24 @@ export const products = [
     text: 'RTD plug and receptacle configurations matched to Pt100 or Pt1000 probe wiring.',
     intro: 'An RTD connector provides a detachable link between a resistance temperature probe and the instrument circuit. Specify the mating connector, keying and pin assignments for the chosen wire configuration. Include the conditions at the connector and the required cable or panel mounting.',
     options: ['Plug and socket or connector pair by the specified mating interface', 'Contact layout and termination by RTD wiring drawing', 'Cable exit, strain relief and mounting by installation requirements'],
+    entrySelection: [
+      'Can a replacement connector change a three-wire Pt100 reading?',
+      'In a simplified circuit where the residual equals the difference between the two path resistances, a 0.10 Ω imbalance corresponds to about 0.26 °C near 0 °C for a Pt100. This uses a local sensitivity of approximately 0.391 Ω/°C.',
+      {
+        anchor: 'rtd-connector-lead-imbalance',
+        answer: 'Yes. A three-wire input may depend on matched resistance in two compensated paths. Unequal contact resistance can leave a residual error even when the connector has the right pin count and the sensor itself is unchanged.',
+        table: [
+          ['Example added series resistance', 'Difference in the assumed model'],
+          ['0.05 Ω on each compensated path', '0 Ω difference from these contacts. Check the input’s total lead limit as well.'],
+          ['0.15 Ω on one path and 0.05 Ω on the other', '0.10 Ω difference. Check both connector halves and their terminations.'],
+        ],
+        tableNote: 'The actual sign and magnitude depend on the instrument circuit. Verify the sensor-side pin map, mating contact specification and full lead paths. A transmitter output on a similar connector needs a different evaluation.',
+        links: [
+          ['Review the three-wire input assumptions', '/temperature-sensors/rtd/#three-wire-rtd-lead-mismatch-and-input-model'],
+          ['Identify the M12 signal and pin assignments', '#rtd-m12-output-and-pinout'],
+        ],
+      },
+    ],
     specs: ['Mating connector reference or drawing, shell size, keying, coupling and contact layout', 'Pt100 or Pt1000 sensor configuration and 2-, 3- or 4-wire terminal assignments for both connector halves', 'Cable size and shielding, termination style, strain relief and panel or cable mounting', 'Ambient temperature, exposure, vibration or mating cycle requirements and quantity'],
     selection: [
       'Match the Mating Interface and RTD Pinout',
@@ -4177,6 +4274,24 @@ export const products = [
     text: 'Standalone field-wiring housings configured for a probe mount, cable entry and terminal insert.',
     intro: 'For a replacement thermocouple connection head, match the neck connection and cable-entry threads separately, then check the terminal insert or transmitter with its wiring and cover fitted. This page covers the head housing; identify whether the insert, gland and seals are also required. A matching port thread alone does not establish complete assembly fit or ingress protection.',
     options: ['Housing and cover dimensions by drawing', 'Probe-side thread and cable-entry orientation by assembly', 'Internal mounting layout for a terminal insert or transmitter'],
+    entrySelection: [
+      'Will the connection head close after adding a transmitter and wired terminals?',
+      'Suppose there is 38 mm from the mounting seat to the lowest part of the lid. A 30 mm transmitter on a 3 mm spacer leaves 5 mm. If the approved wiring route projects another 7 mm above the body, the assembled stack exceeds the available height by 2 mm.',
+      {
+        anchor: 'connection-head-cover-clearance',
+        answer: 'Check the installed height from the transmitter seat to the inside of the closed cover. Include the base, screws and routed conductors. The transmitter body alone can fit while a wire loop touches the lid.',
+        table: [
+          ['View to provide', 'What to dimension'],
+          ['Head section with lid closed', 'Seat, spacers, transmitter, terminal screws and wire clearance.'],
+          ['View through the open lid', 'Mounting centers, cable entry angle and access to the terminals.'],
+        ],
+        tableNote: 'Use the maximum installed envelope and minimum available space. Keep the specified wire bend radius, lid seal and connector access. Confirm the approved enclosure combination before replacing any certified components.',
+        links: [
+          ['Check the cable entry and probe neck separately', '#thermocouple-head-cable-and-neck-threads'],
+          ['Order the complete probe and head', '/thermocouples/connection-head/'],
+        ],
+      },
+    ],
     specs: ['Probe-side thread and seating geometry, cable-entry thread and gland clearance', 'Housing footprint, lid opening and internal mounting hole centers', 'Terminal insert or transmitter size, wiring clearance and gasket requirement', 'Head temperature, environment, material requirement and quantity'],
     selectionBeforeReferences: true,
     selection: [
@@ -4386,6 +4501,23 @@ export const products = [
     text: 'Ceramic protection tubes reviewed to furnace, kiln and thermocouple assembly drawings.',
     intro: 'A ceramic thermocouple protection tube surrounds a sensing element in a furnace or kiln. For a tube inquiry, send the tube and installed assembly drawings so the ceramic grade, wall dimensions, unsupported length and fit around the sensor can be reviewed together.',
     options: ['Ceramic grade reviewed against the furnace atmosphere and thermal cycle', 'Outer diameter, bore and closed-tip geometry by drawing', 'Mounting and support matched to the probe assembly'],
+    entrySelection: [
+      'Why does a replacement ceramic protection tube leave the thermocouple short of the tip?',
+      'Consider a tube reaching 500 mm from a common seat to its outer end. A 490 mm insert leaves a nominal 4 mm axial gap with a 6 mm bottom. With a 12 mm bottom the insert is 2 mm longer than the available cavity.',
+      {
+        anchor: 'ceramic-tube-closed-end-depth',
+        answer: 'Check the usable internal length from the insert seat to the closed end of the bore. Two ceramic tubes with equal external reach can have different bottom thicknesses and internal end profiles.',
+        table: [
+          ['Closed-end thickness', 'Usable internal depth', 'Fit of a 490 mm insert'],
+          ['6 mm', '494 mm', '4 mm nominal gap.'],
+          ['12 mm', '488 mm', '2 mm interference.'],
+        ],
+        tableNote: 'These figures assume flat ends on one axis. Use the actual internal profile, tolerances, thermal expansion and specified support arrangement. Confirm whether a gap or controlled seating is required. Avoid loading the brittle closed end.',
+        links: [
+          ['Check the nested tube diameters separately', '#ceramic-protection-tube-inner-and-outer-fit'],
+        ],
+      },
+    ],
     specs: ['Required ceramic grade if specified, outside and inside diameters, wall thickness and tip form', 'Overall and usable bore lengths, insertion depth and probe clearance at the closed end', 'Furnace gas, deposits, continuous and peak temperatures, and heat-up and cool-down cycles', 'Orientation, support and mounting positions, unsupported span and possible impact'],
     comparison: [
       'Compare Alumina and Silicon Carbide Protection Tubes',
@@ -4632,6 +4764,19 @@ export const products = [
     text: 'Flange-mounted immersion assemblies for process vessels and tanks.',
     intro: 'Specify the vessel flange and operating conditions when requesting a custom flanged immersion assembly.',
     options: ['Round or square flange connection by drawing', 'Element bundle and sheath options', 'Terminal enclosure requirements'],
+    entrySelection: [
+      'How much space is needed to withdraw a flanged immersion heater?',
+      'If the opposite wall is 1,500 mm from that face, the straight path is 50 mm short of the specified allowance. When the survey dimension starts at the back of the installed housing, add the housing projection to the survey distance before entering it below.',
+      {
+        anchor: 'flanged-heater-withdrawal-space', sizingTool: 'flangePull',
+        answer: 'Measure from the vessel mating face to the first fixed obstruction outside the vessel. A 1,200 mm insertion plus a 250 mm attached terminal housing takes 1,450 mm when the tip reaches the face. With another 100 mm for handling, the example needs 1,550 mm.',
+        tableNote: 'Use the maximum inward and outward projections on the same axis. Include protruding supports and fittings. Verify studs, lifting equipment, floor space and the full removal path on an approved service drawing. This check covers geometry only.',
+        links: [
+          ['Check the passing diameter at the vessel nozzle', '#flanged-heater-reduced-nozzle-clearance'],
+          ['Review the replacement drawing requirements', '#flanged-heater-installation-drawing'],
+        ],
+      },
+    ],
     specs: ['Flange standard, nominal size, pressure class, facing and bolt pattern', 'Liquid composition, working temperature, pressure and minimum liquid level', 'Insertion length from the flange face, bundle envelope and removal clearance', 'Terminal enclosure and entry orientation, voltage, phase and wattage'],
     comparison: [
       'Flanged Immersion Heater Replacement Checklist',
@@ -5175,6 +5320,19 @@ export const products = [
     text: 'Electric in-line assemblies for specified compressed air flow, pressure and outlet temperature.',
     intro: 'An in-line compressed air heater warms air as it flows through a chamber connected to the process line. Supply the flow range and its reference conditions, inlet pressure and temperature, target outlet temperature and allowable pressure drop. The chamber, fittings and protective controls are reviewed against the equipment specification.',
     options: ['Complete heater chamber with heating elements and terminal arrangement by drawing', 'Inlet and outlet connections and mounting by line layout', 'Temperature measurement, flow proving and limit interfaces by equipment specification'],
+    entrySelection: [
+      'Can I size a compressed air heater from the average flow of a pulsed nozzle?',
+      'At a matching reference density of 1.20 kg/m³, the flowing air mass is 0.012 kg/s. Multiplying by 1.005 kJ/(kg·K) and a 50 °C rise gives 0.603 kW. The pulse occupies one sixth of the cycle.',
+      {
+        anchor: 'compressed-air-heater-pulse-duty', sizingTool: 'airPulse',
+        answer: 'Use the flow during the pulse to estimate instantaneous air heating demand. At 600 reference L/min for 10 seconds each minute, the example requires about 603 W while air flows, even though the cycle average is only 100.5 W.',
+        tableNote: 'The calculation assumes dry air and zero flow between pulses. It excludes heater thermal storage, losses and startup delay. Verify outlet response, approved minimum flow, airflow proving and overtemperature protection before selecting the assembly.',
+        links: [
+          ['Convert between reference flow and actual line flow', '#compressed-air-heater-reference-and-line-flow'],
+          ['Review flow-dependent heater limits', '#compressed-air-heater-flow-and-heated-length'],
+        ],
+      },
+    ],
     specs: ['Minimum, normal and maximum air flow, with measurement units and reference temperature and pressure', 'Air quality and moisture, normal and maximum inlet conditions, target outlet temperature and allowable pressure drop', 'Design pressure, pipe connection drawings, installation orientation and required compliance documentation', 'Supply voltage and phase, control signals, temperature limit and minimum-flow protection requirements'],
     selection: [
       'Specify Air Flow, Temperature Rise and Pressure Requirements',
@@ -5219,6 +5377,18 @@ export const products = [
     text: 'Inline oil heaters for hydraulic, lubrication and heat-transfer circuits.',
     intro: 'An in-line oil heater transfers heat as oil flows through a chamber connected to the circuit. Provide the oil grade, flow range and temperature rise. Cold-start viscosity and low-flow conditions affect pressure drop and heat transfer at the element surface.',
     options: ['Heating chamber and element bundle by oil duty and line drawing', 'Flanged or threaded connections by circuit requirements', 'Temperature measurement and low-flow and limit interfaces by equipment specification'],
+    entrySelection: [
+      'How many kilowatts will raise 30 L/min of oil by 20 °C?',
+      'At 30 L/min the mass flow is 30 × 0.85 ÷ 60 = 0.425 kg/s. Multiplying mass flow by specific heat and the specified temperature rise gives 0.425 × 2 × 20 = 17 kW delivered to the oil.',
+      {
+        anchor: 'inline-oil-heater-flow-duty', sizingTool: 'oilDuty',
+        answer: 'With an inlet density of 0.85 kg/L and a mean specific heat of 2.0 kJ/(kg·K), the useful heat required is 17 kW. Use the oil supplier’s data for the actual grade and temperature interval.',
+        tableNote: 'This steady-flow estimate excludes heat losses. It does not establish a safe startup flow or heater rating. Check the pump curve at cold viscosity, pressure drop, oil film temperature, allowable loading and low-flow protection.',
+        links: [
+          ['Check the process ports and oil control range', '#inline-oil-heater-process-ports-and-control-range'],
+        ],
+      },
+    ],
     specs: ['Oil grade, viscosity versus temperature, density and allowable bulk or film temperature if specified', 'Minimum, normal and maximum flow, cold-start inlet temperature and target outlet temperature', 'Operating and design pressures, allowable pressure drop, pipe connections and service clearance', 'Supply voltage and phase, heat load and any flow proving, temperature limit and test requirements'],
     selection: [
       'Size the Heater Across the Oil Flow and Temperature Range',
@@ -5822,6 +5992,24 @@ export const products = [
     text: 'Flat-bodied air heating elements with fins, sized to the airflow path and installation envelope.',
     intro: 'A finned strip heater uses fins on a flat strip assembly to increase surface area for air heating. Choose the strip and fin envelope to suit the air path, support points and electrical clearances.',
     options: ['Strip length and mounting-hole centers by equipment drawing', 'Fin envelope with clearance for airflow and nearby parts', 'Terminal locations and lead or screw connection by specification', 'Material and surface loading review for the air temperature and process environment'],
+    entrySelection: [
+      'How many finned strip heaters fit side by side across a duct?',
+      'For a drawing example, assume a 300 mm clear width, 52 mm fin envelopes, 18 mm gaps and 15 mm clearance at each side. These are layout inputs for this example only.',
+      {
+        anchor: 'finned-strip-heater-bank-width',
+        answer: 'Use the widest fin envelope, the specified clear gap between adjacent heaters and both side clearances. A bank of four strips has three internal gaps. Keep terminal and withdrawal space on a separate view.',
+        table: [
+          ['Proposed layout', 'Total occupied width', 'Result in 300 mm'],
+          ['Four heaters', '4 × 52 + 3 × 18 + 2 × 15 = 292 mm', '8 mm remains.'],
+          ['Five heaters', '5 × 52 + 4 × 18 + 2 × 15 = 362 mm', '62 mm short.'],
+        ],
+        tableNote: 'Confirm spacing, supports, airflow profile, approved mounting orientation and allowable surface loading with the selected heater drawing. Mechanical space alone does not establish permissible bank power.',
+        links: [
+          ['Check the effect of airflow through the fin bank', '#finned-strip-duct-airflow'],
+          ['Check rectangular duct velocity', '/heating-elements/duct-heaters/#duct-heater-face-velocity'],
+        ],
+      },
+    ],
     specs: ['Overall length, strip width, fin height and mounting centers', 'Minimum and maximum airflow, inlet and outlet temperatures', 'Supply voltage, phase, target wattage and duty cycle', 'Terminal clearance, air direction and installation orientation'],
     comparison: [
       'Check Duct Airflow Across Finned Strip Heaters',
@@ -5981,6 +6169,23 @@ export const products = [
     text: 'Molybdenum disilicide furnace elements configured to the furnace envelope and terminal layout.',
     intro: 'A MoSi2 heating element uses molybdenum disilicide as the resistive heating material. For a custom element, show the heated section, cold terminal legs, wall openings and supports. Supply the original electrical requirements and furnace conditions.',
     options: ['U-shaped element geometry and terminal sections by drawing', 'Leg centers, lengths and mounting clearances matched to the furnace', 'Material grade and electrical characteristics reviewed by operating duty'],
+    entrySelection: [
+      'Will a replacement U-shaped MoSi₂ element fit if each terminal fits its hole?',
+      'For illustration, take two 18 mm legs on 60 mm centers and two 20 mm openings on 64 mm centers. Centering the element between the openings leaves a 2 mm offset at each leg, greater than the 1 mm radial clearance available.',
+      {
+        anchor: 'mosi2-terminal-hole-pitch',
+        answer: 'Check the spacing of both terminal legs against the passage brick. Even when each hole is larger than a leg, a mismatch in center distance can prevent the two legs from entering together.',
+        table: [
+          ['Drawing check', 'Example calculation'],
+          ['Clearance around each centered leg', '(20 − 18) ÷ 2 = 1 mm per side.'],
+          ['Best symmetric alignment of the leg pair', '(64 − 60) ÷ 2 = 2 mm offset per leg. The pair cannot pass in this geometry.'],
+        ],
+        tableNote: 'This is a cold geometry example for parallel circular legs and openings. Check tolerances, straightness, thermal movement, support hardware and the specified passage clearances. Do not force the legs into alignment.',
+        links: [
+          ['Identify the hot section and terminal diameters', '#mosi2-terminal-diameter-and-passage-brick'],
+        ],
+      },
+    ],
     specs: ['Hot-section diameter and length, terminal diameter and length, leg centers and bend envelope', 'Furnace wall thickness, openings, orientation, support geometry and clearance', 'Normal and peak temperature, atmosphere, contaminants and heating cycle', 'Original grade, electrical requirements, terminal connections and circuit arrangement'],
     selection: [
       'Dimension the Hot Section and Cold Terminal Legs',
@@ -6213,6 +6418,23 @@ export const products = [
     text: 'Flat and trough ceramic radiant emitters configured to the heating zone, mounting and electrical layout.',
     intro: 'A ceramic infrared heating element uses a resistance conductor in a ceramic body to radiate heat toward a work surface. For a custom emitter, send the machine drawing, target material and working distance. Include the required heating cycle and power for each zone.',
     options: ['Flat or trough emitting face by heating-zone layout', 'Element outline, rear mounting and lead exit by drawing', 'Single emitter or multi-element array by electrical and mechanical requirements'],
+    entrySelection: [
+      'Will the same ceramic infrared heater bank keep up if the conveyor runs faster?',
+      'Divide total bank input in kJ/s by line speed in m/s. To compare two runs, keep the heated width, product spacing, material and reflector arrangement on the same test sheet.',
+      {
+        anchor: 'ceramic-emitter-line-energy',
+        answer: 'At fixed input power, increasing conveyor speed reduces electrical energy supplied per metre of product travel. A 6 kW bank at 3 m/min supplies 120 kJ per metre. At 5 m/min it supplies 72 kJ per metre, a 40% reduction.',
+        table: [
+          ['Conveyor setting', 'Time per metre', 'Energy input at 6 kW'],
+          ['3 m/min', '20 s', '6 × 20 = 120 kJ/m'],
+          ['5 m/min', '12 s', '6 × 12 = 72 kJ/m'],
+        ],
+        tableNote: 'This compares electrical input per metre of travel. Actual absorbed energy and surface temperature depend on emitter temperature, coverage, spacing, reflectors and absorption. Validate the result on the moving product.',
+        links: [
+          ['Check the physical emitter array span', '#ceramic-ir-emitter-array-span'],
+        ],
+      },
+    ],
     specs: ['Emitter face dimensions and profile, mounting opening and clip or bracket details', 'Target material and size, stand-off distance, emitter spacing and reflector layout', 'Starting and target surface temperatures, line speed or dwell time and duty cycle', 'Voltage and wattage per element, zone wiring, lead clearance and any required sensor connection'],
     selection: [
       'Lay Out the Ceramic Emitter and Heating Zone',
@@ -6250,6 +6472,23 @@ export const products = [
     text: 'Ceramic heating configurations sized to your electrical and thermal requirements.',
     intro: 'For a ceramic or PTC element, describe supply voltage, target temperature and how the heater transfers heat in your equipment.',
     options: ['PTC and resistive ceramic formats', 'Contact and air-heating assemblies', 'Mechanical interface by drawing'],
+    entrySelection: [
+      'Why does a PTC ceramic heater draw different power on the bench and in the machine?',
+      'For example, a 24 V DC heater drawing a steady 1.2 A in free air takes 28.8 W. If it draws 2.0 A on a cooled plate at the same terminal voltage, it takes 48 W. These illustrative readings describe two thermal conditions of the assembly.',
+      {
+        anchor: 'ptc-heater-mounted-output',
+        answer: 'A PTC heater changes resistance as its ceramic temperature changes. A cold mounting plate can draw heat away from the ceramic, so the electrical operating point can differ from a free-air test at the same voltage.',
+        table: [
+          ['Test condition', 'Data needed for a repeatable comparison'],
+          ['Free air', 'Ambient temperature, orientation, airflow and stabilized input.'],
+          ['Mounted in service', 'Plate material and temperature, interface pressure, heat removal and stabilized input.'],
+        ],
+        tableNote: 'Record the initial temperature, contact area, interface material, applied load, airflow and time to stabilize. Check the cold-start peak and its duration separately. A steady reading cannot establish the required starting current.',
+        links: [
+          ['Review startup and steady-state requirements', '#ptc-heater-cold-start-and-power'],
+        ],
+      },
+    ],
     specs: ['Supply voltage and tolerance, cold-start current limit and target temperature', 'Mounting envelope, lead clearance and required thermal contact or airflow', 'Minimum ambient temperature, expected heating load and duty cycle', 'Control, temperature sensing and protection requirements'],
     comparison: [
       'Check PTC Cold-Start Current and Operating Power',
@@ -6416,6 +6655,24 @@ export const products = [
     text: 'Heating cable configurations for temperature maintenance and equipment protection.',
     intro: 'A heat trace cable supplies heat along a pipe or equipment surface to offset heat loss. Compare its output at the required maintenance temperature with that heat loss. Check continuous and intermittent exposure, the actual supply voltage and cold-start circuit requirements separately.',
     options: ['Constant-wattage and self-regulating inquiries', 'Pipe, vessel and equipment heating', 'Termination and control requirements'],
+    entrySelection: [
+      'Will a 20 W/m self-regulating cable cover a pipe loss of 15 W/m?',
+      'For a hypothetical 30 m uniform insulated pipe, the loss at the design condition is 450 W. The output curve below illustrates why quoting a single nominal cable rating can lead to the wrong selection.',
+      {
+        anchor: 'heat-trace-output-at-maintain-temperature',
+        answer: 'Check the cable output curve at the required pipe temperature and supply voltage. If the 20 W/m label applies at 10 °C and the same cable delivers 12 W/m at the required 50 °C, a single straight run falls short by 3 W per metre.',
+        table: [
+          ['Illustrative pipe temperature', 'Cable output', 'Output along 30 m'],
+          ['10 °C label condition', '20 W/m', '600 W at that condition.'],
+          ['50 °C maintenance condition', '12 W/m', '360 W, leaving a 90 W shortfall at the specified duty.'],
+        ],
+        tableNote: 'Use the actual output curve for the pipe material and installation. Include valves, supports, insulation condition, voltage, cold-start current, allowable circuit length and exposure limits in the design review.',
+        links: [
+          ['Check exposure temperature and cable voltage', '#heat-trace-exposure-and-voltage-reference'],
+          ['Decide whether pipe branches need separate controls', '/temperature-controls/heat-trace-controllers/#heat-trace-controller-two-branches'],
+        ],
+      },
+    ],
     specs: ['Pipe diameter, material, length and fittings, or vessel dimensions', 'Required maintenance temperature, minimum startup ambient, continuous and intermittent exposure temperatures, durations and power state', 'Insulation material and thickness, location and weather exposure', 'Actual supply voltage range, circuit length, sensor location and termination requirements'],
     selection: [
       'Industrial Heat Trace Cable Application Inputs',
@@ -6640,6 +6897,19 @@ export const products = [
     text: 'Compact anti-condensation heaters configured for electrical and instrumentation cabinets.',
     intro: 'An electrical enclosure heater adds heat inside a cabinet to help limit condensation as conditions change. The required wattage depends on how the enclosure loses heat and the conditions inside and around it. Send the cabinet drawing, minimum ambient temperature, humidity exposure and the required temperature or humidity control.',
     options: ['Finned heater envelope, mounting and lead exit by cabinet layout', 'Supply voltage and required watts by project conditions', 'Thermostat or humidity control interface reviewed with the enclosure circuit'],
+    entrySelection: [
+      'Why can an electrical enclosure need more heat after shutdown?',
+      'Use the installed cabinet’s total heat loss per degree, including the exposed area. At 8 W/K and a 15 °C difference between inside and outside, the loss is 8 × 15 = 120 W. Count only equipment heat released inside the enclosure.',
+      {
+        anchor: 'cabinet-shutdown-heat-loss', sizingTool: 'cabinetLoss',
+        answer: 'Internal equipment often supplies heat while running. If a cabinet loses 120 W at the target conditions, 90 W of equipment heat leaves a 30 W shortfall. With only 10 W of standby heat, the shortfall rises to 110 W.',
+        tableNote: 'This steady-state estimate assumes the same heat loss coefficient in both modes. Recalculate if fans or vents change state. Zero additional heat at the target air temperature does not rule out condensation on a cold wall. Check the dew point and heater output under actual mounting conditions.',
+        links: [
+          ['Compare the coldest surface with the dew point', '#enclosure-dew-point-check'],
+          ['Check heater startup and installed output', '#enclosure-heater-power-inrush-and-mounting'],
+        ],
+      },
+    ],
     specs: ['Cabinet dimensions, material, installation location, ventilation and insulation', 'Minimum outside temperature, humidity, target internal conditions and installed equipment heat load', 'Mounting orientation, clearance, permissible nearby component temperatures and cable routing', 'Supply voltage, wattage if known, control scheme and applicable project requirements'],
     selectionBeforeReferences: true,
     dewPointCheck: true,
@@ -6973,6 +7243,24 @@ export const products = [
     text: 'Heater power control modules specified to the AC load, input signal and cabinet.',
     intro: 'An SCR power controller adjusts AC power delivered to a heater load. Provide supply voltage and phase, load current, heater construction and the command signal. The firing mode and heat dissipation requirements depend on the load, controls and cabinet conditions.',
     options: ['Controller configuration by supply phase and heater load', 'Firing mode and signal interface reviewed against the control specification', 'Cooling, mounting and alarm interfaces by equipment layout'],
+    entrySelection: [
+      'Will a 12 mA command deliver half power through an SCR heater controller?',
+      'At 12 mA the input is halfway through a 4–20 mA span. For an ideal 8 kW fixed-resistance load, compare the two possible transfer functions below. Assume zero minimum output, full available voltage at 100% and no active limiting.',
+      {
+        anchor: 'scr-heater-command-scaling',
+        answer: 'Only if the configured input is linear from 4 to 20 mA and the output is proportional to power over that span. A controller regulating RMS voltage can deliver a different power fraction at the same command.',
+        table: [
+          ['Controller mapping', 'Output at the midpoint', 'Ideal load power'],
+          ['Linear in power', '50% of full power', '8 × 0.50 = 4 kW'],
+          ['Linear in load RMS voltage', '50% of full RMS voltage', '8 × 0.50² = 2 kW'],
+        ],
+        tableNote: 'Include the signal range, control variable, limits and feedback settings from the original controller. A measured current command alone cannot establish actual heater power or the required line current rating.',
+        links: [
+          ['Compare RMS current and burst duty', '#scr-burst-duty-average-power-and-rms'],
+          ['Verify the phase and load configuration', '#scr-power-controller-phase-configuration'],
+        ],
+      },
+    ],
     specs: ['Supply voltage, phase, frequency and wiring arrangement', 'Heater type, rated load per circuit and cold and operating current if known', 'Command signal, required firing mode, load monitoring and alarm or interlock requirements', 'Cabinet temperature, ventilation, orientation, space, protective devices and documentation'],
     selection: [
       'Match the AC Load, Firing Mode and Cabinet',
@@ -7125,6 +7413,24 @@ export const products = [
     text: 'Thermocouple transmitter and compatible receiver or gateway configurations for remote temperature monitoring.',
     intro: 'A wireless thermocouple system sends readings from a thermocouple transmitter to a compatible receiver or gateway. Specify the probe input, number of points and reporting interval. Provide the equipment layout and receiving interface so the transmitter, receiver and site requirements can be reviewed together.',
     options: ['Transmitter and compatible receiver or gateway by project needs', 'Thermocouple input and probe connection by measurement point', 'Power, reporting interval and data interface reviewed for the installation'],
+    entrySelection: [
+      'Can a wireless thermocouple miss a 20-second temperature excursion?',
+      'Consider a temperature rise from 12:00:10 to 12:00:30. With samples exactly on the minute, both surrounding readings can appear normal. A separate peak-capture feature would need its own documented sampling rate.',
+      {
+        anchor: 'wireless-thermocouple-short-excursion',
+        answer: 'Yes. A transmitter taking one instantaneous sample per minute can miss a 20-second excursion between readings. Uploading all stored readings later cannot recover an event the sensor never captured.',
+        table: [
+          ['Required outcome', 'What to verify in a proposed system'],
+          ['Find the peak after a batch', 'Check how often the device measures and whether it stores a maximum, an average or a single reading.'],
+          ['Notify an operator during the excursion', 'Include measurement, alarm evaluation, radio transmission and notification delays in the time budget.'],
+        ],
+        tableNote: 'Specify the shortest event of interest, probe response, acquisition interval, filtering, stored values and maximum acceptable alarm delay. Verify how local alarms and buffered data behave during loss of radio coverage.',
+        links: [
+          ['Separate sample time from wireless reporting time', '#wireless-thermocouple-receiver-and-reporting'],
+          ['Check behavior during a dropout', '#wireless-thermocouple-link-interruption'],
+        ],
+      },
+    ],
     specs: ['Number of measuring points, thermocouple type, sensor junction, probe range and connector', 'Transmitter and receiver locations, operating conditions, obstructions and movement', 'Power source, reporting interval, event or alarm requirements and expected behavior during data gaps', 'Requested receiver or gateway interface, site requirements for radio use, and data integration requirements'],
     comparison: [
       'Choose a Wireless Thermocouple or a Wired 4–20 mA Loop',
@@ -7830,6 +8136,24 @@ export const products = [
     text: 'Heat trace controllers for pipe freeze protection and process temperature maintenance, selected by circuit load and sensing layout.',
     intro: 'A heat trace controller switches and monitors electric tracing circuits used to protect pipes against freezing or maintain process temperature. Select it from the cable schedule, sensing method and required alarm response for each circuit.',
     options: ['Single- or multi-circuit configuration reviewed with the circuit schedule', 'Ambient or pipe-surface sensing and setpoints by application', 'Switching, enclosure, alarm and monitoring requirements reviewed with the controls drawing'],
+    entrySelection: [
+      'Can one heat trace controller maintain two pipe branches at the same temperature?',
+      'For example, one pipe runs indoors continuously while the other ends at an outdoor valve with intermittent flow. A shared supply voltage and pipe diameter give little information about how those points cool after flow stops.',
+      {
+        anchor: 'heat-trace-controller-two-branches',
+        answer: 'One switched output applies the same heat command to both branches. A sensor on a sheltered return line may reach its setpoint while a wind-exposed branch still needs heat. Compare the branch conditions before grouping the circuits.',
+        table: [
+          ['Field condition', 'Control question'],
+          ['Similar exposure and flow on both runs', 'Can one representative sensor keep both branches within their permitted temperature bands through startup and shutdown?'],
+          ['Branches with different heat losses or independent setpoints', 'Specify independent control loops if each branch must respond separately. Check available outputs and contactor ratings.'],
+        ],
+        tableNote: 'Provide a circuit schedule with cable type, cold-start current, sensor location and switching hardware for each branch. Check how the selected controller uses multiple inputs and responds to a failed sensor.',
+        links: [
+          ['Check the number of controlled outputs and sensor inputs', '#heat-trace-controller-sensor-input-and-alarm-contact'],
+          ['Compare heat trace cable output with pipe losses', '/heating-elements/heating-cables/#heat-trace-output-at-maintain-temperature'],
+        ],
+      },
+    ],
     specs: ['Cable type, circuit count and lengths, rated voltage, operating load and cold-start current per circuit', 'Freeze-protection or process maintenance temperatures, minimum ambient and insulation layout', 'Sensor type and location, channel assignments, control and alarm setpoints', 'Panel location, environment, load switching, circuit protection and remote alarm or monitoring interface requirements'],
     selection: [
       'Match the Controller to the Cable and Sensing Layout',
@@ -7940,6 +8264,23 @@ export const products = [
     text: 'Brew kettle heating elements sized for the vessel connection, wort duty, minimum fill and cleaning arrangement.',
     intro: 'A brew kettle heating element transfers heat directly to the liquid in an electric brewing vessel. Select the heated area and tube shape for the thermal duty, available clearance and lowest operating liquid level. Include any requirements for cleaning around the element and through the vessel connection.',
     options: ['Clamp or other documented vessel connections reviewed by mating drawing', 'Tube geometry and heated surface reviewed for watt density, whole-vessel clearance and cleaning access', 'Wattage, supply and termination configuration matched to the equipment specification'],
+    entrySelection: [
+      'Will a kettle element that heats the batch on time also meet the boil-off target?',
+      'For a water-only example near atmospheric pressure, heating 50 kg from 20 to 100 °C in one hour needs about 4.64 kW before losses. Evaporating 5 kg each hour at boiling requires about 3.13 kW before losses.',
+      {
+        anchor: 'brew-kettle-hold-and-boil',
+        answer: 'Check the two duties separately. Heating the batch raises its temperature. Once the liquid reaches its boiling point, evaporation requires additional energy even when the thermometer reading stays almost constant.',
+        table: [
+          ['Target', 'Useful heat calculation'],
+          ['One-hour heat-up', '50 × 4.18 × 80 ÷ 3,600 ≈ 4.64 kW'],
+          ['Boil-off at 5 kg/h', '5 × 2,257 ÷ 3,600 ≈ 3.13 kW'],
+        ],
+        tableNote: 'The example assumes 4.18 kJ/(kg·K) for liquid water and 2,257 kJ/kg for vaporization. These stages occur in sequence. Verify actual wort properties, elevation, kettle losses, minimum element cover and the required boil rate.',
+        links: [
+          ['Check the installed coil reach and obstructions', '#brew-kettle-reach-width-and-obstruction-check'],
+        ],
+      },
+    ],
     specs: ['Brew kettle dimensions, batch volume, minimum liquid level and initial and target temperatures', 'Liquid and boil duty, residues or fouling concerns and required sheath material and finish', 'Vessel connection, sealing interface, insertion envelope, cleaning method and access', 'Voltage, phase, wattage, terminal arrangement, and level and temperature protection requirements'],
     selection: [
       'Size the Heated Surface and Check Kettle Fit',
@@ -8391,6 +8732,18 @@ export const products = [
     text: 'Aluminum heating plates with a machined tooling face and defined zones and sensor positions.',
     intro: 'An aluminum platen heater transfers heat through a machined face into a tool or workpiece. Draw the contact area, clamp positions and any cold edges or openings before laying out heating zones. Review sensor positions and face temperature uniformity for the loaded process.',
     options: ['Cast-in element or machined plate with cartridge bores by drawing', 'Contact face and heating zones matched to the required tool', 'Sensor bores, terminal routing and service access by assembly layout'],
+    entrySelection: [
+      'Can a platen with a 4 °C temperature spread fail a 180 ±3 °C requirement?',
+      'For a loaded press, record the coldest and hottest readings on a defined grid at the same point in the cycle. Subtract the two extremes to get spread. Compare each extreme separately with the target to check absolute deviation.',
+      {
+        anchor: 'platen-spread-and-setpoint', sizingTool: 'platenRange',
+        answer: 'Yes. A surface map from 182 to 186 °C has only 4 °C of spread, yet its hottest point exceeds the 183 °C upper limit by 3 °C. The same spread from 178 to 182 °C fits inside the specified band.',
+        tableNote: 'The calculator checks only the entered readings. Agree on the usable face, edge exclusions, tooling, clamping load, soak time, sensor method and uncertainty before treating a temperature map as acceptance evidence.',
+        links: [
+          ['Check the mounting pattern and electrical rating', '#aluminum-platen-part-number-voltage-and-hole-layout'],
+        ],
+      },
+    ],
     specs: ['Plate dimensions, alloy requirement, face flatness and surface finish', 'Tooling and fastening pattern, loads, bore depths and expansion clearance', 'Operating temperature, heat-up time, duty and allowed temperature variation across the face', 'Voltage and power per zone, sensor positions and terminal access'],
     selection: [
       'Specify the Tooling Face, Heater Layout and Acceptance Test',
@@ -8485,6 +8838,23 @@ export const products = [
     text: 'Formed tubular electric defrost elements matched to evaporator coils and their mounts.',
     intro: 'An evaporator defrost heater melts frost on the coil during the equipment’s defrost cycle. Match the original heated span and mounting points to the coil geometry. Include the airflow path, drain location and space around the cold ends and lead seals.',
     options: ['Formed sheath profile and clips by evaporator drawing', 'Heated section, cold ends and lead routing by installed fit', 'Voltage, power and cycle by equipment specification'],
+    entrySelection: [
+      'Can a replacement defrost heater leave frost at one end of the evaporator?',
+      'Suppose the intended heating path runs from 50 to 550 mm along the tube from a fixed reference. Moving the start of a 500 mm active section by 30 mm moves its far end by the same amount.',
+      {
+        anchor: 'defrost-heater-active-position',
+        answer: 'Check where the heated span starts relative to the first mounting clip. Two elements can have the same total length, watts and heated length while their active sections cover different rows of the coil.',
+        table: [
+          ['Active section along the tube', 'Coverage of the 50–550 mm target'],
+          ['Original from 50 to 550 mm', 'Full 500 mm of overlap.'],
+          ['Replacement from 80 to 580 mm', '470 mm of overlap. The first 30 mm is outside the active span.'],
+        ],
+        tableNote: 'Compare the developed tube path, bends, attachment points, drain area and termination sensor with the equipment drawing. Uneven frost can also involve airflow, drainage or control timing. The example identifies one possible mismatch.',
+        links: [
+          ['Map the heater to the evaporator coil and circuit', '#evaporator-defrost-coil-and-circuit'],
+        ],
+      },
+    ],
     specs: ['Evaporator model and drawing, fin pack envelope, mounting datum and original element reference', 'Tube diameter, leg spacing, bend radii, clip positions and heated and unheated lengths', 'Voltage and power per circuit, cycle limits and termination control requirements', 'Lead length and exit, seal arrangement and moisture or cleaning exposure'],
     selection: [
       'Match the Coil Geometry and the Defrost Circuit',
@@ -8651,6 +9021,23 @@ export const products = [
     text: 'Thin adhesive-backed temperature sensors for compatible flat or curved surfaces.',
     intro: 'A self-adhesive thermocouple holds its sensing junction against a surface with a thin adhesive-backed pad. Review adhesion, local temperature and heat transfer at the measurement point. The adhesive and lead insulation set limits alongside the thermocouple type.',
     options: ['Pad shape and junction placement by measurement layout', 'Adhesive and lead insulation matched to the installed surface and temperature', 'Lead length, polarity and termination by instrument'],
+    entrySelection: [
+      'Will a self-adhesive thermocouple measure the center of a narrow target?',
+      'For example, a 20 mm long patch has its junction 6 mm from the lead end. Centering the patch over a 4 mm wide target puts the junction 4 mm away from the center, beyond the target’s 2 mm half-width.',
+      {
+        anchor: 'adhesive-thermocouple-junction-offset',
+        answer: 'Locate the junction within the patch before centering the adhesive. An offset junction can land outside a narrow test area even when the entire patch bonds to the surrounding surface.',
+        table: [
+          ['Placement reference', 'Result along the patch axis'],
+          ['Patch midpoint at target center', 'The 10 mm midpoint is 4 mm from the junction.'],
+          ['Junction at target center', 'The patch needs 6 mm of bonding surface on the lead side and 14 mm on the opposite side.'],
+        ],
+        tableNote: 'Request a junction location and tolerance from the supplier. Mark the lead direction, bond area, strain relief and permissible surface preparation. Verify that the patch and leads do not significantly change the local temperature.',
+        links: [
+          ['Distinguish patch size from junction location', '#adhesive-thermocouple-patch-footprint-and-lead-strip'],
+        ],
+      },
+    ],
     specs: ['Thermocouple type, junction placement, pad dimensions and minimum usable surface area', 'Substrate material, curvature, finish, cleaning exposure and surface preparation requirements', 'Normal and peak pad temperatures, thermal cycling and expected service duration', 'Lead routing, strain relief, mating connector and required measurement response'],
     selection: [
       'Match the Adhesive Pad to the Surface and Heat Cycle',
@@ -8886,6 +9273,23 @@ export const products = [
     text: 'Fixed noncontact infrared sensors with a thermocouple-compatible output for a specified temperature input.',
     intro: 'An infrared thermocouple sensor estimates surface temperature from infrared radiation and supplies a signal intended for a specified thermocouple input. Match the sensor’s calibrated span and output to the receiving instrument. Check the target emissivity and optical path at the installed distance.',
     options: ['Thermocouple-compatible output matched to the instrument input', 'Optics selected for target size and working distance', 'Fixed mounting and cable configuration by equipment drawing'],
+    entrySelection: [
+      'Will an infrared thermocouple still see the target when the web moves sideways?',
+      'For example, a 20 mm strip with a 14 mm spot centered on it has 3 mm of nominal margin per side. A 4 mm sideways shift places the spot edge 1 mm beyond the strip at normal incidence.',
+      {
+        anchor: 'infrared-target-motion',
+        answer: 'Check the viewing spot at the actual working distance against the narrowest target and maximum lateral movement. A spot that just fits a centered strip can include background whenever the strip wanders.',
+        table: [
+          ['Maximum lateral shift', 'Remaining geometric margin at the nearer edge'],
+          ['2 mm', '(20 − 14) ÷ 2 − 2 = 1 mm.'],
+          ['4 mm', '(20 − 14) ÷ 2 − 4 = −1 mm. Background can enter the spot.'],
+        ],
+        tableNote: 'Use the specified spot definition and energy fraction for the actual optics. Include alignment error, angle, emissivity and background temperature. The geometric margin alone cannot predict the indicated temperature.',
+        links: [
+          ['Check the sensor calibration band and target requirements', '#infrared-thermocouple-calibration-band-and-target'],
+        ],
+      },
+    ],
     specs: ['Surface material, finish, emissivity, temperature span and required response', 'Target dimensions, working distance, angle, background radiation and any window', 'Receiving instrument model, output curve, polarity and reference compensation', 'Mounting dimensions, sensor ambient, cable route and acceptance requirements'],
     selection: [
       'Match the Optical Target and the Temperature Input',
@@ -11876,6 +12280,24 @@ export const products = [
     text: 'PTFE flanged heaters for chemical immersion service with the wetted construction and vessel interface reviewed by drawing.',
     intro: 'A PTFE flanged immersion heater combines a vessel flange with a heating assembly specified for its wetted surfaces. Mark which surfaces require PTFE on the heater drawing and supply the complete bath chemistry. Review the flange, sealing materials, active span and thermal conditions separately for the installed duty.',
     options: ['PTFE-covered wetted geometry by chemical and mechanical review', 'Flange connection, facing and seal by approved vessel drawing', 'Element circuits, active span and dry-side connection by heater layout'],
+    entrySelection: [
+      'Will a PTFE flanged heater pass through a lined vessel nozzle?',
+      'Consider a 100 mm unlined bore with a uniform 3 mm lining on each side. Its finished diameter is 94 mm. A 92 mm bundle fits the nominal opening, but a 96 mm rigid spacer would prevent straight insertion.',
+      {
+        anchor: 'ptfe-flange-lined-nozzle',
+        answer: 'Measure the smallest finished opening after lining and compare it with the largest part that must pass through it. A nominal flange size cannot establish this clearance.',
+        table: [
+          ['Passing feature', 'Centered radial clearance in a 94 mm opening'],
+          ['92 mm finished bundle', '(94 − 92) ÷ 2 = 1 mm before tolerances.'],
+          ['96 mm support ring', '(94 − 96) ÷ 2 = −1 mm. The ring interferes.'],
+        ],
+        tableNote: 'Use measured limits at the lining return, joint and nozzle throat. Include coating thickness on the heater and any support rings in the maximum passing diameter. Check wetted coverage and gasket compatibility separately. Never force the assembly against the liner.',
+        links: [
+          ['Review wetted PTFE coverage', '#ptfe-flanged-heater-wetted-construction'],
+          ['Check external withdrawal room', '/heating-elements/immersion-heaters/flanged/#flanged-heater-withdrawal-space'],
+        ],
+      },
+    ],
     specs: ['Bath and cleaning composition, concentrations, temperature range, and operating and design conditions', 'Flange pattern, face, seal requirements and space to withdraw the assembly', 'Required PTFE coverage, exposed metals and other wetted materials by drawing', 'Lowest liquid level, movement around the bundle, voltage, power and protection requirements'],
     selection: [
       'Specify the PTFE Coverage and Vessel Interface',
@@ -11996,6 +12418,23 @@ export const products = [
     text: 'Thermocouple connector options for PCB mounting, with solder footprint and mating plug details by instrument drawing.',
     intro: 'A board-mounted thermocouple socket accepts a matching probe plug and connects it to the input circuit on the printed circuit board. Send the connector and board drawings together. Identify the alloy contacts, allowed mechanical loads, board footprint and location of the reference-junction measurement.',
     options: ['Mating connector format and contact materials by thermocouple type', 'Board solder terminals and mounting orientation by footprint', 'Housing and retention requirements by enclosure design'],
+    entrySelection: [
+      'Can a board-mounted thermocouple socket introduce an error near a hot regulator?',
+      'Consider two inputs on one board. The first socket sits near a power regulator and the second near the air inlet. Both channels share a compensation sensor. Compare the temperatures at the actual metal transitions with the sensor temperature after the board warms up.',
+      {
+        anchor: 'pcb-connector-cold-junction-location',
+        answer: 'Yes. If the thermocouple-to-copper transitions run warmer than the cold-junction sensor, the input can apply the wrong compensation even with the right socket footprint and polarity.',
+        table: [
+          ['Test condition', 'What to compare'],
+          ['Cold board and stable reference input', 'Record each channel and its reported cold-junction temperature.'],
+          ['Board at normal electrical load', 'Repeat with the same reference setup. Look for drift tied to channel position, airflow or nearby dissipation.'],
+        ],
+        tableNote: 'Supply a board layout showing heat sources, airflow, contact materials and the compensation sensor. A temperature difference on the board is not a direct specification of the indicated error. The conversion depends on the thermocouple curve and the complete circuit.',
+        links: [
+          ['Verify mounting orientation and PCB footprint', '#pcb-thermocouple-connector-footprint'],
+        ],
+      },
+    ],
     specs: ['Thermocouple type, mating blade dimensions, keying and contact polarity', 'Selected mounting variant and revision, PCB pad or hole pattern, pin spacing, solder method and board thickness', 'Connector orientation, panel or housing clearance, board retention and insertion force requirements', 'Location of reference-junction sensing, board temperature conditions and quantity'],
     selection: [
       'Match the Plug Interface to the Board Footprint',

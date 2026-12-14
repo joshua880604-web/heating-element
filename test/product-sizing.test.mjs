@@ -433,3 +433,63 @@ test('a longer recovery period lowers the added water load while holding demand 
   assert.equal(check('curingRecovery', { minutes: 60 }).total, energy + 0.4);
   assert.throws(() => check('curingRecovery', { minutes: 0 }), RangeError);
 });
+
+test('casting warm-up adds the tooling capacity but allows a casting-only estimate', () => {
+  const result = check('castingWarmup');
+  assert.equal(result.body, 0.8);
+  assert.ok(Math.abs(result.total - 1320 / 900) < 1e-10);
+  assert.equal(check('castingWarmup', { tool: 0 }).total, result.body);
+  assert.equal(check('castingWarmup', { minutes: 30 }).total, result.total / 2);
+  assert.throws(() => check('castingWarmup', { minutes: 0 }), RangeError);
+});
+
+test('enclosure losses are offset independently in each operating state', () => {
+  const result = check('cabinetLoss');
+  assert.equal(result.gross, 120);
+  assert.equal(result.running, 30);
+  assert.equal(result.idle, 110);
+  assert.equal(check('cabinetLoss', { running: 130 }).running, 0);
+  assert.equal(check('cabinetLoss', { ua: 0.1, delta: 0.2, idle: 0.02 }).idle, 0);
+  assert.throws(() => check('cabinetLoss', { delta: -1 }), RangeError);
+});
+
+test('platen spread and deviation from setpoint are independent', () => {
+  const result = check('platenRange');
+  assert.equal(result.spread, 4);
+  assert.equal(result.deviation, 6);
+  assert.equal(result.over, 3);
+  assert.equal(check('platenRange', { low: 176.999, high: 181 }).over, 0.001);
+  assert.equal(check('platenRange', { low: 177, high: 183 }).over, 0);
+  assert.throws(() => check('platenRange', { high: 181 }), /Lowest/);
+});
+
+test('intermittent compressed air uses instantaneous reference flow before time averaging', () => {
+  const result = check('airPulse');
+  assert.ok(Math.abs(result.peak - 0.603) < 1e-10);
+  assert.ok(Math.abs(result.average - 0.1005) < 1e-10);
+  assert.equal(check('airPulse', { on: 60 }).average, result.peak);
+  assert.throws(() => check('airPulse', { on: 61 }), /cycle/);
+});
+
+test('flange removal includes protruding housing and handling allowance once', () => {
+  assert.equal(check('flangePull').margin, -50);
+  assert.equal(check('flangePull', { space: 1550 }).margin, 0);
+  assert.equal(check('flangePull', { space: 1550.001 }).margin, 0.001);
+  assert.equal(check('flangePull', { extra: 0 }).required, 1450);
+  assert.throws(() => check('flangePull', { head: -1 }), RangeError);
+});
+
+test('oil flow converts litres per minute and kg per litre to kg per second', () => {
+  assert.equal(check('oilDuty').mass, 0.425);
+  assert.equal(check('oilDuty').power, 17);
+  assert.equal(check('oilDuty', { flow: 15 }).power, 8.5);
+  assert.throws(() => check('oilDuty', { density: 0 }), RangeError);
+});
+
+test('cartridge surface loading uses active area weighting across sections', () => {
+  const result = check('cartridgeSegments');
+  assert.ok(Math.abs(result.a - 3 * result.b) < 1e-10);
+  assert.ok(Math.abs(result.combined - 300 / (8 * Math.PI)) < 1e-10);
+  assert.ok(Math.abs(result.combined - (result.a + 3 * result.b) / 4) < 1e-10);
+  assert.throws(() => check('cartridgeSegments', { second: 0 }), RangeError);
+});

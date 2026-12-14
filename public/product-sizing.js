@@ -1,5 +1,91 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  castingWarmup: {
+    product: 'cast-in-aluminum-heaters',
+    title: 'Cast heater and attached tooling warm-up',
+    button: 'Compare warm-up loads',
+    fields: [
+      ['casting', 'Aluminum casting mass (kg)', 8, 0.001, 100000],
+      ['tool', 'Attached steel mass (kg)', 12, 0, 100000],
+      ['rise', 'Common temperature rise (°C)', 100, 0.001, 500],
+      ['minutes', 'Warm-up time (min)', 15, 0.001, 10000],
+    ],
+    calculate: castingWarmup,
+  },
+  cabinetLoss: {
+    product: 'enclosure-heaters',
+    title: 'Enclosure holding heat at two loads',
+    button: 'Compare running and shutdown',
+    fields: [
+      ['ua', 'Cabinet heat loss per degree (W/K)', 8, 0.001, 100000],
+      ['delta', 'Inside minus outside temperature (°C)', 15, 0.001, 200],
+      ['running', 'Internal heat while running (W)', 90, 0, 1000000],
+      ['idle', 'Internal heat during shutdown (W)', 10, 0, 1000000],
+    ],
+    calculate: cabinetLoss,
+  },
+  platenRange: {
+    product: 'aluminum-platen-heaters',
+    title: 'Platen face temperature limits',
+    button: 'Check the measured range',
+    fields: [
+      ['target', 'Target temperature (°C)', 180, -273.15, 1000],
+      ['band', 'Allowed deviation each way (°C)', 3, 0, 1000],
+      ['low', 'Lowest measured point (°C)', 182, -273.15, 1000],
+      ['high', 'Highest measured point (°C)', 186, -273.15, 1000],
+    ],
+    calculate: platenRange,
+  },
+  airPulse: {
+    product: 'compressed-air-heaters',
+    title: 'Intermittent compressed air demand',
+    button: 'Compare peak and average duty',
+    fields: [
+      ['flow', 'Flow while on, at reference conditions (L/min)', 600, 0.001, 10000000],
+      ['density', 'Density at the same reference (kg/m³)', 1.2, 0.001, 100],
+      ['rise', 'Air temperature rise (°C)', 50, 0.001, 1000],
+      ['on', 'Flow time per cycle (s)', 10, 0.001, 100000],
+      ['cycle', 'Complete cycle (s)', 60, 0.001, 100000],
+    ],
+    calculate: airPulse,
+  },
+  flangePull: {
+    product: 'flanged-immersion',
+    title: 'Straight withdrawal from a vessel flange',
+    button: 'Check withdrawal space',
+    fields: [
+      ['reach', 'Face to innermost tip (mm)', 1200, 0.001, 100000],
+      ['head', 'Face to outermost attached part (mm)', 250, 0, 100000],
+      ['extra', 'Additional handling allowance (mm)', 100, 0, 100000],
+      ['space', 'Face to fixed obstruction outside (mm)', 1500, 0, 100000],
+    ],
+    calculate: flangePull,
+  },
+  oilDuty: {
+    product: 'inline-oil-heaters',
+    title: 'Inline oil heating at a steady flow',
+    button: 'Estimate useful heat',
+    fields: [
+      ['flow', 'Oil flow at inlet (L/min)', 30, 0.001, 100000],
+      ['density', 'Inlet oil density (kg/L)', 0.85, 0.001, 10],
+      ['cp', 'Mean specific heat (kJ/kg·K)', 2, 0.001, 100],
+      ['rise', 'Required temperature rise (°C)', 20, 0.001, 1000],
+    ],
+    calculate: oilDuty,
+  },
+  cartridgeSegments: {
+    product: 'high-density-cartridge-heaters',
+    title: 'Two active sections on one cartridge',
+    button: 'Compare section loading',
+    fields: [
+      ['od', 'Sheath diameter (mm)', 10, 0.001, 1000],
+      ['first', 'First active length (mm)', 20, 0.001, 100000],
+      ['wattsA', 'First section power (W)', 150, 0.001, 1000000],
+      ['second', 'Second active length (mm)', 60, 0.001, 100000],
+      ['wattsB', 'Second section power (W)', 150, 0.001, 1000000],
+    ],
+    calculate: cartridgeSegments,
+  },
   boreFit: {
     product: 'cartridge-heaters',
     title: 'Cartridge heater cold fit',
@@ -386,6 +472,87 @@ export const sizingTools = {
 
 // Geometry inputs have a resolution of 0.001 mm. Compare limits before display rounding.
 const micrometres = mm => Math.round(mm * 1000);
+
+function castingWarmup({ casting, tool, rise, minutes }) {
+  // Illustrative average specific heats in kJ/(kg·K).
+  const body = casting * 0.90 * rise / (60 * minutes);
+  const load = tool * 0.50 * rise / (60 * minutes);
+  return {
+    body, load, total: body + load,
+    message: `Casting ≈ ${format(body)} kW. Steel tooling ≈ ${format(load)} kW. Combined ideal average ≈ ${format(body + load)} kW.`,
+    note: 'Assumed specific heats of 0.90 for aluminum and 0.50 kJ/(kg·K) for steel. Excludes losses and thermal lag.',
+  };
+}
+
+function cabinetLoss({ ua, delta, running, idle }) {
+  // Compare milliwatt inputs at the same precision as the product of the two fields.
+  const loss = Math.round(ua * 1000) * Math.round(delta * 1000);
+  const needed = heat => Math.max(0, loss - Math.round(heat * 1000) * 1000) / 1e6;
+  return {
+    gross: loss / 1e6, running: needed(running), idle: needed(idle),
+    message: `Heat loss ≈ ${format(loss / 1e6)} W. Additional heat while running ≈ ${format(needed(running))} W. During shutdown ≈ ${format(needed(idle))} W.`,
+    note: 'Steady state with the same heat loss coefficient in both modes. Check local cold surfaces and ventilation separately.',
+  };
+}
+
+function platenRange({ target, band, low, high }) {
+  if (low > high) throw new RangeError('Lowest reading cannot exceed highest reading.');
+  const milli = value => Math.round(value * 1000);
+  const spread = (milli(high) - milli(low)) / 1000;
+  const deviation = Math.max(milli(high) - milli(target), milli(target) - milli(low));
+  const over = (deviation - milli(band)) / 1000;
+  const result = over > 0 ? `Outside the band by up to ${over} °C.` : 'Both extremes are within the band.';
+  return {
+    spread, deviation: deviation / 1000, over,
+    message: `Spread = ${spread} °C. Largest absolute deviation = ${deviation / 1000} °C. ${result}`,
+    note: 'Measured extremes only. Confirm map coverage, load, timing and measurement uncertainty.',
+  };
+}
+
+function airPulse({ flow, density, rise, on, cycle }) {
+  if (on > cycle) throw new RangeError('Flow time cannot exceed the complete cycle.');
+  const kgPerSecond = flow / 60000 * density;
+  const peak = kgPerSecond * 1.005 * rise;
+  const average = peak * on / cycle;
+  return {
+    peak, average,
+    message: `Useful heat during flow ≈ ${format(peak)} kW. Cycle average ≈ ${format(average)} kW.`,
+    note: 'Dry air at 1.005 kJ/(kg·K) with zero flow between pulses. Check minimum flow, interlocks and thermal response.',
+  };
+}
+
+function flangePull({ reach, head, extra, space }) {
+  const required = micrometres(reach) + micrometres(head) + micrometres(extra);
+  const margin = (micrometres(space) - required) / 1000;
+  const result = margin < 0 ? `Short by ${-margin} mm.` : `Remaining space = ${margin} mm.`;
+  return {
+    required: required / 1000, margin,
+    message: `Required axial space including allowance = ${required / 1000} mm. ${result}`,
+    note: 'Straight axial withdrawal only. Verify the full removal path, supports and lifting clearances on the service drawing.',
+  };
+}
+
+function oilDuty({ flow, density, cp, rise }) {
+  const mass = flow * density / 60;
+  const power = mass * cp * rise;
+  return {
+    mass, power,
+    message: `Mass flow ≈ ${format(mass)} kg/s. Useful heat to oil ≈ ${format(power)} kW.`,
+    note: 'Single-phase steady flow. Check cold viscosity, minimum flow, film temperature, heat losses and pressure drop.',
+  };
+}
+
+function cartridgeSegments({ od, first, wattsA, second, wattsB }) {
+  const density = (watts, mm) => watts * 100 / (Math.PI * od * mm);
+  const a = density(wattsA, first);
+  const b = density(wattsB, second);
+  const combined = density(wattsA + wattsB, first + second);
+  return {
+    a, b, combined,
+    message: `First ≈ ${format(a)} W/cm². Second ≈ ${format(b)} W/cm². Average over both active sections ≈ ${format(combined)} W/cm².`,
+    note: 'Uniform diameter, excluding inactive gaps and ends. Verify the power split, local fit and approved sheath loading.',
+  };
+}
 
 function boreFit({ boreMin, boreMax, bodyMin, bodyMax }) {
   if (boreMin > boreMax || bodyMin > bodyMax) throw new RangeError('Check the minimum and maximum of each diameter.');
