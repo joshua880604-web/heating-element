@@ -1,5 +1,76 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  tapeWrap: {
+    product: 'controlled-heating-tapes',
+    title: 'Helical heating tape on a straight pipe',
+    button: 'Check tape length and gap',
+    fields: [
+      ['diameter', 'Wrap diameter (mm)', 50, 0.001, 10000],
+      ['run', 'Axial distance between ends (mm)', 500, 0.001, 100000],
+      ['turns', 'Complete turns (at least two)', 10, 2, 10000],
+      ['width', 'Tape width (mm)', 25, 0.001, 1000],
+    ],
+    calculate: tapeWrap,
+  },
+  rollSpeed: {
+    product: 'roller-surface-thermocouples',
+    title: 'Roll surface speed at fixed RPM',
+    button: 'Compare surface speeds',
+    fields: [
+      ['core', 'Starting roll diameter (mm)', 120, 0.001, 10000],
+      ['full', 'Full roll diameter (mm)', 360, 0.001, 10000],
+      ['rpm', 'Workpiece speed (rpm)', 300, 0.001, 100000],
+    ],
+    calculate: rollSpeed,
+  },
+  ringLand: {
+    product: 'ring-heaters',
+    title: 'Flat ring radial clearance',
+    button: 'Check both ring edges',
+    fields: [
+      ['outer', 'Ring outside diameter (mm)', 200, 0.001, 10000],
+      ['inner', 'Center opening diameter (mm)', 100, 0.001, 10000],
+      ['circle', 'Bolt circle diameter (mm)', 170, 0.001, 10000],
+      ['envelope', 'Round keep-out diameter per bolt (mm)', 24, 0.001, 10000],
+    ],
+    calculate: ringLand,
+  },
+  dcLoss: {
+    product: 'dc-cartridge-heaters',
+    title: 'DC cartridge lead loss',
+    button: 'Estimate delivered power',
+    fields: [
+      ['voltage', 'Rated heater voltage (V DC)', 24, 0.001, 1000],
+      ['watts', 'Rated heater power (W)', 120, 0.001, 1000000],
+      ['supply', 'Loaded supply voltage (V DC)', 24, 0.001, 1000],
+      ['loop', 'External loop resistance (Ω)', 0.2, 0, 10000],
+    ],
+    calculate: dcLoss,
+  },
+  rtdSpan: {
+    product: 'flanged-rtd-probes',
+    title: 'Flanged RTD sensing span',
+    button: 'Locate the active element',
+    fields: [
+      ['reach', 'Sealing face to probe tip (mm)', 180, 0.001, 100000],
+      ['wall', 'Sealing face to inner wall (mm)', 150, 0, 100000],
+      ['setback', 'Tip to nearest active edge (mm)', 8, 0, 100000],
+      ['span', 'Active element length (mm)', 25, 0.001, 100000],
+    ],
+    calculate: rtdSpan,
+  },
+  bathLevel: {
+    product: 'immersion-thermocouples',
+    title: 'Vertical immersion probe at two liquid levels',
+    button: 'Check immersion and dry clearance',
+    fields: [
+      ['junction', 'Junction height above tank floor (mm)', 80, 0, 100000],
+      ['transition', 'Bottom of dry transition above floor (mm)', 320, 0, 100000],
+      ['low', 'Minimum liquid level above floor (mm)', 125, 0, 100000],
+      ['high', 'Maximum liquid level above floor (mm)', 330, 0, 100000],
+    ],
+    calculate: bathLevel,
+  },
   cartridgeZones: {
     product: 'cartridge-heaters-with-controllers',
     title: 'Identical cartridge heater zones',
@@ -245,6 +316,87 @@ export const sizingTools = {
 
 // Geometry inputs have a resolution of 0.001 mm. Compare limits before display rounding.
 const micrometres = mm => Math.round(mm * 1000);
+
+function tapeWrap({ diameter, run, turns, width }) {
+  if (!Number.isInteger(turns)) throw new RangeError('Enter a whole number of turns.');
+  const circumference = Math.PI * diameter;
+  const pitch = run / turns;
+  const perTurn = Math.hypot(circumference, pitch);
+  const length = perTurn * turns;
+  // On the unrolled cylinder, project the axial pitch normal to the tape.
+  const gap = circumference * pitch / perTurn - width;
+  const spacing = gap > 0 ? 'edge gap' : 'overlap';
+  return {
+    length, pitch, gap,
+    message: `Centerline ≈ ${format(length)} mm. Pitch ≈ ${format(pitch)} mm. ${gap === 0 ? 'Edges meet.' : `Adjacent turns would have ≈ ${format(Math.abs(gap))} mm of ${spacing}.`}${gap < 0 ? ' Revise the layout to avoid overlap.' : ''}`,
+    note: 'Uniform helical path only. Check permitted spacing, bends and end positions with the tape drawing.',
+  };
+}
+
+function rollSpeed({ core, full, rpm }) {
+  if (core > full) throw new RangeError('Full diameter must be at least the starting diameter.');
+  const speed = mm => Math.PI * mm * rpm / 1000;
+  const start = speed(core);
+  const finish = speed(full);
+  return {
+    start, finish,
+    message: `Starting surface ≈ ${format(start)} m/min. Full roll ≈ ${format(finish)} m/min (${format(finish / 60)} m/s).`,
+    note: 'Constant workpiece RPM. Verify actual maximum surface speed and head contact limits.',
+  };
+}
+
+function ringLand({ outer, inner, circle, envelope }) {
+  if (outer <= inner) throw new RangeError('Outside diameter must exceed the center opening.');
+  const inside = (micrometres(circle) - micrometres(envelope) - micrometres(inner)) / 2000;
+  const outside = (micrometres(outer) - micrometres(circle) - micrometres(envelope)) / 2000;
+  const edge = mm => mm < 0 ? `overhang of ${-mm} mm` : `${mm} mm remaining`;
+  return {
+    inside, outside,
+    message: `Inner edge — ${edge(inside)}. Outer edge — ${edge(outside)}.`,
+    note: 'Radial geometry only. Confirm winding clearance, bolt spacing, positioning tolerances and terminal access.',
+  };
+}
+
+function dcLoss({ voltage, watts, supply, loop }) {
+  const resistance = voltage ** 2 / watts;
+  const amps = supply / (resistance + loop);
+  const delivered = amps ** 2 * resistance;
+  const loss = amps ** 2 * loop;
+  return {
+    amps, delivered, loss,
+    message: `Current ≈ ${format(amps)} A. Heater ≈ ${format(amps * resistance)} V and ${format(delivered)} W. External loss ≈ ${format(loss)} W.${delivered > watts * (1 + 1e-12) ? ' Estimated heater power exceeds the rating.' : ''}`,
+    note: 'Steady DC at constant heater resistance. Check cold current, connections, wiring temperature and source limits.',
+  };
+}
+
+function rtdSpan({ reach, wall, setback, span }) {
+  const tip = micrometres(reach);
+  const end = tip - micrometres(setback);
+  const start = end - micrometres(span);
+  if (start < 0) throw new RangeError('The active element must fit between the sealing face and tip.');
+  const near = (start - micrometres(wall)) / 1000;
+  const far = (end - micrometres(wall)) / 1000;
+  const state = near > 0 ? 'Entire span beyond wall.' : far <= 0 ? 'No active length beyond wall.'
+    : near === 0 ? 'Active span begins at wall.' : 'Active span crosses wall.';
+  return {
+    near, far,
+    message: `Active span from inner wall = ${near} to ${far} mm. Positive distances extend into the vessel. ${state}`,
+    note: 'Axial geometry only. Verify minimum immersion, thermal conduction and the actual sensing span.',
+  };
+}
+
+function bathLevel({ junction, transition, low, high }) {
+  if (high < low) throw new RangeError('Maximum level must be at least the minimum level.');
+  if (transition <= junction) throw new RangeError('The dry transition must be above the junction.');
+  const depth = (micrometres(low) - micrometres(junction)) / 1000;
+  const gap = (micrometres(transition) - micrometres(high)) / 1000;
+  const position = mm => mm === 0 ? 'at the surface' : `${Math.abs(mm)} mm ${mm > 0 ? 'above' : 'below'} the surface`;
+  return {
+    depth, gap,
+    message: `Low level — junction ${position(-depth)}. High level — transition starts ${position(gap)}.${gap <= 0 ? ' Liquid reaches the dry section.' : ''}`,
+    note: 'Static liquid levels only. Verify minimum immersion, seal limits and splash clearance separately.',
+  };
+}
 
 function cartridgeZones({ zones, count, voltage, power }) {
   if (!Number.isInteger(zones) || !Number.isInteger(count)) throw new RangeError('Enter whole numbers of zones and cartridges.');

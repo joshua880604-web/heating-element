@@ -1674,6 +1674,23 @@ export const products = [
     text: 'Made-to-drawing band heaters with a specified thermocouple location and separate sensor wiring.',
     intro: 'A band heater with a thermocouple combines a clamped heating band with a temperature sensor at a defined point. Send the barrel drawing, identify the required measurement point and provide the heater supply and temperature-controller input.',
     options: ['Band profile, clamp and cutouts sized to the barrel', 'Built-in thermocouple location and type by assembly drawing', 'Separate heater and thermocouple lead exits by wiring layout'],
+    entrySelection: [
+      'Can I use one temperature offset between the heater band and barrel?',
+      'Consider a barrel with a separate reference sensor at the controlled location. Both rows below use simultaneous readings from the same two sensors.',
+      {
+        anchor: 'band-barrel-temperature-offset',
+        answer: 'Only rely on an offset if measurements show it stays valid across the operating cycle. A junction inside the band can warm faster than the barrel, and a change in throughput can change the difference again.',
+        table: [
+          ['Example operating stage', 'Band reading', 'Barrel reading', 'Band minus barrel'],
+          ['Warm-up', '180 °C', '150 °C', '30 °C'],
+          ['Steady production', '180 °C', '173 °C', '7 °C'],
+        ],
+        tableNote: 'For a replacement, mark the contact point, bore depth and heater zone. If the process requires barrel control, identify the feedback sensor that actually measures the barrel. Verify protection limits independently.',
+        links: [
+          ['Compare heater sensing with load sensing', '#band-heater-thermocouple-sensing-location'],
+        ],
+      },
+    ],
     specs: ['Nozzle or barrel diameter, usable width, clamping and cutouts', 'Voltage, watts per zone, surface temperature and duty cycle', 'Thermocouple type, junction and isolation, heater or load sensing, and exact sensing location', 'Controller input, power and sensor lead lengths, termination and quantity'],
     selection: [
       'Locate the Heater Band and Thermocouple Junction',
@@ -2549,6 +2566,27 @@ export const products = [
     text: 'Contact thermocouples for sensing the temperature of tooling, housings and equipment surfaces.',
     intro: 'A surface-mount thermocouple measures at its contact with a plate, tool, housing or pipe wall. Choose the attachment for that surface and the available access: a lug, pad, clamp or other contact mount. For replacement, match the sensing point and contact conditions as well as the footprint; a pipe-wall reading does not automatically equal the fluid temperature.',
     options: ['Ring lug or contact pad geometry by drawing', 'Screw, clamp or other specified retention method', 'Sensor type, junction and lead insulation by application'],
+    entrySelection: [
+      'How do I mount a surface thermocouple without moving the measurement point?',
+      'For example, if the only bolt is 25 mm away from the specified test point, compare the reach of the sensing pad with that offset before ordering a ring lug.',
+      {
+        anchor: 'stationary-surface-mount-choice',
+        answer: 'Mark the exact spot first. Choose a mount that holds the sensing contact there throughout heating and cooling without pulling the lead. On a plate with a hot edge, a nearby bolt can be convenient yet measure a different spot.',
+        table: [
+          ['Available surface', 'Mount to evaluate', 'What can shift the reading'],
+          ['Flat area with an approved bond surface', 'Self-adhesive pad', 'A lifting edge or unsupported cable can break contact during cycling.'],
+          ['Existing fastener beside the target', 'Bolt-on lug or offset pad', 'The junction may sit under the fastener instead of on the specified spot.'],
+          ['Stationary curved pipe', 'Pipe clamp with a matching shoe', 'A flat shoe can rock on the pipe. Check contact over the sensing area.'],
+        ],
+        tableNote: 'Provide the footprint, surface finish, temperature cycles and lead route. For a moving roll, specify a contact head designed for motion.',
+        links: [
+          ['Check bolt-on mounting geometry', '/thermocouples/surface-mount/bolt-on/'],
+          ['Check adhesive pad limits', '/thermocouples/surface-mount/self-adhesive/'],
+          ['Match a pipe clamp', '/thermocouples/surface-mount/pipe-clamp/'],
+          ['Review moving roller contact', '/thermocouples/surface-mount/roller/'],
+        ],
+      },
+    ],
     specs: ['Measurement point, mating surface material and flat or curved profile', 'Ring or pad dimensions, mounting hole and available clearance', 'Surface temperature range, exposure and adjacent heat sources or airflow', 'Thermocouple type, lead exit direction, length and termination'],
     comparisonBeforeSpecs: true,
     selectionBeforeReferences: true,
@@ -2614,6 +2652,25 @@ export const products = [
     text: 'Handled probes for temporary surface checks or insertion measurements with a compatible thermocouple instrument.',
     intro: 'A handheld thermocouple probe is positioned manually for spot temperature measurement with a compatible meter. Select a contact tip for an external surface or a stem for insertion into the specified medium. Provide the temperature at the tip and grip, available access and the instrument input.',
     options: ['Contact tip for a specified flat or curved surface', 'Insertion stem with tip diameter and usable length by application', 'Grip, stem angle, cable and thermocouple plug by instrument and access'],
+    entrySelection: [
+      'Will a replacement handheld probe work if the plug fits my meter?',
+      'For example, replacing a Type K immersion probe with a Type T needle probe changes both the sensor signal and how the tip contacts the sample. A meter set to K will still apply its Type K conversion.',
+      {
+        anchor: 'handheld-probe-meter-match',
+        answer: 'Check the meter’s supported thermocouple types, selected input and plug contacts before choosing the probe tip. Two miniature plugs can fit the same socket while carrying different thermocouple signals.',
+        table: [
+          ['Meter and task', 'What to choose'],
+          ['K-only meter measuring a liquid', 'A compatible Type K probe with suitable wetted materials, insertion limits and polarity.'],
+          ['Meter with selectable K and T inputs', 'Confirm the channel supports the proposed type, the connection is compatible and the correct conversion is selected.'],
+          ['Measuring a flat plate with the same meter', 'Check a surface contact head. A needle tip touches only a small spot and can lose heat to the air.'],
+        ],
+        tableNote: 'Send the meter model, input label and both sides of the plug. Include the measurement medium, entry opening, required depth and time available for a stable reading.',
+        links: [
+          ['Check shaft and reduced-tip clearance', '#handheld-probe-shaft-tip-and-insertion-dimensions'],
+          ['Compare miniature connector formats', '/temperature-sensors/accessories/connectors/miniature/'],
+        ],
+      },
+    ],
     specs: ['Measurement location, surface or medium, normal and peak temperatures and required reading time', 'Contact footprint or insertion depth, stem diameter and angle, grip clearance and cable exit', 'Thermocouple type, junction or isolation requirement, instrument input and connector dimensions', 'Cable length, working conditions at the grip and lead, cleaning requirements and quantity'],
     selection: [
       'Choose the Probe Tip, Grip and Instrument Connection',
@@ -2648,6 +2705,18 @@ export const products = [
     text: 'Roller contact probes for surface temperature checks on moving industrial materials and rolls.',
     intro: 'A roller surface thermocouple probe uses a contact head suited to a moving surface. Specify the roll or material path, surface speed, temperature and available access. The contact geometry and materials are reviewed for track stability and acceptable contact on the workpiece.',
     options: ['Roller contact head and approach angle by equipment layout', 'Handheld or designated fixture interface by measurement plan', 'Thermocouple type, cable length and termination by instrument'],
+    entrySelection: [
+      'Which surface speed should I specify as the roll builds up?',
+      'If the winder holds web speed constant without slip, the roll slows as it grows. For example, at 120 m/min the same roll turns at about 318 rpm at the start and 106 rpm when full. In that case, use the maximum line speed and check the full range of contact diameters.',
+      {
+        anchor: 'roller-speed-at-full-roll', sizingTool: 'rollSpeed',
+        answer: 'Give the highest speed at the actual contact track. At a constant 300 rpm, a roll growing from 120 to 360 mm diameter goes from about 113.1 to 339.3 m/min. Selecting a contact head from the starting diameter alone misses the fastest condition.',
+        tableNote: 'The calculator assumes constant roll RPM. For a changing drive schedule, pair each diameter with its actual speed. Verify head geometry, permissible contact force, finish and temperature at speed. Follow machine guarding and approved fixture requirements.',
+        links: [
+          ['Compare speed and contact geometry for the selected head', '#roller-probe-surface-speed-and-rpm'],
+        ],
+      },
+    ],
     specs: ['Workpiece or roll material, surface profile and finish, and expected temperature range', 'Direction and normal and maximum surface speed, required contact point and allowable contact force', 'Available envelope and approach angle, runout or vibration, and exposure at the sensing head', 'Thermocouple type, instrument connection, lead route, measurement duration and quantity'],
     selection: [
       'Match the Roller Head to the Moving Surface',
@@ -2787,6 +2856,24 @@ export const products = [
     text: 'Flange-mounted temperature probes configured to the mating interface and installed sensing depth.',
     intro: 'A flanged thermocouple uses the flange as the mounting reference for an inserted temperature probe. Share the mating face and measure the installed insertion length from that face to the probe tip.',
     options: ['Flange geometry and mating face by drawing', 'Direct insertion or probe fit within a specified thermowell', 'Sheath, junction and lead or connection-head configuration by application'],
+    entrySelection: [
+      'Can I order a replacement thermocouple insert from the flange insertion length?',
+      'Suppose a straight well extends 250 mm from the sealing face to its outer tip. The bore ends 6 mm short of the tip and the insert support sits 45 mm above the face. The seated internal reach is 45 + 250 − 6 = 289 mm.',
+      {
+        anchor: 'flanged-thermocouple-insert-depth',
+        answer: 'Use the internal distance from the insert support face to the bottom of the thermowell bore. Flange insertion describes the external projection. The head extension and closed end change the distance the insert must reach.',
+        table: [
+          ['Replacement scope', 'Dimensions to send'],
+          ['Insert only, existing well stays', 'Bore diameter and depth, insert support face, sheath diameter, junction position and allowable tip contact.'],
+          ['Complete flanged assembly', 'Flange standard and facing, bolt pattern, installed projection, nozzle clearance and withdrawal space.'],
+        ],
+        tableNote: 'Record the actual bore and seating details from the approved well drawing. For a spring-loaded insert, verify installed compression separately. A pressure-retaining well requires its own mechanical and process review.',
+        links: [
+          ['Locate the flange reference on the drawing', '#flanged-thermocouple-drawing'],
+          ['Check a replacement flanged thermowell', '/temperature-sensors/accessories/thermowells/flanged/'],
+        ],
+      },
+    ],
     specs: ['Flange outside diameter, thickness, mating face and hole pattern where applicable', 'Probe diameter and insertion length from the installed flange face', 'Process medium, continuous and peak temperatures, and pressure or flow when applicable', 'Thermocouple type, junction, sheath and lead exit or head clearance'],
     selection: [
       'Specify the Flange Interface and Probe Insertion',
@@ -3512,6 +3599,19 @@ export const products = [
     text: 'Platinum RTD assemblies with a flange matched to the mounting drawing and installed sensing depth.',
     intro: 'A flanged RTD probe uses a flange to locate a platinum resistance sensor in the equipment. Match the flange, seating reference and insertion length on the installed drawing. Confirm the Pt100 or Pt1000 curve and the wire configuration required by the instrument.',
     options: ['Flange outside dimensions, thickness and bolt pattern by drawing', 'Fixed insertion or adjustable mounting reviewed for the installation', 'Pt100 or Pt1000 element, sheath and lead termination by specification'],
+    entrySelection: [
+      'Can a flanged RTD tip reach the vessel while part of the element stays inside the nozzle?',
+      'The tip is 180 mm from the flange face and the inner wall is 150 mm from that face. The active element starts 8 mm back from the tip and extends another 25 mm toward the flange. Its edges lie 147 and 172 mm from the face, or −3 and +22 mm relative to the wall.',
+      {
+        anchor: 'flanged-rtd-active-span', sizingTool: 'rtdSpan',
+        answer: 'Yes. Measure both ends of the active element from the installed sealing face. In this example the tip extends 30 mm into the vessel, yet 3 mm of the element remains in the nozzle.',
+        tableNote: 'Use the installed element location, including any gap inside a protection tube. Apply the same axial reference to the nozzle, gasket stack and probe. Full projection alone cannot establish adequate immersion or exclude heat loss through the stem.',
+        links: [
+          ['Review nozzle length and minimum immersion', '#flanged-rtd-nozzle-and-immersion'],
+          ['Check RTD tolerance classes', '#rtd-tolerance-classes'],
+        ],
+      },
+    ],
     specs: ['Flange standard or custom drawing, facing, bolt circle and sealing interface', 'Sheath material and diameter, insertion length from the installed face, and clearance to withdraw the probe', 'Process medium, operating temperature, flow and pressure where applicable', 'Pt100 or Pt1000 curve, tolerance, wire count, lead length and termination'],
     selection: [
       'Match the Flange, Installed Depth and RTD Input',
@@ -3580,6 +3680,23 @@ export const products = [
     text: 'Compact resistance temperature probes fitted to bearing or housing pockets for machinery monitoring.',
     intro: 'A bearing RTD measures temperature at a defined point in a stationary bearing shell or housing. For a custom probe, show the sensor pocket, the intended tip position and the cable route. Match the Pt100 or Pt1000 element and wire count to the instrument.',
     options: ['Compact probe body and locating shoulder by pocket drawing', 'Pt100 or Pt1000 and wire count by instrument', 'Lead exit, insulation and termination by installation'],
+    entrySelection: [
+      'Will a replacement bearing RTD stay seated as the housing expands?',
+      'Suppose the free reach stays at 32 mm and the approved compression window is 1 to 3 mm. At the nominal pocket depth of 30 mm the spring compresses 2 mm. The installed extremes tell a different story.',
+      {
+        anchor: 'bearing-rtd-pocket-depth',
+        answer: 'For a spring-loaded assembly, compare free tip reach with the stationary pocket depth at both extremes of the installed stack. Measure both from the same spring support face. Their difference gives installed compression for a direct axial spring.',
+        table: [
+          ['Example support-to-seat depth', 'Compression', 'Result against the assumed window'],
+          ['29.5 mm', '2.5 mm', 'Within the example window.'],
+          ['31.5 mm', '0.5 mm', 'Below minimum by 0.5 mm. Required contact force is unconfirmed.'],
+        ],
+        tableNote: 'Include tolerances and thermal movement of both the housing and probe. Verify spring force, available travel and retention against the actual assembly drawing. Fixed-shoulder probes need their own seating and clearance check.',
+        links: [
+          ['Check the body, flange and entry passage', '#bearing-rtd-body-flange-and-passage'],
+        ],
+      },
+    ],
     specs: ['Bearing or housing drawing, pocket diameter and depth, and installed tip position', 'Probe length and diameter, contact or retention method, and clearance to moving parts', 'Operating temperature, lubricant exposure, vibration and any sealing requirements', 'Input curve, tolerance, wire count, lead length, exit direction and connector pinout'],
     selection: [
       'Match the Bearing Pocket and Instrument Input',
@@ -3797,6 +3914,28 @@ export const products = [
     text: 'Protect and connect sensor assemblies with specified thermowells, wires and connectors.',
     intro: 'Match the accessory to the sensor type and installation. Extension wiring, connectors and protection components need to suit the instrument, process and mechanical interface.',
     options: ['Extension and compensation wire', 'Connectors and terminal heads', 'Thermowells and protection tubes'],
+    entrySelection: [
+      'Which thermocouple accessory do I need if the probe stays in place?',
+      'For example, if the probe has a sound miniature Type K plug and the damaged socket is fixed to the cabinet door, start with the panel jack. A loose cable socket can accept the plug yet have no way to mount in the cutout.',
+      {
+        anchor: 'identify-thermocouple-accessory',
+        answer: 'Identify what stays on the machine and where the replacement must connect. A plug on the probe, a socket through the panel and the cable behind it are three separate order items.',
+        table: [
+          ['What stays installed', 'Part to identify', 'Decisive detail'],
+          ['Probe plug and panel cutout', 'Panel jack', 'Pin shape, alloy type, cutout and panel thickness'],
+          ['Probe and remote instrument', 'Extension cable', 'Circuit type, routing length and temperature at both ends'],
+          ['Connection head and probe', 'Terminal insert', 'Mounting centers, pole count, contact materials and head clearance'],
+          ['Vessel nozzle and removable insert', 'Thermowell', 'Process connection, bore, seating depth and pressure boundary'],
+        ],
+        tableNote: 'Photograph both sides of the connection and include a scale. For a process fitting or thermowell, supply the equipment drawing and service conditions for mechanical review.',
+        links: [
+          ['Check panel jack dimensions', '/temperature-sensors/accessories/connectors/panel-jacks/'],
+          ['Select extension wire', '/temperature-sensors/accessories/extension-wire/'],
+          ['Identify the terminal block', '/temperature-sensors/accessories/terminal-blocks/'],
+          ['Check thermowell dimensions', '/temperature-sensors/accessories/thermowells/'],
+        ],
+      },
+    ],
     specs: ['Accessory type, sensor alloy type and applicable connection standard', 'Cable length, insulation, polarity and termination temperatures', 'Thermowell bore and insertion length, process connection and medium', 'Mounting or connector drawing and quantity'],
     selection: [
       'Select Thermocouple Wire, Connectors and Thermowells',
@@ -4059,6 +4198,23 @@ export const products = [
     text: 'Screw-terminal inserts for wiring thermocouple probes and compatible extension leads in connection heads.',
     intro: 'A thermocouple terminal block joins probe leads to extension wiring. Connection heads use compact terminal inserts, and control cabinets can use DIN-rail blocks. Specify the mounting dimensions, number of independent sensing pairs, thermocouple type and polarity.',
     options: ['Ceramic insert footprint, height and mounting pattern by drawing', 'Terminal count and circuit identification matched to the sensor', 'Screw terminals and conductor entry sized to the wiring'],
+    entrySelection: [
+      'Why does a thermocouple reading shift when the terminal cabinet warms up?',
+      'For example, a copper jumper entering a terminal row at 35 °C and leaving it at 50 °C spans a 15 °C gradient. That figure describes the jumper. The indicated temperature error depends on the metals, polarities and temperatures in the complete circuit.',
+      {
+        anchor: 'thermocouple-block-gradient',
+        answer: 'Check where each thermocouple alloy changes to a different metal. If a copper link interrupts one leg, its two transitions can contribute a net voltage when they are at different temperatures.',
+        table: [
+          ['Observed connection', 'What to verify'],
+          ['Type K pair continues through the cabinet', 'Match both terminal paths to the circuit, verify polarity on both sides and identify any mixed-metal jumpers.'],
+          ['Thermocouple pair ends at a remote block and copper continues to the meter', 'Confirm how the actual reference junction is measured and compensated. Compensation at the meter alone assumes the transition occurs there.'],
+        ],
+        tableNote: 'Send a wiring sketch from the probe to the input with the positive and negative paths marked. Include the location of the instrument’s cold-junction compensation sensor.',
+        links: [
+          ['Check terminal alloy and temperature ratings', '#thermocouple-terminal-block-contact-alloy-and-temperature'],
+        ],
+      },
+    ],
     specs: ['Head inside diameter, mounting hole spacing and cover clearance', 'Thermocouple type, number of sensing pairs, channel isolation and polarity markings', 'Allowed terminal materials, conductor size and lead entry direction', 'Temperature and exposure at the block, wiring diagram and quantity'],
     selection: [
       'Match the Head Dimensions, Contact Materials and Polarity',
@@ -5037,6 +5193,18 @@ export const products = [
     text: 'Surface-contact heater tape with controller and sensing requirements reviewed as a package.',
     intro: 'A flexible heating tape transfers heat along an equipment surface. A controller and compatible sensor can regulate the specified temperature point. Send the tape contact path, required coverage, mounting and temperature requirements so the heater and control package can be reviewed together.',
     options: ['Flexible tape body and active area by equipment layout', 'Temperature sensor and matched controller by project requirements', 'Lead exit, attachment and electrical rating by installation'],
+    entrySelection: [
+      'How much heating tape fits a 500 mm pipe run without overlapping?',
+      'Imagine unrolling the pipe surface into a rectangle. Each turn travels one circumference across and advances 50 mm along the pipe. The diagonal gives the length per turn. Measure the gap perpendicular to the tape edges. Subtracting the width directly from the axial pitch would overstate the gap.',
+      {
+        anchor: 'heating-tape-wrap-length', sizingTool: 'tapeWrap',
+        answer: 'For ten evenly spaced turns around a 50 mm diameter, the tape centerline is about 1,648 mm long. A 25 mm wide tape leaves about 22.64 mm between adjacent edges. Only use a spiral layout approved for the selected tape.',
+        tableNote: 'Use the diameter at the tape centerline. The run is the axial distance between the two centerline endpoints. Allow separately for end clearance, cold leads, fittings and the controller sensor. Check required spacing, minimum bend radius and heat loss. Never overlap the heating sections or trim a fixed-length heater to fit.',
+        links: [
+          ['Locate the thermostat and check the heating duty', '#heating-tape-duty-and-thermostat'],
+        ],
+      },
+    ],
     specs: ['Equipment surface material and shape, active length and width, attachment and available clearance', 'Target and maximum temperatures at the equipment and sensor positions, ambient conditions and heat duty', 'Required supply voltage, power if known, sensor input and controller interface', 'Routing, lead exit, exposure, control and limit requirements and quantity'],
     selection: [
       'Match Tape Coverage, Sensor Location and Controls',
@@ -6222,6 +6390,23 @@ export const products = [
     text: 'Power lead wire for electric heaters, specified by conductor, insulation and end termination.',
     intro: 'High temperature lead wire carries power to an electric heater in a hot enclosure or near a tool. Specify the actual temperature and current at the lead, plus any flexing, abrasion or exposure along its route. Review fiberglass braid or PTFE insulation against the installation requirements.',
     options: ['Fiberglass-braided and PTFE-insulated constructions by wire specification', 'Conductor gauge, stranding, insulation and jacket by circuit requirement', 'Cut length, stripping and terminals by harness drawing'],
+    entrySelection: [
+      'Can a high-temperature lead still overheat at the heater terminal?',
+      'In an illustrative harness, a heater draws 8 A. A wire section reaches 190 °C and the adjacent crimp reaches 165 °C. Compare each reading with the limit for that exact component under the stated installation conditions.',
+      {
+        anchor: 'heater-lead-terminal-temperature',
+        answer: 'Yes. Check the crimp, sleeve and terminal at their own hottest locations. A wire insulation rating alone cannot establish the temperature or current allowed at the connection.',
+        table: [
+          ['Component', 'Example limit', 'Review outcome'],
+          ['Lead insulation', '250 °C', '190 °C leaves 60 °C of temperature margin. Current capacity still needs verification.'],
+          ['Crimp sleeve', '150 °C', '165 °C exceeds the sleeve limit by 15 °C. Review the termination or its location before specifying the assembly.'],
+        ],
+        tableNote: 'Include conductor material, strand count, bundling, hot-zone length and measured temperatures at full load. Confirm current capacity for the actual ambient conditions and the approved crimp combination.',
+        links: [
+          ['Check conductor dimensions against the termination', '#awg-conductor-dimensions'],
+        ],
+      },
+    ],
     specs: ['Conductor material and gauge or cross-sectional area, supply voltage and operating current', 'Continuous and peak temperatures along the route and at both terminations', 'Insulation and jacket requirements, bend or flex needs, abrasion and chemical exposure', 'Finished length, strip lengths, terminal or connector details and marking requirements'],
     selection: [
       'Choose the Conductor, Insulation and Lead Termination',
@@ -8240,6 +8425,25 @@ export const products = [
     text: 'Adjustable-depth melt temperature probes matched to a specified extrusion port.',
     intro: 'A retractable melt bolt thermocouple has an adjustable sensing tip position referenced to the mounting seat. Specify the intended tip projection and adjustment range on the approved extrusion tool drawing. The port, seal and process envelope must match the installation.',
     options: ['Thread and sealing seat by approved equipment drawing', 'Tip projection, adjustment travel and locking position by installation', 'Thermocouple type and cable termination by receiving instrument'],
+    entrySelection: [
+      'Does 12 mm of melt bolt travel give 12 mm of tip projection?',
+      'In this drawing example, the channel wall is 30 mm from the seat. The tip starts 27 mm from the seat and has 12 mm of axial travel. The first 3 mm brings it flush. The remaining 9 mm projects into the channel.',
+      {
+        anchor: 'melt-bolt-seat-to-channel',
+        answer: 'Only if the tip starts flush with the channel wall and moves along the measurement axis. For a straight radial port, subtract the seat-to-wall distance from the seat-to-tip dimension at each position.',
+        table: [
+          ['Travel from retracted position', 'Seat to tip', 'Position relative to wall'],
+          ['0 mm', '27 mm', '3 mm recessed'],
+          ['3 mm', '30 mm', 'Flush'],
+          ['12 mm', '39 mm', '9 mm into the channel'],
+        ],
+        tableNote: 'This is a drawing check only. Confirm the approved tip projection, melt forces, opposing clearance, thread engagement and seal limits with the equipment maker. Never loosen or adjust the assembly under pressure.',
+        links: [
+          ['Review travel and the tip-specific service limit', '#tempco-adjustable-melt-bolt-travel'],
+          ['Confirm port and seating dimensions', '#selection-checklist'],
+        ],
+      },
+    ],
     specs: ['Equipment model, original sensor, thread standard, seat and mounted reference dimensions', 'Melt channel dimensions, target tip projection, allowed travel and adjustment mechanism clearance', 'Polymer, process temperature and pressure, operating cycle and specified service requirements', 'Thermocouple type, lead protection, polarity, termination and quantity'],
     selection: [
       'Match the Port, Seat and Allowed Tip Travel',
@@ -8307,6 +8511,23 @@ export const products = [
     text: 'Reference probe and readout combinations for comparing industrial temperature sensors.',
     intro: 'A reference thermometer provides the comparison reading when checking a temperature sensor in a stable source. Specify the calibration temperatures, required uncertainty and how the reference probe will fit the bath or dry block. Confirm which probe and readout the calibration documentation covers.',
     options: ['Reference probe and compatible readout by measurement range', 'Probe stem dimensions by bath or dry block insert', 'Calibration points and documentation by project requirement'],
+    entrySelection: [
+      'Can a 0.24 °C difference pass a ±0.30 °C thermometer check?',
+      'Suppose the corrected reference reads 100.00 °C and the unit under test reads 100.24 °C. The absolute difference is 0.24 °C. Here is how two possible uncertainty budgets change the decision under the same rule.',
+      {
+        anchor: 'reference-comparison-guard-band',
+        answer: 'It depends on the agreed decision rule and the uncertainty of the complete comparison. Under a rule requiring absolute error plus expanded uncertainty to stay within tolerance, an uncertainty of 0.08 °C puts this result outside the acceptance band.',
+        table: [
+          ['Example expanded uncertainty', 'Largest accepted absolute error', 'Result under this rule'],
+          ['0.04 °C', '0.30 − 0.04 = 0.26 °C', '0.24 °C meets the criterion.'],
+          ['0.08 °C', '0.30 − 0.08 = 0.22 °C', '0.24 °C falls outside the acceptance band.'],
+        ],
+        tableNote: 'Agree on the rule, coverage factor and treatment of borderline results before testing. Include reference calibration, stability, bath uniformity, immersion and repeatability. A result outside this acceptance band alone does not prove the thermometer exceeds tolerance.',
+        links: [
+          ['Distinguish readout accuracy from system accuracy', '#reference-thermometer-readout-and-probe-accuracy'],
+        ],
+      },
+    ],
     specs: ['Working range, calibration points, required uncertainty and readout resolution', 'Probe type, stem diameter, immersion length, cable and connector', 'Bath medium or dry block bore, available depth and required stability', 'Required calibration documentation, probe and readout identification, and quantity'],
     selection: [
       'Match the Reference System to the Calibration Points',
@@ -8821,6 +9042,23 @@ export const products = [
     text: 'Flat heating elements designed to fit a specified contact surface beneath a hot plate.',
     intro: 'A hot plate heating element transfers heat into the working plate through its installed contact face. Specify the heated footprint, plate and sensor position, and any central opening or clearance. Include the electrical rating and operating cycle under the intended load.',
     options: ['Annular or flat heater profile by plate drawing', 'Contact surface, mounting and insulation by assembly construction', 'Zone load, terminals and sensor clearances by equipment specification'],
+    entrySelection: [
+      'Can a same-size hot plate element have the wrong mounting pattern?',
+      'Consider two 200 × 150 mm plates viewed from below with the cable exit at the top. Use the bottom left corner as zero. Both hole patterns span 160 × 110 mm, yet the second pattern shifts every hole 4 mm to the right.',
+      {
+        anchor: 'hot-plate-replacement-hole-layout',
+        answer: 'Yes. Compare hole centers from two common edges and identify the viewing side. Equal hole spacing can conceal a shifted pattern, and a top view can reverse the terminal position relative to an underside drawing.',
+        table: [
+          ['Underside drawing', 'X centers from left', 'Y centers from bottom'],
+          ['Installed element', '20 and 180 mm', '20 and 130 mm'],
+          ['Proposed replacement', '24 and 184 mm', '20 and 130 mm'],
+        ],
+        tableNote: 'Overlay the approved drawings at the same scale. Include hole diameters and tolerances, terminal height, sensor pocket and inactive margins. Request a matching layout if the pattern differs. Do not drill into a heater.',
+        links: [
+          ['Check the active footprint and stack height', '#selection-checklist'],
+        ],
+      },
+    ],
     specs: ['Plate outline, material, contact area and fastening or support layout', 'Element thickness and profile, center bore or cutouts and terminal clearance', 'Working temperature and cycle, uniformity requirements, sensor and limit positions', 'Voltage and wattage, original element reference and quantity'],
     selection: [
       'Match the Working Plate and Active Heating Footprint',
@@ -9269,6 +9507,23 @@ export const products = [
     text: 'Welded junction assemblies with separate bare alloy legs for fixture-supported temperature measurements.',
     intro: 'A bare wire thermocouple joins two thermocouple alloy wires at an exposed measuring bead. In this construction the bare alloy legs are separated by the customer’s fixture or specified insulating supports. Define the free spans, wire diameters, junction position and electrical clearance on the assembly drawing.',
     options: ['Bare alloy pair and wire diameters by thermocouple type', 'Welded bead and separate tails dimensioned for the fixture', 'Insulating spacers by support and temperature requirements'],
+    entrySelection: [
+      'Will a fine bare-wire junction follow a half-second temperature change?',
+      'For a sustained step from 20 to 100 °C, the ideal response fraction is 1 − exp(−time ÷ time constant). The examples below show how a slower junction can miss a short peak even when both probes agree at equilibrium.',
+      {
+        anchor: 'bare-wire-response-time',
+        answer: 'Ask for the response of the finished junction in the intended medium. If its measured time constant is 0.20 s and the response is first order, it reaches about 92% of a sudden step after 0.50 s.',
+        table: [
+          ['Assumed time constant', 'Time to 90% of step', 'Reading after 0.50 s'],
+          ['0.20 s', '0.46 s', '93.4 °C'],
+          ['0.50 s', '1.15 s', '70.6 °C'],
+        ],
+        tableNote: 'These assumed time constants illustrate the model. Request bead dimensions and test conditions including flow, attachment and wire support. Check logger sampling interval and filtering as well. Wire gauge alone cannot establish response time.',
+        links: [
+          ['Compare wire diameter, weld bead and unsupported span', '#bare-wire-thermocouple-diameter-and-loop-length'],
+        ],
+      },
+    ],
     specs: ['Thermocouple type, wire diameter, junction dimensions and overall leg lengths', 'Unsupported length, minimum separation between legs, fixture supports and tail geometry', 'Atmosphere, normal and peak temperature, vibration and contact risks near the junction', 'Instrument input, polarity identification and transition to extension wire if used'],
     selection: [
       'Dimension the Bead, Free Spans and Wire Supports',
@@ -10219,6 +10474,18 @@ export const products = [
     text: 'DC cartridge heaters sized to the equipment supply, mounting bore and power wiring.',
     intro: 'A DC cartridge heater fits into a bored tool or fixture and is specified for the available direct-current supply. Give the voltage at the heater, target watts, mounting drawing and lead clearance. Check the current rating of the harness and the controller at the intended load.',
     options: ['12 V or 24 V DC design requests by equipment specification', 'Body diameter, heated length and cold end by tool drawing', 'Lead length, insulation and connector by installed conditions'],
+    entrySelection: [
+      'How much of a 24 V cartridge heater’s rated power reaches the heater?',
+      'The rated heater resistance is 24² ÷ 120 = 4.8 Ω. Adding the outgoing lead, return lead and contacts gives 5.0 Ω total in this example. Current falls to 4.8 A and the voltage across the heater falls to 23.04 V.',
+      {
+        anchor: 'dc-cartridge-cable-loss', sizingTool: 'dcLoss',
+        answer: 'With 24 V at the loaded supply, a 120 W cartridge and 0.20 Ω of external loop resistance, the heater receives about 110.6 W. The leads and connections together dissipate about 4.61 W.',
+        tableNote: 'Use rated voltage squared divided by rated power for the estimated hot resistance. Divide the loaded source voltage by total series resistance, then multiply current squared by each resistance to find its power. This assumes steady DC and constant resistance. Check startup current, temperature effects and driver limits separately.',
+        links: [
+          ['Compare nominal 12 V and 24 V heater loads', '#dc-cartridge-heater-electrical-load'],
+        ],
+      },
+    ],
     specs: ['Nominal supply voltage, permitted range under load, watts per heater and available current', 'Bore diameter, tolerance, depth, tool material and position of the active span', 'Controller or switching method, duty cycle, temperature target and sensor position', 'Lead exit, wire length and size, connector or terminal and temperature at the transition'],
     comparison: [
       'Compare 12 V and 24 V DC Cartridge Heater Load',
@@ -10418,6 +10685,18 @@ export const products = [
     text: 'Thermocouple probes for a defined sensing point in a process liquid, tank or pipe.',
     intro: 'An immersion thermocouple measures at a specified depth in a liquid. Mark the intended sensing point and the mounting reference on the tank or pipe drawing. For direct immersion, include the fluid and seal conditions. For a protected installation, provide the thermowell and probe seating dimensions together.',
     options: ['Direct immersion or a probe fitted to a thermowell by assembly drawing', 'Sheath, junction and process connection reviewed against fluid and service conditions', 'Lead or head termination matched to the instrument input and installed exposure'],
+    entrySelection: [
+      'Can the junction stay submerged while the cable transition stays dry?',
+      'Measure upward from the tank floor. The junction is at 80 mm and the dry transition starts at 320 mm. The liquid varies from 125 to 330 mm. Raising the whole probe by 20 mm would leave 10 mm of dry clearance and reduce minimum junction depth to 25 mm.',
+      {
+        anchor: 'immersion-thermocouple-level-window', sizingTool: 'bathLevel',
+        answer: 'Check the junction at minimum level and the lowest point of the dry transition at maximum level. In this example the junction has 45 mm of liquid above it at low level, but the high level submerges the start of the transition by 10 mm.',
+        tableNote: 'Use the junction position from the assembly drawing. Check required sheath immersion, wall conduction, splash, agitation, cleaning and the actual sealing rating. Never assume an unsealed lead transition can be immersed.',
+        links: [
+          ['Confirm the process connection and seal', '#immersion-probe-insertion-and-seal'],
+        ],
+      },
+    ],
     specs: ['Liquid composition, normal and peak temperature and pressure, flow or agitation and cleaning conditions', 'Mounting reference, wall or nozzle length, required projection and location of the sensing junction', 'Sheath dimensions, connection and seal requirements, or thermowell bore and seating details', 'Thermocouple type, junction and response requirement, cable exit and temperature at the termination'],
     selection: [
       'Locate the Immersion Thermocouple Junction in the Process',
@@ -10813,6 +11092,23 @@ export const products = [
     text: 'Type K thermocouple wire and KX extension cable for industrial probes, connection heads and Type K instrument inputs.',
     intro: 'Type K sensing wire uses a nickel–chromium positive conductor and a nickel–aluminum negative conductor. Use the sensing grade specified for a measuring junction. For an extension run from a probe to a compatible instrument, specify KX where required and check the cable rating against the installation.',
     options: ['Type K sensing wire or KX extension grade by application', 'Solid or stranded conductors, jacket and shield by wiring specification', 'Cut lengths, stripped ends or compatible connectors by drawing'],
+    entrySelection: [
+      'How long can a KX extension cable be for a specific meter input?',
+      'For an illustrative 100 Ω input limit with 16 Ω already used, 84 Ω remains. At a combined 1.4 Ω per metre the arithmetic ceiling is 60 m. A 55 m route adds 77 Ω, giving 93 Ω overall.',
+      {
+        anchor: 'kx-extension-loop-resistance',
+        answer: 'Start with the input’s permitted source resistance. Subtract the probe, connectors and other series resistance, then divide by the resistance of both conductors per metre of cable. Check whether the cable sheet already gives a loop value.',
+        table: [
+          ['Cable sheet convention', 'How to use it'],
+          ['Separate positive and negative values in Ω/m', 'Add the two values, then multiply by one-way route length. The alloys can have different resistances.'],
+          ['Pair loop value in Ω per 100 m', 'Divide by 100 for Ω per metre of route. Counting the return again would halve the estimated length.'],
+        ],
+        tableNote: 'Use resistance at the relevant operating temperature. Allow for tolerances and future connections. Check noise, shielding, instrument detection current and the maker’s cable length limit before specifying the run. This calculation does not predict temperature error.',
+        links: [
+          ['Verify KX grade and temperature limits', '#type-k-kx-grade-and-cable-temperature'],
+        ],
+      },
+    ],
     specs: ['Required grade, polarity and wiring convention at both ends', 'Conductor size, cable length, insulation and shield requirements', 'Normal and peak temperatures at the probe transition, along the route and at the panel', 'Terminal or connector drawing and verification requirements'],
     selection: [
       'Specify the Type K Pair From the Probe to the Panel',
@@ -10876,6 +11172,25 @@ export const products = [
     text: 'Type N thermocouple wire and NX extension cable for furnace monitoring, hot-zone sensors and Type N instrument circuits.',
     intro: 'Type N sensing wire pairs a nickel–chromium–silicon positive leg with a nickel–silicon negative leg. When connecting a high-temperature Type N probe, identify the hot-zone sensing section and the cooler points where the circuit changes to NX extension cable. Locate the transition within the rated limits of the cable and termination.',
     options: ['Type N sensing wire or NX extension grade by circuit specification', 'Routing, insulation and conductor size reviewed at the lead transition', 'Terminations and identification by panel or instrument drawing'],
+    entrySelection: [
+      'Can a Type N probe use an existing KX extension cable?',
+      'Consider a furnace retrofit where the probe head warms from 25 to 90 °C while the cabinet stays at 25 °C. A KX section now contributes the Type K voltage over that gradient. The instrument expects the Type N contribution over the same interval.',
+      {
+        anchor: 'type-n-probe-existing-cable',
+        answer: 'Specify a Type N extension circuit for a direct Type N input. KX is intended for Type K. A matching plug shape or a plausible room-temperature reading cannot verify a Type N installation.',
+        table: [
+          ['Existing marking or device', 'Replacement decision'],
+          ['NX on the cable', 'Verify both termination temperatures, polarity and the documented range for that grade.'],
+          ['KX or unreadable marking', 'Specify verified Type N extension conductors for the thermocouple path. Check connector contacts as well.'],
+          ['4–20 mA head transmitter', 'Confirm a Type N input at the head. Select the downstream current-loop cable to the transmitter requirements.'],
+        ],
+        tableNote: 'For a direct circuit, check NX identification, applicable grade, polarity and conductor temperature limits along with the jacket and connector limits. If the head contains a transmitter, identify its output before ordering the downstream cable.',
+        links: [
+          ['Locate the transition from Type N to NX', '#type-n-wire-hot-zone-transition'],
+          ['Check nominal Type N millivolts', '#wire-millivolt-check'],
+        ],
+      },
+    ],
     specs: ['Required Type N or NX grade and governing wiring standard', 'Continuous and peak temperatures at the junction, head, cable route and instrument', 'Wire size, insulation and jacket, shielding and clearance along the run', 'Connection-head and mating terminal details, conductor identification and quantity'],
     selection: [
       'Locate the Type N to NX Transition on the Drawing',
@@ -11095,6 +11410,18 @@ export const products = [
     text: 'Flat ring heaters for contact heating around a center opening in tooling and OEM equipment.',
     intro: 'A flat ring heater transfers heat through an annular contact face around an opening. Dimension the inside and outside diameters and the mating surface. Show the bolt pattern, terminal exit and available thickness so the active area and heat transfer can be evaluated with the mounting.',
     options: ['Inner and outer diameter and annular profile by drawing', 'Hole locations, inactive clearances and lead exit by assembly layout', 'Voltage, power and contact-surface requirements by application'],
+    entrySelection: [
+      'Will a wider washer clear both edges of a flat ring heater?',
+      'The bolt center is 85 mm from the ring axis. The envelope extends 12 mm each way, from radius 73 to 97 mm. Changing to a 32 mm envelope moves the outer edge to 101 mm, beyond the 100 mm ring radius.',
+      {
+        anchor: 'ring-heater-bolt-clearance', sizingTool: 'ringLand',
+        answer: 'Check the complete washer or required clearance envelope against both ring edges. On a 200 mm OD ring with a 100 mm opening and a 170 mm bolt circle, a 24 mm diameter envelope leaves 23 mm at the inside and only 3 mm at the outside.',
+        tableNote: 'Assumes concentric circles and a round envelope centered on each bolt. Zero means tangency. Include tolerances, adjacent hardware, winding setbacks and lead exits on the drawing. A washer footprint does not determine the hole area to subtract.',
+        links: [
+          ['Calculate the annular face and actual cutouts', '#flat-ring-heater-annular-area-and-cutouts'],
+        ],
+      },
+    ],
     specs: ['Inner and outer diameters, available thickness and center clearance', 'Mounting pattern, fastener details, contact surface and heat spreader material', 'Heated footprint, cutouts, power per circuit and permitted surface temperatures', 'Lead direction, temperature at the termination, operating cycle and quantity'],
     selection: [
       'Dimension the Heated Ring and Its Contact Face',
@@ -11372,6 +11699,23 @@ export const products = [
     text: 'A silicone pad heater with thermostat can be specified for contact heating with a defined switch location and operating cycle.',
     intro: 'A silicone heater pad with a thermostat transfers heat through the surface it contacts and switches according to the temperature at a specified sensing point. Mark the pad footprint, attachment and thermostat location. Define the desired operating cycle, restart behavior and any separate protective limit.',
     options: ['Pad outline, contact area and lead exit by drawing', 'Thermostat type, switching action and sensing point by equipment requirements', 'Reset, mounting, electrical circuit and protective interfaces by project specification'],
+    entrySelection: [
+      'Will a 60 °C thermostat keep the whole plate between 55 and 60 °C?',
+      'Suppose the opening tolerance is ±3 °C and the differential is exactly 8 °C. The following two possible switches have the same nominal designation.',
+      {
+        anchor: 'thermostat-pad-cycle-range',
+        answer: 'The opening temperature alone cannot guarantee that range. For an automatic-reset thermostat that opens on a rise at 60 °C with an 8 °C differential, the nominal reclose point is 52 °C at the switch.',
+        table: [
+          ['Example switch', 'Opens while heating', 'Recloses while cooling'],
+          ['Low opening limit', '57 °C', '49 °C'],
+          ['High opening limit', '63 °C', '55 °C'],
+        ],
+        tableNote: 'If differential also varies, obtain the paired limits from the switch manufacturer. Log the hottest and coldest plate points through startup, shutoff and restart under load. Thermal lag can cause a peak after power opens. Specify independent overtemperature protection separately.',
+        links: [
+          ['Check thermostat action and sensing location', '#silicone-pad-thermostat-differential-and-sensing-location'],
+        ],
+      },
+    ],
     specs: ['Pad dimensions, active area, mating surface material and attachment method', 'Desired cut-out and cut-in temperatures, sensing position, switch action and reset requirements', 'Voltage, watts, load rating, ambient conditions and terminal and lead routing', 'Heating cycle, maximum allowed pad or surface temperature and separate protection requirements'],
     selection: [
       'Place the Thermostat Where the Circuit Needs to Sense',

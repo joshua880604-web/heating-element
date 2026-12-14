@@ -323,3 +323,59 @@ test('fixed drops are counted once and the 20 mA case is not repeated', () => {
   assert.equal(result.message, 'At 20 mA, zero margin.');
   assert.throws(() => check('loopDrop', { peak: 19.999 }), RangeError);
 });
+
+test('helix uses normal separation for tape edges and axial pitch for length', () => {
+  const result = check('tapeWrap');
+  assert.equal(result.pitch, 50);
+  assert.ok(Math.abs(result.length - 1648.454155) < 1e-6);
+  assert.ok(Math.abs(result.gap - 22.644526) < 1e-6);
+  assert.match(check('tapeWrap', { width: 49 }).message, /overlap/);
+  assert.throws(() => check('tapeWrap', { turns: 3.5 }), /whole/);
+  assert.throws(() => check('tapeWrap', { turns: 1 }), RangeError);
+});
+
+test('a growing roll triples contact speed at fixed workpiece rpm', () => {
+  const { start, finish } = check('rollSpeed');
+  assert.ok(Math.abs(start - 36 * Math.PI) < 1e-10);
+  assert.ok(Math.abs(finish - 3 * start) < 1e-10);
+  assert.equal(check('rollSpeed', { full: 120 }).finish, start);
+  assert.throws(() => check('rollSpeed', { full: 119.999 }), /diameter/);
+});
+
+test('a ring keep-out may cross either edge and can leave half-micrometre margins', () => {
+  assert.equal(check('ringLand').inside, 23);
+  assert.equal(check('ringLand').outside, 3);
+  assert.equal(check('ringLand', { circle: 123.999 }).inside, -0.0005);
+  assert.equal(check('ringLand', { circle: 176 }).outside, 0);
+  assert.match(check('ringLand', { circle: 176.001 }).message, /overhang/);
+  assert.throws(() => check('ringLand', { outer: 100 }), /diameter/);
+});
+
+test('DC source power equals cartridge power plus losses, counting loop resistance once', () => {
+  const { amps, delivered, loss } = check('dcLoss');
+  assert.equal(amps, 4.8);
+  assert.ok(Math.abs(delivered - 110.592) < 1e-10);
+  assert.ok(Math.abs(delivered + loss - 24 * amps) < 1e-10);
+  assert.equal(check('dcLoss', { loop: 0 }).loss, 0);
+  assert.match(check('dcLoss', { supply: 26 }).message, /exceeds/);
+  assert.throws(() => check('dcLoss', { watts: 0 }), RangeError);
+});
+
+test('the active RTD span can straddle the wall with a fully projecting tip', () => {
+  assert.equal(check('rtdSpan').near, -3);
+  assert.equal(check('rtdSpan').far, 22);
+  assert.match(check('rtdSpan', { reach: 183 }).message, /begins at wall/);
+  assert.match(check('rtdSpan', { reach: 183.001 }).message, /Entire span/);
+  assert.match(check('rtdSpan', { reach: 158 }).message, /No active length/);
+  assert.throws(() => check('rtdSpan', { reach: 32.999 }), /fit/);
+});
+
+test('liquid level extremes test opposite ends of the probe', () => {
+  assert.equal(check('bathLevel').depth, 45);
+  assert.equal(check('bathLevel').gap, -10);
+  assert.match(check('bathLevel', { high: 320 }).message, /at the surface/);
+  assert.match(check('bathLevel', { low: 79.999 }).message, /0.001 mm above/);
+  assert.equal(check('bathLevel', { high: 319.999 }).gap, 0.001);
+  assert.throws(() => check('bathLevel', { low: 331 }), /level/);
+  assert.throws(() => check('bathLevel', { transition: 80 }), /above/);
+});
