@@ -379,3 +379,57 @@ test('liquid level extremes test opposite ends of the probe', () => {
   assert.throws(() => check('bathLevel', { low: 331 }), /level/);
   assert.throws(() => check('bathLevel', { transition: 80 }), /above/);
 });
+
+test('cold cartridge fit pairs opposite limits and distinguishes zero from interference', () => {
+  assert.equal(check('boreFit').minimum, 0.02);
+  assert.equal(check('boreFit').maximum, 0.08);
+  assert.match(check('boreFit', { bodyMax: 5.99 }).message, /Zero clearance/);
+  assert.match(check('boreFit', { bodyMax: 5.991 }).message, /Interference is possible/);
+  assert.match(check('boreFit', { bodyMin: 6.011, bodyMax: 6.012 }).message, /All combinations have interference/);
+  assert.throws(() => check('boreFit', { boreMin: 7 }), RangeError);
+  assert.throws(() => check('boreFit', { bodyMax: 5 }), RangeError);
+});
+
+test('rectangular duct velocity uses gross area and actual hourly flow', () => {
+  assert.equal(check('ductFace').area, 0.2);
+  assert.equal(check('ductFace').normalSpeed, 2.5);
+  assert.ok(Math.abs(check('ductFace').lowSpeed - 1.5) < 1e-10);
+  assert.equal(check('ductFace', { height: 800 }).normalSpeed, 1.25);
+  assert.throws(() => check('ductFace', { width: 0 }), RangeError);
+  assert.throws(() => check('ductFace', { low: 1801 }), RangeError);
+});
+
+test('a right angle replaces two straight radii with a quarter circle', () => {
+  const result = check('miElbow');
+  assert.equal(result.tip, 120);
+  assert.equal(result.tail, 50);
+  assert.ok(Math.abs(result.total - 217.1238898) < 1e-7);
+  assert.throws(() => check('miElbow', { radius: 80 }), /straight/);
+  assert.throws(() => check('miElbow', { first: 29.999 }), /straight/);
+});
+
+test('multipoint spacing includes the two end junctions', () => {
+  assert.equal(check('junctionPitch').pitch, 300);
+  assert.equal(check('junctionPitch', { count: 2 }).pitch, 900);
+  assert.equal(check('junctionPitch', { count: 8 }).pitch, 900 / 7);
+  assert.throws(() => check('junctionPitch', { count: 2.5 }), /whole/);
+  assert.throws(() => check('junctionPitch', { last: 200 }), /farther/);
+  assert.throws(() => check('junctionPitch', { count: 1 }), RangeError);
+});
+
+test('compressed gaskets count once in the face-to-face stack', () => {
+  assert.equal(check('inlineSpace').installed, 808);
+  assert.equal(check('inlineSpace').gap, -8);
+  assert.match(check('inlineSpace', { seals: 0 }).message, /Exact nominal/);
+  assert.equal(check('inlineSpace', { opening: 808.001 }).gap, 0.001);
+  assert.throws(() => check('inlineSpace', { seals: -1 }), RangeError);
+});
+
+test('a longer recovery period lowers the added water load while holding demand remains', () => {
+  const { energy, recovery, total } = check('curingRecovery');
+  assert.ok(Math.abs(energy * 3600 - 2508) < 1e-9);
+  assert.equal(recovery, 2 * energy);
+  assert.equal(total, recovery + 0.4);
+  assert.equal(check('curingRecovery', { minutes: 60 }).total, energy + 0.4);
+  assert.throws(() => check('curingRecovery', { minutes: 0 }), RangeError);
+});

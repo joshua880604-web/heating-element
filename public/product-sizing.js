@@ -1,5 +1,75 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  boreFit: {
+    product: 'cartridge-heaters',
+    title: 'Cartridge heater cold fit',
+    button: 'Check diametral clearance',
+    fields: [
+      ['boreMin', 'Smallest bore (mm)', 5.99, 0.001, 1000],
+      ['boreMax', 'Largest bore (mm)', 6.01, 0.001, 1000],
+      ['bodyMin', 'Smallest heater OD (mm)', 5.93, 0.001, 1000],
+      ['bodyMax', 'Largest heater OD (mm)', 5.97, 0.001, 1000],
+    ],
+    calculate: boreFit,
+  },
+  ductFace: {
+    product: 'duct-heaters',
+    title: 'Rectangular duct face velocity',
+    button: 'Compare face velocities',
+    fields: [
+      ['width', 'Inside width (mm)', 500, 0.001, 100000],
+      ['height', 'Inside height (mm)', 400, 0.001, 100000],
+      ['normal', 'Normal actual airflow (m³/h)', 1800, 0.001, 10000000],
+      ['low', 'Minimum actual airflow (m³/h)', 1080, 0.001, 10000000],
+    ],
+    calculate: ductFace,
+  },
+  miElbow: {
+    product: 'mineral-insulated',
+    title: 'MI sheath with one 90° bend',
+    button: 'Estimate centerline length',
+    fields: [
+      ['first', 'Tip to virtual corner (mm)', 150, 0.001, 100000],
+      ['second', 'Virtual corner to transition (mm)', 80, 0.001, 100000],
+      ['radius', 'Centerline bend radius (mm)', 30, 0.001, 10000],
+    ],
+    calculate: miElbow,
+  },
+  junctionPitch: {
+    product: 'multipoint-thermocouples',
+    title: 'Equal spacing between junctions',
+    button: 'Check junction pitch',
+    fields: [
+      ['first', 'Face to first junction (mm)', 200, 0, 100000],
+      ['last', 'Face to last junction (mm)', 1100, 0.001, 100000],
+      ['count', 'Junctions including both ends', 4, 2, 1000],
+    ],
+    calculate: junctionPitch,
+  },
+  inlineSpace: {
+    product: 'inline-duct-heaters',
+    title: 'Inline duct heater installed length',
+    button: 'Check axial space',
+    fields: [
+      ['opening', 'Between fixed duct faces (mm)', 800, 0.001, 100000],
+      ['body', 'Heater face-to-face (mm)', 500, 0.001, 100000],
+      ['adapters', 'Combined adapter length (mm)', 300, 0, 100000],
+      ['seals', 'Total compressed gasket thickness (mm)', 8, 0, 10000],
+    ],
+    calculate: inlineSpace,
+  },
+  curingRecovery: {
+    product: 'curing-tank-heaters',
+    title: 'Curing tank water replacement load',
+    button: 'Estimate recovery duty',
+    fields: [
+      ['mass', 'Replacement water mass (kg)', 60, 0.001, 1000000],
+      ['rise', 'Water temperature rise (°C)', 10, 0.001, 100],
+      ['minutes', 'Recovery time (min)', 30, 0.001, 100000],
+      ['holding', 'Ongoing heat loss (kW)', 0.4, 0, 100000],
+    ],
+    calculate: curingRecovery,
+  },
   tapeWrap: {
     product: 'controlled-heating-tapes',
     title: 'Helical heating tape on a straight pipe',
@@ -316,6 +386,77 @@ export const sizingTools = {
 
 // Geometry inputs have a resolution of 0.001 mm. Compare limits before display rounding.
 const micrometres = mm => Math.round(mm * 1000);
+
+function boreFit({ boreMin, boreMax, bodyMin, bodyMax }) {
+  if (boreMin > boreMax || bodyMin > bodyMax) throw new RangeError('Check the minimum and maximum of each diameter.');
+  const minimum = (micrometres(boreMin) - micrometres(bodyMax)) / 1000;
+  const maximum = (micrometres(boreMax) - micrometres(bodyMin)) / 1000;
+  const status = maximum < 0 ? 'All combinations have interference.' : minimum < 0 ? 'Interference is possible.'
+    : minimum === 0 ? 'Zero clearance is possible.' : 'All combinations have positive clearance.';
+  return {
+    minimum, maximum,
+    message: `Bore minus heater diameter = ${minimum} to ${maximum} mm. ${status}`,
+    note: 'Cold diameter limits only. Verify permitted fit, straightness, surface finish and hot conditions separately.',
+  };
+}
+
+function ductFace({ width, height, normal, low }) {
+  if (low > normal) throw new RangeError('Minimum flow cannot exceed normal flow.');
+  const area = width * height / 1e6;
+  const speed = flow => flow / 3600 / area;
+  return {
+    area, normalSpeed: speed(normal), lowSpeed: speed(low),
+    message: `Duct area ≈ ${format(area)} m². Mean velocity ≈ ${format(speed(normal))} m/s at normal flow and ${format(speed(low))} m/s at minimum flow.`,
+    note: 'Actual inlet conditions over gross duct area. Verify local flow distribution and the specified rating basis.',
+  };
+}
+
+function miElbow({ first, second, radius }) {
+  if (radius >= Math.min(first, second)) throw new RangeError('Allow a straight section on each end of the bend.');
+  const tip = (micrometres(first) - micrometres(radius)) / 1000;
+  const tail = (micrometres(second) - micrometres(radius)) / 1000;
+  const arc = Math.PI * radius / 2;
+  const total = tip + arc + tail;
+  return {
+    tip, tail, arc, total,
+    message: `Tip straight = ${tip} mm. Arc ≈ ${format(arc)} mm. Transition straight = ${tail} mm. Total ≈ ${format(total)} mm.`,
+    note: 'One right angle measured to the virtual corner. Verify the approved radius and both no-bend lengths.',
+  };
+}
+
+function junctionPitch({ first, last, count }) {
+  if (!Number.isInteger(count)) throw new RangeError('Enter a whole number of junctions.');
+  if (last <= first) throw new RangeError('The last junction must be farther from the face than the first.');
+  const span = (micrometres(last) - micrometres(first)) / 1000;
+  const pitch = span / (count - 1);
+  return {
+    span, pitch,
+    message: `${count} junctions give ${count - 1} intervals over ${span} mm. Pitch ≈ ${format(pitch)} mm.`,
+    note: 'Equal axial spacing only. Locate each junction from the face using unrounded pitch. Verify end allowance separately.',
+  };
+}
+
+function inlineSpace({ opening, body, adapters, seals }) {
+  const total = micrometres(body) + micrometres(adapters) + micrometres(seals);
+  const gap = (micrometres(opening) - total) / 1000;
+  const status = gap < 0 ? `Short by ${-gap} mm.` : gap === 0 ? 'Exact nominal match.' : `Unfilled gap = ${gap} mm.`;
+  return {
+    installed: total / 1000, gap,
+    message: `Installed stack = ${total / 1000} mm. ${status}`,
+    note: 'Fixed mating faces. Review joint compression, tolerances, thermal movement and service access separately.',
+  };
+}
+
+function curingRecovery({ mass, rise, minutes, holding }) {
+  const energy = mass * 4.18 * rise / 3600;
+  const recovery = energy * 60 / minutes;
+  const total = recovery + holding;
+  return {
+    energy, recovery, total,
+    message: `Water energy ≈ ${format(energy)} kWh. Recovery ≈ ${format(recovery)} kW. Including heat loss ≈ ${format(total)} kW of useful heat.`,
+    note: 'Water only at 4.18 kJ/(kg·°C), with constant heat loss. Excludes specimen and rack loads and heater efficiency.',
+  };
+}
 
 function tapeWrap({ diameter, run, turns, width }) {
   if (!Number.isInteger(turns)) throw new RangeError('Enter a whole number of turns.');

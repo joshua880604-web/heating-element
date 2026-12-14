@@ -112,6 +112,25 @@ export const products = [
     text: 'Build-to-spec thermocouple probes and assemblies for industrial temperature measurement.',
     intro: 'Lichengda supplies custom industrial thermocouples for OEM equipment and replacement projects. Share the instrument input, operating temperatures, mounting details and a drawing or dimensions of the original probe.',
     options: ['Base-metal types K, J, T, N and E', 'High-temperature types R, S and B', 'Mineral-insulated and protection-tube assemblies', 'Threaded, flanged, surface and bayonet mounting'],
+    entrySelection: [
+      'Why can two thermocouples with the same thread give different readings?',
+      'Suppose both probes extend 80 mm past the same sealing face. A junction 2 mm behind the tip measures at 78 mm. A junction 12 mm behind the tip measures at 68 mm. In a steep temperature gradient those two points can have different temperatures.',
+      {
+        anchor: 'thermocouple-replacement-signal-path',
+        answer: 'The thread locates the assembly. A replacement also needs the correct alloy pair, junction position and electrical contact with the sheath. Compare these details before treating matching threads as evidence of interchangeability.',
+        table: [
+          ['Same feature on both probes', 'What can still differ'],
+          ['Same thread and tip reach', 'Distance from the tip to the junction, thermal contact and response time.'],
+          ['Same plug shape', 'Thermocouple type, contact alloys and polarity.'],
+          ['Same type and sheath size', 'Grounded or insulated junction and the electrical path through the equipment.'],
+        ],
+        tableNote: 'Send the probe section and the receiving input designation together. A grounded junction also requires a review of the instrument input and electrical isolation.',
+        links: [
+          ['Compare the measuring locations for different mounts', '#industrial-thermocouple-measurement-location'],
+          ['Check thread and installed projection', '/thermocouples/threaded-probes/'],
+        ],
+      },
+    ],
     specs: ['Thermocouple type and instrument input', 'Process medium, continuous and peak temperatures, and sheath material', 'Probe diameter and insertion length from the installed reference face', 'Mount dimensions, junction, connector and lead length'],
     comparisonBeforeSpecs: true,
     comparison: [
@@ -1155,6 +1174,19 @@ export const products = [
     text: 'Compact cylindrical heaters for dies, molds, sealing jaws and other heated tooling.',
     intro: 'Specify the bore, heated length and electrical requirements to scope a custom cartridge heater. Lead exit and fit matter when the heater is built into a tool or machine.',
     options: ['Low- and high-density designs by application', 'Axial or angled lead exit', 'Application-specific heated zones', 'Integrated temperature sensing options'],
+    entrySelection: [
+      'Will a custom cartridge heater fit every bore in a mold?',
+      'For a multi-cavity mold, report the bore limits across all cavities at the same reference temperature. The smallest bore paired with the largest heater gives the tight end. The largest bore paired with the smallest heater gives the loose end.',
+      {
+        anchor: 'custom-cartridge-heater-bore-limits', sizingTool: 'boreFit',
+        answer: 'Compare the tightest and loosest possible fits. For a 5.99–6.01 mm bore and a 5.93–5.97 mm heater, the cold diametral clearance ranges from 0.02 to 0.08 mm. The nominal 0.05 mm gap tells only part of the story.',
+        tableNote: 'Enter full diameters. A negative result indicates interference for that size combination. A positive gap still needs review against the approved fit and watt density. Check taper, roundness, tool expansion and the usable depth of blind holes separately.',
+        links: [
+          ['Compare the bore section with the active heater length', '#cartridge-heater-fit-and-power'],
+          ['Prepare the mold drawing for a custom quote', '#custom-cartridge-heater-rfq'],
+        ],
+      },
+    ],
     specs: ['Bore diameter and tolerance, usable depth and mounting details', 'Heated and cold lengths, voltage, wattage and duty cycle', 'Lead exit direction, length and insulation', 'Tool material, working temperature, and sensor type and location if required'],
     comparison: [
       'Cartridge Heater Fit and Power Example',
@@ -2919,6 +2951,19 @@ export const products = [
     text: 'Metal-sheathed MI probes specified for insertion, routing and process conditions.',
     intro: 'Mineral insulation separates the thermocouple conductors inside a metal sheath. Select the construction according to process compatibility, response needs and routing constraints.',
     options: ['Single or dual sensing circuits', 'Grounded and ungrounded constructions', 'Straight or pre-formed sheaths', 'Compression fitting and fixed mounts'],
+    entrySelection: [
+      'How long is an MI thermocouple sheath with one 90° bend?',
+      'The first straight section ends 30 mm before the corner, leaving 120 mm. The other straight is 50 mm. The curved portion contributes π × 30 ÷ 2, about 47.12 mm. If the drawing already gives straight lengths to the tangent points, add the arc directly.',
+      {
+        anchor: 'mi-sheath-right-angle-length', sizingTool: 'miElbow',
+        answer: 'For dimensions taken to the imaginary intersection of the two straight centerlines, subtract one radius from each leg and add the quarter-circle arc. With legs of 150 and 80 mm and a 30 mm centerline radius, the developed length is about 217.1 mm.',
+        tableNote: 'This estimates the sheath path from tip to transition. Confirm the actual tip and transition exclusion zones, bend radius and forming allowance with the approved drawing. Keep the flexible lead length separate.',
+        links: [
+          ['Check which sheath sections may be formed', '#mi-thermocouple-bend-and-transition-reference'],
+          ['Review the installed route', '#mi-probe-route'],
+        ],
+      },
+    ],
     specs: ['Thermocouple alloy type, sensing circuit and junction construction', 'Sheath outside diameter, material and total length', 'Bend locations, actual centerline radius and mounting path', 'Transition fitting, lead routing and termination temperature'],
     comparison: [
       'Choose an MI Sheath and Junction for the Installation',
@@ -3242,6 +3287,23 @@ export const products = [
     text: 'Furnace and kiln probes, including platinum–rhodium Types S, R and B.',
     intro: 'Select a high-temperature assembly using the peak and continuous temperatures, process atmosphere and required service life. The protection tube and mounting must suit the installation.',
     options: ['Base- and noble-metal types by application', 'Metal or ceramic protection tubes', 'Replaceable elements and terminal heads'],
+    entrySelection: [
+      'Will the same furnace thermocouple reach the hot zone after relining?',
+      'Consider a protected furnace probe with its outer tip 360 mm from the seat and its junction 15 mm back from that tip. A lining change moves the inner surface from 250 to 285 mm from the seat.',
+      {
+        anchor: 'furnace-lining-probe-reach',
+        answer: 'Check the new hot-face position from the installed mounting seat. If the lining becomes 35 mm thicker while the seat and probe stay fixed, the probe projects 35 mm less into the chamber.',
+        table: [
+          ['Installed geometry', 'Tube beyond hot face', 'Junction beyond hot face'],
+          ['Before relining', '360 − 250 = 110 mm', '110 − 15 = 95 mm'],
+          ['After relining', '360 − 285 = 75 mm', '75 − 15 = 60 mm'],
+        ],
+        tableNote: 'Use dimensions at the same thermal condition. Before extending a protection tube, check unsupported length, orientation, thermal expansion and clearance to the load. Review tube material against the furnace atmosphere.',
+        links: [
+          ['Check the protection tube and furnace installation', '#furnace-thermocouple-installation'],
+        ],
+      },
+    ],
     specs: ['Continuous temperature, peak temperature, dwell time and thermal cycling', 'Furnace atmosphere, contaminants and exposure at the measuring point', 'Protection tube material, insertion length and unsupported span', 'Mounting layout, terminal-head temperature, instrument input, conductor diameter and internal insulation'],
     comparison: [
       'Platinum–Rhodium Thermocouples',
@@ -3328,6 +3390,24 @@ export const products = [
     text: 'Pt100 and Pt1000 sensor assemblies configured for your instrument and installation.',
     intro: 'Match the Pt100 or Pt1000 sensing element to the instrument input, then specify the wire count, tolerance and probe dimensions for a custom RTD assembly.',
     options: ['Pt100 and Pt1000 options', 'Two-, three- and four-wire configurations', 'Probe and assembly formats'],
+    entrySelection: [
+      'Does a two-wire temperature sensor need a Pt100 input or a 4–20 mA input?',
+      'For example, a three-wire Pt100 can terminate inside a head transmitter with only two wires leaving the head. An order for a two-wire Pt100 based on the outgoing cable alone could omit the transmitter and change the signal seen by the PLC.',
+      {
+        anchor: 'rtd-input-signal-identification',
+        answer: 'Look at the terminals that feed the receiving instrument. Two wires can carry a passive RTD resistance or the output of a powered transmitter. The sensor head can contain a Pt100 in either case.',
+        table: [
+          ['Evidence on the equipment drawing', 'What to specify'],
+          ['Probe leads terminate directly at RTD input terminals', 'Element resistance at 0 °C, curve, lead count, tolerance and allowable lead resistance.'],
+          ['Probe leads terminate at an in-head transmitter', 'Identify whether the insert, transmitter or complete assembly is being replaced. Record output range and supply requirements.'],
+        ],
+        tableNote: 'Use the terminal diagram, head label and configured input type. When retaining a transmitter, specify its sensor-side curve and lead count as well as the required measuring range.',
+        links: [
+          ['Compare Pt100 and Pt1000 resistance values', '#reference-resistance'],
+          ['Review RTD transmitter input and output requirements', '/temperature-controls/rtd-transmitters/'],
+        ],
+      },
+    ],
     specs: ['Pt100 or Pt1000, instrument model and input curve', 'Two-, three- or four-wire input, lead length and termination', 'Temperature range and tolerance class or system accuracy target', 'Sheath material, diameter, insertion length and mount'],
     comparison: [
       'Check RTD Probe Fit and Installed Measurement Accuracy',
@@ -3444,6 +3524,24 @@ export const products = [
     text: 'Thin-film platinum sensing elements specified to OEM temperature probe drawings.',
     intro: 'A thin-film RTD uses a patterned platinum resistive layer on a substrate. Specify the sensing element’s nominal resistance and temperature curve, tolerance, chip envelope and lead dimensions. For a probe project, include the intended encapsulation, mounting conditions and measuring current.',
     options: ['Pt100 or Pt1000 resistance and specified curve by instrument requirement', 'Chip outline, lead style and dimensions by sensor drawing', 'Tolerance, temperature interval and documentation reviewed by application'],
+    entrySelection: [
+      'Does a Pt1000 chip dissipate less power than a Pt100 on the same board?',
+      'Use nominal resistance at 0 °C for this comparison. With current excitation use P = I²R. With a fixed voltage across the element use P = V²/R. A voltage divider changes the voltage across the chip when resistance changes.',
+      {
+        anchor: 'thin-film-rtd-excitation-power',
+        answer: 'It depends on how the board excites the sensor. At the same current, the higher resistance dissipates more power. At the same voltage directly across the chip, the higher resistance dissipates less.',
+        table: [
+          ['Illustrative excitation', 'Pt100 at 100 Ω', 'Pt1000 at 1,000 Ω'],
+          ['0.5 mA through either element', '0.025 mW', '0.250 mW'],
+          ['50 mV across either element', '0.025 mW', '0.0025 mW'],
+        ],
+        tableNote: 'These are arithmetic examples. Verify the input range, allowable measuring current, duty cycle and thermal coupling to the board. Predicting the temperature rise also requires the dissipation data for that mounting.',
+        links: [
+          ['Check the units of the self-heating coefficient', '/temperature-sensors/rtd/#rtd-excitation-current-and-self-heating-units'],
+          ['Check element dimensions and the PCB footprint', '#thin-film-rtd-element-and-reflow-footprint'],
+        ],
+      },
+    ],
     specs: ['Nominal resistance at 0 °C, required resistance–temperature curve and measurement interval', 'Tolerance requirement and temperature range over which it applies', 'Chip length, width and thickness, lead material and dimensions, and assembly method', 'Environment, operating temperature, measuring current, probe drawing and quantity'],
     selection: [
       'Specify the Element Curve, Chip Fit and Termination',
@@ -3971,6 +4069,24 @@ export const products = [
     text: 'Chamber-wall thermocouple signal connections specified by seal, flange and wiring requirements.',
     intro: 'A thermocouple feedthrough carries measurement leads through a chamber wall at a specified sealed interface. Send the chamber flange drawing and the required vacuum and temperature conditions, then identify each thermocouple pair and its pin assignments.',
     options: ['Mating flange, seal interface and dimensions by drawing', 'Thermocouple pairs and contact materials reviewed for the circuit', 'Terminal positions and pin orientation by wiring layout'],
+    entrySelection: [
+      'Why do the pin positions look reversed on a vacuum feedthrough drawing?',
+      'For example, a shop drawing might show the air-side mating face while the harness print shows the rear termination face. A contact drawn on the left in one view can appear on the right in the other. A keyed connector may also have a rotated insert.',
+      {
+        anchor: 'vacuum-feedthrough-pin-view',
+        answer: 'First identify which side of the connector the drawing shows. Looking at the same straight-through contacts from opposite ends can reverse their apparent left-to-right order. Keep the manufacturer’s contact numbers and polarity tied to the keyway.',
+        table: [
+          ['Drawing field', 'What the harness supplier needs'],
+          ['View and orientation', 'Air or vacuum side, mating or termination face, and keyway position.'],
+          ['Signal identity', 'Junction tag, thermocouple type, positive and negative contact numbers on each side.'],
+          ['Other contacts', 'Separate assignments for power, screens and unused positions.'],
+        ],
+        tableNote: 'For a replacement, send both labeled views and a contact schedule for each side. Verify the actual internal mapping and contact materials from the part drawing before assigning channels.',
+        links: [
+          ['Distinguish thermocouple pairs from power contacts', '#thermocouple-feedthrough-pairs-and-power-contacts'],
+        ],
+      },
+    ],
     specs: ['Chamber flange standard, dimensions, sealing face and space on both sides', 'Required vacuum range, leak-rate acceptance criteria and temperature or bakeout conditions', 'Thermocouple type, pair count, conductor or contact requirements and isolation', 'Pinout, polarity, terminal style and quantity'],
     selection: [
       'Specify the Vacuum Interface, Pins and Circuit Mapping',
@@ -4008,6 +4124,24 @@ export const products = [
     text: 'Vacuum gauge tube configurations reviewed for the specified instrument and chamber connection.',
     intro: 'A thermocouple vacuum gauge tube senses a change in heat transfer that the matched gauge uses to infer pressure. Specify the gauge model and original tube reference together. The operating gas, usable pressure range, electrical characteristics and vacuum connection all affect compatibility.',
     options: ['Tube configuration reviewed against the original instrument specification', 'Process connection and seal dimensions by chamber drawing', 'Electrical pinout and documentation by the approved gauge interface'],
+    entrySelection: [
+      'Can a 500 micron vacuum gauge reading be compared with a tube range in Torr?',
+      'A maintenance sheet may record pump-down in microns while the replacement tube sheet lists Torr. Convert the operating point and both alarm limits before comparing the ranges. Keep the original gas and controller settings with the readings.',
+      {
+        anchor: 'vacuum-gauge-pressure-units',
+        answer: 'Yes, when “micron” on the vacuum display means a micron of mercury and both values are absolute pressures. A reading of 500 microns corresponds to 0.5 Torr, or about 66.7 Pa.',
+        table: [
+          ['Vacuum display', 'Absolute pressure in Torr', 'Approximate pressure in Pa'],
+          ['50 microns Hg', '0.050 Torr', '6.67 Pa'],
+          ['500 microns Hg', '0.500 Torr', '66.7 Pa'],
+          ['5,000 microns Hg', '5.000 Torr', '667 Pa'],
+        ],
+        tableNote: 'Pressure conversion does not establish gauge accuracy or controller compatibility. For a thermal conductivity gauge, check the gas calibration, tube family, excitation and pinout against the instrument manual.',
+        links: [
+          ['Verify the tube and controller combination', '#thermocouple-vacuum-gauge-controller-range'],
+        ],
+      },
+    ],
     specs: ['Gauge manufacturer and model, original tube reference and instrument or tube datasheet', 'Required pressure range, units, working gas and operating conditions', 'Vacuum port dimensions, sealing interface, orientation, clearance and required leak-test conditions', 'Instrument pinout, specified tube electrical characteristics and pressure calibration requirements if applicable'],
     selection: [
       'Verify the Instrument, Pressure Range and Vacuum Port',
@@ -6442,6 +6576,19 @@ export const products = [
     text: 'Element assemblies specified for duct geometry, airflow and process temperature.',
     intro: 'An electric duct heater raises the temperature of air as it passes through a mounted heater bank. Give the duct cross-section, actual airflow range and required temperature rise to review the element layout and electrical stages.',
     options: ['Tubular and finned tubular elements', 'Flanged or slide-in construction inquiries', 'Terminal and zone layout by drawing'],
+    entrySelection: [
+      'What air velocity reaches a duct heater at minimum fan flow?',
+      'Use the clear internal dimensions at the heater inlet. If two branches share one fan, use the measured flow in the heated branch. The total fan flow can substantially overstate the air passing through that heater.',
+      {
+        anchor: 'duct-heater-face-velocity', sizingTool: 'ductFace',
+        answer: 'Divide actual airflow in cubic metres per second by the inside duct area. A 500 × 400 mm duct carrying 1,800 m³/h averages 2.5 m/s across its face. At 1,080 m³/h the mean falls to 1.5 m/s.',
+        tableNote: 'This is the mean across the gross duct section. A nearby elbow or damper can leave a low-flow region across part of the bank. Check the local velocity profile and whether the equipment rating specifies standard or actual inlet conditions before evaluating any power stage.',
+        links: [
+          ['Check the rating basis for the selected heater bank', '#finned-duct-heater-airflow-reference'],
+          ['Compare mass flow, power and staging', '#duct-heater-power-and-staging'],
+        ],
+      },
+    ],
     specs: ['Minimum, normal and maximum airflow, with units and measurement conditions', 'Inlet and target outlet temperatures and air composition', 'Duct opening, flow direction, mounting and allowable pressure drop', 'Voltage, phase, power stages and airflow and temperature control requirements'],
     comparison: [
       'Estimate Duct Heating Power and Check Operating Stages',
@@ -7466,6 +7613,24 @@ export const products = [
     text: 'Liquid temperature calibration baths for comparing thermocouples, RTDs and other contact probes against a reference.',
     intro: 'A liquid temperature calibration bath provides a controlled fluid environment for temperature probe comparisons. The fluid choice, working depth and probe loading help determine how well the bath can support the required test points and measurement uncertainty.',
     options: ['Working temperature range and bath fluid compatibility reviewed with the procedure', 'Usable liquid depth, opening and probe holders matched to the probes', 'Reference measurement and documentation requirements reviewed by application'],
+    entrySelection: [
+      'Should two calibration probes have their tips at the same depth?',
+      'For a comparison at an active center 90 mm below the liquid surface, add the offset from each tip to its sensing center. The reference and test probes below need different holder settings.',
+      {
+        anchor: 'calibration-bath-probe-alignment',
+        answer: 'Align the sensing regions within the bath’s characterized working zone. Two tips can sit at the same depth while their active centers are separated because the sensors have different internal constructions.',
+        table: [
+          ['Probe', 'Sensing center behind tip', 'Required tip depth in this example'],
+          ['Reference probe', '5 mm', '90 + 5 = 95 mm'],
+          ['Probe under test', '20 mm', '90 + 20 = 110 mm'],
+        ],
+        tableNote: 'Confirm that the complete sensing lengths fit inside the loaded uniform zone. Verify stem conduction, required immersion, fluid level, bottom clearance, spacing and stability with the actual holder and probe count.',
+        links: [
+          ['Check the holder and bath opening', '#calibration-bath-opening-and-holder-passage'],
+          ['Review the comparison uncertainty decision', '/temperature-sensors/digital-thermometers/reference/#reference-comparison-guard-band'],
+        ],
+      },
+    ],
     specs: ['Calibration setpoints, expected ambient conditions, stabilization time and work schedule', 'Compatible bath fluid, reservoir opening and usable working depth', 'Probe diameters and insertion lengths, loading and reference probe positions', 'Temperature stability and uniformity requirements, reference setup and target uncertainty'],
     selection: [
       'Match the Bath Fluid, Probe Loading and Reference',
@@ -7540,6 +7705,19 @@ export const products = [
     text: 'Multipoint thermocouples for temperature profiles at several depths in a tank, vessel or process assembly.',
     intro: 'A multipoint thermocouple assembly measures temperature at several defined locations through a common mount. It can use staggered probes or a specified common-sheath layout. Show each junction position and its instrument channel on the drawing.',
     options: ['Sensing point count and spacing by vessel or equipment drawing', 'Probe construction and support layout reviewed for the process and available clearance', 'Mount, terminal head and channel identification by wiring plan'],
+    entrySelection: [
+      'How far apart are four thermocouple junctions across a 900 mm span?',
+      'Label the first channel at the shallow end on both the section drawing and the wiring schedule. Dividing by four would give 225 mm steps, placing the last junction at 875 mm and missing the intended deepest point by 225 mm.',
+      {
+        anchor: 'multipoint-thermocouple-junction-pitch', sizingTool: 'junctionPitch',
+        answer: 'Four junctions including both endpoints create three intervals. Equal spacing is 900 ÷ 3 = 300 mm. With the first junction 200 mm from the mounting face, the positions are 200, 500, 800 and 1,100 mm.',
+        tableNote: 'Measure all positions along one axis from the same face. For fractional pitch, calculate each location before rounding. Give individual locations for uneven spacing, and specify the tip allowance beyond the last junction separately.',
+        links: [
+          ['Compare separate stems and a shared sheath', '#multipoint-thermocouple-layout'],
+          ['Match the positions to the channel schedule', '#multipoint-channel-schedule'],
+        ],
+      },
+    ],
     specs: ['Number of junctions, thermocouple type, sensing tip positions and input channel map', 'Process medium, operating temperature and pressure, flow or movement and sheath requirements', 'Mounting connection, insertion envelope, internal supports and removal clearance', 'Junction style, terminal head, extension leads and channel identification'],
     comparison: [
       'Choose a Multipoint Thermocouple Layout',
@@ -9275,6 +9453,23 @@ export const products = [
     text: 'Tubular water heater elements with active sheath area reviewed against the required power and tank layout.',
     intro: 'A low watt density water heater element spreads electrical power over more wetted sheath area. A longer U-shaped tube or folded profile can increase that area within the available tank envelope. Lichengda reviews active length, water chemistry, mounting and the lowest operating water level against your drawing.',
     options: ['Long U-shaped or folded tubular profiles by tank drawing', 'Screw plug or flange mounting by interface drawing', 'Sheath material and electrical rating reviewed for the water conditions'],
+    entrySelection: [
+      'Does the watt density change if a 240 V water heater element runs at 208 V?',
+      'Consider a single resistive element rated 3,000 W at 240 V with 62.5 in² of active surface. Its nominal resistance is 19.2 Ω. At 208 V across the same element, the estimate is 208² ÷ 19.2 ≈ 2,253 W.',
+      {
+        anchor: 'water-element-voltage-and-loading',
+        answer: 'Yes. With a fixed resistance and unchanged active surface area, both power and watt density scale with the square of the applied voltage ratio. At 208 V the example element delivers about 75.1% of its 240 V power.',
+        table: [
+          ['Voltage across element', 'Estimated heat input', 'Average surface loading'],
+          ['240 V', '3,000 W', '48.0 W/in²'],
+          ['208 V', 'About 2,253 W', 'About 36.1 W/in²'],
+        ],
+        tableNote: 'This comparison assumes steady resistance and the same circuit. Use the actual voltage across the element. Confirm the approved voltage, circuit arrangement, water conditions and heat-up requirement before selecting a replacement.',
+        links: [
+          ['Compare loading at a fixed 3,000 W instead', '#water-heater-loading-percent-and-active-area'],
+        ],
+      },
+    ],
     specs: ['Water composition, working temperature, deposits history and minimum flow or agitation', 'Rated voltage and wattage per circuit, plus the specified allowable sheath watt density if available', 'Active heated length, sheath diameter, cold ends and installed envelope', 'Port thread or flange drawing, insertion clearance, lowest operating water level and withdrawal path'],
     selection: [
       'Check Active Area and Tank Clearance',
@@ -9404,6 +9599,23 @@ export const products = [
     text: 'Contact shoe thermocouples for measuring external metal temperature on pipes and heater tubes.',
     intro: 'A tube skin thermocouple measures the outside metal temperature of a pipe or heater tube at a specified contact point. Its shoe fits the curvature of the tube. Share the actual outside diameter, tube material and attachment drawing so the contact area and sheath route can be reviewed together.',
     options: ['Contoured metal contact shoe by tube outside diameter', 'Mineral insulated sheath and lead transition by routing drawing', 'Lead or terminal connection by instrument and local temperature'],
+    entrySelection: [
+      'How far does a one-hour clock-position change move a tube skin thermocouple?',
+      'Calculate the surface arc as π × actual outside diameter × angle ÷ 360°. On a replacement sketch, define the viewing direction along the tube and the fixed reference for 12 o’clock. Reversing the view can put the shoe on the opposite side of the reference line.',
+      {
+        anchor: 'tube-skin-contact-clock-position',
+        answer: 'One clock hour is 30° around the tube. On a 120 mm outside diameter, moving from 12 o’clock to 1 o’clock shifts the contact point about 31.4 mm along the surface. Radiant exposure can change over that distance.',
+        table: [
+          ['Location detail', 'Example drawing entry'],
+          ['Axial position', '450 mm from the marked header face along the tube.'],
+          ['Circumferential position', '1 o’clock looking from the header toward the return bend, with 12 o’clock marked at the top.'],
+        ],
+        tableNote: 'Use the developed surface distance for location only. Confirm shoe curvature, attachment procedure, radiation shielding and sheath route with the equipment drawing.',
+        links: [
+          ['Review sheath routing and contact at the tube wall', '#tube-skin-thermocouple-sheath-bend-radius'],
+        ],
+      },
+    ],
     specs: ['Actual tube outside diameter, tube alloy and marked measurement position', 'Shoe interface, attachment drawing and plant-approved installation requirements', 'Normal and peak wall temperature, radiant exposure, insulation and local airflow', 'Sheath and lead routing, support positions, thermal movement and instrument input'],
     selection: [
       'Specify Contact and Routing at the Tube Wall',
@@ -10214,6 +10426,18 @@ export const products = [
     text: 'Over-the-side tubular immersion heaters for concrete sample curing baths with a documented tank and rack layout.',
     intro: 'A concrete curing tank heater supplies heat to the water surrounding test specimens. An over-the-side mounting arrangement leaves the tank wall intact and places the active sheath below the specified minimum operating level. Provide the rim drawing, water conditions, specimen rack positions and required temperature control duty.',
     options: ['Tank rim bracket and immersion profile by drawing', 'Clearance by rack arrangement and specimen access', 'Sheath and active area reviewed for the curing water conditions'],
+    entrySelection: [
+      'How much heat does a curing tank need after a cold water top-up?',
+      'Use only the mass of incoming water when the remaining water, tank and specimens start at the target temperature. For a full cold start, include the entire water charge and the separate thermal loads of the tank, racks and specimens.',
+      {
+        anchor: 'curing-tank-water-recovery', sizingTool: 'curingRecovery',
+        answer: 'For 60 kg of replacement water entering 10 °C below the target, the water needs about 0.697 kWh of heat. Restoring that energy in 30 minutes takes about 1.39 kW. With 0.40 kW of ongoing heat loss, the average useful heating duty is about 1.79 kW.',
+        tableNote: 'The estimate uses a water specific heat of 4.18 kJ/(kg·°C) and constant heat loss. It does not predict temperature uniformity or the lowest temperature during refill. Verify circulation, allowed temperature variation, recovery time and minimum liquid cover under load.',
+        links: [
+          ['Check tank rim, specimen access and water conditions', '#selection-checklist'],
+        ],
+      },
+    ],
     specs: ['Tank dimensions, rim material and profile, contents and working volume', 'Water composition, operating levels, temperature and circulation', 'Specimen rack, transfer path and clearance to the walls and heater', 'Warm-up and holding loads, voltage and watts, control and protection requirements'],
     selection: [
       'Match the Heater to the Rim and Specimen Rack',
@@ -10313,6 +10537,24 @@ export const products = [
     text: 'Multistrand thermocouple conductors for cable routes with specified flexibility, insulation and termination requirements.',
     intro: 'Stranded thermocouple wire uses several fine strands in each conductor. Specify the thermocouple alloy or cable designation and the construction of each leg. The route, jacket and terminations determine the suitability of the complete cable for the application.',
     options: ['Stranded conductor pair by thermocouple type and cable designation', 'Insulation, jacket and shield by wiring specification', 'Spool lengths, cut lengths and wire-end preparation by inquiry'],
+    entrySelection: [
+      'What does 7/0.20 mm mean on a stranded thermocouple wire drawing?',
+      'Calculate metal area as strand count × π × strand diameter squared ÷ 4. An ideal uncompressed bundle with one central strand and six around it spans about 0.60 mm across opposite outer strands. A solid circle of the same metal area is only about 0.529 mm in diameter.',
+      {
+        anchor: 'stranded-thermocouple-strand-count',
+        answer: 'When the notation means seven strands of 0.20 mm diameter per conductor, the nominal metal area is about 0.220 mm² per leg. Each thermocouple leg is still one conductor.',
+        table: [
+          ['Dimension on the print', 'What it describes'],
+          ['0.20 mm', 'Diameter of one strand.'],
+          ['About 0.529 mm', 'Diameter with the same metal area if solid.'],
+          ['Measured insulated dimensions', 'What the strain relief or cable entry must accept.'],
+        ],
+        tableNote: 'Check the actual strand construction, conductor alloy, lay and terminal approval. The ideal bundle estimate excludes insulation and cannot establish a crimp size, finished jacket diameter or flex life.',
+        links: [
+          ['Compare finished cable sizes and termination requirements', '#stranded-wire-finished-envelope-and-termination'],
+        ],
+      },
+    ],
     specs: ['Alloy or cable designation, thermocouple type, conductor gauge and stranding', 'Maximum cable and transition temperatures, bend clearance, movement and exposure', 'Insulation, jacket, shielding and overall diameter', 'Lead length, polarity identification, connection style and terminal dimensions'],
     selection: [
       'Specify the Conductors and the Installed Cable Route',
@@ -10726,6 +10968,24 @@ export const products = [
     text: 'Iron–nickel–chromium alloy-sheathed tubular elements reviewed for the medium, temperature and active surface loading.',
     intro: 'An Incoloy heating element uses a specified nickel-iron-chromium alloy as its sheath. Give the requested alloy designation, such as 800 or 840 where called for by the drawing, along with the working medium, surface loading and service temperature. Alloy selection depends on the installed duty.',
     options: ['Sheath alloy and material documentation by purchase specification', 'Straight or formed tube profile and active span by drawing', 'Mount and cold-end terminations reviewed for the installation'],
+    entrySelection: [
+      'Can a smaller Incoloy tube keep the same watt density at the same power?',
+      'For a 1,200 W example, reducing diameter from 10 to 8 mm at a fixed 1,000 mm active length removes 20% of the area and increases average loading by 25%. Restoring the original area requires 1,250 mm of heated length at 8 mm diameter.',
+      {
+        anchor: 'incoloy-heater-replacement-diameter',
+        answer: 'Only if enough active length or additional heated surface compensates for the smaller diameter. With a round tube, active surface area is π × outside diameter × total heated length.',
+        table: [
+          ['Tube OD and active length', 'Active area', 'Average loading at 1,200 W'],
+          ['10 mm × 1,000 mm', '314.2 cm²', '3.82 W/cm²'],
+          ['8 mm × 1,000 mm', '251.3 cm²', '4.77 W/cm²'],
+          ['8 mm × 1,250 mm', '314.2 cm²', '3.82 W/cm²'],
+        ],
+        tableNote: 'Use the developed active length and exclude cold ends. Verify alloy grade, forming limits, support spacing, medium and sheath temperature independently. Equal calculated loading does not establish material compatibility.',
+        links: [
+          ['Compare the specified Incoloy grades', '#tempco-incoloy-800-and-840'],
+        ],
+      },
+    ],
     specs: ['Requested sheath grade and material standard, medium or atmosphere, operating temperature and exposure cycle', 'Tube diameter, bend profile, mounting reference, active centerline length and cold ends', 'Voltage and watts per circuit, heat-transfer conditions and allowable sheath temperature', 'Terminal layout, supports, application limits and inspection or material documentation required'],
     comparison: [
       'Match Alloy Grade and Watt Density to the Heating Duty',
@@ -10756,6 +11016,24 @@ export const products = [
     text: 'Thermocouple extension cable with identified signal pairs for multiple instrument channels.',
     intro: 'A multipair thermocouple extension cable routes multiple measuring circuits inside a common jacket. Provide a channel schedule with the type, polarity and destination of each pair. Specify pair or overall shielding, length, exposure and terminal details for the installed run.',
     options: ['Pair count, channel numbering and extension designation by wiring schedule', 'Individual pair screens, overall screen or both by equipment specification', 'Jacket, finished length and end preparation by installed route'],
+    entrySelection: [
+      'How many cable pairs are needed for six duplex thermocouples and two spares?',
+      'Clarify what “two spares” means on the cable schedule. Reserving two individual channels uses two pairs. Reserving two complete duplex measurement points uses four pairs.',
+      {
+        anchor: 'multipair-cable-duplex-spares',
+        answer: 'If both independent elements at every point run directly to separate thermocouple inputs, allow 12 working pairs plus two spare pairs. That is 14 pairs, or 28 signal conductors, excluding screens and drains.',
+        table: [
+          ['Example spare requirement', 'Working pairs', 'Total pairs required'],
+          ['Two single channels', '6 × 2 = 12', '14'],
+          ['Two duplex points', '6 × 2 = 12', '16'],
+        ],
+        tableNote: 'This count assumes a separate positive and negative path per element. Check alloy designation, pair labels, screen arrangement and spare terminations. A local transmitter changes the downstream signal and cable specification.',
+        links: [
+          ['Map each pair to the receiving input', '#multipair-thermocouple-cable-channel-map'],
+          ['Check dual-element probe construction', '/thermocouples/dual-element/'],
+        ],
+      },
+    ],
     specs: ['Active and spare pair counts, approved thermocouple cable designation and conductor size by pair', 'Pair numbers, polarity and identification convention at each termination', 'Pair or overall screen construction, drain requirements and approved grounding layout', 'Cable length, temperature at terminations, routing and environmental exposure, and connection drawing'],
     selection: [
       'Map Each Pair to Its Measurement Channel',
@@ -10786,6 +11064,24 @@ export const products = [
     text: 'Immersion heater assemblies reviewed for a specified chemical bath and its operating and cleaning conditions.',
     intro: 'A chemical immersion heater supplies heat directly to a process bath. Start with the complete liquid composition, concentration and maximum operating temperature, then show the tank lining, rack clearance and lowest operating liquid level. Review all wetted materials together for the specified bath and cleaning cycle.',
     options: ['PTFE-jacketed, titanium or quartz configurations reviewed against the stated bath', 'Top entry or process connection by installed drawing', 'Active span and surface loading matched to a specified duty and liquid level'],
+    entrySelection: [
+      'Can a chemical tank heater stay immersed during a cleaning cycle?',
+      'For example, a bath may operate at 45 °C and receive a different cleaning solution at 65 °C for 30 minutes. A material review based only on the normal bath misses that second exposure.',
+      {
+        anchor: 'chemical-heater-cleaning-cycle',
+        answer: 'Only when every exposed component is approved for the cleaning solution and its actual conditions. Switching the heater off removes electrical heating but leaves the sheath, joints and seals in contact with the liquid.',
+        table: [
+          ['Exposure to document', 'Information needed for review'],
+          ['Production bath', 'All constituents, concentration basis, temperature range, agitation and deposit history.'],
+          ['Cleaning soak', 'Cleaner identity, in-use concentration, maximum temperature, contact time and frequency.'],
+          ['Drain and rinse', 'Possible residual chemistry, changing liquid level, exposed fittings and the equipment restart conditions.'],
+        ],
+        tableNote: 'Provide the current chemical data sheets and the approved cleaning procedure for compatibility review. Confirm whether removal is required with the equipment supplier before cleaning. Temperature and time alone cannot establish suitability.',
+        links: [
+          ['Compare wetted materials and operating conditions', '#chemical-immersion-heater-material-selection'],
+        ],
+      },
+    ],
     specs: ['Full bath composition and concentration range, additives, operating and cleaning temperatures and exposure duration', 'Tank material and lining, working fill range, agitation, rack location and service access', 'Required wetted materials, mounting and sealing arrangement, and corrosion or cleanliness criteria', 'Voltage, watts per circuit, heated span and controls for low level and overtemperature'],
     selection: [
       'Compare Chemical Bath Heater Constructions by Service Conditions',
@@ -10817,6 +11113,23 @@ export const products = [
     text: 'Cartridge heaters reviewed for elevated tool temperatures and a separately specified lead-end environment.',
     intro: 'A high-temperature cartridge heater is specified for elevated-temperature tooling and a defined heat-transfer path into the bore. Give the tool operating temperature, any maximum permitted sheath temperature and the exposure at the lead exit. Review fit and loading together for the intended cycle.',
     options: ['Sheath and internal construction reviewed for operating duty', 'Active span and cold ends located from the tooling drawing', 'Lead insulation and termination reviewed against transition temperature and wiring conditions'],
+    entrySelection: [
+      'Can a high-temperature cartridge heater run across a cross-drilled hole?',
+      'Suppose the active span runs from 15 to 95 mm into the bore. A cross-hole interrupts the wall between 70 and 78 mm. The 8 mm axial overlap identifies where local heat transfer needs review. It does not quantify the missing circumferential contact or the peak sheath temperature.',
+      {
+        anchor: 'hot-cartridge-cross-hole',
+        answer: 'Flag any overlap between the active section and an opening in the bore wall for engineering review. A cross-hole can interrupt heat transfer even when the whole cartridge is inside the tool.',
+        table: [
+          ['Bore feature from the same datum', 'Review for the 15–95 mm active span'],
+          ['Wall opening at 70–78 mm', '8 mm of axial overlap with the active section. Check the local heat path.'],
+          ['Relief at 100–110 mm', '5 mm nominal separation from the active end. Recheck at the installation limits.'],
+        ],
+        tableNote: 'Mark the actual installed stop, opening size and orientation, heater position tolerance and sensor position. Have the heater designer review a changed active layout or heater location before operation.',
+        links: [
+          ['Review sensor location and active span', '#high-temperature-cartridge-sensor-location-and-active-span'],
+        ],
+      },
+    ],
     specs: ['Continuous and peak tool temperature, dwell time, cycling and measurement location', 'Bore dimensions and tolerance, material, finish and usable insertion depth', 'Voltage, power per heater, heater diameter and active length, sensor location and control duty', 'Cold-end projection, lead transition and connector temperatures, lead route and extraction space'],
     comparison: [
       'Check the Tool, Heater Sheath and Lead End Separately',
@@ -11058,6 +11371,23 @@ export const products = [
     text: 'Low density cartridge heaters for tooling and fixtures where the design calls for lower sheath surface loading.',
     intro: 'The watt density of a cartridge heater is its power divided by its active sheath surface. To specify lower loading, give the required power, outside diameter and available active length. Review those inputs with the actual bore fit, tool material and heating cycle so the heater can deliver the required heat without exceeding installation limits.',
     options: ['Power and active length by the expected surface loading and heat transfer', 'Diameter and cold-end lengths by tooling drawing', 'Lead exit, insulation and termination by installed temperature and clearance'],
+    entrySelection: [
+      'Will longer cold ends reduce the watt density of a cartridge heater?',
+      'Take two 10 mm diameter, 100 mm long cartridges at 150 W. With 20 mm total inactive length, the heated section is 80 mm. Increasing the inactive total to 40 mm leaves 60 mm of heated length and raises loading by one third.',
+      {
+        anchor: 'low-density-cartridge-cold-ends',
+        answer: 'At the same body length, diameter and power, longer cold ends shorten the active surface and increase average watt density. The effect depends on the combined inactive length at both ends.',
+        table: [
+          ['Combined cold ends', 'Active lateral area', 'Average loading at 150 W'],
+          ['20 mm', 'π × 1 cm × 8 cm ≈ 25.13 cm²', '5.97 W/cm²'],
+          ['40 mm', 'π × 1 cm × 6 cm ≈ 18.85 cm²', '7.96 W/cm²'],
+        ],
+        tableNote: 'The example assumes one uniform cylindrical active span. Use actual sheath diameter and the winding drawing. Check the resulting surface loading against the installed fit, tool material and duty before ordering.',
+        links: [
+          ['Check diameter limits for a nominal heater size', '#low-density-cartridge-nominal-and-actual-diameter'],
+        ],
+      },
+    ],
     specs: ['Bore diameter and tolerance, usable insertion depth, finish and tool material', 'Heater diameter, active span, cold sections and retention details', 'Voltage and power per heater, operating temperatures, duty cycle and sensor location', 'Lead exit temperature, connection clearance, removal path and quantity'],
     selection: [
       'Calculate Surface Loading From the Heated Span',
@@ -11220,6 +11550,19 @@ export const products = [
     text: 'Inline duct heaters with a separate flanged duct section and an electric heater bank sized to the airflow and duct layout.',
     intro: 'An inline duct heater adds a heated section between upstream and downstream ductwork. For a round duct assembly, give the inside diameter and both connection drawings. Size the heater bank using the actual airflow and temperature rise, and review available fan static pressure, control stages and protective interfaces with the system layout.',
     options: ['Duct body and inlet and outlet connections reviewed against the installed ductwork drawing', 'Tubular heater bank, supports and electrical stages by airflow and duty', 'Temperature sensing, airflow proving and high-limit interfaces by system specification'],
+    entrySelection: [
+      'Will a 500 mm inline duct heater fit an 800 mm opening with two adapters?',
+      'Mark each mating face on one section drawing. Include each transition, spacer and compressed joint once. If a supplier dimension already includes the installed gaskets, exclude those same gaskets from the separate total.',
+      {
+        anchor: 'inline-duct-heater-replacement-space', sizingTool: 'inlineSpace',
+        answer: 'Two 150 mm adapters and a 500 mm heater fill the entire 800 mm opening before gaskets. If the installed joints add 8 mm of compressed gasket thickness, the assembly needs 808 mm and is 8 mm too long.',
+        tableNote: 'Use installed axial lengths for fixed, aligned duct faces. A positive gap still needs an approved joint or adapter arrangement. Check flange pattern, tolerances, expansion, airflow distribution, terminal access and element withdrawal independently.',
+        links: [
+          ['Review airflow and pressure drop for the inline section', '#inline-duct-heater-sizing-and-fit'],
+          ['Check inlet velocity for a rectangular duct', '/heating-elements/duct-heaters/#duct-heater-face-velocity'],
+        ],
+      },
+    ],
     specs: ['Inside duct diameter or cross-section, face-to-face length, flange detail and required maintenance access', 'Minimum, normal and maximum airflow and its reference conditions, inlet and target outlet temperatures', 'Allowed pressure drop, fan placement, duct transitions and air composition', 'Supply voltage and phase, stage loads, sensor locations and protective interlock requirements'],
     selection: [
       'Size the Heater Section for Airflow and Temperature Rise',
@@ -11486,6 +11829,24 @@ export const products = [
     text: 'Type E thermocouple wire and EX extension cable for industrial Type E measuring circuits and panel connections.',
     intro: 'Type E sensing wire pairs a nickel–chromium positive leg with a copper–nickel negative leg. Select the sensing grade for a measuring junction or the documented EX extension grade for a finished probe to instrument run. Check the cable mark, route temperature and both terminal locations before specifying the pair.',
     options: ['Type E sensing wire or EX extension grade by wiring specification', 'Insulation, jacket, conductor size and shield by installed conditions', 'Cable length, connector or end preparation by termination drawing'],
+    entrySelection: [
+      'Is the negative wire red or white on a Type E extension cable?',
+      'For a US-marked Type E harness meeting an IEC-marked EX run, the red conductor and white conductor represent the negative path if the two cable identification sheets confirm those conventions. Check the individual core insulation inside the jacket.',
+      {
+        anchor: 'type-e-extension-wire-red-white',
+        answer: 'Both conventions occur. In the usual US convention, Type E uses red for negative and purple for positive. Under IEC identification the negative is white and the positive is violet. Match the signed terminals and documented cable designation across the joint.',
+        table: [
+          ['Signal path', 'US convention', 'IEC convention'],
+          ['Type E positive (+)', 'Purple', 'Violet'],
+          ['Type E negative (−)', 'Red', 'White'],
+        ],
+        tableNote: 'Record the standard and cable markings at both ends. If markings are missing or faded, verify the conductor pair and polarity before use. Confirm extension grade and temperature limits separately.',
+        links: [
+          ['Check the nominal Type E signal and polarity', '#wire-millivolt-check'],
+          ['Review sensing wire and EX grade', '#type-e-wire-grade-and-polarity'],
+        ],
+      },
+    ],
     specs: ['Type E instrument input, conductor designation, color standard and tolerance', 'Temperature at the measuring section, transitions and routed cable', 'Cable construction, bending, abrasion exposure and shielding requirements', 'Stripped or terminated ends, mating connection, length and quantity'],
     selection: [
       'Match Type E Wire to the Junction and Instrument',
@@ -11668,6 +12029,24 @@ export const products = [
     text: 'Cast barrel extrusion heaters with embedded tubular elements and an outer cooling envelope reviewed for the extrusion zone.',
     intro: 'A cast aluminum extruder barrel heater places the element inside a casting that contacts a defined barrel zone. Give the finished barrel and cast section drawings, including the split, hole locations and sensor pockets. For an air-cooled configuration, include the fin envelope, fan or duct layout and airflow conditions.',
     options: ['Split cast sections and machined contact surfaces by barrel drawing', 'Embedded tubular element layout and separate electrical zones by build specification', 'Cooling fin and shroud clearance reviewed for the air path'],
+    entrySelection: [
+      'Will the sensor pocket line up if the replacement barrel heater is wider?',
+      'In this example the upstream edge is 20 mm from the shoulder. An 80 mm wide casting places its center at 60 mm. A 90 mm casting with a centered pocket puts it at 65 mm, while the barrel port stays at 60 mm.',
+      {
+        anchor: 'extruder-barrel-zone-sensor-pocket',
+        answer: 'Reference the pocket center to a fixed barrel shoulder. If one edge stays fixed and the pocket remains centered, every 10 mm increase in casting width shifts the pocket center by 5 mm.',
+        table: [
+          ['Drawing option', 'Pocket center from upstream edge', 'Pocket center from shoulder'],
+          ['Original 80 mm casting', '40 mm', '60 mm'],
+          ['Wider 90 mm casting, centered', '45 mm', '65 mm'],
+          ['Wider casting, original offset retained', '40 mm', '60 mm, subject to a new casting layout review'],
+        ],
+        tableNote: 'Specify the hole location from a fixed datum and mark the split line, angular orientation and viewing end. Check pocket depth, clamping, terminal access, cooling shroud and adjacent zone clearance before ordering the matched halves.',
+        links: [
+          ['Identify the paired castings and per-half ratings', '#cast-barrel-matched-halves-and-per-half-rating'],
+        ],
+      },
+    ],
     specs: ['Barrel outside diameter and tolerance, zone widths and contact-surface requirements', 'Casting envelope, split orientation, fasteners, sensor openings and terminal clearance', 'Voltage, power and operating temperature per zone, heat-up time and control requirements', 'Airflow direction, shroud and fan geometry, cooling duty, clearances and quantity'],
     selection: [
       'Lay Out the Cast Sections and Cooling Air by Zone',
