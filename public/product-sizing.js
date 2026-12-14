@@ -26,7 +26,73 @@ export const sizingTools = {
     ],
     calculate: padDensity,
   },
+  fanPressure: {
+    product: 'fan-assisted-inline-duct-heaters',
+    title: 'Fan pressure at the target flow',
+    button: 'Check pressure',
+    fields: [
+      ['flow', 'Target airflow (m³/h)', 600, 0.001, 10000000],
+      ['available', 'Fan static pressure at this flow (Pa)', 320, 0, 100000],
+      ['heater', 'Heater pressure drop (Pa)', 100, 0, 100000],
+      ['other', 'Other losses excluding filter and heater (Pa)', 110, 0, 100000],
+      ['clean', 'Clean filter drop (Pa)', 40, 0, 100000],
+      ['loaded', 'Final filter drop (Pa)', 140, 0, 100000],
+    ],
+    calculate: fanPressure,
+  },
+  conditioner: {
+    product: 'thermocouple-signal-conditioners',
+    title: 'Conditioner and PLC scaling',
+    button: 'Check scaling',
+    fields: [
+      ['low', 'Conditioner lower endpoint (°C)', -50, -273.15, 3000],
+      ['high', 'Conditioner upper endpoint (°C)', 350, -273.15, 3000],
+      ['plcLow', 'PLC lower endpoint (°C)', 0, -273.15, 3000],
+      ['plcHigh', 'PLC upper endpoint (°C)', 400, -273.15, 3000],
+      ['temperature', 'Conditioner reading (°C)', 150, -273.15, 3000],
+    ],
+    calculate: conditioner,
+  },
 };
+
+// Compare in millipascals so decimal inputs cannot produce a spurious shortfall.
+function fanPressure({ flow, available, heater, other, clean, loaded }) {
+  if (loaded < clean) throw new RangeError('Final filter drop must be at least the clean drop at the same airflow.');
+  const milli = value => Math.round(value * 1000);
+  const fixed = milli(heater) + milli(other);
+  function point(filter) {
+    const total = fixed + milli(filter);
+    const margin = (milli(available) - total) / 1000;
+    const status = margin === 0 ? 'zero margin'
+      : margin < 0 ? `${-margin} Pa shortfall` : `${margin} Pa reserve`;
+    return { total: total / 1000, margin, label: `${total / 1000} Pa required, ${status}` };
+  }
+  const start = point(clean);
+  const end = point(loaded);
+  return {
+    start, end,
+    message: `At ${flow} m³/h with a clean filter, ${start.label}. At final filter drop, ${end.label}.`,
+    note: 'Verify the installed fan curve, minimum flow and heater controls separately.',
+  };
+}
+
+function conditioner({ low, high, plcLow, plcHigh, temperature }) {
+  if (high <= low || plcHigh <= plcLow) throw new RangeError('Each upper endpoint must exceed its lower endpoint.');
+  if (temperature < low || temperature > high) throw new RangeError('Enter a reading within the conditioner span. Check out-of-range behavior in the instrument manual.');
+  const fraction = (temperature - low) / (high - low);
+  const current = 4 + 16 * fraction;
+  const voltage = 10 * fraction;
+  const indicated = plcLow + (plcHigh - plcLow) * fraction;
+  const offset = indicated - temperature;
+  const display = value => Number(value.toFixed(4));
+  const agreement = low === plcLow && high === plcHigh ? 'The configured endpoints match.'
+    : 'The configured endpoints differ. Check both ends even if this reading agrees.';
+  return {
+    current, voltage, indicated, offset,
+    message: `Ideal output is ${display(current)} mA on 4–20 mA or ${display(voltage)} V on 0–10 V. PLC display ≈ ${display(indicated)} °C. PLC minus conditioner ≈ ${display(offset)} °C. ${agreement}`,
+    note: 'Assumes a temperature-linear output. Confirm the selected electrical signal and receiving input.',
+  };
+}
 
 function cableLength({ temperature, error, rate, contacts, length }) {
   if (temperature + error > 850) throw new RangeError('Sensor temperature plus wiring error must be at most 850 °C for this curve.');
@@ -68,7 +134,7 @@ export function evaluateSizing(tool, values) {
   for (const [name, label, , min, max] of tool.fields) {
     const raw = values[name];
     const number = Number(raw);
-    if (!/^(?:\d+|\d*\.\d{1,3})$/.test(raw) || number < min || number > max) {
+    if (!/^-?(?:\d+|\d*\.\d{1,3})$/.test(raw) || number < min || number > max) {
       throw new RangeError(`Check ${label}. Use up to three decimal places within the field limits.`);
     }
     inputs[name] = number;

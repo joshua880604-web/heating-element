@@ -10077,6 +10077,25 @@ export const products = [
     intro: 'Shielded thermocouple wire carries a thermocouple signal inside a conducting screen. Specify the thermocouple type, extension or compensating cable designation and the intended shield termination. Include the equipment route and the temperature at both ends.',
     options: ['Foil shield with drain wire or braid construction by cable specification', 'Conductor size, insulation and jacket reviewed against exposure and routing', 'Bulk cable, cut lengths or terminated leads by inquiry'],
     specs: ['Thermocouple type and cable designation, wiring convention and conductor size', 'Shield construction and desired drain wire, insulation and jacket', 'Installed length, temperature at both transitions, bends and nearby electrical equipment', 'Connector or terminal interface and shield bonding as specified by the instrument or equipment drawing'],
+    entrySelection: [
+      'Will a two-pin plug carry the shield on a Type K extension cable?',
+      'Consider a shielded KX cable with a foil screen and drain wire. Both signal pins can mate correctly while the screen ends at a plastic plug. If the equipment drawing requires screen continuity across that joint, specify how the mating connector assembly provides it.',
+      {
+        anchor: 'kx-cable-shield-at-connector',
+        answer: 'The two signal contacts carry the positive and negative thermocouple conductors. Shield continuity needs its own documented path through a screen contact, shell or separate termination where required.',
+        table: [
+          ['What to mark on the cable drawing', 'Replacement check'],
+          [['Signal pair', '/guides/thermocouple-wire-color-code/#extension-wire-and-compensating-cable'], 'Identify KX grade, polarity and the matching thermocouple contacts on both sides. Keep the drain separate from the signal pair.'],
+          ['Screen at the disconnect', 'Record the plug and socket part numbers. Mark whether the screen continues through the joint or ends there. A metal housing alone does not establish a continuous path.'],
+          [['Panel end and cable entry', '#shielded-thermocouple-wire-envelope-and-drain'], 'Give the jacket diameter, cable clamp range and required drain length. Show any bonding point and insulated end on the equipment drawing.'],
+        ],
+        tableNote: 'A continuous screen and a connection to ground are separate design decisions. Follow the instrument and equipment grounding drawings. If the third conductor is unidentified, confirm its function before ordering.',
+        links: [
+          ['Identify an unknown three-wire probe', '/guides/thermocouple-vs-rtd/#identify-three-wire-replacement-probe'],
+          ['Check the shield and the probe junction separately', '/thermocouples/shielded/#shielded-thermocouple-connections'],
+        ],
+      },
+    ],
     selection: [
       'Match the Signal Pair, Shield and Terminations',
       'Document the thermocouple pair and screen separately on the wiring diagram. Use the equipment requirements to identify how the screen connects to the installed system.',
@@ -11187,6 +11206,19 @@ export const products = [
     intro: 'A thermocouple signal conditioner converts the sensor signal into a form the receiving instrument can use. Specify the thermocouple type and temperature span, then identify the requested output and supply. Review cold-junction compensation, response time and input, output and supply isolation with the wiring drawing.',
     options: ['Thermocouple input, measuring span and compensation by circuit specification', 'Voltage or current output requirements reviewed against the receiving equipment', 'Mounting, supply, isolation and fault behavior by panel design'],
     specs: ['Thermocouple type, temperature span, tolerance and response requirement', 'Receiving input, requested output span and load or input impedance', 'Power supply, grounding, required isolation and sensor-break behavior', 'Panel mounting space, terminal access, ambient conditions and quantity'],
+    entrySelection: [
+      'Why does the PLC show 200 °C when the thermocouple conditioner reads 150 °C?',
+      'Suppose a temperature-linear conditioner maps −50 to 350 °C onto 4–20 mA. At 150 °C it sends 12 mA, halfway through the output span. A PLC set to 0–400 °C interprets that same midpoint as 200 °C. The same mismatch occurs at 5 V on a corresponding 0–10 V system.',
+      {
+        anchor: 'thermocouple-conditioner-plc-scaling', sizingTool: 'conditioner',
+        answer: 'Check the temperature assigned to both ends of the analog signal on each device. A valid midpoint signal can still produce a wrong temperature when the PLC and conditioner use different ranges.',
+        tableNote: 'This check assumes matching electrical ranges and a linear, increasing temperature output. It shows the two output options separately. The fraction of span is the temperature above the lower endpoint divided by the configured span. Raw thermocouple millivolts, reversed scales and fault signals require the actual device specification.',
+        links: [
+          ['Identify a direct thermocouple input or an upstream analog signal', '#thermocouple-conditioner-model-comparison'],
+          ['Review the output load, isolation and fault behavior', '#thermocouple-signal-conditioner-input-and-output'],
+        ],
+      },
+    ],
     selection: [
       'Match the Thermocouple Input and Receiving Signal',
       'Send the instrument wiring drawing and the desired conversion range. Document the power supply and output circuit independently of the sensor pair.',
@@ -11374,6 +11406,19 @@ export const products = [
     intro: 'An inline duct heater with fan combines a heated duct section with a fan selected for the installation. State how the fan and heater are to be supplied and placed. Review airflow through the installed heater at the required static pressure, along with temperature rise, duct connections and protective control interfaces.',
     options: ['Fan and heater supply scope reviewed against the duct drawing', 'Duct connections, fan position and heater stages by operating duty', 'Fan control, flow proving and temperature limits by system requirements'],
     specs: ['Duct sizes, connection and service openings, fan location and orientation', 'Actual minimum and normal volume flow, static pressure and inlet conditions', 'Required temperature rise, electrical supply and heater stage loads', 'Fan duty or speed inputs, specified control sequence, flow interlock and temperature limits'],
+    entrySelection: [
+      'Can the fan deliver the required airflow as the filter loads up?',
+      'At an example 600 m³/h, the fan curve shows 320 Pa available. The heater needs 100 Pa and the other duct components need 110 Pa. A clean filter adds 40 Pa, leaving 70 Pa in reserve. At a final filter drop of 140 Pa, the system needs 350 Pa at that same flow, leaving a 30 Pa shortfall.',
+      {
+        anchor: 'fan-heater-filter-pressure', sizingTool: 'fanPressure',
+        answer: 'Compare available fan pressure with the combined losses at your target airflow for both filter conditions. A fan that meets the clean-filter requirement can fall short before the next filter change.',
+        tableNote: 'Use one static-pressure basis, fan speed and air density. Enter each loss once at the target flow. For a packaged unit with external static pressure already quoted after internal losses, exclude those internal losses here. The result checks a single flow point. Determine actual flow from the fan and system curves or a measurement.',
+        links: [
+          ['Review fan duty, air power and system pressure', '#fan-heater-operating-point-and-power-basis'],
+          ['Check minimum flow and temperature rise for each heater stage', '/heating-elements/duct-heaters/#duct-heater-power-and-staging'],
+        ],
+      },
+    ],
     selection: [
       'Size the Fan and Heating Section for the Installed Duct',
       'Send the duct layout and fan duty points across the expected operating modes. Mark restrictions and accessible service points.',
@@ -11469,6 +11514,25 @@ export const products = [
     intro: 'A finned PTC air heating element uses ceramic positive-temperature-coefficient elements to heat a fin stack in an air path. Select the core for the actual supply and inlet airflow. Provide the lowest start temperature, estimated warm-up current and the steady heating duty under the installed airflow.',
     options: ['Finned core and mounting envelope reviewed by air passage drawing', 'Electrical circuits by available supply and thermal duty', 'Terminations, sensing and protective interfaces by equipment requirements'],
     specs: ['Inlet and target outlet temperatures, fan or air source, and minimum and normal flow', 'Fin stack dimensions and clearances, air direction and permitted pressure drop', 'Voltage and frequency or DC supply, cold-start current limit, and required steady duty', 'Terminal and support layout, sensor position and specified protective controls'],
+    entrySelection: [
+      'How much of the fan airflow passes through the PTC heater core?',
+      'In this example, a fan delivers 240 m³/h to a housing. A side passage carries 60 m³/h around the fins. Both flows refer to the same inlet conditions, with no other leakage. Only 180 m³/h passes through the core.',
+      {
+        anchor: 'ptc-core-bypass-airflow',
+        answer: 'Use the flow through the fin stack to compare PTC heating performance. Air that bypasses the core can mix with heated air downstream and lower the measured outlet temperature.',
+        table: [
+          ['Check on the assembly', 'Worked example and drawing detail'],
+          ['Flow split', '240 − 60 = 180 m³/h through the core. The bypass takes 25% of total flow. Use measured or calculated branch flows. Gap area alone cannot determine how much air bypasses the fins.'],
+          ['Average face velocity', 'For a 100 × 80 mm frontal area, 180 m³/h is 0.050 m³/s. Dividing by 0.008 m² gives 6.25 m/s across the gross face. Actual velocity in the open fin passages depends on free area and flow distribution.'],
+          ['Outlet sensor position', 'With 20 °C bypass air and a 40 °C core discharge, a 25% bypass by mass gives about 35 °C after complete mixing. This assumes equal specific heat and negligible losses. Mark the sensor location relative to the mixing point.'],
+        ],
+        tableNote: 'The outlet temperatures are assumed for the mixing example. Obtain the core performance curve at the intended voltage, inlet temperature and through-core flow. Changing the shroud can change both the fan operating point and the stabilized PTC power.',
+        links: [
+          ['Compare rated airflow and cold-start current', '#ptc-air-heater-rated-flow-and-inrush'],
+          ['Check the fan pressure available at the target system flow', '/heating-elements/duct-heaters/inline/with-fan/#fan-heater-filter-pressure'],
+        ],
+      },
+    ],
     selection: [
       'Review Airflow and Startup Load for the Finned Core',
       'Use the air passage drawing and expected inlet conditions. Compare the core on the actual supply and airflow, and provide any lowest-flow or obstruction conditions to evaluate.',

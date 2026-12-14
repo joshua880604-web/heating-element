@@ -679,7 +679,7 @@ function sizingForm(key) {
     <fieldset>
       <legend><strong>${escape(tool.title)}</strong> · Replace the example values below.</legend>
       <div class="form-grid">
-        ${tool.fields.map(([name, label, value, min, max]) => `<label>${escape(label)}<input name="${name}" type="number" inputmode="decimal" min="${min}" max="${max}" step="0.001" value="${value}" required></label>`).join('')}
+        ${tool.fields.map(([name, label, value, min, max]) => `<label>${escape(label)}<input name="${name}" type="number" inputmode="${min < 0 ? 'text' : 'decimal'}" min="${min}" max="${max}" step="0.001" value="${value}" required></label>`).join('')}
         <div class="form-actions"><button class="button button-primary" type="submit">${escape(tool.button)}</button></div>
       </div>
     </fieldset>
