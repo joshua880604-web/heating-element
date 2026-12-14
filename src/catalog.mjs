@@ -281,6 +281,16 @@ export const products = [
     intro: 'A finned tubular heater uses fins around a round metal sheath to transfer heat to moving air. For a custom element, send the duct cross-section, normal and minimum airflow, tube shape and fin envelope along with the electrical ratings.',
     options: ['Straight, U-shaped and W-shaped elements by drawing', 'Fin and sheath material selection', 'Flange plates, brackets and terminal layouts by drawing'],
     specs: ['Duct cross-section, air direction, minimum and normal airflow, maximum inlet temperature and target outlet temperature', 'Supply voltage and phase, voltage and watts per heating circuit, and zone layout', 'Sheath diameter, fin outside diameter and pitch, finned and heated lengths, and tube centerline profile', 'Mounting hole centers, terminal projection, fin clearance, allowable pressure drop and required quantity'],
+    entrySelection: [
+      'Will a finned tubular heater fit if the mounting holes line up?',
+      'For two parallel legs with equal, concentric circular fins, the gap equals center spacing minus fin diameter. The outside span equals spacing plus diameter. On 48 mm centers, changing from 36 to 40 mm fins increases the span from 84 to 88 mm. The larger pair exceeds an 86 mm opening by 2 mm.',
+      {
+        anchor: 'finned-heater-fit-check', finClearanceCheck: true,
+        answer: 'Check the widest fin span against the narrowest opening along the insertion path. Matching bolt holes alone cannot establish clearance.',
+        tableNote: 'This check covers one straight section passing squarely through the opening. The remaining width is shared by both sides. Check bends, brackets, tolerances, thermal movement and the removal path separately. Airflow and heat output require a separate review.',
+        links: [['See the two-leg clearance drawing and airflow checks', '#finned-tubular-heater-clearance']],
+      },
+    ],
     comparison: [
       'Check Fin Clearance and the Installed Envelope',
       'Draw the outside fin profile around the tube centerline. Give the clear opening through the duct wall, brackets and liner, along with the shape and orientation of the heater during installation and removal.',
@@ -522,7 +532,7 @@ export const products = [
         [['Pumped flow: circulation heater', '/heating-elements/circulation-heaters/'], 'Fluid, minimum and design flow, inlet/outlet temperatures, pressure, connections and control requirements.'],
       ], tableNote: 'A connection that fits does not by itself establish fluid compatibility, heat output, pressure acceptance or low-level protection. Use the actual heater and vessel drawings and operating requirements.', links: [
         ['Estimate water tank heat-up power or time', '/guides/immersion-heater-sizing/#water-heating-calculator'],
-        ['Review liquid, heat-up, holding and flow duties', '#industrial-immersion-heater-liquid-and-duty'],
+        ['Compare tank warm-up and cold makeup water loads', '#industrial-immersion-heater-liquid-and-duty'],
         ['Check minimum liquid level from a common reference', '#minimum-liquid-level-example'],
       ] },
     ],
@@ -546,12 +556,14 @@ export const products = [
     ],
     selection: [
       'Specify an Industrial Immersion Heater by Liquid and Duty',
-      'Identify whether the heater warms a batch, holds a tank at temperature or raises the temperature of a continuous flow. Include the duties that run together. Use the actual liquid and operating conditions to review the wetted materials, heated area and mounting.',
-      { anchor: 'industrial-immersion-heater-liquid-and-duty', table: [
+      'Consider a well-mixed 500 L water tank heated from 20 to 60 °C in two hours with no draw. Production then removes 5 L/min at 60 °C and replaces it with 20 °C water. The estimates below use 1 kg/L and a specific heat of 4.186 kJ/(kg·K). They exclude vessel heating and heat losses.',
+      { anchor: 'industrial-immersion-heater-liquid-and-duty',
+        answer: 'A tank can reach its setpoint before production and cool down during use. In this example, 12 kW delivered to the water covers the initial 11.63 kW warm-up load but falls 1.95 kW short during continuous draw.',
+        table: [
         ['Liquid or service', 'Include in your inquiry', 'Selection check'],
         [['Verify rated voltage and actual input power', '#immersion-heater-rated-voltage-and-delivered-power'], 'Provide the nameplate, approved circuit, actual operating supply and power-control conditions.', 'The single-phase 240 V to 208 V example shows why a rated kilowatt figure alone does not establish available heat input.'],
-        [['Batch water tank heat-up', '/guides/immersion-heater-sizing/#water-heating-calculator'], 'Working volume, starting and target temperatures, warm-up time and water chemistry.', 'Account for tank heating and heat loss in addition to the water load. Mark the lowest operating level and highest heated point.'],
-        [['Hot-water holding and makeup', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'Tank setpoint, insulation, heat loss estimate, and the flow and inlet temperature of any cold makeup water.', 'Estimate the load from losses and makeup during the period when they occur together. Use the resulting duty to review the power and control requirements.'],
+        [['Batch water tank heat-up', '/guides/immersion-heater-sizing/#water-heating-calculator'], 'Working volume, starting and target temperatures, warm-up time and water chemistry.', 'Warm-up requires 500 × 4.186 × 40 ÷ 7,200 seconds ≈ 11.63 kW for the water. Include the energy to warm the vessel and the losses during heat-up when sizing.'],
+        [['Hot-water holding and makeup', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'Tank setpoint, insulation, heat loss estimate, and the flow and inlet temperature of any cold makeup water.', 'Makeup alone requires (5 ÷ 60) × 4.186 × 40 ≈ 13.95 kW. Add holding losses. Compare these separate phases and combine only loads that occur together.'],
         [['Continuous inline water heating', circulation + 'inline-water/'], 'Minimum, normal and maximum flow with inlet and target outlet temperatures. Give operating pressure and the connections.', 'Check the required rise at design flow and heat removal at minimum flow. Identify the specified flow and temperature protection for the equipment.'],
         [['Replacement circuit checks', '/guides/heating-element-resistance/#cold-and-insulation-resistance'], 'Original heater marking or drawing, rated voltage and power per circuit, and any cold resistance readings.', 'Compare the readings with the equipment specification and review the sheath and mount for the liquid and duty.'],
         [['Electric water boilers', immersion + 'water-boiler/'], 'Port or flange drawing, working water level, operating pressure and required heat output.', 'Confirm the mating connection, sheath loading and installed clearance.'],
@@ -10241,6 +10253,20 @@ export const products = [
     intro: 'A Type J measuring junction uses an iron positive leg and a copper–nickel negative leg. For wiring from a finished Type J probe to an instrument, specify the approved JX extension grade and the temperatures at the transition points. The required conductor grade and insulation depend on where the cable will be used.',
     options: ['Type J sensing wire or JX extension cable by required grade', 'Solid or stranded conductors, insulation and optional shielding by routing requirements', 'Cut lengths and end preparation by wiring drawing'],
     specs: ['Type J input, required conductor grade and governing wiring standard', 'Conductor size and construction, total length and any shield requirement', 'Temperature at both transitions, routing exposure and jacket or insulation type', 'Terminations at the probe and instrument, polarity markings and quantity'],
+    entrySelection: [
+      'Can I replace Type J thermocouple wire with the same AWG?',
+      'For example, a round cable with a 3.8 mm jacket falls below the sealing range of a gland marked 4–6 mm, even if both the old and new conductors are 24 AWG. A flat pair needs a seal suited to its profile.',
+      {
+        anchor: 'type-j-wire-replacement-fit',
+        answer: 'Matching the wire gauge alone is insufficient. Check the conductor grade, terminal fit and finished cable dimensions separately.',
+        table: [
+          ['Where to check', 'What to compare on the replacement'],
+          [['Probe or extension joint', '#type-j-wire-grade-and-polarity'], 'Read the grade marking on the old reel or wiring drawing. Use sensing-grade Type J for a measuring junction. For a specified JX extension, check the permitted temperatures at both connections.'],
+          [['Terminal or connector', accessories + 'extension-wire/stranded/#awg-conductor-dimensions'], 'Confirm the accepted gauge and solid or stranded construction at each end. Record the strand count and required end preparation.'],
+          ['Cable entry and moving sections', 'Measure the round jacket diameter or flat width and thickness. Check the hottest part of the route against the insulation rating. For repeated motion, verify the bend radius and flex rating for that cable.'],
+        ],
+      },
+    ],
     selectionBeforeReferences: true,
     selection: [
       'Match Type J Conductors to the Signal Path',
@@ -11000,14 +11026,16 @@ export const products = [
     specs: ['Channel count, thermocouple type and instrument input for each position', 'Required contact materials, pole and terminal mapping and off position if specified', 'Panel hole and thickness, knob clearance and rear wiring depth', 'Ambient temperature range, expected switching and any channel isolation requirements'],
     selectionBeforeReferences: true,
     selection: [
-      'Map Each Probe Pair to the Switch and Shared Readout',
-      'Show each probe, switch position and instrument input in a single wiring drawing. Include the channel identification needed on the panel and in the terminal schedule.',
-      { anchor: 'thermocouple-selector-switch-channel-mapping', table: [
+      'Can one selector switch monitor six thermocouples on one readout?',
+      'For six probes and a separate OFF setting, specify seven dial positions. A six-position dial that includes OFF leaves only five probe selections. Mark OFF and channels 1 through 6 on the panel drawing and identify the terminal pair for each probe.',
+      { anchor: 'thermocouple-selector-switch-channel-mapping',
+        answer: 'One compatible readout can display six probes in turn. It cannot detect a temperature excursion on an unselected channel through a manual selector.',
+        table: [
         ['Selection detail', 'What to provide'],
-        [['Channel positions', '#thermocouple-selector-two-pole-transfer-and-off-state'], 'Give the number of probes, sequence on the dial and any blank or off position. State which instrument reads the selected channel and how its input is configured.'],
+        [['Channel positions', '#thermocouple-selector-two-pole-transfer-and-off-state'], 'For a two-pole selector, trace both leads of each selected probe to the readout. Verify the OFF contact arrangement and what the instrument displays in that state.'],
         [['Contact materials and polarity', '/guides/thermocouple-wire-color-code/#identify-thermocouple-wire-polarity'], 'List the thermocouple type and positive and negative terminal assignments. Give the specified contact materials and expected temperatures near the switch connections.'],
         [['Panel and rear clearance', '#thermocouple-selector-switch-catalog-comparison'], 'Show the hole, panel thickness, knob clearance and available space for terminals, wire bends and panel fasteners.'],
-        [['Reading and recording needs', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-channel-timing-and-record-plan'], 'Describe whether the operator reads one selected probe at a time or the equipment records several channels. Identify any settling time or recording interval required.'],
+        [['Reading and recording needs', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-channel-timing-and-record-plan'], 'A 30-second round of six readings allows an average of 5 seconds per probe for switching, settling, reading and recording. If every point needs a time history, specify a logger with a verified per-channel interval.'],
       ] },
     ],
     use: 'Typical inquiries include control panels, furnace monitoring points and test fixtures where operators select an individual probe for observation.',
@@ -11015,7 +11043,7 @@ export const products = [
       ['Can a thermocouple selector switch turn a heater off at a set temperature?', 'A manual selector chooses which thermocouple pair reaches a compatible readout. Temperature-based switching requires a temperature controller or limit device with a matching sensor input and an output suited to the power-control circuit. Specify the sensing, operating-control and independent limit functions separately; the selector position does not provide a temperature setpoint or a verified shutdown.'],
       ['Does a two-pole thermocouple selector have only two measuring channels?', 'No. In the three-probe functional example, two linked poles select the positive and negative paths of the same probe, while A, B and C identify three measuring selections. Pole count and channel count describe different features. Confirm the actual model, terminal map and any separate OFF position; the diagram is not a three-channel product specification.'],
       ['Is a break-before-make transfer the same as the switch OFF position?', 'No. Break-before-make describes the contact transfer between channels. A separate OFF position can have its own connection arrangement; the cited Omega catalog says its two-pole OFF position may be left open or shorted for the readout. Confirm the actual model, suffix, wiring and instrument recovery behavior rather than assuming a universal OFF state or waiting time.'],
-      ['Can I connect different thermocouple types through one selector switch?', 'Provide the type of every probe and the instrument input and contact requirements for each channel. The readout must use the response for the selected thermocouple type.'],
+      ['Can I connect different thermocouple types through one selector switch?', 'A manual contact switch alone cannot change the instrument setting from Type J to Type K. Check the input type, cold-junction compensation and contact path for each position. If the readout stays fixed on Type J, a Type K probe can give a plausible but incorrect temperature.'],
       ['How many poles should the selector switch have?', 'Use the wiring specification for the installation. Switching both leads keeps each selected pair together. Include any isolation or other circuit requirements on the drawing.'],
     ],
     related: ['thermocouple-data-loggers', 'thermocouple-connectors', 'thermocouple-extension-wire', 'thermocouple-signal-conditioners', 'thermocouple-multiplexers'],

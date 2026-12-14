@@ -627,14 +627,31 @@ function referenceLookup(chart, anchor) {
   </section>`;
 }
 
-function referenceSection([title, copy, { answer, table, tableNote, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink } = {}], className = '') {
+function finClearanceForm() {
+  return `<form class="engineering-calculator spec-card form-actions" data-fin-clearance aria-label="Two-leg fin clearance calculator" hidden>
+    <fieldset>
+      <legend><strong>Check your dimensions</strong> · Replace the example values below.</legend>
+      <div class="form-grid">
+        <label>Leg center spacing (mm)<input name="spacing" type="number" inputmode="decimal" min="0.001" step="0.001" value="48" required></label>
+        <label>Fin outside diameter (mm)<input name="diameter" type="number" inputmode="decimal" min="0.001" step="0.001" value="36" required></label>
+        <label>Clear opening width (mm)<input name="opening" type="number" inputmode="decimal" min="0.001" step="0.001" value="86" required></label>
+        <div class="form-actions"><button class="button button-primary" type="submit">Check clearance</button></div>
+      </div>
+    </fieldset>
+    <output class="calculator-result" aria-live="polite" aria-atomic="true"></output>
+    <a class="button button-secondary calculator-quote" href="${quoteLink('finned-tubular-heaters')}" hidden>Use in RFQ ${icon('arrow')}</a>
+  </form>
+  <script type="module" src="/finned-clearance.js"></script>`;
+}
+
+function referenceSection([title, copy, { answer, table, tableNote, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck } = {}], className = '') {
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}<p>${paragraph}</p>
     ${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
     </figure>
-    ` : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
+    ` : ''}${finClearanceCheck ? finClearanceForm() : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
     <div class="actions" id="${escape(anchor)}-dataset">${btn(chartLink[0], chartLink[1], 'secondary')}</div>` : ''}${tableNote ? `
     <p class="reference-note">${escape(tableNote)}</p>` : ''}
     ${diagram ? `<figure class="reference-diagram">
