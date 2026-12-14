@@ -1570,6 +1570,21 @@ export const products = [
     intro: 'Band heaters fit around cylindrical equipment. Define the barrel diameter, available width, cutouts and terminal position before requesting a configuration.',
     options: ['Mica and ceramic constructions', 'One-piece or split bands', 'Nozzle and barrel variants', 'Mounting lugs and cutouts'],
     specs: ['Barrel or nozzle diameter, available width and clamp gap', 'Voltage, total wattage and power per section if split', 'Working surface temperature, duty cycle and available radial clearance', 'Clamp layout, openings, terminal location and lead direction'],
+    entrySelection: [
+      'How do I specify cutouts and terminals on a custom band heater?',
+      'Suppose the leads must exit to the right of a vertical split when you look from the nozzle end toward the hopper. Mark the split at 12 o’clock and the exit at 3 o’clock. Viewed from the hopper end with the same top reference, that exit appears at 9 o’clock. A drawing without a viewing direction can put the leads against a guard.',
+      {
+        anchor: 'custom-band-heater-cutout-layout',
+        answer: 'Mark the viewing end, a fixed angular reference and one axial edge on the same drawing. Keep that orientation for the clamp, leads and every opening.',
+        table: [
+          ['Drawing detail', 'What the fabricator needs'],
+          [['Installed barrel and split', '#band-heater-barrel-fit-and-clearance'], 'Give the cold barrel diameter and available axial width. Locate the split relative to a fixed machine feature so the band cannot be drawn at the wrong rotation.'],
+          ['Hole or slot', 'Mark the center angle and distance from the named edge. Give the finished opening dimensions. For a slot, show its direction and whether it opens to an edge.'],
+          [['Clamp and lead clearance', '#band-heater-construction-fit'], 'Show the guard, tool access and cable bend space. If a cutout approaches a clamp or winding, have the remaining heated area and requested wattage checked together.'],
+        ],
+        tableNote: 'For adjacent zones, label each drawing with its zone number, voltage, watts and quantity. Keep left- and right-hand lead exits on separate order lines.',
+      },
+    ],
     comparison: [
       'Check Barrel Diameter, Band Contact and Clamp Clearance',
       'Measure the equipment at the actual mounting location with the barrel cool. Identify the usable width and the room around the barrel for the band body, clamps and terminals.',
@@ -2356,9 +2371,13 @@ export const products = [
     comparisonBeforeSpecs: true,
     comparison: [
       'Thread Forms and Sealing Interfaces',
-      'Identify the thread and the sealing surface on the equipment drawing. Pipe thread sizes are nominal, so use the specified standard and pitch when identifying a replacement.',
+      'Replacing a threaded thermocouple probe? Record the port thread and sheath diameter separately. A 1/4 NPT callout identifies the pipe thread. It tells you neither the probe diameter nor how far the tip reaches inside the equipment.',
       {
         anchor: 'thread-form-and-seal',
+        links: [
+          ['Calculate the installed tip position from your drawing', '#threaded-probe-projection-check'],
+          ['Open the threaded probe replacement checklist', '/request-a-quote/?product=threaded-thermocouple#replacement-threaded-probe-checklist'],
+        ],
         table: [
           ['Connection', 'How to identify it and check fit'],
           ['Fixed parallel thread', 'M10 × 1 and G 1/4 are examples of parallel thread callouts. If the design uses a gasket or O-ring, check its seating face, dimensions and material against the port drawing.'],
@@ -2409,6 +2428,7 @@ export const products = [
       ['Why can a replacement threaded thermocouple read low even when the thread fits?', 'Verify where the installed tip sits relative to the original measuring point. Thread engagement, seating position, sheath diameter and the length beyond the fitting all affect that position. If the probe agrees with a reference outside the equipment but reads low when installed, compare tip position, thermal contact and heat loss through the stem. Check the sensor type, extension wiring and input setting if the offset persists in a controlled test.'],
       ['Where do I measure the insertion length for a threaded probe?', 'Use the reference face shown on the installed drawing and measure along the probe axis to the tip. For a gasketed connection, identify the seated face. For a tapered thread, show the installed position and intended tip location in the mating port.'],
       ['When should I use a fixed thread or a compression fitting?', 'A fixed-thread probe is specified around a set installed position. A compression fitting can allow axial adjustment during assembly, depending on its design. Include the adjustment range, sealing requirements and where the tip must sit during operation.'],
+      ['Does an M12 connector mean the probe fits an M12 port?', 'An M12 connector identifies the electrical interface. Read the mounting thread and pitch from the process end of the drawing. For a replacement, send photos of both ends, the probe label and the connector pinout so the port and signal connections can be checked independently.'],
       ['Which details identify a replacement threaded thermocouple?', 'Send the thread form and pitch, probe diameter, approximate insertion length, alloy type and termination. Include a drawing or a label photo if available, and identify the process medium with its continuous and peak operating temperatures.'],
     ],
   },
@@ -6141,9 +6161,25 @@ export const products = [
     title: 'Defrost Heating Elements for Refrigeration Equipment',
     description: 'Specify industrial refrigeration defrost heaters by evaporator geometry, bends, cold ends, lead exit and electrical rating for OEM or replacement projects.',
     text: 'Shaped defrost elements for equipment with established mounting and terminal geometry.',
-    intro: 'Share the replacement drawing or equipment dimensions, along with the voltage, wattage and operating cycles.',
+    intro: 'A refrigeration defrost heater supplies heat during the defrost cycle to melt ice on the evaporator or keep the drainage path clear. Identify the heater location, equipment model and part number before matching the drawing, electrical rating and cycle.',
     options: ['Formed tubular defrost elements', 'Specified end seals and leads', 'Mounts and bends by drawing'],
     specs: ['Evaporator or drain assembly, equipment model and existing part reference', 'Tube diameter, bend profile, mounting points, heated span and cold ends', 'Original or specified voltage, wattage and defrost cycle', 'Moisture and cleaning exposure, end seals, lead exit and connector details'],
+    entrySelection: [
+      'How many defrost heaters should I order for a batch of refrigeration units?',
+      'For example, 24 identical units each use two identical evaporator elements and one separate drain pan heater. With four spare evaporator elements and two spare pan heaters, the order has two lines. If the coil elements have opposite lead exits, split that line again and allocate spares by side.',
+      {
+        anchor: 'defrost-heater-batch-order',
+        answer: 'Count each part number and drawing revision separately. Multiply the number of units by the pieces per unit, then add spares for that exact part.',
+        table: [
+          ['Example order line', 'Quantity including spares', 'Confirm on the drawing'],
+          [['Evaporator element', '/heating-elements/defrost-heaters/evaporators/#evaporator-defrost-coil-and-circuit'], '24 × 2 + 4 = 52 pieces', 'Coil outline, clip locations, heated span, cold ends and connector orientation.'],
+          [['Drain pan heater', '/heating-elements/defrost-heaters/drain-pans/'], '24 × 1 + 2 = 26 pieces', 'Tray and outlet route, available clearance, lead length and exposure at the seal.'],
+        ],
+        tableNote: 'These quantities illustrate a parts list. For each item, supply the voltage and wattage per element, drawing revision, sample quantity and release schedule. Keep sample requests separate from production quantities.',
+        download: ['Fillable worksheet (PDF)', '/assets/defrost-heater-order-worksheet.pdf'],
+        links: [['Attach the saved worksheet and drawings to a defrost heater inquiry', '/request-a-quote/?product=defrost-heaters']],
+      },
+    ],
     selection: [
       'Defrost Heating Element Replacement Drawing',
       'Trace the installed element on the equipment drawing. Include the evaporator, clips and drain so the active section and cold ends can be located in the defrost assembly.',
@@ -11213,12 +11249,14 @@ export const products = [
     specs: ['Number of probes, thermocouple type and terminal map by channel', 'Required scan or revisit interval, settling time, resolution and response', 'Readout or data acquisition interface, trigger and synchronization requirements', 'Reference-junction arrangement, isolation and common-mode conditions, supply and enclosure'],
     selectionBeforeReferences: true,
     selection: [
-      'Set the Channel Map and Full-Scan Timing',
-      'List the temperature points together with the fastest changes the system must capture. Describe how the receiving instrument identifies each selected channel.',
-      { anchor: 'thermocouple-multiplexer-channel-and-scan', table: [
+      'Can a thermocouple multiplexer read eight probes every 200 ms?',
+      'Assume one sequential measurement path, 20 ms per channel including switching, settling and conversion, and a further 40 ms once per scan. Eight channels take 8 × 20 + 40 = 200 ms per cycle. Adding a ninth raises the interval to 220 ms. Use measured timings for your configuration and count each delay only once.',
+      { anchor: 'thermocouple-multiplexer-channel-and-scan',
+        answer: 'In this example, each probe gets five readings per second with no time to spare. The first and eighth readings are 140 ms apart, so a single scan can miss a fast change between points.',
+        table: [
         ['Measurement input', 'What to verify'],
         [['Probe and terminal assignments', '/temperature-controls/thermocouple-selector-switches/#thermocouple-selector-two-pole-transfer-and-off-state'], 'Map each positive and negative pair from the probe to the input. State each thermocouple type and identify any spare channels and required input configuration.'],
-        [['Full-scan time and per-channel interval', '#thermocouple-multiplexer-model-comparison'], 'Give the maximum interval between readings of one probe. Include the number of enabled channels, integration settings, settling delays and the required trigger period.'],
+        [['Full-scan time and per-channel interval', '#thermocouple-multiplexer-model-comparison'], 'Compare successive acquisition timestamps for the same probe over many cycles with recording active. A pair at 1.000 s and 1.215 s is 215 ms apart and misses a 200 ms limit even if the average interval meets it.'],
         [['Temperature mode versus DC voltage rate', '#thermocouple-multiplexer-model-comparison'], 'The cited DAQM902A nominal rate is 150 channels/s for thermocouple temperature scans, while its headline DC voltage/resistance rate is 250 channels/s. Use the selected measurement function and actual enabled list, then verify same-channel revisit timing with integration, settling, triggers and recording configured.'],
         [['Compensation and isolation', '/glossary/#cold-junction-compensation'], 'Locate the reference-junction measurement and identify required channel or system isolation. Provide the grounding and shielding arrangement and expected common-mode conditions.'],
         [['Interface and recording', '/temperature-controls/thermocouple-data-loggers/#thermocouple-logger-channel-timing-and-record-plan'], 'Provide the readout or logger interface, channel identification, triggering and required timestamp handling. Include mounting and power details for the installed module.'],
@@ -11227,7 +11265,7 @@ export const products = [
     use: 'Typical inquiries include automatically scanned temperature inputs for test benches, process profiling and equipment with multiple probes.',
     questions: [
       ['Where should cold-junction compensation be measured in a thermocouple multiplexer system?', 'Locate the reference junction defined by the module and readout wiring diagrams. Confirm where the thermocouple-alloy wiring transitions to the measurement circuit and which sensor measures the reference-block temperature. For a remote module with its own reference block, use its documented compensation method; the receiver’s local temperature may differ from the remote block temperature. If thermocouple-alloy wiring continues to the instrument, follow that instrument’s compensation arrangement. Check terminal materials, reference-sensor location and thermal conditions for the actual connected system.'],
-      ['Can a multiplexer sample every thermocouple simultaneously?', 'A scanning multiplexer reads selected channels in sequence. Specify whether the measurements must be simultaneous and the acceptable delay between readings.'],
+      ['Can a multiplexer sample every thermocouple simultaneously?', 'A single scanning measurement path samples channels in sequence. With equal 20 ms slots and the same sampling point in each slot, eight probes span seven gaps, or 140 ms. If channels must be sampled at the same instant, specify synchronized simultaneous acquisition and the maximum allowable timing difference.'],
       ['Which scan speed matters if I have several probes?', 'Use the time between readings of the same channel, including the dwell, settling and overhead for the whole cycle. Provide the fastest event you need to capture.'],
     ],
     related: ['thermocouple-selector-switches', 'thermocouple-data-loggers', 'thermocouple-signal-conditioners', 'pcb-thermocouple-connectors'],

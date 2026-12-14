@@ -8,6 +8,7 @@ export const threeProductSelectionEvidence = [
     'Threaded Thermocouple Replacement: Check Installed Projection and Its Tolerance Stack',
     'Use the actual probe and mating-port drawings to locate the installed references. The independent example below uses an assumed gasketed parallel-thread connection and illustrates a length stack; it is not a production drawing or a supplied-model specification.', {
       anchor: 'threaded-probe-installed-projection-and-tolerance-stack',
+      projectionCheck: true,
       answer: 'In this independent design example, installed projection P = I − B = 90.0 − 26.4 = 63.6 mm. The assumed ±0.4 mm and ±0.3 mm tolerances give worst-case limits of 62.9–64.3 mm. Compare that complete interval, not just the nominal value, with the required tip location.',
       drawing: {
         src: '/assets/heatthermo-threaded-probe-installed-projection-example.svg', width: 1440, height: 1040,

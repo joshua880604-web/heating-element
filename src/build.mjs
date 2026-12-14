@@ -644,14 +644,42 @@ function finClearanceForm() {
   <script type="module" src="/finned-clearance.js"></script>`;
 }
 
-function referenceSection([title, copy, { answer, table, tableNote, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck } = {}], className = '') {
+function projectionForm() {
+  const fields = [
+    ['tip', 'Reference to tip (I)', 90, 0.001],
+    ['tipTol', 'Tip length tolerance (±)', 0.4, 0],
+    ['wall', 'Reference to inner wall (B)', 26.4, 0],
+    ['wallTol', 'Wall stack tolerance (±)', 0.3, 0],
+    ['low', 'Minimum required projection', 63],
+    ['high', 'Maximum allowed projection', 65],
+  ];
+  return `<div id="threaded-probe-projection-check" class="spec-card form-actions">
+    <h3 id="projection-heading">Will the tip stay within the required range?</h3>
+    <p>Measure I and B from the same installed face. For symmetric tolerances, add both ± allowances and subtract that sum from I − B for the minimum. Add it to I − B for the maximum. Zero projection is flush with the inner wall. A negative value means the tip is recessed.</p>
+    <form class="engineering-calculator" data-projection-check aria-labelledby="projection-heading" hidden>
+      <fieldset>
+        <legend>Replace the example values with your dimensions in millimeters.</legend>
+        <div class="form-grid">
+          ${fields.map(([name, label, value, min]) => `<label>${label} (mm)<input name="${name}" type="number" inputmode="${min === undefined ? 'text' : 'decimal'}" min="${min ?? -1000000}" max="1000000" step="0.001" value="${value}" required></label>`).join('')}
+        </div>
+        <div class="form-actions"><button class="button button-primary" type="submit">Check projection</button></div>
+      </fieldset>
+      <output class="calculator-result" aria-live="polite" aria-atomic="true"></output>
+      <a class="button button-secondary calculator-quote" href="${quoteLink('threaded-thermocouple')}" hidden>Use in RFQ ${icon('arrow')}</a>
+    </form>
+    <p class="form-hint">This checks axial tip position only. Confirm thread engagement, the sensing junction location, thermal movement, pressure rating and obstruction clearance on the assembly drawing.</p>
+    <script type="module" src="/threaded-projection.js"></script>
+  </div>`;
+}
+
+function referenceSection([title, copy, { answer, table, tableNote, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck } = {}], className = '') {
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}<p>${paragraph}</p>
     ${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
     </figure>
-    ` : ''}${finClearanceCheck ? finClearanceForm() : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
+    ` : ''}${finClearanceCheck ? finClearanceForm() : projectionCheck ? projectionForm() : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
     <div class="actions" id="${escape(anchor)}-dataset">${btn(chartLink[0], chartLink[1], 'secondary')}</div>` : ''}${tableNote ? `
     <p class="reference-note">${escape(tableNote)}</p>` : ''}
     ${diagram ? `<figure class="reference-diagram">
