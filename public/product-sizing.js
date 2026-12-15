@@ -1,5 +1,311 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  micaFace: {
+    product: 'mica-strip-heaters',
+    title: 'Flat strip contact footprint',
+    button: 'Compare face loads',
+    fields: [
+      ['length', 'Heated length (mm)', 200, 0.001, 10000],
+      ['width', 'Contact width (mm)', 30, 0.001, 1000],
+      ['voids', 'Inactive cutouts within footprint (mm²)', 600, 0, 10000000],
+      ['power', 'Total input (W)', 300, 0.001, 100000],
+    ],
+    calculate({ length, width, voids, power }) {
+      const net = micrometres(length) * micrometres(width) - Math.round(voids * 1000) * 1000;
+      if (net <= 0) throw new RangeError('Cutouts must leave a positive contact area.');
+      const area = net / 1e8;
+      const load = power / area;
+      return {
+        area, load,
+        message: `One heated face ≈ ${format(area)} cm². Gross load ≈ ${format(power * 100 / (length * width))} W/cm². Net load ≈ ${format(load)} W/cm².`,
+        note: 'One flat face with inactive openings. Check the actual winding and clamp pattern.',
+      };
+    },
+  },
+  microBore: {
+    product: 'miniature-cartridge-heaters',
+    title: 'Miniature cartridge diametral fit',
+    button: 'Check tolerance extremes',
+    fields: [
+      ['small', 'Minimum heater OD (mm)', 3.14, 0.001, 100],
+      ['large', 'Maximum heater OD (mm)', 3.16, 0.001, 100],
+      ['low', 'Minimum bore (mm)', 3.175, 0.001, 100],
+      ['high', 'Maximum bore (mm)', 3.2, 0.001, 100],
+    ],
+    calculate({ small, large, low, high }) {
+      if (small > large || low > high) throw new RangeError('Check the minimum and maximum of each diameter.');
+      const tight = (micrometres(low) - micrometres(large)) / 1000;
+      const loose = (micrometres(high) - micrometres(small)) / 1000;
+      return {
+        tight, loose,
+        message: `Bore minus heater ranges from ${tight} to ${loose} mm on diameter. ${tight < 0 ? 'Interference is possible.' : tight === 0 ? 'Zero clearance is possible.' : 'Check the maximum gap against the heater specification.'}`,
+        note: 'Cold diameters only. Check straightness, thermal expansion and bore finish.',
+      };
+    },
+  },
+  bandArc: {
+    product: 'mica-band-heaters',
+    title: 'Single mica band heated arc',
+    button: 'Estimate curved face load',
+    fields: [
+      ['diameter', 'Installed barrel OD (mm)', 100, 0.001, 10000],
+      ['width', 'Active axial width (mm)', 40, 0.001, 1000],
+      ['gap', 'Total inactive arc including gap (mm)', 14, 0, 40000],
+      ['power', 'Band input (W)', 500, 0.001, 100000],
+    ],
+    calculate({ diameter, width, gap, power }) {
+      const arc = Math.PI * diameter - gap;
+      if (arc <= 0) throw new RangeError('The inactive arc must be smaller than the circumference.');
+      const area = arc * width / 100;
+      const load = power / area;
+      return {
+        arc, area, load,
+        message: `Active arc ≈ ${format(arc)} mm. Heated footprint ≈ ${format(area)} cm². Average ≈ ${format(load)} W/cm².`,
+        note: 'One cylindrical band with full-width inactive sections. Use the approved developed drawing for manufacture.',
+      };
+    },
+  },
+  rackDuty: {
+    product: 'plating-tank-heaters',
+    title: 'Plating line rack recovery',
+    button: 'Compare recovery and average duty',
+    fields: [
+      ['mass', 'Incoming metal mass per rack (kg)', 24, 0.001, 10000],
+      ['cp', 'Mean specific heat (kJ/kg·K)', 0.5, 0.001, 10],
+      ['rise', 'Metal temperature rise (°C)', 40, 0.001, 300],
+      ['time', 'Recovery time (min)', 4, 0.001, 1440],
+      ['cycle', 'Rack interval (min)', 10, 0.001, 1440],
+      ['loss', 'Standing bath loss (kW)', 2, 0, 10000],
+    ],
+    calculate({ mass, cp, rise, time, cycle, loss }) {
+      if (time > cycle) throw new RangeError('For separate recovery periods, use a recovery time no longer than the rack interval.');
+      const energy = mass * cp * rise;
+      const recovery = loss + energy / (60 * time);
+      const average = loss + energy / (60 * cycle);
+      return {
+        energy, recovery, average,
+        message: `Metal absorbs ≈ ${format(energy)} kJ. With standing losses, recovery requires ≈ ${format(recovery)} kW over the recovery window and ≈ ${format(average)} kW over the full cycle.`,
+        note: 'Single rack per interval. Excludes evaporation beyond entered losses, drag-in and electrochemical heat.',
+      };
+    },
+  },
+  pyrometerTarget: {
+    product: 'handheld-infrared-pyrometers',
+    title: 'Handheld pyrometer target fill',
+    button: 'Check sighting margin',
+    fields: [
+      ['distance', 'Working distance (mm)', 600, 0.001, 100000],
+      ['ratio', 'Distance-to-spot ratio', 12, 0.001, 1000],
+      ['target', 'Target width (mm)', 60, 0.001, 100000],
+      ['offset', 'Lateral aiming error (mm)', 8, 0, 100000],
+    ],
+    calculate({ distance, ratio, target, offset }) {
+      const spot = distance / ratio;
+      const free = micrometres(target) - 2 * micrometres(offset);
+      const margin = (free * Math.round(ratio * 1000) - micrometres(distance) * 1000) / (2e6 * ratio);
+      return {
+        spot, margin,
+        message: `Approximate spot ≈ ${format(spot)} mm. ${margin < 0 ? 'Overhang' : 'Edge margin'} ≈ ${format(Math.abs(margin))} mm.`,
+        note: 'Simple D:S model at normal incidence. Use the instrument spot chart, especially near focus.',
+      };
+    },
+  },
+  wetLength: {
+    product: 'immersion-cartridge-heaters',
+    title: 'Vertical immersion cartridge coverage',
+    button: 'Locate the active zone',
+    fields: [
+      ['depth', 'Mount to tip (mm)', 180, 0.001, 10000],
+      ['cold', 'Upper unheated length (mm)', 40, 0, 10000],
+      ['level', 'Mount to lowest liquid level (mm)', 55, 0, 10000],
+      ['cover', 'Required liquid above active zone (mm)', 10, 0, 10000],
+    ],
+    calculate({ depth, cold, level, cover }) {
+      if (cold >= depth) throw new RangeError('The cold end must leave a heated section.');
+      const submerged = (micrometres(depth) - micrometres(level)) / 1000;
+      const margin = (micrometres(cold) - micrometres(level) - micrometres(cover)) / 1000;
+      return {
+        submerged, margin,
+        message: `Tip depth relative to liquid = ${submerged} mm (positive below surface). ${margin < 0 ? 'Cover shortfall' : 'Cover reserve'} = ${Math.abs(margin)} mm.`,
+        note: 'Top entry from a common datum. Verify liquid rating, seal location and independent low-level protection.',
+      };
+    },
+  },
+  rtdProjection: {
+    product: 'threaded-rtd-probes',
+    title: 'Threaded RTD active length in flow',
+    button: 'Check sensor placement',
+    fields: [
+      ['reach', 'Shoulder to tip (mm)', 80, 0.001, 10000],
+      ['seal', 'Compressed seal thickness (mm)', 2, 0, 100],
+      ['wall', 'Port face to pipe interior (mm)', 65, 0, 10000],
+      ['zone', 'Sensitive length ending at tip (mm)', 15, 0.001, 1000],
+    ],
+    calculate({ reach, seal, wall, zone }) {
+      if (zone > reach) throw new RangeError('Sensitive length exceeds the probe reach.');
+      const tip = micrometres(reach) - micrometres(seal) - micrometres(wall);
+      const margin = (tip - micrometres(zone)) / 1000;
+      return {
+        tip: tip / 1000, margin,
+        message: `Tip projection = ${tip / 1000} mm. Sensitive zone starts ${Math.abs(margin)} mm ${margin < 0 ? 'behind' : 'past'} the inner wall.`,
+        note: 'Shoulder-sealed fitting with a tip-ending element. Confirm actual sensing offset and opposite-wall clearance.',
+      };
+    },
+  },
+  panelCoverage: {
+    product: 'infrared-heating-panels',
+    title: 'Panel array input per product area',
+    button: 'Compare input density',
+    fields: [
+      ['power', 'Average electrical input per panel (W)', 1500, 0.001, 100000],
+      ['count', 'Panel count', 4, 1, 1000],
+      ['width', 'Product width (m)', 1.2, 0.001, 1000],
+      ['length', 'Product length (m)', 2, 0.001, 1000],
+    ],
+    calculate({ power, count, width, length }) {
+      if (!Number.isInteger(count)) throw new RangeError('Use a whole number of panels.');
+      const total = power * count;
+      const density = total / (width * length);
+      return {
+        total, density,
+        message: `Array input ≈ ${format(total)} W. Input per product area ≈ ${format(density)} W/m². Absorbed flux requires measurement.`,
+        note: 'Single stationary product. Excludes view factors, edge losses and absorption.',
+      };
+    },
+  },
+  runnerZones: {
+    product: 'hot-runner-temperature-controllers',
+    title: 'Hot runner zone current',
+    button: 'Compare single-zone and bank loads',
+    fields: [
+      ['power', 'Rated watts per identical zone (W)', 800, 0.001, 100000],
+      ['voltage', 'Rated voltage per zone (V)', 230, 0.001, 1000],
+      ['count', 'Zones on one single-phase feed', 6, 1, 1000],
+      ['limit', 'Continuous output rating per zone (A)', 4, 0.001, 1000],
+    ],
+    calculate({ power, voltage, count, limit }) {
+      if (!Number.isInteger(count)) throw new RangeError('Enter a whole number of zones.');
+      const current = power / voltage;
+      const margin = (Math.round(limit * 1000) * Math.round(voltage * 1000) - Math.round(power * 1000) * 1000) / (voltage * 1e6);
+      return {
+        current, margin, total: current * count,
+        message: `At full output ≈ ${format(current)} A per zone and ≈ ${format(current * count)} A on the shared feed. Per-zone ${margin < 0 ? 'overload' : 'reserve'} ≈ ${format(Math.abs(margin))} A.`,
+        note: 'Identical resistive zones at rated voltage. Check simultaneous card limits, cold current and phase allocation.',
+      };
+    },
+  },
+  sicAging: {
+    product: 'silicon-carbide-heating-elements',
+    title: 'SiC element resistance drift',
+    button: 'Compare hot resistance states',
+    fields: [
+      ['voltage', 'Initial element voltage (V RMS)', 120, 0.001, 2000],
+      ['initial', 'Initial hot resistance (Ω)', 6, 0.001, 100000],
+      ['aged', 'Later hot resistance (Ω)', 9, 0.001, 100000],
+    ],
+    calculate({ voltage, initial, aged }) {
+      const original = voltage ** 2 / initial;
+      const later = voltage ** 2 / aged;
+      const equivalent = voltage * Math.sqrt(aged / initial);
+      return {
+        original, later, equivalent,
+        message: `Fixed-voltage power ≈ ${format(original)} W initially and ≈ ${format(later)} W later. Equal-power voltage ≈ ${format(equivalent)} V RMS (theoretical only).`,
+        note: 'Single element at comparable temperature. Verify transformer range, current and surface loading before any adjustment.',
+      };
+    },
+  },
+  bathSamples: {
+    product: 'water-bath-heating-elements',
+    title: 'Water bath sample recovery',
+    button: 'Estimate recovery time',
+    fields: [
+      ['mass', 'Water in sample containers (kg)', 5, 0.001, 10000],
+      ['rise', 'Sample temperature rise (°C)', 30, 0.001, 100],
+      ['power', 'Available heater input (W)', 1500, 0.001, 100000],
+      ['loss', 'Holding loss (W)', 250, 0, 100000],
+    ],
+    calculate({ mass, rise, power, loss }) {
+      const net = (Math.round(power * 1000) - Math.round(loss * 1000)) / 1000;
+      if (net <= 0) throw new RangeError('No power remains for recovery after holding losses.');
+      const seconds = mass * 4180 * rise / net;
+      return {
+        net, seconds,
+        message: `Net heat ≈ ${format(net)} W. Ideal recovery ≈ ${format(seconds)} seconds (${format(seconds / 60)} min).`,
+        note: 'Same bath temperature at start and finish. Water samples at 4.18 kJ/(kg·K). Excludes container mass and heat transfer lag.',
+      };
+    },
+  },
+  oilBatch: {
+    product: 'oil-immersion-heaters',
+    title: 'Oil tank warm-up including steel',
+    button: 'Estimate ideal batch duty',
+    fields: [
+      ['volume', 'Initial oil volume (L)', 200, 0.001, 100000],
+      ['density', 'Initial density (kg/L)', 0.85, 0.001, 10],
+      ['cp', 'Mean oil specific heat (kJ/kg·K)', 2, 0.001, 10],
+      ['steel', 'Heated steel mass (kg)', 60, 0, 100000],
+      ['rise', 'Common temperature rise (°C)', 50, 0.001, 500],
+      ['minutes', 'Warm-up time (min)', 60, 0.001, 10000],
+    ],
+    calculate({ volume, density, cp, steel, rise, minutes }) {
+      const mass = volume * density;
+      const oil = mass * cp * rise / (60 * minutes);
+      const tank = steel * 0.5 * rise / (60 * minutes);
+      return {
+        mass, oil, tank, total: oil + tank,
+        message: `Oil ≈ ${format(mass)} kg. Oil load ≈ ${format(oil)} kW plus steel ≈ ${format(tank)} kW. Total before losses ≈ ${format(oil + tank)} kW.`,
+        note: 'Steel at 0.50 kJ/(kg·K). Verify actual fluid properties, viscosity, circulation and sheath temperature.',
+      };
+    },
+  },
+  springWindow: {
+    product: 'spring-loaded-rtd-probes',
+    title: 'RTD spring compression range',
+    button: 'Check travel limits',
+    fields: [
+      ['free', 'Free reach (mm)', 205, 0.001, 10000],
+      ['short', 'Minimum cavity depth (mm)', 199, 0.001, 10000],
+      ['long', 'Maximum cavity depth (mm)', 202, 0.001, 10000],
+      ['low', 'Minimum specified compression (mm)', 2, 0, 1000],
+      ['high', 'Maximum specified compression (mm)', 5, 0, 1000],
+    ],
+    calculate({ free, short, long, low, high }) {
+      if (short > long || low > high) throw new RangeError('Minimum values must not exceed maximum values.');
+      const min = micrometres(free) - micrometres(long);
+      const max = micrometres(free) - micrometres(short);
+      const under = Math.max(0, micrometres(low) - min) / 1000;
+      const over = Math.max(0, max - micrometres(high)) / 1000;
+      return {
+        under, over,
+        message: `Free reach minus depth = ${min / 1000} to ${max / 1000} mm. Minimum compression shortfall = ${under} mm. Excess travel = ${over} mm.`,
+        note: 'Fixed free reach. Negative difference means a gap. Repeat for insert tolerances and service temperatures.',
+      };
+    },
+  },
+  rtdScale: {
+    product: 'rtd-temperature-transmitters',
+    title: 'RTD transmitter span check',
+    button: 'Calculate ideal loop current',
+    fields: [
+      ['low', 'Lower range at 4 mA (°C)', -50, -273.15, 1000],
+      ['high', 'Upper range at 20 mA (°C)', 150, -273.15, 1000],
+      ['temp', 'Applied temperature (°C)', 75, -273.15, 1000],
+      ['reading', 'Measured current (mA)', 13.92, 0, 30],
+    ],
+    calculate({ low, high, temp, reading }) {
+      if (high <= low || temp < low || temp > high) throw new RangeError('Use an increasing span and an applied temperature inside it.');
+      const span = Math.round(high * 1000) - Math.round(low * 1000);
+      const step = Math.round(temp * 1000) - Math.round(low * 1000);
+      const ideal = 4 + 16 * step / span;
+      const error = ((Math.round(reading * 1000) - 4000) * span - 16000 * step) / 16000000;
+      if (reading < 4 || reading > 20) throw new RangeError('Current outside 4–20 mA. Check fault signaling and saturation before converting.');
+      return {
+        ideal, error,
+        message: `Expected ≈ ${format(ideal)} mA. Measured minus applied temperature equivalent ≈ ${format(error)} °C.`,
+        note: 'Linear temperature output only. Includes all errors in the measurement chain.',
+      };
+    },
+  },
   defrostOverlap: {
     product: 'evaporator-defrost-heaters',
     title: 'Evaporator tube active overlap',

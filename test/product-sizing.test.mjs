@@ -570,3 +570,107 @@ test('Pt100 local error magnitude is symmetric and zero for equal contact paths'
   assert.equal(check('rtdMismatch', { a: 0.05, b: 0.15 }).difference, 0.1);
   assert.equal(check('rtdMismatch', { a: 0.05 }).error, 0);
 });
+
+test('flat strip removes inactive area once and rejects complete removal', () => {
+  assert.equal(check('micaFace').area, 54);
+  assert.equal(check('micaFace').load, 300 / 54);
+  assert.equal(check('micaFace', { voids: 0 }).load, 5);
+  assert.throws(() => check('micaFace', { voids: 6000 }), RangeError);
+});
+
+test('bore fit uses opposite tolerance extremes on diameter', () => {
+  assert.equal(check('microBore').tight, 0.015);
+  assert.equal(check('microBore').loose, 0.06);
+  assert.equal(check('microBore', { low: 3.155 }).tight, -0.005);
+  assert.equal(check('microBore', { low: 3.16 }).tight, 0);
+  assert.throws(() => check('microBore', { small: 3.17 }), RangeError);
+});
+
+test('barrel footprint uses developed arc with full-width inactive ends', () => {
+  assert.ok(Math.abs(check('bandArc').area - 120.063706144) < 1e-8);
+  assert.equal(check('bandArc', { gap: 34 }).load.toFixed(2), '4.46');
+  assert.throws(() => check('bandArc', { gap: 314.16 }), RangeError);
+});
+
+test('rack recovery and cycle average include standing losses', () => {
+  assert.equal(check('rackDuty').energy, 480);
+  assert.equal(check('rackDuty').recovery, 4);
+  assert.equal(check('rackDuty').average, 2.8);
+  assert.equal(check('rackDuty', { time: 10 }).recovery, 2.8);
+  assert.throws(() => check('rackDuty', { time: 11 }), RangeError);
+});
+
+test('optical footprint flags edge crossing and exact contact at fractional D:S', () => {
+  assert.equal(check('pyrometerTarget').spot, 50);
+  assert.equal(check('pyrometerTarget').margin, -3);
+  assert.equal(check('pyrometerTarget', { distance: 480 }).margin, 2);
+  assert.equal(check('pyrometerTarget', { distance: 550, ratio: 12.5 }).margin, 0);
+  assert.throws(() => check('pyrometerTarget', { ratio: 0 }), RangeError);
+});
+
+test('active cover can fail with a submerged tip', () => {
+  assert.equal(check('wetLength').submerged, 125);
+  assert.equal(check('wetLength').margin, -25);
+  assert.equal(check('wetLength', { cold: 65 }).margin, 0);
+  assert.throws(() => check('wetLength', { cold: 180 }), RangeError);
+});
+
+test('sensitive length includes the compressed gasket in the stack', () => {
+  assert.equal(check('rtdProjection').tip, 13);
+  assert.equal(check('rtdProjection').margin, -2);
+  assert.equal(check('rtdProjection', { reach: 87 }).margin, 5);
+  assert.throws(() => check('rtdProjection', { zone: 81 }), RangeError);
+});
+
+test('panel input is distributed over product area', () => {
+  assert.equal(check('panelCoverage').density, 2500);
+  assert.equal(check('panelCoverage', { width: 1.5 }).density, 2000);
+  assert.throws(() => check('panelCoverage', { count: 1.5 }), RangeError);
+});
+
+test('zone rating is independent of simultaneous feed load', () => {
+  assert.equal(check('runnerZones').total.toFixed(2), '20.87');
+  assert.equal(check('runnerZones', { power: 920 }).margin, 0);
+  assert.ok(check('runnerZones', { power: 920.001 }).margin < 0);
+  assert.throws(() => check('runnerZones', { count: 2.5 }), RangeError);
+});
+
+test('SiC equal-power voltage reproduces original load at changed resistance', () => {
+  const { original, later, equivalent } = check('sicAging');
+  assert.equal(original, 2400);
+  assert.equal(later, 1600);
+  assert.ok(Math.abs(equivalent ** 2 / 9 - original) < 1e-9);
+  assert.throws(() => check('sicAging', { aged: 0 }), RangeError);
+});
+
+test('sample recovery requires positive net heat', () => {
+  assert.equal(check('bathSamples').seconds, 501.6);
+  assert.equal(check('bathSamples', { power: 250.001 }).net, 0.001);
+  assert.throws(() => check('bathSamples', { power: 250 }), RangeError);
+});
+
+test('oil volume converted at initial density with a separate steel load', () => {
+  const { mass, total } = check('oilBatch');
+  assert.equal(mass, 170);
+  assert.ok(Math.abs(total * 3600 - 18500) < 1e-9);
+  assert.equal(check('oilBatch', { steel: 0 }).tank, 0);
+  assert.throws(() => check('oilBatch', { minutes: 0 }), RangeError);
+});
+
+test('spring window can fail at both ends', () => {
+  assert.equal(check('springWindow').over, 1);
+  assert.equal(check('springWindow', { free: 204 }).over, 0);
+  const pair = check('springWindow', { long: 206 });
+  assert.equal(pair.under, 3);
+  assert.equal(pair.over, 1);
+  assert.throws(() => check('springWindow', { high: 1 }), RangeError);
+});
+
+test('RTD span includes negative endpoints and rejects fault currents', () => {
+  assert.equal(check('rtdScale').ideal, 14);
+  assert.equal(check('rtdScale').error, -1);
+  assert.equal(check('rtdScale', { temp: -50, reading: 4 }).error, 0);
+  assert.equal(check('rtdScale', { temp: 150, reading: 20 }).error, 0);
+  assert.throws(() => check('rtdScale', { reading: 20.001 }), RangeError);
+  assert.throws(() => check('rtdScale', { temp: -50.001 }), RangeError);
+});
