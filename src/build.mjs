@@ -689,7 +689,7 @@ function sizingForm(key) {
   <script type="module" src="/product-sizing.js"></script>`;
 }
 
-function referenceSection([title, copy, { answer, table, tableNote, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
+function referenceSection([title, copy, { answer, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}<p>${paragraph}</p>
     ${drawing ? `<figure class="reference-diagram reference-drawing">
@@ -697,7 +697,8 @@ function referenceSection([title, copy, { answer, table, tableNote, diagram, dra
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
     </figure>
     ` : ''}${finClearanceCheck ? finClearanceForm() : projectionCheck ? projectionForm() : ''}${sizingTool ? sizingForm(sizingTool) : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
-    <div class="actions" id="${escape(anchor)}-dataset">${btn(chartLink[0], chartLink[1], 'secondary')}</div>` : ''}${tableNote ? `
+    <div class="actions" id="${escape(anchor)}-dataset">${btn(chartLink[0], chartLink[1], 'secondary')}</div>` : ''}${selectionCase ? `
+    <p>${escape(selectionCase)}</p>` : ''}${tableNote ? `
     <p class="reference-note">${escape(tableNote)}</p>` : ''}
     ${diagram ? `<figure class="reference-diagram">
       <pre aria-hidden="true">${escape(diagram[1].join('\n'))}</pre>

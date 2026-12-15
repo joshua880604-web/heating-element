@@ -849,13 +849,14 @@ export const products = [
       'Will a rim-mounted PTFE heater stay covered after a rack leaves the bath?',
       'In a straight-sided tank with 0.80 m² of clear horizontal area, removing 24 L of submerged displacement lowers the level by 0.024 ÷ 0.80 = 0.030 m. That is a 30 mm drop before any liquid carried out on the rack.',
       {
-        anchor: 'ptfe-heater-drawdown',
+        anchor: 'ptfe-heater-drawdown', sizingTool: 'rackLevel',
         answer: 'Use the lowest level with the rack out. An immersed rack and parts displace liquid. Removing them can uncover the upper heated section even when the tank looked full during production.',
         table: [
           ['Example rack position', 'Liquid above the highest active point'],
           ['Rack submerged', '25 mm of liquid cover.'],
           ['Rack removed', '25 − 30 = −5 mm. The active section would extend 5 mm above the surface.'],
         ],
+        selectionCase: 'If the rack also carries out 4 L, the bath falls another 5 mm. To retain an illustrative 20 mm of cover after that 35 mm drop, initial cover must reach 55 mm. Verify the actual cover requirement and freeboard together.',
         tableNote: 'Check actual displacement, drag-out, evaporation, agitation and any level-control delay. Verify required cover and independent low-level protection for the selected assembly. Do not energize an exposed heated section.',
         links: [
           ['Check clearance above sediment and around the hot zone', '#ptfe-heater-hot-zone-clearance'],
@@ -1070,13 +1071,14 @@ export const products = [
       'Can a coil immersion heater fit inside the tank but fail to pass through the opening?',
       'Consider a top-entry assembly in a 450 mm tank with a 220 mm clear neck. A centered 200 mm coil has 10 mm of nominal radial clearance. If the rigid support spans 228 mm across the same path, straight insertion through the neck is blocked.',
       {
-        anchor: 'coil-heater-tank-neck',
+        anchor: 'coil-heater-tank-neck', sizingTool: 'coilEntry',
         answer: 'Yes. Compare the maximum assembly width along the insertion path with the smallest clear opening. A support or offset riser can extend beyond the coil even when the coil itself fits.',
         table: [
           ['Dimension to measure', 'What it controls'],
           ['Smallest neck opening', 'Whether the complete assembly can enter.'],
           ['Tank free space at operating depth', 'Clearance to the wall, agitator, drains and supports after installation.'],
         ],
+        selectionCase: 'A 216 mm support would leave just 2 mm per side in the 220 mm neck. A 3 mm center offset would consume that gap and cause 1 mm of interference. Dimension the support relative to the mounting axis.',
         tableNote: 'Check the actual swept envelope through the lid, neck and internal baffles. Allow for tolerances and removal access. Request a revised assembly drawing if any feature conflicts.',
         links: [
           ['Separate coil height, tube length and tank clearance', '#coil-immersion-envelope-and-tube-length'],
@@ -1464,6 +1466,7 @@ export const products = [
       {
         anchor: 'cartridge-heater-local-density', sizingTool: 'cartridgeSegments',
         answer: 'Yes. If a 10 mm cartridge delivers 150 W over the first 20 mm and 150 W over the next 60 mm, the short section averages 23.87 W/cm². The full active surface averages only 11.94 W/cm².',
+        selectionCase: 'If both sections need equal surface loading, ask for a winding review at 75 W over 20 mm and 225 W over 60 mm. Each section then averages 11.94 W/cm² at the same 300 W total. Uneven heat removal may still call for a different split.',
         tableNote: 'Use the actual power distribution from the winding drawing. Exclude cold ends and inactive gaps. Check local bore fit, contact, tool temperature and permitted sheath loading at each section. Average loading cannot predict the hottest point.',
         links: [
           ['Locate the cold ends on the cartridge drawing', '#high-density-cartridge-tempco-heated-length'],
@@ -1891,6 +1894,7 @@ export const products = [
       {
         anchor: 'cast-in-heater-tooling-mass', sizingTool: 'castingWarmup',
         answer: 'An 8 kg aluminum casting needs about 0.80 kW of average useful heat to rise 100 °C in 15 minutes. Heating a 12 kg steel tool through the same rise adds about 0.67 kW. Together they require about 1.47 kW before losses.',
+        selectionCase: 'A second die weighing 24 kg in place of the 12 kg tool raises the ideal 15-minute requirement to 2.13 kW. If the available heater delivers only 2 kW, even perfect heat transfer takes 16 minutes. Revisit the cycle time before changing the casting.',
         tableNote: 'The example assumes 0.90 kJ/(kg·K) for aluminum and 0.50 for steel. Use actual alloy properties for final sizing. Include contact resistance, heat lost to the machine, temperature gradients and ongoing production loads in the design review.',
         links: [
           ['Mark the casting contact face and embedded zones', '#cast-in-heater-machining-clearance'],
@@ -3226,6 +3230,7 @@ export const products = [
           ['450 mm', '150 mm', '300 mm, original depth retained.'],
           ['400 mm', '150 mm', '250 mm, tip now 50 mm shallower.'],
         ],
+        selectionCase: 'If overhead space limits the seat-to-head dimension to 130 mm, the proposed 150 mm extension conflicts by 20 mm. Review the insulation opening and head orientation while keeping the 300 mm insertion on the drawing.',
         tableNote: 'Dimension the seat, insulation surface, head base and tip separately. Confirm neck support, head temperature, cover access, cable entry direction and insert length on the complete assembly drawing.',
         links: [
           ['Locate the insertion reference on the probe section', '#type-k-long-insertion-drawing'],
@@ -3572,13 +3577,14 @@ export const products = [
       'Can a replacement connector change a three-wire Pt100 reading?',
       'In a simplified circuit where the residual equals the difference between the two path resistances, a 0.10 Ω imbalance corresponds to about 0.26 °C near 0 °C for a Pt100. This uses a local sensitivity of approximately 0.391 Ω/°C.',
       {
-        anchor: 'rtd-connector-lead-imbalance',
+        anchor: 'rtd-connector-lead-imbalance', sizingTool: 'rtdMismatch',
         answer: 'Yes. A three-wire input may depend on matched resistance in two compensated paths. Unequal contact resistance can leave a residual error even when the connector has the right pin count and the sensor itself is unchanged.',
         table: [
           ['Example added series resistance', 'Difference in the assumed model'],
           ['0.05 Ω on each compensated path', '0 Ω difference from these contacts. Check the input’s total lead limit as well.'],
           ['0.15 Ω on one path and 0.05 Ω on the other', '0.10 Ω difference. Check both connector halves and their terminations.'],
         ],
+        selectionCase: 'For a connector contribution limited to 0.10 °C near zero, the simplified path mismatch budget is about 0.039 Ω. Ask for resistance after mating cycles and include the crimps in the path comparison.',
         tableNote: 'The actual sign and magnitude depend on the instrument circuit. Verify the sensor-side pin map, mating contact specification and full lead paths. A transmitter output on a similar connector needs a different evaluation.',
         links: [
           ['Review the three-wire input assumptions', '/temperature-sensors/rtd/#three-wire-rtd-lead-mismatch-and-input-model'],
@@ -4278,13 +4284,14 @@ export const products = [
       'Will the connection head close after adding a transmitter and wired terminals?',
       'Suppose there is 38 mm from the mounting seat to the lowest part of the lid. A 30 mm transmitter on a 3 mm spacer leaves 5 mm. If the approved wiring route projects another 7 mm above the body, the assembled stack exceeds the available height by 2 mm.',
       {
-        anchor: 'connection-head-cover-clearance',
+        anchor: 'connection-head-cover-clearance', sizingTool: 'lidStack',
         answer: 'Check the installed height from the transmitter seat to the inside of the closed cover. Include the base, screws and routed conductors. The transmitter body alone can fit while a wire loop touches the lid.',
         table: [
           ['View to provide', 'What to dimension'],
           ['Head section with lid closed', 'Seat, spacers, transmitter, terminal screws and wire clearance.'],
           ['View through the open lid', 'Mounting centers, cable entry angle and access to the terminals.'],
         ],
+        selectionCase: 'A 27 mm transmitter with the same spacer and wire route would leave only 1 mm under the lid. Check the minimum lid depth and the highest permitted wire loop together before selecting the lower body.',
         tableNote: 'Use the maximum installed envelope and minimum available space. Keep the specified wire bend radius, lid seal and connector access. Confirm the approved enclosure combination before replacing any certified components.',
         links: [
           ['Check the cable entry and probe neck separately', '#thermocouple-head-cable-and-neck-threads'],
@@ -4505,13 +4512,14 @@ export const products = [
       'Why does a replacement ceramic protection tube leave the thermocouple short of the tip?',
       'Consider a tube reaching 500 mm from a common seat to its outer end. A 490 mm insert leaves a nominal 4 mm axial gap with a 6 mm bottom. With a 12 mm bottom the insert is 2 mm longer than the available cavity.',
       {
-        anchor: 'ceramic-tube-closed-end-depth',
+        anchor: 'ceramic-tube-closed-end-depth', sizingTool: 'tubeBottom',
         answer: 'Check the usable internal length from the insert seat to the closed end of the bore. Two ceramic tubes with equal external reach can have different bottom thicknesses and internal end profiles.',
         table: [
           ['Closed-end thickness', 'Usable internal depth', 'Fit of a 490 mm insert'],
           ['6 mm', '494 mm', '4 mm nominal gap.'],
           ['12 mm', '488 mm', '2 mm interference.'],
         ],
+        selectionCase: 'If the replacement drawing calls for a 4 mm cold gap in the 488 mm cavity, the insert reach would be 484 mm. Confirm the seat position and junction setback before ordering the shorter insert.',
         tableNote: 'These figures assume flat ends on one axis. Use the actual internal profile, tolerances, thermal expansion and specified support arrangement. Confirm whether a gap or controlled seating is required. Avoid loading the brittle closed end.',
         links: [
           ['Check the nested tube diameters separately', '#ceramic-protection-tube-inner-and-outer-fit'],
@@ -4770,6 +4778,7 @@ export const products = [
       {
         anchor: 'flanged-heater-withdrawal-space', sizingTool: 'flangePull',
         answer: 'Measure from the vessel mating face to the first fixed obstruction outside the vessel. A 1,200 mm insertion plus a 250 mm attached terminal housing takes 1,450 mm when the tip reaches the face. With another 100 mm for handling, the example needs 1,550 mm.',
+        selectionCase: 'If a service drawing allows the attached projection to shrink from 250 to 180 mm, the required space falls to 1,480 mm. That leaves 20 mm beyond the handling allowance. Check cable exit space in the revised housing position.',
         tableNote: 'Use the maximum inward and outward projections on the same axis. Include protruding supports and fittings. Verify studs, lifting equipment, floor space and the full removal path on an approved service drawing. This check covers geometry only.',
         links: [
           ['Check the passing diameter at the vessel nozzle', '#flanged-heater-reduced-nozzle-clearance'],
@@ -5326,6 +5335,7 @@ export const products = [
       {
         anchor: 'compressed-air-heater-pulse-duty', sizingTool: 'airPulse',
         answer: 'Use the flow during the pulse to estimate instantaneous air heating demand. At 600 reference L/min for 10 seconds each minute, the example requires about 603 W while air flows, even though the cycle average is only 100.5 W.',
+        selectionCase: 'Doubling the pulse to 20 seconds per minute doubles average demand to 0.201 kW while flowing demand stays at 0.603 kW. Check the first and last outlet readings of each pulse to distinguish startup lag from a sustained heat deficit.',
         tableNote: 'The calculation assumes dry air and zero flow between pulses. It excludes heater thermal storage, losses and startup delay. Verify outlet response, approved minimum flow, airflow proving and overtemperature protection before selecting the assembly.',
         links: [
           ['Convert between reference flow and actual line flow', '#compressed-air-heater-reference-and-line-flow'],
@@ -5383,6 +5393,7 @@ export const products = [
       {
         anchor: 'inline-oil-heater-flow-duty', sizingTool: 'oilDuty',
         answer: 'With an inlet density of 0.85 kg/L and a mean specific heat of 2.0 kJ/(kg·K), the useful heat required is 17 kW. Use the oil supplier’s data for the actual grade and temperature interval.',
+        selectionCase: 'If the pump delivers only 15 L/min and the oil still receives 17 kW, the ideal rise doubles to 40 °C. Request the minimum stable flow and turndown range together so the control review covers reduced throughput.',
         tableNote: 'This steady-flow estimate excludes heat losses. It does not establish a safe startup flow or heater rating. Check the pump curve at cold viscosity, pressure drop, oil film temperature, allowable loading and low-flow protection.',
         links: [
           ['Check the process ports and oil control range', '#inline-oil-heater-process-ports-and-control-range'],
@@ -5996,13 +6007,14 @@ export const products = [
       'How many finned strip heaters fit side by side across a duct?',
       'For a drawing example, assume a 300 mm clear width, 52 mm fin envelopes, 18 mm gaps and 15 mm clearance at each side. These are layout inputs for this example only.',
       {
-        anchor: 'finned-strip-heater-bank-width',
+        anchor: 'finned-strip-heater-bank-width', sizingTool: 'finBank',
         answer: 'Use the widest fin envelope, the specified clear gap between adjacent heaters and both side clearances. A bank of four strips has three internal gaps. Keep terminal and withdrawal space on a separate view.',
         table: [
           ['Proposed layout', 'Total occupied width', 'Result in 300 mm'],
           ['Four heaters', '4 × 52 + 3 × 18 + 2 × 15 = 292 mm', '8 mm remains.'],
           ['Five heaters', '5 × 52 + 4 × 18 + 2 × 15 = 362 mm', '62 mm short.'],
         ],
+        selectionCase: 'Four strips stop fitting if each fin envelope grows to 55 mm. The row then needs 304 mm. Review the maximum fin width on the replacement drawing before moving the mounting holes.',
         tableNote: 'Confirm spacing, supports, airflow profile, approved mounting orientation and allowable surface loading with the selected heater drawing. Mechanical space alone does not establish permissible bank power.',
         links: [
           ['Check the effect of airflow through the fin bank', '#finned-strip-duct-airflow'],
@@ -6173,13 +6185,14 @@ export const products = [
       'Will a replacement U-shaped MoSi₂ element fit if each terminal fits its hole?',
       'For illustration, take two 18 mm legs on 60 mm centers and two 20 mm openings on 64 mm centers. Centering the element between the openings leaves a 2 mm offset at each leg, greater than the 1 mm radial clearance available.',
       {
-        anchor: 'mosi2-terminal-hole-pitch',
+        anchor: 'mosi2-terminal-hole-pitch', sizingTool: 'legPair',
         answer: 'Check the spacing of both terminal legs against the passage brick. Even when each hole is larger than a leg, a mismatch in center distance can prevent the two legs from entering together.',
         table: [
           ['Drawing check', 'Example calculation'],
           ['Clearance around each centered leg', '(20 − 18) ÷ 2 = 1 mm per side.'],
           ['Best symmetric alignment of the leg pair', '(64 − 60) ÷ 2 = 2 mm offset per leg. The pair cannot pass in this geometry.'],
         ],
+        selectionCase: 'Reducing the hole pitch to 62 mm leaves exactly zero clearance at the nearest edges. Request the minimum hole diameter and both pitch tolerances before accepting a replacement pair.',
         tableNote: 'This is a cold geometry example for parallel circular legs and openings. Check tolerances, straightness, thermal movement, support hardware and the specified passage clearances. Do not force the legs into alignment.',
         links: [
           ['Identify the hot section and terminal diameters', '#mosi2-terminal-diameter-and-passage-brick'],
@@ -6422,13 +6435,14 @@ export const products = [
       'Will the same ceramic infrared heater bank keep up if the conveyor runs faster?',
       'Divide total bank input in kJ/s by line speed in m/s. To compare two runs, keep the heated width, product spacing, material and reflector arrangement on the same test sheet.',
       {
-        anchor: 'ceramic-emitter-line-energy',
+        anchor: 'ceramic-emitter-line-energy', sizingTool: 'lineInput',
         answer: 'At fixed input power, increasing conveyor speed reduces electrical energy supplied per metre of product travel. A 6 kW bank at 3 m/min supplies 120 kJ per metre. At 5 m/min it supplies 72 kJ per metre, a 40% reduction.',
         table: [
           ['Conveyor setting', 'Time per metre', 'Energy input at 6 kW'],
           ['3 m/min', '20 s', '6 × 20 = 120 kJ/m'],
           ['5 m/min', '12 s', '6 × 12 = 72 kJ/m'],
         ],
+        selectionCase: 'At 5 m/min, matching the slower run’s 120 kJ/m would take 10 kW of bank input. If the installed bank tops out at 6 kW, trial a lower speed and measure the product temperature through its thickness.',
         tableNote: 'This compares electrical input per metre of travel. Actual absorbed energy and surface temperature depend on emitter temperature, coverage, spacing, reflectors and absorption. Validate the result on the moving product.',
         links: [
           ['Check the physical emitter array span', '#ceramic-ir-emitter-array-span'],
@@ -6476,13 +6490,14 @@ export const products = [
       'Why does a PTC ceramic heater draw different power on the bench and in the machine?',
       'For example, a 24 V DC heater drawing a steady 1.2 A in free air takes 28.8 W. If it draws 2.0 A on a cooled plate at the same terminal voltage, it takes 48 W. These illustrative readings describe two thermal conditions of the assembly.',
       {
-        anchor: 'ptc-heater-mounted-output',
+        anchor: 'ptc-heater-mounted-output', sizingTool: 'ptcLoad',
         answer: 'A PTC heater changes resistance as its ceramic temperature changes. A cold mounting plate can draw heat away from the ceramic, so the electrical operating point can differ from a free-air test at the same voltage.',
         table: [
           ['Test condition', 'Data needed for a repeatable comparison'],
           ['Free air', 'Ambient temperature, orientation, airflow and stabilized input.'],
           ['Mounted in service', 'Plate material and temperature, interface pressure, heat removal and stabilized input.'],
         ],
+        selectionCase: 'A supply rated for 1.5 A can support the illustrated free-air reading but falls 0.5 A short on the cooled plate even after stabilization. Request a current trace from the coldest expected start through equilibrium.',
         tableNote: 'Record the initial temperature, contact area, interface material, applied load, airflow and time to stabilize. Check the cold-start peak and its duration separately. A steady reading cannot establish the required starting current.',
         links: [
           ['Review startup and steady-state requirements', '#ptc-heater-cold-start-and-power'],
@@ -6659,13 +6674,14 @@ export const products = [
       'Will a 20 W/m self-regulating cable cover a pipe loss of 15 W/m?',
       'For a hypothetical 30 m uniform insulated pipe, the loss at the design condition is 450 W. The output curve below illustrates why quoting a single nominal cable rating can lead to the wrong selection.',
       {
-        anchor: 'heat-trace-output-at-maintain-temperature',
+        anchor: 'heat-trace-output-at-maintain-temperature', sizingTool: 'traceBalance',
         answer: 'Check the cable output curve at the required pipe temperature and supply voltage. If the 20 W/m label applies at 10 °C and the same cable delivers 12 W/m at the required 50 °C, a single straight run falls short by 3 W per metre.',
         table: [
           ['Illustrative pipe temperature', 'Cable output', 'Output along 30 m'],
           ['10 °C label condition', '20 W/m', '600 W at that condition.'],
           ['50 °C maintenance condition', '12 W/m', '360 W, leaving a 90 W shortfall at the specified duty.'],
         ],
+        selectionCase: 'At 12 W/m the bare heat balance requires 37.5 m of heated cable for 450 W. Check whether the approved routing can provide that length and distribute it where needed before specifying a longer circuit.',
         tableNote: 'Use the actual output curve for the pipe material and installation. Include valves, supports, insulation condition, voltage, cold-start current, allowable circuit length and exposure limits in the design review.',
         links: [
           ['Check exposure temperature and cable voltage', '#heat-trace-exposure-and-voltage-reference'],
@@ -6903,6 +6919,7 @@ export const products = [
       {
         anchor: 'cabinet-shutdown-heat-loss', sizingTool: 'cabinetLoss',
         answer: 'Internal equipment often supplies heat while running. If a cabinet loses 120 W at the target conditions, 90 W of equipment heat leaves a 30 W shortfall. With only 10 W of standby heat, the shortfall rises to 110 W.',
+        selectionCase: 'With 10 W left inside during shutdown, a 100 W heater supplies only 110 W together with the equipment. At 8 W/K that supports a 13.75 °C rise. Check the coldest overnight ambient against the required cabinet temperature.',
         tableNote: 'This steady-state estimate assumes the same heat loss coefficient in both modes. Recalculate if fans or vents change state. Zero additional heat at the target air temperature does not rule out condensation on a cold wall. Check the dew point and heater output under actual mounting conditions.',
         links: [
           ['Compare the coldest surface with the dew point', '#enclosure-dew-point-check'],
@@ -7247,13 +7264,14 @@ export const products = [
       'Will a 12 mA command deliver half power through an SCR heater controller?',
       'At 12 mA the input is halfway through a 4–20 mA span. For an ideal 8 kW fixed-resistance load, compare the two possible transfer functions below. Assume zero minimum output, full available voltage at 100% and no active limiting.',
       {
-        anchor: 'scr-heater-command-scaling',
+        anchor: 'scr-heater-command-scaling', sizingTool: 'scrTransfer',
         answer: 'Only if the configured input is linear from 4 to 20 mA and the output is proportional to power over that span. A controller regulating RMS voltage can deliver a different power fraction at the same command.',
         table: [
           ['Controller mapping', 'Output at the midpoint', 'Ideal load power'],
           ['Linear in power', '50% of full power', '8 × 0.50 = 4 kW'],
           ['Linear in load RMS voltage', '50% of full RMS voltage', '8 × 0.50² = 2 kW'],
         ],
+        selectionCase: 'At 16 mA the same load would take 6 kW in power mode or 4.5 kW in RMS voltage mode. Compare the configured mode with a real-power measurement at an intermediate command since both modes agree at full scale.',
         tableNote: 'Include the signal range, control variable, limits and feedback settings from the original controller. A measured current command alone cannot establish actual heater power or the required line current rating.',
         links: [
           ['Compare RMS current and burst duty', '#scr-burst-duty-average-power-and-rms'],
@@ -7424,6 +7442,7 @@ export const products = [
           ['Find the peak after a batch', 'Check how often the device measures and whether it stores a maximum, an average or a single reading.'],
           ['Notify an operator during the excursion', 'Include measurement, alarm evaluation, radio transmission and notification delays in the time budget.'],
         ],
+        selectionCase: 'Sampling every 5 seconds would give four sample instants during a 20-second event with regular timing and the end instant excluded. A one-minute transmission containing only the latest reading can still hide it. Request a stored maximum with a timestamp if the peak matters.',
         tableNote: 'Specify the shortest event of interest, probe response, acquisition interval, filtering, stored values and maximum acceptable alarm delay. Verify how local alarms and buffered data behave during loss of radio coverage.',
         links: [
           ['Separate sample time from wireless reporting time', '#wireless-thermocouple-receiver-and-reporting'],
@@ -8147,6 +8166,7 @@ export const products = [
           ['Similar exposure and flow on both runs', 'Can one representative sensor keep both branches within their permitted temperature bands through startup and shutdown?'],
           ['Branches with different heat losses or independent setpoints', 'Specify independent control loops if each branch must respond separately. Check available outputs and contactor ratings.'],
         ],
+        selectionCase: 'Suppose each branch must stay between 5 and 15 °C. If the indoor branch reaches 15 °C while the outdoor valve is at 4 °C, their heat requests conflict. Specify two independently switched outputs and locate a sensor on each critical section.',
         tableNote: 'Provide a circuit schedule with cable type, cold-start current, sensor location and switching hardware for each branch. Check how the selected controller uses multiple inputs and responds to a failed sensor.',
         links: [
           ['Check the number of controlled outputs and sensor inputs', '#heat-trace-controller-sensor-input-and-alarm-contact'],
@@ -8268,13 +8288,14 @@ export const products = [
       'Will a kettle element that heats the batch on time also meet the boil-off target?',
       'For a water-only example near atmospheric pressure, heating 50 kg from 20 to 100 °C in one hour needs about 4.64 kW before losses. Evaporating 5 kg each hour at boiling requires about 3.13 kW before losses.',
       {
-        anchor: 'brew-kettle-hold-and-boil',
+        anchor: 'brew-kettle-hold-and-boil', sizingTool: 'kettleStages',
         answer: 'Check the two duties separately. Heating the batch raises its temperature. Once the liquid reaches its boiling point, evaporation requires additional energy even when the thermometer reading stays almost constant.',
         table: [
           ['Target', 'Useful heat calculation'],
           ['One-hour heat-up', '50 × 4.18 × 80 ÷ 3,600 ≈ 4.64 kW'],
           ['Boil-off at 5 kg/h', '5 × 2,257 ÷ 3,600 ≈ 3.13 kW'],
         ],
+        selectionCase: 'A 30-minute heat-up doubles the ideal first stage to 9.29 kW. The same boil rate still takes 3.13 kW before losses. Ask how the controller reduces output once the kettle reaches boiling.',
         tableNote: 'The example assumes 4.18 kJ/(kg·K) for liquid water and 2,257 kJ/kg for vaporization. These stages occur in sequence. Verify actual wort properties, elevation, kettle losses, minimum element cover and the required boil rate.',
         links: [
           ['Check the installed coil reach and obstructions', '#brew-kettle-reach-width-and-obstruction-check'],
@@ -8738,6 +8759,7 @@ export const products = [
       {
         anchor: 'platen-spread-and-setpoint', sizingTool: 'platenRange',
         answer: 'Yes. A surface map from 182 to 186 °C has only 4 °C of spread, yet its hottest point exceeds the 183 °C upper limit by 3 °C. The same spread from 178 to 182 °C fits inside the specified band.',
+        selectionCase: 'A uniform 4 °C downward shift would put the same map at 178–182 °C, inside the 177–183 °C band. Repeat the loaded map to see whether every point actually shifts together before specifying separate edge zones.',
         tableNote: 'The calculator checks only the entered readings. Agree on the usable face, edge exclusions, tooling, clamping load, soak time, sensor method and uncertainty before treating a temperature map as acceptance evidence.',
         links: [
           ['Check the mounting pattern and electrical rating', '#aluminum-platen-part-number-voltage-and-hole-layout'],
@@ -8842,13 +8864,14 @@ export const products = [
       'Can a replacement defrost heater leave frost at one end of the evaporator?',
       'Suppose the intended heating path runs from 50 to 550 mm along the tube from a fixed reference. Moving the start of a 500 mm active section by 30 mm moves its far end by the same amount.',
       {
-        anchor: 'defrost-heater-active-position',
+        anchor: 'defrost-heater-active-position', sizingTool: 'defrostOverlap',
         answer: 'Check where the heated span starts relative to the first mounting clip. Two elements can have the same total length, watts and heated length while their active sections cover different rows of the coil.',
         table: [
           ['Active section along the tube', 'Coverage of the 50–550 mm target'],
           ['Original from 50 to 550 mm', 'Full 500 mm of overlap.'],
           ['Replacement from 80 to 580 mm', '470 mm of overlap. The first 30 mm is outside the active span.'],
         ],
+        selectionCase: 'A longer 530 mm zone starting at 80 mm still misses the first 30 mm and now extends 60 mm past the target. Mark the first frost location on the developed drawing before requesting extra active length.',
         tableNote: 'Compare the developed tube path, bends, attachment points, drain area and termination sensor with the equipment drawing. Uneven frost can also involve airflow, drainage or control timing. The example identifies one possible mismatch.',
         links: [
           ['Map the heater to the evaporator coil and circuit', '#evaporator-defrost-coil-and-circuit'],
@@ -9032,6 +9055,7 @@ export const products = [
           ['Patch midpoint at target center', 'The 10 mm midpoint is 4 mm from the junction.'],
           ['Junction at target center', 'The patch needs 6 mm of bonding surface on the lead side and 14 mm on the opposite side.'],
         ],
+        selectionCase: 'With the nominal junction on center, a ±1 mm junction tolerance and ±1.5 mm placement tolerance can combine to 2.5 mm. That exceeds the target half-width by 0.5 mm. Use a placement fixture or specify a tighter junction location.',
         tableNote: 'Request a junction location and tolerance from the supplier. Mark the lead direction, bond area, strain relief and permissible surface preparation. Verify that the patch and leads do not significantly change the local temperature.',
         links: [
           ['Distinguish patch size from junction location', '#adhesive-thermocouple-patch-footprint-and-lead-strip'],
@@ -9277,13 +9301,14 @@ export const products = [
       'Will an infrared thermocouple still see the target when the web moves sideways?',
       'For example, a 20 mm strip with a 14 mm spot centered on it has 3 mm of nominal margin per side. A 4 mm sideways shift places the spot edge 1 mm beyond the strip at normal incidence.',
       {
-        anchor: 'infrared-target-motion',
+        anchor: 'infrared-target-motion', sizingTool: 'spotMargin',
         answer: 'Check the viewing spot at the actual working distance against the narrowest target and maximum lateral movement. A spot that just fits a centered strip can include background whenever the strip wanders.',
         table: [
           ['Maximum lateral shift', 'Remaining geometric margin at the nearer edge'],
           ['2 mm', '(20 − 14) ÷ 2 − 2 = 1 mm.'],
           ['4 mm', '(20 − 14) ÷ 2 − 4 = −1 mm. Background can enter the spot.'],
         ],
+        selectionCase: 'For 4 mm of wander either way and a required 1 mm edge margin, a 20 mm strip permits a spot no larger than 10 mm. Check the spot chart at the longest working distance before choosing the optics.',
         tableNote: 'Use the specified spot definition and energy fraction for the actual optics. Include alignment error, angle, emissivity and background temperature. The geometric margin alone cannot predict the indicated temperature.',
         links: [
           ['Check the sensor calibration band and target requirements', '#infrared-thermocouple-calibration-band-and-target'],
@@ -12284,13 +12309,14 @@ export const products = [
       'Will a PTFE flanged heater pass through a lined vessel nozzle?',
       'Consider a 100 mm unlined bore with a uniform 3 mm lining on each side. Its finished diameter is 94 mm. A 92 mm bundle fits the nominal opening, but a 96 mm rigid spacer would prevent straight insertion.',
       {
-        anchor: 'ptfe-flange-lined-nozzle',
+        anchor: 'ptfe-flange-lined-nozzle', sizingTool: 'linedBore',
         answer: 'Measure the smallest finished opening after lining and compare it with the largest part that must pass through it. A nominal flange size cannot establish this clearance.',
         table: [
           ['Passing feature', 'Centered radial clearance in a 94 mm opening'],
           ['92 mm finished bundle', '(94 − 92) ÷ 2 = 1 mm before tolerances.'],
           ['96 mm support ring', '(94 − 96) ÷ 2 = −1 mm. The ring interferes.'],
         ],
+        selectionCase: 'A local lining return that reduces the measured opening to 92 mm removes all nominal clearance for the 92 mm bundle. Request a maximum finished assembly diameter including spacers before accepting the flange drawing.',
         tableNote: 'Use measured limits at the lining return, joint and nozzle throat. Include coating thickness on the heater and any support rings in the maximum passing diameter. Check wetted coverage and gasket compatibility separately. Never force the assembly against the liner.',
         links: [
           ['Review wetted PTFE coverage', '#ptfe-flanged-heater-wetted-construction'],
@@ -12429,6 +12455,7 @@ export const products = [
           ['Cold board and stable reference input', 'Record each channel and its reported cold-junction temperature.'],
           ['Board at normal electrical load', 'Repeat with the same reference setup. Look for drift tied to channel position, airflow or nearby dissipation.'],
         ],
+        selectionCase: 'If the compensation sensor reads 30 °C and the two transition pairs sit at 31 and 39 °C respectively, their local differences are 1 and 9 °C. Log both channels against one stable reference with the regulator off and on to isolate board heating.',
         tableNote: 'Supply a board layout showing heat sources, airflow, contact materials and the compensation sensor. A temperature difference on the board is not a direct specification of the indicated error. The conversion depends on the thermocouple curve and the complete circuit.',
         links: [
           ['Verify mounting orientation and PCB footprint', '#pcb-thermocouple-connector-footprint'],

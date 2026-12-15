@@ -493,3 +493,80 @@ test('cartridge surface loading uses active area weighting across sections', () 
   assert.ok(Math.abs(result.combined - (result.a + 3 * result.b) / 4) < 1e-10);
   assert.throws(() => check('cartridgeSegments', { second: 0 }), RangeError);
 });
+
+test('developed lengths allow partial, disjoint and contained active zones', () => {
+  assert.equal(check('defrostOverlap').overlap, 470);
+  assert.equal(check('defrostOverlap', { active: 551 }).overlap, 0);
+  assert.equal(check('defrostOverlap', { active: 0, length: 550 }).missed, 0);
+  assert.equal(check('defrostOverlap', { active: 549.999 }).overlap, 0.001);
+});
+
+test('pipe heat balance distinguishes pipe and cable lengths and includes fittings once', () => {
+  assert.equal(check('traceBalance').margin, -90);
+  assert.equal(check('traceBalance', { run: 37.5 }).margin, 0);
+  assert.equal(check('traceBalance', { length: 0.1, loss: 0.2, run: 0.1, rate: 0.3, extra: 0.01 }).margin, 0);
+});
+
+test('water heating and evaporation are sequential, using seconds and kg/h', () => {
+  const { warm, boil } = check('kettleStages');
+  assert.equal(warm, 16720 / 3600);
+  assert.equal(boil, 11285 / 3600);
+  assert.equal(check('kettleStages', { minutes: 30 }).warm, warm * 2);
+  assert.throws(() => check('kettleStages', { minutes: 0 }), RangeError);
+});
+
+test('litres per square metre give mm of drawdown including drag-out', () => {
+  assert.equal(check('rackLevel').cover, -5);
+  assert.equal(check('rackLevel', { loss: 4, cover: 55 }).cover, 20);
+  assert.equal(check('rackLevel', { area: 0.1, volume: 0.01, cover: 0.1 }).cover, 0);
+  assert.throws(() => check('rackLevel', { area: 0 }), RangeError);
+});
+
+test('emitter input per metre and stabilized PTC electrical input', () => {
+  assert.equal(check('lineInput').initial, 120);
+  assert.equal(check('lineInput').proposed, 72);
+  assert.throws(() => check('lineInput', { next: 0 }), RangeError);
+  assert.ok(Math.abs(check('ptcLoad').air - 28.8) < 1e-12);
+  assert.equal(check('ptcLoad').plate, 48);
+});
+
+test('finned row has one fewer gap than strips and two wall allowances', () => {
+  assert.equal(check('finBank').short, 62);
+  assert.equal(check('finBank', { width: 292 }).count, 4);
+  assert.equal(check('finBank', { width: 291.999 }).count, 3);
+  assert.equal(check('finBank', { width: 10 }).count, 0);
+});
+
+test('SCR transfer functions share endpoints and differ at partial load', () => {
+  for (const [signal, a, b] of [[4, 0, 0], [12, 4, 2], [16, 6, 4.5], [20, 8, 8]]) {
+    const result = check('scrTransfer', { signal });
+    assert.equal(result.linear, a);
+    assert.equal(result.squared, b);
+  }
+  assert.throws(() => check('scrTransfer', { signal: 20.001 }), RangeError);
+});
+
+test('diameter, radial, axial and optical margins retain sign and exact contact', () => {
+  for (const [key, expected, contact] of [
+    ['coilEntry', -8, { support: 220 }],
+    ['linedBore', -1, { part: 94 }],
+    ['legPair', -1, { pitch: 62 }],
+    ['tubeBottom', 4, { base: 10 }],
+    ['lidStack', -2, { wire: 5 }],
+    ['spotMargin', -1, { shift: 3 }],
+  ]) {
+    assert.equal(check(key).margin, expected, key);
+    assert.equal(check(key, contact).margin, 0, key);
+  }
+  assert.equal(check('linedBore', { part: 93.999 }).margin, 0.0005);
+  assert.equal(check('legPair', { pitch: 56 }).margin, -1);
+  assert.throws(() => check('linedBore', { lining: 50 }), RangeError);
+  assert.throws(() => check('tubeBottom', { base: 500 }), RangeError);
+  assert.throws(() => check('legPair', { pitch: 15 }), RangeError);
+});
+
+test('Pt100 local error magnitude is symmetric and zero for equal contact paths', () => {
+  assert.equal(check('rtdMismatch').error, 0.1 / 0.39083);
+  assert.equal(check('rtdMismatch', { a: 0.05, b: 0.15 }).difference, 0.1);
+  assert.equal(check('rtdMismatch', { a: 0.05 }).error, 0);
+});

@@ -1,5 +1,302 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  defrostOverlap: {
+    product: 'evaporator-defrost-heaters',
+    title: 'Evaporator tube active overlap',
+    button: 'Compare heated paths',
+    fields: [
+      ['start', 'Target start (mm)', 50, 0, 100000],
+      ['span', 'Target length (mm)', 500, 0.001, 100000],
+      ['active', 'Heater active start (mm)', 80, 0, 100000],
+      ['length', 'Active length (mm)', 500, 0.001, 100000],
+    ],
+    calculate({ start, span, active, length }) {
+      const overlapStart = Math.max(micrometres(start), micrometres(active));
+      const end = Math.min(micrometres(start) + micrometres(span), micrometres(active) + micrometres(length));
+      const overlap = Math.max(0, end - overlapStart);
+      const missed = (micrometres(span) - overlap) / 1000;
+      return {
+        missed, overlap: overlap / 1000,
+        message: `Overlap = ${overlap / 1000} mm. Unheated target length = ${missed} mm. Active length outside target = ${(micrometres(length) - overlap) / 1000} mm.`,
+        note: 'One continuous zone measured along the same tube path from the same end.',
+      };
+    },
+  },
+  traceBalance: {
+    product: 'heating-cables',
+    title: 'Cable output at maintenance temperature',
+    button: 'Check steady heat balance',
+    fields: [
+      ['length', 'Heated pipe length (m)', 30, 0.001, 100000],
+      ['run', 'Installed heated cable length (m)', 30, 0.001, 100000],
+      ['loss', 'Pipe heat loss (W/m)', 15, 0.001, 100000],
+      ['rate', 'Cable output at maintenance (W/m)', 12, 0.001, 100000],
+      ['extra', 'Additional fitting losses (W)', 0, 0, 100000],
+    ],
+    calculate({ length, run, loss, rate, extra }) {
+      const milli = n => BigInt(Math.round(n * 1000));
+      const heat = milli(run) * milli(rate);
+      const demand = milli(length) * milli(loss) + 1000n * milli(extra);
+      const margin = Number(heat - demand) / 1e6;
+      return {
+        margin,
+        message: `Cable ≈ ${format(Number(heat) / 1e6)} W. Loss ≈ ${format(Number(demand) / 1e6)} W. ${format(Math.abs(margin))} W ${margin < 0 ? 'shortfall' : 'surplus'}.`,
+        note: 'Uniform steady conditions only. Check local fitting coverage, circuit length and startup current separately.',
+      };
+    },
+  },
+  kettleStages: {
+    product: 'brew-kettle-heating-elements',
+    title: 'Water heat-up and evaporation',
+    button: 'Compare sequential loads',
+    fields: [
+      ['mass', 'Water mass (kg)', 50, 0.001, 100000],
+      ['rise', 'Rise to boiling (°C)', 80, 0.001, 100],
+      ['minutes', 'Heat-up time (min)', 60, 0.001, 100000],
+      ['rate', 'Evaporation (kg/h)', 5, 0, 100000],
+    ],
+    calculate({ mass, rise, minutes, rate }) {
+      const warm = mass * 4.18 * rise / (60 * minutes);
+      const boil = rate * 2257 / 3600;
+      return {
+        warm, boil,
+        message: `Heat-up ≈ ${format(warm)} kW. Boiling ≈ ${format(boil)} kW. Larger useful load ≈ ${format(Math.max(warm, boil))} kW.`,
+        note: 'Water near atmospheric boiling only. Add vessel and process losses for each stage before choosing installed power.',
+      };
+    },
+  },
+  rackLevel: {
+    product: 'ptfe-immersion-heaters',
+    title: 'Bath cover after rack removal',
+    button: 'Estimate remaining cover',
+    fields: [
+      ['area', 'Free surface area (m²)', 0.8, 0.001, 100000],
+      ['volume', 'Removed displacement (L)', 24, 0, 100000],
+      ['loss', 'Liquid carried out (L)', 0, 0, 100000],
+      ['cover', 'Initial cover (mm)', 25, 0, 100000],
+    ],
+    calculate({ area, volume: displacement, loss, cover: initial }) {
+      const milli = n => Math.round(n * 1000);
+      const volume = milli(displacement) + milli(loss);
+      const drop = volume / milli(area);
+      const cover = Number(BigInt(milli(initial)) * BigInt(milli(area)) - BigInt(volume) * 1000n) / milli(area) / 1000;
+      return {
+        drop, cover,
+        message: `Level falls ≈ ${format(drop)} mm. ${cover >= 0 ? 'Remaining cover' : 'Exposure above surface'} ≈ ${format(Math.abs(cover))} mm.`,
+        note: 'Constant cross-section without replenishment. Check minimum immersion and low-level protection before operation.',
+      };
+    },
+  },
+  lineInput: {
+    product: 'ceramic-infrared-heating-elements',
+    title: 'Ceramic emitter bank energy per metre',
+    button: 'Compare conveyor speeds',
+    fields: [
+      ['power', 'Mean bank input (kW)', 6, 0.001, 100000],
+      ['speed', 'Initial speed (m/min)', 3, 0.001, 100000],
+      ['next', 'Proposed speed (m/min)', 5, 0.001, 100000],
+    ],
+    calculate({ power, speed, next }) {
+      const initial = power * 60 / speed;
+      const proposed = power * 60 / next;
+      return {
+        initial, proposed,
+        message: `Original ≈ ${format(initial)} kJ/m. Proposed ≈ ${format(proposed)} kJ/m. Matching the original input per metre would require ≈ ${format(power * next / speed)} kW.`,
+        note: 'Constant average electrical input per run. Verify emitter ratings and product absorption in a line trial.',
+      };
+    },
+  },
+  ptcLoad: {
+    product: 'ptc-ceramic-heaters',
+    title: 'PTC input under two mounting conditions',
+    button: 'Compare DC input',
+    fields: [
+      ['volts', 'Common terminal voltage (V DC)', 24, 0.001, 100000],
+      ['free', 'Stabilized free-air current (A)', 1.2, 0.001, 100000],
+      ['mounted', 'Stabilized mounted current (A)', 2, 0.001, 100000],
+    ],
+    calculate({ volts, free, mounted }) {
+      const air = volts * free;
+      const plate = volts * mounted;
+      return {
+        air, plate,
+        message: `Free air ≈ ${format(air)} W. Mounted ≈ ${format(plate)} W. Mounted input is ${format(100 * mounted / free)}% of free-air input.`,
+        note: 'Steady DC readings only. Measure cold inrush and useful heat transfer separately.',
+      };
+    },
+  },
+  finBank: {
+    product: 'finned-strip-heaters',
+    title: 'Finned strip bank layout',
+    button: 'Find maximum count',
+    fields: [
+      ['width', 'Clear duct width (mm)', 300, 0.001, 100000],
+      ['fin', 'Maximum fin width (mm)', 52, 0.001, 100000],
+      ['gap', 'Required gap (mm)', 18, 0.001, 100000],
+      ['edge', 'Required space at each wall (mm)', 15, 0, 100000],
+    ],
+    calculate({ width, fin, gap, edge }) {
+      const usable = micrometres(width) - 2 * micrometres(edge);
+      const pitch = micrometres(fin) + micrometres(gap);
+      const count = Math.max(0, Math.floor((usable + micrometres(gap)) / pitch));
+      const short = ((count + 1) * pitch - micrometres(gap) - usable) / 1000;
+      return {
+        count, short,
+        message: `Width accommodates ${count} strips. One more would require ${short} mm of additional width.`,
+        note: 'Single row with equal gaps. Verify airflow, terminal space and mounting hardware.',
+      };
+    },
+  },
+  scrTransfer: {
+    product: 'scr-power-controllers',
+    title: 'SCR command and resistive load power',
+    button: 'Compare control modes',
+    fields: [
+      ['power', 'Full load (kW)', 8, 0.001, 100000],
+      ['signal', 'Input current (mA)', 12, 4, 20],
+    ],
+    calculate({ power, signal }) {
+      const fraction = (Math.round(signal * 1000) - 4000) / 16000;
+      const linear = power * fraction;
+      const squared = linear * fraction;
+      return {
+        linear, squared,
+        message: `Power-linear ≈ ${format(linear)} kW. RMS-voltage-linear ≈ ${format(squared)} kW.`,
+        note: 'Fixed resistance and no output limits. Confirm the configured transfer function.',
+      };
+    },
+  },
+  coilEntry: {
+    product: 'coil-immersion-heaters',
+    title: 'Coil assembly through a round neck',
+    button: 'Check clearance',
+    fields: [
+      ['neck', 'Clear neck ID (mm)', 220, 0.001, 100000],
+      ['coil', 'Coil OD (mm)', 200, 0.001, 100000],
+      ['support', 'Support envelope diameter (mm)', 228, 0.001, 100000],
+    ],
+    calculate({ neck, coil, support }) {
+      const margin = (micrometres(neck) - Math.max(micrometres(coil), micrometres(support))) / 1000;
+      return {
+        margin,
+        message: margin < 0 ? `Diameter exceeds neck by ${-margin} mm.` : `Diametral clearance = ${margin} mm.`,
+        note: 'Diametral difference for concentric envelopes. Check offset risers and the full insertion path.',
+      };
+    },
+  },
+  linedBore: {
+    product: 'ptfe-flanged-immersion-heaters',
+    title: 'PTFE nozzle radial clearance',
+    button: 'Check clearance',
+    fields: [
+      ['bore', 'Bare bore (mm)', 100, 0.001, 100000],
+      ['lining', 'Lining per side (mm)', 3, 0, 100000],
+      ['part', 'Largest passing diameter (mm)', 96, 0.001, 100000],
+    ],
+    calculate({ bore, lining, part }) {
+      if (micrometres(bore) <= 2 * micrometres(lining)) throw new RangeError('Lining must leave an open bore.');
+      const margin = (micrometres(bore) - 2 * micrometres(lining) - micrometres(part)) / 2000;
+      return {
+        margin,
+        message: margin < 0 ? `Radial interference ${-margin} mm.` : `Radial clearance = ${margin} mm.`,
+        note: 'Radial result for a uniform lining and centered round assembly. Verify the narrowest finished bore.',
+      };
+    },
+  },
+  legPair: {
+    product: 'mosi2-heating-elements',
+    title: 'MoSi₂ paired terminal alignment',
+    button: 'Check clearance',
+    fields: [
+      ['hole', 'Hole diameter (mm)', 20, 0.001, 100000],
+      ['leg', 'Leg diameter (mm)', 18, 0.001, 100000],
+      ['pitch', 'Hole spacing (mm)', 64, 0.001, 100000],
+      ['centers', 'Leg spacing (mm)', 60, 0.001, 100000],
+    ],
+    calculate({ hole, leg, pitch, centers }) {
+      if (pitch <= hole || centers <= leg) throw new RangeError('Use distinct holes and legs with center spacing greater than diameter.');
+      const margin = (micrometres(hole) - micrometres(leg) - Math.abs(micrometres(pitch) - micrometres(centers))) / 2000;
+      return {
+        margin,
+        message: margin < 0 ? `Interference per leg ${-margin} mm.` : `Closest radial clearance per leg = ${margin} mm.`,
+        note: 'Closest radial gap per leg with symmetric alignment. Allow for tolerances and hot movement.',
+      };
+    },
+  },
+  tubeBottom: {
+    product: 'ceramic-thermocouple-protection-tubes',
+    title: 'Closed-end tube axial gap',
+    button: 'Check clearance',
+    fields: [
+      ['reach', 'External reach (mm)', 500, 0.001, 100000],
+      ['base', 'Closed end thickness (mm)', 6, 0.001, 100000],
+      ['insert', 'Insert reach (mm)', 490, 0.001, 100000],
+    ],
+    calculate({ reach, base, insert }) {
+      if (base >= reach) throw new RangeError('Bottom thickness must leave a cavity.');
+      const margin = (micrometres(reach) - micrometres(base) - micrometres(insert)) / 1000;
+      return {
+        margin,
+        message: margin < 0 ? `Insert overlength ${-margin} mm.` : `Axial gap = ${margin} mm.`,
+        note: 'Common seat and flat end approximation. Confirm usable bore depth and expansion allowance.',
+      };
+    },
+  },
+  lidStack: {
+    product: 'thermocouple-connection-heads',
+    title: 'Head cover and wire loop',
+    button: 'Check clearance',
+    fields: [
+      ['height', 'Seat to closed lid (mm)', 38, 0.001, 100000],
+      ['body', 'Transmitter height (mm)', 30, 0.001, 100000],
+      ['spacer', 'Spacer (mm)', 3, 0, 100000],
+      ['wire', 'Wire projection above body (mm)', 7, 0, 100000],
+    ],
+    calculate({ height, body, spacer, wire }) {
+      const margin = (micrometres(height) - micrometres(body) - micrometres(spacer) - micrometres(wire)) / 1000;
+      return {
+        margin,
+        message: margin < 0 ? `Stack exceeds lid depth by ${-margin} mm.` : `Lid clearance = ${margin} mm.`,
+        note: 'Vertical stack only. Verify screw heads, conductor bend radius and cover profile.',
+      };
+    },
+  },
+  spotMargin: {
+    product: 'infrared-thermocouple-sensors',
+    title: 'Moving strip optical margin',
+    button: 'Check clearance',
+    fields: [
+      ['width', 'Minimum strip width (mm)', 20, 0.001, 100000],
+      ['spot', 'Spot diameter at target (mm)', 14, 0.001, 100000],
+      ['shift', 'Maximum center offset (mm)', 4, 0, 100000],
+    ],
+    calculate({ width, spot, shift }) {
+      const margin = (micrometres(width) - micrometres(spot) - 2 * micrometres(shift)) / 2000;
+      return {
+        margin,
+        message: margin < 0 ? `Spot extends past edge by ${-margin} mm.` : `Edge margin = ${margin} mm.`,
+        note: 'Normal incidence only. Confirm the optical energy fraction.',
+      };
+    },
+  },
+  rtdMismatch: {
+    product: 'rtd-connectors',
+    title: 'Three-wire Pt100 connector imbalance',
+    button: 'Estimate error magnitude',
+    fields: [
+      ['a', 'Path A contact resistance (Ω)', 0.15, 0, 1],
+      ['b', 'Path B contact resistance (Ω)', 0.05, 0, 1],
+    ],
+    calculate({ a, b }) {
+      const difference = Math.abs(Math.round(a * 1000) - Math.round(b * 1000)) / 1000;
+      const error = difference / 0.39083;
+      return {
+        difference, error,
+        message: `Mismatch = ${difference} Ω. Approximate error magnitude near 0 °C ≈ ${format(error)} °C.`,
+        note: 'Local Pt100 slope of 0.39083 Ω/°C at zero. Sign and residual depend on the input circuit.',
+      };
+    },
+  },
   castingWarmup: {
     product: 'cast-in-aluminum-heaters',
     title: 'Cast heater and attached tooling warm-up',
