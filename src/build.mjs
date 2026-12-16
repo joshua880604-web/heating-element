@@ -1,3 +1,4 @@
+import { calculatorDirectory } from './calculator-directory.mjs';
 import { stageSelection } from './heater-duty.mjs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -940,7 +941,7 @@ for (const product of products) {
     <h1>${escape(product.name)}</h1><p class="intro-copy">${escape(product.intro)}</p>
     <div class="actions">${btn('Request a Quote', quoteLink(product.id), 'primary', 'external')}${btn('View Specifications', '#specifications', 'secondary', '')}</div>
   </div>${image ? `<figure class="detail-image"${photoToneStyle(product)}><img src="${image}" alt="${escape(imageAlt)}" width="512" height="512">${imageCaption ? `<figcaption>${escape(imageCaption)}</figcaption>` : ''}</figure>` : ''}</div>
-  ${productContents(contents)}
+  ${product.quickCheck ? `<p class="quick-check"><a href="#${escape(product.quickCheck[1])}">${escape(product.quickCheck[0])}</a></p>` : ''}${productContents(contents)}
   ${factoryPhotoLink()}
 </div></section>
 <section class="section detail-section" id="specifications"><div class="container">
@@ -1198,9 +1199,17 @@ function calculatorGrid(items, heading = 'h3') {
   return `<div class="resource-grid">${items.map(({ path, name, description }) => `<article class="resource-card"><a href="${escape(path)}"><${heading}>${escape(name)}</${heading}><p>${escape(description)}</p><span class="card-action">Open calculator ${icon('arrow')}</span></a></article>`).join('')}</div>`;
 }
 
-await page(calculatorsPath, 'Engineering Calculators for Heaters & Thermocouples', 'Calculate thermocouple output, heater current, resistance, watt density or water heat-up time. Find printable Type K and Pt100 reference charts.', `
-${pageIntro('Engineering tools', 'Engineering Calculators', 'Calculate thermocouple output, heater electrical ratings or water heat-up, and look up nominal sensor readings.', calculatorsTrail)}
+const calculatorGroups = calculatorDirectory();
+await page(calculatorsPath, 'Heater, Thermocouple, RTD & NTC Calculators', 'Calculate heater current, watt density and tank recovery. Convert Pt100 and NTC readings or check thermocouple accuracy, probe fit and control loads.', `
+${pageIntro('Engineering tools', 'Engineering Calculators', 'Start with a common calculation or find a tool by equipment type. Each application calculator opens beside its worked example and assumptions.', calculatorsTrail)}
 <div class="section"><div class="container guide-library">
+  <section class="spec-card tool-directory" aria-labelledby="application-calculators">
+    <h2 id="application-calculators">Calculators by application</h2>
+    ${calculatorGroups.map(({ name, items }) => `<details>
+      <summary>${escape(name)} <span>(${items.length})</span></summary>
+      <ul class="link-list">${items.map(item => `<li><a href="${escape(item.path)}">${escape(item.name)} ${icon('arrow')}</a></li>`).join('')}</ul>
+    </details>`).join('')}
+  </section>
   ${calculatorGrid(calculatorIndex, 'h2')}
   <section class="spec-card" aria-labelledby="reference-charts">
     <h2 id="reference-charts">Sensor Reference Charts</h2>
@@ -1209,7 +1218,7 @@ ${pageIntro('Engineering tools', 'Engineering Calculators', 'Calculate thermocou
     </ul>
   </section>
 </div></div>
-`, { trail: calculatorsTrail, type: 'CollectionPage', items: calculatorIndex });
+`, { trail: calculatorsTrail, type: 'CollectionPage', items: [...calculatorGroups.flatMap(group => group.items), ...calculatorIndex] });
 
 for (const tool of calculatorPages) {
   const trail = [...calculatorsTrail, [tool.breadcrumb ?? tool.name]];

@@ -2026,3 +2026,30 @@ html:has([data-glossary]) {
     transition: none !important;
   }
 }
+
+.quick-check a {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tool-directory details {
+  border-top: 1px solid var(--line);
+}
+.tool-directory summary {
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 680;
+}
+.tool-directory summary span {
+  font-weight: 400;
+}
+.tool-directory .link-list {
+  margin: 0 0 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  column-gap: 24px;
+}
+.tool-directory .link-list a {
+  min-height: 44px;
+  font-size: 0.9rem;
+}
