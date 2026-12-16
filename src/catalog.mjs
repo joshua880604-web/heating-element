@@ -15336,7 +15336,9 @@ export const guides = [
         ['IEC 60751 Pt100', '/glossary/#iec-60751'],
         ' at 25 °C, suppose each lead adds about 0.6 Ω. The pair on the same end reads about 1.2 Ω. Both opposite-end pairs read about 110.9 Ω, which includes the sensing element and two leads.',
       ], {
-        anchor: 'pt100-three-wire-meter-readings',
+        anchor: 'pt100-three-wire-meter-readings', sizingTool: 'pt100Pairs',
+        answer: 'Isolate the probe from power and disconnect the reader before measuring resistance. Zero the meter leads and keep the probe at a steady temperature for all three readings.',
+        selectionCase: 'If A1–B changes to 111.3 Ω and A1–A2 to 1.6 Ω while A2–B stays at 110.9 Ω, the extra 0.4 Ω is common to the two paths using A1. Inspect that terminal and splice first. The three readings alone cannot separate the B lead from the sensing element.',
         table: [
           ['Lead pair', 'Path measured', 'Example reading'],
           ['A1 to A2', 'Two leads on the same element end', '≈ 1.2 Ω'],
@@ -15413,6 +15415,16 @@ export const guides = [
         table: chartReadings(pt100ReferenceChart, [-200, -100, -50, 0, 20, 25, 50, 100, 200, 400, 600, 660]),
         chart: pt100ReferenceChart,
         download: ['Download Pt100 Resistance Chart (PDF)', '/assets/pt100-resistance-chart.pdf'],
+      }],
+      ['Convert Pt100 temperature to resistance', 'At 100 °C the nominal value is 138.5055 Ω. The table displays 138.51 Ω. Use the calculation for intermediate temperatures such as 37.5 °C.', {
+        anchor: 'pt100-forward', sizingTool: 'pt100Forward',
+        tableNote: 'The calculator covers the nominal curve from −200 to 850 °C. The downloadable table stops at 660 °C. Confirm the operating limits of the probe, cable and reader.',
+      }],
+      ['Convert Pt100 resistance to temperature', 'For a two-wire meter reading of 140.51 Ω with 2.00 Ω of known loop resistance, the element is 138.51 Ω. This corresponds to approximately 100.012 °C. The small difference from 100 °C comes from rounding the example reading.', {
+        anchor: 'pt100-inverse', sizingTool: 'pt100Inverse',
+        answer: 'Enter zero series resistance for a reading already corrected by the instrument. For an uncompensated measurement, subtract only the known resistance outside the element.',
+        tableNote: 'Both conversions use the IEC 60751 Callendar–Van Dusen equation including the additional term below zero. The inverse uses numerical bisection. Displayed digits do not establish measurement accuracy.',
+        links: [['Estimate two-wire lead error at a known temperature', '/temperature-sensors/rtd/#pt100-lead-error']],
       }],
       ['How to Read the Pt100 Resistance Chart', [
         'Use the stabilized element temperature to look up its nominal resistance. For a two-wire reading, subtract any known total lead resistance before comparing it with the table. A nominal Pt100 at 100 °C with 2.00 Ω total lead resistance would read about 140.51 Ω at the meter. See the ',
@@ -15889,6 +15901,12 @@ export const guides = [
           ['Gas actuated dial thermometers with capillaries', '/temperature-sensors/gas-actuated-thermometers/'],
           ['Remote reading digital thermometers with cabled probes', '/temperature-sensors/digital-thermometers/remote-reading/'],
         ],
+      }],
+      ['Should a stainless steel thermowell be 304 or 316?', 'Start with the approved wetted material specification. Molybdenum generally gives 316 better resistance to chloride pitting than 304. Hot chloride exposure, crevices and cleaning chemicals can still rule out both grades.', {
+        anchor: 'stainless-well-grade',
+        selectionCase: 'A water line runs at 25 °C but sees a hot cleaning cycle. Send the cleaning solution composition, concentration, temperature and dwell time along with the normal water chemistry. Confirm compatibility for both conditions before reusing a 304 drawing.',
+        tableNote: 'Specify the exact grade and required material records for the wetted stem and connection. Verify pressure and vibration limits separately.',
+        links: [['Check installed tip position', accessories + 'thermowells/#well-tip-position']],
       }],
       ['Review material and flow conditions', 'Provide fluid composition, temperature and pressure at normal and extreme operation. Include pipe diameter, flow velocity, density and viscosity. As fluid passes the well, shedding vortices can apply a repeating load. Wake frequency describes how often that load repeats. Where applicable, use a qualified evaluation under ASME PTC 19.3 TW for wake frequency and associated loading checks.', {
         anchor: 'review-material-and-flow-conditions',

@@ -1,8 +1,10 @@
+import { rtdChecks } from './rtd-checks.js';
 import { heaterSelectionTools } from './heater-selection.js';
 
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
   ...heaterSelectionTools,
+  ...rtdChecks,
   extensionLoop: {
     product: 'thermocouple-extension-wire',
     title: 'Extension wire loop resistance budget',

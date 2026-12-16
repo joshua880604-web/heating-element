@@ -1,3 +1,4 @@
+import { pt100Ohms, pt100Degrees } from '../public/rtd-checks.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sizingTools, evaluateSizing } from '../public/product-sizing.js';
@@ -793,4 +794,47 @@ test('strip travel accounts for cold position and reverse movement separately', 
   assert.equal(centered.farGap, 0.75);
   assert.match(check('stripTravel', { toward: 2 }).message, /insufficient/);
   assert.match(check('stripTravel', { near: 0.6 }).message, /contact/);
+});
+
+test('IEC Pt100 points and inverse across both polynomial regions', () => {
+  for (const [t, r] of [[-200, 18.52008], [-100, 60.25584], [0, 100], [100, 138.5055], [850, 390.481125]]) {
+    assert.ok(Math.abs(pt100Ohms(t) - r) < 1e-10);
+  }
+  for (let t = -200; t <= 850; t += 0.25) {
+    assert.ok(Math.abs(pt100Degrees(pt100Ohms(t)) - t) < 1e-9);
+  }
+  assert.match(check('pt100Forward').message, /138\.506 Ω/);
+  assert.throws(() => check('pt100Forward', { temperature: -200.001 }), RangeError);
+});
+
+test('inverse accepts rounded chart endpoint and subtracts the loop once', () => {
+  assert.equal(check('pt100Inverse').element, 138.51);
+  assert.equal(check('pt100Inverse').temperature.toFixed(3), '100.012');
+  assert.equal(check('pt100Inverse', { reading: 18.52, loop: 0 }).temperature, -200);
+  for (const reading of [18.519, 390.482]) assert.throws(() => check('pt100Inverse', { reading, loop: 0 }), RangeError);
+});
+
+test('two-wire Pt100 inverts the full resistance including both paths', () => {
+  assert.equal(check('pt100Leads').error.toFixed(3), '5.277');
+  assert.ok(Math.abs(check('pt100Leads', { outbound: 0, returning: 0 }).error) < 1e-9);
+  assert.throws(() => check('pt100Leads', { temperature: 850 }), RangeError);
+});
+
+test('three pair readings isolate only the two same-end paths', () => {
+  const r = check('pt100Pairs', { same: 1.6, first: 111.3 });
+  assert.equal(r.a1, 1);
+  assert.equal(r.a2, 0.6);
+  assert.equal(r.shared, 110.3);
+  assert.equal(check('pt100Pairs', { same: 0.001 }).a1, 0.0005);
+  assert.throws(() => check('pt100Pairs', { first: 120 }), RangeError);
+  assert.throws(() => check('pt100Pairs', { same: 0.3, first: 0.1, second: 0.2 }), RangeError);
+});
+
+test('thermowell radial projection tracks both inner walls', () => {
+  assert.equal(check('wellProjection').projection, 110);
+  assert.equal(check('wellProjection').clearance, 140);
+  assert.equal(check('wellProjection', { wall: 65 }).projection, 85);
+  for (const [reach, pattern] of [[39.999, /recessed/], [40, /Flush/], [290, /Touches/], [290.001, /Interference/]]) {
+    assert.match(check('wellProjection', { reach }).message, pattern);
+  }
 });

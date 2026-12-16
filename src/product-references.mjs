@@ -1,3 +1,4 @@
+import { pt100Ohms } from '../public/rtd-checks.js';
 import { heaterSelectionCases } from './heater-selection.mjs';
 import { thermocoupleToleranceBands } from '../public/measurement-checks.js';
 import { referenceMillivolts, thermocoupleRangesC } from '../public/thermocouple-reference.js';
@@ -44,9 +45,7 @@ export const pt100ReferenceChart = {
   range: [-200, 660],
   columns: [['Element temperature', '°C'], ['Pt100 resistance', 'Ω']],
   valueAt(temperature) {
-    // Callendar–Van Dusen equation for the nominal IEC 60751 platinum curve.
-    const correction = temperature < 0 ? -4.183e-12 * (temperature - 100) * temperature ** 3 : 0;
-    return (100 * (1 + 3.9083e-3 * temperature - 5.775e-7 * temperature ** 2 + correction)).toFixed(2);
+    return pt100Ohms(temperature).toFixed(2);
   },
   citation: ['IEC 60751:2022, Industrial platinum resistance thermometers and platinum temperature sensors'],
 };
@@ -5602,8 +5601,29 @@ const transitionAndHeadInstallationEvidence = [
   ]],
 ];
 
+const probeChecks = [
+  ['rtd', ['When does a two-wire Pt100 need lead compensation?',
+    'At 100 °C the nominal element is 138.5055 Ω. With 1 Ω on each side, an uncompensated input sees 140.5055 Ω and indicates about 105.28 °C. Enter the resistance of each path at its service temperature.',
+    {
+      anchor: 'pt100-lead-error', sizingTool: 'pt100Leads',
+      answer: 'Compare the error from both leads and their contacts with the portion of the measurement budget reserved for wiring.',
+      selectionCase: 'For a 0.5 °C wiring allowance this installation exceeds the budget. A three-wire input can reduce the error if the paths match. If one leg runs through a hotter cable tray, consider a four-wire input with separate sense leads or a local transmitter.',
+      tableNote: 'The calculator inverts the full nominal curve. A fixed subtraction set at room temperature cannot track changes in lead resistance.',
+      links: [['Check three-wire path readings', '/guides/pt100-wiring-diagram/#pt100-three-wire-meter-readings'], ['Convert a measured resistance', '/guides/pt100-resistance-chart/#pt100-inverse']],
+    }]],
+  ['thermowells', ['Will the replacement thermowell reach the same point in the pipe?',
+    'A 150 mm insertion through a 40 mm stand-off projects 110 mm into a pipe with a 250 mm inside diameter. This puts the tip 15 mm short of the centerline and leaves 140 mm to the far wall.',
+    {
+      anchor: 'well-tip-position', sizingTool: 'wellProjection',
+      answer: 'Subtract the distance from the installed mounting face to the near inner wall from the face-to-tip length. Use the actual internal diameter after lining.',
+      selectionCase: 'If a replacement nozzle increases the stand-off to 65 mm, projection falls to 85 mm. Restoring 110 mm would require a 175 mm face-to-tip dimension. Review the changed unsupported length and flow loads before ordering.',
+      tableNote: 'For a threaded well, establish the installed reference after thread engagement. For angled or offset ports, measure the available path from a section drawing instead.',
+      links: [['See the insertion and bore drawing', '/guides/thermowell-selection-guide/#thermowell-insertion'], ['Review stainless steel grades', '/guides/thermowell-selection-guide/#stainless-well-grade']],
+    }]],
+];
+
 export const productReferences = new Map();
-for (const [id, section] of [...heaterSelectionCases, ...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence, ...transitionAndHeadInstallationEvidence, ...mountingAndRtdClassEvidence, ...cartridgeInstallationEvidence, ...enclosureControlEvidence, ...thermocoupleTransitionEvidence, ...powerControlMeasurementEvidence]) {
+for (const [id, section] of [...probeChecks, ...heaterSelectionCases, ...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence, ...transitionAndHeadInstallationEvidence, ...mountingAndRtdClassEvidence, ...cartridgeInstallationEvidence, ...enclosureControlEvidence, ...thermocoupleTransitionEvidence, ...powerControlMeasurementEvidence]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }
