@@ -930,3 +930,62 @@ test('NTC replacement must fit both ends of the specified window', () => {
   assert.throws(() => check('ntcFit', { min: 3800 }), RangeError);
   assert.throws(() => check('ntcFit', { upper: 3450 }), RangeError);
 });
+
+test('PID peak uses requested rise and separates signed settled error', () => {
+  const r = check('pidPeak');
+  assert.equal(r.excess, 6);
+  assert.equal(r.percent, 15);
+  assert.equal(r.error, -1);
+  assert.equal(check('pidPeak', { peak: 119 }).percent, 0);
+  assert.equal(check('pidPeak', { start: -20, target: 0, peak: 2, final: 1 }).percent, 10);
+  assert.throws(() => check('pidPeak', { start: 120 }), RangeError);
+  assert.throws(() => check('pidPeak', { peak: 118 }), RangeError);
+});
+
+test('dedicated SSR thermal path sums interface and sink resistances once', () => {
+  assert.equal(check('ssrCase').caseTemp, 73);
+  assert.equal(check('ssrCase', { air: 50 }).margin, -3);
+  assert.equal(check('ssrCase', { loss: 0.1, sink: 0.1, limit: 40.03 }).margin, 0);
+  assert.equal(check('ssrCase', { loss: 0.1, sink: 0.101, limit: 40.03 }).margin, -0.0001);
+  assert.throws(() => check('ssrCase', { contact: -1 }), RangeError);
+});
+
+test('SCR complete-cycle RMS current and mean heating power conserve energy', () => {
+  const r = check('scrBurst');
+  assert.equal(r.full, 10);
+  assert.equal(r.rms, 5);
+  assert.equal(r.watts, 600);
+  assert.deepEqual(check('scrBurst', { on: 2, total: 8 }), r);
+  for (let on = 0; on <= 100; on++) {
+    const { rms, watts } = check('scrBurst', { on, total: 100 });
+    assert.ok(Math.abs(rms ** 2 * 24 - watts) < 1e-9);
+  }
+  for (const change of [{ on: 5 }, { on: 0.5 }, { total: 1.5 }, { total: 0 }, { ohms: 0 }]) {
+    assert.throws(() => check('scrBurst', change), RangeError);
+  }
+});
+
+test('trip test keeps endpoints inclusive and distinguishes partial overlap', () => {
+  assert.equal(check('limitTrip').upper, 182.5);
+  assert.match(check('limitTrip').status, /Partial/);
+  assert.match(check('limitTrip', { observed: 180, allowance: 2 }).status, /within/);
+  assert.match(check('limitTrip', { observed: 177 }).status, /Partial/);
+  assert.match(check('limitTrip', { observed: 176.999 }).status, /outside/);
+  assert.match(check('limitTrip', { observed: 183.001 }).status, /outside/);
+  assert.throws(() => check('limitTrip', { low: 183 }), RangeError);
+});
+
+test('panel line currents handle balanced, unequal, single and idle branches', () => {
+  const r = check('panelDelta');
+  assert.equal(r.a, 10);
+  assert.equal(r.c, 20);
+  assert.equal(r.b.toFixed(2), '26.46');
+  const balanced = check('panelDelta', { bc: 2.4, ca: 2.4 });
+  for (const line of [balanced.a, balanced.b, balanced.c]) {
+    assert.ok(Math.abs(line - 7200 / (Math.sqrt(3) * 240)) < 1e-10);
+  }
+  const one = check('panelDelta', { ab: 0 });
+  assert.deepEqual([one.a, one.b, one.c], [0, 20, 20]);
+  assert.equal(check('panelDelta', { ab: 0, bc: 0 }).b, 0);
+  assert.throws(() => check('panelDelta', { volts: 0 }), RangeError);
+});
