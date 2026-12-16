@@ -13746,6 +13746,17 @@ export const guides = [
           ['B25/85 = 3,950 K', '10.0 kΩ', '3.59 kΩ'],
         ],
       }],
+      ['NTC thermistor calculator for temperature to resistance', 'For a 10K thermistor, enter 10000 Ω. At 50 °C with B = 3950 K, the estimated resistance is 3,588 Ω. A 5K element with the same B gives about 1,794 Ω at that temperature.', {
+        anchor: 'ntc-resistance-calculator', sizingTool: 'ntcResistance',
+        answer: 'Use the R25 and B value for the exact sensor. The calculator converts Celsius to kelvin before applying the exponential model.',
+        tableNote: 'The calculator accepts −100 to 300 °C. Stay within the sensor rating and the interval supported by the selected curve.',
+        links: [['Look up the Vishay 10K thermistor resistance chart', '/temperature-sensors/ntc-thermistor-probes/#vishay-ntc-10k-curve-reference']],
+      }],
+      ['What temperature does a measured NTC resistance represent?', 'At a reference temperature of 50 °C, suppose a replacement reads 4,100 Ω. A controller using the 10K, 3950 K model would indicate about 46.51 °C. Check the configured curve before applying an offset that could spoil the reading at 25 °C.', {
+        anchor: 'ntc-temperature-calculator', sizingTool: 'ntcTemperature',
+        answer: 'Use T = 1 / [1/298.15 + ln(R/R25)/B] − 273.15 for the estimated temperature in °C. Enter both resistances in ohms.',
+        tableNote: 'Use the resistance of the element alone. Account for leads, parallel paths and self-heating before interpreting a discrepancy.',
+      }],
       ['How to test an NTC thermistor probe with a multimeter', 'Follow the equipment isolation procedure before disconnecting the probe. Use a reference thermometer and let the sensing tip reach a stable temperature at each test point. Choose a test setup compatible with the probe and cable seal.', {
         anchor: 'test-ntc-thermistor',
         table: [
@@ -13763,6 +13774,12 @@ export const guides = [
           ['10.0 kΩ at 25 °C and 3.59 kΩ at 50 °C', 'The readings agree with the nominal curve at these two points. If the installed display still reads incorrectly, check the controller curve and harness.'],
           ['10.0 kΩ at 25 °C and 4.10 kΩ at 50 °C', 'The 25 °C point matches. Verify the reference temperature and test setup, then check the specified curve and tolerance to explain the difference at 50 °C.'],
         ],
+      }],
+      ['How do I calculate the NTC beta value from two readings?', 'The example readings of 10,000 Ω at 25 °C and 3,590 Ω at 50 °C give B₂₅/₅₀ ≈ 3,948 K. To compare with a published B₂₅/₈₅, use stable measurements at 25 and 85 °C if the probe is rated for both.', {
+        anchor: 'ntc-beta-calculator', sizingTool: 'ntcBeta',
+        answer: 'Divide ln(R₁/R₂) by (1/T₁ − 1/T₂) using absolute temperatures in kelvin. Enter Celsius below and the calculator handles the conversion.',
+        tableNote: 'A two-point fit cannot establish full-range interchangeability. Check a third temperature near the control point against the specified table.',
+        links: [['Compare replacement probe resistance limits', '/temperature-sensors/ntc-thermistor-probes/#ntc-replacement-window']],
       }],
       ['NTC probe selection by application', 'Use the controller’s specified resistance curve in each application. Then check how the probe contacts the temperature target and what the housing, seal and lead will be exposed to.', {
         anchor: 'ntc-probe-applications',

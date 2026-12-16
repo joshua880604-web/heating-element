@@ -888,3 +888,45 @@ test('invalid wire inputs cannot produce estimates', () => {
     for (const v of [0, -1, '', '0.0001']) assert.throws(() => check(tool, { [key]: v }), RangeError);
   }
 });
+
+test('NTC estimates use kelvin and preserve R25 for different nominal resistances', () => {
+  assert.equal(check('ntcResistance').ohms.toFixed(3), '3588.183');
+  assert.equal(check('ntcResistance', { beta: 3977 }).ohms.toFixed(2), '3563.13');
+  assert.equal(check('ntcResistance', { r25: 5000, temperature: 25 }).ohms, 5000);
+  assert.equal(check('ntcTemperature').temperature.toFixed(2), '46.51');
+  assert.equal(check('ntcTemperature', { reading: 10000 }).temperature, 25);
+});
+
+test('NTC beta model round trips across zero and at both endpoints', () => {
+  for (const beta of [3435, 3950, 3977]) {
+    for (let temperature = -100; temperature <= 300; temperature += 0.5) {
+      const reading = check('ntcResistance', { beta, temperature }).ohms;
+      const actual = sizingTools.ntcTemperature.calculate({ reading, beta, r25: 10000 });
+      assert.ok(Math.abs(actual.temperature - temperature) < 1e-9);
+    }
+  }
+});
+
+test('NTC interval fit uses increasing temperatures and decreasing resistance', () => {
+  assert.equal(check('ntcBeta').value.toFixed(3), '3948.048');
+  for (const input of [{ high: 25 }, { low: 51 }, { warm: 10000 }, { cold: 3000 }]) {
+    assert.throws(() => check('ntcBeta', input), RangeError);
+  }
+});
+
+test('NTC invalid domains cannot generate a quote estimate', () => {
+  for (const input of [{ reading: 0 }, { beta: 0 }, { r25: 0 }, { reading: 0.001 }, { reading: 10000000000 }]) {
+    assert.throws(() => check('ntcTemperature', input), RangeError);
+  }
+  assert.throws(() => check('ntcResistance', { temperature: -100, beta: 10000 }), RangeError);
+});
+
+test('NTC replacement must fit both ends of the specified window', () => {
+  assert.equal(check('ntcFit').highMargin, -30);
+  assert.equal(check('ntcFit').fits, false);
+  assert.equal(check('ntcFit', { lower: 3500, upper: 3700 }).fits, true);
+  assert.equal(check('ntcFit', { lower: 3499.999, upper: 3700 }).fits, false);
+  assert.equal(check('ntcFit', { lower: 3540, upper: 3660 }).highMargin, 40);
+  assert.throws(() => check('ntcFit', { min: 3800 }), RangeError);
+  assert.throws(() => check('ntcFit', { upper: 3450 }), RangeError);
+});

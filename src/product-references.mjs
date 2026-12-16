@@ -1565,22 +1565,26 @@ const briskHeatDrumMaterialReference = [
 ];
 
 const vishayNtcResistanceReference = [
-  'Vishay 10 kΩ NTC Element Resistance Values',
+  '10K thermistor resistance chart for Vishay NTCLE100E3103',
   [
     'The ',
-    ['Vishay NTCLE100E3 data sheet, document 29049', 'https://www.vishay.com/docs/29049/ntcle100.pdf'],
+    ['Vishay NTCLE100E3 data sheet, document 29049, pages 2 and 10', 'https://www.vishay.com/docs/29049/ntcle100.pdf'],
     ' lists 10 kΩ at 25 °C and B₂₅/₈₅ of 3,977 K for the 103 variant. The NTCLE100E3103GB0 ordering code specifies ±2% resistance tolerance at 25 °C.',
   ],
   {
     anchor: 'vishay-ntc-10k-curve-reference',
+    answer: 'A 10K NTC thermistor has a nominal resistance of 10,000 Ω at 25 °C. The other values below apply to this specific Vishay curve.',
     table: [
-      ['Element temperature', 'Nominal resistance from the Vishay table'],
-      ['0 °C', '32,554 Ω'],
-      ['25 °C', '10,000 Ω'],
-      ['50 °C', '3,605 Ω'],
-      ['85 °C', '1,070 Ω'],
-      ['100 °C', '677.3 Ω'],
+      ['Temperature (°C)', 'Temperature (°F)', 'Nominal resistance (Ω)'],
+      ...[
+        332094, 239900, 175200, 129287, 96358, 72500, 55046, 42157,
+        32554, 25339, 19872, 15698, 12488, 10000, 8059, 6535, 5330,
+        4372, 3605, 2989, 2490, 2084, 1753, 1481, 1256, 1070, 915.4,
+        786, 677.3, 585.7, 508.3, 442.6, 386.6, 338.7, 297.7, 262.4, 231.9, 205.5, 182.6,
+      ].map((ohms, i) => [String(5 * i - 40), String(9 * i - 40), ohms.toLocaleString('en-US')]),
     ],
+    selectionCase: 'At 50 °C the manufacturer lists 3,605 Ω. The single B₂₅/₈₅ approximation with 3,977 K gives about 3,563 Ω. The 42 Ω difference illustrates why a fitted model can disagree with the published curve between its reference points.',
+    links: [['Estimate resistance using a specified B value', '/guides/ntc-thermistor-guide/#ntc-resistance-calculator']],
     tableNote: 'These values are for the sensing element at thermal equilibrium. Apply the tolerance specified for the actual temperature and part. For the assembled probe, use the controller’s matching curve and the probe’s drawing or test specification. Account for lead resistance, reference temperature uncertainty and measurement self-heating.',
   },
 ];
@@ -5430,6 +5434,17 @@ const referenceEntries = [
   ['constant-wattage-heating-cables', thermonFpCircuitLengthReference],
   ['bimetal-thermometers', dwyerBtImmersionReference],
   ['silicone-drum-heaters', briskHeatDrumMaterialReference],
+  ['ntc-thermistor-probes', [
+    'Will a replacement NTC probe meet the controller limits?',
+    'Suppose a controller accepts 3,500 to 3,700 Ω at 50 °C. A candidate specified at 3,550 to 3,730 Ω overlaps that window, but its upper limit exceeds the requirement by 30 Ω.',
+    {
+      anchor: 'ntc-replacement-window', sizingTool: 'ntcFit',
+      answer: 'Compare both ends of the specified resistance range at the same temperature and measurement point. Matching the nominal resistance at 25 °C only checks one point.',
+      selectionCase: 'A second candidate rated 3,540 to 3,660 Ω leaves 40 Ω on each side at this point. Repeat at cold start and the hottest operating point, including any harness resistance seen by the controller.',
+      tableNote: 'These are illustrative limits. Obtain the tolerance at each temperature from the probe specification. The R25 tolerance alone does not describe the whole curve.',
+      links: [['Check the example 10K chart', '#vishay-ntc-10k-curve-reference'], ['Estimate B from two readings', '/guides/ntc-thermistor-guide/#ntc-beta-calculator']],
+    },
+  ]],
   ['ntc-thermistor-probes', vishayNtcResistanceReference],
   ['nichrome-heating-elements', kanthalNichromeWireReference],
   ['sauna-heating-elements', harviaSaunaElementRatingsReference],

@@ -1,3 +1,4 @@
+import { ntcChecks } from './ntc-checks.js';
 import { wireChecks } from './wire-checks.js';
 import { rtdChecks } from './rtd-checks.js';
 import { heaterSelectionTools } from './heater-selection.js';
@@ -7,6 +8,7 @@ export const sizingTools = {
   ...heaterSelectionTools,
   ...rtdChecks,
   ...wireChecks,
+  ...ntcChecks,
   extensionLoop: {
     product: 'thermocouple-extension-wire',
     title: 'Extension wire loop resistance budget',
