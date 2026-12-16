@@ -1,3 +1,4 @@
+import { stageSelection } from './heater-duty.mjs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -854,7 +855,7 @@ const heatingProducts = products.filter(product => product.group === 'tubular' |
 const heatingSelection = [
   'Choose an Element by Medium and Mount',
   'Start with the material being heated and the space available. Lichengda reviews custom heating element inquiries against the operating conditions and equipment drawing.',
-  { table: [
+  { links: [['Compare warm-up and production loads', '#heating-stage-load']], table: [
     ['Heating method', 'Product family', 'Include in your inquiry'],
     ['Moving air through a duct or chamber', ['Finned tubular heaters', lookup.get('finned-tubular-heaters').path], 'Minimum airflow, inlet and target temperatures, and the space across the air path.'],
     ['Direct contact with liquid in a tank', ['Immersion heaters', lookup.get('immersion-heaters').path], 'Fluid chemistry, minimum liquid level, operating pressure and the available tank opening.'],
@@ -870,6 +871,7 @@ ${pageIntro('Industrial heating', 'Industrial Heating Elements', 'Find made-to-s
 <section class="section catalog-section catalog-page"><div class="container">
   ${referenceSection(heatingSelection, 'heating-selection')}
   ${catalog(heatingProducts)}
+  ${referenceSection(stageSelection, "heating-selection")}
   ${questionsSection('Selecting an Electric Heating Element', [
     ['What should I send to replace an industrial heating element?', 'Include the existing part number or a photo of its markings, measured dimensions, voltage and wattage. Add the process medium and working temperature, plus the connector or lead layout. Show any changes to the original mounting or operating conditions on the drawing.'],
     ['What determines whether a custom heating element can be used?', 'Voltage and power are only part of the specification. Confirm the heated length, sheath or insulation, available heat transfer, duty cycle, mounting and termination. Share the minimum and maximum operating conditions when evaluating a design.'],

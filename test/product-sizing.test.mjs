@@ -989,3 +989,51 @@ test('panel line currents handle balanced, unequal, single and idle branches', (
   assert.equal(check('panelDelta', { ab: 0, bc: 0 }).b, 0);
   assert.throws(() => check('panelDelta', { volts: 0 }), RangeError);
 });
+
+test('separate production and warm-up loads use the larger stage average', () => {
+  assert.equal(check('heaterStages').startup, 5);
+  assert.equal(check('heaterStages').duty, 6);
+  assert.equal(check('heaterStages', { minutes: 15 }).duty, 6.5);
+  assert.throws(() => check('heaterStages', { minutes: 0 }), RangeError);
+});
+
+test('tank recovery uses only net heating and reports insufficient transfer', () => {
+  const r = check('tankRecovery');
+  assert.ok(Math.abs(r.energy - 3762) < 1e-10);
+  assert.ok(Math.abs(r.required - 6.77) < 1e-10);
+  assert.ok(Math.abs(r.recovery - 11.4) < 1e-10);
+  assert.ok(Math.abs(check('tankRecovery', { mass: 15 }).recovery - 8.55) < 1e-10);
+  for (const loss of [6, 7]) assert.equal(check('tankRecovery', { loss }).recovery, null);
+  assert.ok(Math.abs(check('tankRecovery', { power: 6.77 }).recovery - 10) < 1e-10);
+});
+
+test('required active length reverses the tubular watt density model', () => {
+  const r = check('sheathLength');
+  assert.equal(r.needed.toFixed(2), '318.31');
+  assert.equal(r.margin.toFixed(2), '-5.48');
+  assert.equal((check('uBend', { reach: 177 }).active - r.needed).toFixed(2), '0.52');
+  assert.ok(check('uBend').density > 3 && check('uBend', { reach: 177 }).density < 3);
+  assert.throws(() => check('sheathLength', { limit: 0 }), RangeError);
+});
+
+test('mica edge gap tracks signed change in circumference', () => {
+  assert.equal(check('micaTaper').other.toFixed(2), '3.74');
+  assert.equal(check('micaTaper', { second: 100 }).other, 5);
+  assert.equal(check('micaTaper', { second: 100.4 }).change, -check('micaTaper').change);
+  assert.match(check('micaTaper', { gap: 1 }).message, /overlap/);
+  assert.throws(() => check('micaTaper', { gap: 315 }), RangeError);
+});
+
+test('bypass conserves mixed air energy across the full range of inlet splits', () => {
+  const r = check('finBypass');
+  assert.equal(r.through, 750);
+  assert.equal(r.bank.toFixed(2), '23.88');
+  assert.equal(r.mixed.toFixed(2), '17.91');
+  assert.equal(check('finBypass', { bypass: 50 }).bank.toFixed(2), '35.82');
+  for (let bypass = 0; bypass < 100; bypass++) {
+    const { bank, through, mixed } = check('finBypass', { bypass });
+    assert.ok(Math.abs(bank * through * 1.2 * 1.005 / 3600 - 6) < 1e-10);
+    assert.equal(mixed, r.mixed);
+  }
+  for (const values of [{ bypass: 100 }, { flow: 0 }, { density: 0 }]) assert.throws(() => check('finBypass', values), RangeError);
+});

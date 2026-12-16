@@ -1,3 +1,4 @@
+import { heaterDuty } from './heater-duty.js';
 import { controlChecks } from './control-checks.js';
 import { ntcChecks } from './ntc-checks.js';
 import { wireChecks } from './wire-checks.js';
@@ -11,6 +12,7 @@ export const sizingTools = {
   ...wireChecks,
   ...ntcChecks,
   ...controlChecks,
+  ...heaterDuty,
   extensionLoop: {
     product: 'thermocouple-extension-wire',
     title: 'Extension wire loop resistance budget',
