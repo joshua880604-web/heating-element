@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" role="img" aria-labelledby="title desc">
+ <title id="title">Type K measurement with a remote copper splice</title>
+ <desc id="desc">Two thermocouple conductors from a 100 degree Celsius tip transition to copper at 40 degrees. A remote instrument senses 25 degrees, causing a low reading.</desc>
+ <rect width="840" height="450" fill="#f5f9fa"/>
+ <g font-family="Arial,sans-serif" fill="#103344" font-size="23">
+  <text x="32" y="47" font-size="27" font-weight="bold">Type K  /  Remote copper splice</text>
+  <rect x="292" y="83" width="188" height="244" rx="12" fill="#fff1df" stroke="#ae561e" stroke-width="2"/>
+  <rect x="621" y="83" width="190" height="244" rx="12" fill="#e2eff3" stroke="#23647c" stroke-width="2"/>
+  <g text-anchor="middle">
+   <text x="386" y="119">Splices</text><text x="716" y="119">Instrument</text>
+   <text x="386" y="218" font-weight="bold">40 °C</text>
+   <text x="716" y="199">CJC sensor</text><text x="716" y="231" font-weight="bold">25 °C</text>
+   <text x="195" y="143">K positive</text><text x="195" y="298">K negative</text>
+   <text x="550" y="143">Copper</text><text x="550" y="298">Copper</text>
+   <text x="64" y="137">Tip</text><text x="64" y="300" font-weight="bold">100 °C</text>
+  </g>
+  <g fill="none" stroke-width="6">
+   <path d="M64 210V163H386" stroke="#126875"/>
+   <path d="M64 210V262H386" stroke="#354567"/>
+   <path d="M386 163H621M386 262H621" stroke="#b85a23"/>
+  </g>
+  <circle cx="64" cy="210" r="11"/><circle cx="386" cy="163" r="10"/><circle cx="386" cy="262" r="10"/>
+  <text x="636" y="171">+</text><text x="636" y="270">−</text>
+  <path d="M32 355H808" stroke="#bed2d9"/>
+  <text x="32" y="394">Raw signal  2.4844 mV</text><text x="390" y="394" font-weight="bold">Indicated  85.25 °C</text>
+  <text x="32" y="430" font-size="19">Conductor colors are schematic. Both splices are at the same temperature.</text>
+ </g>
+</svg>

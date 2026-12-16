@@ -1,3 +1,4 @@
+import { junctionError } from './cold-junction.js';
 import { referenceMillivolts, referenceTemperatureC, thermocoupleRangesC } from './thermocouple-reference.js';
 
 const form = document.querySelector('[data-calculator]');
@@ -151,13 +152,51 @@ function waterHeating() {
   };
 }
 
+function coldJunction() {
+  const type = inputs.namedItem('thermocoupleType').value;
+  const raw = inputs.namedItem('rawMv').valueAsNumber;
+  const terminal = inputs.namedItem('terminal').valueAsNumber;
+  const sensor = inputs.namedItem('sensor').valueAsNumber;
+  const fahrenheit = inputs.namedItem('temperatureUnit').value === 'f';
+  const unit = fahrenheit ? '°F' : '°C';
+  const celsius = value => fahrenheit ? toCelsius(value) : value;
+  const reading = value => Number((fahrenheit ? toFahrenheit(value) : value).toFixed(2));
+  try {
+    const result = junctionError(type, raw, celsius(terminal), celsius(sensor));
+    const error = Number((result.error * (fahrenheit ? 1.8 : 1)).toFixed(2));
+    return {
+      message: `Reference correction ${result.correction.toFixed(4)} mV. At 0 °C reference, ${result.correctedMv.toFixed(4)} mV. Corrected tip ≈ ${reading(result.tip)} ${unit}. Instrument ≈ ${reading(result.display)} ${unit}. Display minus tip ≈ ${error > 0 ? '+' : ''}${error} ${unit}.`,
+      details: [
+        `Type ${type} cold junction check, raw signal ${raw} mV`,
+        `Copper transitions ${terminal} ${unit}, instrument reference ${sensor} ${unit}`,
+      ],
+    };
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    return { message: error.message };
+  }
+}
+
 const calculate = {
+  cjc: coldJunction,
   thermocouple: thermocoupleConversion,
   'heater-amps': heaterAmps,
   'heater-resistance': heaterResistance,
   'watt-density': wattDensity,
   'water-heating': waterHeating,
 }[form.dataset.calculator];
+if (calculate === coldJunction) {
+  const unit = inputs.namedItem('temperatureUnit');
+  unit.addEventListener('change', () => {
+    for (const name of ['terminal', 'sensor']) {
+      const field = inputs.namedItem(name);
+      if (field.value !== '') {
+        const convert = unit.value === 'f' ? toFahrenheit : toCelsius;
+        field.value = Number(convert(field.valueAsNumber).toFixed(8));
+      }
+    }
+  });
+}
 if (calculate === thermocoupleConversion) {
   const mode = inputs.namedItem('mode');
   const unit = inputs.namedItem('temperatureUnit');

@@ -1009,6 +1009,17 @@ ${callout('Working on an OEM project?', 'Share the equipment and operating condi
 `, { trail: applicationsTrail, type: 'CollectionPage', image: applications[0].scene.src, items: applications.map(app => ({ name: app.name, path: `/applications/#${app.id}` })) });
 
 const guideCalculators = {
+  cjc: {
+    title: 'Cold junction compensation error calculator',
+    instructions: 'Enter signed raw millivolts before compensation. Use the measured temperature of the two copper transitions and the temperature the instrument uses for compensation. Choose 0 °C (32 °F) for an input using a fixed ice-point reference.',
+    quoteHint: 'Include the wire type, splice locations and instrument model with the result.',
+    fields: `
+      <label>Thermocouple type<select name="thermocoupleType"><option value="K">Type K</option><option value="J">Type J</option></select></label>
+      <label>Temperature units<select name="temperatureUnit"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option></select></label>
+      <label class="full">Raw signal (mV)<input name="rawMv" type="number" step="any" value="2.484438" required></label>
+      <label>Actual transition temperature<input name="terminal" type="number" step="any" value="40" required></label>
+      <label>Instrument reference temperature<input name="sensor" type="number" step="any" value="25" required></label>`,
+  },
   thermocouple: {
     title: 'Convert Millivolts and Temperature',
     instructions: 'Choose Type K or J and a conversion direction. Enter the temperature where the thermocouple wires meet the measuring circuit as the reference junction. Use 0 °C for a voltage already referenced to 0 °C.',
@@ -1088,6 +1099,7 @@ const calculatorPages = [
     description: 'Convert Type K and Type J thermocouple millivolts to temperature or temperature to mV using NIST ITS-90 curves and an adjustable reference junction.',
     related: ['type-k', 'type-j', 'thermocouple-temperature-transmitters'],
     guides: [
+      ['cold-junction-compensation', 'cjc-calculator', 'Estimate error from a misplaced reference sensor'],
       [typeKReferenceChart.slug, '', 'Look up the Type K millivolt chart'],
       ['type-k-vs-type-j-thermocouple', 'type-k-type-j-comparison', 'Compare Type K and Type J'],
       ['temperature-sensor-calibration', 'verify-a-transmitter-or-controller-input', 'Verify a thermocouple input'],
@@ -1149,6 +1161,7 @@ const heaterCalculatorGuides = [
 ];
 const calculatorIndex = [
   ...calculatorPages,
+  { path: '/guides/cold-junction-compensation/#cjc-calculator', name: 'Cold Junction Compensation Error', description: 'Compare actual and sensed terminal temperatures for Type K and J inputs.' },
   ...heaterCalculatorGuides.map(([slug, anchor, name]) => ({
     path: `/guides/${slug}/#${anchor}`, name, description: guideLookup.get(slug).description,
   })),

@@ -4554,7 +4554,7 @@ export const products = [
       ['Can I fix a copper-extension CJC error with a constant temperature offset?', 'Do not adopt the example’s difference as a universal correction. The result depends on the thermocouple reference function, tip temperature, actual transition temperatures and CJC configuration. Those conditions can change during service; correct and verify the reference arrangement for the installed circuit.'],
     ],
     related: ['thermocouple-connectors', 'sensor-accessories', 'connection-head-thermocouples', 'type-k', 'type-n'],
-    guides: [
+    guides: ['cold-junction-compensation',
       ["how-to-test-a-thermocouple", "check-millivolt-polarity-and-response", "Check millivolt polarity and the reference connections"],
       ["thermocouple-wire-color-code", "us-iec-type-k-type-j-polarity-map", "US-to-IEC Thermocouple Colors: Preserve Type and Match Polarity"],
       ['thermocouple-wire-color-code', 'identify-thermocouple-wire-polarity', 'Match polarity across US and IEC cable colors'],
@@ -4684,7 +4684,7 @@ export const products = [
       ['How many terminal channels are needed for a duplex thermocouple?', 'A duplex probe has two separate sensing pairs, normally requiring four separate paths through the block. Identify both pairs and their polarities on the wiring diagram and include any isolation requirements.'],
     ],
     related: ['sensor-accessories', 'connection-head-thermocouples', 'thermocouple-connectors', 'thermocouple-extension-wire', 'dual-element-thermocouples', 'ceramic-power-terminal-blocks'],
-    guides: ['thermocouple-wire-color-code', 'thermocouple-types'],
+    guides: ['cold-junction-compensation', 'thermocouple-wire-color-code', 'thermocouple-types'],
   },
   {
     id: 'ceramic-thermocouple-protection-tubes', path: accessories + 'ceramic-protection-tubes/', parent: 'sensor-accessories', group: 'sensing',
@@ -7695,7 +7695,7 @@ export const products = [
       ['Can I connect an RTD to a thermocouple transmitter?', 'Check which input modes the module supports. A thermocouple input measures millivolts with cold-junction compensation. A Pt100 or Pt1000 requires a resistance input and the appropriate wire configuration.'],
     ],
     related: ['thermocouple-calibrators', 'din-rail-temperature-transmitters', 'wireless-thermocouple-systems', 'thermocouple-data-loggers', 'type-k', 'connection-head-thermocouples', 'thermocouple-extension-wire', 'rtd-temperature-transmitters'],
-    guides: [
+    guides: ['cold-junction-compensation',
       ["type-k-thermocouple-chart", "how-to-read-type-k-chart", "Verify the Type K curve and reference-junction condition"],'how-thermocouples-work', 'thermocouple-wire-color-code', 'thermocouple-vs-rtd', 'temperature-sensor-calibration'],
   },
   {
@@ -13711,7 +13711,7 @@ export const guides = [
     description: 'Learn how to calibrate thermocouples and Pt100 or Pt1000 RTDs with a reference, and verify instrument inputs and 4–20 mA transmitters separately.',
     quoteProduct: 'dry-block-calibrators',
     answer: ['Can thermocouples and RTDs be calibrated?', 'Yes. Compare the probe reading with a suitable reference at defined temperatures in a stable source. Record the deviation at each point. To check the receiving instrument separately, simulate the expected thermocouple or RTD signal.'],
-    readNext: ['how-to-test-a-thermocouple', 'pt100-wiring-diagram', 'pt100-vs-pt1000'],
+    readNext: ['cold-junction-compensation', 'how-to-test-a-thermocouple', 'pt100-wiring-diagram', 'pt100-vs-pt1000'],
     related: ['reference-thermometers', 'dry-block-calibrators', 'temperature-calibration-baths', 'thermocouple-calibrators', 'rtd-calibrators', 'rtd-temperature-transmitters', 'thermocouple-temperature-transmitters', 'bimetal-thermometers'],
     terms: ['dry-block-calibrator', 'temperature-calibration-bath', 'cold-junction-compensation', 'rtd-signal-calibrator', 'thermocouple-signal-conditioner', 'thermocouple-multiplexer'],
     sections: [
@@ -13879,12 +13879,82 @@ export const guides = [
     }],
   },
   {
+    slug: 'cold-junction-compensation', group: 'sensing', name: 'Cold Junction Compensation for Thermocouples',
+    description: 'Calculate Type K or J cold junction compensation error from raw millivolts. Trace a low reading to a copper splice, warm terminal block or remote CJC sensor.',
+    calculator: 'cjc', quoteProduct: 'thermocouples',
+    answer: ['What does cold junction compensation do?', 'Cold junction compensation (CJC) adds the voltage equivalent of the reference junction temperature to the measured thermocouple signal. The instrument then converts the sum to a tip temperature. A sensor inside a 25 °C cabinet can give a misleading result if the thermocouple wires actually meet copper at 40 °C.'],
+    quickLinks: [['Calculate the effect of a reference error', '#cjc-calculator'], ['Trace the two copper transitions', '#copper-splice'], ['Check a PLC or transmitter', '#input-checks']],
+    related: ['thermocouple-extension-wire', 'thermocouple-terminal-blocks', 'thermocouple-temperature-transmitters', 'thermocouple-calibrators'],
+    readNext: ['how-thermocouples-work', 'how-to-test-a-thermocouple', 'type-k-thermocouple-chart', 'temperature-sensor-calibration'],
+    terms: ['reference-junction', 'seebeck-effect', 'cold-junction-compensation'],
+    sections: [
+      ['Why does a 100 °C probe read 85.25 °C?', 'Follow each Type K conductor from the probe to the first permanent transition to copper. In this example both transitions are in a warm junction box at 40 °C. Copper carries the resulting 2.484438 mV to a controller whose reference sensor reads 25 °C.', {
+        anchor: 'copper-splice',
+        drawing: {
+          src: '/assets/cjc-transitions.svg', width: 840, height: 450,
+          alt: 'Type K tip at 100 °C connected to copper at 40 °C, with a remote instrument sensing 25 °C.',
+          caption: 'The 15 °C difference between the splice and sensor produces about −14.75 °C of indicated error in this example.',
+        },
+        table: [
+          ['Correction taken at', 'Voltage added', 'Equivalent mV at 0 °C', 'Indication'],
+          ['40 °C splice', '1.611792 mV', '4.096230 mV', '100.00 °C'],
+          ['25 °C instrument', '1.000242 mV', '3.484680 mV', '85.25 °C'],
+        ],
+        selectionCase: 'If the input is designed for internal compensation, consider matching KX extension conductors up to the compensated terminals within their specified range. Another option is a compatible transmitter at the splice with a current signal back to the PLC. Check the ambient rating and input configuration for either arrangement.',
+        links: [['Select extension and compensating wire', '/temperature-sensors/accessories/extension-wire/'], ['Compare thermocouple transmitter inputs', '/temperature-controls/thermocouple-transmitters/']],
+      }],
+      ['How to calculate the reference correction', [
+        'Let E(T) be the nominal voltage relative to 0 °C for the selected thermocouple type. The calculator uses the ',
+        ['NIST ITS-90 reference functions', 'https://doi.org/10.6028/NIST.MONO.175'],
+        ' and numerically inverts the same curve. Add voltages before converting back to temperature. The slope of the curve varies with temperature.',
+      ], {
+        anchor: 'cjc-formula',
+        table: [
+          ['Quantity', 'Calculation'],
+          ['Raw voltage', 'E(tip) − E(transition)'],
+          ['Corrected tip', 'E⁻¹(raw voltage + E(transition))'],
+          ['Instrument display', 'E⁻¹(raw voltage + E(sensor))'],
+          ['Indication error', 'Instrument display − corrected tip'],
+        ],
+        tableNote: 'Nominal curve ranges are −270 to 1,372 °C for K and −210 to 1,200 °C for J. Actual probe and instrument limits may be narrower. Calculations assume uniform conductors, equal temperatures at both transitions and no other sources of error. Display rounding does not establish measurement accuracy.',
+        links: [['Convert a single voltage or temperature with a known reference', '/calculators/thermocouple/']],
+      }],
+      ['What changes as the terminal box warms up?', 'Hold the Type K tip at 100 °C and keep the reference sensor at 25 °C. As the copper transitions warm, the raw signal falls. An instrument using the correct transition temperature would continue to indicate 100 °C.', {
+        anchor: 'terminal-drift',
+        table: [
+          ['Actual transition', 'Raw signal', 'Display using 25 °C'],
+          ['20 °C', '3.2981 mV', '104.89 °C'],
+          ['25 °C', '3.0960 mV', '100.00 °C'],
+          ['30 °C', '2.8930 mV', '95.10 °C'],
+          ['40 °C', '2.4844 mV', '85.25 °C'],
+        ],
+        tableNote: 'If the positive and negative transitions are at different temperatures, one reference temperature cannot describe the circuit. Check for drafts, nearby power supplies and unequal heat conduction before using this model.',
+      }],
+      ['Where should I check compensation on a PLC or transmitter?', 'Trace the signal to the device that converts the thermocouple millivolts into temperature. Record the input type and reference mode before changing any settings.', {
+        anchor: 'input-checks',
+        table: [
+          ['Observed behavior', 'Field check'],
+          ['Several PLC channels drift together', 'Compare the module reference reading with a contact thermometer near the transitions after warm-up. Check the terminal base and shared sensor location.'],
+          ['One channel changes after cable replacement', 'Check both alloy legs, polarity and any early copper transition. Compare the affected channel with an adjacent stable one.'],
+          ['A 4–20 mA channel has a constant offset', 'Check CJC at the thermocouple transmitter. Verify the PLC current range and temperature scaling separately.'],
+          ['A simulator gives an unexpected result', 'Confirm the lead material and simulator mode. A signal already referenced to 0 °C needs no further ambient correction. Follow the instrument procedure for the selected mode.'],
+        ],
+        links: [['Review terminal block transitions', '/temperature-sensors/accessories/terminal-blocks/'], ['Check a thermocouple input during calibration', '/guides/temperature-sensor-calibration/#verify-a-transmitter-or-controller-input']],
+      }],
+    ],
+    faq: [
+      ['Does the cold junction have to be colder than the probe?', 'No. A colder measuring tip can generate a negative voltage. Enter the signed value with the correct polarity.'],
+      ['What should a Type J input measure at 100 °C with 25 °C terminals?', 'The raw signal is approximately 3.992 mV. Adding the nominal 1.277 mV reference contribution gives about 5.269 mV relative to 0 °C.'],
+      ['Can I use the temperature shown on my controller as the raw input?', 'The calculator requires uncompensated millivolts. If the controller only displays compensated temperature, use its diagnostics or a documented input test to obtain the raw signal.'],
+    ],
+  },
+  {
     slug: 'how-thermocouples-work', group: 'sensing', name: 'What Is a Thermocouple and How Does It Work?',
     quoteProduct: 'thermocouples',
     description: 'Learn how a thermocouple generates a millivolt signal, how cold-junction compensation works, and what an industrial probe measures.',
     answer: ['What is a thermocouple?', 'A thermocouple is a temperature sensor made from two different conductors joined at a sensing junction. The two conductors produce a small voltage that depends on the sensing and reference temperatures. An instrument converts this voltage to temperature using the reference function for the thermocouple type.'],
     related: ['thermocouples', 'type-k', 'high-temperature', 'sensor-accessories'],
-    readNext: ['thermocouple-types', 'thermocouple-wire-color-code', 'thermocouple-vs-rtd'],
+    readNext: ['cold-junction-compensation', 'thermocouple-types', 'thermocouple-wire-color-code', 'thermocouple-vs-rtd'],
     terms: ['thermocouple', 'seebeck-effect', 'reference-junction', 'cold-junction-compensation'],
     sections: [
       ['How does a thermocouple work?', [
@@ -14174,7 +14244,7 @@ export const guides = [
     description: 'Test industrial thermocouple continuity, sheath isolation and voltage with a multimeter. Use the Type K millivolt chart with a 0 °C reference.',
     quoteProduct: 'thermocouples',
     related: ['dry-block-calibrators', 'temperature-calibration-baths', 'thermocouple-calibrators', 'thermocouple-welders', 'handheld-thermocouple-readers', 'thermocouples', 'type-k', 'threaded-thermocouple', 'thermocouple-extension-wire', 'thermocouple-connectors'],
-    readNext: ['temperature-sensor-calibration', 'grounded-vs-ungrounded-thermocouples', 'thermocouple-wire-color-code', 'thermocouple-types'],
+    readNext: ['cold-junction-compensation', 'temperature-sensor-calibration', 'grounded-vs-ungrounded-thermocouples', 'thermocouple-wire-color-code', 'thermocouple-types'],
     terms: ['cold-junction-compensation', 'thermocouple-polarity', 'thermocouple-response-time'],
     answer: ['How do I test a thermocouple with a multimeter?', 'With the probe isolated from the instrument and process equipment, check continuity between its two leads. Compare lead-to-sheath continuity with the specified junction type. Then use a DC millivolt meter and a controlled temperature source to check signal polarity and response. Use a thermocouple meter or calibrator for a compensated temperature reading.'],
     sections: [
