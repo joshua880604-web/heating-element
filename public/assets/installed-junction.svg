@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" width="840" height="420" role="img" aria-labelledby="title desc">
+  <title id="title">Installed thermocouple junction depth</title>
+  <desc id="desc">A 150 mm probe passes through 45 mm of port and wall. Its junction is 8 mm behind the tip and 97 mm inside the process.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse">
+      <path d="M0 0 6 3 0 6Z" fill="#154760"/>
+    </marker>
+  </defs>
+  <rect width="840" height="420" fill="#f6fafb"/>
+  <path d="M120 100H300V300H120Z" fill="#cfdbe0"/>
+  <path d="M300 100H814V300H300Z" fill="#d6f1ee"/>
+  <path d="M36 177H699Q720 177 720 200T699 223H36Z" fill="white" stroke="#154760" stroke-width="4"/>
+  <path d="M36 191H670L688 200 670 209H36" fill="none" stroke="#945129" stroke-width="3"/>
+  <rect x="73" y="150" width="47" height="100" rx="4" fill="#154760"/>
+  <circle cx="688" cy="200" r="9" fill="#c14b12"/>
+  <path d="M120 46V325M300 92V390M688 214V390M720 46V325" stroke="#46697b" stroke-width="2" stroke-dasharray="5 5"/>
+  <g fill="none" stroke="#154760" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)">
+    <path d="M122 62H718M122 277H298M302 371H686M690 311H718"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="23" fill="#103344" text-anchor="middle">
+    <text x="420" y="41">Seat to tip · 150 mm</text>
+    <text x="120" y="92">Seat</text><text x="300" y="92">Inner wall</text>
+    <text x="210" y="143">Port</text><text x="475" y="143">Process</text>
+    <text x="688" y="143" font-weight="bold">Junction</text>
+    <path d="M688 151V186" stroke="#c14b12" stroke-width="2"/>
+    <text x="210" y="264">45 mm</text><text x="765" y="320">8 mm</text>
+    <text x="493" y="352" font-weight="bold">Junction depth · 97 mm</text>
+  </g>
+</svg>

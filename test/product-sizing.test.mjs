@@ -674,3 +674,58 @@ test('RTD span includes negative endpoints and rejects fault currents', () => {
   assert.throws(() => check('rtdScale', { reading: 20.001 }), RangeError);
   assert.throws(() => check('rtdScale', { temp: -50.001 }), RangeError);
 });
+
+test('Type K dwell check solves the exponential step response in both directions', () => {
+  const sample = check('kResponse');
+  assert.ok(Math.abs(sample.required - 15.6480920217) < 1e-9);
+  assert.ok(Math.abs(sample.residual - 8.2084998624) < 1e-9);
+  assert.ok(Math.abs(100 * Math.exp(-10 / sample.limit) - 2) < 1e-10);
+  assert.equal(check('kResponse', { time: 0 }).residual, 100);
+  assert.equal(check('kResponse', { band: 100 }).required, 0);
+  assert.equal(check('kResponse', { band: 120 }).limit, null);
+  assert.throws(() => check('kResponse', { tau: 0 }), RangeError);
+  assert.throws(() => check('kResponse', { band: 0 }), RangeError);
+});
+
+test('Type T compares local references at negative temperatures with signed change', () => {
+  const sample = check('tChamber');
+  assert.equal(sample.a, 1.6);
+  assert.equal(sample.b, 0.3);
+  assert.equal(sample.change, -1.3);
+  assert.equal(check('tChamber', { probeA: -79.7 }).change, 0);
+  assert.equal(check('tChamber', { probeA: -79.701 }).change, 0.001);
+  assert.throws(() => check('tChamber', { refA: -271 }), RangeError);
+});
+
+test('Type S setback and tolerances are applied to both limits of the mapped zone', () => {
+  const sample = check('sJunction');
+  assert.equal(sample.low, 578);
+  assert.equal(sample.high, 586);
+  assert.equal(sample.margin, -2);
+  assert.equal(check('sJunction', { reach: 618 }).margin, 16);
+  assert.equal(check('sJunction', { reach: 634 }).margin, 0);
+  assert.equal(check('sJunction', { reach: 634.001 }).margin, -0.001);
+  assert.throws(() => check('sJunction', { near: 620 }), RangeError);
+  assert.throws(() => check('sJunction', { offset: 599 }), RangeError);
+});
+
+test('screw plug shifts affect opposite clearance limits independently', () => {
+  const sample = check('plugSeat');
+  assert.equal(sample.wallMargin, 2);
+  assert.equal(sample.tipMargin, -1);
+  assert.equal(check('plugSeat', { out: 5 }).wallMargin, 0);
+  assert.equal(check('plugSeat', { into: 4.999 }).tipMargin, 0.001);
+  assert.equal(check('plugSeat', { into: 30 }).wallMargin, 2);
+  assert.throws(() => check('plugSeat', { out: -1 }), RangeError);
+});
+
+test('TX cable limits use intersection of grade and jacket temperature intervals', () => {
+  const sample = check('txRange');
+  assert.equal(sample.lower, -45);
+  assert.equal(sample.upper, 65);
+  assert.equal(check('txRange', { cold: 5 }).lower, 30);
+  assert.equal(check('txRange', { cold: -25, jacketHigh: 35 }).upper, 0);
+  assert.equal(check('txRange', { jacketHigh: 34.999 }).upper, -0.001);
+  assert.throws(() => check('txRange', { cold: 50 }), RangeError);
+  assert.throws(() => check('txRange', { jacketLow: 101 }), RangeError);
+});

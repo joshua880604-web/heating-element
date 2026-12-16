@@ -6,7 +6,7 @@ export const compressionFittingSizeGuide = {
   quoteProduct: 'compression-fitting-thermocouples',
   terms: ['thermocouple'],
   related: ['compression-fitting-thermocouples', 'threaded-thermocouple', 'thermowells'],
-  readNext: ['thermocouple-types', 'thermowell-selection-guide'],
+  readNext: ['thermocouple-installation', 'thermocouple-types', 'thermowell-selection-guide'],
   answer: [
     'The answer depends on which dimension “1/4 inch” describes',
     'If 1/4 inch identifies the equipment-side pipe thread, the fitting can have a separate 6 mm probe bore. If it identifies the probe outside diameter, it means 6.35 mm, so compatibility with a 6 mm probe cannot be assumed. Confirm the probe size, process thread and specified ferrule together before ordering.',

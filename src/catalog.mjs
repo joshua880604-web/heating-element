@@ -2106,6 +2106,20 @@ export const products = [
     text: 'Type K probes and assemblies with application-specific connections and mounting.',
     intro: 'A Type K thermocouple uses nickel-alloy conductors to measure temperature. For a custom Type K probe, mark the sensing point, sheath dimensions and mount on your drawing. Include the process atmosphere, temperature at the tip and cable transition, and the instrument connection.',
     options: ['Probe, surface and assembly constructions', 'Grounded, ungrounded and exposed junctions', 'Miniature connector, leads or terminal head'],
+    entrySelection: [
+      'Will a Type K probe settle before the next machine cycle?',
+      'For a first-order probe, one time constant covers about 63.2% of the step. The remaining error is the initial step multiplied by exp(−time ÷ time constant). A 100 °C step with a 4 s time constant leaves about 8.21 °C after 10 s.',
+      {
+        anchor: 'type-k-dwell', sizingTool: 'kResponse',
+        answer: 'Ask for a response test with the proposed sheath, junction and mounting in the actual medium. The letter K identifies the alloy pair. It cannot tell you how quickly the installed probe follows a temperature step.',
+        selectionCase: 'If the reading must settle within 2 °C in 10 s, the calculated time constant limit is about 2.556 s. The 4 s example needs 15.65 s. Ask for a measured curve for the smaller sheath option and confirm vibration and electrical isolation requirements.',
+        tableNote: 'This model assumes an immediate step and no dead time. A thermowell, a slow ramp or controller filtering can change the response. Keep static tolerance and dynamic error separate.',
+        links: [
+          ['Check the installed junction location', '/guides/thermocouple-installation/#locate-junction'],
+          ['Review Type K range and assembly limits', '#temperature-range'],
+        ],
+      },
+    ],
     specs: ['Continuous and peak temperatures, exposure time, process medium and atmosphere at the tip', 'Sheath material and diameter, mounting reference face and tip insertion depth', 'Mounting thread or flange dimensions, junction construction and any isolation or response-time requirement', 'Type K instrument input, cable length and insulation, connector or terminal head, and required quantity'],
     comparison: [
       'Type K Thermocouple Temperature Range',
@@ -2357,6 +2371,20 @@ export const products = [
     text: 'Copper–constantan probes configured for cold processes and equipment with Type T inputs.',
     intro: 'A Type T thermocouple pairs a copper positive leg with a copper–nickel (constantan) negative leg. For a custom cold-process probe, specify the temperatures at both the sensing tip and lead exit, plus any condensation, washdown or freeze–thaw cycling.',
     options: ['Sheathed insertion and surface-contact probes', 'Fixed or adjustable mounting by application', 'Lead and connector configurations for Type T inputs'],
+    entrySelection: [
+      'Is a Type T freezer probe reading warm because of its mounting?',
+      'Near a door seal, the probe reads −78.4 °C and the reference reads −80.0 °C. Deeper inside, the readings are −80.1 and −80.4 °C. The probe reading falls 1.7 °C while the local reference falls 0.4 °C.',
+      {
+        anchor: 'type-t-paired-check', sizingTool: 'tChamber',
+        answer: 'Compare the probe with a nearby reference at two approved positions. Let both sensors settle at each position. Subtract the local reference reading so a change in chamber temperature does not look like a change in probe error.',
+        selectionCase: 'The warm deviation falls from +1.6 to +0.3 °C. Repeat with the lead supported inside the cold space and the sensing point held fixed. If the result follows the lead route, review stem conduction and the pass-through before applying a fixed offset.',
+        tableNote: 'Use a stable load and document door openings, airflow, reference uncertainty and immersion. Two readings alone cannot establish the cause or qualify a probe for a temperature range.',
+        links: [
+          ['Review the chamber and pass-through drawing', '#type-t-cold-service-setup'],
+          ['Check the TX cable route separately', '/temperature-sensors/accessories/extension-wire/type-t/#tx-route-limits'],
+        ],
+      },
+    ],
     specs: ['Minimum and maximum temperatures, process medium and thermal cycling', 'Sheath material, diameter and insertion length measured from the installed face', 'Mount, sensing location and exposure to condensation or cleaning', 'Type T instrument input, lead insulation, cable length and termination'],
     selection: [
       'Specify a Type T Probe for Cold Service',
@@ -2393,6 +2421,20 @@ export const products = [
     text: 'Platinum-based assemblies configured for furnace and kiln temperature measurement.',
     intro: 'A Type S thermocouple pairs a platinum–10% rhodium positive leg with a platinum negative leg. For furnace and kiln projects, review the protection tube, atmosphere and mounting together. Show the insertion depth and the conditions at the external connection head.',
     options: ['Ceramic protection tube configuration by atmosphere and temperature', 'Insertion length and mounting matched to the furnace wall', 'Connection head and wiring termination for Type S'],
+    entrySelection: [
+      'Will the Type S junction stay inside the mapped furnace zone?',
+      'For a 600 mm seat-to-tip reach and 18 mm total setback, the junction sits at 582 mm. With ±4 mm combined variation it can lie between 578 and 586 mm. A mapped zone from 580 to 620 mm misses the shallow extreme by 2 mm.',
+      {
+        anchor: 'type-s-zone', sizingTool: 'sJunction',
+        answer: 'Locate the platinum–rhodium junction behind the closed ceramic end. Include the bottom thickness, internal assembly geometry and expected movement when specifying its position at operating temperature.',
+        selectionCase: 'Centering the junction at 600 mm would call for a 618 mm outer reach with the same setback. That leaves 16 mm of junction margin at either extreme. Check that the longer ceramic tube clears the load and has adequate support.',
+        tableNote: 'Use dimensions from the same installed seat and temperature condition. Confirm the furnace atmosphere, ceramic compatibility and thermal cycling limits separately.',
+        links: [
+          ['Locate a recessed junction on the installation drawing', '/guides/thermocouple-installation/#locate-junction'],
+          ['Compare Type S and R inputs', '#type-s-type-r-input-and-output-reference'],
+        ],
+      },
+    ],
     specs: ['Continuous and peak temperatures, time at peak and thermal cycling', 'Furnace atmosphere, contaminants and potential contact materials', 'Protection tube material and diameter, wall thickness, installed orientation and unsupported length', 'Type S instrument input, connection head clearance and termination temperature'],
     selection: [
       'Specify the Type S Furnace Assembly',
@@ -5251,6 +5293,20 @@ export const products = [
     text: 'Threaded immersion assemblies sized around your port and fluid conditions.',
     intro: 'A screw plug immersion heater mounts through a threaded tank port and puts the heated sheath into the liquid. Match the thread and seal, then locate the active section from the installed plug reference on the vessel drawing.',
     options: ['Threaded plug connection', 'Single or multiple elements', 'Lead and terminal enclosure choices'],
+    entrySelection: [
+      'Will a screw plug immersion heater still fit at both seating limits?',
+      'In the drawing below, the first heated point is 25 mm beyond the inner wall and the tip has 25 mm of clearance. Suppose the permitted seated positions extend 3 mm outward and 6 mm inward from nominal. The corresponding minimum distances are 22 mm and 19 mm.',
+      {
+        anchor: 'plug-seat-variation', sizingTool: 'plugSeat',
+        answer: 'Moving the installed plug outward brings the heated section closer to the port. Moving it inward reduces clearance at the far end. Check these two positions separately against the vessel drawing.',
+        selectionCase: 'With an illustrative 20 mm requirement at each end, the wall side has 2 mm to spare and the tip falls short by 1 mm. Ask for a revised bend envelope or length drawing and confirm the new active length and surface loading.',
+        tableNote: 'Use approved installed dimensions for the actual thread and seal. Do not adjust engagement to recover clearance. Confirm liquid coverage, wetted materials and low-level protection independently.',
+        links: [
+          ['See the nominal insertion drawing', '#screw-plug-heater-insertion'],
+          ['Identify NPT and BSPP thread pitch', '#pipe-thread-pitch'],
+        ],
+      },
+    ],
     specs: ['Thread standard, size and pitch, plus the mating port and seal drawing', 'Liquid, pressure, working temperature and minimum liquid level', 'Insertion length and clearance to the vessel wall or internals', 'Voltage, phase, wattage, terminal enclosure and cable-entry direction'],
     comparison: [
       'Check Screw Plug Insertion and the First Heated Point',
@@ -12326,6 +12382,20 @@ export const products = [
     text: 'Type T thermocouple wire and TX extension cable for cold-process measurement circuits and industrial equipment.',
     intro: 'A Type T sensing pair uses copper on the positive leg and copper–nickel on the negative leg. For a cold-process installation, specify where the sensing wire connects to the approved TX extension cable and where the wiring passes from cold to ambient conditions. Include wet exposure, movement and termination temperatures.',
     options: ['Type T sensing wire or TX extension grade by measuring circuit', 'Insulation and jacket reviewed for cold flexing and condensation', 'Conductor size, cable length and termination by wire routing'],
+    entrySelection: [
+      'Can TX extension wire run through a −70 °C freezer?',
+      'Consider an illustrative TX certificate covering −25 to 100 °C and jacket limits of −80 to 150 °C. A run exposed to −70 through 35 °C extends 45 °C below the certified minimum. That difference describes exposure, not a predicted reading error.',
+      {
+        anchor: 'tx-route-limits', sizingTool: 'txRange',
+        answer: 'Check both the certified extension-grade range and the jacket service range on the proposed cable. A jacket that remains flexible in the chamber can surround a pair whose thermoelectric tolerance is specified over a narrower range.',
+        selectionCase: 'If a suitable Type T probe lead reaches an isothermal connection outside the chamber, the TX section might see only 5 to 35 °C. The example then leaves 30 °C of cold margin and 65 °C of warm margin. Check the terminal materials and seal at the new location.',
+        tableNote: 'Replace the example limits with the specified cable data. Include defrost and cleaning cycles. Confirm connector limits and the rating for moving or stationary cable separately.',
+        links: [
+          ['Review cold and ambient cable routing', '#type-t-wire-for-cold-routing'],
+          ['Investigate a warm bias at the probe', '/thermocouples/type-t/#type-t-paired-check'],
+        ],
+      },
+    ],
     specs: ['Required cable designation, instrument input and color convention', 'Minimum and maximum temperature at the sensing wire, both transitions and the cable route', 'Exposure to condensation, washdown or repeated movement, and required bend clearance', 'Conductor sizes, jacket and end preparation, connector and quantity'],
     selection: [
       'Check a Type T Cable Run Across Cold and Ambient Zones',
@@ -13879,6 +13949,69 @@ export const guides = [
     }],
   },
   {
+    slug: 'thermocouple-installation', group: 'sensing', name: 'Thermocouple Installation Guide',
+    description: 'Locate the sensing junction from the mounting seat, check insertion depth and lead routing, and verify an installed thermocouple against a local reference.',
+    quoteProduct: 'thermocouples',
+    answer: ['Where should the thermocouple junction sit?', 'Place the junction in the region whose temperature controls the process. Start with the target on a section drawing, then work back to the mounting seat. A sheath tip can reach the target while a recessed junction remains near the wall.'],
+    quickLinks: [['Calculate installed junction depth', '#locate-junction'], ['Compare mounting arrangements', '#mounting'], ['Check an unexpected reading', '#commissioning']],
+    related: ['threaded-thermocouple', 'compression-fitting-thermocouples', 'surface-mount-thermocouple', 'thermowells'],
+    readNext: ['thermocouple-compression-fitting-size', 'thermowell-selection-guide', 'cold-junction-compensation', 'how-to-test-a-thermocouple'],
+    terms: ['thermocouple', 'thermocouple-extension-wire', 'reference-junction'],
+    sections: [
+      ['How to calculate installed junction depth', 'Use the same installed seat for all dimensions. Subtract the seat-to-inner-wall distance and the tip-to-junction setback from the seat-to-tip reach. For a tapered fitting, obtain the seated range from the installation drawing. Include any compressed seal in the installed dimensions once.', {
+        anchor: 'locate-junction',
+        drawing: {
+          src: '/assets/installed-junction.svg', width: 840, height: 420,
+          alt: 'Probe extends 150 mm from its seat. The inner wall is at 45 mm and the junction sits 8 mm behind the tip, leaving 97 mm of junction projection.',
+          caption: 'Example section through a fixed probe. The wall and the junction have different reference points on many supplier drawings.',
+        },
+        table: [
+          ['Dimension from the example', 'Nominal', 'Range'],
+          ['Seat to tip', '150 mm', '149–151 mm'],
+          ['Seat to inner wall', '45 mm', '43–47 mm'],
+          ['Tip to junction', '8 mm', '7–9 mm'],
+          ['Junction past inner wall', '150 − 45 − 8 = 97 mm', '93–101 mm'],
+        ],
+        selectionCase: 'For a target band of 95–105 mm past the wall, the shortest installation falls 2 mm short. Moving the nominal reach to 153 mm shifts the interval to 96–104 mm if the other limits hold. Check the longest tip against the opposite wall and nearby moving parts before changing the order.',
+        tableNote: 'The example checks geometry only. Required immersion depends on the medium, velocity, stem conduction, wall temperature and allowable error. Confirm mechanical and pressure limits with the equipment designer.',
+        links: [['Check Type S junction position in a furnace zone', '/thermocouples/type-s/#type-s-zone'], ['Compare a 6 mm sheath with a 1/4 inch fitting', '/guides/thermocouple-compression-fitting-size/']],
+      }],
+      ['Which mounting detail controls the reading?', 'Record the location under the conditions that matter. A vessel at minimum fill, a machine at full speed and a furnace at soak can present different constraints from an empty, cold assembly.', {
+        anchor: 'mounting',
+        table: [
+          ['Mounting arrangement', 'Field check', 'Common source of bias'],
+          ['Direct immersion', 'Mark the active liquid level or representative flow region. Locate the junction away from the wall boundary layer.', 'A long boss can leave the junction in stagnant fluid.'],
+          ['Insert in a thermowell', 'Measure usable bore depth from the insert seat. Verify the specified tip contact or gap and permitted spring travel.', 'A short insert or a heavy well can delay the response.'],
+          ['Surface attachment', 'Mark the contact patch and lead exit. Confirm the shoe follows the local curvature and remains seated.', 'Nearby air and heat conducted along leads can shift the reading.'],
+          ['Furnace protection tube', 'Use the mapped zone and operating-temperature position. Confirm tube support and load clearance.', 'The ceramic tip and the sensing junction may occupy different zones.'],
+        ],
+        tableNote: 'Before changing a connection, follow the site isolation procedure and confirm safe temperature and pressure. Use the specified seal, mounting method and torque. Have the thermowell and process connection reviewed for the actual flow and pressure conditions.',
+        links: [['Review thermowell selection and flow conditions', '/guides/thermowell-selection-guide/'], ['Check Type K response against available dwell', '/thermocouples/type-k/#type-k-dwell']],
+      }],
+      ['Trace the conductors from the probe to the input', 'Record the thermocouple type and polarity at both ends of every cable section. Match the connector contacts, extension grade and instrument setting. Check the hottest and coldest points along the route, including cleaning cycles.', {
+        anchor: 'lead-route',
+        selectionCase: 'A replacement probe arrives with a short lead that ends at a warm terminal box. Extending it to a PLC with ordinary copper moves the reference transitions to that box. If the PLC measures its own terminal temperature, the reading can drift as the box warms. Mark the two transition locations on the wiring drawing.',
+        tableNote: 'Provide strain relief and follow the specified bend radius. Keep low-level signal wiring away from switched heater conductors. Follow the input manufacturer’s shielding and grounding instructions.',
+        links: [['Verify conductor colors and polarity', '/guides/thermocouple-wire-color-code/'], ['Estimate the effect of a remote copper splice', '/guides/cold-junction-compensation/#cjc-calculator'], ['Review TX cable limits across a freezer wall', '/temperature-sensors/accessories/extension-wire/type-t/#tx-route-limits']],
+      }],
+      ['What should I record during commissioning?', 'With the process in an approved stable condition, compare the new channel with a suitable reference as close as practical to the measuring junction. Record both locations, time, process load and readings. Repeat at another operating point if the procedure allows.', {
+        anchor: 'commissioning',
+        table: [
+          ['Observation', 'Next comparison'],
+          ['Reading follows the room temperature', 'Compare the copper transition temperatures with the indicated reference temperature as the cabinet warms.'],
+          ['Steady reading agrees but ramps lag', 'Trend the probe and reference on the same time base. Review sheath mass, well contact, scan interval and filtering.'],
+          ['Deviation depends on insertion depth', 'Compare stabilized paired measurements at two approved positions. Check for a thermal gradient or stem conduction.'],
+          ['Reading jumps during heater switching', 'Compare switching timestamps with the signal trend. Review cable routing, input isolation and electrical noise.'],
+        ],
+        links: [['Compare Type T chamber observations at two positions', '/thermocouples/type-t/#type-t-paired-check'], ['Separate probe faults from instrument faults', '/guides/how-to-test-a-thermocouple/']],
+      }],
+    ],
+    faq: [
+      ['Is ten sheath diameters always enough immersion?', 'No single ratio guarantees an installation error limit. Confirm immersion under representative conditions using a reference and a documented acceptance criterion.'],
+      ['Can I order from the old probe’s overall length?', 'Include the installed seat, tip reach, junction setback and external clearance. The same overall length can put the junction at a different depth when the head or fitting changes.'],
+    ],
+  },
+  {
     slug: 'cold-junction-compensation', group: 'sensing', name: 'Cold Junction Compensation for Thermocouples',
     description: 'Calculate Type K or J cold junction compensation error from raw millivolts. Trace a low reading to a copper splice, warm terminal block or remote CJC sensor.',
     calculator: 'cjc', quoteProduct: 'thermocouples',
@@ -14244,7 +14377,7 @@ export const guides = [
     description: 'Test industrial thermocouple continuity, sheath isolation and voltage with a multimeter. Use the Type K millivolt chart with a 0 °C reference.',
     quoteProduct: 'thermocouples',
     related: ['dry-block-calibrators', 'temperature-calibration-baths', 'thermocouple-calibrators', 'thermocouple-welders', 'handheld-thermocouple-readers', 'thermocouples', 'type-k', 'threaded-thermocouple', 'thermocouple-extension-wire', 'thermocouple-connectors'],
-    readNext: ['cold-junction-compensation', 'temperature-sensor-calibration', 'grounded-vs-ungrounded-thermocouples', 'thermocouple-wire-color-code', 'thermocouple-types'],
+    readNext: ['thermocouple-installation', 'cold-junction-compensation', 'temperature-sensor-calibration', 'grounded-vs-ungrounded-thermocouples', 'thermocouple-wire-color-code', 'thermocouple-types'],
     terms: ['cold-junction-compensation', 'thermocouple-polarity', 'thermocouple-response-time'],
     answer: ['How do I test a thermocouple with a multimeter?', 'With the probe isolated from the instrument and process equipment, check continuity between its two leads. Compare lead-to-sheath continuity with the specified junction type. Then use a DC millivolt meter and a controlled temperature source to check signal polarity and response. Use a thermocouple meter or calibrator for a compensated temperature reading.'],
     sections: [

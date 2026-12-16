@@ -1,5 +1,127 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  kResponse: {
+    product: 'type-k',
+    title: 'Type K probe response to a temperature step',
+    button: 'Estimate response time',
+    fields: [
+      ['step', 'Absolute temperature step (°C)', 100, 0.001, 2000],
+      ['band', 'Allowed remaining error (°C)', 2, 0.001, 2000],
+      ['tau', 'Measured time constant (s)', 4, 0.001, 10000],
+      ['time', 'Available dwell (s)', 10, 0, 100000],
+    ],
+    calculate({ step, band, tau, time }) {
+      const required = Math.max(0, tau * Math.log(step / band));
+      const residual = step * Math.exp(-time / tau);
+      const limit = band < step ? time / Math.log(step / band) : null;
+      const target = limit === null ? 'The initial step is already within the band.'
+        : time === 0 ? 'A positive dwell is required.'
+        : `Target time constant ≤ approximately ${format(limit)} s.`;
+      return {
+        required, residual, limit,
+        message: `Time to band ≈ ${format(required)} s. Remaining error at dwell ≈ ${format(residual)} °C. ${target}`,
+        note: 'First-order step response with no delay. Use a time constant measured in the same medium, flow and mounting.',
+      };
+    },
+  },
+  tChamber: {
+    product: 'type-t',
+    title: 'Type T chamber comparison at two positions',
+    button: 'Compare signed deviations',
+    fields: [
+      ['probeA', 'Probe at position A (°C)', -78.4, -270, 400],
+      ['refA', 'Reference at A (°C)', -80, -270, 400],
+      ['probeB', 'Probe at position B (°C)', -80.1, -270, 400],
+      ['refB', 'Reference at B (°C)', -80.4, -270, 400],
+    ],
+    calculate({ probeA, refA, probeB, refB }) {
+      const milli = value => Math.round(value * 1000);
+      const first = milli(probeA) - milli(refA);
+      const second = milli(probeB) - milli(refB);
+      const change = (second - first) / 1000;
+      return {
+        a: first / 1000, b: second / 1000, change,
+        message: `Probe minus reference at A = ${first / 1000} °C, at B = ${second / 1000} °C. Change in deviation (B − A) = ${change} °C.`,
+        note: 'Stabilized paired readings at each position. Review reference uncertainty, airflow and lead routing before assigning a cause.',
+      };
+    },
+  },
+  sJunction: {
+    product: 'type-s',
+    title: 'Type S furnace junction position',
+    button: 'Check zone margins',
+    fields: [
+      ['reach', 'Seat to outer ceramic tip (mm)', 600, 0.001, 100000],
+      ['offset', 'Outer tip to junction setback (mm)', 18, 0, 100000],
+      ['tolerance', 'Combined position tolerance ± (mm)', 4, 0, 100000],
+      ['near', 'Seat to start of uniform zone (mm)', 580, 0, 100000],
+      ['far', 'Seat to end of uniform zone (mm)', 620, 0.001, 100000],
+    ],
+    calculate({ reach, offset, tolerance, near, far }) {
+      if (near >= far) throw new RangeError('Zone end must be beyond its start.');
+      const center = micrometres(reach) - micrometres(offset);
+      const low = center - micrometres(tolerance);
+      const high = center + micrometres(tolerance);
+      if (low < 0) throw new RangeError('The junction range extends behind the mounting seat.');
+      const margin = Math.min(low - micrometres(near), micrometres(far) - high) / 1000;
+      return {
+        low: low / 1000, high: high / 1000, margin,
+        message: `Junction range = ${low / 1000} to ${high / 1000} mm from seat. ${margin < 0 ? 'Maximum excursion outside zone' : 'Minimum margin inside zone'} = ${Math.abs(margin)} mm.`,
+        note: 'Axial position only. Use one datum and include service movement in the tolerance. Check ceramic tip clearance separately.',
+      };
+    },
+  },
+  plugSeat: {
+    product: 'screw-plug-immersion',
+    title: 'Screw plug seating variation',
+    button: 'Check both seating extremes',
+    fields: [
+      ['start', 'First heat past wall at nominal seat (mm)', 25, 0, 100000],
+      ['end', 'Tip clearance at nominal seat (mm)', 25, 0, 100000],
+      ['out', 'Maximum outward shift (mm)', 3, 0, 100000],
+      ['into', 'Maximum inward shift (mm)', 6, 0, 100000],
+      ['wall', 'Required first heat past wall (mm)', 20, 0, 100000],
+      ['gap', 'Required tip clearance (mm)', 20, 0, 100000],
+    ],
+    calculate({ start, end, out, into, wall, gap }) {
+      const first = micrometres(start) - micrometres(out);
+      const last = micrometres(end) - micrometres(into);
+      const wallMargin = (first - micrometres(wall)) / 1000;
+      const tipMargin = (last - micrometres(gap)) / 1000;
+      return {
+        wallMargin, tipMargin,
+        message: `Minimum first heat past wall = ${first / 1000} mm (margin ${wallMargin} mm). Minimum tip gap = ${last / 1000} mm (margin ${tipMargin} mm). Negative margins miss the specified minimum.`,
+        note: 'Independent extreme positions along one axis. Confirm thread engagement, sealing, liquid cover and other tolerances separately.',
+      };
+    },
+  },
+  txRange: {
+    product: 'type-t-thermocouple-wire',
+    title: 'TX cable route temperature limits',
+    button: 'Check temperature margins',
+    fields: [
+      ['cold', 'Coldest cable exposure (°C)', -70, -273.15, 1000],
+      ['hot', 'Warmest cable exposure (°C)', 35, -273.15, 1000],
+      ['low', 'Certified grade minimum (°C)', -25, -273.15, 1000],
+      ['high', 'Certified grade maximum (°C)', 100, -273.15, 1000],
+      ['jacketLow', 'Jacket service minimum (°C)', -80, -273.15, 1000],
+      ['jacketHigh', 'Jacket service maximum (°C)', 150, -273.15, 1000],
+    ],
+    calculate({ cold, hot, low, high, jacketLow, jacketHigh }) {
+      if (cold > hot || low >= high || jacketLow >= jacketHigh) throw new RangeError('Check the order of the route and both material limits.');
+      const min = Math.max(low, jacketLow);
+      const max = Math.min(high, jacketHigh);
+      if (min > max) throw new RangeError('These grade and jacket ranges do not overlap.');
+      const milli = value => Math.round(value * 1000);
+      const lower = (milli(cold) - milli(min)) / 1000;
+      const upper = (milli(max) - milli(hot)) / 1000;
+      return {
+        min, max, lower, upper,
+        message: `Shared range = ${min} to ${max} °C. Cold margin = ${lower} °C. Warm margin = ${upper} °C. Negative margins exceed the entered limits.`,
+        note: 'Illustrative limits only. Check the actual cable certificate, junction temperatures, flex rating and connectors.',
+      };
+    },
+  },
   micaFace: {
     product: 'mica-strip-heaters',
     title: 'Flat strip contact footprint',
