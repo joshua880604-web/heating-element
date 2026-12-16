@@ -1,3 +1,4 @@
+import { heaterSelectionCases } from './heater-selection.mjs';
 import { thermocoupleToleranceBands } from '../public/measurement-checks.js';
 import { referenceMillivolts, thermocoupleRangesC } from '../public/thermocouple-reference.js';
 import { productFitEvidence } from './product-fit-evidence.mjs';
@@ -5602,7 +5603,7 @@ const transitionAndHeadInstallationEvidence = [
 ];
 
 export const productReferences = new Map();
-for (const [id, section] of [...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence, ...transitionAndHeadInstallationEvidence, ...mountingAndRtdClassEvidence, ...cartridgeInstallationEvidence, ...enclosureControlEvidence, ...thermocoupleTransitionEvidence, ...powerControlMeasurementEvidence]) {
+for (const [id, section] of [...heaterSelectionCases, ...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence, ...transitionAndHeadInstallationEvidence, ...mountingAndRtdClassEvidence, ...cartridgeInstallationEvidence, ...enclosureControlEvidence, ...thermocoupleTransitionEvidence, ...powerControlMeasurementEvidence]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }

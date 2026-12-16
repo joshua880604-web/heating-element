@@ -1,5 +1,8 @@
+import { heaterSelectionTools } from './heater-selection.js';
+
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  ...heaterSelectionTools,
   extensionLoop: {
     product: 'thermocouple-extension-wire',
     title: 'Extension wire loop resistance budget',

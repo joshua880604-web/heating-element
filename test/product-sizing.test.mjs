@@ -740,3 +740,57 @@ test('extension loop counts both legs once and compares against the remaining in
   assert.equal(check('extensionLoop', { other: 11 }).maxLength, 0);
   assert.throws(() => check('extensionLoop', { pair: 0 }), RangeError);
 });
+
+test('cartridge opening intersects only the common axial interval', () => {
+  assert.equal(check('cartridgeOpening').overlap, 7);
+  assert.equal(check('cartridgeOpening', { length: 70 }).gap, 3);
+  assert.equal(check('cartridgeOpening', { edge: 0, width: 120 }).overlap, 80);
+  assert.equal(check('cartridgeOpening', { edge: 0, width: 14.999 }).gap, 0.001);
+  assert.match(check('cartridgeOpening', { edge: 95 }).message, /coincide/);
+});
+
+test('band spacing wraps at zero and measures arc length', () => {
+  const layout = check('bandLayout');
+  assert.equal(layout.degrees, 30);
+  assert.ok(Math.abs(layout.margin + 1.820061220085) < 1e-10);
+  assert.equal(check('bandLayout', { clamp: 20, hole: 350 }).gap, layout.gap);
+  assert.equal(check('bandLayout', { clamp: 0, hole: 360 }).gap, -20);
+  assert.equal(check('bandLayout', { hole: 25 }).margin.toFixed(2), '2.54');
+  assert.throws(() => check('bandLayout', { diameter: 5 }), RangeError);
+});
+
+test('guard calculation halves diametral clearance only', () => {
+  assert.equal(check('ceramicGuard').gap, 1);
+  assert.equal(check('ceramicGuard').margin, -2);
+  assert.equal(check('ceramicGuard', { body: 17 }).gap, -2);
+  assert.equal(check('ceramicGuard', { guard: 178 }).margin, 0);
+  assert.equal(check('ceramicGuard', { guard: 177.999 }).margin, -0.0005);
+});
+
+test('bond layer converts square centimetres and millimetres independently', () => {
+  assert.ok(Math.abs(check('bondDrop').drop - 18 / 7.1) < 1e-12);
+  assert.equal(check('bondDrop', { thickness: 0.4 }).drop.toFixed(2), '5.07');
+  assert.equal(check('bondDrop', { power: 0 }).drop, 0);
+  assert.equal(check('bondDrop', { area: 100 }).flux, 1800);
+  for (const field of ['conductivity', 'area']) assert.throws(() => check('bondDrop', { [field]: 0 }), RangeError);
+});
+
+test('silicone pad uses measured peak plus one allowance', () => {
+  assert.equal(check('siliconePeak').rise, 11);
+  assert.equal(check('siliconePeak').margin, -3);
+  assert.equal(check('siliconePeak', { off: 82, peak: 92 }).margin, 1);
+  assert.equal(check('siliconePeak', { off: 93, peak: 93 }).margin, 0);
+  assert.throws(() => check('siliconePeak', { peak: 84 }), RangeError);
+});
+
+test('strip travel accounts for cold position and reverse movement separately', () => {
+  const result = check('stripTravel');
+  assert.equal(result.nearGap, -0.15);
+  assert.equal(result.farGap, 1.3);
+  assert.equal(result.reserve, 1.15);
+  const centered = check('stripTravel', { near: 1, far: 1 });
+  assert.equal(centered.nearGap, 0.4);
+  assert.equal(centered.farGap, 0.75);
+  assert.match(check('stripTravel', { toward: 2 }).message, /insufficient/);
+  assert.match(check('stripTravel', { near: 0.6 }).message, /contact/);
+});
