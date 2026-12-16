@@ -838,3 +838,53 @@ test('thermowell radial projection tracks both inner walls', () => {
     assert.match(check('wellProjection', { reach }).message, pattern);
   }
 });
+
+test('round nichrome wire uses cross section and applies Ct once', () => {
+  const wire = check('nichromeWire');
+  assert.equal(wire.cold.toFixed(5), '10.84243');
+  assert.equal(wire.hot.toFixed(5), '11.27613');
+  assert.equal(wire.watts.toFixed(3), '204.325');
+  assert.match(wire.message, /0\.660955 Ω\/ft/);
+  assert.equal(check('nichromeWire', { factor: 1 }).hot, wire.cold);
+  assert.equal(check('nichromeWire', { diameter: 0.4 }).rate, 4 * wire.rate);
+});
+
+test('furnace branch lengths reproduce full-on watts for both wire grades', () => {
+  const ni = check('furnaceWire');
+  const fe = check('furnaceWire', { rho: 1.45, factor: 1.03 });
+  assert.equal(ni.length.toFixed(3), '5.108');
+  assert.equal(fe.length.toFixed(3), '3.877');
+  assert.equal(ni.load.toFixed(4), '1.5579');
+  assert.equal(Math.round(100 * (fe.load / ni.load - 1)), 32);
+  for (const rho of [1.09, 1.45]) {
+    const factor = rho === 1.09 ? 1.04 : 1.03;
+    for (const diameter of [0.5, 0.8, 1, 2]) {
+      const length = check('furnaceWire', { diameter, rho, factor }).length;
+      const result = sizingTools.nichromeWire.calculate({ diameter, rho, factor, length, voltage: 48 });
+      assert.ok(Math.abs(result.watts - 200) < 1e-10);
+    }
+  }
+});
+
+test('helix uses mean diameter and adds combined tail length once', () => {
+  const coil = check('coilPath');
+  assert.equal(coil.mean, 9);
+  assert.equal(coil.length.toFixed(5), '1.47725');
+  assert.equal(check('coilPath', { turns: 25, tails: 0 }).length, coil.helix / 2);
+  assert.throws(() => check('coilPath', { outer: 2 }), RangeError);
+  assert.throws(() => check('coilPath', { pitch: 0.999 }), RangeError);
+});
+
+test('kiln series power balance can change at constant current', () => {
+  const pair = check('kilnSeries');
+  assert.equal(pair.powerA, 768);
+  assert.equal(pair.powerB, 1152);
+  assert.equal(pair.powerA + pair.powerB, pair.current * 240);
+  assert.equal(check('kilnSeries', { first: 15, second: 15 }).powerA, 960);
+});
+
+test('invalid wire inputs cannot produce estimates', () => {
+  for (const [tool, key] of [['nichromeWire', 'diameter'], ['nichromeWire', 'factor'], ['furnaceWire', 'watts'], ['kilnSeries', 'second'], ['coilPath', 'turns']]) {
+    for (const v of [0, -1, '', '0.0001']) assert.throws(() => check(tool, { [key]: v }), RangeError);
+  }
+});

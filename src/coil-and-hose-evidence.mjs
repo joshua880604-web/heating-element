@@ -12,6 +12,8 @@ export const coilAndHoseEvidence = [
       ' gives 1.09 Ω·mm²/m resistivity at 20 °C. The hypothetical round-wire helix below uses that material property to show how wire diameter, mean coil diameter, pitch, complete turns and terminal tails enter different parts of the calculation.',
     ], {
       anchor: 'open-coil-span-wire-length-and-cold-resistance',
+      sizingTool: 'coilPath',
+      selectionCase: 'For the example in the table, the helix uses 1.41725 m of wire. Include both tails to obtain 1.47725 m for a cold end-to-end check. If the tails run cooler or use a different material, calculate their operating resistance separately.',
       table: [
         ['Hypothetical geometry or replacement check', 'Calculation basis and result'],
         ['Wire diameter versus coil diameter', 'Assume 1.00 mm round wire and 10.00 mm coil outside diameter. The wire-centreline helix diameter is D = 10.00 − 1.00 = 9.00 mm. Use this mean diameter, not the outside diameter, for the wire-path calculation. Wire cross-sectional area is A = π × 1.00²/4 ≈ 0.7854 mm².'],
@@ -22,6 +24,7 @@ export const coilAndHoseEvidence = [
       ],
       tableNote: 'All geometry and tail dimensions above are explicitly hypothetical. The nominal 2.05 Ω result is a cold-wire calculation at 20 °C, not a HeatThermo resistance tolerance, wattage, safe voltage or element-temperature rating. Check the actual drawing, conductor grade, terminals, supports, expansion, atmosphere and cooling before approving a replacement. The helix does not model end transitions or provide a winding specification.',
       links: [
+        ['Calculate resistance for the developed wire length', '/heating-elements/open-coil-heaters/nichrome/#nichrome-wire-calculator'],
         ['Keep branch resistance and operating watts separate', '#open-coil-heater-circuit-load'],
         ['Check alloy and wire-diameter effects for a nichrome element', '/heating-elements/open-coil-heaters/nichrome/#nichrome-wire-diameter-and-resistance'],
         ['Distinguish cold resistance from operating resistance', '/guides/heating-element-resistance/#heater-resistance-alloy-resistivity-and-temperature'],
