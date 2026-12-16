@@ -729,3 +729,14 @@ test('TX cable limits use intersection of grade and jacket temperature intervals
   assert.throws(() => check('txRange', { cold: 50 }), RangeError);
   assert.throws(() => check('txRange', { jacketLow: 101 }), RangeError);
 });
+
+test('extension loop counts both legs once and compares against the remaining input budget', () => {
+  const result = check('extensionLoop');
+  assert.equal(result.total, 12.4);
+  assert.equal(result.margin, -2.4);
+  assert.equal(result.maxLength, 16);
+  assert.equal(check('extensionLoop', { pair: 0.48 }).margin, 0);
+  assert.equal(check('extensionLoop', { length: 0.1, pair: 0.2, other: 0.01, limit: 0.03 }).margin, 0);
+  assert.equal(check('extensionLoop', { other: 11 }).maxLength, 0);
+  assert.throws(() => check('extensionLoop', { pair: 0 }), RangeError);
+});

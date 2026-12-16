@@ -1,3 +1,4 @@
+import { accuracyGuide, limitsGuide } from './measurement-guides.mjs';
 import { awgSolidConductorTable, platinumRtdResistanceTable, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { wireAndUnitsGuideAdditions } from './wire-and-units-evidence.mjs';
 import { compressionFittingSizeGuide, threeWireIdentificationSection, pt100ControllerReplacementSection, heaterContinuityNoHeatSection, heaterContinuityNoHeatFaq } from './question-guides.mjs';
@@ -4554,6 +4555,28 @@ export const products = [
     text: 'Extension and compensating cable configured for the thermocouple type, wiring standard and installation.',
     intro: 'Thermocouple extension and compensating wire carry the sensor signal from the probe or connection head to an instrument. Select the cable designation for the thermocouple type and the temperature at each transition. Specify the wiring standard and routing conditions with the inquiry.',
     options: ['Extension or compensating grade matched to the thermocouple circuit', 'Conductor size, insulation, jacket and shielding by installation', 'Cut lengths and terminations by wiring drawing'],
+    entrySelection: [
+      'Which thermocouple wire should I use to extend a probe?',
+      'Trace the circuit from the measuring junction to the receiving instrument. Identify the alloy pair, cable designation and temperature at each connection. Mark where the signal changes to copper or to a transmitter output.',
+      {
+        anchor: 'wire-grade-selection', sizingTool: 'extensionLoop',
+        answer: 'Use thermocouple-grade conductors to form the sensing junction. For an existing probe, select the specified extension or compensating pair for its type and transition temperatures. After a head transmitter converts the signal to 4–20 mA, select the loop cable for that electrical output.',
+        table: [
+          ['Connection to specify', 'What to check before ordering'],
+          ['Type K head to a Type K input', 'Confirm KX designation, polarity, conductor resistance and temperature limits at both ends.'],
+          ['Type T probe leaving a freezer', 'Check the TX grade and jacket ratings along the route, including the door flex point and defrost cycle.'],
+          ['Type S furnace to a remote input', 'Confirm the approved compensating cable designation and range. Record the temperature where the platinum pair terminates.'],
+        ],
+        selectionCase: 'A 12 m Type K run needs another 8 m to reach a relocated cabinet. At an illustrative pair resistance of 0.60 Ω/m, the 20 m cable contributes 12 Ω. With 0.4 Ω of contacts the loop reaches 12.4 Ω. If a hypothetical receiver allows 10 Ω including contacts, specify at most 0.48 Ω/m for the pair at service temperature.',
+        tableNote: 'Use the sum of both conductor resistances per metre once. Include the probe and any other series resistance in the actual input budget. The example assumes no other resistance. Check the input manual for the applicable limit.',
+        links: [
+          ['Select Type K wire and KX extension cable', '/temperature-sensors/accessories/extension-wire/type-k/'],
+          ['Check TX grade and jacket limits', '/temperature-sensors/accessories/extension-wire/type-t/#tx-route-limits'],
+          ['Review Type S compensating cable', '/temperature-sensors/accessories/extension-wire/type-s/'],
+          ['Estimate the effect of moving the copper transitions', '/guides/cold-junction-compensation/'],
+        ],
+      },
+    ],
     specs: ['Thermocouple type, instrument input and required cable designation', 'ANSI/ASTM, IEC or other specified wiring convention and polarity', 'Conductor size, cable length, insulation and shielding requirements', 'Temperature at both transitions, routing environment and connector or terminal details'],
     selection: [
       'Match the Cable Grade and Polarity',
@@ -13771,7 +13794,10 @@ export const guides = [
       download: ['Download RFQ Checklist (PDF)', '/assets/ntc-probe-rfq-checklist.pdf'],
     }],
   },
+  accuracyGuide,
+  limitsGuide,
   {
+    calculator: 'deviation',
     slug: 'temperature-sensor-calibration', group: 'sensing', name: 'Thermocouple and RTD Calibration Guide',
     inlineQuote: {
       after: 'calibration-reference-and-source',
@@ -13814,6 +13840,20 @@ export const guides = [
           [['Pt100 or Pt1000 RTD', '/guides/pt100-wiring-diagram/'], 'Confirm the resistance curve, wire count and measurement setup. Include lead resistance and self-heating in the review where they affect the result.'],
         ],
         links: [['For an infrared thermocouple, retain calibration-band, emissivity and working-distance conditions', '/temperature-sensors/infrared-thermocouples/#infrared-thermocouple-calibration-band-and-target'], ['Check a bath holder’s access passage and loaded immersion conditions', '/temperature-controls/calibration-baths/#calibration-bath-opening-and-holder-passage'], ['Check RTD excitation current and the units of the self-heating coefficient', '/temperature-sensors/rtd/#rtd-excitation-current-and-self-heating-units']],
+      }],
+      ['How to evaluate a Type K calibration result at 500 °C', 'Use the reference reading after applying the correction on its certificate. Keep the readout, extension wire and reference compensation in the test if the requirement covers the complete channel. Record which parts were present when the reading was taken.', {
+        anchor: 'thermocouple-calibration-example',
+        table: [
+          ['Example observation', 'Result'],
+          ['Block setpoint and corrected reference', '500.0 °C setpoint, 500.2 °C reference'],
+          ['Indicated temperature', '501.9 °C after stabilization'],
+          ['Deviation and correction at this point', '501.9 − 500.2 = +1.7 °C deviation. The corresponding correction is −1.7 °C.'],
+          ['Agreed channel tolerance and expanded uncertainty', '±2.0 °C and U = 0.4 °C for this comparison'],
+          ['Guard band equal to U', '2.0 − 0.4 = 1.6 °C acceptance limit. The deviation exceeds it by 0.1 °C.'],
+        ],
+        selectionCase: 'The measured deviation lies inside ±2.0 °C but outside the narrower acceptance band. Record the as-found result before any adjustment. If a simulator check agrees while the complete channel does not, review the probe, immersion and lead transitions at the original test point.',
+        tableNote: 'The channel tolerance is an example purchase requirement. Use the expanded uncertainty of the comparison, including relevant source stability, uniformity, resolution and repeatability contributions. An outside result under this rule alone does not prove the true error exceeds tolerance.',
+        links: [['Try another reference and indication', '#deviation-calculator'], ['Look up initial thermocouple conductor tolerances', '/guides/thermocouple-accuracy/']],
       }],
       ['Example calibration record at three temperatures', 'Use the measured reference temperature to calculate the deviation. For example, a device reading of 50.15 °C and a reference reading of 49.98 °C give a deviation of +0.17 °C.', {
         anchor: 'calibration-record-example',
@@ -14199,6 +14239,19 @@ export const guides = [
         tableNote: 'The alloy names describe each conductor family. Order wire by the full thermocouple type and cable grade. Check the junction, sheath and wiring against their respective operating conditions.',
         links: [['Check thermocouple conductor colors and cable grades', '/guides/thermocouple-wire-color-code/#thermocouple-wire-colors']],
       }],
+      ['Type K vs Type T thermocouple for a cold chamber', 'Start with the minimum temperature, any cleaning cycle and the accepted error at the cold point. At −100 °C the relevant IEC option for both types is Class 3. Confirm that class explicitly on the order.', {
+        anchor: 'type-k-vs-type-t',
+        table: [
+          ['Selection question', 'Type K', 'Type T'],
+          ['Conductor pair', 'Nickel–chromium and nickel–aluminium alloys', 'Copper and copper–nickel'],
+          ['Initial Class 3 limit at −100 °C', '±2.5 °C', '±1.5 °C'],
+          ['Initial Class 1 limit at +100 °C', '±1.5 °C', '±0.5 °C'],
+          ['Extension circuit to review', 'K input and compatible KX cable', 'T input and compatible TX cable'],
+        ],
+        selectionCase: 'For a ±2 °C conductor requirement at −100 °C, Type T Class 3 meets the example limit. A Type K Class 3 designation alone leaves 0.5 °C too much permissible deviation. If the same probe must meet a tighter limit at +100 °C, request evidence at both points.',
+        tableNote: 'Verify the probe seal, moisture exposure and cable route. Changing the probe type also requires a compatible readout and wiring. Qualification for one class does not imply qualification for another.',
+        links: [['Calculate the limit at your temperature', '/guides/thermocouple-accuracy/#tolerance-calculator'], ['Compare chamber readings with a reference', '/thermocouples/type-t/#type-t-paired-check'], ['Check the Type K input and probe', '/thermocouples/type-k/']],
+      }],
       ['Compare Type K and Type J', 'Type K uses nickel-based conductors and is widely used for general industrial measurement. Type J uses an iron positive conductor that may need protection in oxidizing or moisture-prone service. For a replacement, confirm which type the instrument is configured to read, then compare the full probe assembly limits.'],
       ['Compare Type N and Type K', 'Both use nickel-based alloys. Type N is often considered when stability during extended exposure to elevated temperatures is important. Compare behavior for the actual thermal cycle and atmosphere, and configure the instrument and wiring for the selected type.', {
         links: [['Compare the nominal Type N and Type K millivolt curves at multiple points', thermo + 'type-n/#type-n-type-k-millivolt-curve-mismatch']],
@@ -14207,23 +14260,11 @@ export const guides = [
         links: [['Compare furnace-element wire diameters and internal insulation', thermo + 'high-temperature/#furnace-thermocouple-wire-and-insulation'], ['Compare Type S and Type R nominal outputs at the same junction temperatures', thermo + 'type-s/#type-s-type-r-input-and-output-reference']],
       }],
       ['Read the ITS-90 reference intervals', [
-        'These NIST reference functions describe thermoelectric voltage over a defined temperature interval. To specify a probe, confirm the instrument span and review the sheath or protection tube, atmosphere, exposure duration, insulation and lead connection at their installed temperatures. If the purchase specification calls for ',
-        ['IEC 60584', '/glossary/#iec-60584'],
-        ', give the applicable part and tolerance class.',
+        'A reference interval tells you where a nominal voltage curve is defined. For example, the Type T curve reaches 400 °C while its IEC Class 1 interval stops at 350 °C. Check the ',
+        ['eight-type temperature range table', '/guides/thermocouple-temperature-limits/#reference-ranges'],
+        ' and the supplier’s service limits before choosing a construction.',
       ], {
         anchor: 'thermocouple-reference-intervals',
-        table: [
-          ['Type', 'NIST ITS-90 reference function interval'],
-          [['K', thermo + 'type-k/#temperature-range'], ['−270 to 1,372 °C', nistThermocoupleReference]],
-          [['J', thermo + 'type-j/'], ['−210 to 1,200 °C', nistThermocoupleReference]],
-          [['T', thermo + 'type-t/'], ['−270 to 400 °C', nistThermocoupleReference]],
-          [['N', thermo + 'type-n/'], ['−270 to 1,300 °C', nistThermocoupleReference]],
-          [['E', thermo + 'type-e/'], ['−270 to 1,000 °C', nistThermocoupleReference]],
-          [['R', thermo + 'type-r/'], ['−50 to 1,768.1 °C', nistThermocoupleReference]],
-          [['S', thermo + 'type-s/'], ['−50 to 1,768.1 °C', nistThermocoupleReference]],
-          [['B', thermo + 'type-b/'], ['0 to 1,820 °C', nistThermocoupleReference]],
-        ],
-        tableNote: 'These are reference function intervals. Use the specified working limits of the complete probe, cable and instrument when selecting an assembly.',
         links: [['Review Type E nominal output and interval-average sensitivity', thermo + 'type-e/#type-e-output-and-interval-sensitivity']],
       }],
       ['Define the complete assembly', 'The alloy type is only one input. Sheath, insulation, junction, connector and extension wire can impose their own limits. Include expected peak temperature, probe depth, vibration and the mounting interface in a request.', {

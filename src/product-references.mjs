@@ -1,3 +1,4 @@
+import { thermocoupleToleranceBands } from '../public/measurement-checks.js';
 import { referenceMillivolts, thermocoupleRangesC } from '../public/thermocouple-reference.js';
 import { productFitEvidence } from './product-fit-evidence.mjs';
 import { liquidAndWiringEvidence } from './liquid-and-wiring-evidence.mjs';
@@ -1315,13 +1316,6 @@ const rtdElementToleranceReferences = [
   ],
 ]);
 
-const thermocoupleToleranceBands = {
-  K: [[-40, 1000, 1.5, 0.004], [-40, 1200, 2.5, 0.0075], [-200, 40, 2.5, 0.015]],
-  J: [[-40, 750, 1.5, 0.004], [-40, 750, 2.5, 0.0075]],
-  T: [[-40, 350, 0.5, 0.004], [-40, 350, 1, 0.0075], [-200, 40, 1, 0.015]],
-  E: [[-40, 800, 1.5, 0.004], [-40, 900, 2.5, 0.0075], [-200, 40, 2.5, 0.015]],
-  N: [[-40, 1000, 1.5, 0.004], [-40, 1200, 2.5, 0.0075], [-200, 40, 2.5, 0.015]],
-};
 const thermocoupleClassRange = ([minimum, maximum]) => `${minimum} to ${maximum}`.replace('-', '−');
 const thermocoupleToleranceAnchor = 'iec-thermocouple-tolerance';
 const thermocoupleToleranceStandard = ['IEC 60584-1', '/glossary/#iec-60584'];

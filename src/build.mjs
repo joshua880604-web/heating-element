@@ -1009,6 +1009,25 @@ ${callout('Working on an OEM project?', 'Share the equipment and operating condi
 `, { trail: applicationsTrail, type: 'CollectionPage', image: applications[0].scene.src, items: applications.map(app => ({ name: app.name, path: `/applications/#${app.id}` })) });
 
 const guideCalculators = {
+  tolerance: {
+    title: 'Thermocouple tolerance calculator',
+    instructions: 'Select the IEC 60584-1 class ordered for new thermocouple conductors. Enter the measuring junction temperature in °C. The result excludes the extension wire, readout and installation.',
+    quoteHint: 'Attach the specified class, full operating interval and required calibration points.',
+    fields: `
+      <label>Thermocouple type<select name="sensorType">${['K','J','T','E','N','R','S','B'].map(t => `<option value="${t}">Type ${t}</option>`).join('')}</select></label>
+      <label>IEC class<select name="grade"><option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option></select></label>
+      <label class="full">Temperature (°C)<input name="point" type="number" step="0.001" value="500" required></label>`,
+  },
+  deviation: {
+    title: 'Calibration deviation and guard band calculator',
+    instructions: 'Use the corrected reference reading and the device indication at one stable point. This example accepts |deviation| + U ≤ tolerance. Use only when that decision rule is agreed. Enter all values in °C.',
+    quoteHint: 'Record the instrument, reference, uncertainty coverage factor and decision rule with your comparison.',
+    fields: `
+      <label>Reference (°C)<input name="reference" type="number" min="-273.15" max="10000" step="0.001" value="500.2" required></label>
+      <label>Indication (°C)<input name="indicated" type="number" min="-273.15" max="10000" step="0.001" value="501.9" required></label>
+      <label>Symmetric tolerance ± (°C)<input name="tolerance" type="number" min="0.001" max="10000" step="0.001" value="2" required></label>
+      <label>Expanded uncertainty U (°C)<input name="uncertainty" type="number" min="0" max="10000" step="0.001" value="0.4" required></label>`,
+  },
   cjc: {
     title: 'Cold junction compensation error calculator',
     instructions: 'Enter signed raw millivolts before compensation. Use the measured temperature of the two copper transitions and the temperature the instrument uses for compensation. Choose 0 °C (32 °F) for an input using a fixed ice-point reference.',
@@ -1161,6 +1180,8 @@ const heaterCalculatorGuides = [
 ];
 const calculatorIndex = [
   ...calculatorPages,
+  { path: '/guides/thermocouple-accuracy/#tolerance-calculator', name: 'Thermocouple Tolerance', description: 'Check IEC class limits for eight thermocouple types at a specified temperature.' },
+  { path: '/guides/temperature-sensor-calibration/#deviation-calculator', name: 'Calibration Deviation', description: 'Compare a sensor reading with a reference and apply an example uncertainty guard band.' },
   { path: '/guides/cold-junction-compensation/#cjc-calculator', name: 'Cold Junction Compensation Error', description: 'Compare actual and sensed terminal temperatures for Type K and J inputs.' },
   ...heaterCalculatorGuides.map(([slug, anchor, name]) => ({
     path: `/guides/${slug}/#${anchor}`, name, description: guideLookup.get(slug).description,

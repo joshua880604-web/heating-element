@@ -23,7 +23,7 @@ Use the primary page for each search task. The supporting phrases belong on that
 | --- | --- | --- | --- |
 | [/](https://heatthermo.com/) | industrial heater and temperature sensor manufacturer | Suggested | — |
 
-## Guides (22)
+## Guides (24)
 
 | URL | Primary phrase | Evidence | Supporting phrases or navigation label |
 | --- | --- | --- | --- |
@@ -41,9 +41,11 @@ Use the primary page for each search task. The supporting phrases belong on that
 | [/guides/pt100-wiring-diagram/](https://heatthermo.com/guides/pt100-wiring-diagram/) | pt100 wiring diagram | Suggested | — |
 | [/guides/solid-state-relay-heater-guide/](https://heatthermo.com/guides/solid-state-relay-heater-guide/) | solid state relay for heater | Suggested | — |
 | [/guides/temperature-sensor-calibration/](https://heatthermo.com/guides/temperature-sensor-calibration/) | thermocouple calibration | US keyword | do thermocouples need to be calibrated |
+| [/guides/thermocouple-accuracy/](https://heatthermo.com/guides/thermocouple-accuracy/) | thermocouple accuracy | US keyword | thermocouple tolerance, IEC thermocouple tolerance calculator |
 | [/guides/thermocouple-compression-fitting-size/](https://heatthermo.com/guides/thermocouple-compression-fitting-size/) | thermocouple compression fitting size | Suggested | — |
 | [/guides/thermocouple-installation/](https://heatthermo.com/guides/thermocouple-installation/) | thermocouple installation | US keyword | thermocouple installation depth, installed junction position |
-| [/guides/thermocouple-types/](https://heatthermo.com/guides/thermocouple-types/) | thermocouple types | US keyword | thermocouple types chart, thermocouple temperature range |
+| [/guides/thermocouple-temperature-limits/](https://heatthermo.com/guides/thermocouple-temperature-limits/) | thermocouple temperature range | US keyword | thermocouple temperature limits, thermocouple service temperature |
+| [/guides/thermocouple-types/](https://heatthermo.com/guides/thermocouple-types/) | thermocouple types | US keyword | thermocouple types chart, type k vs type t thermocouple |
 | [/guides/thermocouple-vs-rtd/](https://heatthermo.com/guides/thermocouple-vs-rtd/) | thermocouple vs rtd | US keyword | pt100 vs thermocouple |
 | [/guides/thermocouple-wire-color-code/](https://heatthermo.com/guides/thermocouple-wire-color-code/) | thermocouple color code | US keyword | type k thermocouple wire color, type j thermocouple wire color |
 | [/guides/thermowell-selection-guide/](https://heatthermo.com/guides/thermowell-selection-guide/) | thermowell selection | Suggested | — |

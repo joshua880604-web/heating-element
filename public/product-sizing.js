@@ -1,5 +1,32 @@
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  extensionLoop: {
+    product: 'thermocouple-extension-wire',
+    title: 'Extension wire loop resistance budget',
+    button: 'Check the proposed run',
+    fields: [
+      ['length', 'One-way cable length (m)', 20, 0.001, 10000],
+      ['pair', 'Pair resistance at service temperature (Ω/m)', 0.6, 0.001, 1000],
+      ['other', 'Other series resistance including contacts (Ω)', 0.4, 0, 100000],
+      ['limit', 'Receiver loop resistance limit (Ω)', 10, 0.001, 100000],
+    ],
+    calculate({ length, pair, other, limit }) {
+      // Use microohms for the comparison, including exact zero margin.
+      const milli = value => Math.round(value * 1000);
+      const cable = milli(length) * milli(pair);
+      const total = cable + milli(other) * 1000;
+      const budget = (milli(limit) - milli(other)) * 1000;
+      const margin = (budget - cable) / 1e6;
+      const maxLength = Math.max(0, budget / milli(pair) / 1000);
+      const available = budget <= 0 ? 'No resistance allowance remains for cable.'
+        : `Maximum one-way length ≈ ${format(maxLength)} m at the entered pair resistance.`;
+      return {
+        total: total / 1e6, margin, maxLength,
+        message: `Total loop = ${total / 1e6} Ω. ${margin < 0 ? 'Excess' : 'Remaining allowance'} = ${Math.abs(margin)} Ω. ${available}`,
+        note: 'Pair resistance includes both legs. Compare only with a loop limit. Confirm thermoelectric grade and receiver diagnostics separately.',
+      };
+    },
+  },
   kResponse: {
     product: 'type-k',
     title: 'Type K probe response to a temperature step',

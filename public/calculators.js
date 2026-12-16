@@ -1,3 +1,4 @@
+import { iecTolerance, calibrationCheck } from './measurement-checks.js';
 import { junctionError } from './cold-junction.js';
 import { referenceMillivolts, referenceTemperatureC, thermocoupleRangesC } from './thermocouple-reference.js';
 
@@ -177,7 +178,30 @@ function coldJunction() {
   }
 }
 
+function toleranceCheck() {
+  const type = inputs.namedItem('sensorType').value;
+  const grade = Number(inputs.namedItem('grade').value);
+  const point = inputs.namedItem('point').valueAsNumber;
+  const limit = iecTolerance(type, grade, point);
+  return {
+    message: `Initial Type ${type} Class ${grade} tolerance at ${point} °C = ±${Number(limit.toFixed(7))} °C (±${Number((1.8 * limit).toFixed(8))} °F difference).`,
+    details: ['IEC 60584-1:2013 thermocouple tolerance, excluding the rest of the circuit'],
+  };
+}
+
+function deviationCheck() {
+  const [ref, indicated, limit, u] = ['reference', 'indicated', 'tolerance', 'uncertainty'].map(name => inputs.namedItem(name).valueAsNumber);
+  const { error, correction, margin } = calibrationCheck(ref, indicated, limit, u);
+  const decision = margin >= 0 ? 'Within the example acceptance band.' : 'Outside the example acceptance band. Review the agreed rule.';
+  return {
+    message: `Deviation = ${error} °C. Correction = ${correction} °C. Margin = ${margin} °C. ${decision}`,
+    details: [`Reference ${ref} °C, indicated ${indicated} °C. Example rule |deviation| + ${u} °C ≤ ${limit} °C.`],
+  };
+}
+
 const calculate = {
+  tolerance: toleranceCheck,
+  deviation: deviationCheck,
   cjc: coldJunction,
   thermocouple: thermocoupleConversion,
   'heater-amps': heaterAmps,
@@ -258,7 +282,14 @@ form.addEventListener('input', () => {
 });
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const { message, details } = calculate();
+  let result;
+  try {
+    result = calculate();
+  } catch (error) {
+    if (!(error instanceof RangeError)) throw error;
+    result = { message: error.message };
+  }
+  const { message, details } = result;
   output.textContent = message;
   showQuoteAction(Boolean(details));
   if (details) {
