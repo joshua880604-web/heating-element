@@ -1071,3 +1071,52 @@ test('defrost energy uses energized minutes and distinct circuits', () => {
     assert.throws(() => check('defrostEnergy', change), RangeError);
   }
 });
+
+test('panel depth includes mated projection once and keeps zero clearance distinct', () => {
+  assert.equal(check('panelDepth').depth, 94);
+  assert.equal(check('panelDepth').margin, -4);
+  assert.equal(check('panelDepth', { plug: 10, route: 12 }).margin, 10);
+  assert.equal(check('panelDepth', { space: 94 }).margin, 0);
+  assert.equal(check('panelDepth', { space: 93.999 }).margin, -0.001);
+  assert.throws(() => check('panelDepth', { plug: -1 }), RangeError);
+});
+
+test('exhaust probe comparison retains neighbor spread and signed offsets', () => {
+  const a = check('exhaustTrend');
+  const b = check('exhaustTrend', { left: 520, right: 480 });
+  assert.deepEqual([a.mean, a.delta, a.spread], [500, 15, 4]);
+  assert.deepEqual([b.mean, b.delta, b.spread], [500, 15, 40]);
+  assert.equal(check('exhaustTrend', { center: 500, right: 502.001 }).delta, -0.0005);
+});
+
+test('shorter seal cycles change average power without changing pulse energy', () => {
+  const original = check('sealPulse');
+  assert.deepEqual([original.joules, original.linear, original.duty, original.average], [240, 0.8, 10, 60]);
+  const fast = check('sealPulse', { cycle: 2 });
+  assert.equal(fast.joules, original.joules);
+  assert.equal(fast.average, 120);
+  assert.equal(check('sealPulse', { cycle: 0.4 }).duty, 100);
+  assert.throws(() => check('sealPulse', { cycle: 0.399 }), RangeError);
+});
+
+test('heat gun inlet flow converts liters per minute and kJ per kilogram', () => {
+  assert.equal(check('gunFlow').mass, 0.01);
+  assert.equal(check('gunFlow').outlet.toFixed(3), '120.000');
+  assert.equal(check('gunFlow', { flow: 400 }).outlet.toFixed(3), '145.000');
+  for (const flow of [200, 400, 500, 650]) {
+    const gun = check('gunFlow', { flow });
+    const bank = check('finBypass', { flow: flow * 0.06, bypass: 0, cp: 1.02, power: 1.02 });
+    assert.ok(Math.abs(gun.rise - bank.bank) < 1e-10);
+  }
+  for (const key of ['density', 'cp', 'flow']) assert.throws(() => check('gunFlow', { [key]: 0 }), RangeError);
+});
+
+test('vacuum furnace movement uses the applicable side of the support', () => {
+  const hot = check('vacuumTravel');
+  assert.deepEqual([hot.growth, hot.shift, hot.margin], [4.8, 3.6, -0.6]);
+  const cool = check('vacuumTravel', { strain: 0.1, support: 1.8 });
+  assert.deepEqual([cool.growth, cool.shift, cool.margin], [0.6, -1.2, -0.2]);
+  assert.equal(check('vacuumTravel', { support: -1.2 }).shift, 6);
+  assert.equal(check('vacuumTravel', { forward: 3.6 }).margin, 0);
+  assert.equal(check('vacuumTravel', { span: 0.001, strain: 0.001 }).growth, 1e-8);
+});
