@@ -321,6 +321,13 @@ export const products = [
       {
         anchor: 'finned-heater-fit-check', finClearanceCheck: true,
         answer: 'Check the widest fin span against the narrowest opening along the insertion path. Matching bolt holes alone cannot establish clearance.',
+        table: [
+          ['Opening check', 'Example with 48 mm centers and 36 mm fins'],
+          ['Centered in an 86 mm opening', 'The 84 mm envelope leaves 2 mm total, or 1 mm on each side when centered.'],
+          ['Mounting pattern shifted sideways by 0.8 mm', 'The edge gaps become 0.2 and 1.8 mm. A 0.5 mm minimum on each side would be missed by 0.3 mm.'],
+          ['Opening required for that 0.5 mm allowance', 'Add twice the sum of offset and required side gap to the outside span. Here the opening must be at least 84 + 2 × (0.8 + 0.5) = 86.6 mm.'],
+        ],
+        selectionCase: 'A 40 mm fin still leaves 8 mm between legs, but the outside span becomes 88 mm. Check the opening at its narrowest liner or bracket. The gap between legs cannot tell you whether the unit will slide out for service.',
         tableNote: 'This check covers one straight section passing squarely through the opening. The remaining width is shared by both sides. Check bends, brackets, tolerances, thermal movement and the removal path separately. Airflow and heat output require a separate review.',
         links: [['See the two-leg clearance drawing and airflow checks', '#finned-tubular-heater-clearance']],
       },
@@ -5724,8 +5731,16 @@ export const products = [
       {
         anchor: 'flexible-heater-active-area', sizingTool: 'pad',
         answer: 'At the same wattage, a smaller heated area raises the average load on that area. Use the active footprint of each heating zone and count each unheated region once.',
+        table: [
+          ['Pattern on the same 120 × 80 mm outline', 'Active area', 'Average at 18 W'],
+          ['5 mm border and a 20 × 30 mm internal cutout', '77 − 6 = 71 cm²', '0.254 W/cm²'],
+          ['Same cutout with 2 mm clearance on all four sides', '77 − 8.16 = 68.84 cm²', '0.261 W/cm²'],
+          ['Original cutout plus a separate 10 × 40 mm unheated tab inside the active rectangle', '77 − 6 − 4 = 67 cm²', '0.269 W/cm²'],
+        ],
+        selectionCase: 'For the clearance example, enter 816 mm² as the total exclusion. The 24 × 34 mm rectangle already includes the hole. If the clearance enters the outer border, subtract only the portion inside the active rectangle. Send a dimensioned pattern for each separately powered zone.',
         tableNote: 'Use one rectangular zone with a uniform outer border. Subtract only the combined unheated area inside that border, including any clearance around holes or lead tabs. Count overlapping exclusions once. For an irregular outline, obtain the active area from the pattern drawing. This average cannot predict local hot spots or establish a safe operating limit.',
         links: [
+          ['Estimate the temperature drop across the bond', '#flexible-bond-drop'],
           ['Compare silicone rubber, polyimide and aluminum foil constructions', '#flexible-heater-material-selection'],
           ['Mark the active outline, mounting surface and lead exit', '#flexible-heater-drawing'],
         ],
@@ -6391,6 +6406,7 @@ export const products = [
       {
         anchor: 'coil-heater-pocket-clearance', sizingTool: 'coilClearance',
         answer: 'Subtract the installed coil outside diameter from the pocket inside diameter, divide by two, then subtract the radial distance between their axes. Compare the smallest gap with the mold drawing requirement.',
+        selectionCase: 'With 0.25 mm offset and a required 0.40 mm gap, a 26.8 mm installed coil needs a minimum pocket ID of 28.10 mm. If the pocket must remain 28.00 mm, the maximum coil envelope is 26.70 mm at the same offset. Ask for the fitted sleeve diameter and its tolerance before comparing coil options. A 0.10 mm reduction in diameter recovers only 0.05 mm of radial gap.',
         table: [
           ['Dimension on the mold drawing', 'What to confirm for a replacement coil'],
           ['Installed outside envelope', 'Use the largest outside diameter of the fitted heater body, including its retaining sleeve if present. The nozzle diameter alone cannot establish this dimension.'],

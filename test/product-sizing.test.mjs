@@ -1037,3 +1037,37 @@ test('bypass conserves mixed air energy across the full range of inlet splits', 
   }
   for (const values of [{ bypass: 100 }, { flow: 0 }, { density: 0 }]) assert.throws(() => check('finBypass', values), RangeError);
 });
+
+test('refill capacity reverses the recovery calculation and accounts for colder water', () => {
+  assert.equal(check('tankRecovery').capacity.toFixed(2), '17.54');
+  assert.equal(check('tankRecovery', { rise: 55 }).capacity.toFixed(2), '14.35');
+  assert.equal(check('tankRecovery', { power: 0.4 }).capacity, 0);
+  assert.equal(check('tankRecovery', { minutes: 11.4 }).capacity.toFixed(6), '20.000000');
+});
+
+test('pad exclusion includes clearance once and tracks active fraction', () => {
+  assert.equal(check('pad').activePercent.toFixed(2), '73.96');
+  assert.equal(check('pad', { excluded: 816 }).area, 68.84);
+  assert.equal(check('pad', { excluded: 816 }).density.toFixed(3), '0.261');
+  assert.equal(check('pad', { excluded: 1000 }).density.toFixed(3), '0.269');
+});
+
+test('mold pocket threshold counts the radial requirement on both sides', () => {
+  assert.equal(check('coilClearance').minimumPocket, 28.1);
+  assert.equal(check('coilClearance', { pocket: 28.1 }).margin, 0);
+  assert.equal(check('coilClearance', { coil: 26.7 }).margin, 0);
+  assert.equal(check('coilClearance', { pocket: 28.099 }).margin, -0.0005);
+});
+
+test('defrost energy uses energized minutes and distinct circuits', () => {
+  const bank = check('defrostEnergy');
+  assert.equal(bank.scheduled, 0.4);
+  assert.equal(bank.energy, 0.24);
+  assert.equal(bank.daily, 0.96);
+  assert.equal(bank.daily + check('defrostEnergy', { watts: 100, on: 18 }).daily, 1.08);
+  assert.equal(check('defrostEnergy', { on: 0 }).daily, 0);
+  assert.equal(check('defrostEnergy', { timer: 20, on: 20, cycles: 72 }).energy, 0.4);
+  for (const change of [{ on: 20.001 }, { cycles: 2.1 }, { cycles: 73 }, { timer: 0 }]) {
+    assert.throws(() => check('defrostEnergy', change), RangeError);
+  }
+});

@@ -3,6 +3,25 @@ const time = ['minutes', 'Available heating time (min)', 20, 0.001, 100000];
 const losses = ['loss', 'Average heat loss during warm-up (kW)', 0.5, 0, 100000];
 
 export const heaterDuty = {
+  defrostEnergy: {
+    product: 'defrost-heaters', title: 'Defrost energy per cycle',
+    button: 'Compare electrical energy',
+    fields: [['watts', 'Combined full-on heater power (W)', 1200, 0.001, 1e7],
+      ['timer', 'Scheduled cycle duration (min)', 20, 0.001, 1440],
+      ['on', 'Actual energized time in this cycle (min)', 12, 0, 1440],
+      ['cycles', 'Identical cycles per day', 4, 1, 1440]],
+    calculate({ watts, timer, on, cycles }) {
+      if (on > timer || !Number.isInteger(cycles) || Math.round(timer * 1000) * cycles > 1440000) {
+        throw new RangeError('Use whole, non-overlapping cycles within one day. Energized time cannot exceed the scheduled duration.');
+      }
+      const energy = watts * on / 60000;
+      const daily = energy * cycles;
+      const scheduled = watts * timer / 60000;
+      return { energy, daily, scheduled,
+        message: `Actual on-time estimate ≈ ${fmt(energy)} kWh per cycle or ${fmt(daily)} kWh per day. Full timer window ≈ ${fmt(scheduled)} kWh per cycle.`,
+        note: 'One constant-power group. Use measured input and energized time. Excludes refrigeration recovery, fans and independently switched heaters.' };
+    },
+  },
   heaterStages: {
     product: 'other', title: 'Heating element duty by operating stage', button: 'Compare stage loads',
     fields: [['energy', 'Net stored energy increase (kJ)', 5400, 0, 1e9], time, losses,
@@ -26,8 +45,9 @@ export const heaterDuty = {
       const energy = mass * cp * rise;
       const required = energy / (60 * minutes) + loss;
       const recovery = power > loss ? energy / (60 * (power - loss)) : null;
-      return { energy, required, recovery,
-        message: `Energy deficit ≈ ${fmt(energy)} kJ. ${recovery === null ? 'No net heating available.' : `Recovery ≈ ${fmt(recovery)} min.`} Required transfer ≈ ${fmt(required)} kW.`,
+      const capacity = Math.max(0, power - loss) * minutes * 60 / (cp * rise);
+      return { energy, required, recovery, capacity,
+        message: `Energy deficit ≈ ${fmt(energy)} kJ. ${recovery === null ? 'No net heating available.' : `Recovery ≈ ${fmt(recovery)} min.`} Required transfer ≈ ${fmt(required)} kW. Recoverable refill mass in this interval ≈ ${fmt(capacity)} kg.`,
         note: 'One draw from a mixed tank initially at target. No further flow, phase change or change in vessel energy during recovery.' };
     },
   },

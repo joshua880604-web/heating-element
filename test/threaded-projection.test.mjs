@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { projection } from '../public/threaded-projection.js';
+import { projection, nominalTipWindow } from '../public/threaded-projection.js';
 
 const example = { tip: 90, wall: 26.4, tipTol: 0.4, wallTol: 0.3, low: 63, high: 65 };
 test('the published example misses the required minimum despite an in-range nominal tip', () => {
@@ -23,4 +23,13 @@ test('reject invalid dimensions, missing tolerances and reversed limits', () => 
     { tipTol: 91 }, { low: 66 }, { high: NaN }, { tip: 1.2345 }, { high: 1000001 }]) {
     assert.throws(() => projection({ ...example, ...changes }), RangeError);
   }
+});
+
+test('reverse projection checks both endpoints and infeasible tolerance spreads', () => {
+  const { min, max } = nominalTipWindow(example);
+  assert.deepEqual([min, max], [90.1, 90.7]);
+  assert.equal(projection({ ...example, tip: min }).minimum, 63);
+  assert.equal(projection({ ...example, tip: max }).maximum, 65);
+  assert.equal(nominalTipWindow({ ...example, low: 63.5, high: 64.5 }), null);
+  assert.deepEqual(nominalTipWindow({ ...example, high: 64.4 }), { min: 90.1, max: 90.1 });
 });

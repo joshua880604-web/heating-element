@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { finClearance } from '../public/finned-clearance.js';
+import { finClearance, edgeGaps } from '../public/finned-clearance.js';
 
 test('a larger fin can block insertion even with unchanged mounting centers', () => {
   assert.deepEqual(finClearance(48, 36, 86), { gap: 12, span: 84, remaining: 2 });
@@ -19,4 +19,13 @@ test('reject missing, nonpositive, overprecise and out-of-range dimensions', () 
     assert.throws(() => finClearance(48, value, 86), RangeError);
     assert.throws(() => finClearance(48, 36, value), RangeError);
   }
+});
+
+test('an offset can cause interference despite positive total width reserve', () => {
+  assert.deepEqual(edgeGaps(2, 0.8), { near: 0.2, far: 1.8 });
+  assert.deepEqual(edgeGaps(2, 1), { near: 0, far: 2 });
+  assert.deepEqual(edgeGaps(0.001, 0), { near: 0.0005, far: 0.0005 });
+  assert.equal(edgeGaps(2, 1.001).near, -0.001);
+  assert.throws(() => edgeGaps(2, ''), RangeError);
+  assert.throws(() => edgeGaps(2, -1), RangeError);
 });

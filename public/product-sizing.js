@@ -1643,8 +1643,10 @@ function coilClearance({ pocket, coil, offset, required }) {
   const status = gap < 0 ? `Potential interference of ${-gap} mm.`
     : gap === 0 ? 'Potential contact at the closest point.'
     : `Minimum radial gap is ${gap} mm.`;
+  const minimumPocket = (micrometres(coil) + 2 * (micrometres(offset) + micrometres(required))) / 1000;
   return {
-    gap, margin, message: `${status} ${gapComparison(margin)}`,
+    gap, margin, minimumPocket,
+    message: `${status} ${gapComparison(margin)} Required pocket ID at this offset ≥ ${minimumPocket} mm.`,
     note: 'Round envelopes at the same temperature condition. Check the lead outlet and installation path separately.',
   };
 }
@@ -1754,9 +1756,10 @@ function padDensity({ length, width, border, excluded, power }) {
   if (heated <= 0) throw new RangeError('The internal exclusions must leave some active area inside the border.');
   const area = heated / 1e8;
   const density = power / area;
+  const activePercent = area * 10000 / (length * width);
   return {
-    area, density,
-    message: `Active area is ${format(area)} cm². Average load is approximately ${format(density)} W/cm² (${format(density * 6.4516)} W/in²).`,
+    area, density, activePercent,
+    message: `Active area is ${format(area)} cm² (${format(activePercent)}% of the outer rectangle). Average load is approximately ${format(density)} W/cm² (${format(density * 6.4516)} W/in²).`,
     note: 'Review the heater pattern, attachment and thermal limits separately.',
   };
 }

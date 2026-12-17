@@ -25,6 +25,15 @@ export function projection({ tip, wall, tipTol, wallTol, low, high }) {
   };
 }
 
+// Solve low ≤ I − B ≤ high at both tolerance extremes.
+export function nominalTipWindow({ wall, tipTol, wallTol, low, high }) {
+  const b = micrometers(wall, 0);
+  const tol = micrometers(tipTol, 0) + micrometers(wallTol, 0);
+  const min = micrometers(low, -1_000_000) + b + tol;
+  const max = micrometers(high, -1_000_000) + b - tol;
+  return min > max ? null : { min: min / 1000, max: max / 1000 };
+}
+
 function enableProjection(form) {
   const output = form.querySelector('output');
   const quote = form.querySelector('a');
@@ -45,6 +54,10 @@ function enableProjection(form) {
       if (short) lines.push(`The minimum falls short by ${short} mm.`);
       if (excess) lines.push(`The maximum exceeds the limit by ${excess} mm.`);
       if (!short && !excess) lines.push('The entire interval is within the stated axial limits.');
+      const window = nominalTipWindow(values);
+      if (!window) lines.push('The tolerance spread exceeds the window. Changing nominal length alone cannot solve this.');
+      else if (window.max <= 0 || window.max < Number(values.tipTol)) lines.push('No physical probe length fits these dimensions.');
+      else lines.push(`Axial bounds for nominal I at these tolerances: ${window.min} to ${window.max} mm. Verify usable probe length separately.`);
       output.textContent = lines.join(' ');
       const { tip, tipTol, wall, wallTol, low, high } = values;
       const estimate = `Please review the installed tip position. Reference to tip I = ${tip} ± ${tipTol} mm, reference to inner wall B = ${wall} ± ${wallTol} mm. Required projection is ${low} to ${high} mm. ${output.textContent} Check the mating port and probe drawing before confirming fit.`;

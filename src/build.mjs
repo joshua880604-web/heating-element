@@ -638,6 +638,7 @@ function finClearanceForm() {
         <label>Leg center spacing (mm)<input name="spacing" type="number" inputmode="decimal" min="0.001" step="0.001" value="48" required></label>
         <label>Fin outside diameter (mm)<input name="diameter" type="number" inputmode="decimal" min="0.001" step="0.001" value="36" required></label>
         <label>Clear opening width (mm)<input name="opening" type="number" inputmode="decimal" min="0.001" step="0.001" value="86" required></label>
+        <label>Sideways center offset (mm)<input name="offset" type="number" inputmode="decimal" min="0" step="0.001" value="0.8" required></label>
         <div class="form-actions"><button class="button button-primary" type="submit">Check clearance</button></div>
       </div>
     </fieldset>
