@@ -1120,3 +1120,50 @@ test('vacuum furnace movement uses the applicable side of the support', () => {
   assert.equal(check('vacuumTravel', { forward: 3.6 }).margin, 0);
   assert.equal(check('vacuumTravel', { span: 0.001, strain: 0.001 }).growth, 1e-8);
 });
+
+test('soleplate web includes worst shift and half the sheath diameter', () => {
+  assert.equal(check('soleplateWeb').web, 1.1);
+  assert.equal(check('soleplateWeb').margin, -0.4);
+  assert.equal(check('soleplateWeb', { depth: 9.4 }).margin, 0);
+  assert.equal(check('soleplateWeb', { depth: 9.4, od: 8.001 }).margin, -0.0005);
+  assert.match(check('soleplateWeb', { channel: 4.6 }).message, /No separating/);
+  assert.throws(() => check('soleplateWeb', { shift: 9 }), RangeError);
+});
+
+test('dryer branches share voltage and their currents add', () => {
+  const r = check('dryerBranches');
+  assert.deepEqual([r.first, r.second, r.total], [2400, 1600, 4000]);
+  assert.ok(Math.abs(r.current - (240 / 24 + 240 / 36)) < 1e-10);
+  assert.equal(check('dryerBranches', { volts: 120 }).total, 1000);
+  assert.throws(() => check('dryerBranches', { b: 0 }), RangeError);
+});
+
+test('continuous steam heat balance includes feedwater and latent heat', () => {
+  const r = check('steamRate');
+  assert.equal(r.rate.toFixed(2), '34.73');
+  assert.equal(r.needed, 1511.65);
+  assert.equal(check('steamRate', { feed: 60 }).rate.toFixed(2), '37.13');
+  assert.equal(check('steamRate', { net: 0 }).rate, 0);
+  assert.equal(check('steamRate', { feed: 100 }).perGram, 2257);
+  const batch = check('kettleStages', { mass: 2.1, rise: 80, minutes: 60, rate: 2.1 });
+  assert.ok(Math.abs((batch.warm + batch.boil) * 1000 - r.needed) < 1e-9);
+  assert.throws(() => check('steamRate', { feed: 100.001 }), RangeError);
+});
+
+test('conduit coverage applies both tangent allowances beyond the arc', () => {
+  const r = check('conduitArc');
+  assert.equal(r.arc.toFixed(2), '235.62');
+  assert.equal(r.margin.toFixed(2), '-15.62');
+  assert.equal(check('conduitArc', { angle: 45 }).required.toFixed(2), '177.81');
+  assert.equal(check('conduitArc', { angle: 180, allowance: 0 }).required, 150 * Math.PI);
+  assert.throws(() => check('conduitArc', { angle: 0 }), RangeError);
+});
+
+test('isolated pressure rise converts micropascals and liters consistently', () => {
+  const r = check('vacuumRise');
+  assert.ok(Math.abs(r.throughput - 1e-9) < 1e-20);
+  assert.ok(Math.abs(r.throughput / 10 - 0.020 * 3e-6 / 600) < 1e-20);
+  assert.equal(check('vacuumRise', { end: 2 }).throughput, 0);
+  assert.equal(check('vacuumRise', { end: 2.001 }).change, 0.001);
+  for (const change of [{ end: 1 }, { seconds: 0 }, { volume: 0 }]) assert.throws(() => check('vacuumRise', change), RangeError);
+});
