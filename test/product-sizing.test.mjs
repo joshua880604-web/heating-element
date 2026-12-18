@@ -1398,3 +1398,73 @@ test('lead exit and bend centerline are checked independently', () => {
   assert.equal(check('leadTransition', { route: 60 }).reserve, 0);
   assert.throws(() => check('leadTransition', { radius: 0 }), RangeError);
 });
+
+test('fan gap includes both travel allowances and only one tube radius', () => {
+  const { gap, reserve } = check('fanEnvelope');
+  assert.deepEqual([gap, reserve], [2.7, -0.3]);
+  assert.equal(check('fanEnvelope', { center: 19.3 }).reserve, 0);
+  assert.equal(check('fanEnvelope', { diameter: 8.001 }).reserve, -0.3005);
+  assert.match(check('fanEnvelope', { center: 16.3 }).message, /Contact/);
+});
+
+test('relining preserves the difference between physical tip and junction', () => {
+  const { before, after, required, reserve } = check('furnaceLining');
+  assert.deepEqual([before, after, required, reserve], [42, 27, 195, -5]);
+  assert.equal(check('furnaceLining', { newFace: 125 }).required, 175);
+  assert.equal(check('furnaceLining', { newFace: 172 }).after, 0);
+  assert.throws(() => check('furnaceLining', { setback: 181 }), RangeError);
+  assert.throws(() => check('furnaceLining', { oldFace: 400 }), RangeError);
+});
+
+test('radiator expansion uses micrometres per metre and an independent divider shift', () => {
+  const { extension, gap, reserve } = check('radiatorGrowth');
+  assert.deepEqual([extension, gap, reserve], [1.02, 4.48, -0.52]);
+  assert.equal(check('radiatorGrowth', { rod: 599 }).gap, 5.4817);
+  assert.equal(check('radiatorGrowth', { divider: 606.52 }).reserve, 0);
+  assert.equal(check('radiatorGrowth', { rise: 0 }).gap, 5.5);
+  assert.match(check('radiatorGrowth', { divider: 601.52 }).message, /contact/);
+});
+
+test('drain timing partitions runoff including adjacent and disjoint intervals', () => {
+  for (const [start, stop, a, b, c] of [[2,16,0,11,3], [6,10,1,4,9], [0,5,0,0,14], [20,21,14,0,0], [5,19,0,14,0]]) {
+    const { early, overlap, late } = check('drainTiming', { start, stop });
+    assert.deepEqual([early, overlap, late], [a,b,c]);
+  }
+  assert.throws(() => check('drainTiming', { stop: 2 }), RangeError);
+  assert.throws(() => check('drainTiming', { last: 4 }), RangeError);
+});
+
+test('incubator spread reserves a separate allowance at each extreme', () => {
+  assert.equal(check('chamberSpread').excess, 0.4);
+  const { min, max } = check('chamberSpread', { low: 36.5, high: 37.1 });
+  assert.deepEqual([min, max], [0.1, 0.3]);
+  assert.equal(check('chamberSpread', { high: 37.1 }).excess, 0);
+  assert.equal(check('chamberSpread', { low: 38, high: 38.1 }).max, -0.7);
+  assert.throws(() => check('chamberSpread', { high: 36 }), RangeError);
+});
+
+test('distiller mass balance excludes dry batches and impossible fill levels', () => {
+  const { remaining, factor, reserve } = check('stillResidue');
+  assert.deepEqual([remaining, factor, reserve], [0.8, 5, -0.2]);
+  assert.equal(check('stillResidue', { removed: 3 }).reserve, 0);
+  assert.equal(check('stillResidue', { removed: 0 }).factor, 1);
+  assert.throws(() => check('stillResidue', { removed: 4 }), RangeError);
+  assert.throws(() => check('stillResidue', { minimum: 5 }), RangeError);
+});
+
+test('moving the armor transfers the shortfall to the other end', () => {
+  const { entry, exit, span } = check('armorSweep');
+  assert.deepEqual([entry, exit, span], [0, -10, 410]);
+  assert.equal(check('armorSweep', { start: 90 }).entry, -10);
+  assert.equal(check('armorSweep', { length: 410 }).exit, 0);
+  assert.throws(() => check('armorSweep', { buffer: 101 }), RangeError);
+});
+
+test('time alignment interpolates cooling and heating records without extrapolation', () => {
+  const { reference, residual } = check('retortTime');
+  assert.deepEqual([reference, residual], [113, -0.2]);
+  assert.equal(check('retortTime', { elapsed: 0 }).reference, 110);
+  assert.equal(check('retortTime', { elapsed: 20 }).residual, -1.2);
+  assert.equal(check('retortTime', { first: 114, last: 110, probe: 111 }).residual, 0);
+  assert.throws(() => check('retortTime', { elapsed: 20.001 }), RangeError);
+});

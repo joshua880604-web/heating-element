@@ -11,7 +11,7 @@ import { glossary } from './glossary.mjs';
 import { productModelRecords } from './product-order-records.mjs';
 import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
-import { sizingTools } from '../public/product-sizing.js';
+import { sizingGroups, sizingTools } from '../public/product-sizing.js';
 import { replacementChecklists } from './replacement-review.mjs';
 import { quoteCategories, quoteFamilies, quoteProductCatalog } from './quote-products.mjs';
 
@@ -678,7 +678,7 @@ function projectionForm() {
 
 function sizingForm(key) {
   const tool = sizingTools[key];
-  return `<form class="engineering-calculator spec-card form-actions" data-sizing="${key}" aria-label="${escape(tool.title)}" hidden>
+  return `<form class="engineering-calculator spec-card form-actions" data-sizing="${key}" data-sizing-group="${sizingGroups[key]}" aria-label="${escape(tool.title)}" hidden>
     <fieldset>
       <legend><strong>${escape(tool.title)}</strong> · Replace the example values below.</legend>
       <div class="form-grid">
