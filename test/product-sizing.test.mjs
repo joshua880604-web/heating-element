@@ -1222,3 +1222,70 @@ test('batch comparisons use average power, full time and the tubular energy base
   assert.match(check('ptcBatch', { ptcTime: 10 }).message, /50% less/);
   assert.throws(() => check('ptcBatch', { tubeTime: 0 }), RangeError);
 });
+
+test('dual channel differences preserve sign and cancel equal offsets', () => {
+  assert.equal(check('dualChannel').residual, 1);
+  assert.equal(check('dualChannel', { simA: 199.9, simB: 200.3 }).residual, 1.8);
+  assert.equal(check('dualChannel', { simA: -20, simB: -21.4 }).residual, 0);
+  assert.equal(check('dualChannel', { probeA: 199.799, simA: 199.9 }).residual, -0.001);
+});
+
+test('two-current extrapolation estimates intercept and absolute worst-case reading error', () => {
+  const { rise, zero, limit, unresolved } = check('twoCurrentRise');
+  assert.equal(rise, 0.05);
+  assert.equal(zero, 0);
+  assert.equal(limit, 0.05 / 3);
+  assert.equal(unresolved, false);
+  const subzero = check('twoCurrentRise', { low: 0.5, high: 1.5, lowT: -19.99, highT: -19.91 });
+  assert.equal(subzero.zero, -20);
+  assert.equal(subzero.rise, 0.01);
+  assert.equal(check('twoCurrentRise', { highT: 0.07 }).unresolved, true);
+  assert.equal(check('twoCurrentRise', { highT: 0.071 }).unresolved, false);
+  assert.throws(() => check('twoCurrentRise', { high: 1.001, highT: 1 }), /Extrapolation/);
+  assert.ok(check('twoCurrentRise', { high: 1.001, highT: 0.051 }).limit > 10);
+  assert.throws(() => check('twoCurrentRise', { high: 1 }), /distinct/);
+  assert.throws(() => check('twoCurrentRise', { highT: 0.049 }), /settling/);
+});
+
+test('dry block compares both active intervals and clamps each overlap independently', () => {
+  const { ref, test: probe } = check('dryBlockZone');
+  assert.deepEqual(ref, { start: 125, end: 135, outside: 0 });
+  assert.deepEqual(probe, { start: 105, end: 135, outside: 5 });
+  assert.equal(check('dryBlockZone', { testEnd: 140 }).test.outside, 0);
+  assert.equal(check('dryBlockZone', { testEnd: 150.001 }).test.outside, 0.001);
+  assert.equal(check('dryBlockZone', { testEnd: 160, testLength: 70 }).test.outside, 30);
+  assert.equal(check('dryBlockZone', { refEnd: 100 }).ref.outside, 10);
+  assert.equal(check('dryBlockZone', { refEnd: 170 }).ref.outside, 10);
+  assert.throws(() => check('dryBlockZone', { bottom: 110 }), /boundary/);
+  assert.throws(() => check('dryBlockZone', { refEnd: 5 }), /starts above/);
+});
+
+test('MI stock yield counts complete pieces, asymmetric trim and loss on every lead', () => {
+  const { yieldCount, remnant, required, shortage } = check('cableBlanks');
+  assert.deepEqual([yieldCount, remnant, required, shortage], [9, 2212, 25.32, 0.32]);
+  const exact = check('cableBlanks', { stock: 25.32, first: 70, second: 10 });
+  assert.deepEqual([exact.yieldCount, exact.remnant, exact.shortage], [10, 0, 0]);
+  assert.equal(check('cableBlanks', { stock: 25.32, loss: 2.001 }).yieldCount, 9);
+  assert.equal(check('cableBlanks', { stock: 13.5 }).yieldCount + check('cableBlanks', { stock: 11.82 }).yieldCount, 9);
+  assert.equal(check('cableBlanks', { stock: 0.001 }).yieldCount, 0);
+  assert.throws(() => check('cableBlanks', { count: 1.5 }), /whole/);
+});
+
+test('bend arc adds a single tube radius and both tangent lengths', () => {
+  const q = check('tubeArc');
+  assert.equal(q.center, 40);
+  assert.ok(Math.abs(q.developed - 300 - 20 * Math.PI) < 1e-12);
+  assert.equal(check('tubeArc', { angle: 180, runA: 0, runB: 0 }).developed, 2 * q.arc);
+  assert.ok(Math.abs(check('tubeArc', { radius: 46 }).developed - q.developed - 5 * Math.PI) < 1e-12);
+  assert.throws(() => check('tubeArc', { angle: 180.001 }), RangeError);
+});
+
+test('slot direction and half-micron clearance stay exact at contact', () => {
+  assert.equal(check('stripSlot').margin, -0.5);
+  assert.equal(check('stripSlot', { offset: -0.5 }).margin, 0);
+  assert.equal(check('stripSlot', { offset: 0.5 }).margin, -1);
+  assert.equal(check('stripSlot', { offset: -2 }).available, 4);
+  assert.equal(check('stripSlot', { slot: 11.001, offset: 2 }).available, 0.0005);
+  assert.throws(() => check('stripSlot', { shank: 11.001 }), /larger/);
+  assert.throws(() => check('stripSlot', { offset: -2.001 }), /outside/);
+});

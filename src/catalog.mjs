@@ -3256,7 +3256,14 @@ export const products = [
       'How can I tell whether two thermocouple circuits disagree because of the input channels?',
       'Suppose A reads 201.2 °C and B reads 199.8 °C. The 1.4 °C separation alone cannot identify the faulty side. If an equal simulated input reproduces the split, investigate channel settings and compensation first.',
       {
-        anchor: 'dual-junction-disagreement',
+        anchor: 'dual-junction-disagreement', sizingTool: 'dualChannel',
+        table: [
+          ['What happens at the same nominal temperature?', 'Next check'],
+          ['Simulation gives 200.3 °C on A and 199.9 °C on B', 'Subtract the signed channel split of +0.4 °C from the +1.4 °C installed split. The remaining +1.0 °C includes any differences in the field wiring and sensing locations.'],
+          ['The simulated split reverses sign', 'Keep the sign. A −0.4 °C channel difference would mask part of the installed difference and leave +1.8 °C to investigate.'],
+          ['Both readings agree but miss the reference', 'A common offset cancels in A minus B. Check each input against a traceable reference and verify the selected alloy curve.'],
+        ],
+        tableNote: 'Use an isolated bench setup with the same test point, input type and reference-junction arrangement. A single comparison cannot establish either circuit’s absolute accuracy.',
         answer: 'Compare both channels on the same stable reference, then compare the two sensing circuits under the same thermal conditions. Record the junction construction and isolation arrangement.',
         selectionCase: 'If the channels agree on simulation but separate during heat-up, request the axial separation of the junctions and compare after a soak. A shared sheath also creates a common failure point for redundant measurements.',
         links: [
@@ -6282,7 +6289,14 @@ export const products = [
       'Will a replacement ceramic strip bind as the platen expands?',
       'An 11 mm slot with a 7 mm shank provides 4 mm total travel. With the shank centered, a predicted 2.5 mm relative movement exceeds the 2 mm available in one direction.',
       {
-        anchor: 'ceramic-strip-slide',
+        anchor: 'ceramic-strip-slide', sizingTool: 'stripSlot',
+        table: [
+          ['Cold assembly position', 'Result for 2.5 mm of movement'],
+          ['Centered in the slot', 'Only 2 mm of forward travel is available. The fastener reaches the end 0.5 mm before the predicted hot position.'],
+          ['Offset 0.5 mm away from the direction of travel', 'Enter −0.5 mm. All 2.5 mm of forward travel is consumed, with no reserve for tolerances.'],
+          ['Offset 0.5 mm toward the direction of travel', 'Enter +0.5 mm. Available travel falls to 1.5 mm and the shortfall grows to 1 mm.'],
+        ],
+        tableNote: 'Use shank motion relative to the slot, measured along its axis. If the slot moves with the hotter part, the shank may move in the opposite direction in this frame. Confirm the mounting design before changing the cold position.',
         answer: 'Compare relative movement at the sliding end with available slot travel in the direction of expansion. Centering a fastener uses only half the total free travel in either direction.',
         selectionCase: 'Request a mounting review with the fixed end, hot displacement and washer footprint marked. Confirm clamping contact through the cycle and keep the terminal area clear.',
         links: [
@@ -8123,9 +8137,16 @@ export const products = [
       'Do the reference and test probes sense the same part of a dry block?',
       'If the verified zone extends from 110 to 150 mm below the top, a 30 mm element ending at 135 mm starts at 105 mm. Its upper 5 mm lies outside the zone.',
       {
-        anchor: 'dry-block-common-zone',
+        anchor: 'dry-block-common-zone', sizingTool: 'dryBlockZone',
+        table: [
+          ['Depth on the drawing', 'How to enter it'],
+          ['Physical tip at 145 mm with a 5 mm inactive nose', 'Enter 140 mm for the deep end of the sensing section. A 30 mm sensor then spans 110–140 mm and sits exactly at the shallow boundary.'],
+          ['Reference active over the last 10 mm at 135 mm', 'Its 125–135 mm interval lies inside the zone. This does not establish that the longer test sensor also fits.'],
+          ['Sensing length exceeds the uniform zone', 'No change in insertion alone can put the whole sensing section inside. Request a longer characterized zone or review the comparison method.'],
+        ],
+        tableNote: 'Measure both probes from the same insert face. Use the characterized zone for the actual setpoint and loading. At a boundary, include uncertainty in the insertion stop and sensor location.',
         answer: 'Compare the axial positions of both sensitive sections with the characterized uniform zone. Matching tip depths alone can hide different sensing lengths.',
-        selectionCase: 'Moving the tip to 145 mm places the element at 115–145 mm. Confirm usable drilling depth, bore fit and immersion error under the intended loading before comparing readings.',
+        selectionCase: 'With no inactive nose, moving the tip to 145 mm places the 30 mm element at 115–145 mm. Confirm usable drilling depth, bore fit and immersion error under the intended loading before comparing readings.',
         links: [
           ['Dry-Block Insert Fit: Overall Length, Drilling Depth and Thermometer Diameter', '#dry-block-insert-length-and-bore-clearance'],
         ],
@@ -9263,8 +9284,15 @@ export const products = [
       'Could RTD measuring current explain a warm bias in still air?',
       'Near 0 °C a 100 Ω element at 1 mA dissipates 0.10 mW. With an illustrative dissipation constant of 2 mW/K, the steady rise is 0.05 K. At 2 mA it becomes 0.20 K.',
       {
-        anchor: 'wire-wound-excitation',
-        answer: 'Ask for the dissipation constant in the actual mounting medium. Self-heating varies with the square of the excitation current.',
+        anchor: 'wire-wound-excitation', sizingTool: 'twoCurrentRise',
+        table: [
+          ['Two-current check', 'How to interpret the readings'],
+          ['Record low, high, then low current again', 'Allow the probe to settle at each step. If the two low-current readings disagree beyond repeatability, investigate bath drift before extrapolating.'],
+          ['Estimate the rise at the lower current', 'Multiply the temperature increase by I₁² / (I₂² − I₁²). Subtract this rise from the low-current reading to estimate the zero-current temperature.'],
+          ['Check the effect of reading error', 'Equal error limits ±e at both points can contribute up to ±e × (I₂² + I₁²) / (I₂² − I₁²) at zero current. Closely spaced currents amplify the effect.'],
+        ],
+        tableNote: 'Use only excitation settings supported by the probe and readout. The estimate assumes small temperature changes and unchanged heat transfer. It excludes current uncertainty, bath gradients and model error.',
+        answer: 'Ask for the dissipation constant in the actual mounting medium. With nearly constant resistance and heat transfer, self-heating rises approximately with the square of the excitation current.',
         selectionCase: 'For a 0.10 K self-heating allowance, the higher current misses the target in this mounting. Compare readings at two supported currents after stabilization and request data for the assembled probe.',
         links: [
           ['Wire-Wound Platinum Element Tolerance Classes', '#rtd-element-tolerance'],
@@ -12106,7 +12134,14 @@ export const products = [
       'How much straight stock does a 90° bend consume?',
       'Two tangent runs of 180 and 120 mm joined by a 40 mm centerline radius need 300 + π × 40 ÷ 2 ≈ 362.83 mm of developed path.',
       {
-        anchor: 'formed-tube-centerline',
+        anchor: 'formed-tube-centerline', sizingTool: 'tubeArc',
+        table: [
+          ['Bend callout', 'Dimension to use'],
+          ['36 mm inside radius on an 8 mm tube', 'Add half the tube diameter to obtain the 40 mm centerline radius. Using 36 mm directly makes a quarter-turn arc about 6.28 mm too short.'],
+          ['40 mm radius already marked to the centerline', 'Enter 36 mm as the inside radius for an 8 mm tube. Adding the tube radius again overstates the bend length.'],
+          ['Drawing dimensions run to a theoretical sharp corner', 'For a 90° bend, deduct one centerline radius from each corner dimension before using the straight lengths. Confirm both runs reach the tangent points.'],
+        ],
+        tableNote: 'For a circular bend, arc length equals centerline radius × turn angle × π / 180. The developed path includes any cold sections. Use only the active length for watt density.',
         answer: 'Use the centerline bend radius between tangent points. Add the two straight tangent lengths and the arc without counting the corner twice.',
         selectionCase: 'At 50 mm radius with the same tangent lengths the path grows by 15.71 mm. Redraw terminal positions and cold sections and confirm the permitted forming radius for the selected tube.',
         links: [
@@ -13294,7 +13329,14 @@ export const products = [
       'How many finished MI leads can a stock coil provide?',
       'A 25 m usable coil yields ten 2.5 m blanks. A 2.45 m finished lead needing 40 mm trim at each end takes 2.53 m per blank, so only nine complete leads fit.',
       {
-        anchor: 'mi-cable-cut-yield',
+        anchor: 'mi-cable-cut-yield', sizingTool: 'cableBlanks',
+        table: [
+          ['Stock decision', 'Production consequence'],
+          ['Allow another 2 mm per lead for cutting', 'Each lead consumes 2,532 mm. Ten leads need 25.32 m. Cutting nine from a 25 m coil leaves 2,212 mm, too short for another lead.'],
+          ['Only split coils are available', 'Calculate each coil separately. Lengths of 13.5 m and 11.82 m total 25.32 m but yield only five and four complete leads respectively.'],
+          ['A cut end needs extra cleanup', 'Deduct the damaged section from usable stock and rerun the calculation. Record any additional per-piece preparation separately from the one-time discard.'],
+        ],
+        tableNote: 'The shortfall assumes continuous stock. A separate offcut equal to the shortfall cannot complete an unspliced lead. Exclude transition fittings and flexible tails from finished MI length.',
         answer: 'Include the material removed for end preparation and seal inspection on each piece. Count complete cuts before reserving stock for a production lot.',
         selectionCase: 'Ten finished leads would need at least 25.30 m before cutting losses. Confirm end preparation with the assembler and specify the insulation resistance test after resealing.',
         links: [
