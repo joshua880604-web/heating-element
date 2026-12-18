@@ -1,0 +1,127 @@
+import { entries } from './products.mjs';
+import { locales } from './labels.mjs';
+import { model } from './engineering.mjs';
+import { localizedResult } from '../../public/local-tools.js';
+
+const names = { en:'English', de:'Deutsch', es:'Español', 'pt-BR':'Português (BR)' };
+const slug = text => text.toLowerCase().replaceAll('ß','ss').replaceAll('ä','ae').replaceAll('ö','oe').replaceAll('ü','ue').normalize('NFD')
+  .replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const families = ['heaters','probes','controls'];
+
+export function international({ lookup, origin, escape:e, btn, icon, photo, photoToneStyle, homeImage, email, whatsApp }) {
+  const byPath = new Map();
+  const editions = locales.map(loc => {
+    const {i,t,catalog} = loc;
+    const items = entries.map(([id,key,values,...translations]) => {
+      const product = lookup.get(id);
+      if (!product || !photo(product)) throw new Error('Missing product or photo ' + id);
+      const [name,intro,review,spec] = translations[i].split('|');
+      const group = product.path.startsWith('/heating-elements/') ? 'heaters'
+        : product.path.startsWith('/thermocouples/') ? 'probes' : 'controls';
+      const tool = model(key,i);
+      if (!spec || tool.fields.length !== values.length) throw new Error('Incomplete translation ' + id);
+      return {id,key,values,name,intro,review,spec,group,product,tool,path:catalog+slug(name)+'/', image:'/assets/'+product.image+'.webp'};
+    });
+    return {...loc, items};
+  });
+  function register(en, get) {
+    const versions = {en};
+    for (const loc of editions) versions[loc.lang] = get(loc);
+    for (const [lang,path] of Object.entries(versions)) {
+      if (!path || byPath.has(path)) throw new Error('Invalid language path ' + path);
+      byPath.set(path, { lang,versions });
+    }
+  }
+  register('/', l=>l.home);
+  register('/products/', l=>l.catalog);
+  register('/calculators/', l=>l.tools);
+  register('/request-a-quote/', l=>l.ask);
+  for (const [id] of entries) register(lookup.get(id).path,l=>l.items.find(p=>p.id===id).path);
+
+  function alternates(path) {
+    if (!origin || !byPath.has(path)) return '';
+    const {versions} = byPath.get(path);
+    return Object.entries({...versions,'x-default':versions.en}).map(([lang,route]) =>
+      `<link rel="alternate" hreflang="${lang}" href="${e(origin+route)}">`).join('\n');
+  }
+
+  function languages(path) {
+    const {lang,versions} = byPath.get(path) || byPath.get('/products/');
+    const label = editions.find(l=>l.lang===lang)?.t.language || (byPath.has(path) ? 'Language' : 'Product catalogs');
+    return `<nav class="languages" aria-label="${label}"${versions.en==='/request-a-quote/' && byPath.has(path) ? ' data-local-products="'+entries.map(([id])=>id).join(' ')+'"' : ''}><div class="container">${icon('globe')}<span>${label}</span>${Object.entries(versions).map(([code,url]) =>
+      code===lang ? `<strong lang="${code}" aria-current="true">${names[code]}</strong>` :
+      `<a lang="${code}" href="${url}">${names[code]}</a>`).join('')}</div></nav>`;
+  }
+
+  async function publish(page) {
+    for (const loc of editions) {
+      const {lang,t,home,catalog,tools,ask,items} = loc;
+      const rfq = item => ask+'?product='+item.id;
+      const localPage = (path,title,description,body,options={}) =>
+        page(path,title,description,body,{...options,loc});
+      const cards = list => `<div class="product-grid">${list.map(p=>`<article class="product-card">
+        <a class="card-link" href="${p.path}"><div class="card-image"${photoToneStyle(p.product)}><img src="${p.image}" alt="" loading="lazy" width="512" height="512"></div>
+        <div class="card-body"><p class="card-category">${t[p.group]}</p><h3>${e(p.name)}</h3><p>${e(p.intro)}</p><span class="card-action">${t.detail} ${icon('arrow')}</span></div></a>
+      </article>`).join('')}</div>`;
+      const crumb = item => `<nav class="breadcrumb"><ol><li><a href="${home}">${t.home}</a></li><li><a href="${catalog}">${t.catalog}</a></li><li aria-current="page">${e(item.name)}</li></ol></nav>`;
+      const heading = (title,desc)=>`<section class="page-intro"><div class="container"><p class="eyebrow">${t.tagline}</p><h1>${e(title)}</h1><p class="intro-copy">${e(desc)}</p></div></section>`;
+      const featured = ['cartridge-heaters','tubular-heaters','immersion-heaters','thermocouples','rtd','pid-temperature-controllers']
+        .map(id=>items.find(item=>item.id===id));
+      await localPage(home,t.homeTitle,t.intro,`
+        <section class="hero"><div class="container hero-inner"><p class="eyebrow hero-eyebrow">${t.tagline}</p>
+        <h1>${t.hero}<br><span>${t.highlight}</span></h1><p class="hero-copy">${t.intro}</p>
+        <div class="actions">${btn(t.ask,ask)}${btn(t.browse,catalog,'outline')}</div></div>
+        <img class="hero-image" width="2172" height="724" fetchpriority="high" alt="${t.tagline}" src="${homeImage}"></section>
+        <section class="section catalog-section"><div class="container"><h2>${t.featured}</h2>${cards(featured)}
+        <div class="actions">${btn(t.browse,catalog)}${btn(t.tools,tools,'secondary')}</div></div></section>`,{image:homeImage,items:featured});
+      const jumps = `<div class="container locale-jumps">${families.map(group=>`<a href="#${group}">${t[group]}</a>`).join('')}</div>`;
+      await localPage(catalog,t.productsTitle,t.productsIntro,heading(t.productsTitle,t.productsIntro)+jumps+
+        families.map(group=>`<section class="section locale-group" id="${group}"><div class="container"><h2>${t[group]}</h2>${cards(items.filter(p=>p.group===group))}</div></section>`).join(''),
+        {type:'CollectionPage',trail:[[t.catalog,catalog]],items});
+      await localPage(tools,t.toolsTitle,t.toolsIntro,heading(t.toolsTitle,t.toolsIntro)+jumps+
+        families.map(group=>`<section class="section locale-group" id="${group}"><div class="container"><h2>${t[group]}</h2><div class="resource-grid">${items.filter(p=>p.group===group).map(p=>
+          `<a class="spec-card locale-tool" href="${p.path}#calc"><p class="card-category">${p.tool.title} · ${p.tool.unit}</p><h3>${e(p.name)} ${icon('arrow')}</h3></a>`).join('')}</div></div></section>`).join(''),
+        {type:'CollectionPage',trail:[[t.tools,tools]],items:items.map(p=>({name:p.tool.title+' · '+p.name,path:p.path+'#calc'}))});
+      for (const item of items) {
+        const {id,key,name,values,group,product,tool,path,intro,review,spec,image} = item;
+        const nf = n => n.toLocaleString(lang,{useGrouping:false,maximumFractionDigits:3});
+        const result = localizedResult(key,values,lang).formatted+' '+tool.unit;
+        const sample = tool.fields.map(({symbol,u},n)=>symbol+' = '+nf(values[n])+' '+u).join(' · ');
+        const related = items.filter(p=>p.id!==id && p.group===group)
+          .sort((a,b)=>Number(product.related?.includes(b.id) || false)-Number(product.related?.includes(a.id) || false)).slice(0,3);
+        const pageTitle = name.length > 41 ? name : name + ' – ' + t.spec;
+        await localPage(path,pageTitle,intro,`
+          <section class="detail-hero"><div class="container">${crumb(item)}<div class="detail-grid"><div>
+            <p class="eyebrow">${t[group]}</p><h1>${e(name)}</h1><p class="intro-copy">${e(intro)}</p>
+            <div class="actions">${btn(t.ask,rfq(item))}${btn(t.example,'#calc','secondary')}</div></div>
+            <figure class="detail-image"${photoToneStyle(product)}><img src="${image}" alt="${e(name)}" width="512" height="512"></figure></div></div></section>
+          <section class="section"><div class="container"><div class="spec-grid">
+            <article class="spec-card"><h2>${t.spec}</h2><p>${e(review)}</p><a class="card-action" href="${product.path}" hreflang="en">${t.full} ${icon('arrow')}</a></article>
+            <article class="spec-card"><h2>${t.request}</h2><ul><li>${e(spec)}</li><li>${group==='heaters'? t.heaterSpec:t.sensorSpec}</li><li>${t.docs}</li></ul></article>
+          </div>
+          <section id="calc" class="spec-card local-calc"><div><p class="eyebrow">${t.example}</p><h2>${tool.title}</h2>
+            <p class="local-formula">${e(tool.formula)}</p><p>${e(sample)}</p><p><strong>≈ ${result}</strong></p><p>${e(tool.note)}</p></div>
+            <form hidden data-local-tool="${key}" data-unit="${tool.unit}" data-title="${e(tool.title)}" data-invalid="${t.invalid}">
+              <div class="form-grid">${tool.fields.map(({label,symbol,u,min,max},n)=>`<label>${e(label)} · ${symbol} (${u})<input name="v${n}" inputmode="${min<0?'text':'decimal'}" data-low="${min}" data-high="${max}" value="${nf(values[n])}" required maxlength="18"><small>${max === 1e6 ? '≥ '+nf(min) : nf(min)+' – '+nf(max)} ${u}</small></label>`).join('')}</div>
+              <p class="form-hint">${t.help}</p><button class="button button-primary">${t.calc}</button>
+              <output class="calculator-result" aria-live="polite"></output><a class="button button-secondary" href="${rfq(item)}" hidden>${t.use} ${icon('arrow')}</a>
+            </form></section>
+          <section class="locale-related"><h2>${t.related}</h2>${cards(related)}</section></div></section>`,
+          {image,quoteProduct:id,type:'ItemPage',trail:[[t.catalog,catalog],[name,path]]});
+      }
+      await localPage(ask,t.ask,t.rfqIntro,heading(t.ask,t.rfqIntro)+`
+        <section class="section"><div class="container quote-grid">
+          <form class="spec-card" hidden data-local-rfq data-email="${e(email)}" data-whatsapp="${whatsApp}" data-confirm="${t.confirm}" data-long="${t.long}" data-invalid="${t.invalid}" data-title="${t.ask}">
+            <div class="form-grid">
+            ${['name','email','company','country'].map(key=>`<label>${t[key]}<input autocomplete="${key==='company'?'organization':key==='country'?'country-name':key}" name="${key}" maxlength="150" ${key==='email'?'type="email" required':key==='name'?'required':''}></label>`).join('')}
+            <label>${t.product}<select name="product"><option value="other">${t.other}</option>${items.map(p=>`<option value="${p.id}">${e(p.name)}</option>`).join('')}</select></label>
+            <label>${t.quantity}<input name="quantity" inputmode="numeric" maxlength="20"></label>
+            <label class="full">${t.requirements}<textarea name="requirements" rows="7" required maxlength="6000"></textarea></label></div>
+            <div class="actions"><button class="button button-primary" value="email">${t.mail}</button><button class="button button-secondary" value="whatsapp">WhatsApp</button><button class="button button-secondary" value="save">${t.download}</button></div>
+            <p role="status"></p></form>
+          <aside class="spec-card"><h2>${t.contact}</h2><p>${t.docs}</p><div class="sales-contacts"><a href="mailto:${e(email)}">${e(email)}</a><a href="${whatsApp}">WhatsApp</a></div></aside>
+        </div></section>`,{type:'ContactPage',trail:[[t.ask,ask]]});
+    }
+  }
+  return { alternates, languages, publish, locales };
+}

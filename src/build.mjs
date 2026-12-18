@@ -1,3 +1,4 @@
+import { international } from './locales/pages.mjs';
 import { calculatorDirectory } from './calculator-directory.mjs';
 import { stageSelection } from './heater-duty.mjs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -257,8 +258,8 @@ function photoFigure({ image, width, height, alt, caption, href }) {
   </figure>`;
 }
 
-function brandMark() {
-  return `<a class="brand" href="/" aria-label="${escape(brand)} home"><img src="/assets/mark.svg" width="38" height="38" alt=""><span>${escape(brand.toUpperCase())}<small>INDUSTRIAL HEATING</small></span></a>`;
+function brandMark(loc) {
+  return `<a class="brand" href="${loc?.home || '/'}" aria-label="${escape(brand)} ${loc?.t.home || 'home'}"><img src="/assets/mark.svg" width="38" height="38" alt=""><span>${escape(brand.toUpperCase())}<small>INDUSTRIAL HEATING</small></span></a>`;
 }
 
 function salesContacts() {
@@ -268,7 +269,9 @@ function salesContacts() {
   </address>`;
 }
 
-function searchMetadata({ path, title, description, trail, type, article, image, photos, items, terms, faq }) {
+const intl = international({ lookup, origin, escape, btn, icon, photo, photoToneStyle, homeImage, email, whatsApp });
+
+function searchMetadata({ loc, path, title, description, trail, type, article, image, photos, items, terms, faq }) {
   if (!origin) return '';
 
   const url = origin + path;
@@ -280,7 +283,7 @@ function searchMetadata({ path, title, description, trail, type, article, image,
     url,
     name: title,
     description,
-    inLanguage: 'en',
+    inLanguage: loc?.lang || 'en',
     isPartOf: { '@id': websiteId },
     ...(trail.length ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}),
     ...(image ? { primaryImageOfPage: { '@type': 'ImageObject', url: origin + image } } : {}),
@@ -315,7 +318,7 @@ function searchMetadata({ path, title, description, trail, type, article, image,
     '@id': websiteId,
     url: origin + '/',
     name: brand,
-    inLanguage: 'en',
+    inLanguage: ['en', ...intl.locales.map(l => l.lang)],
     publisher: { '@id': organizationId },
   }];
 
@@ -327,7 +330,7 @@ function searchMetadata({ path, title, description, trail, type, article, image,
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': url + '#breadcrumb',
-      itemListElement: [['Home', '/'], ...trail].map(([name, href], index) => ({
+      itemListElement: [[loc?.t.home || 'Home', loc?.home || '/'], ...trail].map(([name, href], index) => ({
         '@type': 'ListItem',
         position: index + 1,
         name,
@@ -450,11 +453,14 @@ if (location.origin === '${analyticsOrigin}') {
 }
 </script>` : '';
 
-function layout({ path, title, description, body, trail, type, article, image, photos, items, terms, faq, quoteProduct }) {
-  const navigation = nav.map(([href, name, active]) => `<a href="${href}"${active(path) ? ' aria-current="page"' : ''}>${name}</a>`).join('');
-  const quoteHref = quoteLink(quoteProduct);
+function layout({ loc, path, title, description, body, trail, type, article, image, photos, items, terms, faq, quoteProduct }) {
+  const t = loc?.t;
+  const localNav = loc && ['home','catalog','tools'].map(k => [loc[k], t[k], p => p === loc[k] || (k === 'catalog' && p.startsWith(loc.catalog))]);
+  const navigation = (localNav || nav).map(([href, name, active]) => `<a href="${href}"${active(path) ? ' aria-current="page"' : ''}>${name}</a>`).join('');
+  const quoteHref = loc ? loc.ask + (quoteProduct ? '?product=' + quoteProduct : '') : quoteLink(quoteProduct);
+  const logo = brandMark(loc);
   return `<!doctype html>
-<html lang="en">
+<html lang="${loc?.lang || 'en'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -463,46 +469,52 @@ function layout({ path, title, description, body, trail, type, article, image, p
 <title>${escape(title)} | ${escape(brand)}</title>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
-${searchMetadata({ path, title, description, trail, type, article, image, photos, items, terms, faq })}
-${path === '/' ? `<link rel="preload" as="image" href="${homeImage}">` : ''}
+${intl.alternates(path)}
+${searchMetadata({ loc, path, title, description, trail, type, article, image, photos, items, terms, faq })}
+${path === '/' || path === loc?.home ? `<link rel="preload" as="image" href="${homeImage}">` : ''}
 ${analyticsTag}
 <script type="module" src="/site.js"></script>
+${loc && (path === loc.ask || quoteProduct) ? '<script type="module" src="/local-page.js"></script>' : ''}
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">${t?.skip || 'Skip to content'}</a>
 ${symbols}
 ${photoFilters}
+${intl.languages(path)}
 <header class="site-header">
   <div class="container header-inner">
-    ${brandMark()}
-    <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="header-nav" aria-label="Open menu">${icon('menu')}</button>
-    <nav class="site-nav" id="header-nav" aria-label="Main navigation">${navigation}</nav>
-    <div class="header-actions"><a class="icon-button search-link" href="/products/?search=1" aria-label="Search products">${icon('search')}</a>${btn('Request a Quote', quoteHref, 'primary', 'external')}</div>
+    ${logo}
+    <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="header-nav" aria-label="${t?.menu || 'Open menu'}">${icon('menu')}</button>
+    <nav class="site-nav" id="header-nav" aria-label="${t?.menu || 'Main navigation'}">${navigation}</nav>
+    <div class="header-actions">${loc ? btn(t.ask,quoteHref,'primary','external') : `<a class="icon-button search-link" href="/products/?search=1" aria-label="Search products">${icon('search')}</a>${btn('Request a Quote', quoteHref, 'primary', 'external')}`}</div>
   </div>
 </header>
 <main id="main">${body}</main>
 <footer class="site-footer">
   <div class="container footer-grid">
-    <div>${brandMark()}<p>${escape(companyName)}<br><span lang="zh-CN">${escape(chineseCompanyName)}</span></p></div>
+    <div>${logo}<p>${escape(companyName)}<br><span lang="zh-CN">${escape(chineseCompanyName)}</span></p></div>
+    ${loc ? `<nav aria-label="${t.catalog}"><strong>${t.catalog}</strong>${['heaters','probes','controls'].map(key=>`<a href="${loc.catalog}#${key}">${t[key]}</a>`).join('')}</nav>
+    <nav aria-label="${t.menu}"><strong>${t.menu}</strong><a href="${loc.tools}">${t.tools}</a><a href="${quoteHref}">${t.ask}</a><a href="/products/" hreflang="en">${t.all}</a></nav>
+    <div class="footer-contact"><strong>${t.contact}</strong><address class="sales-contacts"><a href="mailto:${escape(email)}">${escape(email)}</a><a href="${whatsApp}">WhatsApp ${whatsAppNumber}</a></address></div>` : `
     <nav aria-label="Product families"><strong>Products</strong><a href="/thermocouples/">Industrial Thermocouples</a><a href="/heating-elements/tubular-heaters/">Tubular Heaters</a><a href="/heating-elements/">Heating Elements</a></nav>
     <nav aria-label="Footer navigation"><strong>Explore</strong><a href="/applications/">Applications</a><a href="/guides/">Guides</a><a href="${calculatorsPath}">Calculators</a><a href="/glossary/">Glossary</a><a href="/about-us/">About Us</a><a href="${escape(quoteHref)}">Request a Quote</a></nav>
-    <div class="footer-contact"><strong>Contact Sales</strong>${salesContacts()}</div>
+    <div class="footer-contact"><strong>Contact Sales</strong>${salesContacts()}</div>`}
   </div>
-  <div class="container footer-bottom"><small>© ${new Date().getUTCFullYear()} ${escape(brand)}</small><small>Made to specification</small></div>
+  <div class="container footer-bottom"><small>© ${new Date().getUTCFullYear()} ${escape(brand)}</small><small>${t?.tagline || 'Made to specification'}</small></div>
 </footer>
-<button class="icon-button back-to-top" type="button" aria-label="Back to top" hidden>${icon('arrow')}</button>
+<button class="icon-button back-to-top" type="button" aria-label="${t?.top || 'Back to top'}" hidden>${icon('arrow')}</button>
 </body>
 </html>`;
 }
 
 async function page(path, title, description, body, {
-  trail = [], type = 'WebPage', article, image, photos = [], items = [], terms = [], faq = [], quoteProduct,
+  loc, trail = [], type = 'WebPage', article, image, photos = [], items = [], terms = [], faq = [], quoteProduct,
 } = {}) {
   pageDescriptions.set(path, description);
   if (origin || recording) pageHashes.set(path, fingerprint(body));
   const destination = resolve(dist, '.' + path, 'index.html');
   await mkdir(dirname(destination), { recursive: true });
-  await writeFile(destination, layout({ path, title, description, body, trail, type, article, image, photos, items, terms, faq, quoteProduct }));
+  await writeFile(destination, layout({ loc, path, title, description, body, trail, type, article, image, photos, items, terms, faq, quoteProduct }));
 }
 
 function crumb(items) {
@@ -1592,16 +1604,20 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
 <script type="application/json" id="quote-product-data">${JSON.stringify({ categories: quoteCategories, families: quoteFamilies.map(({ prefixes, ids, ...type }) => type), products: quoteCatalog }).replaceAll('<', '\\u003c')}</script>
 `, { trail: quoteTrail, type: 'ContactPage' });
 
-const robots = 'User-agent: *\nAllow: /\n' + (origin ? `Sitemap: ${origin}/sitemap.xml\n` : '');
+await intl.publish(page);
+const maps = [['sitemap.xml', () => true], ...intl.locales.map(l => ['sitemap-' + l.lang.toLowerCase() + '.xml', path => path.startsWith(l.home)])];
+const robots = 'User-agent: *\nAllow: /\n' + (origin ? maps.map(([file])=>`Sitemap: ${origin}/${file}\n`).join('') : '');
 await writeFile(resolve(dist, 'robots.txt'), robots);
 const dates = origin || recording ? sitemapDates(pageHashes, revisionArgs) : new Map();
 if (origin) {
-  const urlset = [...pageDescriptions.keys()].map(path => {
-    const date = dates.get(path);
-    const lastmod = date ? `<lastmod>${date}</lastmod>` : '';
-    return `<url><loc>${escape(origin + path)}</loc>${lastmod}</url>`;
-  }).join('\n');
-  await writeFile(resolve(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urlset + '\n</urlset>\n');
+  for (const [file, include] of maps) {
+    const urlset = [...pageDescriptions.keys()].filter(include).map(path => {
+      const date = dates.get(path);
+      const lastmod = date ? `<lastmod>${date}</lastmod>` : '';
+      return `<url><loc>${escape(origin + path)}</loc>${lastmod}</url>`;
+    }).join('\n');
+    await writeFile(resolve(dist, file), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urlset + '\n</urlset>\n');
+  }
 
   const sections = [
     ['Website and product catalog', [

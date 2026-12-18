@@ -10,7 +10,7 @@ function trackInquiry(eventName, productId, sourcePage) {
 if (window.gtag) {
   document.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!link || link.origin !== location.origin || link.pathname !== '/request-a-quote/') return;
+    if (!link || link.origin !== location.origin || !['/request-a-quote/','/de/angebot/','/es/cotizacion/','/pt-br/orcamento/'].includes(link.pathname)) return;
     const productId = new URLSearchParams(link.search).get('product');
     trackInquiry('quote_click', productId, location.pathname);
   });
@@ -21,7 +21,7 @@ const nav = document.querySelector('#header-nav');
 
 function setMenu(open) {
   menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  if (document.documentElement.lang === 'en') menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
   nav.classList.toggle('is-open', open);
 }
 
@@ -119,6 +119,21 @@ if (checklist && navigator.clipboard?.writeText) {
 }
 
 const quote = document.querySelector('.quote-form');
+const languageLinks = document.querySelector('.languages[data-local-products]');
+if (languageLinks) {
+  const ids = new Set(languageLinks.dataset.localProducts.split(' '));
+  const initial = new URLSearchParams(location.search).get('product');
+  const estimate = new URLSearchParams(location.hash.slice(1)).get('estimate');
+  function syncSelection(product) {
+    for (const link of languageLinks.querySelectorAll('a')) {
+      link.search = ids.has(product) ? new URLSearchParams({ product }) : '';
+      link.hash = ids.has(product) && product === initial && estimate && estimate.length < 1500
+        ? new URLSearchParams({ estimate }) : '';
+    }
+  }
+  syncSelection(initial);
+  document.querySelector('select[name="product"]')?.addEventListener('change', event => syncSelection(event.target.value));
+}
 if (quote) {
   const product = quote.querySelector('#quote-product');
   const specs = quote.querySelector('#spec-hint');

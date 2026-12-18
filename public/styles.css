@@ -2053,3 +2053,47 @@ html:has([data-glossary]) {
   min-height: 44px;
   font-size: 0.9rem;
 }
+
+/* The language links stay outside the sticky header and work without scripts. */
+.languages { color: #d6dfe5; background: var(--dark); font-size: 12px; }
+.languages .container { display:flex; justify-content:flex-end; align-items:center; gap:18px; flex-wrap:wrap; }
+.languages svg, .locale-tool svg { width:16px; height:16px; }
+.languages span { margin-left:-11px; margin-right:4px; }
+.languages a, .languages strong { display:inline-block; padding:8px 0; }
+.languages strong, .languages a:hover { color:#ff976f; }
+html:not([lang=en]) :is(h1,h2,h3,.spec-card,.form-grid label,.breadcrumb) { overflow-wrap:anywhere; hyphens:auto; }
+html:not([lang=en]) .hero h1 { font-size:clamp(2.5rem,5.4vw,4.8rem); }
+html:not([lang=en]) .hero-inner { max-width:1240px; }
+html:not([lang=en]) .hero::before { background:linear-gradient(90deg,#10171d 10%,#10171de6 32%,#10171d33 75%); }
+html:not([lang=en]) .detail-grid>*,
+html:not([lang=en]) .spec-grid>*,
+html:not([lang=en]) .form-grid>*,
+html:not([lang=en]) .quote-grid>*,
+.local-calc > * { min-width:0; }
+html:not([lang=en]) .spec-card p { margin-top:12px; color:var(--muted); }
+html:not([lang=en]) .card-action { margin-top:18px; }
+html:not([lang=en]) h2 + :is(.product-grid,.resource-grid) { margin-top:24px; }
+.locale-jumps { display:flex; flex-wrap:wrap; gap:8px 24px; padding-top:28px; }
+.locale-jumps a, .locale-tool:hover { color:var(--accent-dark); text-decoration:underline; text-underline-offset:4px; }
+.locale-group { padding-top:38px; padding-bottom:28px; }
+.locale-tool svg { vertical-align:middle; color:var(--accent); }
+.locale-related { margin-top:48px; }
+.local-calc { display:grid; grid-template-columns:1fr 1.2fr; gap:30px; margin-top:24px; background:var(--soft); }
+.local-calc .local-formula { font-size:18px; font-weight:700; color:var(--ink); }
+.local-calc small { font-size:12px; color:var(--muted); font-weight:400; }
+.local-calc [aria-invalid=true] { border:2px solid var(--accent-dark); }
+.local-calc :is(button, .calculator-result:not(:empty)) { margin-top:16px; }
+.local-calc .calculator-result:not(:empty) { display:block; margin-bottom:12px; font-weight:700; }
+@media(max-width:790px) {
+  .local-calc { grid-template-columns:1fr; }
+  .languages .container { gap:12px; justify-content:center; font-size:11px; }
+  .languages span, .languages svg { display:none; }
+  html:not([lang=en]) .hero::before { background:linear-gradient(100deg,#10171dfa,#10171da6); }
+  html:not([lang=en]) .detail-hero h1 { font-size:clamp(1.9rem,7vw,2.8rem); }
+}
+@media(max-width:420px) {
+  html:not([lang=en]) .header-actions .button svg { display:none; }
+  html:not([lang=en]) .header-actions .button { white-space:normal; line-height:1.25; text-align:center; max-width:108px; }
+  html:not([lang=en]) .brand { font-size:15px; gap:5px; }
+  html:not([lang=en]) .brand small { font-size:6px; }
+}
