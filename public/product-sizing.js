@@ -1,3 +1,4 @@
+import { serviceChecks } from './service-checks.js';
 import { applicationChecks } from './application-checks.js';
 import { replacementChecks } from './replacement-checks.js';
 import { heaterDuty } from './heater-duty.js';
@@ -9,6 +10,7 @@ import { heaterSelectionTools } from './heater-selection.js';
 
 // The build and the browser share the input definitions and calculator limits.
 export const sizingTools = {
+  ...serviceChecks,
   ...applicationChecks,
   ...replacementChecks,
   ...heaterSelectionTools,

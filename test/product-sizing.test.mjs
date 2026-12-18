@@ -1167,3 +1167,58 @@ test('isolated pressure rise converts micropascals and liters consistently', () 
   assert.equal(check('vacuumRise', { end: 2.001 }).change, 0.001);
   for (const change of [{ end: 1 }, { seconds: 0 }, { volume: 0 }]) assert.throws(() => check('vacuumRise', change), RangeError);
 });
+
+test('probe shift uses both corrected references and preserves the direction of change', () => {
+  const example = check('probeShift');
+  assert.deepEqual([example.initialError, example.laterError, example.change], [0.8, 2.8, 2]);
+  assert.equal(check('probeShift', { initial: -50.1, refInitial: -50, later: -50.2, refLater: -50.1 }).change, 0);
+  assert.equal(check('probeShift', { later: 801.299 }).change, -0.001);
+  assert.equal(check('probeShift', { later: 799.7 }).change, -1.6);
+});
+
+test('cycle exposure includes final off time without assuming acceleration', () => {
+  const pulse = check('cycleExposure', { cycles: 1000, on: 0.9, off: 3.4 });
+  assert.equal(pulse.energized, 0.25);
+  assert.equal(pulse.elapsed, 4300 / 3600);
+  assert.ok(Math.abs(pulse.duty - 900 / 43) < 1e-12);
+  const slower = check('cycleExposure', { on: 60, off: 240 });
+  assert.equal(slower.energized, 20);
+  assert.equal(slower.elapsed, check('cycleExposure').elapsed);
+  assert.equal(check('cycleExposure', { off: 0 }).duty, 100);
+  assert.match(check('cycleExposure', { on: 86400, off: 0.001 }).message, /> 99.9999%/);
+  assert.throws(() => check('cycleExposure', { cycles: 10.1 }), /whole/);
+  assert.throws(() => check('cycleExposure', { on: 0 }), RangeError);
+});
+
+test('water heat gain uses kWh and flags inconsistent input before rounding', () => {
+  const batch = check('bathEnergy');
+  assert.ok(Math.abs(batch.gain - 2508 / 3600) < 1e-12);
+  assert.ok(Math.abs(batch.share - 100 * 2508 / 3060) < 1e-12);
+  const balanced = { mass: 6, start: 10, end: 40, meter: 0.209 };
+  assert.equal(check('bathEnergy', balanced).share, 100);
+  assert.doesNotMatch(check('bathEnergy', balanced).message, /Above/);
+  assert.match(check('bathEnergy', { ...balanced, end: 40.001 }).message, /Above/);
+  assert.throws(() => check('bathEnergy', { end: 20 }), RangeError);
+  assert.throws(() => check('bathEnergy', { meter: 0 }), RangeError);
+});
+
+test('uniform cylindrical scale uses bare surface area and radial thickness', () => {
+  const perMetre = 5 * 10000 * Math.PI * 0.01;
+  const resistance = Math.log(11 / 10) / (2 * Math.PI);
+  const { drop } = check('scaleDrop');
+  assert.ok(Math.abs(drop - perMetre * resistance) < 1e-12);
+  assert.equal(check('scaleDrop', { scale: 0 }).drop, 0);
+  assert.equal(check('scaleDrop', { conductivity: 0.5 }).drop, 2 * drop);
+  assert.ok(Math.abs(check('scaleDrop', { loading: 4 }).drop - 0.8 * drop) < 1e-12);
+  assert.throws(() => check('scaleDrop', { conductivity: 0 }), RangeError);
+});
+
+test('batch comparisons use average power, full time and the tubular energy baseline', () => {
+  const example = check('ptcBatch');
+  assert.equal(example.ptc, 0.12);
+  assert.equal(example.tube, 0.1);
+  assert.ok(Math.abs(example.delta - 20) < 1e-12);
+  assert.equal(check('ptcBatch', { ptcTime: 20 }).delta, 0);
+  assert.match(check('ptcBatch', { ptcTime: 10 }).message, /50% less/);
+  assert.throws(() => check('ptcBatch', { tubeTime: 0 }), RangeError);
+});
