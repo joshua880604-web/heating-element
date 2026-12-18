@@ -1289,3 +1289,112 @@ test('slot direction and half-micron clearance stay exact at contact', () => {
   assert.throws(() => check('stripSlot', { shank: 11.001 }), /larger/);
   assert.throws(() => check('stripSlot', { offset: -2.001 }), /outside/);
 });
+
+test('bolt window separates missing full threads from bottom interference', () => {
+  const fit = check('lugEngagement');
+  assert.deepEqual([fit.min, fit.max, fit.engagement, fit.clearance], [17.5, 20, 8.5, 5]);
+  assert.equal(check('lugEngagement', { bolt: 17.5 }).engagement, 10);
+  assert.equal(check('lugEngagement', { bolt: 20 }).clearance, 1);
+  assert.match(check('lugEngagement', { bolt: 20.001 }).message, /below requirement/);
+  assert.match(check('lugEngagement', { bolt: 21.001 }).message, /bottoms/);
+  assert.match(check('lugEngagement', { depth: 11 }).message, /No feasible/);
+  assert.throws(() => check('lugEngagement', { stack: 16 }), /reach/);
+});
+
+test('pipe OD interval uses radial build twice and detects partial coverage', () => {
+  const { low, high, covered } = check('clampRange');
+  assert.deepEqual([low, high, covered], [56, 62, false]);
+  assert.equal(check('clampRange', { min: 56, max: 62 }).covered, true);
+  assert.match(check('clampRange', { min: 62.001 }).message, /No overlap/);
+  assert.throws(() => check('clampRange', { thick: 55 }), RangeError);
+  assert.throws(() => check('clampRange', { thin: 28 }), RangeError);
+});
+
+test('shoe curvature uses lateral junction offset and retains tiny gaps', () => {
+  const { edge, junction } = check('magneticGap');
+  assert.ok(Math.abs(edge - (50 - Math.sqrt(2400))) < 1e-12);
+  assert.ok(Math.abs(junction - (50 - Math.sqrt(2436))) < 1e-12);
+  assert.equal(check('magneticGap', { offset: 0 }).junction, 0);
+  assert.equal(check('magneticGap', { width: 100, offset: 50 }).junction, 50);
+  assert.ok(check('magneticGap', { od: 100000, offset: 0.001 }).junction > 0);
+  assert.throws(() => check('magneticGap', { offset: 10.001 }), RangeError);
+  assert.throws(() => check('magneticGap', { width: 100.001 }), RangeError);
+});
+
+test('sanitary projection uses the thickest seal at minimum reach', () => {
+  const { low, high, reserve } = check('sanitaryReach');
+  assert.deepEqual([low, high, reserve], [22, 23, -1]);
+  assert.equal(check('sanitaryReach', { reach: 76 }).reserve, 0);
+  assert.match(check('sanitaryReach', { reach: 52.999 }).message, /recessed/);
+  assert.throws(() => check('sanitaryReach', { thin: 3.001 }), RangeError);
+});
+
+test('plug clearance uses both grip half-widths and separate extraction space', () => {
+  assert.equal(check('plugPitch').gap, 0.5);
+  assert.equal(check('plugPitch', { right: 16 }).reserve, 0);
+  assert.equal(check('plugPitch', { left: 19 }).gap, -1);
+  assert.equal(check('plugPitch', { right: 19.001 }).required, 19.5005);
+});
+
+test('splice cover includes end allowances for nested, overlapping and separated sleeves', () => {
+  const { span, overlap, needed, reserve } = check('spliceCover');
+  assert.deepEqual([span, overlap, needed, reserve], [38, 6, 48, -3]);
+  assert.equal(check('spliceCover', { offset: 13 }).reserve, 0);
+  assert.equal(check('spliceCover', { offset: 22 }).needed, 54);
+  assert.equal(check('spliceCover', { offset: 23 }).overlap, 0);
+  const nested = check('spliceCover', { offset: 1, second: 4 });
+  assert.deepEqual([nested.span, nested.overlap], [22, 4]);
+});
+
+test('Type S allowances change only the corresponding alloy total', () => {
+  assert.equal(check('alloyOrder').rh, 9.9);
+  assert.equal(check('alloyOrder').pt, 9.6);
+  assert.equal(check('alloyOrder', { positive: 50 }).rh, 9.6);
+  assert.equal(check('alloyOrder', { negative: 110 }).rh, 9.9);
+  assert.throws(() => check('alloyOrder', { pairs: 1.1 }), /whole/);
+});
+
+test('compensating cable range expands each measured extreme by the allowance once', () => {
+  const { lower, upper } = check('compensationRange');
+  assert.deepEqual([lower, upper], [18, -27]);
+  assert.equal(check('compensationRange', { hot: 70 }).upper, 28);
+  assert.equal(check('compensationRange', { cold: -5 }).lower, -7);
+  assert.equal(check('compensationRange', { hot: 98 }).upper, 0);
+  assert.throws(() => check('compensationRange', { cold: 130 }), RangeError);
+});
+
+test('a fixed gland can leave one side short with the correct total length', () => {
+  const { total, internal, external } = check('autoclaveRoute');
+  assert.deepEqual([total, internal, external], [3.4, -0.1, 0.1]);
+  assert.equal(check('autoclaveRoute', { fixed: 1.2 }).external, 0);
+  assert.equal(check('autoclaveRoute', { fixed: 1.201 }).external, -0.001);
+  assert.throws(() => check('autoclaveRoute', { fixed: 3.251 }), RangeError);
+});
+
+test('wall bay minimum and installed right-side shortage use distinct left offsets', () => {
+  const { minimum, right, l, r } = check('cabinetAccess');
+  assert.deepEqual([minimum, right, l, r], [1440, 90, 20, -60]);
+  assert.equal(check('cabinetAccess', { left: 0 }).r, -40);
+  assert.equal(check('cabinetAccess', { body: 1140 }).r, 0);
+  assert.equal(check('cabinetAccess', { body: 1290, box: 0 }).r, -60);
+});
+
+test('lowest center ray switches edges for rising and descending sightlines', () => {
+  const { level, edge, gap } = check('radiantSightline');
+  assert.deepEqual([level, edge, gap], [2.5, 3, -0.3]);
+  const up = check('radiantSightline', { source: 1, target: 4 });
+  assert.deepEqual([up.edge, up.level], [2.5, 2.25]);
+  assert.equal(check('radiantSightline', { height: 2.5 }).gap, 0);
+  assert.equal(check('radiantSightline', { source: 2, target: 2, height: 2 }).gap, 0);
+  assert.throws(() => check('radiantSightline', { near: 3.001 }), RangeError);
+  assert.throws(() => check('radiantSightline', { far: 6.001 }), RangeError);
+});
+
+test('lead exit and bend centerline are checked independently', () => {
+  const { exit, minimum, reserve } = check('leadTransition');
+  assert.deepEqual([exit, minimum, reserve], [6, 60, -5]);
+  const early = check('leadTransition', { transition: 30 });
+  assert.deepEqual([early.exit, early.reserve], [-2, 3]);
+  assert.equal(check('leadTransition', { route: 60 }).reserve, 0);
+  assert.throws(() => check('leadTransition', { radius: 0 }), RangeError);
+});

@@ -1396,7 +1396,13 @@ export const products = [
       'Will the ceramic body seat before the lead transition reaches the housing?',
       'A housing ends 32 mm behind the seat. If the flexible lead transition begins at 38 mm, it clears the housing by 6 mm. A replacement starting at 30 mm puts the transition 2 mm inside.',
       {
-        anchor: 'ceramic-cartridge-shoulder',
+        anchor: 'ceramic-cartridge-shoulder', sizingTool: 'leadTransition',
+        table: [
+          ['Routing constraint', 'Worked replacement check'],
+          ['Straight lead support', 'If the transition starts 38 mm from the seat and needs 12 mm of straight support, the first permitted bend starts at 50 mm.'],
+          ['Right-angle lead exit', 'A 10 mm centerline radius puts the earliest outgoing cable centerline at 60 mm. A channel at 55 mm misses by 5 mm even though the transition clears the housing.'],
+          ['Earlier transition proposed', 'Moving the transition back to 30 mm could shorten the route, but leaves it inside the housing. Review a factory-formed exit and support arrangement before accepting the replacement.'],
+        ],
         answer: 'Dimension the ceramic shoulder, mounting recess and lead transition from the same seat. A matching overall length can hide a different transition position.',
         selectionCase: 'If the lead must turn immediately outside the housing, request the permitted bend point and minimum bend radius. Review the ceramic support and strain relief together.',
         links: [
@@ -2317,10 +2323,17 @@ export const products = [
       'Type J nominal EMF relative to 0 °C is about 5.269 mV at 100 °C and 1.277 mV at 25 °C. A 100 °C junction with 25 °C reference terminals produces about 3.992 mV.',
       {
         anchor: 'type-j-reference-test',
+        table: [
+          ['Bench observation', 'Check at a stable 100 °C measuring junction'],
+          ['Reference terminals warm from 25 to 40 °C', 'The nominal raw signal falls from about 3.992 to 3.210 mV. A correctly compensated Type J channel should still indicate about 100 °C.'],
+          ['Raw millivolt source with instrument compensation active', 'At 25 °C terminals, a direct copper connection to an ideal raw source needs about 3.992 mV for this check. Applying the full 5.269 mV would leave an extra 1.277 mV after compensation.'],
+          ['Simulator in thermocouple mode', 'Follow the simulator lead and reference-junction instructions. Do not manually subtract the 25 °C value again when the specified setup already accounts for the terminals.'],
+        ],
         answer: 'Confirm whether the input or the calibrator is compensating the reference junction. A zero-reference table assumes a different condition from warm instrument terminals.',
         selectionCase: 'For a bench comparison record the terminal temperature, lead material and compensation mode. Use the calibrator procedure for that connection so compensation is applied exactly once.',
         links: [
           ['Type J Nominal Output at a 0 °C Reference Junction', '#reference-output'],
+          ['Compare actual and sensed terminal temperatures', '/guides/cold-junction-compensation/#cjc-calculator'],
         ],
       },
     ],
@@ -2979,7 +2992,13 @@ export const products = [
       'Will a thicker sensor lug leave enough bolt engagement?',
       'A 16 mm under-head length through a 5 mm stack projects 11 mm into the hole. A replacement lug adding 2 mm reduces that projection to 9 mm.',
       {
-        anchor: 'bolt-seat-stack',
+        anchor: 'bolt-seat-stack', sizingTool: 'lugEngagement',
+        table: [
+          ['Fastener check', 'How the drawing changes the decision'],
+          ['Thread entry and bolt tip', 'With 0.5 mm combined non-engaging length, the 9 mm projection leaves 8.5 mm of full engagement. Include chamfers and incomplete threads only once.'],
+          ['Minimum length', 'Add the 7 mm stack, 10 mm required engagement and 0.5 mm loss. A 17.5 mm bolt just reaches the lower limit.'],
+          ['Blind hole', 'With a 14 mm obstruction depth and 1 mm required gap, 20 mm is the upper limit for this stack. Repeat the bottoming check at the thinnest stack and the engagement check at the thickest.'],
+        ],
         answer: 'Compare the stack under the bolt head with the usable threaded depth. Check both minimum engagement and clearance to the blind bottom.',
         selectionCase: 'If the drawing requires 10 mm of full engagement, the new stack falls short even before thread runout. Ask for the lug thickness, washer stack and usable full threads before choosing a longer bolt.',
         links: [
@@ -3023,7 +3042,13 @@ export const products = [
       'Can I select a pipe clamp from the insulated diameter?',
       'A jacket measuring 110 mm across with a uniform 25 mm radial build suggests a 60 mm pipe OD. Confirm the exposed metal diameter because seams and air gaps change the estimate.',
       {
-        anchor: 'clamp-pipe-insulation',
+        anchor: 'clamp-pipe-insulation', sizingTool: 'clampRange',
+        table: [
+          ['Site observation', 'What to measure before choosing the clamp'],
+          ['Jacket thickness varies', 'On a 110 mm jacket, a radial build ranging from 24 to 27 mm puts the possible pipe OD between 56 and 62 mm. A 58–65 mm clamp misses the small end of that interval.'],
+          ['Only a circumference is available', 'Measure around the exposed pipe where the shoe sits. A 188.5 mm circumference divided by π gives about 60 mm OD. Check for ovality in two directions.'],
+          ['Reading changes after re-insulation', 'Inspect whether the jacket pushes the lead or tips the shoe off the wall. Compare after stabilization with the same insulation arrangement and reference location.'],
+        ],
         answer: 'Use the diameter of the surface the sensing shoe will touch. An insulation jacket can place the shoe well away from the pipe wall.',
         selectionCase: 'For a 58–65 mm clamp example, the measured 60 mm wall fits the range. Confirm that the shoe seats across its width and that the latch clears the adjacent pipe when insulation is restored.',
         links: [
@@ -3071,7 +3096,13 @@ export const products = [
       'Will a flat magnetic sensor touch the center of a curved pipe?',
       'On a 100 mm OD pipe, a flat shoe tangent at the center spans 20 mm across the curve. The surface falls away at each edge by 50 − √(50² − 10²) ≈ 1.01 mm.',
       {
-        anchor: 'magnetic-shoe-curvature',
+        anchor: 'magnetic-shoe-curvature', sizingTool: 'magneticGap',
+        table: [
+          ['Probe position', 'Contact diagnosis'],
+          ['Junction 8 mm off center', 'On the same 100 mm pipe the gap at the junction is about 0.644 mm. The edge gap alone overstates the separation at this point.'],
+          ['Junction on the tangent line', 'The ideal gap at the center is zero. Paint thickness, weld beads and a recessed junction can still prevent contact.'],
+          ['Magnet holds but readings lag', 'Locate the junction on the drawing and compare with a contact reference at the same axial location. A repeatable difference that varies with orientation warrants a shoe-fit review.'],
+        ],
         answer: 'Check the curvature across the contact face. A magnet that holds firmly can still leave part of a flat sensing shoe away from the surface.',
         selectionCase: 'If the junction sits near an edge, compare a contoured shoe or pipe clamp. Confirm magnetic attraction on the actual alloy and coating and check the magnet temperature limit.',
         links: [
@@ -3372,7 +3403,13 @@ export const products = [
       'How much probe cable is needed to reach the cold spot inside a loaded autoclave?',
       'A 1.2 m internal route, 0.15 m gland passage and 1.8 m external route total 3.15 m before service slack. A 3 m assembly cannot reach both termination points.',
       {
-        anchor: 'autoclave-feedthrough-reach',
+        anchor: 'autoclave-feedthrough-reach', sizingTool: 'autoclaveRoute',
+        table: [
+          ['Cable drawing', 'What the total length can hide'],
+          ['3.40 m assembly with 1.10 m inside', 'With a 0.15 m passage the outside gets 2.15 m. The inside route is 0.10 m short, although the outside has 0.10 m spare.'],
+          ['Fixed pressure boundary', 'Specify the fixed gland position from the sensing point. Extra length on the dry side cannot extend the internal lead through a fixed seal.'],
+          ['Basket loading changes', 'Trace the longest approved path to the fixture with the basket loaded. Check the door sweep, bend radius and any required internal slack before releasing the assembly drawing.'],
+        ],
         answer: 'Measure the route through the loaded basket and the feedthrough. Reserve enough length for the approved placement fixture without leaving a coil against the chamber wall.',
         selectionCase: 'Adding a specified 0.25 m service loop brings the order length to 3.40 m. Check repeated steam exposure, pressure seal compatibility and junction location with the validation protocol.',
         links: [
@@ -3529,6 +3566,13 @@ export const products = [
       'Consider two cycles with identical peak temperature. One cools under vacuum before inert backfill. The other admits air while the probe remains hot. The same peak rating cannot establish suitability for both.',
       {
         anchor: 'type-c-atmosphere-cycle',
+        table: [
+          ['Cycle record', 'What to resolve before reordering'],
+          ['Temperature recorded only at the controller', 'Align the local probe temperature trace with the vent valve event. The furnace setpoint or the time since power-off cannot establish the temperature at first gas exposure.'],
+          ['Chamber backfilled with inert gas', 'Record gas composition, residual oxygen, pressure and leak history. Confirm how the sheath, seals and internal protection prevent oxygen reaching the thermoelements.'],
+          ['Failure follows unloading', 'Compare the last successful and first failed runs at the same cycle stages. Include protection tube damage and continuity records. A failure after venting alone does not prove oxidation.'],
+          ['No approved hot exposure data', 'Request limits for the complete assembly and gas sequence. Do not infer an allowable air-admission temperature from a vacuum temperature rating.'],
+        ],
         answer: 'Review the atmosphere over the whole cycle. Hot tungsten–rhenium conductors are vulnerable to oxidation when oxygen enters during backfill or unloading.',
         selectionCase: 'Supply the temperature and gas history at venting, vacuum level, residual oxygen data and protection tube details. Obtain an approved exposure envelope before specifying a replacement.',
         links: [
@@ -4662,6 +4706,12 @@ export const products = [
       'A machine has eight cable plugs and eight panel sockets. Two worn sockets need replacement. A supplier quoting two complete pairs would also supply two plugs that may require cable retermination.',
       {
         anchor: 'connector-pair-survey',
+        table: [
+          ['Symptom on an isolated bench circuit', 'How to narrow the replacement scope'],
+          ['Intermittent reading follows the cable', 'With a known-good compatible socket, inspect plug termination, cable entry and strain relief. Check continuity with the circuit isolated before ordering panel hardware.'],
+          ['Same panel position fails with a verified plug', 'Inspect socket contacts and rear terminals. Check the input channel separately with an appropriate simulator before replacing the socket.'],
+          ['Stable at room temperature but biased near the heater', 'Verify the contact alloys and polarity of both halves. A temperature difference across dissimilar contact junctions can introduce a voltage even when a continuity check passes.'],
+        ],
         answer: 'List both mating halves and their contact alloys, series, polarity and temperature ratings. Mechanical engagement alone cannot establish a matching signal path.',
         selectionCase: 'Photograph one intact pair beside a scale and record the panel cutout. For a discontinued series, compare replacing both halves on the affected channels with keeping a mixed inventory.',
         links: [
@@ -8090,7 +8140,13 @@ export const products = [
       'Can a convector fit between two columns and still be serviced?',
       'A 1,200 mm cabinet with a separate 90 mm end box and 150 mm of specified side access needs 1,440 mm. A 1,400 mm bay is 40 mm short.',
       {
-        anchor: 'convector-wall-bay',
+        anchor: 'convector-wall-bay', sizingTool: 'cabinetAccess',
+        table: [
+          ['Layout drawing', 'Space still needed'],
+          ['Box on the right with 20 mm left gap', 'A 1,400 mm bay minus 1,200 mm of cabinet, 90 mm of box and 20 mm on the left leaves 90 mm on the right. That side is 60 mm short of the specified 150 mm.'],
+          ['Cabinet moved left', 'Recovering all 20 mm still leaves a 40 mm shortfall. If the left gap must stay at 20 mm, the body can be at most 1,140 mm with this separate box.'],
+          ['Box already included in catalog width', 'Enter the overall unit width as the cabinet and zero for additional box width. Confirm whether the cover slides sideways or lifts forward.'],
+        ],
         answer: 'Reserve space for the service cover and cable approach on the correct end. A catalog body length can exclude the connection box.',
         selectionCase: 'If access can move to the other end, check the mirrored drawing against the door swing. Record the required inlet and outlet clearances separately so the wall recess does not obstruct convection.',
         links: [
@@ -8309,7 +8365,13 @@ export const products = [
       'Will a new sanitary gasket move the thermowell tip?',
       'For a 75 mm reach from the well face, a 2 mm compressed seal and a 50 mm ferrule setback leave 23 mm in the process. A 3 mm seal reduces that to 22 mm.',
       {
-        anchor: 'sanitary-gasket-datum',
+        anchor: 'sanitary-gasket-datum', sizingTool: 'sanitaryReach',
+        table: [
+          ['Assembly change', 'Drawing review'],
+          ['Seal shown in the installed reach', 'Use one face datum throughout. If the drawing already dimensions reach from the assembled ferrule face, do not subtract the seal again.'],
+          ['Thickest seal misses minimum reach', 'In this example a 76 mm face-to-tip length would give 23 mm at 3 mm compressed seal thickness and 24 mm at 2 mm. Check the extra projection against rotating equipment and the opposite wall.'],
+          ['Tip stays behind the wall', 'A negative result indicates a recess. Review the process connection and cleaning path with the equipment designer. Keep the approved seal profile and clamp loading.'],
+        ],
         answer: 'Use the compressed gasket stack and the actual clamp-face datum. Check projection into the cleaned product space after assembly.',
         selectionCase: 'If the installation drawing calls for 23 mm minimum, request a matched assembly review. Confirm gasket profile, drainability and cleaning compatibility with the hygienic connection supplier.',
         links: [
@@ -9021,7 +9083,13 @@ export const products = [
       'Why is one workstation cold under a radiant space heater?',
       'In a side view, take an emitter center at 4 m height and a target at 1 m height, 6 m away horizontally. Halfway across, the center ray is 2.5 m high. A 2.8 m rack blocks it.',
       {
-        anchor: 'radiant-zone-shadow',
+        anchor: 'radiant-zone-shadow', sizingTool: 'radiantSightline',
+        table: [
+          ['Obstruction detail', 'Why the edge matters'],
+          ['Rack spans 2.5 to 3 m from the heater', 'The ray falls from 2.75 m to 2.5 m across the rack depth. The far edge governs for a descending ray.'],
+          ['Top shelf lowered to 2.6 m', 'The near edge now clears by 0.15 m, but the far edge still blocks the ray by 0.1 m. Include stored goods above the top shelf.'],
+          ['A clear ray but a cold station', 'Repeat for both ends of the emitter and the edges of the occupied area. Check the supplier heat distribution at the actual mounting height and angle before increasing power.'],
+        ],
         answer: 'Trace the line of sight from the emitter to the work position, including racks and partitions. Compare the occupied zone with the mounting diagram.',
         selectionCase: 'Moving the target changes that sightline. Mark the entire emitter and occupied area on the drawing, then verify the proposed mounting angle, measured coverage and required clearances.',
         links: [
@@ -9093,9 +9161,15 @@ export const products = [
     options: ['Cable-mount plugs and sockets or panel-mount sockets by mating drawing', 'Contact materials and polarity by thermocouple type', 'Housing and strain relief by installation'],
     entrySelection: [
       'Will adjacent miniature plugs still be removable after wiring?',
-      'At 18 mm centers, adjacent 16 mm wide plug grips leave 2 mm between them. A replacement 19 mm grip overlaps its neighbor by 1 mm even with matching pins.',
+      'At 18 mm centers, adjacent 16 mm wide plug grips leave 2 mm between them. Replacing both grips with 19 mm versions creates 1 mm of overlap even with matching pins.',
       {
-        anchor: 'mini-plug-panel-pitch',
+        anchor: 'mini-plug-panel-pitch', sizingTool: 'plugPitch',
+        table: [
+          ['Adjacent grips on 18 mm centers', 'Free space between centered grips'],
+          ['Two original 16 mm grips', 'Each reaches 8 mm from its center. The remaining 2 mm just meets an illustrative 2 mm extraction allowance.'],
+          ['One 16 mm and one 19 mm grip', 'The mixed pair leaves 18 − 8 − 9.5 = 0.5 mm. Allow 19.5 mm pitch for a 2 mm extraction gap.'],
+          ['Two 19 mm grips', 'The bodies overlap by 1 mm. With the same access requirement the minimum pitch becomes 21 mm. Check the complete row before replacing a single socket.'],
+        ],
         answer: 'Lay out the widest plug body, grip and strain relief at the installed socket pitch. Include room for fingers or the approved extraction tool.',
         selectionCase: 'Request a dimensioned rear and front view with the largest cable boot installed. If only alternate channels can be unplugged, review staggered rows or a narrower grip before ordering the panel.',
         links: [
@@ -9333,7 +9407,13 @@ export const products = [
       'Will two thermocouple splice sleeves fit inside the protective boot?',
       'Two finished sleeves 22 mm long with a 16 mm start offset span 38 mm overall and overlap for 6 mm. A 35 mm usable boot leaves 3 mm uncovered.',
       {
-        anchor: 'crimp-pair-offset',
+        anchor: 'crimp-pair-offset', sizingTool: 'spliceCover',
+        table: [
+          ['Joint layout', 'Axial and radial trade-off'],
+          ['45 mm boot with 5 mm required at each end', 'Only 35 mm remains for the sleeves. Their 38 mm span requires a 48 mm boot with these end allowances.'],
+          ['Reduce the start offset to 13 mm', 'The span drops to 35 mm, but the 6 mm overlap grows to 9 mm. Verify that the finished pair fits the boot bore through that whole length.'],
+          ['No sleeve overlap allowed', 'At 22 mm offset the sleeves meet end to end. With both end allowances the required boot grows to 54 mm. Check sealing and the temperature gradient along the longer splice.'],
+        ],
         answer: 'Draw both barrels and their insulation in the finished joint. Staggering changes the axial envelope and can move one transition into a temperature gradient.',
         selectionCase: 'Ask for a longer rated boot or a qualified splice layout. Verify conductor alloys, polarity, crimp tooling, strain relief and temperature at both transitions before approving the joint.',
         links: [
@@ -11324,7 +11404,13 @@ export const products = [
       'How much bare platinum wire should I order for paired sensing legs?',
       'For twelve Type S pairs with 750 mm through the ceramic and 50 mm total allowance per leg, order twelve 800 mm lengths of Pt–10% Rh and twelve of platinum. That is 9.6 m of each alloy before scrap.',
       {
-        anchor: 'noble-wire-cut-list',
+        anchor: 'noble-wire-cut-list', sizingTool: 'alloyOrder',
+        table: [
+          ['Type S order line', 'How to verify the cut list'],
+          ['Positive leg', 'A 750 mm path plus 75 mm of allowance requires an 825 mm cut. A 9.8 m continuous spool yields only eleven such cuts, even though it exceeds the 9.6 m needed on the negative side.'],
+          ['Negative leg', 'With 50 mm of allowance, each platinum cut remains 800 mm. Keep the two material totals separate when comparing supplier quotes.'],
+          ['Supplier quotes by weight', 'Request the certified linear mass for each alloy and diameter. Multiply each ordered length by its own mass per metre and reconcile any separate minimum lot or scrap allowance.'],
+        ],
         answer: 'Prepare a separate cut list for each alloy. Count the length through the insulator, the junction allowance and the free tail of each leg.',
         selectionCase: 'If the positive tail needs another 25 mm per assembly, only the Pt–10% Rh total increases, to 9.9 m. Keep alloy certificates and polarity labels with each spool. Specify the downstream compensating cable separately.',
         links: [
@@ -12725,7 +12811,13 @@ export const products = [
       'Can a Type S compensating cable start at a hot furnace head?',
       'Suppose a cable is certified for compensation from 0 to 100 °C. A head reaching 125 °C exceeds that interval by 25 °C even if the insulation survives.',
       {
-        anchor: 'type-s-transition-limit',
+        anchor: 'type-s-transition-limit', sizingTool: 'compensationRange',
+        table: [
+          ['Measured condition', 'Decision for the example 0 to 100 °C interval'],
+          ['125 °C peak during soak', 'With a 2 K measurement allowance, check against 127 °C. This exceeds the certified upper limit by 27 K. A higher jacket rating cannot close the gap.'],
+          ['Remote box measured at 20 to 70 °C', 'The same allowance expands the interval to 18–72 °C. That leaves 18 K at the lower limit and 28 K at the upper limit.'],
+          ['Cold startup at −5 °C', 'Even if the box stays cool during production, startup falls below the example interval. Check the exact cable certificate and both conductor transitions throughout the cycle.'],
+        ],
         answer: 'Compare the hottest conductor transition with the compensation range on the cable certificate. The jacket temperature rating answers a separate question.',
         selectionCase: 'If a remote terminal stays between 20 and 70 °C, evaluate extending the specified sensing alloys to that point. Verify both transition temperatures during heat soak, cable designation, polarity and instrument compensation.',
         links: [
