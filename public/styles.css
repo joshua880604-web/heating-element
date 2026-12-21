@@ -1526,6 +1526,14 @@ html:has([data-glossary]) {
 .quote-grid {
   grid-template-columns: 2.1fr 1fr;
 }
+.quote-fit {
+  grid-column: 1 / -1;
+  border-left: 4px solid var(--accent);
+  padding: 14px 18px;
+  background: var(--soft);
+  font-size: 1rem;
+  text-wrap: pretty;
+}
 .quote-form {
   padding: 25px;
   border: 1px solid var(--line);

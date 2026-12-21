@@ -3,6 +3,7 @@ const text = {
   catalog:'Produkte|Productos|Produtos',
   tools:'Rechner|Calculadoras|Calculadoras',
   ask:'Angebot anfragen|Solicitar cotización|Solicitar orçamento',
+  quoteFit:'Wenn der niedrigste Preis Ihr einziges Einkaufskriterium ist, sind wir möglicherweise nicht der richtige Anbieter für Sie.|Si el precio más bajo es su único criterio de compra, puede que no seamos el proveedor adecuado para usted.|Se o menor preço for o seu único critério de compra, talvez não sejamos o fornecedor ideal para você.',
   requestDetails:'Bitte beschreiben Sie Ihre Anforderungen so genau wie möglich.|Describa sus requisitos con el mayor detalle posible.|Descreva suas necessidades com o máximo de detalhes possível.',
   replyTime:'Unser Team antwortet Ihnen innerhalb von 24 Stunden ausführlich.|Nuestro equipo le dará una respuesta completa en un plazo máximo de 24 horas.|Nossa equipe enviará uma resposta completa em até 24 horas.',
   menu:'Menü|Menú|Menu',

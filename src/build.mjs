@@ -1516,6 +1516,7 @@ const productOptions = quoteCategories.filter(category => category.id !== 'other
 await page('/request-a-quote/', 'Request a Quote for Custom Thermocouples or Heaters', 'Share an RFQ for a custom industrial sensor, heating element or temperature controller by WhatsApp or email. Include operating conditions and any drawings.', `
 ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment specifications in WhatsApp or email. Include the quantity, dimensions or wiring requirements, and any drawings you have.', quoteTrail)}
 <section class="section"><div class="container quote-grid">
+  <div class="quote-fit" data-nosnippet><strong>If the lowest price is your only purchasing criterion, we may not be the right fit for you.</strong></div>
   <form class="quote-form" method="post" data-email="${escape(email)}" data-whatsapp="${escape(whatsApp)}">
     <h2>Project Details</h2>
     <p class="form-hint">Fields marked * are required.</p><noscript><p>Use the email or WhatsApp link under Contact Sales to send your specifications.</p></noscript>

@@ -112,6 +112,7 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
       }
       await localPage(ask,t.ask,t.rfqIntro,heading(t.ask,t.rfqIntro)+`
         <section class="section"><div class="container quote-grid">
+          <div class="quote-fit" data-nosnippet><strong>${e(t.quoteFit)}</strong></div>
           <form class="spec-card" hidden data-local-rfq data-email="${e(email)}" data-whatsapp="${whatsApp}" data-confirm="${t.confirm}" data-long="${t.long}" data-invalid="${t.invalid}" data-title="${t.ask}">
             <div class="form-grid">
             ${['name','email','company','country'].map(key=>`<label>${t[key]}<input autocomplete="${key==='company'?'organization':key==='country'?'country-name':key}" name="${key}" maxlength="150" ${key==='email'?'type="email" required':key==='name'?'required':''}></label>`).join('')}
