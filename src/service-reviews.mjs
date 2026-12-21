@@ -1,5 +1,8 @@
+import { diagnosticCases, diagnosticSources } from './diagnostic-cases.mjs';
+
 // Illustrative service observations. Only the blank record fields go to the RFQ.
 const sources = {
+  ...diagnosticSources,
   strip: ['Tempco · mounting a mica strip heater', 'https://www.tempco.com/Tempco/Blog/Install-Mica-Strip-Heater.htm'],
   band: ['Tempco · Duraband installation instructions', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/DurabandsInstall.pdf'],
   immersion: ['Chromalox · immersion and circulation heater maintenance', 'https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/im/im-pd495.ashx?rev=92f25c6052d34570892a0a6049344f57'],
@@ -12,6 +15,7 @@ const sources = {
 };
 
 export const serviceReviews = [
+  ...diagnosticCases,
   {
     id: 'mica-strip-heaters',
     title: 'Why does a mica strip darken between the clamps?',

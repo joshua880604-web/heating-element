@@ -12,7 +12,7 @@ function run(key, changes = {}) {
 }
 
 test('each service case is unique and uses its own product, form and blank record', () => {
-  assert.equal(serviceReviews.length,37);
+  assert.equal(serviceReviews.length,67);
   for (const key of ['id','title','example','check','decision']) {
     assert.equal(new Set(serviceReviews.map(r => r[key])).size,serviceReviews.length);
   }
