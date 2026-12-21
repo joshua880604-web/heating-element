@@ -1,6 +1,19 @@
 import { escape } from './reference-table.mjs';
 
 const labels = {
+  include: [
+    'Include this calculation in my inquiry', 'Diese Berechnung meiner Anfrage beifügen',
+    'Incluir este cálculo en mi consulta', 'Incluir este cálculo na minha consulta',
+    'Включить расчёт в запрос', 'Додати розрахунок до запиту',
+  ],
+  excluded: [
+    'The calculation is for a different product and will be left out. Your notes are preserved.',
+    'Die Berechnung gehört zu einem anderen Produkt und wird nicht mitgesendet. Ihre Notizen bleiben erhalten.',
+    'El cálculo corresponde a otro producto y no se enviará. Se conservan sus notas.',
+    'O cálculo se refere a outro produto e não será enviado. Suas anotações foram mantidas.',
+    'Расчёт относится к другому изделию и не войдёт в запрос. Ваши примечания сохранены.',
+    'Розрахунок стосується іншого виробу й не ввійде до запиту. Ваші примітки збережено.',
+  ],
   choose: ['Choose an inquiry type','Art der Anfrage wählen','Elija el tipo de consulta','Escolha o tipo de consulta', 'Выберите тип запроса', 'Оберіть тип запиту'],
   quick: ['Quick Inquiry','Kurzanfrage','Consulta rápida','Consulta rápida', 'Быстрый запрос', 'Швидкий запит'],
   quickInfo: [
@@ -53,6 +66,13 @@ export function inquiryFields(lang) {
     choices: `<nav class="inquiry-choices" hidden aria-label="${t('choose')}">
       ${choice('quick-inquiry','quick','external')}${choice('engineering-rfq','engineering','ruler')}
     </nav>`,
+    estimate: `<div class="full inquiry-estimate" hidden>
+      <div data-estimate-preview>
+        <label><input type="checkbox" checked> ${t('include')}</label>
+        <div data-estimate-text dir="auto"></div>
+      </div>
+      <div role="status" hidden>${t('excluded')}</div>
+    </div>`,
     required: `<p class="form-hint">${t('required')}</p>`,
     message: t('message'),
     engineering: `<fieldset class="full inquiry-specs" data-engineering>

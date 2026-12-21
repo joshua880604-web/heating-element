@@ -11,6 +11,61 @@ export const stageSelection = [
 ];
 
 export const dutyCases = [
+  ['flexible-heaters', [
+    'Why does the smaller zone run hotter at the same wattage?',
+    'Take the 71 cm² active footprint from the cutout example. A slot leaves 45 cm² in zone A and 26 cm² in zone B. At 9 W each, A carries 0.200 W/cm² and B carries 0.346 W/cm². The combined average of 0.254 W/cm² hides a 73% higher load in B than in A.',
+    {
+      kicker: 'Illustrative two-zone layout', anchor: 'flexible-zone-loads', sizingTool: 'padZones',
+      answer: 'Divide the power in each circuit by its own active area. To compare layouts at equal surface load, split total watts in proportion to those areas.',
+      selectionCase: 'For equal loading at 18 W total, ask the designer to evaluate 11.41 W in A and 6.59 W in B. If A sits over a heat sink and B spans an insulated corner, measure both plate temperatures under load before choosing the final split.',
+      tableNote: 'Mark the two circuit boundaries, voltage per circuit, sensor positions and any gaps in the bond on one drawing. A local hot spot inside a single zone also warrants checking adhesive contact and trace spacing.',
+      links: [['Subtract cutouts and cold borders', '#flexible-heater-active-area'], ['Check the adhesive layer at the higher zone load', '#flexible-bond-drop']],
+    },
+  ]],
+  ['immersion-heaters', [
+    'Will an industrial immersion heater bring a cold tank up to temperature in one hour?',
+    'Consider a 200 kg water batch heating from 20 to 60 °C. The water needs 33,440 kJ at 4.18 kJ/(kg·K). A 50 kg steel tank at an assumed 0.50 kJ/(kg·K) adds 25 kJ/K of heat capacity and another 1,000 kJ. With 0.8 kW average heat loss, the one-hour duty is about 10.37 kW.',
+    {
+      kicker: 'Illustrative water tank start-up', anchor: 'immersion-cold-start', sizingTool: 'coldTank',
+      answer: 'Add the heat capacities of the liquid and the metal that warms with it. Multiply by the temperature rise, divide by the available seconds and add the average heat loss.',
+      selectionCase: 'At 9 kW transferred into this tank, warm-up takes 70 minutes. At 12 kW it takes 51.25 minutes. If the larger unit fits the port, also verify active sheath area and minimum liquid coverage before selecting it. Compare the first batch with refill duty separately.',
+      tableNote: 'Use a mixed batch without evaporation or draw-off. Provide the starting fill mass, vessel material, insulation and any measured hold power. Hold power at the final temperature may overstate the average loss during warm-up.',
+      links: [['Check recovery between draws', '#tank-recovery-time'], ['Check actual terminal voltage', '#immersion-heater-rated-voltage-and-delivered-power'], ['Check pump-down on a rim-mounted heater', '/heating-elements/immersion-heaters/over-the-side/#rim-drawdown']],
+    },
+  ]],
+  ['finned-tubular-heaters', [
+    'How much space remains between fin turns after dust builds up?',
+    'Two replacement elements can fit the same opening but collect dust at different rates. At a 6 mm axial pitch and 0.5 mm axial fin thickness, the clean gap is 5.5 mm. A 1 mm layer on each facing surface leaves 3.5 mm, a 36.4% reduction in clear width.',
+    {
+      kicker: 'Illustrative fin spacing check', anchor: 'fin-passage', sizingTool: 'finPassage',
+      answer: 'Measure pitch parallel to the sheath. Subtract the axial thickness of one fin and the deposits on both opposing faces. The outer fin diameter alone cannot establish this clearance.',
+      selectionCase: 'At 4 mm pitch the same deposits leave just 1.5 mm. Before choosing tighter spacing, compare pressure drop across a clean and a loaded bank at the same measured airflow. A larger gap also changes the available heat transfer area.',
+      tableNote: 'Send the pitch, fin thickness, deposit pattern and cleaning interval. This geometry check cannot predict airflow, allowable wattage or sheath temperature. Verify fan performance, airflow interlock and high limit independently.',
+      links: [['Check air bypass around the fin bank', '#fin-bank-bypass'], ['Review pitch and loading together', '#finned-tubular-heater-fin-width-pitch-and-loading']],
+    },
+  ]],
+  ['over-the-side-immersion', [
+    'Will the upper bend stay covered while the pump empties the tank?',
+    'In a separate rim-mounted example, initial cover is 172.4 mm and the drawing requires 152.4 mm. A pump removes 36 L/min for 25 seconds. The 15 L withdrawal across 0.60 m² lowers the level by 25 mm. Cover falls to 147.4 mm, already 5 mm short even though the element is still submerged.',
+    {
+      kicker: 'Illustrative withdrawal cycle', anchor: 'rim-drawdown', sizingTool: 'rimDrawdown',
+      answer: 'Measure cover vertically above the highest active point. Each litre removed per square metre of free horizontal area lowers the surface by one millimetre. Use the net outflow including any simultaneous refill.',
+      selectionCase: 'If a rack reduces the free area to 0.50 m² throughout the same drop, the level falls 30 mm. Show the lowest level during the entire cycle on the rim drawing. Moving the heater down also reduces clearance to the rack.',
+      tableNote: 'Use the approved cover for the actual assembly. This constant-area estimate excludes waves, local drawdown and changing tank cross-section. Verify independent low-level protection before operation. Never derive a trip delay from this example.',
+      links: [['Check the riser and rack against the lowest level', '#over-the-side-heater-depth-window'], ['Check access for lifting out the heater', '#over-the-side-rim-and-lift-clearance']],
+    },
+  ]],
+  ['tubular-heaters', [
+    'Can the first heated section fall inside the mounting wall?',
+    'Measure from the same terminal-side shoulder on both drawings. A 32 mm nominal cold end with a possible 2 mm shift toward the terminal can begin heating at 30 mm. If the mounting stack ends at 29 mm, only 1 mm remains beyond it. A specified 3 mm setback requires at least 34 mm nominal.',
+    {
+      kicker: 'Illustrative replacement tolerance check', anchor: 'tubular-cold-end-stack', sizingTool: 'coldEndStack',
+      answer: 'Compare the earliest heated point with the farthest installed edge of the wall, bushing or insulation. Include the required setback and use the actual tolerance on the start of the winding.',
+      selectionCase: 'On a U-shaped replacement with fixed developed length, extending both cold ends from 32 to 34 mm removes 4 mm of heated length. At the same watts and diameter, reducing 320 mm to 316 mm increases average sheath loading by about 1.27%.',
+      tableNote: 'Send the compressed seal thickness, maximum wall stack and first heated point on each leg. Check thermal movement separately. A lead length or threaded stud length cannot establish the winding position.',
+      links: [['Check active length around the return bend', '#tubular-heater-u-bend-length'], ['Recheck available sheath area at the new cold length', '#required-sheath-length']],
+    },
+  ]],
   ['defrost-heaters', [
     'Why is the heater on for only part of a defrost cycle?',
     'A 1,200 W heater bank scheduled for 20 minutes could use 0.40 kWh per cycle. If the termination control opens after 12 minutes and stays open, the bank uses about 0.24 kWh. Four identical cycles use 0.96 kWh per day.',

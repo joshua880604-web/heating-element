@@ -41,3 +41,18 @@ SITE_URL=https://heatthermo.com npm run build -- --record-lastmod 2026-12-08 /th
 ```
 
 Review and commit the revision file with the content. Unchanged pages keep their dates. A normal build warns about new or changed pages without a matching record and retains their URLs without a date. Run `node --test` to check this behavior.
+
+## Inquiry measurement
+
+All six languages use the same GA4 event names. The production tag reports the page path without the search string or fragment. Custom inquiry events use the selected catalog ID, language, inquiry mode and a numeric flag for an included calculation. Do not add message text, contact details, filenames or calculator inputs to analytics.
+
+| Event | Meaning |
+| --- | --- |
+| `quote_click` | A link to an inquiry page, with `placement` and `has_estimate` |
+| `email_click`, `whatsapp_click` | A direct contact link in the notice, header, content or footer |
+| `rfq_view`, `rfq_start` | Form initialized and first interaction with a field, once per load |
+| `rfq_mode_change` | A switch between Quick Inquiry and Engineering RFQ |
+| `rfq_email_draft_open`, `rfq_whatsapp_open` | Request to open an external composer |
+| `rfq_download` | A draft or text download, distinguished by `file_format` |
+
+Use `rfq_mode`, `language`, `product_id` and `rfq_source_page` as event dimensions when reporting. The old localized `rfq_email_open` event only applies to historical data. None of these actions proves delivery. Reconcile qualified requests with the sales inbox or CRM separately.

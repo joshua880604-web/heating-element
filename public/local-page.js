@@ -52,22 +52,9 @@ if (form) {
 const rfq = document.querySelector('[data-local-rfq]');
 if (rfq) {
   const selection = rfq.elements.product;
-  const details = rfq.elements.requirements;
-  const status = rfq.querySelector('[role=status]');
-  const product = new URL(location.href).searchParams.get('product');
-  const estimate = new URLSearchParams(location.hash.slice(1)).get('estimate');
-  if ([...selection.options].some(option => option.value === product)) {
-    selection.value = product;
-    if (estimate && estimate.length < 1500 && !details.value) details.value = estimate + '\n\n';
-  }
-  selection.addEventListener('change', () => {
-    if (estimate && details.value.trim() === estimate) {
-      details.value = selection.value === product ? estimate + '\n\n' : '';
-    }
-  });
+  const product = new URLSearchParams(location.search).get('product');
+  if ([...selection.options].some(option => option.value === product)) selection.value = product;
   const { setupInquiry } = await import('./inquiry.js');
-  setupInquiry(rfq, status, event => window.gtag?.('event', event, {
-    product_id: selection.value, language:locale,
-  }));
+  setupInquiry(rfq, rfq.querySelector('p[role=status]'));
   rfq.hidden = false;
 }

@@ -454,6 +454,10 @@ if (location.origin === '${analyticsOrigin}') {
 }
 </script>` : '';
 
+// Keep the calculator dependency on each section for revision tracking.
+// A page with several calculators only needs one module tag.
+const sizingScript = '<script type="module" src="/product-sizing.js"></script>';
+
 function layout({ loc, path, title, description, body, trail, type, article, image, photos, items, terms, faq, quoteProduct }) {
   const t = loc?.t;
   const localNav = loc && ['home','catalog','tools'].map(k => [loc[k], t[k], p => p === loc[k] || (k === 'catalog' && p.startsWith(loc.catalog))]);
@@ -475,6 +479,7 @@ ${searchMetadata({ loc, path, title, description, trail, type, article, image, p
 ${path === '/' || path === loc?.home ? `<link rel="preload" as="image" href="${homeImage}">` : ''}
 ${analyticsTag}
 <script type="module" src="/site.js"></script>
+${body.includes(sizingScript) ? sizingScript : ''}
 ${loc && (path === loc.ask || quoteProduct) ? '<script type="module" src="/local-page.js"></script>' : ''}
 </head>
 <body>
@@ -496,7 +501,7 @@ ${intl.languages(path)}
     <p>${t?.requestDetails || 'Please email your detailed requirements and any drawings to'} <a href="${escape(inquiryEmail)}">${escape(email)}</a>. <strong>${t?.replyTime || 'Our team will provide a full response within 24 hours.'}</strong></p>
   </div>
 </div>
-<main id="main">${body}</main>
+<main id="main">${body.replaceAll(sizingScript, '')}</main>
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>${logo}<p>${escape(companyName)}<br><span lang="zh-CN">${escape(chineseCompanyName)}</span></p></div>
@@ -698,7 +703,7 @@ function sizingForm(key) {
     <output class="calculator-result" aria-live="polite" aria-atomic="true"></output>
     <a class="button button-secondary calculator-quote" href="${quoteLink(tool.product)}" hidden>Use in RFQ ${icon('arrow')}</a>
   </form>
-  <script type="module" src="/product-sizing.js"></script>`;
+  ${sizingScript}`;
 }
 
 function referenceSection([title, copy, { kicker, answer, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
@@ -1548,7 +1553,8 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Choose an option, then 
         </details>
       </fieldset>
       <label class="full" data-quote-product-fallback>Product type *<select name="product" id="quote-product" required><option value="">Select a product type</option>${productOptions}<option value="other">Not sure / custom product</option></select></label>
-      <div class="full"><label><span data-quick-label="${inquiry.message} *">Technical requirements *</span><textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><div data-engineering><p class="form-hint" id="calculation-hint" hidden>Review the calculator estimate and add any installation and operating details.</p><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p><div data-service-record hidden>
+      ${inquiry.estimate}
+      <div class="full"><label><span data-quick-label="${inquiry.message} *">Technical requirements *</span><textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><div data-engineering><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p><div data-service-record hidden>
         <button type="button" class="quote-text-button" data-add-service-record>Add a blank service record</button>
         <p class="form-hint" role="status" data-service-status></p>
       </div><p class="form-hint" data-replacement-checklist-link hidden><a href="#replacement-checklists">View the matching replacement checklist</a></p></div></div>

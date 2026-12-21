@@ -8,6 +8,7 @@ const modules = {
   applicationChecks: () => import('./application-checks.js'),
   replacementChecks: () => import('./replacement-checks.js'),
   heaterDuty: () => import('./heater-duty.js'),
+  heaterFit: () => import('./heater-fit.js'),
   controlChecks: () => import('./control-checks.js'),
   ntcChecks: () => import('./ntc-checks.js'),
   wireChecks: () => import('./wire-checks.js'),

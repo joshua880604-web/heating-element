@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { draft, engineeringMode, filesValid } from '../public/inquiry.js';
+import { calculationFor, draft, engineeringMode, filesValid } from '../public/inquiry.js';
 import { inquiryFields } from '../src/inquiry.mjs';
 
 test('Mode selection handles direct links, calculator estimates and existing checklists', () => {
@@ -48,4 +48,18 @@ test('The unsent email preserves Unicode in subjects, text and attachment names'
   assert.ok(email.includes(Buffer.from(body).toString('base64')));
   assert.ok(email.includes(encodeURIComponent('peça.pdf')));
   assert.ok(email.includes(Buffer.from('part').toString('base64')));
+});
+
+test('RFQ estimates follow only the original catalog item, independently of notes and mode', () => {
+  const query = '?product=flexible-heaters';
+  const hash = '#estimate=18+W%0A71+cm%C2%B2&mode=quick-inquiry';
+  const value = calculationFor(query, hash, 'flexible-heaters');
+  assert.equal(engineeringMode(hash), false);
+  assert.equal(value('flexible-heaters'), '18 W\n71 cm²');
+  for (const product of ['', 'type-k', 'family:thermocouples', 'other']) assert.equal(value(product), '');
+  assert.equal(value('flexible-heaters', false), '');
+  assert.equal(value('flexible-heaters', true), '18 W\n71 cm²');
+  assert.equal(calculationFor(query, hash, '')('flexible-heaters'), '');
+  assert.equal(calculationFor('?product=other', hash, 'other')('other'), '');
+  assert.equal(calculationFor(query, '#estimate='+'x'.repeat(6001), 'flexible-heaters')('flexible-heaters'), '');
 });

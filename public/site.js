@@ -1,18 +1,29 @@
 document.body.classList.add('enhanced');
 
-function trackInquiry(eventName, productId, sourcePage) {
-  const params = {};
-  if (productId) params.product_id = productId;
-  if (sourcePage) params.rfq_source_page = sourcePage;
-  window.gtag?.('event', eventName, params);
-}
-
 if (window.gtag) {
+  const destinations = new Set(['/request-a-quote/','/de/angebot/','/es/cotizacion/','/pt-br/orcamento/','/ru/zapros-tseny/','/uk/zapyt-tsiny/']);
   document.addEventListener('click', event => {
-    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!link || link.matches('.inquiry-choice') || link.origin !== location.origin || !['/request-a-quote/','/de/angebot/','/es/cotizacion/','/pt-br/orcamento/','/ru/zapros-tseny/','/uk/zapyt-tsiny/'].includes(link.pathname)) return;
-    const productId = new URLSearchParams(link.search).get('product');
-    trackInquiry('quote_click', productId, location.pathname);
+    const link = event.target.closest?.('a[href]');
+    if (!link || link.closest('.languages, .inquiry-choices') || event.defaultPrevented) return;
+    const params = {
+      language: document.documentElement.lang,
+      rfq_source_page: location.pathname,
+      placement: link.closest('.quote-notice') ? 'notice' : link.closest('footer') ? 'footer' :
+        link.closest('header') ? 'header' : 'content',
+    };
+    const selected = document.querySelector('#inquiry-form select[name=product]');
+    const header = document.querySelector('.header-actions a[href*="?product="]');
+    const product = selected?.value || (header && new URL(header.href).searchParams.get('product'));
+    if (product) params.product_id = product;
+    if (link.protocol === 'mailto:' || link.hostname === 'wa.me') {
+      window.gtag('event', link.protocol === 'mailto:' ? 'email_click' : 'whatsapp_click', params);
+    } else if (link.origin === location.origin && destinations.has(link.pathname) && link.pathname !== location.pathname) {
+      const target = new URL(link.href);
+      const id = target.searchParams.get('product');
+      if (id) params.product_id = id;
+      params.has_estimate = new URLSearchParams(target.hash.slice(1)).has('estimate') ? 1 : 0;
+      window.gtag('event', 'quote_click', params);
+    }
   });
 }
 
@@ -119,35 +130,11 @@ if (checklist && navigator.clipboard?.writeText) {
 }
 
 const quote = document.querySelector('.quote-form');
-const languageLinks = document.querySelector('.languages[data-local-products]');
-if (languageLinks) {
-  const ids = new Set(languageLinks.dataset.localProducts.split(' '));
-  const initial = new URLSearchParams(location.search).get('product');
-  const estimate = new URLSearchParams(location.hash.slice(1)).get('estimate');
-  const selection = document.querySelector('select[name="product"]');
-  let mode = '';
-  function syncSelection(product) {
-    for (const link of languageLinks.querySelectorAll('a')) {
-      link.search = ids.has(product) ? new URLSearchParams({ product }) : '';
-      link.hash = ids.has(product) && product === initial && estimate && estimate.length < 1500
-        ? new URLSearchParams({ estimate }) : mode;
-    }
-  }
-  syncSelection(initial);
-  selection?.addEventListener('change', event => syncSelection(event.target.value));
-  selection?.form.addEventListener('inquiry-mode', event => {
-    mode = event.detail;
-    syncSelection(selection.value);
-  });
-}
 if (quote) {
   const product = quote.querySelector('#quote-product');
   const specs = quote.querySelector('#spec-hint');
   const feedback = quote.querySelector('#quote-feedback');
   const { setupInquiry } = await import('./inquiry.js');
-  const referrer = document.referrer ? new URL(document.referrer) : null;
-  const sourcePage = referrer?.origin === location.origin && referrer.pathname !== location.pathname
-    ? referrer.pathname : '';
   const serviceRecord = quote.querySelector('[data-service-record]');
   let servicePrompts = new Map();
   function setSpecHint() {
@@ -189,13 +176,6 @@ if (quote) {
   }
   if (initialProduct && [...product.options].some(option => option.value === initialProduct)) {
     product.value = initialProduct;
-    const requirements = quote.elements.requirements;
-    const estimate = new URLSearchParams(location.hash.slice(1)).get('estimate')?.trim();
-    if (estimate && !requirements.value && estimate.length + 2 <= requirements.maxLength) {
-      requirements.value = estimate + '\n\n';
-      quote.querySelector('#calculation-hint').hidden = false;
-      requirements.setAttribute('aria-describedby', 'calculation-hint spec-hint');
-    }
   }
   setSpecHint();
   product.addEventListener('change', setSpecHint);
@@ -252,11 +232,9 @@ if (quote) {
       appendChecklist(button.dataset.checklistPrompt, status);
     });
   });
-  trackInquiry('rfq_view', product.value, sourcePage);
-  quote.addEventListener('input', () => trackInquiry('rfq_start', product.value, sourcePage), { once: true });
   quote.addEventListener('invalid', event => {
     const details = event.target.closest('details');
     if (details) details.open = true;
   }, true);
-  setupInquiry(quote, feedback, event => trackInquiry(event, product.value, sourcePage));
+  setupInquiry(quote, feedback);
 }

@@ -169,6 +169,7 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
             ${inquiry.required}
             <div class="form-grid">
               <label class="full">${t.product} *<select name="product" required><option value="">${t.chooseProduct}</option><option value="other">${t.other}</option>${items.map(p=>`<option value="${p.id}">${e(p.name)}</option>`).join('')}</select></label>
+              ${inquiry.estimate}
               <label class="full"><span data-quick-label="${inquiry.message} *">${t.requirements} *</span><textarea name="requirements" rows="7" required maxlength="6000"></textarea></label>
               <label><span>${t.name}<span data-engineering> *</span></span><input autocomplete="name" name="name" maxlength="150" required></label>
               <label>${t.email} *<input autocomplete="email" name="email" maxlength="150" type="email" required></label>

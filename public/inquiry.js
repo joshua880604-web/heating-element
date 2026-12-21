@@ -104,6 +104,7 @@ const messages = {
 
 export function engineeringMode(hash) {
   const fragment = hash.replace(/^#/, '');
+  if (new URLSearchParams(fragment).get('mode') === 'quick-inquiry') return false;
   return fragment === 'engineering-rfq' || fragment.startsWith('replacement-') ||
     fragment === 'sensor-rfq-checklist' || !!new URLSearchParams(fragment).get('estimate')?.trim();
 }
@@ -123,7 +124,16 @@ function download(name, content, type) {
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
 
-function messageBody(form, productName) {
+// Only bind a calculation to a product actually selected by the catalog.
+export function calculationFor(search, hash, selected) {
+  const id = new URLSearchParams(search).get('product');
+  const text = new URLSearchParams(hash.slice(1)).get('estimate')?.trim();
+  if (!id || selected !== id || id === 'other' || id.startsWith('family:') ||
+      !text || text.length > 6000) return () => '';
+  return (current, include = true) => include && current === id ? text : '';
+}
+
+function messageBody(form, productName, calculation) {
   const data = new FormData(form);
   const lines = [productName];
   for (const [name, value] of data) {
@@ -132,10 +142,11 @@ function messageBody(form, productName) {
     lines.push(label + ': ' + value.trim());
   }
   const title = form.querySelector('[data-quick-label]').textContent.replace(/\s*\*$/, '');
-  return [...lines, '', title, data.get('requirements').trim()].join('\r\n');
+  const details = [calculation, data.get('requirements').trim()].filter(Boolean).join('\r\n\r\n');
+  return [...lines, '', title, details].join('\r\n');
 }
 
-export function setupInquiry(form, status, track) {
+export function setupInquiry(form, status) {
   const locale = ['en','de','es','pt-BR','ru','uk'].indexOf(document.documentElement.lang);
   const show = key => { status.textContent = messages[key][locale]; };
   const { product, requirements, drawings } = form.elements;
@@ -150,6 +161,54 @@ export function setupInquiry(form, status, track) {
   const emailLabel = email.textContent;
   const secondary = form.querySelector('button[value=download],button[value=save]');
 
+  const estimate = calculationFor(location.search, location.hash, product.value);
+  const panel = form.querySelector('.inquiry-estimate');
+  const include = panel?.querySelector('input');
+  // Never attach a hidden calculation if the browser has an older cached form.
+  const activeCalculation = () => include?.checked ? estimate(product.value) : '';
+  const languages = document.querySelector('.languages[data-local-products]');
+  const supported = new Set(languages?.dataset.localProducts.split(' '));
+  const referrer = document.referrer ? new URL(document.referrer) : null;
+  const source = referrer?.origin === location.origin && referrer.pathname !== location.pathname
+    ? referrer.pathname : '';
+  let mode;
+  function trackingContext() {
+    return {
+      language: document.documentElement.lang, rfq_mode: mode,
+      has_estimate: activeCalculation() ? 1 : 0,
+      ...(product.value && { product_id: product.value }),
+      ...(source && { rfq_source_page: source }),
+    };
+  }
+  function track(event, params = trackingContext()) {
+    window.gtag?.('event', event, params);
+  }
+  function syncCalculation() {
+    const calculation = activeCalculation();
+    if (panel && !panel.hidden) {
+      const matching = Boolean(estimate(product.value));
+      panel.querySelector('[data-estimate-preview]').hidden = !matching;
+      panel.querySelector('[role=status]').hidden = matching;
+      include.disabled = !matching;
+    }
+    requirements.required = !calculation;
+    const caption = mode === 'engineering-rfq' ? technical : label.dataset.quickLabel;
+    label.textContent = calculation ? caption.replace(/\s*\*$/, '') : caption;
+    status.textContent = '';
+    if (!languages) return;
+    const available = supported.has(product.value);
+    for (const link of languages.querySelectorAll('a')) {
+      link.search = available ? new URLSearchParams({product:product.value}) : '';
+      link.hash = available && calculation ? new URLSearchParams({estimate:calculation, mode}) : mode;
+    }
+  }
+  if (panel && estimate(product.value)) {
+    panel.querySelector('[data-estimate-text]').textContent = estimate(product.value);
+    panel.hidden = false;
+    include.addEventListener('change', syncCalculation);
+  }
+  product.addEventListener('change', syncCalculation);
+
   function selectMode() {
     const engineering = engineeringMode(location.hash);
     for (const link of choices.querySelectorAll('a')) {
@@ -158,7 +217,7 @@ export function setupInquiry(form, status, track) {
     }
     for (const block of document.querySelectorAll('[data-engineering]')) {
       block.hidden = !engineering;
-      // Leave entered values in the DOM, but never submit or validate hidden fields.
+      // Only active fields should be submitted or validated.
       if (block.tagName === 'FIELDSET') block.disabled = !engineering;
     }
     if (picker) {
@@ -167,16 +226,27 @@ export function setupInquiry(form, status, track) {
       form.querySelector('[data-quote-product-fallback]').hidden = engineering;
     }
     form.elements.name.required = engineering;
-    label.textContent = engineering ? technical : label.dataset.quickLabel;
+    const previous = mode;
+    mode = engineering ? 'engineering-rfq' : 'quick-inquiry';
     requirements.rows = engineering ? rows : 3;
     if (engineering && hints) requirements.setAttribute('aria-describedby', hints);
     else requirements.removeAttribute('aria-describedby');
-    status.textContent = '';
-    form.dispatchEvent(new CustomEvent('inquiry-mode', {detail:engineering ? 'engineering-rfq' : 'quick-inquiry'}));
+    syncCalculation();
+    if (previous && mode !== previous) track('rfq_mode_change');
   }
 
   choices.hidden = false;
   selectMode();
+  track('rfq_view');
+  // The English picker also changes the product through search buttons.
+  function start(event) {
+    if (event.type === 'input' && event.target.closest('[data-quote-picker]')) return;
+    form.removeEventListener('input', start);
+    product.removeEventListener('change', start);
+    track('rfq_start');
+  }
+  form.addEventListener('input', start);
+  product.addEventListener('change', start);
   if (['#quick-inquiry', '#engineering-rfq'].includes(location.hash)) {
     choices.scrollIntoView({behavior:'instant', block:'start'});
   }
@@ -187,6 +257,9 @@ export function setupInquiry(form, status, track) {
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     selectMode();
+    if (matchMedia('(max-width: 700px)').matches) {
+      document.querySelector('.quote-fit')?.scrollIntoView({block:'start'});
+    }
   });
 
   function updateFiles() {
@@ -201,7 +274,8 @@ export function setupInquiry(form, status, track) {
   actions.forEach(button => { button.disabled = false; });
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!product.value || !requirements.value.trim() || (form.elements.name.required && !form.elements.name.value.trim())) {
+    const calculation = activeCalculation();
+    if (!product.value || (!calculation && !requirements.value.trim()) || (form.elements.name.required && !form.elements.name.value.trim())) {
       show('invalid');
       return;
     }
@@ -209,7 +283,8 @@ export function setupInquiry(form, status, track) {
     const files = [...drawings.files];
     const name = product.selectedOptions[0].text;
     const subject = choices.querySelector('[aria-current] strong').textContent + ' - ' + name;
-    const text = messageBody(form, name);
+    const text = messageBody(form, name, calculation);
+    const context = trackingContext();
     const recipient = form.dataset.email;
     const id = product.value.replace(/[^a-z0-9_-]/gi, '-');
     if (channel === 'whatsapp') {
@@ -223,14 +298,14 @@ export function setupInquiry(form, status, track) {
     if (!filesValid(files)) return show('files');
     if (channel === 'save' && !files.length) {
       download('RFQ-' + id + '.txt', [subject,recipient,'',text].join('\r\n'), 'text/plain;charset=utf-8');
-      track('rfq_download');
+      track('rfq_download', { ...context, file_format: 'txt' });
       return show('saved');
     }
     if (channel === 'email' && !files.length) {
       const url = 'mailto:' + encodeURIComponent(recipient).replace('%40','@') +
         '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
       if (url.length <= 2000) {
-        track(locale === 0 ? 'rfq_email_draft_open' : 'rfq_email_open');
+        track('rfq_email_draft_open', context);
         location.assign(url);
         return show('review');
       }
@@ -239,7 +314,7 @@ export function setupInquiry(form, status, track) {
     try {
       const content = await draft(recipient, files, subject, text);
       download('RFQ-' + id + '.eml', content, 'message/rfc822');
-      track('rfq_download');
+      track('rfq_download', { ...context, file_format: 'eml' });
       show('download');
     } catch {
       show('failed');
