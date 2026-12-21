@@ -15,7 +15,7 @@ test('Mode selection handles direct links, calculator estimates and existing che
 
 test('All languages use the same two anchors and a single set of engineering inputs', () => {
   const prompts = new Set();
-  for (const lang of ['en','de','es','pt-BR']) {
+  for (const lang of ['en','de','es','pt-BR','ru','uk']) {
     const { choices, message, engineering, files } = inquiryFields(lang);
     prompts.add(message);
     for (const mode of ['quick-inquiry','engineering-rfq']) {
@@ -25,7 +25,7 @@ test('All languages use the same two anchors and a single set of engineering inp
     for (const name of ['operating','size','power']) assert.ok(engineering.includes('name="'+name+'"'));
     assert.match(files,/type="file" name="drawings" multiple/);
   }
-  assert.equal(prompts.size,4);
+  assert.equal(prompts.size,6);
 });
 
 test('The attachment limit applies to the entire draft, and file types are checked', () => {

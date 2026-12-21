@@ -67,7 +67,7 @@ test('decimal ties round consistently in every language without truncating raw v
 });
 
 test('model benchmarks identify their external sources and preserve applicable units', () => {
-  for (const lang of ['en','de','es','pt-BR']) {
+  for (const lang of ['en','de','es','pt-BR','ru','uk']) {
     const sources = entries.map(([id])=>benchmark(id,lang)).filter(Boolean);
     assert.equal(sources.length,6);
     for (const [title,copy,{tableNote,table}] of sources) {

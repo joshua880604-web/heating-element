@@ -46,6 +46,8 @@ export function localizedResult(key, values, locale) {
   const formatted = new Intl.NumberFormat(locale, {
     useGrouping: false, maximumFractionDigits: 3,
     ...(answer !== 0 && Math.abs(answer) < 0.001 ? { notation: 'scientific', maximumSignificantDigits: 4 } : {}),
-  }).format(display === 0 ? 0 : display);
+  }).format(display === 0 ? 0 : display)
+    // Ukrainian Intl may use Cyrillic Е. Keep engineering exports interoperable.
+    .replace('\u0415', 'E');
   return { answer, formatted };
 }

@@ -20,9 +20,9 @@ test('localized pages use distinct paths, one catalog ID and reciprocal hreflang
     assert.ok(description && !html.includes('undefined'));
     assert.equal(html.match(/<h1>/g).length,1);
     const tags = intl.alternates(path);
-    assert.equal(tags.match(/rel="alternate"/g).length,5);
+    assert.equal(tags.match(/rel="alternate"/g).length,7);
     const versions = Object.fromEntries([...tags.matchAll(/hreflang="(.*?)" href="https:\/\/heatthermo.com(.*?)"/g)].map(m=>m.slice(1)));
-    assert.deepEqual(Object.keys(versions),['en','de','es','pt-BR','x-default']);
+    assert.deepEqual(Object.keys(versions),['en','de','es','pt-BR','ru','uk','x-default']);
     assert.equal(versions[loc.lang],path);
     assert.equal(versions['x-default'],versions.en);
     if (quoteProduct) assert.equal(lookup.get(quoteProduct).path,versions.en);
@@ -32,7 +32,7 @@ test('localized pages use distinct paths, one catalog ID and reciprocal hreflang
   assert.equal(intl.alternates('/guides/'),'');
 });
 
-test('German, Spanish and Brazilian Portuguese examples share numeric results',()=>{
+test('Localized examples share numeric results',()=>{
   for (const [,key,values] of entries) {
     const answers = locales.map(({lang,i})=>{
       const spec = model(key,i);
@@ -76,7 +76,7 @@ test('localized sizing formulas match independent reference points',()=>{
   }
 });
 
-test('fixed A/B cases and their calculator presets agree across all three languages', async () => {
+test('fixed A/B cases and their calculator presets agree across all catalog languages', async () => {
   // Independent results for the published scenarios. Thermocouple values in mV
   // use the tabulated reference points to the nearest microvolt.
   const expected = {
@@ -129,4 +129,32 @@ test('flat heater: exactly excluded area cannot produce an artificial watt densi
     assert.equal(localizedResult('flat',[120,10.1,14,1.413],lang).answer,120000);
     assert.equal(localizedResult('flat',[1,0.001,0.001,0],lang).answer,1e8);
   }
+});
+
+test('Russian and Ukrainian editions each cover exactly the same core product IDs', async () => {
+  const ids = entries.map(([id])=>id).sort();
+  const inventory = {ru:[],uk:[]};
+  const catalogPages = new Set();
+  await intl.publish(async (path,title,description,html,{loc,quoteProduct:id})=>{
+    if (!Object.hasOwn(inventory,loc.lang)) return;
+    assert.match(path,new RegExp('^/'+loc.lang+'/[a-z0-9/-]*$'));
+    assert.match(title,/\p{Script=Cyrillic}/u);
+    assert.match(description,/\p{Script=Cyrillic}/u);
+    assert.doesNotMatch(html,/undefined|NaN|\[object Object\]/);
+    if (!id) {
+      catalogPages.add(path);
+      return;
+    }
+    inventory[loc.lang].push(id);
+    assert.ok(path.startsWith(loc.catalog));
+    assert.ok(html.includes(loc.ask+'?product='+id));
+    assert.match(html,/id="case-title">[^<]*\p{Script=Cyrillic}/u);
+    assert.match(html,/data-local-tool=/);
+    assert.ok(html.includes(loc.t.fieldCheck));
+    assert.doesNotMatch(html,loc.lang==='uk' ? /[ЁёЪъЫыЭэ]/ : /[ІіЇїЄєҐґ]/);
+  });
+  assert.equal(ids.length,26);
+  assert.deepEqual(inventory.ru.sort(),ids);
+  assert.deepEqual(inventory.uk.sort(),ids);
+  assert.equal(catalogPages.size,8);
 });

@@ -31,7 +31,7 @@ export function exampleTable(item, {i, lang}, second = comparisonValues(item)) {
   const nf = v => v.toLocaleString(lang, {useGrouping:false, maximumFractionDigits:3});
   const output = input => localizedResult(key,input,lang).formatted + ' ' + tool.unit;
   const table = [
-    [['Parameter','Parámetro','Parâmetro'][i], 'A', 'B'],
+    [['Parameter','Parámetro','Parâmetro','Параметр','Параметр'][i], 'A', 'B'],
     ...tool.fields.map(({label,symbol,u}, j) => [label + ' · ' + symbol + ' (' + u + ')', nf(values[j]), nf(second[j])]),
     [tool.title, '≈ ' + output(values), '≈ ' + output(second)],
   ];
@@ -39,6 +39,8 @@ export function exampleTable(item, {i, lang}, second = comparisonValues(item)) {
     'Beispielwerte zur Auslegung. Die Nennwerte der bestellten Ausführung dem bestätigten Datenblatt entnehmen.',
     'Ejemplos de cálculo. Verifique los valores nominales de la configuración solicitada en la ficha técnica confirmada.',
     'Exemplos de cálculo. Confira os valores nominais da configuração solicitada na ficha técnica confirmada.',
+    'Значения приведены для примера. Номинальные параметры уточняйте по согласованной спецификации.',
+    'Значення наведено для прикладу. Номінальні параметри уточнюйте за погодженою специфікацією.',
   ][i];
   return referenceTable(table,tool.title + ' · A / B') + '<p>' + escape(note) + '</p>';
 }

@@ -10,7 +10,7 @@ function trackInquiry(eventName, productId, sourcePage) {
 if (window.gtag) {
   document.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!link || link.matches('.inquiry-choice') || link.origin !== location.origin || !['/request-a-quote/','/de/angebot/','/es/cotizacion/','/pt-br/orcamento/'].includes(link.pathname)) return;
+    if (!link || link.matches('.inquiry-choice') || link.origin !== location.origin || !['/request-a-quote/','/de/angebot/','/es/cotizacion/','/pt-br/orcamento/','/ru/zapros-tseny/','/uk/zapyt-tsiny/'].includes(link.pathname)) return;
     const productId = new URLSearchParams(link.search).get('product');
     trackInquiry('quote_click', productId, location.pathname);
   });

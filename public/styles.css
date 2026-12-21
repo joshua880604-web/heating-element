@@ -2269,6 +2269,20 @@ html:not([lang=en]) h2 + :is(.product-grid,.resource-grid) { margin-top:24px; }
   html:not([lang=en]) .brand { font-size:15px; gap:5px; }
   html:not([lang=en]) .brand small { font-size:6px; }
 }
+@media (max-width: 530px) {
+  .languages .container {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    text-align:center;
+    gap:0 4px;
+  }
+  .languages a, .languages strong { padding:6px 0; }
+}
+:is(html[lang=ru],html[lang=uk]) :is(.actions,.quote-actions) .button {
+  white-space:normal;
+  text-align:center;
+  padding-block:8px;
+}
 .local-calc .reference-table table { table-layout:fixed; }
 .local-calc .reference-table thead th:first-child { width:40%; }
 .local-calc .reference-table :is(td, th) { padding:8px 6px; font-variant-numeric:tabular-nums; }

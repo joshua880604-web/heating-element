@@ -1,3 +1,5 @@
+import { ru } from './ru.mjs';
+import { uk } from './uk.mjs';
 import { inquiryFields } from '../inquiry.mjs';
 import { selectionCases } from './selection-cases.mjs';
 import { comparisonValues, exampleTable, sourceTable } from './comparison.mjs';
@@ -6,7 +8,7 @@ import { locales } from './labels.mjs';
 import { model } from './engineering.mjs';
 import { localizedResult } from '../../public/local-tools.js';
 
-const names = { en:'English', de:'Deutsch', es:'Español', 'pt-BR':'Português (BR)' };
+const names = { en:'English', de:'Deutsch', es:'Español', 'pt-BR':'Português (BR)', ru:'Русский', uk:'Українська' };
 const slug = text => text.toLowerCase().replaceAll('ß','ss').replaceAll('ä','ae').replaceAll('ö','oe').replaceAll('ü','ue').normalize('NFD')
   .replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // Link to local alternatives and compatible components by application, not catalog order.
@@ -44,15 +46,23 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
   const byPath = new Map();
   const editions = locales.map(loc => {
     const {i,t,catalog} = loc;
+    const localized = {ru, uk}[loc.lang];
     const items = entries.map(([id,key,values,...translations]) => {
       const product = lookup.get(id);
       if (!product || !photo(product)) throw new Error('Missing product or photo ' + id);
-      const [name,intro,review,spec] = translations[i].split('|');
+      const copy = localized?.[id];
+      if (localized && !copy) throw new Error('Missing ' + loc.lang + ' product ' + id);
+      const [name,intro,review,spec] = copy ? [copy.name,copy.intro,copy.review,copy.spec] : translations[i].split('|');
+      const route = copy ? copy.slug : slug(name);
+      const scenario = copy ? copy.scenario : selectionCases[id][i];
+      if (![name,intro,review,spec,route].every(Boolean) || !/^[a-z0-9-]+$/.test(route) || !scenario?.every(Boolean) || scenario.length !== 3) {
+        throw new Error('Incomplete product page ' + loc.lang + '/' + id);
+      }
       const group = product.path.startsWith('/heating-elements/') ? 'heaters'
         : product.path.startsWith('/thermocouples/') ? 'probes' : 'controls';
       const tool = model(key,i);
-      if (!spec || tool.fields.length !== values.length) throw new Error('Incomplete translation ' + id);
-      return {id,key,values,name,intro,review,spec,group,product,tool,path:catalog+slug(name)+'/', image:'/assets/'+product.image+'.webp'};
+      if (tool.fields.length !== values.length) throw new Error('Incomplete translation ' + id);
+      return {id,key,values,name,intro,review,spec,group,product,tool,scenario,path:catalog+route+'/', image:'/assets/'+product.image+'.webp'};
     });
     return {...loc, items};
   });
@@ -118,7 +128,7 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
         const {id,key,name,values,group,product,tool,path,intro,review,spec,image} = item;
         const nf = n => n.toLocaleString(lang,{useGrouping:false,maximumFractionDigits:3});
         const result = localizedResult(key,values,lang).formatted+' '+tool.unit;
-        const [question, interpretation, check] = selectionCases[id][loc.i];
+        const [question, interpretation, check] = item.scenario;
         const second = comparisonValues(item);
         const related = relatedProducts[id].map(key => items.find(p => p.id === key));
         const pageTitle = name.length > 41 ? name : name + ' – ' + t.spec;
