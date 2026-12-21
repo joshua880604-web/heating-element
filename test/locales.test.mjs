@@ -75,3 +75,58 @@ test('localized sizing formulas match independent reference points',()=>{
     assert.throws(()=>localizedResult(key,values,'es'),RangeError);
   }
 });
+
+test('fixed A/B cases and their calculator presets agree across all three languages', async () => {
+  // Independent results for the published scenarios. Thermocouple values in mV
+  // use the tabulated reference points to the nearest microvolt.
+  const expected = {
+    'cartridge-heaters':[500/(Math.PI*1.2*8),500/(Math.PI*1.2*10)],
+    'tubular-heaters':[1200/(Math.PI*0.8*60),1200/(Math.PI*0.8*50)],
+    'immersion-heaters':[20900/3600,20900/2700],
+    'band-heaters':[900/((10*Math.PI-1.5)*5),900/((10*Math.PI-1.5)*6)],
+    'mica-band-heaters':[450/((6.5*Math.PI-1.2)*4),450/((6.5*Math.PI-2)*4)],
+    'finned-tubular-heaters':[4.5225,6.03], 'duct-heaters':[12.06,15.075],
+    'circulation-heaters':[12.54,18.81], 'flexible-heaters':[120/135,1],
+    'strip-heaters':[350/80,350/105], 'cast-in-aluminum-heaters':[1.08,1.35],
+    'coil-heaters':[400/230,500/230], 'ptc-ceramic-heaters':[0.12,0.15],
+    thermocouples:[1.5,-1], 'type-k':[19.644,20.644], 'type-j':[3.992,5.269],
+    'type-t':[0.3,-0.2], 'type-n':[2,0], 'type-s':[1.2,-0.5],
+    'threaded-thermocouple':[80,65], 'mineral-insulated':[187,180],
+    rtd:[138.5055,100], 'pt1000-sensors':[1097.3465625,1385.055],
+    thermowells:[65,85], 'pid-temperature-controllers':[-2.5,2],
+    'solid-state-relays':[3000/230,4500/230],
+  };
+  const headings = new Set();
+  const covered = new Set();
+  await intl.publish(async (path,title,description,html,{loc,quoteProduct:id}) => {
+    if (!id) return;
+    const key = html.match(/data-local-tool="([^"]+)"/)[1];
+    const question = html.match(/<h2 id="case-title">([^<]+)<\/h2>/)[1];
+    assert.ok(question.endsWith('?') && !headings.has(question),path);
+    headings.add(question);
+    const presets = [...html.matchAll(/data-example="([^"]+)"/g)].map(m=>m[1].split(' ').map(readDecimal));
+    assert.equal(presets.length,2);
+    assert.equal(presets[0].filter((v,i)=>v!==presets[1][i]).length,1);
+    for (const [i,input] of presets.entries()) {
+      const {answer,formatted} = localizedResult(key,input,loc.lang);
+      const tolerance = ['J','K'].includes(key) ? 0.0005 : 1e-9;
+      assert.ok(Math.abs(expected[id][i]-answer)<tolerance, path + ' ' + answer);
+      assert.ok(html.includes('<td>≈ '+formatted+' '+model(key,loc.i).unit+'</td>'));
+    }
+    const links = [...html.split('class="locale-related"')[1].matchAll(/class="card-link" href="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(new Set(links).size,3);
+    assert.ok(links.every(link=>link!==path && link.startsWith(loc.catalog)));
+    covered.add(loc.lang + '/' + id);
+  });
+  assert.equal(covered.size,Object.keys(expected).length*locales.length);
+});
+
+test('flat heater: exactly excluded area cannot produce an artificial watt density', () => {
+  for (const {lang} of locales) {
+    for (const excluded of [1.414,1.415]) {
+      assert.throws(()=>localizedResult('flat',[120,10.1,14,excluded],lang), RangeError);
+    }
+    assert.equal(localizedResult('flat',[120,10.1,14,1.413],lang).answer,120000);
+    assert.equal(localizedResult('flat',[1,0.001,0.001,0],lang).answer,1e8);
+  }
+});

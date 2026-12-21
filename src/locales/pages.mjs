@@ -1,4 +1,5 @@
-import { exampleTable, sourceTable } from './comparison.mjs';
+import { selectionCases } from './selection-cases.mjs';
+import { comparisonValues, exampleTable, sourceTable } from './comparison.mjs';
 import { entries } from './products.mjs';
 import { locales } from './labels.mjs';
 import { model } from './engineering.mjs';
@@ -7,6 +8,35 @@ import { localizedResult } from '../../public/local-tools.js';
 const names = { en:'English', de:'Deutsch', es:'Español', 'pt-BR':'Português (BR)' };
 const slug = text => text.toLowerCase().replaceAll('ß','ss').replaceAll('ä','ae').replaceAll('ö','oe').replaceAll('ü','ue').normalize('NFD')
   .replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// Link to local alternatives and compatible components by application, not catalog order.
+const relatedProducts = {
+  'cartridge-heaters': ['strip-heaters','coil-heaters','type-k'],
+  'tubular-heaters': ['immersion-heaters','finned-tubular-heaters','duct-heaters'],
+  'immersion-heaters': ['circulation-heaters','tubular-heaters','rtd'],
+  'band-heaters': ['mica-band-heaters','cast-in-aluminum-heaters','coil-heaters'],
+  'mica-band-heaters': ['band-heaters','coil-heaters','type-j'],
+  'finned-tubular-heaters': ['duct-heaters','tubular-heaters','ptc-ceramic-heaters'],
+  'duct-heaters': ['finned-tubular-heaters','ptc-ceramic-heaters','pid-temperature-controllers'],
+  'circulation-heaters': ['immersion-heaters','thermowells','rtd'],
+  'flexible-heaters': ['strip-heaters','rtd','pt1000-sensors'],
+  'strip-heaters': ['flexible-heaters','cartridge-heaters','cast-in-aluminum-heaters'],
+  'cast-in-aluminum-heaters': ['band-heaters','strip-heaters','cartridge-heaters'],
+  'coil-heaters': ['band-heaters','cartridge-heaters','type-j'],
+  'ptc-ceramic-heaters': ['duct-heaters','flexible-heaters','pt1000-sensors'],
+  thermocouples: ['type-k','type-j','mineral-insulated'],
+  'type-k': ['type-n','type-j','mineral-insulated'],
+  'type-j': ['type-k','thermocouples','coil-heaters'],
+  'type-t': ['rtd','pt1000-sensors','mineral-insulated'],
+  'type-n': ['type-k','type-s','mineral-insulated'],
+  'type-s': ['type-n','thermocouples','pid-temperature-controllers'],
+  'threaded-thermocouple': ['thermowells','mineral-insulated','type-k'],
+  'mineral-insulated': ['threaded-thermocouple','type-k','type-n'],
+  rtd: ['pt1000-sensors','thermowells','type-t'],
+  'pt1000-sensors': ['rtd','type-t','pid-temperature-controllers'],
+  thermowells: ['rtd','threaded-thermocouple','circulation-heaters'],
+  'pid-temperature-controllers': ['solid-state-relays','type-k','rtd'],
+  'solid-state-relays': ['pid-temperature-controllers','cartridge-heaters','duct-heaters'],
+};
 const families = ['heaters','probes','controls'];
 
 export function international({ lookup, origin, escape:e, btn, icon, photo, photoToneStyle, homeImage, email, whatsApp }) {
@@ -87,8 +117,9 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
         const {id,key,name,values,group,product,tool,path,intro,review,spec,image} = item;
         const nf = n => n.toLocaleString(lang,{useGrouping:false,maximumFractionDigits:3});
         const result = localizedResult(key,values,lang).formatted+' '+tool.unit;
-        const related = items.filter(p=>p.id!==id && p.group===group)
-          .sort((a,b)=>Number(product.related?.includes(b.id) || false)-Number(product.related?.includes(a.id) || false)).slice(0,3);
+        const [question, interpretation, check] = selectionCases[id][loc.i];
+        const second = comparisonValues(item);
+        const related = relatedProducts[id].map(key => items.find(p => p.id === key));
         const pageTitle = name.length > 41 ? name : name + ' – ' + t.spec;
         await localPage(path,pageTitle,intro,`
           <section class="detail-hero"><div class="container">${crumb(item)}<div class="detail-grid"><div>
@@ -100,12 +131,20 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
             <article class="spec-card"><h2>${t.request}</h2><ul><li>${e(spec)}</li><li>${group==='heaters'? t.heaterSpec:t.sensorSpec}</li><li>${t.docs}</li></ul></article>
           </div>
           <section id="calc" class="spec-card local-calc"><div><p class="eyebrow">${t.example}</p><h2>${tool.title}</h2>
-            <p class="local-formula">${e(tool.formula)}</p><p>A ≈ <strong>${result}</strong></p>${exampleTable(item,loc)}<p>${e(tool.note)}</p></div>
+            <p class="local-formula">${e(tool.formula)}</p><p>A ≈ <strong>${result}</strong></p>${exampleTable(item,loc,second)}<p>${e(tool.note)}</p></div>
             <form hidden data-local-tool="${key}" data-unit="${tool.unit}" data-title="${e(tool.title)}" data-invalid="${t.invalid}">
+              <div class="local-examples">${[values, second].map((inputs, index) =>
+                `<button type="button" class="button button-secondary" data-example="${inputs.map(nf).join(' ')}">${t.loadExample.replace('{id}',index ? 'B' : 'A')}</button>`
+              ).join('')}</div>
               <div class="form-grid">${tool.fields.map(({label,symbol,u,min,max},n)=>`<label>${e(label)} · ${symbol} (${u})<input name="v${n}" inputmode="${min<0?'text':'decimal'}" data-low="${min}" data-high="${max}" value="${nf(values[n])}" required maxlength="18"><small>${max === 1e6 ? '≥ '+nf(min) : nf(min)+' – '+nf(max)} ${u}</small></label>`).join('')}</div>
               <p class="form-hint">${t.help}</p><button class="button button-primary">${t.calc}</button>
               <output class="calculator-result" aria-live="polite"></output><a class="button button-secondary" href="${rfq(item)}" hidden>${t.use} ${icon('arrow')}</a>
             </form></section>
+          <section class="use-case local-case" aria-labelledby="case-title">
+            <h2 id="case-title">${e(question)}</h2>
+            <p><strong>${t.example} A / B</strong> · ${e(interpretation)}</p>
+            <p><strong>${t.fieldCheck}</strong> · ${e(check)}</p>
+          </section>
           ${sourceTable(id,lang)}
           <section class="locale-related"><h2>${t.related}</h2>${cards(related)}</section></div></section>`,
           {image,quoteProduct:id,type:'ItemPage',trail:[[t.catalog,catalog],[name,path]]});

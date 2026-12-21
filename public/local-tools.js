@@ -9,10 +9,16 @@ export function readDecimal(raw) {
 
 const positive = v => v > 0 ? v : NaN;
 const diff = (a, b) => (Math.round(a * 1000) - Math.round(b * 1000)) / 1000;
+// Inputs have at most three decimal places. Subtract in 10⁻⁸ cm² units
+// so an entirely unheated face cannot leave a phantom positive area.
+function activeArea(length, width, excluded) {
+  const scaled = n => BigInt(Math.round(n * 1000));
+  return Number(scaled(length) * scaled(width) - scaled(excluded) * 100000n) / 1e8;
+}
 const formulas = {
   surface: (p, d, l) => p * 100 / (Math.PI * d * l),
   band: (p, d, w, g) => p * 100 / positive((Math.PI * d - g) * w),
-  flat: (p, l, w, a) => p / positive(l * w / 100 - a),
+  flat: (p, l, w, a) => p / positive(activeArea(l, w, a)),
   air: (q, rho, dt) => q * rho * 1.005 * dt / 3600,
   flow: (q, rho, cp, dt) => q * rho * cp * dt / 60,
   batch: (m, start, end, t) => m * 4.18 * positive(end - start) / (t * 60),

@@ -14,6 +14,13 @@ if (form) {
     inputs.forEach(input => input.removeAttribute('aria-invalid'));
   };
   form.addEventListener('input', clear);
+  for (const button of form.querySelectorAll('[data-example]')) {
+    button.addEventListener('click', () => {
+      const values = button.dataset.example.split(' ');
+      inputs.forEach((input, index) => { input.value = values[index]; });
+      form.requestSubmit();
+    });
+  }
   form.addEventListener('submit', event => {
     event.preventDefault();
     clear();

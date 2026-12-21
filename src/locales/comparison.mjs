@@ -16,18 +16,22 @@ const changes = {
   'pid-temperature-controllers':['Tₚ',183], 'solid-state-relays':['P',4500],
 };
 
-export function exampleTable({id, key, values, tool}, {i, lang, t}) {
+export function comparisonValues({id, values, tool}) {
   const [symbol, value] = changes[id];
   const index = tool.fields.findIndex(f => f.symbol === symbol);
   const field = tool.fields[index];
   if (!field || value < field.min || value > field.max || values[index] === value) {
     throw new Error('Invalid comparison on ' + id);
   }
-  const second = values.with(index, value);
+  return values.with(index, value);
+}
+
+export function exampleTable(item, {i, lang}, second = comparisonValues(item)) {
+  const {key, values, tool} = item;
   const nf = v => v.toLocaleString(lang, {useGrouping:false, maximumFractionDigits:3});
   const output = input => localizedResult(key,input,lang).formatted + ' ' + tool.unit;
   const table = [
-    [['Parameter','Parámetro','Parâmetro'][i], t.example + ' A', t.example + ' B'],
+    [['Parameter','Parámetro','Parâmetro'][i], 'A', 'B'],
     ...tool.fields.map(({label,symbol,u}, j) => [label + ' · ' + symbol + ' (' + u + ')', nf(values[j]), nf(second[j])]),
     [tool.title, '≈ ' + output(values), '≈ ' + output(second)],
   ];

@@ -2142,6 +2142,10 @@ html:not([lang=en]) h2 + :is(.product-grid,.resource-grid) { margin-top:24px; }
 .locale-tool svg { vertical-align:middle; color:var(--accent); }
 .locale-related { margin-top:48px; }
 .local-calc { display:grid; grid-template-columns:1fr 1.2fr; gap:30px; margin-top:24px; background:var(--soft); }
+.local-examples { display:flex; flex-wrap:wrap; gap:8px; }
+.local-calc .local-examples button { margin:0; padding-inline:12px; }
+.local-case p { max-width:92ch; margin-top:12px; }
+.local-case strong { color:var(--ink); }
 .local-calc .local-formula { font-size:18px; font-weight:700; color:var(--ink); }
 .local-calc small { font-size:12px; color:var(--muted); font-weight:400; }
 .local-calc [aria-invalid=true] { border:2px solid var(--accent-dark); }

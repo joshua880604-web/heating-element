@@ -37,6 +37,8 @@ const text = {
   sensorSpec:'Messbereich, Prozessbedingungen und Schnittstelle zum Messgerät|Rango de medición, condiciones del proceso e interfaz del instrumento|Faixa de medição, condições do processo e interface do instrumento',
   toolsTitle:'Technische Rechner für Heizungen und Temperaturfühler|Calculadoras de calefacción y medición industrial|Calculadoras de aquecimento e medição industrial',
   toolsIntro:'Wählen Sie ein Produkt, ändern Sie die Beispielwerte und übernehmen Sie das Ergebnis auf Wunsch in Ihre Anfrage.|Elija un producto, modifique los datos del ejemplo y añada el resultado a su solicitud si lo desea.|Escolha o produto, altere os valores do exemplo e inclua o resultado no pedido de orçamento se desejar.',
+  loadExample:'Beispiel {id} laden|Cargar ejemplo {id}|Carregar exemplo {id}',
+  fieldCheck:'Prüfung vor Ort|Comprobación en campo|Verificação em campo',
   example:'Rechenbeispiel|Ejemplo de cálculo|Exemplo de cálculo',
   calc:'Berechnen|Calcular|Calcular',
   use:'Ergebnis übernehmen|Incluir en la cotización|Incluir no orçamento',
