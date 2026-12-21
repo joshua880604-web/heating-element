@@ -103,4 +103,58 @@ export const serviceChecks = {
         note: 'Compare the same load and temperature endpoints. Average measured real power over the full run, including off periods.' };
     },
   },
+  sicShare: {
+    product: 'silicon-carbide-heating-elements', title: 'SiC rod power split in a two-element group',
+    button: 'Compare power shares',
+    fields: [
+      ['a', 'Rod A hot resistance (Ω)', 6, 0.001, 100000],
+      ['b', 'Rod B hot resistance (Ω)', 9, 0.001, 100000],
+    ],
+    calculate({a,b}) {
+      const total = milli(a) + milli(b);
+      const seriesA = 100 * milli(a) / total;
+      const seriesB = 100 * milli(b) / total;
+      // With equal voltage, power is proportional to conductance.
+      return { seriesA, seriesB, parallelA: seriesB, parallelB: seriesA,
+        message: `Series share of pair power — A ${percent(seriesA)}, B ${percent(seriesB)}. Parallel share — A ${percent(seriesB)}, B ${percent(seriesA)}.`,
+        note: 'Two resistive rods at comparable operating temperature. Shares refer to each circuit’s own total power. Verify the installed circuit and manufacturer matching rules before replacement.' };
+    },
+  },
+  boreExchange: {
+    product: 'dry-block-calibrators', title: 'Dry-block bore exchange comparison',
+    button: 'Separate the two differences',
+    fields: [
+      temperature('a1','First run · A in bore 1',100.5),
+      temperature('b2','First run · B in bore 2',99.9),
+      temperature('a2','Second run · A in bore 2',100.3),
+      temperature('b1','Second run · B in bore 1',100.1),
+    ],
+    calculate({a1,b2,a2,b1}) {
+      const first = milli(a1) - milli(b2);
+      const second = milli(a2) - milli(b1);
+      const probe = (first + second) / 2000;
+      const bore = (first - second) / 2000;
+      return { probe, bore,
+        message: `Estimated probe and channel difference (A − B) = ${signed(probe)} K. Estimated position effect (bore 1 − bore 2) = ${signed(bore)} K.`,
+        note: 'Assumes stable, additive effects at one nominal temperature with the same channels, immersion and loading in both runs. Repeat the original arrangement to check stability.' };
+    },
+  },
+  loopEndpoints: {
+    product: 'rtd-temperature-transmitters', title: '4–20 mA transmitter endpoint errors',
+    button: 'Compare endpoint errors',
+    fields: [
+      ['lower','Measured at the 4 mA input point (mA)',4.08,0,30],
+      ['upper','Measured at the 20 mA input point (mA)',19.92,0,30],
+    ],
+    calculate({lower,upper}) {
+      if (upper <= lower) throw new RangeError('Expected an increasing 4–20 mA output. Check endpoint order, configuration and fault status.');
+      const lowError = milli(lower) - 4000;
+      const highError = milli(upper) - 20000;
+      const span = (milli(upper) - milli(lower)) / 1000;
+      const spanError = (highError - lowError) / 160;
+      return { lowError, highError, span, spanError,
+        message: `Lower error = ${signed(lowError)} µA. Upper error = ${signed(highError)} µA. Span = ${span} mA. Span error = ${signed(spanError)}% of 16 mA.`,
+        note: 'Use actual endpoint readings with an increasing 4–20 mA configuration. Exclude alarms and output limiting. Two readings cannot establish linearity.' };
+    },
+  },
 };

@@ -151,7 +151,13 @@ if (quote) {
     ['dwg', 'application/octet-stream'], ['step', 'application/step'], ['stp', 'application/step'],
   ]);
 
+  const serviceRecord = quote.querySelector('[data-service-record]');
+  let servicePrompts = new Map();
   function setSpecHint() {
+    if (serviceRecord) {
+      serviceRecord.hidden = !servicePrompts.has(product.value);
+      serviceRecord.querySelector('[data-service-status]').textContent = '';
+    }
     specs.textContent = product.selectedOptions[0].dataset.specs ||
       'Include dimensions, operating conditions and any required materials.';
     const reviewLink = quote.querySelector('[data-replacement-checklist-link]');
@@ -169,6 +175,7 @@ if (quote) {
   const initialProduct = new URLSearchParams(location.search).get('product');
   try {
     const data = JSON.parse(document.querySelector('#quote-product-data').textContent);
+    servicePrompts = new Map(Object.entries(data.servicePrompts ?? {}));
     // Preserve existing exact-product links even if the enhanced picker fails to load.
     const initial = data.products.find(item => item.id === initialProduct);
     if (initial) {
@@ -218,25 +225,38 @@ if (quote) {
   }
   openReplacementChecklist();
   window.addEventListener('hashchange', openReplacementChecklist);
+  function appendChecklist(prompt, status, marker = prompt) {
+    const requirements = quote.elements.requirements;
+    if (requirements.value.includes(marker)) {
+      status.textContent = 'This checklist is already in Technical requirements.';
+      return;
+    }
+    const prefix = requirements.value ? requirements.value + '\n\n' : '';
+    const next = prefix + prompt + '\n';
+    if (next.length > requirements.maxLength) {
+      status.textContent = 'There is not enough space for the checklist. Your existing requirements have been kept.';
+      return;
+    }
+    requirements.value = next;
+    requirements.dispatchEvent(new Event('input', { bubbles: true }));
+    status.textContent = 'Checklist added. Fill in known details and leave unknown items blank.';
+    requirements.focus();
+    // Put the cursor at the first editable line, even after a long estimate.
+    const position = prefix.length + prompt.split('\n', 2).join('\n').length;
+    requirements.setSelectionRange(position, position);
+  }
+  if (serviceRecord) {
+    serviceRecord.querySelector('button').addEventListener('click', () => {
+      const prompt = servicePrompts.get(product.value);
+      if (!prompt) return;
+      appendChecklist(prompt, serviceRecord.querySelector('[data-service-status]'), prompt.split('\n')[0] + '\n');
+    });
+  }
   document.querySelectorAll('[data-add-replacement-checklist]').forEach(button => {
     button.hidden = false;
     button.addEventListener('click', () => {
-      const requirements = quote.elements.requirements;
-      const prompt = button.dataset.checklistPrompt;
       const status = button.closest('[data-replacement-checklist]').querySelector('[data-replacement-checklist-status]');
-      if (requirements.value.includes(prompt)) {
-        status.textContent = 'This checklist is already in Technical requirements.';
-        return;
-      }
-      const next = (requirements.value ? requirements.value + '\n\n' : '') + prompt + '\n';
-      if (next.length > requirements.maxLength) {
-        status.textContent = 'There is not enough space to add the checklist. Your existing requirements have been kept. Add only the relevant details from the table.';
-        return;
-      }
-      requirements.value = next;
-      requirements.dispatchEvent(new Event('input', { bubbles: true }));
-      status.textContent = 'Checklist added. Fill in known details and leave unknown items blank.';
-      requirements.focus();
+      appendChecklist(button.dataset.checklistPrompt, status);
     });
   });
   trackInquiry('rfq_view', product.value, sourcePage);

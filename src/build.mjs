@@ -1,3 +1,4 @@
+import { serviceReviews, servicePrompt } from './service-reviews.mjs';
 import { escape, referenceTable, referenceText } from './reference-table.mjs';
 import { international } from './locales/pages.mjs';
 import { calculatorDirectory, productTools } from './calculator-directory.mjs';
@@ -693,9 +694,9 @@ function sizingForm(key) {
   <script type="module" src="/product-sizing.js"></script>`;
 }
 
-function referenceSection([title, copy, { answer, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
+function referenceSection([title, copy, { kicker, answer, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
-  return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}<p>${paragraph}</p>
+  return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}${kicker ? `<p class="eyebrow">${escape(kicker)}</p>` : ''}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}<p>${paragraph}</p>
     ${sizingTool ? sizingForm(sizingTool) : ''}${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
@@ -1502,6 +1503,8 @@ ${pageIntro(`${companyCity}, ${companyCountry}`, 'About Lichengda', 'Xiamen Lich
 
 const replacementChecklistByProduct = new Map(replacementChecklists.flatMap(checklist => checklist.products.map(id => [id, checklist.id])));
 const quoteCatalog = quoteProductCatalog(products, replacementChecklistByProduct);
+const servicePrompts = Object.fromEntries(serviceReviews.map(review =>
+  [review.id, servicePrompt(review, lookup.get(review.id).name)]));
 const productOptions = quoteCategories.filter(category => category.id !== 'other').map(category => `<optgroup label="${escape(category.name)}">${quoteFamilies.filter(type => type.category === category.id).map(type => `<option value="family:${type.id}">${escape(type.name)}</option>`).join('')}</optgroup>`).join('');
 
 await page('/request-a-quote/', 'Request a Quote for Custom Thermocouples or Heaters', 'Share an RFQ for a custom industrial sensor, heating element or temperature controller by WhatsApp or email. Include operating conditions and any drawings.', `
@@ -1535,7 +1538,10 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
         </details>
       </div>
       <label class="full" data-quote-product-fallback>Product type *<select name="product" id="quote-product" required><option value="">Select a product type</option>${productOptions}<option value="other">Not sure / custom product</option></select></label>
-      <div class="full"><label>Technical requirements *<textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><p class="form-hint" id="calculation-hint" hidden>Review the calculator estimate and add any installation and operating details.</p><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p><p class="form-hint" data-replacement-checklist-link hidden><a href="#replacement-checklists">View the matching replacement checklist</a></p></div>
+      <div class="full"><label>Technical requirements *<textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><p class="form-hint" id="calculation-hint" hidden>Review the calculator estimate and add any installation and operating details.</p><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p><div data-service-record hidden>
+        <button type="button" class="quote-text-button" data-add-service-record>Add a blank service record</button>
+        <p class="form-hint" role="status" data-service-status></p>
+      </div><p class="form-hint" data-replacement-checklist-link hidden><a href="#replacement-checklists">View the matching replacement checklist</a></p></div>
       <label>Your name *<input name="name" autocomplete="name" required maxlength="120"></label>
       <label>Work email<input name="email" type="email" autocomplete="email" maxlength="160"></label>
       <details class="quote-details full">
@@ -1601,7 +1607,7 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
     ['Can I request a quote without a finished drawing?', 'Yes. Include the equipment model or part number if known, the installed dimensions, the application, and any photos of markings or mounting. State the required operating conditions and which dimensions are still to be confirmed.'],
   ])}
 </div></section>
-<script type="application/json" id="quote-product-data">${JSON.stringify({ categories: quoteCategories, families: quoteFamilies.map(({ prefixes, ids, ...type }) => type), products: quoteCatalog }).replaceAll('<', '\\u003c')}</script>
+<script type="application/json" id="quote-product-data">${JSON.stringify({ categories: quoteCategories, families: quoteFamilies.map(({ prefixes, ids, ...type }) => type), products: quoteCatalog, servicePrompts }).replaceAll('<', '\\u003c')}</script>
 `, { trail: quoteTrail, type: 'ContactPage' });
 
 await intl.publish(page);
