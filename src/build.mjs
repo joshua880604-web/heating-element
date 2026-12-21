@@ -1,3 +1,4 @@
+import { escape, referenceTable, referenceText } from './reference-table.mjs';
 import { international } from './locales/pages.mjs';
 import { calculatorDirectory } from './calculator-directory.mjs';
 import { stageSelection } from './heater-duty.mjs';
@@ -12,6 +13,7 @@ import { glossary } from './glossary.mjs';
 import { productModelRecords } from './product-order-records.mjs';
 import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
+import { comparisonTable } from './parameter-comparison.mjs';
 import { sizingGroups, sizingTools } from '../public/product-sizing.js';
 import { replacementChecklists } from './replacement-review.mjs';
 import { quoteCategories, quoteFamilies, quoteProductCatalog } from './quote-products.mjs';
@@ -102,9 +104,6 @@ const nav = [
   ['/about-us/', 'About Us', navPath => navPath === '/about-us/'],
 ];
 
-const escape = value => String(value).replace(/[&<>"']/g, char => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-})[char]);
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const btn = (text, href, style = 'primary', iconName = 'arrow') => `<a class="button button-${style}" href="${escape(href)}">${escape(text)}${iconName ? icon(iconName) : ''}</a>`;
 const sectionHead = (label, title, copy = '') => `<div class="section-heading"><div><p class="eyebrow">${escape(label)}</p><h2>${escape(title)}</h2></div>${copy ? `<p>${escape(copy)}</p>` : ''}</div>`;
@@ -604,17 +603,6 @@ function factoryPhotoLink() {
   </a>`;
 }
 
-const referenceText = value => Array.isArray(value) ? `<a href="${escape(value[1])}">${escape(value[0])}</a>` : escape(value);
-
-function referenceTable(table, title, scrollable = false) {
-  const region = scrollable ? ` role="region" aria-label="${escape(title)}" tabindex="0"` : '';
-  return `<div class="reference-table"${region}><table>
-      <caption class="sr-only">${escape(title)}</caption>
-      <thead><tr>${table[0].map(column => `<th scope="col">${escape(column)}</th>`).join('')}</tr></thead>
-      <tbody>${table.slice(1).map(([row, ...cells]) => `<tr><th scope="row">${referenceText(row)}</th>${cells.map(value => `<td>${referenceText(value)}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table></div>`;
-}
-
 function referenceLookup(chart, anchor) {
   const id = anchor + '-dataset';
   const [minimum, maximum] = chart.range;
@@ -690,7 +678,8 @@ function projectionForm() {
 
 function sizingForm(key) {
   const tool = sizingTools[key];
-  return `<form class="engineering-calculator spec-card form-actions" data-sizing="${key}" data-sizing-group="${sizingGroups[key]}" aria-label="${escape(tool.title)}" hidden>
+  const comparison = comparisonTable(key);
+  return `${comparison ? '<p>Fixed inputs for both examples · ' + escape(comparison.fixed) + '</p>' + referenceTable(comparison.table, tool.title + ' — fixed examples') + '\n  ' : ''}<form class="engineering-calculator spec-card form-actions" data-sizing="${key}" data-sizing-group="${sizingGroups[key]}" aria-label="${escape(tool.title)}" hidden>
     <fieldset>
       <legend><strong>${escape(tool.title)}</strong> · Replace the example values below.</legend>
       <div class="form-grid">

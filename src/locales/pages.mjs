@@ -1,3 +1,4 @@
+import { exampleTable, sourceTable } from './comparison.mjs';
 import { entries } from './products.mjs';
 import { locales } from './labels.mjs';
 import { model } from './engineering.mjs';
@@ -86,7 +87,6 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
         const {id,key,name,values,group,product,tool,path,intro,review,spec,image} = item;
         const nf = n => n.toLocaleString(lang,{useGrouping:false,maximumFractionDigits:3});
         const result = localizedResult(key,values,lang).formatted+' '+tool.unit;
-        const sample = tool.fields.map(({symbol,u},n)=>symbol+' = '+nf(values[n])+' '+u).join(' · ');
         const related = items.filter(p=>p.id!==id && p.group===group)
           .sort((a,b)=>Number(product.related?.includes(b.id) || false)-Number(product.related?.includes(a.id) || false)).slice(0,3);
         const pageTitle = name.length > 41 ? name : name + ' – ' + t.spec;
@@ -100,12 +100,13 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
             <article class="spec-card"><h2>${t.request}</h2><ul><li>${e(spec)}</li><li>${group==='heaters'? t.heaterSpec:t.sensorSpec}</li><li>${t.docs}</li></ul></article>
           </div>
           <section id="calc" class="spec-card local-calc"><div><p class="eyebrow">${t.example}</p><h2>${tool.title}</h2>
-            <p class="local-formula">${e(tool.formula)}</p><p>${e(sample)}</p><p><strong>≈ ${result}</strong></p><p>${e(tool.note)}</p></div>
+            <p class="local-formula">${e(tool.formula)}</p><p>A ≈ <strong>${result}</strong></p>${exampleTable(item,loc)}<p>${e(tool.note)}</p></div>
             <form hidden data-local-tool="${key}" data-unit="${tool.unit}" data-title="${e(tool.title)}" data-invalid="${t.invalid}">
               <div class="form-grid">${tool.fields.map(({label,symbol,u,min,max},n)=>`<label>${e(label)} · ${symbol} (${u})<input name="v${n}" inputmode="${min<0?'text':'decimal'}" data-low="${min}" data-high="${max}" value="${nf(values[n])}" required maxlength="18"><small>${max === 1e6 ? '≥ '+nf(min) : nf(min)+' – '+nf(max)} ${u}</small></label>`).join('')}</div>
               <p class="form-hint">${t.help}</p><button class="button button-primary">${t.calc}</button>
               <output class="calculator-result" aria-live="polite"></output><a class="button button-secondary" href="${rfq(item)}" hidden>${t.use} ${icon('arrow')}</a>
             </form></section>
+          ${sourceTable(id,lang)}
           <section class="locale-related"><h2>${t.related}</h2>${cards(related)}</section></div></section>`,
           {image,quoteProduct:id,type:'ItemPage',trail:[[t.catalog,catalog],[name,path]]});
       }

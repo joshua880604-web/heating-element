@@ -2097,3 +2097,7 @@ html:not([lang=en]) h2 + :is(.product-grid,.resource-grid) { margin-top:24px; }
   html:not([lang=en]) .brand { font-size:15px; gap:5px; }
   html:not([lang=en]) .brand small { font-size:6px; }
 }
+.local-calc .reference-table table { table-layout:fixed; }
+.local-calc .reference-table thead th:first-child { width:40%; }
+.local-calc .reference-table :is(td, th) { padding:8px 6px; font-variant-numeric:tabular-nums; }
+.local-calc .reference-table tbody tr:last-child { font-weight:700; background:var(--soft); }

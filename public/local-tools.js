@@ -34,9 +34,12 @@ export function localizedResult(key, values, locale) {
   if (!Object.hasOwn(formulas, key) || !values.every(Number.isFinite)) throw new RangeError();
   const answer = formulas[key](...values);
   if (!Number.isFinite(answer)) throw new RangeError();
+  // Remove binary noise at decimal ties (e.g. 138.50549999999998 Ω).
+  // Keep the unrounded answer for calculations and tiny values for scientific display.
+  const display = Number(answer.toPrecision(15));
   const formatted = new Intl.NumberFormat(locale, {
     useGrouping: false, maximumFractionDigits: 3,
     ...(answer !== 0 && Math.abs(answer) < 0.001 ? { notation: 'scientific', maximumSignificantDigits: 4 } : {}),
-  }).format(answer === 0 ? 0 : answer);
+  }).format(display === 0 ? 0 : display);
   return { answer, formatted };
 }
