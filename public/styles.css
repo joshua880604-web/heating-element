@@ -143,6 +143,13 @@ svg:not(.symbols) {
   padding-block: 10px;
 }
 .quote-notice p { text-wrap: balance; }
+.quote-notice a {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quote-notice a:hover,
 .quote-notice svg,
 .quote-notice strong {
   color: var(--accent-dark);

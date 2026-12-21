@@ -492,7 +492,7 @@ ${intl.languages(path)}
 <div class="quote-notice" data-nosnippet>
   <div class="container">
     ${icon('clock')}
-    <p>${t?.requestDetails || 'Please describe your requirements in as much detail as possible.'} <strong>${t?.replyTime || 'Our team will provide a full response within 24 hours.'}</strong></p>
+    <p>${t?.requestDetails || 'Please email your detailed requirements and any drawings to'} <a href="${escape(inquiryEmail)}">${escape(email)}</a>. <strong>${t?.replyTime || 'Our team will provide a full response within 24 hours.'}</strong></p>
   </div>
 </div>
 <main id="main">${body}</main>
@@ -1514,7 +1514,7 @@ const servicePrompts = Object.fromEntries(serviceReviews.map(review =>
 const productOptions = quoteCategories.filter(category => category.id !== 'other').map(category => `<optgroup label="${escape(category.name)}">${quoteFamilies.filter(type => type.category === category.id).map(type => `<option value="family:${type.id}">${escape(type.name)}</option>`).join('')}</optgroup>`).join('');
 
 await page('/request-a-quote/', 'Request a Quote for Custom Thermocouples or Heaters', 'Share an RFQ for a custom industrial sensor, heating element or temperature controller by WhatsApp or email. Include operating conditions and any drawings.', `
-${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment specifications in WhatsApp or email. Include the quantity, dimensions or wiring requirements, and any drawings you have.', quoteTrail)}
+${pageIntro('Made to specification', 'Request a Quote', 'Please email your equipment specifications. You can also reach us on WhatsApp. Include the quantity, dimensions or wiring requirements, and any drawings you have.', quoteTrail)}
 <section class="section"><div class="container quote-grid">
   <div class="quote-fit" data-nosnippet><strong>If the lowest price is your only purchasing criterion, we may not be the right fit for you.</strong></div>
   <form class="quote-form" method="post" data-email="${escape(email)}" data-whatsapp="${escape(whatsApp)}">
@@ -1568,13 +1568,13 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Share your equipment sp
           <label>Application<input name="application" maxlength="200" placeholder="e.g. Packaging sealing jaw"></label>
         </div>
       </details>
-      <div class="full"><label>Drawings or photos<input type="file" name="drawings" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.dxf,.dwg,.step,.stp" aria-describedby="file-hint"></label><p class="form-hint" id="file-hint">Add files in WhatsApp after opening the chat, or download an email draft with attachments. PDF, images or CAD files, up to 10 MB combined per draft.</p></div>
+      <div class="full"><label>Drawings or photos<input type="file" name="drawings" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.dxf,.dwg,.step,.stp" aria-describedby="file-hint"></label><p class="form-hint" id="file-hint">Download an email draft with attachments, or add files in WhatsApp after opening the chat. PDF, images or CAD files, up to 10 MB combined per draft.</p></div>
     </div>
     <div class="form-actions">
       <div class="quote-actions">
-        <button class="button button-primary" type="submit" value="whatsapp" disabled>Open WhatsApp ${icon('external')}</button>
-        <button class="button button-secondary" type="submit" value="email" disabled>Open Email Draft</button>
+        <button class="button button-primary" type="submit" value="email" disabled>Open Email Draft</button>
         <button class="button button-secondary" type="submit" value="download" disabled>Download RFQ</button>
+        <button class="button button-secondary" type="submit" value="whatsapp" disabled>Open WhatsApp ${icon('external')}</button>
       </div>
       <p class="form-hint" id="quote-feedback" role="status" aria-live="polite"></p>
     </div>
