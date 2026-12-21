@@ -2322,7 +2322,7 @@ export const products = [
       'Why does a Type J millivolt check disagree with a temperature simulator?',
       'Type J nominal EMF relative to 0 °C is about 5.269 mV at 100 °C and 1.277 mV at 25 °C. A 100 °C junction with 25 °C reference terminals produces about 3.992 mV.',
       {
-        anchor: 'type-j-reference-test',
+        anchor: 'type-j-reference-test', sizingTool: 'jBench',
         table: [
           ['Bench observation', 'Check at a stable 100 °C measuring junction'],
           ['Reference terminals warm from 25 to 40 °C', 'The nominal raw signal falls from about 3.992 to 3.210 mV. A correctly compensated Type J channel should still indicate about 100 °C.'],
@@ -2330,7 +2330,7 @@ export const products = [
           ['Simulator in thermocouple mode', 'Follow the simulator lead and reference-junction instructions. Do not manually subtract the 25 °C value again when the specified setup already accounts for the terminals.'],
         ],
         answer: 'Confirm whether the input or the calibrator is compensating the reference junction. A zero-reference table assumes a different condition from warm instrument terminals.',
-        selectionCase: 'For a bench comparison record the terminal temperature, lead material and compensation mode. Use the calibrator procedure for that connection so compensation is applied exactly once.',
+        selectionCase: 'With a 100 °C reference and both terminals at 25 °C, a raw reading of 4.012 mV is about 20 µV above the nominal signal. Repeat the check with the same immersion depth and a stable block. If the difference follows terminal warming, check the copper transitions before replacing the probe. The signal difference includes meter and reference errors.',
         links: [
           ['Type J Nominal Output at a 0 °C Reference Junction', '#reference-output'],
           ['Compare actual and sensed terminal temperatures', '/guides/cold-junction-compensation/#cjc-calculator'],

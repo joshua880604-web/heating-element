@@ -1,6 +1,6 @@
 import { escape, referenceTable, referenceText } from './reference-table.mjs';
 import { international } from './locales/pages.mjs';
-import { calculatorDirectory } from './calculator-directory.mjs';
+import { calculatorDirectory, productTools } from './calculator-directory.mjs';
 import { stageSelection } from './heater-duty.mjs';
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -696,11 +696,11 @@ function sizingForm(key) {
 function referenceSection([title, copy, { answer, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}<p>${paragraph}</p>
-    ${drawing ? `<figure class="reference-diagram reference-drawing">
+    ${sizingTool ? sizingForm(sizingTool) : ''}${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
     </figure>
-    ` : ''}${finClearanceCheck ? finClearanceForm() : projectionCheck ? projectionForm() : ''}${sizingTool ? sizingForm(sizingTool) : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
+    ` : ''}${finClearanceCheck ? finClearanceForm() : projectionCheck ? projectionForm() : ''}${table ? referenceTable(table, title) : ''}${chartLink ? `
     <div class="actions" id="${escape(anchor)}-dataset">${btn(chartLink[0], chartLink[1], 'secondary')}</div>` : ''}${selectionCase ? `
     <p>${escape(selectionCase)}</p>` : ''}${tableNote ? `
     <p class="reference-note">${escape(tableNote)}</p>` : ''}
@@ -883,6 +883,18 @@ ${pageIntro('Industrial heating', 'Industrial Heating Elements', 'Find made-to-s
 ${callout('Specify a custom heating element', 'Include voltage, wattage, operating conditions and a drawing or dimensions.')}
 `, { trail: heatingTrail, type: 'CollectionPage', items: catalogOrder(heatingProducts) });
 
+const calculatorGroups = calculatorDirectory();
+const toolsByProduct = productTools(calculatorGroups);
+
+function calculatorLinks(product) {
+  const items = toolsByProduct.get(product.path);
+  if (!items.length) return '';
+  return `<nav class="quick-check" aria-label="Product calculators">
+    <span>${items.length === 1 ? 'Calculator' : 'Calculators'}</span>
+    <ul>${items.map(({name,anchor}) => `<li><a href="#${escape(anchor)}">${escape(name)}</a></li>`).join('')}</ul>
+  </nav>`;
+}
+
 for (const product of products) {
   const trail = [...(heatingProducts.includes(product) ? heatingTrail : productsTrail)];
   const productTrail = [[product.name]];
@@ -941,9 +953,9 @@ for (const product of products) {
   <div class="detail-grid${image ? '' : ' text-only'}"><div>
     <p class="eyebrow">${groups[product.group]}</p>
     <h1>${escape(product.name)}</h1><p class="intro-copy">${escape(product.intro)}</p>
-    <div class="actions">${btn('Request a Quote', quoteLink(product.id), 'primary', 'external')}${btn('View Specifications', '#specifications', 'secondary', '')}</div>
+    <div class="actions">${btn('Request a Quote', quoteLink(product.id), 'primary', 'external')}${btn('View Specifications', '#specifications', 'secondary', '')}</div>${calculatorLinks(product)}
   </div>${image ? `<figure class="detail-image"${photoToneStyle(product)}><img src="${image}" alt="${escape(imageAlt)}" width="512" height="512">${imageCaption ? `<figcaption>${escape(imageCaption)}</figcaption>` : ''}</figure>` : ''}</div>
-  ${product.quickCheck ? `<p class="quick-check"><a href="#${escape(product.quickCheck[1])}">${escape(product.quickCheck[0])}</a></p>` : ''}${productContents(contents)}
+  ${productContents(contents)}
   ${factoryPhotoLink()}
 </div></section>
 <section class="section detail-section" id="specifications"><div class="container">
@@ -1201,7 +1213,6 @@ function calculatorGrid(items, heading = 'h3') {
   return `<div class="resource-grid">${items.map(({ path, name, description }) => `<article class="resource-card"><a href="${escape(path)}"><${heading}>${escape(name)}</${heading}><p>${escape(description)}</p><span class="card-action">Open calculator ${icon('arrow')}</span></a></article>`).join('')}</div>`;
 }
 
-const calculatorGroups = calculatorDirectory();
 await page(calculatorsPath, 'Heater, Thermocouple, RTD & NTC Calculators', 'Calculate heater current, watt density and tank recovery. Convert Pt100 and NTC readings or check thermocouple accuracy, probe fit and control loads.', `
 ${pageIntro('Engineering tools', 'Engineering Calculators', 'Start with a common calculation or find a tool by equipment type. Each application calculator opens beside its worked example and assumptions.', calculatorsTrail)}
 <div class="section"><div class="container guide-library">

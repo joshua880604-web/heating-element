@@ -1,3 +1,4 @@
+import { t5rRows } from '../public/thermocouple-checks.js';
 import { englishBenchmarks } from './catalog-benchmarks.mjs';
 import { parameterExamples } from './parameter-examples.mjs';
 import { processCases } from './process-cases.mjs';
@@ -3336,7 +3337,8 @@ const standardConnectorPartReference = [
     ' lists hollow-pin and solid-pin standard Type K plugs with the same mating jack. Identify the complete pair and its temperature construction before checking the installed fit.',
   ],
   {
-    anchor: 'standard-type-k-connector-part-and-body-rating',
+    anchor: 'standard-type-k-connector-part-and-body-rating', sizingTool: 'connectorHeat',
+    selectionCase: 'Suppose both regular bodies have the cited 200 °C limit. The plug reaches 165 °C but the panel socket reaches 198 °C during heat soak. With a 5 K allowance, the plug has 30 K left and the socket falls short by 3 K. Changing only the cable plug leaves the socket exposed. Check the local peak again after a change in shielding or location.',
     drawing: {
       src: '/assets/heatthermo-standard-type-k-connector-part-and-body-rating.webp', width: 2304, height: 1776,
       alt: 'Standard Type K thermocouple connector chart matching TCA-101-102 hollow-pin and TCA-101-112 solid-pin plugs to TCA-102-102 jack, with spacing and body rating',
@@ -3512,7 +3514,8 @@ const typeCWireErrorBandReference = [
     ' identifies the T5R Type C alloy pair and gives diameter-dependent limits-of-error intervals. Use those intervals as the manufacturer labels them; they are different from an instrument span or a continuous operating rating for a complete protected probe.',
   ],
   {
-    anchor: 'type-c-wire-diameter-and-error-band',
+    anchor: 'type-c-wire-diameter-and-error-band', sizingTool: 'typeCPoints',
+    selectionCase: 'At 1600 °C all five wire sizes fall within the published ±1% interval. At 2000 °C the 0.003 and 0.005 in entries have run out of range. Request the assembly specification and furnace gas history before choosing among the remaining sizes. The lookup leaves the gap between 425 and 426 °C open exactly as printed.',
     drawing: {
       src: '/assets/heatthermo-type-c-wire-diameter-and-error-band.webp', width: 2304, height: 1776,
       alt: 'Type C thermocouple reference identifying the tungsten 5 percent and 26 percent rhenium alloy pair and the diameter-dependent Omega T5R limits-of-error intervals',
@@ -3520,9 +3523,7 @@ const typeCWireErrorBandReference = [
     },
     table: [
       ['Omega Type C reference', 'Nominal wire diameter: source inch field', 'Published ±1% interval'],
-      ['T5R-003-12', '0.003 in', '426–1750 °C'],
-      ['T5R-005-12', '0.005 in', '426–1975 °C'],
-      ['T5R-010-12', '0.010 in', '426–2325 °C'],
+      ...t5rRows.map(([model,diameter,upper]) => [model, diameter + ' in', '426–' + upper + ' °C']),
     ],
     tableNote: 'The same source lists ±4.5 °C from 0 to 425 °C and qualifies 2760 °C as short-term exposure. It excludes air and oxygen-containing atmospheres for these unsheathed tungsten–rhenium elements, describing rapid deterioration under oxidizing conditions. Specify the atmosphere at the element throughout the cycle, not just the room around the furnace. Confirm the Type C W–5% Re / W–26% Re input curve, protection, insulator grade, support, transitions and continuous/peak duty for the actual assembly. The source Type D W–3% Re / W–25% Re pair has a different emf characteristic. Source wire sizes and nominal lengths use rounded metric equivalents; obtain the selected drawing and tolerances rather than treating the conversions as inspection limits. No HeatThermo assembly accuracy or operating limit is inferred here.',
     links: [

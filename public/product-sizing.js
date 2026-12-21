@@ -13,6 +13,7 @@ const modules = {
   rtdChecks: () => import('./rtd-checks.js'),
   heaterSelectionTools: () => import('./heater-selection.js'),
   coreChecks: () => import('./core-checks.js'),
+  thermocoupleChecks: () => import('./thermocouple-checks.js'),
   processChecks: () => import('./process-checks.js'),
 };
 
