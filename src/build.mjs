@@ -1,3 +1,4 @@
+import { inquiryFields } from './inquiry.mjs';
 import { serviceReviews, servicePrompt } from './service-reviews.mjs';
 import { escape, referenceTable, referenceText } from './reference-table.mjs';
 import { international } from './locales/pages.mjs';
@@ -1513,15 +1514,17 @@ const servicePrompts = Object.fromEntries(serviceReviews.map(review =>
   [review.id, servicePrompt(review, lookup.get(review.id).name)]));
 const productOptions = quoteCategories.filter(category => category.id !== 'other').map(category => `<optgroup label="${escape(category.name)}">${quoteFamilies.filter(type => type.category === category.id).map(type => `<option value="family:${type.id}">${escape(type.name)}</option>`).join('')}</optgroup>`).join('');
 
+const inquiry = inquiryFields('en');
 await page('/request-a-quote/', 'Request a Quote for Custom Thermocouples or Heaters', 'Share an RFQ for a custom industrial sensor, heating element or temperature controller by WhatsApp or email. Include operating conditions and any drawings.', `
-${pageIntro('Made to specification', 'Request a Quote', 'Please email your equipment specifications. You can also reach us on WhatsApp. Include the quantity, dimensions or wiring requirements, and any drawings you have.', quoteTrail)}
-<section class="section"><div class="container quote-grid">
+${pageIntro('Made to specification', 'Request a Quote', 'Choose an option, then review and send your request by email or WhatsApp.', quoteTrail)}
+<section class="section inquiry-section"><div class="container quote-grid">
+  ${inquiry.choices}
   <div class="quote-fit" data-nosnippet><strong>If the lowest price is your only purchasing criterion, we may not be the right fit for you.</strong></div>
-  <form class="quote-form" method="post" data-email="${escape(email)}" data-whatsapp="${escape(whatsApp)}">
+  <form id="inquiry-form" class="quote-form" method="post" data-email="${escape(email)}" data-whatsapp="${escape(whatsApp)}">
     <h2>Project Details</h2>
-    <p class="form-hint">Fields marked * are required.</p><noscript><p>Use the email or WhatsApp link under Contact Sales to send your specifications.</p></noscript>
+    ${inquiry.required}<noscript><p>Use the email or WhatsApp link under Contact Sales to send your specifications.</p></noscript>
     <div class="form-grid">
-      <div class="full quote-product-picker" data-quote-picker hidden>
+      <fieldset class="full quote-product-picker" data-quote-picker hidden>
         <fieldset class="quote-category-fieldset">
           <legend>What do you need? *</legend>
           <div class="quote-category-grid">${quoteCategories.map(category => `<label class="quote-category"><input type="radio" name="productCategory" value="${category.id}" disabled><span><strong>${escape(category.name)}</strong><small>${escape(category.hint)}</small></span></label>`).join('')}</div>
@@ -1543,14 +1546,16 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Please email your equip
           <p class="form-hint" id="quote-search-status" role="status" aria-live="polite">Enter a product name, or choose a type above.</p>
           <ul id="quote-search-results" class="quote-search-results" aria-label="Matching products"></ul>
         </details>
-      </div>
+      </fieldset>
       <label class="full" data-quote-product-fallback>Product type *<select name="product" id="quote-product" required><option value="">Select a product type</option>${productOptions}<option value="other">Not sure / custom product</option></select></label>
-      <div class="full"><label>Technical requirements *<textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><p class="form-hint" id="calculation-hint" hidden>Review the calculator estimate and add any installation and operating details.</p><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p><div data-service-record hidden>
+      <div class="full"><label><span data-quick-label="${inquiry.message} *">Technical requirements *</span><textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><div data-engineering><p class="form-hint" id="calculation-hint" hidden>Review the calculator estimate and add any installation and operating details.</p><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p><div data-service-record hidden>
         <button type="button" class="quote-text-button" data-add-service-record>Add a blank service record</button>
         <p class="form-hint" role="status" data-service-status></p>
-      </div><p class="form-hint" data-replacement-checklist-link hidden><a href="#replacement-checklists">View the matching replacement checklist</a></p></div>
-      <label>Your name *<input name="name" autocomplete="name" required maxlength="120"></label>
-      <label>Work email<input name="email" type="email" autocomplete="email" maxlength="160"></label>
+      </div><p class="form-hint" data-replacement-checklist-link hidden><a href="#replacement-checklists">View the matching replacement checklist</a></p></div></div>
+      <label><span>Your name<span data-engineering> *</span></span><input name="name" autocomplete="name" required maxlength="120"></label>
+      <label>Email *<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+      ${inquiry.engineering}
+      <fieldset class="full inquiry-extra" data-engineering>
       <details class="quote-details full">
         <summary>Replacing an existing part? (optional)</summary>
         <p class="form-hint">Leave unknown details blank. Photos of the markings, mounting and terminal diagram can help identify what still needs to be confirmed.</p>
@@ -1568,7 +1573,8 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Please email your equip
           <label>Application<input name="application" maxlength="200" placeholder="e.g. Packaging sealing jaw"></label>
         </div>
       </details>
-      <div class="full"><label>Drawings or photos<input type="file" name="drawings" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.dxf,.dwg,.step,.stp" aria-describedby="file-hint"></label><p class="form-hint" id="file-hint">Download an email draft with attachments, or add files in WhatsApp after opening the chat. PDF, images or CAD files, up to 10 MB combined per draft.</p></div>
+      </fieldset>
+      ${inquiry.files}
     </div>
     <div class="form-actions">
       <div class="quote-actions">
@@ -1579,9 +1585,9 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Please email your equip
       <p class="form-hint" id="quote-feedback" role="status" aria-live="polite"></p>
     </div>
   </form>
-  <aside class="spec-card quote-aside"><h2>What to Include</h2><h3>Thermocouples &amp; RTDs</h3><p>Sensor type, working temperature, probe dimensions, sheath and termination.</p><p><a class="capacity-link" href="#${sensorRfqChecklistAnchor}">View the sensor RFQ checklist</a></p><h3>Heating elements</h3><p>Voltage, wattage, heating medium, installation geometry and mounting.</p><h3>Temperature controls</h3><p>Sensor input, control output, controller supply and panel cutout.</p><p class="capacity-jump"><a class="capacity-link" href="${capacityPath}">Check lead times and minimum order quantities</a></p><div class="quote-contact"><h3>Contact Sales</h3>${salesContacts()}</div></aside>
+  <aside class="spec-card quote-aside"><div data-engineering><h2>What to Include</h2><h3>Thermocouples &amp; RTDs</h3><p>Sensor type, working temperature, probe dimensions, sheath and termination.</p><p><a class="capacity-link" href="#${sensorRfqChecklistAnchor}">View the sensor RFQ checklist</a></p><h3>Heating elements</h3><p>Voltage, wattage, heating medium, installation geometry and mounting.</p><h3>Temperature controls</h3><p>Sensor input, control output, controller supply and panel cutout.</p><p class="capacity-jump"><a class="capacity-link" href="${capacityPath}">Check lead times and minimum order quantities</a></p></div><div class="quote-contact"><h3>Contact Sales</h3>${salesContacts()}</div></aside>
 </div><div class="container">
-  <section class="use-case" id="replacement-checklists">
+  <section class="use-case" id="replacement-checklists" data-engineering>
     <h2>Replacement Inquiry Checklists</h2>
     <p>Use the checklist that matches your question. Fill in the known details and leave unknown items blank; keep labels, dimensions and test records tied to the actual part. The checklist helps prepare an inquiry and does not establish interchangeability.</p>
     ${replacementChecklists.map(checklist => `<details class="quote-details" id="${escape(checklist.id)}" data-replacement-checklist>
@@ -1593,7 +1599,7 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Please email your equip
       <ul class="link-list"><li><a href="${escape(checklist.guide[0])}">${escape(checklist.guide[1])} ${icon('arrow')}</a></li></ul>
     </details>`).join('')}
   </section>
-  <section class="use-case" id="${sensorRfqChecklistAnchor}" data-sensor-rfq-checklist>
+  <section class="use-case" id="${sensorRfqChecklistAnchor}" data-sensor-rfq-checklist data-engineering>
     <h2>Thermocouple &amp; RTD RFQ Checklist</h2>
     <p>Copy the checklist into Technical requirements or an email and fill in the details that apply. For a replacement, attach the original drawing or a photo of the part and its markings.</p>
     ${referenceTable([
@@ -1610,7 +1616,7 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Please email your equip
     <p class="form-hint" data-checklist-status role="status"></p>
   </section>
   ${questionsSection('Preparing and Sending Your RFQ', [
-    ['How do I send my RFQ?', 'Open the prefilled message in WhatsApp or your email app and send it there. Add files in the chat, or use Download RFQ to save an email draft with the selected files. Open that draft in your email app to review and send it.'],
+    ['How do I send my RFQ?', 'Select Quick Inquiry for an initial question or Engineering RFQ for a technical review. Review and send the draft in your email app. With files attached, use Download Email Draft and open the saved file. In WhatsApp, add files directly in the chat before sending.'],
     ['Can I request a quote without a finished drawing?', 'Yes. Include the equipment model or part number if known, the installed dimensions, the application, and any photos of markings or mounting. State the required operating conditions and which dimensions are still to be confirmed.'],
   ])}
 </div></section>

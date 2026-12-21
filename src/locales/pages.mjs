@@ -1,3 +1,4 @@
+import { inquiryFields } from '../inquiry.mjs';
 import { selectionCases } from './selection-cases.mjs';
 import { comparisonValues, exampleTable, sourceTable } from './comparison.mjs';
 import { entries } from './products.mjs';
@@ -149,16 +150,27 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
           <section class="locale-related"><h2>${t.related}</h2>${cards(related)}</section></div></section>`,
           {image,quoteProduct:id,type:'ItemPage',trail:[[t.catalog,catalog],[name,path]]});
       }
-      await localPage(ask,t.ask,t.rfqIntro,heading(t.ask,t.rfqIntro)+`
-        <section class="section"><div class="container quote-grid">
+      const inquiry = inquiryFields(lang);
+      await localPage(ask,t.ask,t.rfqIntro,heading(t.ask,t.inquiryIntro)+`
+        <section class="section inquiry-section"><div class="container quote-grid">
+          ${inquiry.choices}
           <div class="quote-fit" data-nosnippet><strong>${e(t.quoteFit)}</strong></div>
-          <form class="spec-card" hidden data-local-rfq data-email="${e(email)}" data-whatsapp="${whatsApp}" data-confirm="${t.confirm}" data-long="${t.long}" data-invalid="${t.invalid}" data-title="${t.ask}">
+          <form id="inquiry-form" class="spec-card" hidden data-local-rfq data-email="${e(email)}" data-whatsapp="${whatsApp}">
+            ${inquiry.required}
             <div class="form-grid">
-            ${['name','email','company','country'].map(key=>`<label>${t[key]}<input autocomplete="${key==='company'?'organization':key==='country'?'country-name':key}" name="${key}" maxlength="150" ${key==='email'?'type="email" required':key==='name'?'required':''}></label>`).join('')}
-            <label>${t.product}<select name="product"><option value="other">${t.other}</option>${items.map(p=>`<option value="${p.id}">${e(p.name)}</option>`).join('')}</select></label>
-            <label>${t.quantity}<input name="quantity" inputmode="numeric" maxlength="20"></label>
-            <label class="full">${t.requirements}<textarea name="requirements" rows="7" required maxlength="6000"></textarea></label></div>
-            <div class="actions"><button class="button button-primary" value="email">${t.mail}</button><button class="button button-secondary" value="whatsapp">WhatsApp</button><button class="button button-secondary" value="save">${t.download}</button></div>
+              <label class="full">${t.product} *<select name="product" required><option value="">${t.chooseProduct}</option><option value="other">${t.other}</option>${items.map(p=>`<option value="${p.id}">${e(p.name)}</option>`).join('')}</select></label>
+              <label class="full"><span data-quick-label="${inquiry.message} *">${t.requirements} *</span><textarea name="requirements" rows="7" required maxlength="6000"></textarea></label>
+              <label><span>${t.name}<span data-engineering> *</span></span><input autocomplete="name" name="name" maxlength="150" required></label>
+              <label>${t.email} *<input autocomplete="email" name="email" maxlength="150" type="email" required></label>
+              ${inquiry.engineering}
+              <fieldset class="full inquiry-extra" data-engineering><div class="form-grid">
+                <label>${t.company}<input autocomplete="organization" name="company" maxlength="150"></label>
+                <label>${t.country}<input autocomplete="country-name" name="country" maxlength="150"></label>
+                <label>${t.quantity}<input name="quantity" inputmode="numeric" maxlength="20"></label>
+              </div></fieldset>
+              ${inquiry.files}
+            </div>
+            <div class="actions"><button class="button button-primary" value="email">${t.mail}</button><button class="button button-secondary" value="save">${t.download}</button><button class="button button-secondary" value="whatsapp">WhatsApp</button></div>
             <p role="status"></p></form>
           <aside class="spec-card"><h2>${t.contact}</h2><p>${t.docs}</p><div class="sales-contacts"><a href="mailto:${e(email)}">${e(email)}</a><a href="${whatsApp}">WhatsApp</a></div></aside>
         </div></section>`,{type:'ContactPage',trail:[[t.ask,ask]]});

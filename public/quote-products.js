@@ -132,24 +132,19 @@ export function setupQuoteProducts(form, data, initialProduct = '') {
   // Allow the old category-only fallback value to survive browser restoration.
   const initial = products.has(initialProduct) || initialProduct === 'other' || families.has(initialProduct.replace(/^family:/, ''))
     ? initialProduct : product.value;
-  if (products.has(initial)) {
-    const item = products.get(initial);
-    setCategory(item.category);
-    family.value = item.family;
-    setProduct(initial, false);
-  } else if (initial === 'other') {
-    setCategory('other');
-    setProduct('other', false);
-  } else if (initial.startsWith('family:') && families.has(initial.slice(7))) {
-    const type = families.get(initial.slice(7));
-    setCategory(type.category);
-    family.value = type.id;
-    setProduct(initial, false);
-  } else {
-    setCategory('');
-    setProduct('', false);
+  function restoreSelection(value) {
+    const item = products.get(value);
+    const type = value.startsWith('family:') ? families.get(value.slice(7)) : null;
+    setCategory(item?.category || type?.category || (value === 'other' ? 'other' : ''));
+    family.value = item?.family || type?.id || '';
+    setProduct(value, false);
+    search.value = '';
+    searchProducts();
   }
-  searchProducts();
+  restoreSelection(initial);
+  product.addEventListener('change', () => {
+    if (picker.disabled) restoreSelection(product.value);
+  });
   product.required = false;
   form.querySelector('[data-quote-product-fallback]').hidden = true;
   picker.hidden = false;

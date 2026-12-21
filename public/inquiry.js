@@ -1,0 +1,242 @@
+const maxBytes = 10 * 1024 * 1024;
+const types = new Map([
+  ['pdf', 'application/pdf'], ['png', 'image/png'], ['jpg', 'image/jpeg'],
+  ['jpeg', 'image/jpeg'], ['webp', 'image/webp'], ['dxf', 'application/dxf'],
+  ['dwg', 'application/octet-stream'], ['step', 'application/step'], ['stp', 'application/step'],
+]);
+
+function extension(name) {
+  return name.split('.').at(-1).toLowerCase();
+}
+
+function base64(bytes) {
+  let binary = '';
+  for (let start = 0; start < bytes.length; start += 16384) {
+    binary += String.fromCharCode(...bytes.subarray(start, start + 16384));
+  }
+  return btoa(binary);
+}
+
+function mimeBase64(bytes) {
+  return base64(bytes).match(/.{1,76}/g)?.join('\r\n') || '';
+}
+
+function filenameParameter(name) {
+  return encodeURIComponent(name).replace(/['()*]/g, char => '%' + char.charCodeAt(0).toString(16));
+}
+
+export async function draft(recipient, files, subject, text) {
+  const headers = ['X-Unsent: 1', 'MIME-Version: 1.0'];
+  if (recipient) headers.push(`To: ${recipient}`);
+  // Fold multilingual subjects between encoded words, never inside a character.
+  const words = [];
+  const encoder = new TextEncoder();
+  let chunk = '';
+  for (const character of subject) {
+    if (encoder.encode(chunk + character).length > 42) {
+      words.push(chunk);
+      chunk = '';
+    }
+    chunk += character;
+  }
+  words.push(chunk);
+  headers.push('Subject: ' + words.map(word =>
+    '=?UTF-8?B?' + base64(encoder.encode(word)) + '?='
+  ).join('\r\n '));
+  const body = ['Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', mimeBase64(new TextEncoder().encode(text))];
+  if (!files.length) return [...headers, ...body].join('\r\n');
+
+  const boundary = 'rfq-' + globalThis.crypto.getRandomValues(new Uint32Array(3)).join('-');
+  const parts = [`--${boundary}\r\n${body.join('\r\n')}`];
+  for (const file of files) {
+    parts.push([
+      `--${boundary}`, `Content-Type: ${types.get(extension(file.name))}`,
+      'Content-Transfer-Encoding: base64',
+      `Content-Disposition: attachment;\r\n filename*=UTF-8''${filenameParameter(file.name)}`,
+      '', mimeBase64(new Uint8Array(await file.arrayBuffer())),
+    ].join('\r\n'));
+  }
+  return [...headers, `Content-Type: multipart/mixed; boundary="${boundary}"`, '', ...parts, `--${boundary}--`, ''].join('\r\n');
+}
+
+const messages = {
+  invalid: [
+    'Please enter the required details.', 'Bitte füllen Sie die Pflichtfelder aus.',
+    'Complete los campos obligatorios.', 'Preencha os campos obrigatórios.',
+  ],
+  files: [
+    'Choose PDF, image or CAD files up to 10 MB in total.', 'Wählen Sie PDF-, Bild- oder CAD-Dateien mit insgesamt höchstens 10 MB.',
+    'Seleccione archivos PDF, imágenes o CAD de hasta 10 MB en total.', 'Selecione arquivos PDF, imagens ou CAD de até 10 MB no total.',
+  ],
+  failed: [
+    'Could not create the draft. Please email us directly.', 'Der Entwurf konnte nicht erstellt werden. Bitte schreiben Sie uns direkt per E-Mail.',
+    'No se pudo crear el borrador. Envíenos un correo directamente.', 'Não foi possível criar o rascunho. Envie um e-mail diretamente.',
+  ],
+  long: [
+    'This message is too long for WhatsApp. Use email instead.', 'Die Nachricht ist für WhatsApp zu lang. Bitte nutzen Sie E-Mail.',
+    'El mensaje es demasiado largo para WhatsApp. Use el correo electrónico.', 'A mensagem é longa demais para o WhatsApp. Use o e-mail.',
+  ],
+  chat: [
+    'Review and send in WhatsApp. Add any files in the chat.', 'Prüfen und senden Sie die Nachricht in WhatsApp. Fügen Sie Dateien im Chat hinzu.',
+    'Revise y envíe el mensaje en WhatsApp. Añada los archivos en el chat.', 'Confira e envie a mensagem no WhatsApp. Adicione os arquivos na conversa.',
+  ],
+  review: [
+    'Review and send the draft in your email app.', 'Prüfen und senden Sie den Entwurf in Ihrem E-Mail-Programm.',
+    'Revise y envíe el borrador en su aplicación de correo.', 'Confira e envie o rascunho no aplicativo de e-mail.',
+  ],
+  download: [
+    'Open the downloaded draft in your email app to review and send it.', 'Öffnen Sie den heruntergeladenen Entwurf in Ihrem E-Mail-Programm, prüfen und versenden Sie ihn.',
+    'Abra el borrador descargado en su aplicación de correo para revisarlo y enviarlo.', 'Abra o rascunho baixado no aplicativo de e-mail para conferir e enviar.',
+  ],
+  saved: [
+    'Email the saved text to our team.', 'Senden Sie den gespeicherten Text per E-Mail an unser Team.',
+    'Envíe el texto guardado a nuestro equipo por correo.', 'Envie o texto salvo por e-mail à nossa equipe.',
+  ],
+};
+
+export function engineeringMode(hash) {
+  const fragment = hash.replace(/^#/, '');
+  return fragment === 'engineering-rfq' || fragment.startsWith('replacement-') ||
+    fragment === 'sensor-rfq-checklist' || !!new URLSearchParams(fragment).get('estimate')?.trim();
+}
+
+export function filesValid(files) {
+  return files.every(file => types.has(extension(file.name))) &&
+    files.reduce((total, file) => total + file.size, 0) <= maxBytes;
+}
+
+function download(name, content, type) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([content], {type}));
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+
+function messageBody(form, productName) {
+  const data = new FormData(form);
+  const lines = [productName];
+  for (const [name, value] of data) {
+    if (['product','productCategory','requirements','drawings'].includes(name) || !value.trim()) continue;
+    const label = form.elements[name].labels[0].firstChild.textContent.replace(/\s*\*$/, '');
+    lines.push(label + ': ' + value.trim());
+  }
+  const title = form.querySelector('[data-quick-label]').textContent.replace(/\s*\*$/, '');
+  return [...lines, '', title, data.get('requirements').trim()].join('\r\n');
+}
+
+export function setupInquiry(form, status, track) {
+  const locale = ['en','de','es','pt-BR'].indexOf(document.documentElement.lang);
+  const show = key => { status.textContent = messages[key][locale]; };
+  const { product, requirements, drawings } = form.elements;
+  const choices = document.querySelector('.inquiry-choices');
+  const picker = form.querySelector('[data-quote-picker]:not([hidden])');
+  const label = form.querySelector('[data-quick-label]');
+  const technical = label.textContent;
+  const rows = requirements.rows;
+  const hints = requirements.getAttribute('aria-describedby');
+  const actions = [...form.querySelectorAll('button[type=submit],button:not([type])')];
+  const email = form.querySelector('button[value=email]');
+  const emailLabel = email.textContent;
+  const secondary = form.querySelector('button[value=download],button[value=save]');
+
+  function selectMode() {
+    const engineering = engineeringMode(location.hash);
+    for (const link of choices.querySelectorAll('a')) {
+      if (link.id === (engineering ? 'engineering-rfq' : 'quick-inquiry')) link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+    }
+    for (const block of document.querySelectorAll('[data-engineering]')) {
+      block.hidden = !engineering;
+      // Leave entered values in the DOM, but never submit or validate hidden fields.
+      if (block.tagName === 'FIELDSET') block.disabled = !engineering;
+    }
+    if (picker) {
+      picker.hidden = picker.disabled = !engineering;
+      product.required = !engineering;
+      form.querySelector('[data-quote-product-fallback]').hidden = engineering;
+    }
+    form.elements.name.required = engineering;
+    label.textContent = engineering ? technical : label.dataset.quickLabel;
+    requirements.rows = engineering ? rows : 3;
+    if (engineering && hints) requirements.setAttribute('aria-describedby', hints);
+    else requirements.removeAttribute('aria-describedby');
+    status.textContent = '';
+    form.dispatchEvent(new CustomEvent('inquiry-mode', {detail:engineering ? 'engineering-rfq' : 'quick-inquiry'}));
+  }
+
+  choices.hidden = false;
+  selectMode();
+  if (['#quick-inquiry', '#engineering-rfq'].includes(location.hash)) {
+    choices.scrollIntoView({behavior:'instant', block:'start'});
+  }
+  window.addEventListener('hashchange', selectMode);
+  choices.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    selectMode();
+  });
+
+  function updateFiles() {
+    const attached = drawings.files.length > 0;
+    email.textContent = attached ? drawings.dataset.draft : emailLabel;
+    secondary.hidden = attached;
+    status.textContent = '';
+    if (!filesValid([...drawings.files])) show('files');
+  }
+  drawings.addEventListener('change', updateFiles);
+  updateFiles();
+  actions.forEach(button => { button.disabled = false; });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!product.value || !requirements.value.trim() || (form.elements.name.required && !form.elements.name.value.trim())) {
+      show('invalid');
+      return;
+    }
+    const channel = event.submitter?.value || 'email';
+    const files = [...drawings.files];
+    const name = product.selectedOptions[0].text;
+    const subject = choices.querySelector('[aria-current] strong').textContent + ' - ' + name;
+    const text = messageBody(form, name);
+    const recipient = form.dataset.email;
+    const id = product.value.replace(/[^a-z0-9_-]/gi, '-');
+    if (channel === 'whatsapp') {
+      const url = new URL(form.dataset.whatsapp);
+      url.searchParams.set('text', subject + '\n\n' + text.replaceAll('\r\n','\n'));
+      if (url.href.length > 8000) return show('long');
+      window.open(url.href, '_blank', 'noopener,noreferrer');
+      track('rfq_whatsapp_open');
+      return show('chat');
+    }
+    if (!filesValid(files)) return show('files');
+    if (channel === 'save' && !files.length) {
+      download('RFQ-' + id + '.txt', [subject,recipient,'',text].join('\r\n'), 'text/plain;charset=utf-8');
+      track('rfq_download');
+      return show('saved');
+    }
+    if (channel === 'email' && !files.length) {
+      const url = 'mailto:' + encodeURIComponent(recipient).replace('%40','@') +
+        '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+      if (url.length <= 2000) {
+        track(locale === 0 ? 'rfq_email_draft_open' : 'rfq_email_open');
+        location.assign(url);
+        return show('review');
+      }
+    }
+    actions.forEach(button => { button.disabled = true; });
+    try {
+      const content = await draft(recipient, files, subject, text);
+      download('RFQ-' + id + '.eml', content, 'message/rfc822');
+      track('rfq_download');
+      show('download');
+    } catch {
+      show('failed');
+    } finally {
+      actions.forEach(button => { button.disabled = false; });
+    }
+  });
+}

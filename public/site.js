@@ -10,7 +10,7 @@ function trackInquiry(eventName, productId, sourcePage) {
 if (window.gtag) {
   document.addEventListener('click', event => {
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
-    if (!link || link.origin !== location.origin || !['/request-a-quote/','/de/angebot/','/es/cotizacion/','/pt-br/orcamento/'].includes(link.pathname)) return;
+    if (!link || link.matches('.inquiry-choice') || link.origin !== location.origin || !['/request-a-quote/','/de/angebot/','/es/cotizacion/','/pt-br/orcamento/'].includes(link.pathname)) return;
     const productId = new URLSearchParams(link.search).get('product');
     trackInquiry('quote_click', productId, location.pathname);
   });
@@ -124,33 +124,30 @@ if (languageLinks) {
   const ids = new Set(languageLinks.dataset.localProducts.split(' '));
   const initial = new URLSearchParams(location.search).get('product');
   const estimate = new URLSearchParams(location.hash.slice(1)).get('estimate');
+  const selection = document.querySelector('select[name="product"]');
+  let mode = '';
   function syncSelection(product) {
     for (const link of languageLinks.querySelectorAll('a')) {
       link.search = ids.has(product) ? new URLSearchParams({ product }) : '';
       link.hash = ids.has(product) && product === initial && estimate && estimate.length < 1500
-        ? new URLSearchParams({ estimate }) : '';
+        ? new URLSearchParams({ estimate }) : mode;
     }
   }
   syncSelection(initial);
-  document.querySelector('select[name="product"]')?.addEventListener('change', event => syncSelection(event.target.value));
+  selection?.addEventListener('change', event => syncSelection(event.target.value));
+  selection?.form.addEventListener('inquiry-mode', event => {
+    mode = event.detail;
+    syncSelection(selection.value);
+  });
 }
 if (quote) {
   const product = quote.querySelector('#quote-product');
   const specs = quote.querySelector('#spec-hint');
   const feedback = quote.querySelector('#quote-feedback');
-  const attachments = quote.elements.drawings;
-  const actions = [...quote.querySelectorAll('button[type="submit"]')];
-  const emailAction = quote.querySelector('button[value="email"]');
+  const { setupInquiry } = await import('./inquiry.js');
   const referrer = document.referrer ? new URL(document.referrer) : null;
   const sourcePage = referrer?.origin === location.origin && referrer.pathname !== location.pathname
     ? referrer.pathname : '';
-  const maxBytes = 10 * 1024 * 1024;
-  const types = new Map([
-    ['pdf', 'application/pdf'], ['png', 'image/png'], ['jpg', 'image/jpeg'],
-    ['jpeg', 'image/jpeg'], ['webp', 'image/webp'], ['dxf', 'application/dxf'],
-    ['dwg', 'application/octet-stream'], ['step', 'application/step'], ['stp', 'application/step'],
-  ]);
-
   const serviceRecord = quote.querySelector('[data-service-record]');
   let servicePrompts = new Map();
   function setSpecHint() {
@@ -166,10 +163,6 @@ if (quote) {
       reviewLink.hidden = !checklistId;
       if (checklistId) reviewLink.querySelector('a').href = '#' + checklistId;
     }
-  }
-
-  function extension(name) {
-    return name.split('.').at(-1).toLowerCase();
   }
 
   const initialProduct = new URLSearchParams(location.search).get('product');
@@ -265,123 +258,5 @@ if (quote) {
     const details = event.target.closest('details');
     if (details) details.open = true;
   }, true);
-  function updateAttachmentActions() {
-    emailAction.hidden = attachments.files.length > 0;
-    feedback.textContent = '';
-  }
-  attachments.addEventListener('change', updateAttachmentActions);
-  updateAttachmentActions();
-  actions.forEach(action => { action.disabled = false; });
-
-  function base64(bytes) {
-    let binary = '';
-    for (let start = 0; start < bytes.length; start += 16384) {
-      binary += String.fromCharCode(...bytes.subarray(start, start + 16384));
-    }
-    return btoa(binary);
-  }
-
-  function mimeBase64(bytes) {
-    return base64(bytes).match(/.{1,76}/g)?.join('\r\n') || '';
-  }
-
-  function filenameParameter(name) {
-    return encodeURIComponent(name).replace(/['()*]/g, char => '%' + char.charCodeAt(0).toString(16));
-  }
-
-  function inquiryText(fields, productName) {
-    return [
-      `Product: ${productName}`,
-      ...[['Name', 'name'], ['Work email', 'email'], ['Company', 'company'], ['Destination country', 'country'], ['Quantity', 'quantity'], ['Application', 'application'], ['Equipment model or original part reference', 'partReference'], ['Observed issue or requested change', 'replacementIssue']]
-        .filter(([, key]) => fields.get(key)?.trim())
-        .map(([label, key]) => `${label}: ${fields.get(key).trim()}`),
-      '', 'Technical requirements', fields.get('requirements').trim(),
-    ].join('\r\n');
-  }
-
-  async function draft(files, subject, text) {
-    const headers = ['X-Unsent: 1', 'MIME-Version: 1.0'];
-    if (quote.dataset.email) headers.push(`To: ${quote.dataset.email}`);
-    headers.push(`Subject: ${subject}`);
-    const body = ['Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', mimeBase64(new TextEncoder().encode(text))];
-    if (!files.length) return [...headers, ...body].join('\r\n');
-
-    const boundary = 'rfq-' + globalThis.crypto.getRandomValues(new Uint32Array(3)).join('-');
-    const parts = [`--${boundary}\r\n${body.join('\r\n')}`];
-    for (const file of files) {
-      parts.push([
-        `--${boundary}`, `Content-Type: ${types.get(extension(file.name))}`,
-        'Content-Transfer-Encoding: base64',
-        `Content-Disposition: attachment;\r\n filename*=UTF-8''${filenameParameter(file.name)}`,
-        '', mimeBase64(new Uint8Array(await file.arrayBuffer())),
-      ].join('\r\n'));
-    }
-    return [...headers, `Content-Type: multipart/mixed; boundary="${boundary}"`, '', ...parts, `--${boundary}--`, ''].join('\r\n');
-  }
-
-  quote.addEventListener('submit', async event => {
-    event.preventDefault();
-    const channel = event.submitter?.value || 'whatsapp';
-    const fields = new FormData(quote);
-    if (!fields.get('name').trim() || !fields.get('requirements').trim()) {
-      feedback.textContent = 'Enter your name and technical requirements.';
-      return;
-    }
-    const files = [...attachments.files];
-    const productId = product.value;
-    const productName = product.selectedOptions[0].textContent;
-    const subject = `RFQ - ${productName}`;
-    const text = inquiryText(fields, productName);
-    if (channel === 'whatsapp') {
-      const url = new URL(quote.dataset.whatsapp);
-      url.searchParams.set('text', `${subject}\n\n${text.replaceAll('\r\n', '\n')}`);
-      if (url.href.length > 8000) {
-        feedback.textContent = 'This message is too long to open in WhatsApp. Shorten the requirements or use Download RFQ.';
-        return;
-      }
-      trackInquiry('rfq_whatsapp_open', productId, sourcePage);
-      // The message contains form fields. Keep the URL out of click analytics.
-      window.open(url.href, '_blank', 'noopener,noreferrer');
-      feedback.textContent = files.length
-        ? 'Review the message in WhatsApp, add your drawings in the chat and tap Send.'
-        : 'Review the message and tap Send in WhatsApp.';
-      return;
-    }
-    if (channel === 'email' && !files.length) {
-      const recipient = encodeURIComponent(quote.dataset.email).replace('%40', '@');
-      const url = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-      if (url.length <= 2000) {
-        trackInquiry('rfq_email_draft_open', productId, sourcePage);
-        window.location.assign(url);
-        feedback.textContent = 'Review and send the draft in your email app.';
-        return;
-      }
-    }
-    if (files.some(file => !types.has(extension(file.name)))) {
-      feedback.textContent = 'Choose PDF, image or CAD files in one of the listed formats for the email draft.';
-      return;
-    }
-    if (files.reduce((total, file) => total + file.size, 0) > maxBytes) {
-      feedback.textContent = 'Choose files with a combined size of 10 MB or less for the email draft.';
-      return;
-    }
-
-    actions.forEach(action => { action.disabled = true; });
-    try {
-      const content = await draft(files, subject, text);
-      const link = document.createElement('a');
-      link.download = `RFQ-${productId.replace(/[^a-z0-9_-]/gi, '-')}.eml`;
-      link.href = URL.createObjectURL(new Blob([content], { type: 'message/rfc822' }));
-      document.body.append(link);
-      link.click();
-      link.remove();
-      trackInquiry('rfq_download', productId, sourcePage);
-      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-      feedback.textContent = 'Open the downloaded RFQ in your email app to review and send it.';
-    } catch {
-      feedback.textContent = 'The RFQ could not be prepared. Check your files and try again.';
-    } finally {
-      actions.forEach(action => { action.disabled = false; });
-    }
-  });
+  setupInquiry(quote, feedback, event => trackInquiry(event, product.value, sourcePage));
 }

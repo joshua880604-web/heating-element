@@ -44,19 +44,19 @@ const text = {
   use:'Ergebnis übernehmen|Incluir en la cotización|Incluir no orçamento',
   help:'Bis zu drei Nachkommastellen, ohne Tausendertrennzeichen. Die Beispielwerte sind keine Produktgrenzwerte.|Hasta tres decimales, sin separador de miles. Los valores de ejemplo no indican los límites del producto.|Até três casas decimais, sem separador de milhar. Os exemplos não indicam os limites do produto.',
   invalid:'Eingaben und zulässige Bereiche prüfen.|Revise los valores y los rangos permitidos.|Confira os valores e os intervalos permitidos.',
+  inquiryIntro:'Wählen Sie die Art der Anfrage. Prüfen und senden Sie Ihre Nachricht per E-Mail oder WhatsApp.|Elija el tipo de consulta. Revise y envíe el mensaje por correo electrónico o WhatsApp.|Escolha o tipo de consulta. Confira e envie a mensagem por e-mail ou WhatsApp.',
   rfqIntro:'Erstellen Sie eine Anfrage für unser Werk in Xiamen. Prüfen Sie den Entwurf und fügen Sie Zeichnungen vor dem Versand in Ihrer App hinzu.|Prepare su consulta para nuestra fábrica en Xiamen. Revise el borrador y adjunte los planos en su aplicación antes de enviarlo.|Prepare a solicitação para nossa fábrica em Xiamen. Revise o rascunho e anexe os desenhos no aplicativo antes de enviar.',
   name:'Name|Nombre|Nome',
   email:'E-Mail|Correo electrónico|E-mail',
   company:'Unternehmen|Empresa|Empresa',
   country:'Lieferland|País de entrega|País de entrega',
   product:'Produkt|Producto|Produto',
+  chooseProduct:'Produkt auswählen|Seleccione un producto|Selecione um produto',
   other:'Sonstiges|Otro|Outro',
   quantity:'Stückzahl|Cantidad|Quantidade',
   requirements:'Technische Anforderungen|Requisitos técnicos|Requisitos técnicos',
   mail:'E-Mail öffnen|Abrir correo|Abrir e-mail',
   download:'Text speichern|Descargar texto|Baixar texto',
-  confirm:'Entwurf erstellt. Bitte in Ihrer App prüfen und senden.|Borrador preparado. Revise y envíe desde su aplicación.|Rascunho preparado. Confira e envie pelo aplicativo.',
-  long:'Bitte Text speichern und per E-Mail senden.|Descargue el texto y envíelo por correo.|Baixe o texto e envie por e-mail.',
 };
 export const locales = ['de','es','pt-BR'].map((lang, i) => {
   const t = Object.fromEntries(Object.entries(text).map(([k,v]) => [k,v.split('|')[i]]));

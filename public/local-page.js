@@ -65,38 +65,9 @@ if (rfq) {
       details.value = selection.value === product ? estimate + '\n\n' : '';
     }
   });
-  rfq.addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(rfq);
-    if (!data.get('name').trim() || !details.value.trim()) {
-      status.textContent = rfq.dataset.invalid;
-      return;
-    }
-    const subject = rfq.dataset.title + ' — ' + selection.selectedOptions[0].text;
-    const body = [...data].filter(([,value]) => value.trim()).map(([key,value]) =>
-      rfq.elements[key].labels[0].firstChild.textContent + ' — ' + (key === 'product' ? selection.selectedOptions[0].text + ' (' + value + ')' : value.trim())
-    ).join('\r\n');
-    const channel = event.submitter?.value || 'email';
-    const wa = channel === 'whatsapp';
-    const url = wa ? rfq.dataset.whatsapp + '?text=' + encodeURIComponent(subject + '\n\n' + body)
-      : 'mailto:' + rfq.dataset.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    if (channel === 'save') {
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(new Blob([subject, '\r\n', rfq.dataset.email, '\r\n\r\n', body], { type:'text/plain;charset=utf-8' }));
-      link.download = 'RFQ-' + selection.value + '.txt';
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-    } else if (url.length > (wa ? 8000 : 2000)) {
-      status.textContent = rfq.dataset.long;
-      return;
-    } else if (wa) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } else {
-      location.href = url;
-    }
-    status.textContent = rfq.dataset.confirm;
-    window.gtag?.('event', wa ? 'rfq_whatsapp_open' : channel === 'save' ? 'rfq_download' : 'rfq_email_open',
-      { product_id: selection.value, language:locale });
-  });
+  const { setupInquiry } = await import('./inquiry.js');
+  setupInquiry(rfq, status, event => window.gtag?.('event', event, {
+    product_id: selection.value, language:locale,
+  }));
   rfq.hidden = false;
 }
