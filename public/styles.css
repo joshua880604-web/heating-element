@@ -129,6 +129,28 @@ svg:not(.symbols) {
   background: #fff;
   border-bottom: 1px solid #e7ebef;
 }
+.quote-notice {
+  background: #fff4ed;
+  border-bottom: 1px solid #f4d8c8;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.quote-notice .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding-block: 10px;
+}
+.quote-notice p { text-wrap: balance; }
+.quote-notice svg,
+.quote-notice strong {
+  color: var(--accent-dark);
+}
+@media (max-width: 960px) {
+  .quote-notice .container { align-items: flex-start; }
+  .quote-notice strong { display: block; }
+}
 .header-inner {
   display: flex;
   align-items: center;

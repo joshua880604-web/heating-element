@@ -489,6 +489,12 @@ ${intl.languages(path)}
     <div class="header-actions">${loc ? btn(t.ask,quoteHref,'primary','external') : `<a class="icon-button search-link" href="/products/?search=1" aria-label="Search products">${icon('search')}</a>${btn('Request a Quote', quoteHref, 'primary', 'external')}`}</div>
   </div>
 </header>
+<div class="quote-notice" data-nosnippet>
+  <div class="container">
+    ${icon('clock')}
+    <p>${t?.requestDetails || 'Please describe your requirements in as much detail as possible.'} <strong>${t?.replyTime || 'Our team will provide a full response within 24 hours.'}</strong></p>
+  </div>
+</div>
 <main id="main">${body}</main>
 <footer class="site-footer">
   <div class="container footer-grid">

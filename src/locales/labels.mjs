@@ -3,6 +3,8 @@ const text = {
   catalog:'Produkte|Productos|Produtos',
   tools:'Rechner|Calculadoras|Calculadoras',
   ask:'Angebot anfragen|Solicitar cotización|Solicitar orçamento',
+  requestDetails:'Bitte beschreiben Sie Ihre Anforderungen so genau wie möglich.|Describa sus requisitos con el mayor detalle posible.|Descreva suas necessidades com o máximo de detalhes possível.',
+  replyTime:'Unser Team antwortet Ihnen innerhalb von 24 Stunden ausführlich.|Nuestro equipo le dará una respuesta completa en un plazo máximo de 24 horas.|Nossa equipe enviará uma resposta completa em até 24 horas.',
   menu:'Menü|Menú|Menu',
   skip:'Zum Inhalt|Ir al contenido|Ir para o conteúdo',
   top:'Nach oben|Volver arriba|Voltar ao topo',
