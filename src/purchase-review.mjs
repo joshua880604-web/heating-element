@@ -59,7 +59,7 @@ export const purchaseReview = new Map([
   ['ceramic-power-terminal-blocks', {
     question: 'Should I order a two-pole block for two wires on each side of a heater connection?',
     answer: 'Count electrically separate paths first. Then check how many conductors each clamp is approved to hold. Two independent paths may need two poles, but a two-pole designation alone tells you nothing about double termination, ferrules or conductor combinations.',
-    record: ['Termination schedule', 'Check the number, material, cross-section and preparation of conductors at each clamp. Match the hardware and specified tightening torque to the selected terminal rather than a similar ceramic body.'],
+    record: ['Termination schedule', 'Check the number, material, cross-section and preparation of conductors at each clamp. Record the specified hardware and torque, then attach a marked photo showing the voltage sense points and the full-load temperature-rise report.'],
   }],
   ['type-t-thermocouple-wire', {
     question: 'Can a Type T cable be accepted by insulation color alone?',
@@ -119,7 +119,7 @@ export const purchaseReview = new Map([
   ['pid-temperature-controllers', {
     question: 'Does a matching panel cutout make the replacement controller a plug-in fit?',
     answer: 'Compare the case depth including terminal cover, the retaining clip, supply voltage and terminal numbering. A relay contact, a pulse output for an SSR and a current output require different receiving circuits. Ask for the exact output option and a terminal cross-reference before reusing an existing socket.',
-    record: ['Controller migration sheet', 'Map every old terminal to its new function and record units for each setting. Include sensor break action, control direction, alarm state and the authorized startup checks.'],
+    record: ['Controller migration sheet', 'Map every old terminal to its new function and record units for each setting. Include sensor break action, control direction, alarm state, approved startup checks and a trend of output pulses at light load.'],
   }],
   ['rtd-temperature-transmitters', {
     question: 'Can I order spare transmitters with the same range but different Pt100 lead counts?',
@@ -166,10 +166,15 @@ export const purchaseReview = new Map([
     answer: 'Forcing the output current checks the downstream path. It bypasses the thermocouple input and its reference junction compensation. Compare a stable input using the approved thermocouple simulation method, document terminal temperature and verify where compensation is applied. Review thermal gradients across the terminals.',
     record: ['Reference junction test setup', 'Identify the simulator mode, extension alloy, connection points and compensation setting at each instrument. Keep input simulation and forced current results in separate columns.'],
   }],
+  ['heat-trace-controllers', {
+    question: 'Which temperatures should I put on a heat trace controller inquiry?',
+    answer: 'List the pipe maintenance band, minimum cable startup temperature after an outage and highest ambient at the controller separately. Include the maximum pipe exposure during cleaning or steam-out, whether tracing is energized then and the required sensor fault response. A cabinet in a warm room can supply a much colder outdoor circuit.',
+    record: ['Trace circuit startup schedule', 'For each breaker, record the cable code, voltage, total heating length, cold-start table row, switch rating and protection details. Mark sensor locations on the pipe drawing and request the approved alarm and restart test record.'],
+  }],
   ['hot-runner-temperature-controllers', {
     question: 'How do I catch a heater and thermocouple assigned to different mold zones?',
     answer: 'Compare heater and sensor pin maps independently, including the cable’s mating view. Two connectors can carry the same zone numbers in different positions. Request a qualified commissioning record showing which sensor responded first for each commanded zone under the approved test procedure.',
-    record: ['Heater-to-sensor zone map', 'For each cavity or manifold location, match controller output, cable pins, heater tag, thermocouple polarity and input channel. Flag unexpected neighboring responses for review before operation.'],
+    record: ['Heater-to-sensor zone map', 'For each cavity or manifold location, match controller output, cable pins, heater tag, thermocouple polarity and input channel. Keep a full-on voltage and current baseline for each zone with the mold revision. Flag unexpected neighboring responses before operation.'],
   }],
   ['thermowells', {
     question: 'Can I reuse the mechanical calculation when only the nozzle changes?',

@@ -7494,12 +7494,21 @@ export const products = [
     options: ['Thermocouple or RTD input by sensor and controller specification', 'Relay, SSR drive or analog output reviewed against the equipment circuit', 'Panel size, power supply and alarm requirements by drawing'],
     entrySelection: [
       'Why does a PID controller cycle unevenly at low heat demand?',
-      'At 3% demand and a 10 s control period the nominal pulse lasts 0.3 s. An output with a 0.5 s minimum pulse cannot deliver that pulse on every cycle.',
+      ['The ', ['Omron technical guide to temperature controllers, page 5', 'https://www.ia.omron.com/data_pdf/guide/53/temperature_tg_e_6_4_csm231.pdf'],
+        ', illustrates time-proportioning control and gives general examples of 20 s for relay outputs and 2 s for SSR outputs. Check the actual switching device, thermal response and minimum pulse settings before adopting a period.'],
       {
-        anchor: 'pid-cycle-resolution',
-        answer: 'Compare commanded on-time with the shortest pulse the output stage can reproduce. Include the switching device and controller timing settings.',
-        selectionCase: 'A 20 s period gives 0.6 s at the same demand. Check temperature ripple and switching life before changing the period. Some controllers distribute pulses over multiple cycles, so inspect a longer trend.',
+        anchor: 'pid-cycle-resolution', sizingTool: 'pidPulse',
+        answer: 'Multiply the control period by the requested heat fraction. At 3% demand and a 10 s period, the controller calls for 0.3 s on and 9.7 s off. A stage with a 0.5 s minimum on-time cannot deliver that pulse every period.',
+        table: [
+          ['One pulse per period, illustrative 0.5 s minimum on and off', 'What changes at the load'],
+          ['3% demand, 20 s period', '0.6 s on and 19.4 s off. Both intervals fit. The request corresponds to 180 complete switching cycles per hour at steady demand.'],
+          ['3% demand, 2 s period', '0.06 s on and 1.94 s off. The output may skip or stretch pulses. A shorter period alone cannot restore the requested resolution.'],
+          ['97% demand, 10 s period', '9.7 s on leaves just 0.3 s off. Check the minimum release interval as well as the pickup time.'],
+        ],
+        selectionCase: 'If a replacement controller holds temperature at half load but oscillates near idle, compare the demand trend with recorded heater current over several periods. Ask whether the output accumulates short pulses across periods. A 0.5 s pulse once in 10 s delivers 5% duty for that period, even if the display requests 3%.',
+        tableNote: 'For steady partial demand, requested cycles per hour = 3,600 ÷ period in seconds. At 0% or 100% the ideal output stays in one state. Actual contact life depends on load and switching duty. This check excludes analog outputs and phase-angle control.',
         links: [
+          ['Compare the response after tuning', '#pid-autotune-overshoot'],
           ['PID Controller Examples by Relay, SSR Drive and Current Output', '#pid-controller-output-model-comparison'],
         ],
       },
