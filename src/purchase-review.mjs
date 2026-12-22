@@ -21,6 +21,26 @@ export const purchaseReview = new Map([
     answer: 'Check the withdrawal direction from the flange face. A 650 mm slide-out assembly in an aisle with 580 mm clear to a pipe lacks 70 mm before any handling allowance. Send a side view with the pipe, cable tray, door swing and access side marked.',
     record: ['Service clearance drawing', 'Compare the maximum withdrawal envelope and access to each limit reset with the as-built duct. Include the cover, glands and nearby supports in the clearance check.'],
   }],
+  ['air-handler-heating-elements', {
+    question: 'Can the new heater use our existing AHU stage commands?',
+    answer: 'Compare the controller outputs with the proposed bank sequence. A matching total kW can conceal a larger first step that causes temperature swings at minimum supply flow. Ask which stages can run in each fan mode and how loss of airflow removes heat.',
+    record: ['AHU operating mode schedule', 'For each ventilation mode, record the coil inlet condition, supply mass flow, permitted stages and measured discharge temperature. Include the airflow proof and high-limit test results.'],
+  }],
+  ['ptc-air-heating-elements', {
+    question: 'Which cold-start test should I request for a battery-powered air heater?',
+    answer: 'Specify the battery voltage range, cable length, minimum soak temperature and fan sequence. Request a start at the worst agreed supply conditions with the production harness. A bench supply with short leads can hide a voltage drop at the module.',
+    record: ['PTC cold-soak trace', 'Identify the module, fan and power source. Check the initial temperature, terminal voltage minimum, peak current and duration, time to proven airflow and stabilized current at the agreed flow.'],
+  }],
+  ['inline-duct-heaters', {
+    question: 'Can the terminal box move to the other side of the duct?',
+    answer: 'Send an end view looking downstream with the access aisle and nearby pipes marked. Confirm the approved orientation of the enclosure, sensing tubes and limits. Rotating a heater in the field can change how these parts operate.',
+    record: ['Duct orientation drawing', 'Identify the inlet face, nearest turns and transitions, terminal door swing and withdrawal space. Check the permitted mounting position against the exact installation instructions.'],
+  }],
+  ['open-coil-heaters', {
+    question: 'Can a replacement winding use the ceramic supports already in the frame?',
+    answer: 'Check the support bore, groove profile, spacing and end restraint against the proposed coil diameter and pitch. Inspect for cracks, deposits and tracking. Agree how thermal expansion will be accommodated before reusing any supports.',
+    record: ['Winding and support inspection', 'Match the alloy, wire diameter, active turns, supported spans and branch resistance at the agreed temperature to the drawing. Record the minimum clearances to adjacent turns and grounded metal under the specified operating conditions.'],
+  }],
   ['quartz-infrared-heating-elements', {
     question: 'What working distance should appear on a quartz emitter replacement drawing?',
     answer: 'Define the reference face and the actual target surface. Include the closest and farthest positions as the part moves, along with the reflector position, window material and thickness. Request an irradiance map covering the full work width at those positions.',

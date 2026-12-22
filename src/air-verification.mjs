@@ -1,0 +1,77 @@
+export const airVerification = [
+  ['air-handler-heating-elements', [
+    'Why does an AHU miss its discharge target when the outdoor damper opens?',
+    ['The ', ['EnergyPlus outdoor air mixer model', 'https://bigladdersoftware.com/epx/docs/25-2/engineering-reference/outdoor-air-mixer.html'],
+      ' separates relief air before mixing and balances humidity and enthalpy. For dry sensible heating with a common specific heat, use the mass-weighted inlet temperature and the ',
+      ['electric coil heat balance', 'https://bigladdersoftware.com/epx/docs/22-1/engineering-reference/coils.html#electric-air-heating-coil'],
+      '. Measure both flows on the same mass basis. Damper travel alone cannot give the outdoor air fraction.'],
+    {
+      anchor: 'ahu-mixed-air-duty', sizingTool: 'ahuMix',
+      answer: 'An unchanged supply flow can hide a colder coil inlet. Check the mixed air temperature first, then compare the heat needed at that inlet with the stages actually enabled by the controller.',
+      table: [
+        ['Example at 1 kg/s total and 1.005 kJ/(kg·K)', 'Target 30 °C with 12.06 kW reaching the air'],
+        ['0.3 kg/s at −5 °C plus 0.7 kg/s at 25 °C', 'The mixed inlet is 16 °C. A 14 K rise needs 14.07 kW. The enabled heat gives 28 °C, a 2 K shortfall.'],
+        ['0.6 kg/s at −5 °C plus 0.4 kg/s at 25 °C', 'The mixed inlet falls to 7 °C. A 23 K rise needs 23.115 kW. The same stages now deliver 19 °C.'],
+        ['A traverse shows cold and warm bands', 'Record the distribution at the heater face. A single probe in the warm stream can conceal the colder part of the face. Check mixing and probe placement before adding capacity.'],
+      ],
+      selectionCase: 'For a ventilation upgrade, compare the minimum outdoor air mode with the design winter intake. Record the minimum fan speed at which each stage is permitted. If the discharge falls as a limit opens, investigate the local air path and stage sequence before requesting more kW. Keep airflow proving and high limits active.',
+      tableNote: 'Required heat = total mass flow × specific heat × positive temperature rise. The tool assumes the heater follows the mixer directly. Use the measured coil inlet for an intervening fan or heat recovery section. Use a moist air balance if condensation is possible.',
+      links: [['Check velocity through the unobstructed section', '#parameter-example'], ['Review stage and air path details', '#selection-checklist']],
+    },
+  ]],
+  ['ptc-air-heating-elements', [
+    'Why can a DC supply restart when the PTC core and fan start together?',
+    ['For an example of how to read the ratings, the ', ['DBK HRKK V data sheet', 'https://datasheets.dbk-worldwide.com/EN/Datasheets/PTCFinnedResistorHeaters/DBKITM_HRKK_V_en.pdf'],
+      ' lists 1,800 W at 20 °C and 6 m/s for the 230 V HRKK01 16/24, with 16 A inrush listed separately. Obtain the actual DC module and fan current traces for the calculation below. The DBK values apply to its own model.'],
+    {
+      anchor: 'ptc-dc-supply-margin', sizingTool: 'ptcStart',
+      answer: 'A supply can carry the warm load and still reach its current limit during a cold start. On a shared DC bus, compare the combined demand with the available current over the same interval, then check continuous duty separately.',
+      table: [
+        ['Illustrative 24 V DC assembly', 'Current left after the core and fan'],
+        ['Cold start with coincident peaks', 'A 12 A core plus a 3.5 A fan draws 15.5 A. With 14 A available for that pulse, the margin is −1.5 A.'],
+        ['Stabilized at the specified airflow', 'A 6 A core plus a 1 A fan draws 7 A. With 10 A available continuously, the margin is +3 A.'],
+        ['Fan already running when the core starts', 'If airflow is proven and the fan draws 1 A throughout the core pulse, enter 1 A for the fan during that interval. The load is 13 A. Check the earlier fan start separately.'],
+      ],
+      selectionCase: 'If a prototype cycles on and off only after a cold soak, capture bus voltage, branch currents and the fan proof signal on one time axis. Compare the trace at the lowest specified start temperature with the supply overload curve. Check whether a voltage dip resets the fan controller or interrupts airflow proof.',
+      tableNote: 'Enter DC currents at the same bus voltage. Deduct other loads and applicable supply derating first. Adding separate peaks gives an upper bound when they occur at different times. A positive margin alone cannot establish safe switching, protective device sizing or adequate airflow.',
+      links: [['Check airflow bypassing the core', '#ptc-core-bypass-airflow'], ['Read the flow and inrush ratings', '#ptc-air-heater-rated-flow-and-inrush']],
+    },
+  ]],
+  ['inline-duct-heaters', [
+    'Will an inline heater that fits between the flanges work next to an elbow?',
+    ['Compare the placement rules in ', ['Greenheck 478052 for IDHB and IDHE, page 2', 'https://content.greenheck.com/public/DAMProd/Original/10001/478052ductheaters_iom.pdf'],
+      ' and ', ['Indeeco ENM-2150-01, paragraph 3', 'https://indeeco.com/wp-content/uploads/2022/08/ENM-2150-01.pdf'],
+      '. Each example below uses the instructions for that equipment. Confirm the current instructions and drawing for the exact unit being quoted.'],
+    {
+      anchor: 'inline-elbow-clearance',
+      answer: 'Check the installed length and the clear duct runs independently. An elbow can leave part of the heater undercooled even when the airflow switch closes. Mark the flow arrow, heater inlet and outlet, and nearest disturbances on the same drawing.',
+      table: [
+        ['Example with 900 mm clear upstream and 700 mm downstream', 'Elbow spacing review'],
+        ['Greenheck IDHB or IDHE', 'At least 2 ft (609.6 mm) on each side of a turn. These distances exceed that requirement by 290.4 mm upstream and 90.4 mm downstream.'],
+        ['Indeeco instructions cited above', 'Allow at least 4 ft (1,219.2 mm) before the inlet and 2 ft (609.6 mm) after the outlet. The inlet is short by 319.2 mm. The outlet has 90.4 mm to spare.'],
+        ['A reducer sits between the elbow and the heater', 'Check the transition clearance separately. A change of duct size within the measured run can invalidate a layout that meets the elbow rule.'],
+      ],
+      selectionCase: 'A 500 mm body, 300 mm of adapters and 8 mm of compressed seals need 808 mm between mating faces. Recovering 8 mm in an 800 mm opening solves only the nominal length problem. Redraw both clear runs after moving a face and verify terminal box access before releasing the replacement.',
+      tableNote: 'At the lowest permitted fan speed, have a qualified technician check velocity across the face against the unit requirements at the design inlet temperature. Investigate low readings near the inside of a bend. Keep the airflow switch and temperature limits in service.',
+      links: [['Calculate the installed length', '#inline-duct-heater-replacement-space'], ['Investigate a low-flow trip', '#service-review']],
+    },
+  ]],
+  ['open-coil-heaters', [
+    'Can thinner open-coil wire give the same resistance but run hotter?',
+    ['The ', ['Kanthal element design guide', 'https://www.kanthal.com/en/knowledge-hub/heating-material-knowledge/appendixexplanations2/design-calculations-for-heating-elements'],
+      ' relates wire surface load to power and exposed wire area. Compare the active helix at the same reference temperature and alloy. Exclude unheated tails from the active area and account for their resistance separately.'],
+    {
+      anchor: 'open-coil-wire-surface-load',
+      answer: 'Yes. A thinner wire needs less length for the same resistance. Both changes reduce the area available to shed heat. Compare watts per square centimetre of active wire, then verify cooling and support spacing in the actual frame.',
+      table: [
+        ['Illustration at 120 W in the active wire', 'How the same reference resistance changes the load'],
+        ['1.0 mm wire, 10 mm outside diameter, 2 mm pitch, 50 turns', 'The 9 mm mean diameter gives about 1.41725 m of helix. Its surface is 44.52 cm² and the average load is 2.70 W/cm².'],
+        ['0.8 mm wire of the same alloy', 'Cross-section falls to 64%, so matching the reference resistance takes about 0.90704 m. The new area is 22.80 cm² and the load is 5.26 W/cm². This requires a different winding.'],
+        ['Why a resistance check can miss the change', 'At fixed resistivity and resistance, length scales with diameter squared. Surface scales with diameter cubed. The smaller wire retains 51.2% of the area and carries about 1.95 times the surface load at equal power.'],
+      ],
+      selectionCase: 'For a coil that fails near one ceramic support, compare wire diameter, turn spacing on each side of the support and local airflow with a sound branch. Check the hot clearance for sag and turn contact. Stretching the same wire changes its pitch but adds no wire surface.',
+      tableNote: 'For round wire, area in cm² = 10 × π × diameter in mm × active length in m. Use the helix result before adding the 60 mm of tails in the example tool. These loads illustrate geometry only. Actual hot resistance, wire temperature and allowable load depend on alloy and service conditions.',
+      links: [['Calculate the active helix length', '#open-coil-span-wire-length-and-cold-resistance'], ['Check the circuit load', '#open-coil-heater-circuit-load']],
+    },
+  ]],
+];
