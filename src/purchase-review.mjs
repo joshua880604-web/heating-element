@@ -21,6 +21,26 @@ export const purchaseReview = new Map([
     answer: 'Check the withdrawal direction from the flange face. A 650 mm slide-out assembly in an aisle with 580 mm clear to a pipe lacks 70 mm before any handling allowance. Send a side view with the pipe, cable tray, door swing and access side marked.',
     record: ['Service clearance drawing', 'Compare the maximum withdrawal envelope and access to each limit reset with the as-built duct. Include the cover, glands and nearby supports in the clearance check.'],
   }],
+  ['quartz-infrared-heating-elements', {
+    question: 'What working distance should appear on a quartz emitter replacement drawing?',
+    answer: 'Define the reference face and the actual target surface. Include the closest and farthest positions as the part moves, along with the reflector position, window material and thickness. Request an irradiance map covering the full work width at those positions.',
+    record: ['Quartz emitter distance trial', 'Retain the grid coordinates, irradiance readings, instrument spectral range and uncertainty for each distance. Record power, stabilization time and the reflector and window revisions with the trial.'],
+  }],
+  ['carbon-fiber-infrared-heating-elements', {
+    question: 'Which samples should be sent for a carbon infrared coating trial?',
+    answer: 'Include the carrier alone and the coated material at representative wet and dry coat weights. Identify the side facing the emitter and the acceptable backing temperature. Agree on how moisture, adhesion or cure will be assessed after exposure.',
+    record: ['Carbon emitter material trial', 'Match the incident spectrum and sample state to the reflection and transmission data. Record line speed, heated length, airflow, residual moisture or cure result and backing temperature.'],
+  }],
+  ['halogen-infrared-heating-elements', {
+    question: 'Can a replacement halogen lamp use the existing switching channel?',
+    answer: 'Confirm the channel voltage, number of lamps, cold-start current waveform, warm running load and duty cycle. The controller manufacturer should confirm tungsten load compatibility and repetitive surge capability for the proposed start sequence.',
+    record: ['Halogen lamp switching schedule', 'Identify each circuit and group. Retain the measured peak and first-cycle RMS current separately, with the supply voltage, starting temperature, ramp settings and time between starts.'],
+  }],
+  ['ceramic-infrared-heating-elements', {
+    question: 'How should a ceramic heating zone be accepted after a conveyor speed change?',
+    answer: 'Use the same sheet grade, thickness and starting temperature in both runs. Compare exposure length, measured bank input and temperatures across the sheet at the forming point. Include the first parts after standby as well as steady production.',
+    record: ['Ceramic bank line qualification', 'Record conveyor speed, effective heated length and mean power by zone. Keep front, back and edge temperature measurements with the downstream quality result and material lot.'],
+  }],
   ['infrared-heaters', {
     question: 'Can I qualify a replacement emitter using the controller temperature alone?',
     answer: 'Keep a reference part and agree on a measurable finish or cure criterion. Compare edge and center samples at the same line speed and working distance. If the controller measures the emitter, its setpoint describes a different surface from the part being processed.',
