@@ -1,3 +1,4 @@
+import { powerCases } from './power-cases.mjs';
 import { connectionCases } from './connection-cases.mjs';
 import { sensorCases } from './sensor-cases.mjs';
 import { purchaseCases } from './purchase-cases.mjs';
@@ -5652,7 +5653,7 @@ const probeChecks = [
 ];
 
 export const productReferences = new Map();
-for (const [id, section] of [...englishBenchmarks, ...parameterExamples, ...processCases, ...serviceCases, ...applicationCases, ...replacementCases, ...dutyCases, ...purchaseCases, ...sensorCases, ...connectionCases, ...controlSelection, ...wireSelection, ...probeChecks, ...heaterSelectionCases, ...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence, ...transitionAndHeadInstallationEvidence, ...mountingAndRtdClassEvidence, ...cartridgeInstallationEvidence, ...enclosureControlEvidence, ...thermocoupleTransitionEvidence, ...powerControlMeasurementEvidence, ...serviceSections]) {
+for (const [id, section] of [...englishBenchmarks, ...parameterExamples, ...processCases, ...serviceCases, ...applicationCases, ...replacementCases, ...dutyCases, ...purchaseCases, ...sensorCases, ...connectionCases, ...powerCases, ...controlSelection, ...wireSelection, ...probeChecks, ...heaterSelectionCases, ...referenceEntries, ...productFitEvidence, ...liquidAndWiringEvidence, ...protectionAndNobleWireEvidence, ...airMeasurementEvidence, ...liquidDutyEvidence, ...steamCapacityUnitEvidence, ...sensorFitEvidence, ...cableAndMountEvidence, ...keywordProductEvidence, ...polyimideAndRtdEvidence, ...ceramicAndTraceEvidence, ...wireAndUnitsProductEvidence, ...padAndMultipairEvidence, ...wellAndFlowEvidence, ...coilAndHoseEvidence, ...castInterfaceEvidence, ...alloyAndCfEvidence, ...terminalAndAirQualityEvidence, ...threeProductSelectionEvidence, ...heaterCircuitAndFitEvidence, ...priorityAirBlanketBaseEvidence, ...flatRingAreaEvidence, ...transitionAndHeadInstallationEvidence, ...mountingAndRtdClassEvidence, ...cartridgeInstallationEvidence, ...enclosureControlEvidence, ...thermocoupleTransitionEvidence, ...powerControlMeasurementEvidence, ...serviceSections]) {
   if (!productReferences.has(id)) productReferences.set(id, []);
   productReferences.get(id).push(section);
 }

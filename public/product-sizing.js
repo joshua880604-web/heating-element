@@ -1,6 +1,7 @@
 // Build and tests need the full registry. In the browser the static form tells us
 // which modules to load. Only these explicit imports can be selected by the HTML.
 const modules = {
+  powerReview: () => import('./power-review.js'),
   connectionChecks: () => import('./connection-checks.js'),
   thermowellChecks: () => import('./thermowell-checks.js'),
   sensorChecks: () => import('./sensor-checks.js'),

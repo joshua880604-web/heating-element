@@ -157,9 +157,9 @@ export const purchaseReview = new Map([
     record: ['Port section and probe profile', 'Place the minimum bore and maximum probe envelope on the same axial drawing. Include internal steps, seat, transition location and sensitive length.'],
   }],
   ['temperature-limit-controllers', {
-    question: 'Why did the recorded temperature keep rising after the limit tripped?',
-    answer: 'Separate the time of the limit command, the time heater current stopped and the time of peak temperature. Stored heat can continue to move toward the sensor after power is removed. Continued current needs separate investigation by qualified personnel. Hold the equipment out of service after an unexplained overtemperature until the cause is resolved.',
-    record: ['Trip and peak timeline', 'Request synchronized records of the independent temperature, limit output, final switching device and heater current. Compare the peak and reset sequence with the approved protection requirements.'],
+    question: 'Can resetting the limit immediately restart the heater?',
+    answer: 'It can if a heat demand is still present and the circuit restores power on reset. Review the approved sequence for cooling, clearing faults, acknowledging the trip and issuing a separate start where required. Verify behavior after a power interruption and an open sensor. Keep equipment isolated after an unexplained trip until the cause is resolved.',
+    record: ['Trip and peak timeline', 'Request synchronized records of the independent temperature, limit output, final switching device and heater current. Compare the peak, reset permissives and behavior on power restoration with the approved protection requirements.'],
   }],
   ['thermocouple-temperature-transmitters', {
     question: 'Why can a transmitter pass a current loop check and still shift with head temperature?',
@@ -285,5 +285,30 @@ export const purchaseReview = new Map([
     question: 'Can a ceramic plug crack during a heat cycle even when the measured temperature is within rating?',
     answer: 'Inspect cable restraint, unsupported cable weight and alignment through the full cycle. A rigid cable route can load the housing as the assembly expands. Ask for the mounting and support arrangement to be reviewed with the actual mating pair and temperature cycle.',
     record: ['Hot connector support inspection', 'Record cable support distance, bend clearance and relative movement at the mating face. Review the isolated, cooled sample for cracking and contact damage before approving repeated service.'],
+  }],
+  ['solid-state-relays', {
+    question: 'Can I replace a failed SSR with a higher ampere model on the existing heat sink?',
+    answer: 'Compare loss in watts at the actual current for both models. Check mounting footprint, flatness, interface material, specified torque and spacing. A higher current label can still leave a hotter case on the same sink. Confirm input drive, output voltage and fuse coordination again.',
+    record: ['Relay mounting and cold start', 'Request the marked derating curve, exact sink part and measured cold-start duration. Pair the local inlet and case temperatures with the load current after thermal stabilization.'],
+  }],
+  ['scr-power-controllers', {
+    question: 'Why does a replacement SCR controller give less heat on the same 4–20 mA loop?',
+    answer: 'Compare the old and proposed transfer functions at 4, 12 and 20 mA. A midpoint scaled to RMS voltage gives a different wattage from a midpoint scaled to power. Check current limiting, soft start and the resistance at operating temperature before changing the process tuning.',
+    record: ['Command and measured watts', 'Request matched command, line voltage, load RMS voltage, real watts and limiting status at three points under the same load. Record the firing mode and analyzer integration window.'],
+  }],
+  ['heater-control-panels', {
+    question: 'How should two control panel quotes handle a dirty filter?',
+    answer: 'Ask each supplier to identify the pressure drop allowed at the maintenance threshold and the delivered flow at that point. Compare expected temperatures near the hottest device, access for filter changes and the specified alarm or shutdown response if cooling fails.',
+    record: ['Closed-door thermal run', 'Record installed filter type, simultaneous zone schedule, run duration and temperature trend at the air inlet and uppermost heat sink. Compare each device with its own local ambient limit.'],
+  }],
+  ['capillary-thermostats', {
+    question: 'Does a leaking capillary always switch the heater off?',
+    answer: 'Failure action depends on the mechanism. Obtain the manufacturer’s documented response to loss of fill and identify which contact controls heat. Where independent overtemperature protection is required, verify that path separately. Never puncture a tube to check its response.',
+    record: ['Bulb and capillary installation', 'Mark bulb seating depth, tube exit direction, bend radius and service travel on the as-installed drawing. Inspect routing with the equipment isolated and compare the installed switching test with the agreed ramp.'],
+  }],
+  ['bimetal-temperature-switches', {
+    question: 'Why can a switch pass a bath test yet open late on a motor housing?',
+    answer: 'A surface switch follows the temperature at its contact face. Curvature, a paint layer, clamp force and airflow can change heat transfer. Compare a reference next to the switch with the protected winding or component during the same load cycle. Confirm the approved mounting method.',
+    record: ['Paired heating and cooling readings', 'Keep opening and reclosure readings together by sample and cycle. Record fixture, contact load, reference location and ramp in each direction so a slow reset can be investigated.'],
   }],
 ]);
