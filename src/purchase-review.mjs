@@ -96,4 +96,79 @@ export const purchaseReview = new Map([
     answer: 'Use the extreme measured bore diameters and the proposed heater tolerance. A 10.02–10.07 mm bore and a 9.96–9.99 mm cartridge give 0.03–0.11 mm diametral clearance. Compare both ends of that interval with the heater designer’s fit requirement at the specified load.',
     record: ['Bore survey and heater inspection', 'Record bore diameters at several depths in two directions, measurement temperature and usable depth. Distinguish radial gap from diametral clearance and check that the active section remains supported.'],
   }],
+  ['threaded-thermocouple', {
+    question: 'Can the cable outlet face a fixed direction after the thread is sealed?',
+    answer: 'Mark the permitted outlet sector on an end view looking toward the port. A fixed head on a tapered thread can finish at a different angle after replacement. If a bracket blocks the lead route, ask whether a separately adjustable head is available for the required seal and service conditions. Never loosen a sealed joint to aim the outlet.',
+    record: ['Outlet orientation drawing', 'Identify the viewing direction, port axis, permitted cable sector and bend radius. Confirm which parts may rotate independently and how the final orientation is secured.'],
+  }],
+  ['high-temperature', {
+    question: 'Can the old ceramic protection tube be reused with a new noble-metal element?',
+    answer: 'Identify the tube grade, furnace atmosphere and previous service. A tube that looks intact may carry contaminants from a prior element or process. Ask the probe designer to review deposits, bore clearance, insulator condition and compatibility before specifying an insert alone.',
+    record: ['Protection tube service history', 'Match the hot-zone materials and prior exposure to the replacement element. Record any change in atmosphere, lining, support or orientation since the previous inspection.'],
+  }],
+  ['rtd', {
+    question: 'Can two 100 Ω platinum sensors agree at zero and disagree in service?',
+    answer: 'Yes. Both can read 100 Ω at 0 °C and follow different resistance curves above zero. Compare the sensor and PLC curve designations. For the IEC 60751 Pt100 curve, a second check near 100 °C should be evaluated against 138.5055 Ω nominal, with the applicable tolerances and test uncertainty.',
+    record: ['Curve and channel verification', 'Record the element designation, configured curve and lead mode beside two or more applied values. Keep the resistance simulation results separate from the assembled probe comparison.'],
+  }],
+  ['pt1000-sensors', {
+    question: 'Will a 2 kΩ input cover a Pt1000 at 300 °C?',
+    answer: 'The nominal IEC 60751 resistance at 300 °C is about 2,120.5 Ω, already above 2 kΩ. Check the input’s usable resistance range, supported linearization and allowance for leads and tolerance. A room-temperature check can succeed even when the hot end is out of range.',
+    record: ['Upper range check', 'Compare the highest expected resistance at the terminals with the channel specification. Include the expected fault indication and confirm the assembly temperature rating separately.'],
+  }],
+  ['pid-temperature-controllers', {
+    question: 'Does a matching panel cutout make the replacement controller a plug-in fit?',
+    answer: 'Compare the case depth including terminal cover, the retaining clip, supply voltage and terminal numbering. A relay contact, a pulse output for an SSR and a current output require different receiving circuits. Ask for the exact output option and a terminal cross-reference before reusing an existing socket.',
+    record: ['Controller migration sheet', 'Map every old terminal to its new function and record units for each setting. Include sensor break action, control direction, alarm state and the authorized startup checks.'],
+  }],
+  ['rtd-temperature-transmitters', {
+    question: 'Can I order spare transmitters with the same range but different Pt100 lead counts?',
+    answer: 'Specify the input mode for each tag. A 4–20 mA output range can be identical on two units while the sensor terminals expect different lead arrangements. Compare jumpers, compensation settings and permitted lead resistance with the actual probe before releasing a common spare.',
+    record: ['Tag configuration export', 'Match input curve, lead count, engineering units, lower and upper range values, damping and failure direction to the PLC channel. Save the as-left configuration with the tag.'],
+  }],
+  ['thermocouples', {
+    question: 'Can a replacement probe use the existing extension cable after a change of thermocouple type?',
+    answer: 'Trace the alloys from the junction to the point where the temperature signal is converted. Check every plug, panel jack and extension length against the proposed type and temperature range. If an installed head transmitter provides a current output, identify that transition before specifying new cable for the entire run.',
+    record: ['Signal path by cable segment', 'Mark sensor type, polarity, connector material and the location of reference junction compensation. Show where the signal changes to current or digital data.'],
+  }],
+  ['kiln-thermocouples', {
+    question: 'Why can a firing cone bend differently even when the new probe reaches the same peak?',
+    answer: 'A witness cone responds to heatwork over the firing cycle. Compare the final ramp, hold time, loading pattern, cone position and probe location at the same shelf. Keep the firing trace and a photograph of the cone pack before considering a controller offset.',
+    record: ['Kiln verification firing', 'Identify each shelf, cone designation, probe depth and firing program revision. Record the ramp and hold alongside the independent heatwork observation.'],
+  }],
+  ['type-j', {
+    question: 'Should an intermittent Type J probe be replaced with its extension lead?',
+    answer: 'Inspect the iron leg and mating contacts for corrosion, especially at a damp junction box. If the fault follows a specific cable section during an approved isolated check, replacing the probe alone leaves that fault in place. Confirm the extension grade, polarity and connector contact materials before ordering.',
+    record: ['Junction box inspection', 'Label both sides of the transition. Document moisture entry, contact condition, cable grade and the section in which intermittent continuity was found.'],
+  }],
+  ['spring-loaded-rtd-probes', {
+    question: 'What if the spring travel fits but the transmitter cover will not close?',
+    answer: 'Check the head above the insert mounting face at maximum upward travel. A 24 mm terminal stack and 6 mm of travel occupy 30 mm before allowing for lead bends. With 28 mm beneath the lid, the assembly is already 2 mm too tall. Request a section view at both travel limits.',
+    record: ['Head clearance at full travel', 'Identify the moving stack, fixed lid, terminal screws and lead path. Verify clearance throughout the specified travel and confirm that tightening the cover leaves the spring free.'],
+  }],
+  ['dual-element-rtd-probes', {
+    question: 'Can two three-wire channels share one return conductor in a replacement cable?',
+    answer: 'For two separately wired three-wire elements, specify six sensor conductors. A shared return can couple excitation currents and affect lead compensation. Use a shared connection only if the complete architecture is documented and supported by the instrument manufacturer.',
+    record: ['Duplex pin allocation', 'Trace the three leads for each element through every connector. Check for common links, shield connections and the agreed separation between channels before approving the cable.'],
+  }],
+  ['threaded-rtd-probes', {
+    question: 'Will a larger replacement tip pass through the port behind the thread?',
+    answer: 'Compare the smallest through-bore with the largest diameter of every section that must pass through it. A 6.1 mm bore around a 6.0 mm tip leaves 0.1 mm diametral clearance before tolerances, deposits or misalignment. Check any transition shoulder that enters the port.',
+    record: ['Port section and probe profile', 'Place the minimum bore and maximum probe envelope on the same axial drawing. Include internal steps, seat, transition location and sensitive length.'],
+  }],
+  ['temperature-limit-controllers', {
+    question: 'Why did the recorded temperature keep rising after the limit tripped?',
+    answer: 'Separate the time of the limit command, the time heater current stopped and the time of peak temperature. Stored heat can continue to move toward the sensor after power is removed. Continued current needs separate investigation by qualified personnel. Hold the equipment out of service after an unexplained overtemperature until the cause is resolved.',
+    record: ['Trip and peak timeline', 'Request synchronized records of the independent temperature, limit output, final switching device and heater current. Compare the peak and reset sequence with the approved protection requirements.'],
+  }],
+  ['thermocouple-temperature-transmitters', {
+    question: 'Why can a transmitter pass a current loop check and still shift with head temperature?',
+    answer: 'Forcing the output current checks the downstream path. It bypasses the thermocouple input and its reference junction compensation. Compare a stable input using the approved thermocouple simulation method, document terminal temperature and verify where compensation is applied. Review thermal gradients across the terminals.',
+    record: ['Reference junction test setup', 'Identify the simulator mode, extension alloy, connection points and compensation setting at each instrument. Keep input simulation and forced current results in separate columns.'],
+  }],
+  ['hot-runner-temperature-controllers', {
+    question: 'How do I catch a heater and thermocouple assigned to different mold zones?',
+    answer: 'Compare heater and sensor pin maps independently, including the cable’s mating view. Two connectors can carry the same zone numbers in different positions. Request a qualified commissioning record showing which sensor responded first for each commanded zone under the approved test procedure.',
+    record: ['Heater-to-sensor zone map', 'For each cavity or manifold location, match controller output, cable pins, heater tag, thermocouple polarity and input channel. Flag unexpected neighboring responses for review before operation.'],
+  }],
 ]);

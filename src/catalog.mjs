@@ -2714,7 +2714,7 @@ export const products = [
       ['Why can a replacement threaded thermocouple read low even when the thread fits?', 'Verify where the installed tip sits relative to the original measuring point. Thread engagement, seating position, sheath diameter and the length beyond the fitting all affect that position. If the probe agrees with a reference outside the equipment but reads low when installed, compare tip position, thermal contact and heat loss through the stem. Check the sensor type, extension wiring and input setting if the offset persists in a controlled test.'],
       ['Where do I measure the insertion length for a threaded probe?', 'Use the reference face shown on the installed drawing and measure along the probe axis to the tip. For a gasketed connection, identify the seated face. For a tapered thread, show the installed position and intended tip location in the mating port.'],
       ['When should I use a fixed thread or a compression fitting?', 'A fixed-thread probe is specified around a set installed position. A compression fitting can allow axial adjustment during assembly, depending on its design. Include the adjustment range, sealing requirements and where the tip must sit during operation.'],
-      ['Does an M12 connector mean the probe fits an M12 port?', 'An M12 connector identifies the electrical interface. Read the mounting thread and pitch from the process end of the drawing. For a replacement, send photos of both ends, the probe label and the connector pinout so the port and signal connections can be checked independently.'],
+      ['Does an M12 connector mean the probe fits an M12 port?', 'An M12 connector identifies the electrical interface. Read the mounting thread and pitch from the process end of the drawing. For a replacement, send photos of both ends, the probe label and the pinout with its viewing direction. Check the seal and installed depth separately from connector keying, polarity and input type.'],
       ['Which details identify a replacement threaded thermocouple?', 'Send the thread form and pitch, probe diameter, approximate insertion length, alloy type and termination. Include a drawing or a label photo if available, and identify the process medium with its continuous and peak operating temperatures.'],
     ],
   },
@@ -16393,10 +16393,6 @@ for (const id of ['threaded-thermocouple', 'threaded-rtd-probes']) {
     ['Prepare a threaded probe replacement inquiry', `/request-a-quote/?product=${id}#replacement-threaded-probe-checklist`],
   ];
 }
-products.find(product => product.id === 'threaded-thermocouple').questions.push([
-  'Does an M12 connector label identify the mounting thread of a thermocouple?',
-  'No. Identify the process connection and electrical connector as separate fields. Match the actual port thread, seal and installed tip position, then verify connector keying, contact assignment, polarity and the configured sensor input. A connector label alone does not establish mechanical or electrical interchangeability.',
-]);
 const cartridgeProduct = products.find(product => product.id === 'cartridge-heaters');
 const cartridgeFitRow = cartridgeProduct.selection[2].table.find(row => Array.isArray(row[0]) && row[0][0] === 'Bore and fit');
 cartridgeFitRow[0][1] = '/guides/choose-a-heating-element/#cartridge-heater-bore-and-diameter-tolerance-stack';
