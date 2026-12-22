@@ -63,8 +63,8 @@ export const purchaseReview = new Map([
   }],
   ['type-t-thermocouple-wire', {
     question: 'Can a Type T cable be accepted by insulation color alone?',
-    answer: 'Specify the color standard and polarity on the order. In Type T wire, copper is the positive leg and the copper-nickel alloy is negative. A jacket color or connector shape alone cannot confirm the conductor pair. Ask for the grade and applicable temperature interval for each cable section.',
-    record: ['Reel and termination traceability', 'Match reel lot and grade to the supplied cable. Review the polarity map through connectors and terminal strips, including where the cable leaves the cold zone.'],
+    answer: 'Specify the color standard and polarity on the order. In Type T wire, copper is the positive leg and the copper-nickel alloy is negative. A jacket color or connector shape alone cannot confirm the conductor pair. Record the first transition from the sensing pair to TX. If both the positive leg and a copper field lead look alike, trace the signed pair end to end against the reel documentation.',
+    record: ['Reel and termination traceability', 'Match reel lot and grade to the supplied cable. Review the polarity map through connectors and terminal strips. Match the lowest recorded contact temperature at the freezer exit to the documented TX interval.'],
   }],
   ['flexible-heaters', {
     question: 'What should a first sample prove before I release a larger order?',
@@ -185,5 +185,105 @@ export const purchaseReview = new Map([
     question: 'What should we investigate if residue appears at the clamp after a gasket change?',
     answer: 'Have the plant isolate, cool and depressurize the line under its procedures before opening the joint. Compare the old and new gasket profiles, ferrule alignment and compressed position. Look for a protruding lip or a recessed pocket. Document the location and review the cleaning cycle and inspection results with plant quality staff before returning the assembly to service.',
     record: ['Hygienic joint assembly record', 'Identify the ferrule standard, gasket compound and lot, compressed seal position, wetted finish and installed orientation. Match cleaning and sterilization conditions to the approved materials and retain the plant’s cleaning verification result.'],
+  }],
+  ['thermocouple-extension-wire', {
+    question: 'What should I request when several extension cable reels will be used on one project?',
+    answer: 'Define the cable designation, tolerance class, applicable standard and transition temperatures on the purchase order. Request evidence for each reel lot and keep a cut schedule by instrument tag. If one run spans two reels, identify the additional junction and its expected temperature before accepting the joint.',
+    record: ['Cable lot and cut schedule', 'Match both ends of every cut to the reel identifier. Record any intermediate splice, conductor polarity and the reference used to verify the thermoelectric tolerance.'],
+  }],
+  ['type-s-thermocouple-compensating-wire', {
+    question: 'Why can the reading shift when one Type S terminal sits closer to the furnace wall?',
+    answer: 'The compensating pair approximates the behavior of the platinum pair over a stated range. Individual conductors can behave differently from the platinum legs they join. If the two transitions sit at different temperatures, a pair tolerance alone cannot predict the error. Mark both terminals and compare their temperatures during heat-up.',
+    record: ['Compensating junction temperature record', 'Record positive and negative transition temperatures separately, together with the matching cable certificate and terminal block layout. Include any changes in radiant shielding or airflow.'],
+  }],
+  ['thermocouple-connectors', {
+    question: 'Can a cable-side polarity drawing be used directly when looking into the socket?',
+    answer: 'First establish the viewing direction. A rear termination view can mirror the contact positions seen from the mating face. Mark the key or wide blade, identify each contact by its symbol or number and trace each alloy through the assembled pair before releasing the harness.',
+    record: ['Mated polarity drawing', 'Require a labeled view of both mating faces and both cable entries. Trace the positive and negative contacts through the plug and socket to the actual instrument terminals.'],
+  }],
+  ['thermocouple-panel-jacks', {
+    question: 'Will the retaining clip still engage after we add an engraved panel overlay?',
+    answer: 'Identify the layers trapped between the front shoulder and rear retainer. If a 1.5 mm panel and a 0.8 mm overlay are both captured, the nominal grip is 2.3 mm before adhesive or finish. Compare the full thickness range with the selected retainer drawing.',
+    record: ['Panel stack and retention trial', 'Record finished thickness, cutout corner radii and rear clip clearance. Check a sample in the finished panel with the terminal cover and neighboring cables in place.'],
+  }],
+  ['rtd-connectors', {
+    question: 'Can a four-pin connector preserve a four-wire measurement through an adapter?',
+    answer: 'Trace the current and sense paths all the way to each end of the element. If an adapter bridges them before a two-wire pigtail, the resistance beyond the bridge remains in the measurement. Mark the actual joining point on the drawing before ordering a new cordset.',
+    record: ['Current and sense pin map', 'Match each contact to its function from sensor to instrument, including internal bridges. Have the isolated adapter checked against the pin map and document where the paths join.'],
+  }],
+  ['miniature-thermocouple-connectors', {
+    question: 'Can the plug seat fully in a recessed instrument socket?',
+    answer: 'Compare the distance from the socket face to the enclosure lip with the usable nose length ahead of the plug shoulder. A 7 mm recess and a 6 mm nose can leave a 1 mm seating deficit if the shoulder cannot enter the recess. Check the full mating profile before ordering by blade pitch.',
+    record: ['Recessed socket fit trial', 'Record the seated gap on a known matching pair and on the replacement. Verify housing clearance, full engagement and a usable grip for withdrawal without pulling the leads.'],
+  }],
+  ['thermocouple-crimp-connectors', {
+    question: 'Can one crimp setup qualify both legs of a thermocouple splice?',
+    answer: 'Check both conductor materials, strand constructions and the exact barrel options. Equal wire gauge alone does not show that the same die setting gives an acceptable joint on both alloys. Request first-piece samples for each leg under the specified crimp procedure.',
+    record: ['Paired crimp qualification', 'Trace each splice to the barrel, tool, die and conductor lot. Compare the specified inspection and pull-test results by leg and verify polarity after the insulating cover is installed.'],
+  }],
+  ['high-temperature-thermocouple-wire', {
+    question: 'Can I extend the hot section if only the last few inches see furnace temperature?',
+    answer: 'Mark where the conductor, inner insulation, outer braid and first termination each enter the heated area. A short exposed length still reaches the local temperature during a long soak. Compare continuous exposure and brief excursions separately for every layer.',
+    record: ['Hot-zone route drawing', 'Mark support points, feedthroughs and the first cooler transition. Record local temperatures at steady duty and during the hottest transient with duration and atmosphere.'],
+  }],
+  ['platinum-thermocouple-wire', {
+    question: 'What if only one leg of an existing platinum pair needs replacement?',
+    answer: 'Identify the retained leg, its alloy and service history. A new spool certificate covers the supplied material. Ask the calibration provider what comparison is needed for the newly assembled pair before relying on the former pair’s correction values.',
+    record: ['Repaired noble-metal pair history', 'Identify the retained and new legs by lot. Match the replacement junction and comparison report to the revised assembly identifier and preserve the old readings for comparison.'],
+  }],
+  ['stranded-thermocouple-wire', {
+    question: 'Why can a wire fit the terminal before stripping but lose strands during assembly?',
+    answer: 'Compare the individual strand diameter with the stripping tool setup and the permitted strip length. Losing one of seven equal strands removes about 14.3% of the metal area at the nick. Ask for an assembled sample using the actual conductor and terminal.',
+    record: ['Stripped end inspection', 'Record strand count, strip length and preparation method. Inspect both legs for missing strands, insulation under the clamp and unsupported wire beyond the strain relief.'],
+  }],
+  ['shielded-thermocouple-wire', {
+    question: 'Why did adding a metal connector change the shield connection?',
+    answer: 'A conductive backshell or gland can connect the shield to the enclosure even when the drain lead is insulated. Trace screen, shell and panel contacts through the assembled route. Compare the actual bonds with the instrument grounding plan before changing a termination.',
+    record: ['Shield continuity and isolation map', 'Identify intentional bonds and insulated breaks at each gland, plug and cabinet. Have the disconnected assembly checked against the grounding drawing and record any unintended path.'],
+  }],
+  ['multipair-thermocouple-extension-cable', {
+    question: 'Can a harness pass continuity checks but still assign temperatures to the wrong zones?',
+    answer: 'Yes. Swapping two complete pairs preserves continuity while moving both readings to different inputs. A split pair can also hide when all channels are near ambient. Verify one identified pair at a time with a suitable isolated test source and record the responding channel and polarity.',
+    record: ['End-to-end pair schedule', 'Map pair number, conductor polarity, field tag, terminal strip and controller channel. Include spare pairs and screen continuity. Record which neighboring channels stayed unchanged during each test.'],
+  }],
+  ['type-j-thermocouple-wire', {
+    question: 'Should I reuse a Type J cable with corrosion at the stripped end?',
+    answer: 'Determine whether contamination has traveled under the insulation and document the condition of the iron leg. If an approved repair removes the affected length, check remaining slack, strain relief and the new transition location. Verify the repaired circuit against a reference before reuse.',
+    record: ['Type J end condition', 'Identify the affected leg and record exposed length, available service loop, junction box sealing and the result of the post-repair comparison.'],
+  }],
+  ['type-k-thermocouple-wire', {
+    question: 'Can a spare labeled KCB replace an older KCB reel by designation alone?',
+    answer: 'Check the standard and edition on both records. In Yamari’s JIS comparison, the 1995 KCB row maps to KCA in 2012, while the 2012 KCB row corresponds to the older KCC. Compare both conductor materials and the transition interval before substituting.',
+    record: ['K cable designation cross-check', 'Record the original designation and edition, proposed replacement, conductor alloys and temperature interval. Require the supplier to identify any change of grade or tolerance.'],
+  }],
+  ['type-n-thermocouple-wire', {
+    question: 'Can I substitute NC compensating cable for NX if the furnace head stays cool?',
+    answer: 'Check the coldest shutdown condition as well as normal operation. In the cited Yamari table, a contact at −10 °C falls within the NX interval and below the NC lower limit. Verify conductor grade and insulation separately for the complete route.',
+    record: ['Type N transition survey', 'Capture shutdown, startup and soak temperatures at both terminations. Match them to the specified NX or NC documentation and confirm the grade accepted by the project.'],
+  }],
+  ['type-e-thermocouple-wire', {
+    question: 'Does a Type E label on a replacement reel establish the error allowance?',
+    answer: 'Confirm whether the order calls for measuring wire or EX extension cable and request the applicable tolerance class. For a cable budget of ±150 µV, a documented ±120 µV limit leaves 30 µV, while a ±200 µV limit exceeds the allocation by 50 µV. Apply these examples only within the specified interval.',
+    record: ['EX cable error allocation', 'Match the reel certificate to the stated grade and test interval. Record the allowable contribution in microvolts separately from the instrument accuracy in degrees.'],
+  }],
+  ['type-c-thermocouple-wire', {
+    question: 'What should the order say about startup and shutdown in a vacuum furnace?',
+    answer: 'Give the pressure, gas composition and temperature together through pump-down, heating, cooling and venting. Specify when the tungsten–rhenium pair may encounter oxygen while still hot. Ask the furnace designer to review the exposure and protection arrangement before accepting a substitute.',
+    record: ['Type C atmosphere sequence', 'Pair the alloy designations and polarity with the furnace cycle, insulation material, feedthrough details and any recorded loss of vacuum or purge.'],
+  }],
+  ['pcb-thermocouple-connectors', {
+    question: 'Why can two identical PCB inputs disagree only after the enclosure warms up?',
+    answer: 'Compare the copper transitions and reference sensor locations with nearby regulators, airflow and mounting hardware. A local gradient can change one channel while both inputs agree on a cold board. Compare channels with the same stable source under representative operating loads.',
+    record: ['Board thermal comparison', 'Identify the board revision and connector orientation. Record terminal and reference sensor temperatures, enclosure condition, load and channel readings after warm-up.'],
+  }],
+  ['mineral-insulated-thermocouple-cables', {
+    question: 'Does an insulation reading on a full coil cover the finished short assemblies?',
+    answer: 'Cutting creates new ends and changes the tested length. Moisture exposure, sealing and junction construction can change the result. Agree on separate checks for stock and finished assemblies, with the prescribed voltage, temperature and length basis for each.',
+    record: ['MI cut and seal history', 'Trace cut lengths to the parent coil. Record time to end protection, seal method, test connections, applied voltage and the relevant acceptance criterion at each stage.'],
+  }],
+  ['high-temperature-thermocouple-connectors', {
+    question: 'Can a ceramic plug crack during a heat cycle even when the measured temperature is within rating?',
+    answer: 'Inspect cable restraint, unsupported cable weight and alignment through the full cycle. A rigid cable route can load the housing as the assembly expands. Ask for the mounting and support arrangement to be reviewed with the actual mating pair and temperature cycle.',
+    record: ['Hot connector support inspection', 'Record cable support distance, bend clearance and relative movement at the mating face. Review the isolated, cooled sample for cracking and contact damage before approving repeated service.'],
   }],
 ]);
