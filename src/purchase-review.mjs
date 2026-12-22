@@ -116,6 +116,26 @@ export const purchaseReview = new Map([
     answer: 'Compare the timestamp of each jump with the switching command and an independent reference. An immediate step with no corresponding barrel change warrants an electrical review. Have qualified personnel check junction isolation, input compatibility, compensation cable and routing beside power leads before applying any temperature offset.',
     record: ['Paired sensor trend and junction drawing', 'Mark both junction locations, contact depth, thermocouple type, grounding and input channel. Provide synchronized temperature, heater command and current records through warm-up and steady production.'],
   }],
+  ['square-cartridge-heaters', {
+    question: 'Which corner details should be approved before machining a square heater pocket?',
+    answer: 'Request the minimum external corner radius or the complete chamfer profile, including transitions near the cold ends. Compare it with the largest permitted internal corner and any cutter runout. Mark the faces intended to carry heat under the clamp.',
+    record: ['Square pocket profile inspection', 'Record both flat dimensions and corner profiles at the entrance and working depth. Retain an overlay at the limiting dimensions and the seating check with the specified clamp.'],
+  }],
+  ['finned-cartridge-heaters', {
+    question: 'What air data should accompany a finned replacement order?',
+    answer: 'Specify the inlet temperature and actual flow through the heated passage at the lowest operating fan setting. Include the filter condition, available static pressure, fin pitch, duct section and any gaps that allow air around the stack.',
+    record: ['Fin passage airflow record', 'Mark the measurement planes and sensor positions on the duct section. Record the local velocity distribution, inlet density, pressure drop and approved low-flow shutdown check.'],
+  }],
+  ['right-angle-cartridge-heaters', {
+    question: 'How do we keep a right-angle replacement from pointing toward the wrong side?',
+    answer: 'Name the viewing direction and use a fixed feature as the zero-angle datum. Specify where the outlet should point, its allowed rotation and whether the heater can turn after installation. Include the lead clamp on the same view.',
+    record: ['Elbow orientation and lead clearance', 'Record the installed axial projection and side distance from the outlet to the nearest wall. Verify the straight section and bend at the closest approach through the full machine stroke.'],
+  }],
+  ['3d-printer-cartridge-heaters', {
+    question: 'What should be checked when a hotend replacement uses a different connector?',
+    answer: 'Confirm the voltage and heater rating, mating part numbers, contact rating at the local temperature, wire size and crimp specification. Check the heater output and sensor wiring against the board diagram before connecting either pair.',
+    record: ['Hotend harness acceptance record', 'Record the heater resistance, test temperature and measurement endpoints. List the extension and connector pairs separately. Verify the board current limit and protection settings for the approved assembly.'],
+  }],
   ['high-temperature-cartridge-heaters', {
     question: 'Which temperature record should accompany a heat-damaged cartridge termination?',
     answer: 'Send a time trace covering the heaviest heating run and the period after the last power pulse. Mark any cooling shutdown and identify where each temperature was measured. Include the position of the failed sleeve relative to the hot block and insulation.',
