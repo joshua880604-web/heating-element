@@ -171,4 +171,19 @@ export const purchaseReview = new Map([
     answer: 'Compare heater and sensor pin maps independently, including the cable’s mating view. Two connectors can carry the same zone numbers in different positions. Request a qualified commissioning record showing which sensor responded first for each commanded zone under the approved test procedure.',
     record: ['Heater-to-sensor zone map', 'For each cavity or manifold location, match controller output, cable pins, heater tag, thermocouple polarity and input channel. Flag unexpected neighboring responses for review before operation.'],
   }],
+  ['thermowells', {
+    question: 'Can I reuse the mechanical calculation when only the nozzle changes?',
+    answer: 'Check where the original calculation places the support plane. If the nozzle extends 20 mm farther outward, the same well may project 20 mm less into the pipe. Adding 20 mm to recover that position may change the unsupported length. Ask the responsible engineer to compare both drawings and confirm the scope of the existing report.',
+    record: ['Mechanical calculation and installed section', 'Match the tag and drawing revision. Mark the support plane, inner wall, exposed length and tip position. Check the evaluated operating cases against startup, normal and maximum duty, including the line conditions used for each flow value.'],
+  }],
+  ['threaded-thermowells', {
+    question: 'Why does the new probe stop short even with positive bore clearance?',
+    answer: 'Check the smallest passage through the instrument connection and any adapter. A replacement adapter that moves the probe seat 4 mm outward adds 4 mm to the required reach if the bore bottom stays fixed. Compare usable seat-to-bottom depth with probe reach and allowable spring travel before changing the probe length.',
+    record: ['Paired port and insert inspection', 'Record the process and instrument thread callouts separately. Match each to its mating drawing and specified gauge result. Check the minimum clear path through the adapter, the finished bore and the seated depth of the assembled insert.'],
+  }],
+  ['sanitary-thermowells', {
+    question: 'What should we investigate if residue appears at the clamp after a gasket change?',
+    answer: 'Have the plant isolate, cool and depressurize the line under its procedures before opening the joint. Compare the old and new gasket profiles, ferrule alignment and compressed position. Look for a protruding lip or a recessed pocket. Document the location and review the cleaning cycle and inspection results with plant quality staff before returning the assembly to service.',
+    record: ['Hygienic joint assembly record', 'Identify the ferrule standard, gasket compound and lot, compressed seal position, wetted finish and installed orientation. Match cleaning and sterilization conditions to the approved materials and retain the plant’s cleaning verification result.'],
+  }],
 ]);
