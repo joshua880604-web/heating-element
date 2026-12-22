@@ -91,10 +91,25 @@ export const purchaseReview = new Map([
     answer: 'Use the old number to identify the equipment revision. Add a scaled front and side view, terminal spacing, bend planes and support locations. Mark any distorted section on the failed part. Ask the supplier to flag unconfirmed cold ends and winding details before accepting the replacement drawing.',
     record: ['Replacement deviation list', 'Keep a side-by-side list of old and proposed dimensions, rated circuit and terminal orientation. Identify which dimensions came from an undamaged reference and which still need approval.'],
   }],
+  ['high-density-cartridge-heaters', {
+    question: 'Can a lower controller duty setting protect an existing bore after a wattage increase?',
+    answer: 'Check what the controller actually limits. Whole-cycle switching changes the number of energized cycles. The cartridge still sees full supply voltage during each on cycle. Ask for the maximum on-time during cold startup, the protection settings and a review of the shortest active section at the highest supply voltage.',
+    record: ['High-density winding and voltage review', 'Ask for active lengths and power by section, the voltage and resistance basis, power tolerance and permitted loading for the tool material and measured bore. Mark the control sensor distance on the drawing.'],
+  }],
+  ['band-heaters', {
+    question: 'Can a two-piece band replace a one-piece band at the same total wattage?',
+    answer: 'Confirm how the power is divided between halves and what voltage each half sees in the proposed wiring. The extra split and terminals can reduce active area. Compare both developed layouts and check that each half can be installed and clamped around the existing obstructions.',
+    record: ['Band flat pattern and circuit schedule', 'Mark gaps, unheated margins, holes, terminal pads and viewing direction on the approved pattern. Record watts and volts for each circuit and the specified clamp procedure for that construction.'],
+  }],
+  ['coil-heaters', {
+    question: 'How do I prevent a replacement coil from putting the dense turns at the wrong end?',
+    answer: 'Mark the gate end and a fixed nozzle shoulder on both drawings. Give the axial distance to the first active turn and each pitch change from that shoulder. Identify winding hand, lead exit and junction position separately. A photo without a marked viewing end can reverse the interpretation.',
+    record: ['Gate-to-shoulder winding map', 'Request a dimensioned winding drawing showing cable section, centerline diameter, active revolutions by zone and cold tails. Compare it with the installed nozzle and record the gate temperature response during a representative molding cycle.'],
+  }],
   ['cartridge-heaters', {
     question: 'How do I compare a replacement cartridge with a worn bore?',
     answer: 'Use the extreme measured bore diameters and the proposed heater tolerance. A 10.02–10.07 mm bore and a 9.96–9.99 mm cartridge give 0.03–0.11 mm diametral clearance. Compare both ends of that interval with the heater designer’s fit requirement at the specified load.',
-    record: ['Bore survey and heater inspection', 'Record bore diameters at several depths in two directions, measurement temperature and usable depth. Distinguish radial gap from diametral clearance and check that the active section remains supported.'],
+    record: ['Bore survey and heater inspection', 'Record bore diameters at several depths in two directions, measurement temperature and usable depth. Identify every unsupported section. Attach tool and sheath temperatures from the same position and operating stage for the hot fit review.'],
   }],
   ['threaded-thermocouple', {
     question: 'Can the cable outlet face a fixed direction after the thread is sealed?',
