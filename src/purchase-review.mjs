@@ -96,6 +96,26 @@ export const purchaseReview = new Map([
     answer: 'Check what the controller actually limits. Whole-cycle switching changes the number of energized cycles. The cartridge still sees full supply voltage during each on cycle. Ask for the maximum on-time during cold startup, the protection settings and a review of the shortest active section at the highest supply voltage.',
     record: ['High-density winding and voltage review', 'Ask for active lengths and power by section, the voltage and resistance basis, power tolerance and permitted loading for the tool material and measured bore. Mark the control sensor distance on the drawing.'],
   }],
+  ['mica-band-heaters', {
+    question: 'Can one half of a split mica band be replaced on its own?',
+    answer: 'Confirm that the manufacturer permits separate replacement and that both halves share the intended width, clamp geometry and rating basis. An identical diameter and total wattage can hide unequal sections. Check the remaining half for heat damage and compare the two circuit records before ordering.',
+    record: ['Mica band half identification', 'Mark A and B on the end view. Match each nameplate, terminal pair and resistance at the specified test temperature with the approved diagram. Record the gap at both edges of the cooled assembly.'],
+  }],
+  ['ceramic-band-heaters', {
+    question: 'Will the existing cooling fan work after switching to a ceramic band?',
+    answer: 'Ask for the required flow through the actual shroud and the available pressure at that flow. Check inlet restrictions, outlet direction and any openings hidden by insulation. A fan rating in free air cannot predict cooling through a populated guard. Compare the zone recovery time at representative screw speed.',
+    record: ['Ceramic zone cooling trial', 'Record blower state, inlet air temperature, barrel temperature, output rate and recovery time after a load change. Match the test to the installed shell, insulation and shroud arrangement.'],
+  }],
+  ['nozzle-band-heaters', {
+    question: 'What should I photograph if the nozzle lead fails at the same point?',
+    answer: 'With the machine isolated and cool, show the lead exit relative to the clamp and shoulder, the first cable support and any resin trail. Add an end view from the tip and mark the direction of travel. Provide the motion envelope from the machine drawing so strain relief and bend space can be reviewed.',
+    record: ['Nozzle seat and cable envelope', 'Give the minimum straight land, maximum heater width and distance from the rear datum to the lead exit. Confirm cable clearance through the complete machine travel and identify any recurring leak path.'],
+  }],
+  ['band-heaters-with-thermocouples', {
+    question: 'What should I check if the temperature jumps whenever heater power switches?',
+    answer: 'Compare the timestamp of each jump with the switching command and an independent reference. An immediate step with no corresponding barrel change warrants an electrical review. Have qualified personnel check junction isolation, input compatibility, compensation cable and routing beside power leads before applying any temperature offset.',
+    record: ['Paired sensor trend and junction drawing', 'Mark both junction locations, contact depth, thermocouple type, grounding and input channel. Provide synchronized temperature, heater command and current records through warm-up and steady production.'],
+  }],
   ['band-heaters', {
     question: 'Can a two-piece band replace a one-piece band at the same total wattage?',
     answer: 'Confirm how the power is divided between halves and what voltage each half sees in the proposed wiring. The extra split and terminals can reduce active area. Compare both developed layouts and check that each half can be installed and clamped around the existing obstructions.',

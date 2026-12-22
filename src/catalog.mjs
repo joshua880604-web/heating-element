@@ -1824,16 +1824,17 @@ export const products = [
     options: ['Band profile, clamp and cutouts sized to the barrel', 'Built-in thermocouple location and type by assembly drawing', 'Separate heater and thermocouple lead exits by wiring layout'],
     entrySelection: [
       'Can I use one temperature offset between the heater band and barrel?',
-      'Consider a barrel with a separate reference sensor at the controlled location. Both rows below use simultaneous readings from the same two sensors.',
+      ['The ', ['Tempco Duraband adapter drawings, page 1-46', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/DurabandsCatalogPages.pdf'], ', distinguish a mount for heater sensing from a through hole for load sensing. ', ['Eurotherm’s sensor placement guide', 'https://www.eurotherm.com/en/temperature-control-en/you-want-good-control-check-the-location-and-construction-of-your-temperature-sensor'], ' explains how junction construction and thermal lag affect response. Use simultaneous readings from the same band junction and barrel reference at each stage.'],
       {
-        anchor: 'band-barrel-temperature-offset',
+        anchor: 'band-barrel-temperature-offset', sizingTool: 'bandOffset',
         answer: 'Only rely on an offset if measurements show it stays valid across the operating cycle. A junction inside the band can warm faster than the barrel, and a change in throughput can change the difference again.',
         table: [
           ['Example operating stage', 'Band reading', 'Barrel reading', 'Band minus barrel'],
           ['Warm-up', '180 °C', '150 °C', '30 °C'],
           ['Steady production', '180 °C', '173 °C', '7 °C'],
         ],
-        tableNote: 'For a replacement, mark the contact point, bore depth and heater zone. If the process requires barrel control, identify the feedback sensor that actually measures the barrel. Verify protection limits independently.',
+        selectionCase: 'Subtracting the steady 7 K difference during warm-up would suggest 173 °C when the barrel is only at 150 °C. Even the midpoint between the two differences leaves an 11.5 K error in each direction. A ±5 K requirement cannot be met by one offset in these two observations.',
+        tableNote: 'The smallest achievable worst absolute error for two readings is half the spread of their band-minus-barrel differences. The check ignores measurement uncertainty. Log startup, production, idle and restart at the same locations. If the process requires barrel feedback, specify the actual contact point and depth. Verify independent protection separately.',
         links: [
           ['Compare heater sensing with load sensing', '#band-heater-thermocouple-sensing-location'],
         ],
