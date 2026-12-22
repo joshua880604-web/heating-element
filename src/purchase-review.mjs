@@ -116,6 +116,31 @@ export const purchaseReview = new Map([
     answer: 'Compare the timestamp of each jump with the switching command and an independent reference. An immediate step with no corresponding barrel change warrants an electrical review. Have qualified personnel check junction isolation, input compatibility, compensation cable and routing beside power leads before applying any temperature offset.',
     record: ['Paired sensor trend and junction drawing', 'Mark both junction locations, contact depth, thermocouple type, grounding and input channel. Provide synchronized temperature, heater command and current records through warm-up and steady production.'],
   }],
+  ['ceramic-cartridge-heaters', {
+    question: 'Can we reuse the existing ceramic cartridge end cap?',
+    answer: 'Compare the shoulder-to-end dimension with the installed stop position. Identify whether the design requires free travel or a controlled spring load. Include gasket compression and the expected temperatures of the cap, housing and insert.',
+    record: ['Ceramic retention and travel', 'Record the cold seating dimensions, retainer revision and available movement. For a spring retainer, verify the approved load and travel over the operating range. Inspect edges for chips before installation.'],
+  }],
+  ['miniature-cartridge-heaters', {
+    question: 'Which bore inspection report should accompany a plated miniature tool?',
+    answer: 'Request final diameters after all coating and finishing operations. Identify the measurement temperature, gauge uncertainty and sampling depths. Include the largest and smallest acceptable heater diameters in the same units.',
+    record: ['Finished miniature bore limits', 'Keep the final bore measurements and sheath inspection results by lot. Record the minimum clearance and maximum gap before rounding, then check both against the approved fit range.'],
+  }],
+  ['dc-cartridge-heaters', {
+    question: 'What power supply information is needed when substituting a DC cartridge?',
+    answer: 'Send the supply model, output setting, limiting behavior and other loads that start at the same time. Include the cold resistance tolerance and the required heating power at the cartridge terminals. Verify startup and continuous demand independently.',
+    record: ['DC source operating point', 'At the stated load and temperature, record supply mode, output voltage, heater terminal voltage and branch current together. Identify which leads and connectors lie between the two voltage readings.'],
+  }],
+  ['cartridge-heaters-with-controllers', {
+    question: 'Will the proposed controller package detect one failed heater in a parallel zone?',
+    answer: 'Ask for the exact controller suffix, current transformer range, routing diagram and minimum sensing interval. Compare the normal on-state current range with the one-branch-open range, including supply variation and measurement error. Overlapping ranges may require individual branch monitoring.',
+    record: ['Parallel zone alarm coverage', 'Match each CT to its heater branches and verify the alarm destination. Retain the normal current baseline and the result of an approved fault simulation for each zone.'],
+  }],
+  ['immersion-cartridge-heaters', {
+    question: 'What liquid level should we specify if a pump keeps drawing after shutdown?',
+    answer: 'Provide the lowest liquid surface at the cartridge through the complete shutdown and cooldown sequence. Include the level switch position, tank geometry, delay and continued flow. Identify the minimum cover required by the approved heater design.',
+    record: ['Immersion shutdown level trace', 'Show the mounting datum, start of heating, falling-level trip and lowest local surface on one drawing. Retain the approved cutoff test record and the conditions required for a safe restart.'],
+  }],
   ['square-cartridge-heaters', {
     question: 'Which corner details should be approved before machining a square heater pocket?',
     answer: 'Request the minimum external corner radius or the complete chamfer profile, including transitions near the cold ends. Compare it with the largest permitted internal corner and any cutter runout. Mark the faces intended to carry heat under the clamp.',

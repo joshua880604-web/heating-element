@@ -1,0 +1,92 @@
+export const cartridgeVerification = [
+  ['ceramic-cartridge-heaters', [
+    'Why does a ceramic cartridge crack after several heat cycles despite a free cold fit?',
+    ['A ceramic body and its metal retainer can reach different temperatures during warm-up. ', ['Kyocera’s ceramic design guidance', 'https://global.kyocera.com/prdct/fc/study/design-tips/index.html'],
+      ' identifies stress concentrations, thermal shock and expansion mismatch as design risks. Inspect the load path from the locating shoulder to the end cap.'],
+    {
+      anchor: 'ceramic-cartridge-axial-growth',
+      answer: 'If the shoulder locates one end, check whether the other end can move as the ceramic heats up. Compare the longest body with the shortest space inside the closed cap. A positive gap at room temperature can disappear before the surrounding metal heats through.',
+      table: [
+        ['Illustrative free-ended insert', 'Axial clearance from the shoulder'],
+        ['Cold ceramic length 80.00 mm, cavity 80.08 mm', 'The initial gap is 0.080 mm. Include the installed cap position and compressed gasket in the cavity dimension.'],
+        ['Ceramic rises 300 K, housing rises 80 K', 'With assumed expansion coefficients of 7.5 and 12 µm/(m·K) respectively, the ceramic grows 0.180 mm and the cavity grows about 0.077 mm.'],
+        ['At that point in the heating cycle', 'The gap becomes 0.080 + 0.077 − 0.180 ≈ −0.023 mm. The free lengths would overlap. Review the stop design before accepting the substitution.'],
+      ],
+      selectionCase: 'For a crack near the cap, retain the failed parts and photograph contact marks at both ends. Ask for paired body and retainer temperature traces through the fastest approved start and cool-down. If the axial gap stays open, check for uneven shoulder contact, cable pull and abrupt cooling. Keep cracked parts out of service.',
+      tableNote: 'Estimate free growth as initial length × mean expansion coefficient × temperature rise for each part. Use the actual material grades and temperatures at the same instant. This calculation assumes uniform temperatures and no preload. A spring-loaded design needs a force and travel review.',
+      links: [['Check the lead transition from the same shoulder', '#ceramic-cartridge-shoulder'], ['Review ceramic-to-metal joining stresses in CeramTec’s guide, page 35', 'https://www.ceramtec-group.com/fileadmin/user_upload/Corporate/11_Downloads/ca_manual_technical_ceramics.pdf']],
+    },
+  ]],
+  ['miniature-cartridge-heaters', [
+    'Will a miniature cartridge still fit after the bore is plated?',
+    ['The ', ['Tempco miniature cartridge table, page 2-10', 'https://www.tempco.com/Tempco/Resources/02-Cartridge-Resources/HiDensityMiniatureCartridgeCatalogPages.pdf'],
+      ' lists an actual diameter of 0.122 ± 0.002 in for its nominal 1/8 in series. Use the inch limits as the controlling dimensions for this example. Check the finished hole at the entrance and along the insertion depth.'],
+    {
+      anchor: 'miniature-finished-bore',
+      answer: 'For a coating that builds inward, subtract the buildup on both walls from the pre-coating bore diameter. Pair the smallest hole with the thickest buildup and the largest heater. If the inspection drawing already specifies the finished bore, use it directly.',
+      table: [
+        ['Example before and after coating', 'Diametral limits at the same inspection temperature'],
+        ['Heater OD of 0.120–0.124 in', 'Multiplying by 25.4 gives 3.0480–3.1496 mm. Retain the original precision when deciding acceptance.'],
+        ['Assumed bore of 3.180–3.200 mm before coating', 'A net inward buildup of 12–18 µm per wall produces a finished range of 3.144–3.176 mm. The 18 µm layer removes 36 µm from the minimum diameter.'],
+        ['Compare the two extreme pairs', 'The tightest clearance is −0.0056 mm and the loosest is +0.128 mm. A sample that slides in freely cannot rule out interference elsewhere in the lot.'],
+      ],
+      selectionCase: 'For a conservative three-decimal calculator check, enter heater limits of 3.048 and 3.150 mm and finished bore limits of 3.144 and 3.176 mm. The lower clearance becomes −0.006 mm because the maximum OD was rounded up. Use the unrounded drawing and measured profile to resolve a borderline lot.',
+      tableNote: 'These coating values are illustrative. Obtain net dimensional change from the finishing supplier, including preparation, masking and any final honing. Local taper or edge buildup can govern fit even when the entrance diameter is acceptable.',
+      links: [['Run the finished-bore comparison', '#miniature-bore-limits'], ['Verify the miniature cartridge part number', '#tempco-miniature-cartridge-part-size-match']],
+    },
+  ]],
+  ['dc-cartridge-heaters', [
+    'Why does a 24 V DC cartridge heat slowly on a supply set to 24 V?',
+    ['The ', ['Tektronix DC power supply technical brief', 'https://www.tek.com/en/documents/technical-brief/dc-power-supply-technical-information'],
+      ' explains how a regulated supply changes from constant voltage (CV) to constant current (CC). Check the output mode and actual voltage under load before treating the power loss as a wiring fault.'],
+    {
+      anchor: 'dc-cartridge-current-limit',
+      answer: 'A supply that reaches its current limit can reduce its output voltage. Compare the voltage at the supply with the voltage across the heater during the same full-on interval. The difference is the external circuit drop. Use loaded supply voltage in the calculator.',
+      table: [
+        ['Illustrative 24 V, 120 W cartridge', 'Expected readings with a 0.20 Ω external loop'],
+        ['Full voltage available', 'The nominal heater resistance is 4.8 Ω. At 24 V across 5.0 Ω total, current is 4.8 A and the cartridge receives about 110.6 W.'],
+        ['Supply regulates at 4.0 A', 'At the same assumed resistance, output settles at 20 V. The heater sees 19.2 V and receives 76.8 W. The external loop dissipates 3.2 W.'],
+        ['Confirm the power balance', 'The supply delivers 20 V × 4 A = 80 W. Only 0.8 V is lost in the external loop. The other 4 V between the setpoint and loaded output comes from current limiting.'],
+      ],
+      selectionCase: 'For a slow fixture, request a qualified technician’s record of source mode, loaded voltage, branch current and heater terminal voltage at startup and after warm-up. For this CC example, leave the rating at 24 V and 120 W, set loaded supply to 20 V and enter 0.20 Ω for the loop. Verify source capacity, switching and cable ratings before changing any limit.',
+      tableNote: 'This example assumes a dedicated CV/CC source, fixed resistance and continuous full-on operation. Foldback, hiccup protection, shared loads and PWM require their own time records. Confirm cold resistance and permitted startup current separately.',
+      links: [['Recalculate with loaded supply voltage', '#dc-cartridge-cable-loss'], ['Compare rated 12 V and 24 V circuits', '#dc-cartridge-heater-electrical-load']],
+    },
+  ]],
+  ['cartridge-heaters-with-controllers', [
+    'Can one cartridge fail while its temperature controller still reaches setpoint?',
+    ['The ', ['Omron E5CC/E5EC guide, section 5', 'https://files.omron.eu/downloads/latest/manual/en/h182_e5cc_e5ec_getting_started_guide_en.pdf?v=1'],
+      ' describes heater burnout detection on supported models. A current transformer (CT) checks heater current while the output is on. Verify that the ordered controller and sensing hardware support this function.'],
+    {
+      anchor: 'cartridge-zone-open-branch',
+      answer: 'One open branch in a parallel zone can leave enough heat to reach setpoint at idle. Compare the full-on current of that zone with its commissioned baseline, then check the temperature distribution under production load. A controller display alone cannot identify which branch is open.',
+      table: [
+        ['Example with two independent zones', 'What the reading means'],
+        ['Two 120 V, 240 W cartridges in parallel per zone', 'Each branch draws 2 A at rated conditions. A healthy zone draws 4 A and supplies 480 W. Both zones together provide 960 W.'],
+        ['One branch opens in zone A', 'Zone A falls to 2 A and 240 W while zone B still supplies 480 W. Total power is 720 W. A 25% overall drop hides a 50% loss in zone A.'],
+        ['A meter shows 2 A during cycling', 'Verify the measurement window. An average of on-state current and off-time can mask the difference between a healthy cycling zone and one continuously energized branch. Compare like-for-like on-state readings.'],
+      ],
+      selectionCase: 'If one mold half recovers slowly, match the zone label to the output, CT and sensor drawing. Ask a qualified technician to verify the supply and identify the branches included in the CT reading. With power isolated and absence of voltage verified, compare individual branch continuity and resistance at the same temperature before replacing the controller.',
+      tableNote: 'For the affected zone only, compare two cartridges with one in the zone calculator. Keep the unaffected zone separate. Confirm sensing accuracy, minimum output-on time and alarm action in the selected controller manual. Use independent overtemperature protection.',
+      links: [['Compare the healthy and remaining branch loads', '#cartridge-heater-zone-count'], ['Verify controller and alarm options with Omron', 'https://www.ia.omron.com/products/family/3101/specification.html'], ['Review isolation before service', '#cartridge-controller-off-command-and-isolation']],
+    },
+  ]],
+  ['immersion-cartridge-heaters', [
+    'Can a low-level trip leave too little liquid above the heated section?',
+    ['The ', ['Tempco chemical bath heater installation guide, page 4', 'https://www.tempco.com/wp-content/uploads/Resources/User-Manuals/ElecImmrsnHtr-Installation.pdf'],
+      ' requires full hot-zone immersion and specifies the low-level shutoff for its bath heaters. Obtain the approved cover and shutdown requirements for the selected cartridge, fluid and mounting arrangement.'],
+    {
+      anchor: 'immersion-cartridge-trip-margin',
+      answer: 'For top entry, measure downward from the mounting face. Use the lowest local surface the heater can see through shutdown. Include switch tolerance, continued drawdown and any additional local dip. A tank level at the switch may differ from the surface at the cartridge.',
+      table: [
+        ['Illustrative shutdown record', 'Depth below the mounting face'],
+        ['Nominal trip at 45 mm, possible late trip of 3 mm', 'The surface can be 48 mm below the face when the switch changes state. Use the latest credible trip position in the falling direction.'],
+        ['Another 8 mm of drawdown and a separate 4 mm local dip', 'The lowest local surface reaches 60 mm below the face. Include only effects that can occur together. Do not add the dip again if the local trace already includes it.'],
+        ['Tip at 180 mm, active zone begins at 65 mm', 'The tip is 120 mm below the surface but the active zone has only 5 mm of liquid above it. Against an assumed 10 mm cover requirement, the shortfall is 5 mm.'],
+      ],
+      selectionCase: 'For this example, enter 180, 65, 60 and 10 mm in the coverage check. The local surface must stay within 55 mm of the mounting face to meet the assumed cover. With the same 15 mm allowance, the nominal trip depth could be at most 40 mm before any additional reserve. Have the equipment designer verify the shutdown sequence and independent protection before operation.',
+      tableNote: 'The example uses hypothetical project values. Tempco specifies at least 1 inch (25.4 mm) above the hot zone for the shutoff in its cited bath-heater instructions. Follow the requirements of the actual assembly. Never test protection by exposing an energized heated section.',
+      links: [['Check the lowest local level', '#immersion-cartridge-cover'], ['Verify the dry termination boundary', '#immersion-cartridge-heater-wet-sheath-and-dry-lead-end']],
+    },
+  ]],
+];

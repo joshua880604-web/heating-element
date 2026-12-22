@@ -1461,9 +1461,12 @@ function cartridgeZones({ zones, count, voltage, power }) {
   if (!Number.isInteger(zones) || !Number.isInteger(count)) throw new RangeError('Enter whole numbers of zones and cartridges.');
   const watts = power * count;
   const amps = watts / voltage;
+  const load = `${format(watts)} W and ${format(amps)} A`;
   return {
     watts, amps,
-    message: `Per zone ≈ ${format(watts)} W and ${format(amps)} A. Across ${zones} independent control loops, ${zones * count} cartridges draw ≈ ${format(zones * watts)} W at full power.`,
+    message: zones === 1
+      ? `One zone with ${count} ${count === 1 ? 'cartridge' : 'cartridges'} draws ≈ ${load} at full power.`
+      : `Per zone ≈ ${load}. Across ${zones} independent control loops, ${zones * count} cartridges draw ≈ ${format(zones * watts)} W at full power.`,
     note: 'Identical resistive heaters at rated voltage. Review sensor placement, switching and protection for each zone.',
   };
 }
