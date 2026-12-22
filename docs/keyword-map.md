@@ -6,6 +6,14 @@ Use the primary page for each search task. The supporting phrases belong on that
 
 **Evidence** applies to the primary phrase. **US keyword** means an exact normalized phrase with a positive volume estimate in the December 16 US keyword exports. **US ranking** means the phrase occurs in a December 14 competitor ranking export. **Suggested** indicates an editorial topic inferred from the catalog or page purpose. Neither export establishes a ranking for Heatthermo. Navigation and pagination have no separate acquisition target.
 
+## US buyer review
+
+Use the [30 buyer questions](buyer-review.md) when reviewing product pages. Match the initial comparison, supplier search and purchase risk to an existing owner below. Check current copy and actual US query-to-page data before changing a primary phrase. A scenario, comparison or FAQ can be a section on the same URL. Add a link if another page already explains the calculation.
+
+Show the input units, limiting assumption, numerical result and what the buyer should verify in a drawing, inspection report or trial. Label hypothetical values. Confirm evidence before stating production limits, approval scope, availability, lead time or warranty. Avoid duplicating supplier-level terms across the catalog.
+
+Before release, check the arithmetic at a boundary and at a second operating point, run the build and tests, compare canonical and alternate URLs, and exercise the calculator-to-inquiry handoff on mobile and desktop. Track quote intent separately from confirmed orders.
+
 ## Editorial boundaries
 
 | Search task | Destination and scope |

@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { applicationPhotoExamples, applications, groups, guides, heaterAmpsCalculatorPath, products, thermocoupleCalculatorPath } from './catalog.mjs';
 import { contentFingerprinter, sitemapDates } from './sitemap.mjs';
 import { glossary } from './glossary.mjs';
+import { purchaseReview } from './purchase-review.mjs';
 import { productModelRecords } from './product-order-records.mjs';
 import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
@@ -909,6 +910,8 @@ function calculatorLinks(product) {
 }
 
 for (const product of products) {
+  const review = purchaseReview.get(product.id);
+  const orderQuestions = review ? [...product.questions, [review.question, review.answer]] : product.questions;
   const trail = [...(heatingProducts.includes(product) ? heatingTrail : productsTrail)];
   const productTrail = [[product.name]];
   for (let parent = lookup.get(product.parent); parent; parent = lookup.get(parent.parent)) {
@@ -984,7 +987,7 @@ for (const product of products) {
     'Use the drawing revision and specification for the same configuration to check model fit and rated conditions.',
     {
       anchor: 'model-verification',
-      table: [['Record', 'What to check'], ...productModelRecords(product, lookup)],
+      table: [['Record', 'What to check'], ...productModelRecords(product, lookup), ...(review ? [review.record] : [])],
     },
   ], 'product-selection')}
   ${product.comparisonBeforeSpecs ? '' : comparison}
@@ -1009,7 +1012,7 @@ for (const product of products) {
     <div class="product-photos-grid">${product.photographs.map(photoFigure).join('')}</div>
   </section>` : ''}
   <div class="detail-support">
-    ${questionsSection('Ordering Questions', product.questions, 'ordering-questions')}
+    ${questionsSection('Ordering Questions', orderQuestions, 'ordering-questions')}
     <section class="use-case" id="selection-guides"><h2>Selection Guides</h2>${selectionGuides(product.guides)}</section>
   </div>
 </div></section>
@@ -1509,6 +1512,8 @@ ${pageIntro(`${companyCity}, ${companyCountry}`, 'About Lichengda', 'Xiamen Lich
   </section>
   ${questionsSection('Working with Lichengda', [
     ['Can Lichengda review an existing heater or sensor drawing?', 'Yes. Send the drawing or part reference, the actual operating conditions and the quantity. Include notes on any differences from the existing design, such as a new mount, a different electrical supply or a change in the process medium.'],
+    ['How can I check whether an approval covers my part?', 'Ask for the legal manufacturer, production site, file number and exact model designation. Match them to the current record in the issuing body’s directory. A business license identifies a company. If a UL Recognized Component is required, also review the conditions of acceptability for your installation. Recognition of a component does not establish a Listing for the complete machine.'],
+    ['How do I keep a repeat order consistent with the approved sample?', 'Identify the sample, drawing revision and inspection report on the purchase order. Mark critical dimensions, materials and test limits. If a lead, sheath or termination changes, specify which tests must be repeated and who must approve the deviation in writing before the next batch is released.'],
   ])}
 </div></div>
 `, { trail: aboutTrail, type: 'AboutPage', image: factoryPhoto, photos: [factoryExterior, receptionPhoto, ...workshopPhotos] });
@@ -1624,6 +1629,9 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Choose an option, then 
   ${questionsSection('Preparing and Sending Your RFQ', [
     ['How do I send my RFQ?', 'Select Quick Inquiry for an initial question or Engineering RFQ for a technical review. Review and send the draft in your email app. With files attached, use Download Email Draft and open the saved file. In WhatsApp, add files directly in the chat before sending.'],
     ['Can I request a quote without a finished drawing?', 'Yes. Include the equipment model or part number if known, the installed dimensions, the application, and any photos of markings or mounting. State the required operating conditions and which dimensions are still to be confirmed.'],
+    ['How do I compare sample and production delivery dates?', 'List prototype quantity, first production lot and repeat volume separately. Give the destination postal code and required arrival date. Ask for ship dates from drawing approval and from sample acceptance, with transit time, tooling charges and delivery terms shown separately.'],
+    ['Which inspection records should I request with the quote?', 'Attach the drawing revision and flag the dimensions or test points that decide acceptance. Ask for a sample report showing units, test conditions and traceability to the part or lot. Identify any approval needed before production and ask for exceptions to be listed in the reply.'],
+    ['What should I send if the previous part failed early?', 'Include the part marking, hours or cycles in service, fault history and the last process readings before shutdown. Note any change in flow, wiring or controller settings. Keep the failed part. Before shipping it back, confirm return authorization, freight responsibility, warranty terms and the scope of the failure report. Have qualified personnel isolate the equipment and verify it is safe before inspection or removal.'],
   ])}
 </div></section>
 <script type="application/json" id="quote-product-data">${JSON.stringify({ categories: quoteCategories, families: quoteFamilies.map(({ prefixes, ids, ...type }) => type), products: quoteCatalog, servicePrompts }).replaceAll('<', '\\u003c')}</script>
