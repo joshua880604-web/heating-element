@@ -1,0 +1,75 @@
+export const sheathVerification = [
+  ['chemical-immersion-heaters', [
+    'How many kW will bring a chemical bath up to temperature on time?',
+    ['The ', ['Tempco heat requirement worksheet', 'https://www.tempco.com/wp-content/uploads/Resources/16-Engineering-Data/HeatRequirementCalcs.pdf'],
+      ' separates the liquid, container and hardware loads from heat loss. Obtain density at the starting concentration and temperature, then use the mean specific heat over the planned temperature range. Record whether the supplier gives concentration by mass or volume.'],
+    {
+      anchor: 'chemical-bath-startup', sizingTool: 'bathStartup',
+      answer: 'Calculate the energy needed by the solution and by the tank and fixtures. Divide by the available heating time, then add average heat loss during that period. Check the operating load separately, especially if the line takes in cold work or fresh solution.',
+      table: [
+        ['Illustrative 400 L batch from 20 to 50 °C', 'One-hour warm-up with no additions'],
+        ['Solution at 1.15 kg/L and 3.40 kJ/(kg·K)', 'The fill weighs 460 kg. Heating it by 30 K takes 46,920 kJ, or 13.03 kW over one hour. Using water properties would change both the mass and the specific heat.'],
+        ['Tank and immersed fixtures totaling 90 kJ/K', 'These absorb another 2,700 kJ, or 0.75 kW. Add 2 kW average loss for about 15.78 kW total thermal demand.'],
+        ['Production now requires a 45-minute start', 'The stored energy is still 49,620 kJ. With the same assumed 2 kW loss, the estimate rises to 20.38 kW. Confirm the actual loss at the revised operating conditions.'],
+      ],
+      selectionCase: 'If the shorter startup needs more heat than the available wetted area can carry, compare a longer preheat with a larger active area. Send the minimum liquid level, agitation pattern and rack path. Ask for the permitted loading at the most concentrated bath condition and the highest expected temperature.',
+      tableNote: 'Enter the combined heat capacity of the tank and fixtures as the sum of each mass times its specific heat. The estimate excludes reaction heat, phase change and incoming material. Verify the formulation and cleaning exposure before selecting a sheath.',
+      links: [['Review heater materials by service', '#chemical-immersion-heater-material-selection'], ['Check the cleaning cycle', '#chemical-heater-cleaning-cycle']],
+    },
+  ]],
+  ['quartz-immersion-heaters', [
+    'Will a swinging rack hit the guard on a quartz immersion heater?',
+    ['The ', ['Process Technology Heater Reference Guide, pages 2 and 4', 'https://www.processtechnology.com/wp-content/uploads/2024/05/heaterinstallation-1.pdf'],
+      ' warns of quartz fracture when a hot heater is removed and calls for separation from racks and parts. Use the installed guard outline from the drawing. The ',
+      ['Tempco KMH catalog', 'https://www.tempco.com/wp-content/uploads/Resources/11-Process-Resources/Quartz1_3ElmntStrghtCatalogPages.pdf'], ' also distinguishes guard options for different service conditions.'],
+    {
+      anchor: 'quartz-rack-approach', sizingTool: 'quartzRack',
+      answer: 'Measure the shortest gap from the loaded rack or a projecting part to the outside of the guard. Subtract movement toward the heater and any independent mounting tolerance. Check the full lifting and lowering path, including the point where the load starts to swing.',
+      table: [
+        ['Example drawing requires 20 mm separation', 'Closest approach to the installed guard'],
+        ['45 mm static gap, 24 mm movement, 6 mm mounting allowance', 'Only 15 mm remains. The rack misses the guard in this calculation but falls 5 mm short of the drawing requirement.'],
+        ['A wider guard projects 15 mm farther into the aisle', 'The static gap becomes 30 mm. With the same movement and tolerance the rack reaches the guard. Review the layout before installation.'],
+        ['A guide reduces travel toward the original guard to 12 mm', 'The resulting gap is 27 mm, or 7 mm beyond the example requirement. Check the guide through its full stroke and include wear in the review.'],
+      ],
+      selectionCase: 'For a cracked tube, record where the fracture sits relative to rack travel and support points. Look for impact marks and review the timing of cold refill, draining and heater shutdown for possible thermal shock. Isolate a damaged unit and follow the approved cooldown procedure before handling or draining.',
+      tableNote: 'The 20 mm value belongs to this example only. Use the specified separation for the selected assembly. If measured travel already includes misalignment, enter only the additional uncounted allowance. A guard cannot compensate for inadequate immersion.',
+      links: [['Review guard and protector limits', '#quartz-heater-guard-and-protector-service-fields'], ['Compare liquid cover at equal overall length', '#quartz-heater-same-length-and-liquid-cover']],
+    },
+  ]],
+  ['ptfe-flanged-immersion-heaters', [
+    'Can a PTFE flanged heater clear the nozzle yet leak at the joint?',
+    ['Yes. ', ['CRP’s lined piping manual, section 3.1.4', 'https://www.crp.co.uk/wp-content/uploads/2023/06/User-Manual-Rev-23-July-2026.pdf'],
+      ' distinguishes joints between similar lined components from connections to dissimilar materials. Use this distinction to identify both faces on the drawing. Obtain the gasket decision, assembly instructions and test requirements for the actual heater and nozzle pair.'],
+    {
+      anchor: 'ptfe-nozzle-offset-seal',
+      answer: 'Check the narrowest insertion path first. Then review where the two sealing faces meet, how the lining terminates and what clamping procedure the joint requires. Clearance through the bore cannot establish leak tightness.',
+      table: [
+        ['100 mm bore with 3 mm lining on each wall', 'Effect on a 92 mm passing diameter'],
+        ['Centered in the 94 mm finished bore', 'The 2 mm difference in diameter leaves 1 mm on each side. Include spacers, supports and the finished sheath when identifying the largest passing diameter.'],
+        ['Axes parallel but offset by 0.8 mm', 'Only 0.2 mm remains on the near side. At 1.0 mm offset the part touches the lining. At 1.2 mm it interferes by 0.2 mm.'],
+        ['The bundle passes but the face shows a radial scratch', 'Stop assembly and have the sealing surface evaluated. A scratch crossing the seating band can create a leak path even when the bolt circle aligns.'],
+      ],
+      selectionCase: 'If a joint weeps after a thermal cycle, arrange safe isolation, cooling, drainage and depressurization under the site procedure before inspection. Compare the face materials, liner condition, approved gasket, alignment and assembly record. Obtain a joint-specific repair and leak test plan before returning to service.',
+      tableNote: 'For a measured finished diameter, enter that value as the bore and set lining to zero to avoid deducting it twice. The offset model assumes parallel axes and circular sections. An angled nozzle or an irregular lining requires an envelope check along the entire insertion path. Never use the bolts to force a bundle past interference.',
+      links: [['Calculate the closest radial gap', '#ptfe-flange-lined-nozzle'], ['Mark the PTFE coverage and seal interface', '#ptfe-flanged-heater-wetted-construction']],
+    },
+  ]],
+  ['stainless-steel-immersion-heaters', [
+    'Why can a stainless heater pit even when the incoming water test looks acceptable?',
+    ['The ', ['Atlas Steels technical note on pitting and crevice corrosion, page 2', 'https://atlassteels.com.au/wp-content/uploads/2021/07/Atlas-Tech-Note-No-2-Pitting-Crevice-Corrosion-of-Stainless-Steels-17-06-21.pdf'],
+      ' discusses chloride concentration, temperature, stagnant liquid and evaporation. Compare the feed sample with the liquid at the end of the heating cycle. Request a chloride result reported as Cl⁻, with the sampling point and temperature recorded.'],
+    {
+      anchor: 'stainless-chloride-concentration', sizingTool: 'chlorideBalance',
+      answer: 'Water can evaporate while dissolved chloride stays behind. The bulk concentration rises, and deposits or tight support gaps can retain a more aggressive local solution. Check the actual service exposure before choosing between 304, 316L or another material.',
+      table: [
+        ['Illustrative batch with no refill or liquid withdrawal', 'Chloride balance at a common volume reference temperature'],
+        ['500 L initially at 120 mg/L as Cl⁻', 'The batch contains 60,000 mg, or 60 g, of dissolved chloride. Total dissolved solids and free chlorine measurements cannot be substituted for chloride.'],
+        ['400 L remains before refill', 'The concentration factor is 500 ÷ 400 = 1.25. The same 60 g in 400 L gives 150 mg/L as Cl⁻.'],
+        ['The same 100 L left by draining a mixed tank', 'Draining removes 12 g of chloride with the water. The remaining 48 g in 400 L still gives 120 mg/L. The evaporation calculator does not apply to that loss.'],
+      ],
+      selectionCase: 'If attack appears only beneath a support or scale band, photograph the location before cleaning. Record end-of-cycle chemistry, cleaning residues, circulation and sheath loading. Ask for a review of the support gap, weld condition and cleaning procedure as well as the proposed alloy.',
+      tableNote: 'Use initial volume divided by final volume only for evaporation with chloride retained in solution. Confirm by sampling if there is makeup, drag-out, precipitation or dosing. Neither example concentration is a safe operating threshold for a stainless grade.',
+      links: [['Compare active length and surface loading', '#parameter-example'], ['Specify grade and wetted parts', '#stainless-immersion-heater-selection']],
+    },
+  ]],
+];

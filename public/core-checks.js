@@ -653,14 +653,18 @@ export const coreChecks = {
       ['bore', 'Bare bore (mm)', 100, 0.001, 100000],
       ['lining', 'Lining per side (mm)', 3, 0, 100000],
       ['part', 'Largest passing diameter (mm)', 96, 0.001, 100000],
+      ['offset', 'Assembly center offset from bore axis (mm)', 0, 0, 100000],
     ],
-    calculate({ bore, lining, part }) {
-      if (micrometres(bore) <= 2 * micrometres(lining)) throw new RangeError('Lining must leave an open bore.');
-      const margin = (micrometres(bore) - 2 * micrometres(lining) - micrometres(part)) / 2000;
+    calculate({ bore, lining, part, offset }) {
+      const finished = micrometres(bore) - 2 * micrometres(lining);
+      if (finished <= 0) throw new RangeError('Lining must leave an open bore.');
+      const margin = (finished - micrometres(part) - 2 * micrometres(offset)) / 2000;
+      const status = margin < 0 ? `Radial interference ${-margin} mm.` :
+        margin === 0 ? 'Contact at the closest point.' : `Minimum radial clearance = ${margin} mm.`;
       return {
-        margin,
-        message: margin < 0 ? `Radial interference ${-margin} mm.` : `Radial clearance = ${margin} mm.`,
-        note: 'Radial result for a uniform lining and centered round assembly. Verify the narrowest finished bore.',
+        margin, diameter: finished / 1000,
+        message: `Finished bore = ${finished / 1000} mm. ${status}`,
+        note: 'Round parts, uniform lining and parallel axes. Check the narrowest finished bore, tolerances and sealing face separately.',
       };
     },
   },

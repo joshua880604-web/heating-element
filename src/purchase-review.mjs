@@ -21,6 +21,26 @@ export const purchaseReview = new Map([
     answer: 'Check the withdrawal direction from the flange face. A 650 mm slide-out assembly in an aisle with 580 mm clear to a pipe lacks 70 mm before any handling allowance. Send a side view with the pipe, cable tray, door swing and access side marked.',
     record: ['Service clearance drawing', 'Compare the maximum withdrawal envelope and access to each limit reset with the as-built duct. Include the cover, glands and nearby supports in the clearance check.'],
   }],
+  ['chemical-immersion-heaters', {
+    question: 'What if the bath supplier gives a concentration range instead of one set of properties?',
+    answer: 'Request density and specific heat for each intended formulation at its actual temperatures. Calculate warm-up for the cases that can occur together. The formulation requiring the most heat may differ from the one that limits corrosion resistance or allowable surface loading.',
+    record: ['Bath formulation and duty sheet', 'Match each concentration basis, starting volume, property source and heat-up time to a defined operating case. Include the separate cleaning exposure and the materials reviewed for it.'],
+  }],
+  ['quartz-immersion-heaters', {
+    question: 'Can a replacement quartz heater use the existing rack guide?',
+    answer: 'Compare both guard profiles from the same tank datum. Check the widest loaded rack, protruding parts, lateral motion and guide wear at every point where the rack passes the heater. Confirm the guard material and its service temperature as well.',
+    record: ['Rack travel and guard drawing', 'Show the closest loaded position and the agreed separation. Check the guard mounts, guide travel, hot-zone position and permitted liquid level before releasing the layout.'],
+  }],
+  ['ptfe-flanged-immersion-heaters', {
+    question: 'Which sealing details belong on a lined nozzle replacement order?',
+    answer: 'Identify the mating face materials, flat or raised profile, sealing band dimensions and lining termination. Ask the equipment suppliers to confirm the joint construction, gasket requirement and assembly procedure for this exact pair.',
+    record: ['Lined joint inspection record', 'Identify both mating parts and the approved procedure revision. Record the preassembly face inspection, installed gasket if specified, fastener checks and documented leak test result at the agreed conditions.'],
+  }],
+  ['stainless-steel-immersion-heaters', {
+    question: 'What evidence should accompany a request to replace a pitted stainless bundle?',
+    answer: 'Mark the damage on a tube layout and show the normal waterline, supports and inlet. Include the service history, condition under deposits, chloride analyses before and after heating, and details of any idle periods with liquid trapped around the tubes.',
+    record: ['Stainless bundle material and exposure record', 'Compare the agreed sheath, support and fitting grades with their material records. Include weld finishing requirements, cleaning chemistry and a baseline inspection of the locations that failed previously.'],
+  }],
   ['ptfe-immersion-heaters', {
     question: 'Can a replacement use a longer cold section to avoid a low-level trip?',
     answer: 'Ask for the hot-zone limits measured from the actual mounting face. A longer cold section may move the active surface closer to settled solids or put the lower bend in the rack path. Compare the proposed position with the lowest local level and the highest expected deposit line.',
