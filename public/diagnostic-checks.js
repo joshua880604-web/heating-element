@@ -49,11 +49,12 @@ export const diagnosticChecks = {
     ],
     calculate({flow,cp,inlet,outlet,power}) {
       if (outlet < inlet) throw new RangeError('Check flow direction and sensor locations. The heating model requires outlet temperature at or above inlet.');
-      const fluid = flow * cp * diff(outlet,inlet) / 3600;
+      const capacityRate = flow * cp / 3600;
+      const fluid = capacityRate * diff(outlet,inlet);
       const difference = power - fluid;
       const gap = Math.abs(difference) < 0.0005 ? 'below 0.0005 kW in magnitude' : '≈ ' + show(difference) + ' kW';
-      return {fluid,difference,
-        message: `Heat to fluid ≈ ${show(fluid)} kW. Metered input minus fluid heat ${gap}.` +
+      return {fluid,difference,capacityRate,
+        message: `Heat to fluid ≈ ${show(fluid)} kW. Metered input minus fluid heat ${gap}. Each 1 K of rise takes ${show(capacityRate)} kW at this flow.` +
           (difference <= -0.0005 ? ' Review time alignment, other heat sources and measurement uncertainty.' : ''),
         note: 'Single phase with no boiling or condensation at steady flow. A power difference includes measurement effects and cannot establish a loss mechanism by itself.'};
     },

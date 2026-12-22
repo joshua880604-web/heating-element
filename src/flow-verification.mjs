@@ -1,0 +1,77 @@
+export const flowVerification = [
+  ['circulation-heaters', [
+    'How much pressure drop can a replacement circulation heater use?',
+    ['For a closed liquid loop, read the pump differential at the required flow and actual speed. ',
+      ['KSB’s pump operating point guide', 'https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/operating-point-1117036'],
+      ' shows why a change in system resistance can move the flow. Compare losses on the same fluid, temperature and flow basis using the ',
+      ['system characteristic curve', 'https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/system-characteristic-curve-1116274'], '.'],
+    {
+      anchor: 'circulation-pressure-budget',
+      answer: 'Subtract the pressure loss of the rest of the series circuit and the required reserve from the available pump differential. Compare the result with the proposed heater pressure drop at the design flow. A vessel pressure rating cannot supply this figure.',
+      table: [
+        ['Illustrative closed water loop at 720 kg/h', 'Decision at the specified pump speed'],
+        ['62 kPa available across the full loop', 'Piping, valves and the process consume 39 kPa. Keep 8 kPa in reserve for the agreed filter loading. This leaves 15 kPa for the heater.'],
+        ['Two assemblies with the same electrical rating', 'A 12 kPa chamber leaves 3 kPa beyond the reserve. A 19 kPa chamber misses the allowance by 4 kPa. Request the full pressure drop curves before changing the pump or chamber.'],
+        ['Flow falls to 600 kg/h in service', 'At 4.18 kJ/(kg·K), the heat needed per kelvin drops from 0.836 to about 0.697 kW. The same 8.36 kW reaching the water would now produce a 12 K rise instead of 10 K.'],
+      ],
+      selectionCase: 'If the outlet warms while production slows, log heater branch flow, pump speed, strainer differential and the pressure across the heater at the same time. A rising strainer loss with normal heater loss at the measured flow points to a different restriction than a fouled chamber.',
+      tableNote: 'The 600 kg/h case illustrates thermal sensitivity. Determine the actual flow from measurements or the pump and system curves. Confirm the permitted power at reduced flow and the independent trip functions before operation.',
+      links: [['Compare heat reaching the liquid at two flows', '#service-review'], ['Check flow proving and shutdown', '#circulation-heater-flow-permissive-and-shutdown']],
+    },
+  ]],
+  ['compressed-air-heaters', [
+    'Why does nozzle pressure fall during a short hot-air pulse?',
+    ['The ', ['US Department of Energy compressed air tip sheet 8', 'https://www.energy.gov/sites/prod/files/2014/05/f16/compressed_air8.pdf'],
+      ' describes pressure fluctuations during intermittent demand. Log the pressure at the heater inlet and outlet and at the nozzle supply during the same pulse. Capture valve timing and the air temperature at the point of use.'],
+    {
+      anchor: 'compressed-air-pulse-pressure',
+      answer: 'Separate a drop in upstream supply pressure from the loss across the heater and the downstream hose. Two nozzles can consume the same air per minute yet need very different instantaneous flow and heating power.',
+      table: [
+        ['One pulse per minute at a 50 K rise', 'Dry air at a reference density of 1.20 kg/m³'],
+        ['600 reference L/min for 10 seconds', 'The shot uses 100 reference litres, or 0.12 kg. At 1.005 kJ/(kg·K), it takes 6.03 kJ, delivered at 0.603 kW during flow.'],
+        ['1,200 reference L/min for 5 seconds', 'This also uses 100 reference litres and 6.03 kJ. The useful power during the shot doubles to 1.206 kW. Both cycles average just 0.1005 kW.'],
+        ['At one instant, 6.1 bar(g) in, 5.9 bar(g) out and 5.2 bar(g) before the nozzle', 'The heater accounts for a 0.2 bar difference. The downstream run accounts for 0.7 bar. Check the valve, couplers and hose at pulse flow before increasing heater size.'],
+      ],
+      selectionCase: 'If both heater pressures collapse together, compare the upstream trace with other simultaneous air users and the recovery between shots. If pressure holds but the first part is cold, compare the first and last seconds of the temperature trace. Ask for a timed response test using the proposed hose length and valve location.',
+      tableNote: 'Reference litres describe the amount of air at the stated reference conditions. They do not give the volume of a pressure vessel. The thermal estimate excludes stored heat and losses. Verify minimum flow, cutoff on loss of flow and any required purge for pulsed service.',
+      links: [['Compare pulse duration and energy', '#compressed-air-heater-pulse-duty'], ['Convert reference flow to line conditions', '#compressed-air-heater-reference-and-line-flow']],
+    },
+  ]],
+  ['inline-oil-heaters', [
+    'Why does an inline oil heater trip on a cold start but run normally when warm?',
+    ['The ', ['Eastman Therminol 66 technical data sheet', 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71093438&pn=therminol-66-heat-transfer-fluid'],
+      ' lists typical kinematic viscosities of 29.6 cSt at 40 °C and 3.80 cSt at 100 °C. That is a ratio of about 7.8 for this fluid. Pump delivery and pressure drop also depend on the circuit and flow regime, so neither can be scaled by that ratio alone.'],
+    {
+      anchor: 'oil-cold-start-stage',
+      answer: 'Check actual flow through the heater at the coldest start. Viscous oil can restrict circulation or divert flow through a bypass. Even a small first power step can then produce a large temperature rise. A pump run signal alone cannot establish heater flow.',
+      table: [
+        ['Hypothetical oil at 0.85 kg/L and 2.0 kJ/(kg·K)', 'Effect of a first step delivering 4.25 kW to the oil'],
+        ['30 L/min through the chamber', 'Mass flow is 0.425 kg/s. Each useful kW adds about 1.176 K. The first step adds 5 K in one pass.'],
+        ['10 L/min through the chamber', 'Mass flow is about 0.142 kg/s. Each useful kW adds about 3.529 K. The same step now adds 15 K. Check the permitted power curve before enabling any stage.'],
+        ['Bulk outlet appears normal while the limit trips', 'Check the trip sensor location, bypass position, filter differential and deposits on the element. A mixed outlet can conceal a hot film at the sheath.'],
+      ],
+      selectionCase: 'For a skid that restarts after an overnight shutdown, request separate cold and warm pump operating points. Compare the guaranteed branch flow at each temperature with the heater supplier’s minimum for each power step. If the cold point falls outside the approved range, request a revised startup sequence and flow protection review.',
+      tableNote: 'The example holds density and specific heat constant to isolate flow. It does not use Therminol 66 properties. For the specified grade, use inlet density and mean specific heat over the actual rise. Check the supplier’s bulk and film limits separately. This calculation predicts only the bulk change.',
+      links: [['Calculate oil temperature rise per kW', '#inline-oil-heater-flow-duty'], ['Identify process connections and control range', '#inline-oil-heater-process-ports-and-control-range']],
+    },
+  ]],
+  ['industrial-inline-water-heaters', [
+    'Why does a recirculating water heater overshoot when the makeup valve closes?',
+    ['The ', ['Stiebel Eltron CE Series', 'https://www.stiebel-eltron-usa.com/products/ce-series-general-purpose-electronically-controlled-water-heaters'],
+      ' uses measured flow to stage elements. The ', ['CE Plus control description', 'https://www.stiebel-eltron-usa.com/products/ce-plus-general-purpose-3-phase-commercial-industrial-high-capacity-tankless-water-heaters'],
+      ' identifies flow, inlet temperature and outlet temperature as separate inputs. Ask how the proposed controller responds when the load drops at the end of a fill.'],
+    {
+      anchor: 'water-makeup-load-step',
+      answer: 'Closing the cold makeup valve reduces flow and raises the mixed inlet temperature at the same time. Compare the smallest controllable heat output with the remaining return load, then check how quickly the controller sheds the extra power.',
+      table: [
+        ['Example with a 60 °C target', 'Useful heat needed after mixing'],
+        ['15 L/min return at 54 °C plus 3 L/min makeup at 18 °C', 'The return needs 6.270 kW and the makeup needs 8.778 kW. The total is 15.048 kW. Only one sixth of the volume accounts for more than half of the load.'],
+        ['Makeup stops, return stays at 15 L/min', 'Demand falls to 6.270 kW. A hypothetical fixed 8 kW useful step exceeds that steady requirement by 1.730 kW. Check the minimum modulated output or available stage sequence.'],
+        ['Return reaches 58 °C with makeup still closed', 'Only 2.090 kW is needed. Verify the smallest normal demand as well as the coldest fill. The activation flow and the minimum stable heat output are separate checks.'],
+      ],
+      selectionCase: 'Request a valve-closure test at the actual return flow. Record flow at the chamber, inlet and outlet temperatures, commanded power, peak outlet temperature and time to settle. Agree the allowed excursion with the process owner. If closing the valve also stops circulation, verify the flow interlock removes heat.',
+      tableNote: 'Each contribution is flow in L/min × 4.18 × (target − stream temperature) ÷ 60 at 1 kg/L. A stream warmer than the target offsets some of the colder stream’s demand. These steady values cannot predict transient overshoot or replace independent overtemperature protection.',
+      links: [['Compare loads with and without makeup water', '#inline-water-mixed-inlet'], ['Review a rising chamber pressure drop', '#service-review']],
+    },
+  ]],
+];

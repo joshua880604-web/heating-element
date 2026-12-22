@@ -1264,10 +1264,12 @@ function airPulse({ flow, density, rise, on, cycle }) {
   if (on > cycle) throw new RangeError('Flow time cannot exceed the complete cycle.');
   const kgPerSecond = flow / 60000 * density;
   const peak = kgPerSecond * 1.005 * rise;
-  const average = peak * on / cycle;
+  const energy = peak * on;
+  const volume = flow * on / 60;
+  const average = energy / cycle;
   return {
-    peak, average,
-    message: `Useful heat during flow ≈ ${format(peak)} kW. Cycle average ≈ ${format(average)} kW.`,
+    peak, average, energy, volume,
+    message: `Useful heat during flow ≈ ${format(peak)} kW. Cycle average ≈ ${format(average)} kW. Each pulse uses ${format(volume)} reference L and requires ${format(energy)} kJ of heat.`,
     note: 'Dry air at 1.005 kJ/(kg·K) with zero flow between pulses. Check minimum flow, interlocks and thermal response.',
   };
 }
@@ -1285,10 +1287,11 @@ function flangePull({ reach, head, extra, space }) {
 
 function oilDuty({ flow, density, cp, rise }) {
   const mass = flow * density / 60;
+  const risePerKW = 1 / (mass * cp);
   const power = mass * cp * rise;
   return {
-    mass, power,
-    message: `Mass flow ≈ ${format(mass)} kg/s. Useful heat to oil ≈ ${format(power)} kW.`,
+    mass, power, risePerKW,
+    message: `Mass flow ≈ ${format(mass)} kg/s. Useful heat to oil ≈ ${format(power)} kW. Bulk rise at this flow ≈ ${format(risePerKW)} K per useful kW.`,
     note: 'Single-phase steady flow. Check cold viscosity, minimum flow, film temperature, heat losses and pressure drop.',
   };
 }
@@ -1663,11 +1666,15 @@ function mixedWater({ returnFlow, returnTemp, makeupFlow, makeupTemp, target }) 
   const demand = total * milli(target) - sum;
   if (demand < 0) throw new RangeError('Mixed inlet exceeds the outlet target. This case requires cooling.');
   const inlet = sum / total / 1000;
-  const power = demand * 4.18 / 60000000;
+  // Preserve signed contributions when one stream is warmer than the target.
+  const toKW = term => term === 0 ? 0 : term * 4.18 / 60000000;
+  const power = toKW(demand);
+  const returnDuty = toKW(milli(returnFlow) * (milli(target) - milli(returnTemp)));
+  const makeupDuty = toKW(milli(makeupFlow) * (milli(target) - milli(makeupTemp)));
   return {
-    inlet, power,
-    message: `Heater flow is ${total / 1000} L/min. Mixed inlet ≈ ${format(inlet)} °C. Required rise ≈ ${format(demand / total / 1000)} °C. Heat delivered to water ≈ ${format(power)} kW.`,
-    note: 'Steady liquid water at 1 kg/L and 4.18 kJ/(kg·K), excluding losses. Confirm minimum flow and electrical rating separately.',
+    inlet, power, returnDuty, makeupDuty,
+    message: `Heater flow is ${total / 1000} L/min. Mixed inlet ≈ ${format(inlet)} °C. Required rise ≈ ${format(demand / total / 1000)} °C. Heat delivered to water ≈ ${format(power)} kW. Return contribution ≈ ${format(returnDuty)} kW. Makeup contribution ≈ ${format(makeupDuty)} kW.`,
+    note: 'Steady liquid water at 1 kg/L and 4.18 kJ/(kg·K), excluding losses. A negative term offsets heating. Check minimum flow and electrical rating separately.',
   };
 }
 

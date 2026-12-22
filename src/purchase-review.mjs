@@ -21,6 +21,26 @@ export const purchaseReview = new Map([
     answer: 'Check the withdrawal direction from the flange face. A 650 mm slide-out assembly in an aisle with 580 mm clear to a pipe lacks 70 mm before any handling allowance. Send a side view with the pipe, cable tray, door swing and access side marked.',
     record: ['Service clearance drawing', 'Compare the maximum withdrawal envelope and access to each limit reset with the as-built duct. Include the cover, glands and nearby supports in the clearance check.'],
   }],
+  ['circulation-heaters', {
+    question: 'Can I compare two heater quotes if only one includes the strainer?',
+    answer: 'Define the pressure taps and the equipment between them. A chamber-only pressure drop cannot be compared directly with a skid loss that includes valves, reducers and a filter. Ask both suppliers for a common boundary and the fluid properties used at each duty point.',
+    record: ['Heater pressure drop schedule', 'Mark the taps on the piping drawing. Check the quoted flow, temperature, viscosity and clean or loaded filter condition against the pump differential available at each operating point.'],
+  }],
+  ['compressed-air-heaters', {
+    question: 'How should I specify a hot-air nozzle that runs in short bursts?',
+    answer: 'Give the nozzle count, which valves open together, pulse length and shortest recovery interval. State the temperature needed at the nozzle and when it must be reached. A steady heater outlet reading can miss a cold first shot after a long pause.',
+    record: ['Nozzle pulse acceptance trace', 'Use the agreed pressure and flow reference conditions. Check the first pulse after idle and repeated pulses at the shortest cycle. Record nozzle temperature and pressure against valve position on a common time scale.'],
+  }],
+  ['inline-oil-heaters', {
+    question: 'Can the pump discharge meter prove flow through the oil heater?',
+    answer: 'Trace the bypass and relief returns. A meter upstream of a split can still show pump delivery when little oil crosses the element bundle. Ask how the proposed flow device detects low heater flow with the bypass open and at the coldest oil viscosity.',
+    record: ['Cold oil flow permissive record', 'Identify the oil grade and start temperature, meter position, bypass arrangement and verified flow through the chamber. Match the heat enable and trip results to the approved power schedule.'],
+  }],
+  ['industrial-inline-water-heaters', {
+    question: 'What should I specify if the process draws water only during a fill?',
+    answer: 'State whether a return pump maintains circulation between fills. Provide the lowest return flow, the warmest inlet and the maximum draw with cold makeup. Include the allowed outlet temperature variation and recovery time after a valve closes.',
+    record: ['Water draw and recovery test', 'Compare measured outlet peaks and recovery times with the agreed limits at the point of use. Include the smallest draw, maximum fill, return-only mode and the documented loss-of-flow response.'],
+  }],
   ['air-handler-heating-elements', {
     question: 'Can the new heater use our existing AHU stage commands?',
     answer: 'Compare the controller outputs with the proposed bank sequence. A matching total kW can conceal a larger first step that causes temperature swings at minimum supply flow. Ask which stages can run in each fan mode and how loss of airflow removes heat.',
