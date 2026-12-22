@@ -116,6 +116,26 @@ export const purchaseReview = new Map([
     answer: 'Compare the timestamp of each jump with the switching command and an independent reference. An immediate step with no corresponding barrel change warrants an electrical review. Have qualified personnel check junction isolation, input compatibility, compensation cable and routing beside power leads before applying any temperature offset.',
     record: ['Paired sensor trend and junction drawing', 'Mark both junction locations, contact depth, thermocouple type, grounding and input channel. Provide synchronized temperature, heater command and current records through warm-up and steady production.'],
   }],
+  ['high-temperature-cartridge-heaters', {
+    question: 'Which temperature record should accompany a heat-damaged cartridge termination?',
+    answer: 'Send a time trace covering the heaviest heating run and the period after the last power pulse. Mark any cooling shutdown and identify where each temperature was measured. Include the position of the failed sleeve relative to the hot block and insulation.',
+    record: ['Lead-end thermal exposure', 'Match the sleeve, seal and wire materials to the approved drawing. Record peak temperature and duration at each location and verify the cold extension after installation.'],
+  }],
+  ['low-density-cartridge-heaters', {
+    question: 'Can a shorter low-density cartridge keep the old wattage?',
+    answer: 'Request the minimum active span and maximum delivered watts at your supply voltage. Compare the resulting load with the application limit and check support along the whole winding. A shorter inactive end also moves the lead transition closer to heat.',
+    record: ['Low-density winding envelope', 'Show both winding boundaries, minimum sheath diameter and the full-diameter bore depth. Record the accepted surface load and its operating temperature basis.'],
+  }],
+  ['split-sheath-cartridge-heaters', {
+    question: 'What must the maintenance team be able to reach on a split-sheath replacement?',
+    answer: 'Identify the approved extraction feature, tool engagement and withdrawal direction. Include any moving machine parts or guards that restrict access in the isolated service position. Check the tool can engage before relying on the available straight length.',
+    record: ['Split-sheath service envelope', 'Attach a side view with the tip just clear of the tool, the removal fixture in position and the nearest obstruction marked. Identify the approved service procedure.'],
+  }],
+  ['cartridge-heaters-with-thermocouple', {
+    question: 'How can receiving verify a hidden junction on a replacement cartridge?',
+    answer: 'Require a revision-controlled section drawing with the junction datum and tolerance linked to the supplied part. An electrical check can identify an open circuit or unexpected sheath connection. It cannot locate the junction along the heater.',
+    record: ['Cartridge junction location and wiring', 'Match the part revision, sensor pair, grounded or isolated construction and disc setback to the drawing. Verify the seating datum and record the installed depth range.'],
+  }],
   ['band-heaters', {
     question: 'Can a two-piece band replace a one-piece band at the same total wattage?',
     answer: 'Confirm how the power is divided between halves and what voltage each half sees in the proposed wiring. The extra split and terminals can reduce active area. Compare both developed layouts and check that each half can be installed and clamped around the existing obstructions.',
