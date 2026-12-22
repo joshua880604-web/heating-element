@@ -879,7 +879,7 @@ export const products = [
           ['Rack submerged', '25 mm of liquid cover.'],
           ['Rack removed', '25 − 30 = −5 mm. The active section would extend 5 mm above the surface.'],
         ],
-        selectionCase: 'If the rack also carries out 4 L, the bath falls another 5 mm. To retain an illustrative 20 mm of cover after that 35 mm drop, initial cover must reach 55 mm. Verify the actual cover requirement and freeboard together.',
+        selectionCase: 'If the rack also carries out 4 L, the bath falls another 5 mm. Starting with 55 mm would leave 20 mm. That is below the 25.4 mm low-level cutoff example in the guide below. Even the 25 mm starting level in the table is below that example cutoff. These calculations describe geometry with the heater off.',
         tableNote: 'Check actual displacement, drag-out, evaporation, agitation and any level-control delay. Verify required cover and independent low-level protection for the selected assembly. Do not energize an exposed heated section.',
         links: [
           ['Check clearance above sediment and around the hot zone', '#ptfe-heater-hot-zone-clearance'],

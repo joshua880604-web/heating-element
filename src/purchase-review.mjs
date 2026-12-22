@@ -21,6 +21,26 @@ export const purchaseReview = new Map([
     answer: 'Check the withdrawal direction from the flange face. A 650 mm slide-out assembly in an aisle with 580 mm clear to a pipe lacks 70 mm before any handling allowance. Send a side view with the pipe, cable tray, door swing and access side marked.',
     record: ['Service clearance drawing', 'Compare the maximum withdrawal envelope and access to each limit reset with the as-built duct. Include the cover, glands and nearby supports in the clearance check.'],
   }],
+  ['ptfe-immersion-heaters', {
+    question: 'Can a replacement use a longer cold section to avoid a low-level trip?',
+    answer: 'Ask for the hot-zone limits measured from the actual mounting face. A longer cold section may move the active surface closer to settled solids or put the lower bend in the rack path. Compare the proposed position with the lowest local level and the highest expected deposit line.',
+    record: ['Rack-out immersion check', 'On one section view mark the mounting datum, heated span, falling-level trip, minimum local level after withdrawal and bottom clearance. Request the level protection test record for that mounting position.'],
+  }],
+  ['titanium-immersion-heaters', {
+    question: 'Does approval for the production bath cover an acidic cleaner as well?',
+    answer: 'List each liquid that touches the heater during production, cleaning and rinsing. Identify free fluoride, pH range, concentration, temperature and exposure time. Ask for written compatibility review for each step, including any liquid trapped at supports or welds.',
+    record: ['Wetted titanium and active area check', 'Match the specified grade and any agreed material certificate to the drawing. Check which lengths are heated, the diameter used for surface loading and the chemistry covered by the supplier’s review.'],
+  }],
+  ['plating-tank-heaters', {
+    question: 'Where should temperature be checked during a plating line acceptance run?',
+    answer: 'Agree on a measurement point in the work zone and record it alongside the control probe. Define the allowed dip and recovery deadline from rack entry. Use representative fixtures and the shortest agreed production interval, including the normal agitation and exhaust settings.',
+    record: ['Loaded rack temperature history', 'Match the recorded mass, entry temperature, interval and power trace to the production recipe. Check the lowest work-zone reading and time back inside tolerance over consecutive cycles.'],
+  }],
+  ['ibc-immersion-heaters', {
+    question: 'Can one immersion heater move between totes with different lids?',
+    answer: 'Compare the mounting height and rigidity, clear opening, distance to the liner and liquid level at the proposed stop volume for each tote design. Confirm the approved mounting arrangement and level protection before transferring the heater.',
+    record: ['Tote-specific shutdown check', 'Identify the tote and liner, installed hot-zone height and volume calibration. Record the final level after transfer stops and the independent heater cutoff test under the approved procedure.'],
+  }],
   ['circulation-heaters', {
     question: 'Can I compare two heater quotes if only one includes the strainer?',
     answer: 'Define the pressure taps and the equipment between them. A chamber-only pressure drop cannot be compared directly with a skid loss that includes valves, reducers and a filter. Ask both suppliers for a common boundary and the fluid properties used at each duty point.',

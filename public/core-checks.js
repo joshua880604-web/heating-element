@@ -230,9 +230,10 @@ export const coreChecks = {
       const energy = mass * cp * rise;
       const recovery = loss + energy / (60 * time);
       const average = loss + energy / (60 * cycle);
+      const cycleEnergy = average * cycle / 60;
       return {
-        energy, recovery, average,
-        message: `Metal absorbs ≈ ${format(energy)} kJ. With standing losses, recovery requires ≈ ${format(recovery)} kW over the recovery window and ≈ ${format(average)} kW over the full cycle.`,
+        energy, recovery, average, cycleEnergy,
+        message: `Metal absorbs ≈ ${format(energy)} kJ. With standing losses, recovery requires ≈ ${format(recovery)} kW over the recovery window and ≈ ${format(average)} kW over the full cycle. Total heat per cycle ≈ ${format(cycleEnergy)} kWh.`,
         note: 'Single rack per interval. Excludes evaporation beyond entered losses, drag-in and electrochemical heat.',
       };
     },
@@ -527,17 +528,23 @@ export const coreChecks = {
       ['area', 'Free surface area (m²)', 0.8, 0.001, 100000],
       ['volume', 'Removed displacement (L)', 24, 0, 100000],
       ['loss', 'Liquid carried out (L)', 0, 0, 100000],
-      ['cover', 'Initial cover (mm)', 25, 0, 100000],
+      ['cover', 'Initial cover above hot zone (mm)', 25, 0, 100000],
+      ['cutoff', 'Specified cutoff above hot zone (mm)', 25.4, 0.001, 100000],
     ],
-    calculate({ area, volume: displacement, loss, cover: initial }) {
+    calculate({ area, volume: displacement, loss, cover: initial, cutoff }) {
       const milli = n => Math.round(n * 1000);
       const volume = milli(displacement) + milli(loss);
       const drop = volume / milli(area);
-      const cover = Number(BigInt(milli(initial)) * BigInt(milli(area)) - BigInt(volume) * 1000n) / milli(area) / 1000;
+      // Compare scaled lengths before division so exact contact stays at zero.
+      const afterDrop = height => Number(BigInt(height) * BigInt(milli(area)) - BigInt(volume) * 1000n) / milli(area) / 1000;
+      const cover = afterDrop(milli(initial));
+      const margin = afterDrop(milli(initial) - milli(cutoff));
+      const status = margin === 0 ? 'At cutoff.' : margin < 0
+        ? `Below cutoff by ${format(-margin)} mm.` : `Above cutoff by ${format(margin)} mm.`;
       return {
-        drop, cover,
-        message: `Level falls ≈ ${format(drop)} mm. ${cover >= 0 ? 'Remaining cover' : 'Exposure above surface'} ≈ ${format(Math.abs(cover))} mm.`,
-        note: 'Constant cross-section without replenishment. Check minimum immersion and low-level protection before operation.',
+        drop, cover, margin,
+        message: `Level falls ≈ ${format(drop)} mm. ${cover >= 0 ? 'Remaining cover' : 'Exposure above surface'} ≈ ${format(Math.abs(cover))} mm. ${status}`,
+        note: 'Constant cross-section without refill. Use the actual cutoff. Check level fluctuations, sensor delay and independent protection. Never heat an exposed hot zone.',
       };
     },
   },

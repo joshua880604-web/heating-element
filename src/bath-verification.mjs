@@ -1,0 +1,78 @@
+export const bathVerification = [
+  ['ptfe-immersion-heaters', [
+    'Why does the low-level switch open while the PTFE heater is still covered?',
+    ['The ', ['Process Technology Heater Reference Guide, page 4, items 9 and 12', 'https://www.processtechnology.com/wp-content/uploads/2024/05/heaterinstallation-1.pdf'],
+      ' requires full hot-zone immersion and places the low-level shutoff at least 1 in (25.4 mm) above the hot zone for the heaters covered by that guide. Replace the example cutoff in the calculator with the specified value for your installation.'],
+    {
+      anchor: 'ptfe-cutoff-margin',
+      answer: 'Measure both the local liquid surface and the falling-level trip point from the top of the heated section. The switch can correctly interrupt heat while the jacket is still under liquid. The visible end of the PTFE coating may extend beyond the active section.',
+      table: [
+        ['Illustrative rack lift with power isolated', 'Comparison with a 25.4 mm cutoff'],
+        ['55 mm initial cover, 0.80 m² surface, 24 L displacement', 'Removing the rack lowers the surface 30 mm. The remaining 25 mm of cover is already 0.4 mm below the example cutoff.'],
+        ['Another 4 L leaves on the parts', 'The total drop reaches 35 mm. The hot zone still has 20 mm of cover, but the level is 5.4 mm below the cutoff.'],
+        ['60.4 mm initial cover with the same losses', 'The surface finishes exactly at the cutoff. There is zero allowance for waves, evaporative loss or measurement uncertainty.'],
+      ],
+      selectionCase: 'If the line trips only when a deep rack rises, compare the local level at the heater and at the switch with agitation running. Record the lowest point before refill starts. Check whether a longer unheated section can lower the hot zone while preserving clearance above sludge and away from the liner.',
+      tableNote: 'Review the high level with the rack back in the tank before adding liquid. Keep the approved cutoff functional. Have the level circuit and thermal protection verified by the equipment supplier’s procedure without a dry-fire test.',
+      links: [['Compare the rack-out level with the cutoff', '#ptfe-heater-drawdown'], ['Check the bottom and side clearances', '#ptfe-heater-manufacturer-clearance-reference']],
+    },
+  ]],
+  ['titanium-immersion-heaters', [
+    'Can a shorter titanium immersion heater carry the same kW?',
+    ['Use ', ['Tempco’s tubular element watt density formula', 'https://www.tempco.com/Tempco/Resources/10-Tubular-Resources/TubularWattDnsty.pdf'],
+      ' for the outside surface of a round heated tube. Check the bath separately. ',
+      ['TIMET’s Corrosion Resistance of Titanium', 'https://www.timet.com/assets/local/documents/technicalmanuals/corrosion.pdf'],
+      ' warns that free fluorides in acidic aqueous solutions can lead to rapid attack. Include the cleaning and rinse sequence when requesting a materials review.'],
+    {
+      anchor: 'titanium-active-surface-load', sizingTool: 'titaniumLoad',
+      answer: 'Shortening the active tube increases the watts released through each square centimetre. Compare the developed heated length on both drawings, then ask for approval at the actual bath chemistry, circulation and temperature. A matching nameplate and mounting bracket leave both questions open.',
+      table: [
+        ['Example at 3,000 W and 20 mm outside diameter', 'Average loading on fully immersed tubing'],
+        ['2,400 mm developed heated length', 'About 1,508 cm² of active area gives 1.99 W/cm², or 12.84 W/in². Exclude unheated risers on both legs.'],
+        ['1,800 mm developed heated length', 'About 1,131 cm² gives 2.65 W/cm², or 17.11 W/in². Removing 25% of the area raises the average surface load by one third.'],
+        ['Retain the original average loading', 'At the same diameter, the shorter length would carry 2,250 W at that loading. Recheck recovery time and available area if the process still needs 3,000 W.'],
+      ],
+      selectionCase: 'A replacement must clear a deeper rack. Ask whether the supplier can change the bend layout while keeping the heated surface and clearance to anodes, walls and supports. For a new cleaning solution, request a separate review of the titanium grade, welds and wetted attachments before accepting the drawing.',
+      tableNote: 'Area in cm² = π × outside diameter in mm × developed heated length in mm ÷ 100. Count heated bends once along the tube centreline. Calculate differently loaded zones separately. This comparison sets no allowable watt density or corrosion limit.',
+      links: [['Review bath chemistry and grade', '#titanium-heater-mount-and-service-width'], ['Check enclosure and removal space', '#titanium-heater-opening-and-enclosure-width']],
+    },
+  ]],
+  ['plating-tank-heaters', [
+    'How does a faster rack cycle change the heating load on a plating tank?',
+    ['The ', ['Process Technology electroplating heater selection guide', 'https://www.processtechnology.com/how-to-choose-the-right-heating-method-for-electroplating-tanks'],
+      ' identifies recovery time, circulation and heat loss as selection inputs. Record the time between rack entries separately from the time allowed for the bath to recover.'],
+    {
+      anchor: 'plating-cycle-capacity',
+      answer: 'A shorter interval increases the hourly heat load even when the energy absorbed by each rack stays constant. Check whether the available heat can meet both the recovery deadline and the sustained production rate.',
+      table: [
+        ['24 kg of metal per rack, 40 K rise, 0.50 kJ/(kg·K)', '480 kJ per rack with 2 kW standing loss'],
+        ['One rack every 10 minutes', 'Six racks per hour require 0.8 kW on average for the metal. Including the bath losses gives 2.8 kW average and about 0.467 kWh per cycle.'],
+        ['One rack every 5 minutes', 'Twelve racks per hour double the metal load to 1.6 kW. The total is 3.6 kW average and 0.300 kWh per cycle. Each shorter cycle includes fewer minutes of standing loss.'],
+        ['Four minutes allowed for recovery in both cases', 'Both need 4 kW during recovery. A source delivering 3.8 kW to the bath would meet the faster average but take about 4.44 minutes to replace 480 kJ after standing losses.'],
+      ],
+      selectionCase: 'If a bath fails to recover after a line speed change, check the temperature at the rack path and near the control probe over successive cycles. Weigh the cold fixtures as well as the parts. Allow for liquid carried into the bath and compare the exhaust, agitation and rectifier conditions with the original run.',
+      tableNote: 'The calculator assumes one rack per interval and a constant loss rate. Use a time history for overlapping loads. Confirm the heated surface available outside the rack path and review level protection before increasing power.',
+      links: [['Change the rack interval and recovery window', '#plating-rack-recovery'], ['Check solution service and protection limits', '#plating-heater-protector-service-limit-and-liquid-level']],
+    },
+  ]],
+  ['ibc-immersion-heaters', [
+    'How much liquid remains in an IBC after the transfer pump receives a stop command?',
+    ['For example, ', ['IHP’s digital IBC immersion heater', 'https://ihpheating.com/ibc-immersion-heaters-digital-90c'],
+      ' lists a 500 mm minimum liquid level during heating for that product. Use the selected assembly’s installed minimum and the actual tote calibration to convert height to litres. ',
+      ['Tempco’s immersion heater installation instructions', 'https://www.tempco.com/wp-content/uploads/Resources/User-Manuals/ElecImmrsnHtr-Installation.pdf'],
+      ' describe level detection and heater temperature protection as separate functions.'],
+    {
+      anchor: 'ibc-shutdown-reserve', sizingTool: 'ibcWithdrawal',
+      answer: 'Subtract the volume withdrawn during the stop delay and any further drain or siphon loss from the liquid present at the stop command. Compare the result with the volume at the required minimum level. A pump stop signal alone cannot protect an immersion heater.',
+      table: [
+        ['Hypothetical calibrated minimum of 520 L', '540 L at stop command and 60 L/min withdrawal'],
+        ['12 seconds of flow plus 3 L afterward', 'At 1 L/s the delay removes 12 L. Another 3 L leaves 525 L, only 5 L above the minimum before allowing for uncertainty.'],
+        ['20 seconds of flow plus 3 L afterward', 'The tote falls to 517 L, or 3 L below the required minimum. The stop command was too late to retain that volume.'],
+        ['Same nominal capacity, different tote bottom', 'Look up the volume at the specified height again. A sloped floor, sump or changed heater support can change the usable reserve. The 520 L example is independent of the IHP height.'],
+      ],
+      selectionCase: 'With heater power isolated, have the transfer sequence checked at the highest expected draw. Record the liquid at the stop command, time until flow ceases and final settled level. Include gravity drainage only once. If flow continues by siphon, resolve it before relying on a finite delay calculation.',
+      tableNote: 'The calculation assumes constant withdrawal during the delay. For variable flow use a measured average over that interval. Confirm the container, liner, heater and liquid are approved together. Verify an independent low-level power cutoff and the required cooldown before draining.',
+      links: [['Review container and liner limits', '#ibc-material-and-minimum-level'], ['Check support and withdrawal clearance', '#selection-checklist']],
+    },
+  ]],
+];
