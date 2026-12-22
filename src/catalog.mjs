@@ -6291,7 +6291,7 @@ export const products = [
     options: ['Straight strip width, length and thickness by drawing', 'Cold ends and mounting holes or slots by installed layout', 'Screw terminals or leads reviewed against the available connection space'],
     entrySelection: [
       'How do mounting slots change the load on a flat mica strip?',
-      'A 300 W strip with a 200 × 30 mm heated face has 60 cm² before cutouts. Two 10 × 30 mm inactive slots remove 6 cm². Average loading rises from 5.00 to 5.56 W/cm².',
+      'A 300 W strip with a 200 × 30 mm heated face has 60 cm² before cutouts. Two rectangular inactive areas, each 10 mm wide and 30 mm long, remove 6 cm². Average loading rises from 5.00 to 5.56 W/cm².',
       {
         anchor: 'mica-strip-cutouts', sizingTool: 'micaFace',
         answer: 'Subtract the inactive openings from the heated footprint on the clamped face. A slot outside that footprint needs no second deduction.',

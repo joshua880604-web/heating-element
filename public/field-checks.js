@@ -13,6 +13,33 @@ function zoneCheck(end, length, top, bottom) {
 }
 
 export const fieldChecks = {
+  finnedStripProfile: {
+    product: 'finned-ceramic-strip-heaters', title: 'Air velocity across three sections of a finned ceramic strip',
+    button: 'Check local velocity and total flow',
+    fields: [
+      ['leftArea', 'Left area (cm²)', 120, 0.001, 1000000],
+      ['left', 'Left mean velocity (m/s)', 2.1, 0, 500],
+      ['middleArea', 'Center area (cm²)', 360, 0.001, 1000000],
+      ['middle', 'Center mean velocity (m/s)', 3.6, 0, 500],
+      ['rightArea', 'Right area (cm²)', 120, 0.001, 1000000],
+      ['right', 'Right mean velocity (m/s)', 3.3, 0, 500],
+      ['limit', 'Required minimum section mean (m/s)', 3, 0.001, 500],
+    ],
+    calculate({ leftArea, left, middleArea, middle, rightArea, right, limit }) {
+      const weighted = leftArea * left + middleArea * middle + rightArea * right;
+      const mean = weighted / (leftArea + middleArea + rightArea);
+      const flow = weighted * 0.36; // cm² to m² and seconds to hours
+      const lowest = Math.min(left, middle, right);
+      const margin = (milli(lowest) - milli(limit)) / 1000;
+      const sections = [['left', left], ['center', middle], ['right', right]];
+      const below = sections.filter(([, speed]) => speed < limit).map(([name]) => name);
+      const status = below.length ? `Below minimum in ${below.join(', ')}.`
+        : margin === 0 ? 'At minimum with no reserve.' : 'Section means exceed the entered minimum.';
+      return { flow, mean, lowest, margin,
+        message: `${status} Area-weighted mean ≈ ${fmt(mean)} m/s. Flow ≈ ${fmt(flow)} m³/h. Lowest section ${fmt(lowest)} m/s, margin ${signed(margin)} m/s.`,
+        note: 'Three non-overlapping areas in one plane with forward flow. Section means can hide local low points. Verify the heater rating, airflow protection and thermal limit separately.' };
+    },
+  },
   dualChannel: {
     product: 'dual-element-thermocouples', title: 'Dual thermocouple channel comparison',
     button: 'Compare channel differences',

@@ -116,6 +116,26 @@ export const purchaseReview = new Map([
     answer: 'Compare the timestamp of each jump with the switching command and an independent reference. An immediate step with no corresponding barrel change warrants an electrical review. Have qualified personnel check junction isolation, input compatibility, compensation cable and routing beside power leads before applying any temperature offset.',
     record: ['Paired sensor trend and junction drawing', 'Mark both junction locations, contact depth, thermocouple type, grounding and input channel. Provide synchronized temperature, heater command and current records through warm-up and steady production.'],
   }],
+  ['mica-strip-heaters', {
+    question: 'Do the rounded slots on the tool drawing define the entire cold area of the mica strip?',
+    answer: 'Ask for the winding exclusion around each slot and its position relative to the clamped face. Confirm whether the stated length is overall or between end centers. A clearance around the opening can leave a larger inactive region than the visible slot.',
+    record: ['Mica contact and winding overlay', 'Retain the cutout profile, winding boundaries and clamp positions on one dimensioned view. Record which exclusions were included in the rating area and confirm that both edges seat on the platen.'],
+  }],
+  ['ceramic-strip-heaters', {
+    question: 'What should be measured before reusing a ceramic strip mounting pattern?',
+    answer: 'Identify the fixed end first. At the other end measure the slot length, bolt shank and cold position within the slot. Mark the movement direction and the temperatures of the channel and its support during the same part of the cycle.',
+    record: ['Channel strip movement allowance', 'Record clearance to both slot ends at assembly, the predicted travel in each direction and the remaining washer support. Verify the approved retention method and flexibility of terminal connections.'],
+  }],
+  ['finned-strip-heaters', {
+    question: 'What should the supplier check before quoting higher wattage in the existing duct?',
+    answer: 'Send the maximum strip envelope, row spacing, temperature entering each row and lowest measured airflow with heating enabled. Request the permissible loading at those conditions and the pressure drop at the required flow.',
+    record: ['Finned bank operating conditions', 'Record the allowable rating area and load for each row alongside its inlet temperature, fan setting and filter condition. Match the individual voltages and wattages to the approved circuit schedule.'],
+  }],
+  ['finned-ceramic-strip-heaters', {
+    question: 'Can the fan nameplate verify cooling along the entire finned ceramic strip?',
+    answer: 'Obtain the installed velocity profile and identify the plane used for the heater rating. Mark the lowest readings relative to the fin channels, supports and terminal end. Verify the worst operating condition with the equipment designer.',
+    record: ['Ceramic fin airflow traverse', 'Attach the measurement grid, represented areas, individual readings and section means. Record filter condition, damper position, fan speed and the approved results of airflow and high-limit protection tests.'],
+  }],
   ['ceramic-cartridge-heaters', {
     question: 'Can we reuse the existing ceramic cartridge end cap?',
     answer: 'Compare the shoulder-to-end dimension with the installed stop position. Identify whether the design requires free travel or a controlled spring load. Include gasket compression and the expected temperatures of the cap, housing and insert.',
