@@ -1,0 +1,75 @@
+export const tankVerification = [
+  ['oil-immersion-heaters', [
+    'Can an oil heater coke the oil even when the controller shows a low duty cycle?',
+    ['Yes. The ', ['Tempco FAH oil heater sheet', 'https://www.tempco.com/wp-content/uploads/Resources/Individual-Catalog-Pages/11-20R4.pdf'],
+      ' describes a finned surface for heat-sensitive fluids susceptible to coking. For a plain tubular element, use the active sheath area from the drawing. Keep finned area and bare tube area separate when comparing quotations.'],
+    {
+      anchor: 'oil-full-power-loading',
+      answer: 'With on/off control, the element draws full power during each on period. The duty cycle changes average input. Check full-on watts per active square centimetre at the coldest permitted oil condition, especially before circulation is established.',
+      table: [
+        ['Illustrative 6 kW bank with 3,000 cm² of active surface', 'What the electrical and thermal numbers mean'],
+        ['200 L of oil and 60 kg of steel heated by 50 K in one hour', 'At 0.85 kg/L and 2.0 kJ/(kg·K) for oil, the oil and steel need about 5.139 kW together. An assumed 0.5 kW average loss raises demand to 5.639 kW, about 94% of full input.'],
+        ['Full power through the whole bank', '6,000 W divided by 3,000 cm² gives 2 W/cm² while energized. Ask the supplier to verify this loading for the oil grade, actual movement and permitted film temperature.'],
+        ['Half the time on during a later holding period', 'Mean input falls to 3 kW. Each on period still applies 2 W/cm². A smaller heater delivering 3 kW continuously over the same area would apply 1 W/cm² but could not meet the example warm-up duty.'],
+      ],
+      selectionCase: 'If a hard deposit forms near a baffle, mark its position on the active length drawing. Compare the startup sequence with the first confirmed oil movement at that location. Ask the fluid supplier to identify the deposit and review the cold viscosity and film limit before specifying a higher rating.',
+      tableNote: 'Uniform electrical loading is assumed. The average power fraction cannot predict peak sheath temperature. For separately switched banks, calculate each bank from its own active area. Confirm the permitted startup sequence, level protection and independent temperature limit.',
+      links: [['Compare batch demand with the installed bank', '#oil-tank-steel-duty'], ['Check cold-start surface loading', '#oil-heater-cold-start']],
+    },
+  ]],
+  ['hydraulic-tank-immersion-heaters', [
+    'How far can the hydraulic oil level fall when the cylinders extend?',
+    ['The single-rod geometry follows the piston and rod areas in ',
+      ['Parker’s mobile cylinder catalog HY18-1000, page 60', 'https://www.parker.com/content/dam/Parker-com/Literature/Industrial-Cylinder/cylinder/cat/english/Parker_Mobile_Cylinder_Products_Catalog_HY18-1000.pdf'],
+      '. For a conventional double-acting cylinder, the pump fills the cap end while the rod side returns oil to the same reservoir. The difference is the volume swept by the rod.'],
+    {
+      anchor: 'hydraulic-cylinder-drawdown', sizingTool: 'hydraulicDraw',
+      answer: 'Multiply rod cross-sectional area by the extension from the starting position. Add the net volume for cylinders that extend together and divide by the free surface area of the reservoir. Compare the resulting oil cover with the heater drawing at the lowest operating level.',
+      table: [
+        ['Example with two 50 mm rods extending 1,000 mm each', 'Steady volume change after both strokes'],
+        ['100 mm cylinder bore and a 50 mm rod', 'Over one metre, the cap end takes about 7.854 L and the rod end returns 5.890 L. The net draw is about 1.9635 L per cylinder.'],
+        ['Both cylinders extend together', 'Enter 2,000 mm combined extension. A total of 3.927 L leaves the reservoir. With a constant 0.25 m² free surface, the level falls about 15.71 mm.'],
+        ['40 mm initial cover and a specified 25 mm minimum', 'Only 24.29 mm remains above the highest heated point. That is about 0.71 mm short even before slosh or return delays. Review the mounting position and level protection.'],
+      ],
+      selectionCase: 'If a tank passes the parked level check but trips during a lift, log the local level at the heater through the full machine cycle. Check accumulator charging, oil held in other circuits and baffle restrictions. Verify the pump’s cold-start viscosity limit separately from the minimum level that permits heating.',
+      tableNote: 'With rod diameter and stroke in mm, net litres = π × diameter² × stroke ÷ 4,000,000. One litre over 1 m² gives a 1 mm drop. This model excludes telescopic and single-acting cylinders, leakage, oil compression and delayed returns. Confirm the minimum by measurement.',
+      links: [['Review oil viscosity before pump startup', '#hydraulic-oil-viscosity-and-heater-enable'], ['Check the running tank level', '#selection-checklist']],
+    },
+  ]],
+  ['drum-immersion-heaters', [
+    'Can raising a drum heater above sludge leave too little liquid over the hot zone?',
+    ['The ', ['Tempco drum immersion heater instructions, page 11-123', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/DrumImmrsnHtrCatalogPages.pdf'],
+      ' require the heated portion to remain immersed and call for brackets that keep the element above sludge and away from the drum wall. Use the heater drawing and measured sediment profile to check both ends of the mounting range.'],
+    {
+      anchor: 'drum-sediment-clearance',
+      answer: 'Yes. Check the highest possible mount against the lowest liquid surface. Check the lowest possible mount against the highest deposit below the heater. Raising the bracket improves the bottom gap by exactly the amount of liquid cover it removes.',
+      table: [
+        ['Example with a 215.9 mm maximum heated height', 'All elevations measured from the same drum floor'],
+        ['Mount can sit 18 to 20 mm above the floor', 'Enter 20 mm maximum height and 2 mm downward travel. With 8 mm of sediment and a required 10 mm bottom gap, the lowest mount leaves exactly 10 mm. There is no spare bottom clearance.'],
+        ['Minimum liquid level is 265 mm', 'At the highest mount, 265 − 20 − 215.9 leaves 29.1 mm of liquid cover. Against an assumed requirement of 25 mm, the spare cover is 4.1 mm.'],
+        ['Sediment builds to 14 mm', 'At the lowest mount only 4 mm remains above the deposit. Raising the assembly 6 mm to restore the bottom gap would leave 23.1 mm of liquid cover, 1.9 mm short.'],
+      ],
+      selectionCase: 'If the two clearances cannot be met together, isolate the heater and review cleaning, a revised minimum fill or a different heated height. For a replacement drum, measure the local floor under the heater and check the wall clearance again. A rolled seam or dished floor can change the installed position.',
+      tableNote: 'The gap and cover requirements here are hypothetical. Check the exact heater, liquid and container approval. Include the lowest level during withdrawal and verify the independent low-level cutoff. Never energize a partly exposed heated section.',
+      links: [['Check both mounting limits', '#drum-heater-floor-datum'], ['Review the heated-height tolerance', '#drum-heater-upper-heated-height-and-cover']],
+    },
+  ]],
+  ['bayonet-tank-heaters', [
+    'Can the bayonet insert be replaced without draining the tank?',
+    ['The ', ['Chromalox LTFX drawing and removal notes', 'https://content.chromalox.com/-/media/chromalox/documents/product-pdfs/mod/mod-ltfx.ashx?rev=8a33d66100d5445f903f3cfd462bf618'],
+      ' show a removable open-coil element that can bend upward during withdrawal with as little as 36 in (914.4 mm) clearance on that design. A rigid insert needs its own straight withdrawal envelope and handling space.'],
+    {
+      anchor: 'bayonet-tip-and-removal', sizingTool: 'bayonetGap',
+      answer: 'Only consider a no-drain insert change if the approved procedure leaves an intact, closed sleeve and every process seal in place. Confirm the part being removed, the accessible withdrawal path and the clearance inside the sleeve before ordering.',
+      table: [
+        ['Illustrative rigid insert measured from the seated shoulder', 'Worst-case axial check'],
+        ['900 ± 2 mm usable depth and 895 ± 2 mm reach', 'The shortest sleeve is 898 mm deep. The longest insert reaches 897 mm. The nominal 5 mm cold gap can shrink to 1 mm.'],
+        ['Insert grows 3 mm more than the sleeve', 'The cold gap of 1 mm becomes 2 mm of predicted interference. Against a required hot gap of 1 mm the shortfall is 3 mm. Do not force the insert into place.'],
+        ['Proposed reach reduced to 892 ± 2 mm', 'The minimum cold gap becomes 4 mm and the calculated hot gap is 1 mm. This just meets the example requirement. Verify the new active span still lies inside the liquid-cooled part of the sleeve.'],
+      ],
+      selectionCase: 'If a dry insert fails, identify the sleeve and insert separately on the assembly drawing. If liquid is present inside the sleeve or the vessel connection must be disturbed, stop the dry-change plan. Have qualified personnel isolate, cool, depressurize and drain as required by the approved vessel procedure.',
+      tableNote: 'Enter signed relative movement from the seated shoulder. Positive growth closes the gap. Review the worst transient during heat-up as well as steady operation. This check does not verify containment, electrical isolation or the room needed to remove the insert.',
+      links: [['Review the insert and sleeve tolerances', '#parameter-example'], ['Check the permanent vessel interface', '#bayonet-heater-insert-and-sleeve']],
+    },
+  ]],
+];

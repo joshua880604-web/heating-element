@@ -21,6 +21,26 @@ export const purchaseReview = new Map([
     answer: 'Check the withdrawal direction from the flange face. A 650 mm slide-out assembly in an aisle with 580 mm clear to a pipe lacks 70 mm before any handling allowance. Send a side view with the pipe, cable tray, door swing and access side marked.',
     record: ['Service clearance drawing', 'Compare the maximum withdrawal envelope and access to each limit reset with the as-built duct. Include the cover, glands and nearby supports in the clearance check.'],
   }],
+  ['oil-immersion-heaters', {
+    question: 'Can two heater banks share the same oil surface loading calculation?',
+    answer: 'Only if power is distributed in proportion to active area. Request a breakdown for each independently switched bank. The first bank may be the only one energized while the oil is cold, so compare its full-on load with the permitted conditions at its own position.',
+    record: ['Oil heater bank loading schedule', 'Check the voltage, full-on watts, active area and switching sequence by bank. Record the minimum oil level and circulation conditions under which each bank can operate.'],
+  }],
+  ['hydraulic-tank-immersion-heaters', {
+    question: 'Which machine position should be shown on a hydraulic reservoir drawing?',
+    answer: 'Show the parked state and the combination of actuator and accumulator positions that leaves the least oil around the heater. Include the local baffles, suction port and return entry. Mark the level at the heater if it differs from the sight glass during movement.',
+    record: ['Reservoir cycle level trace', 'Match the heater elevation and falling-level trip to the actual local minimum through the permitted machine cycle. Record the fluid grade, starting temperature and positions of the actuators at that minimum.'],
+  }],
+  ['drum-immersion-heaters', {
+    question: 'Can the same support bracket serve drums from two suppliers?',
+    answer: 'Compare rim height, bottom shape, wall taper and the opening on both drawings. Measure the heater bottom relative to the local floor at the extremes of bracket travel. Include the highest deposit expected before cleaning and the lowest fill during use.',
+    record: ['Drum bracket fit record', 'For each approved container, record the upper and lower installed elevations, active height, wall gap, sediment clearance and minimum liquid level. Confirm the heater stays secured through the normal transfer cycle.'],
+  }],
+  ['bayonet-tank-heaters', {
+    question: 'What should an insert-only quotation include for an existing tank sleeve?',
+    answer: 'Identify which parts remain attached to the vessel. Request the seated reach, active length, supports, terminal orientation and extraction method of the replacement. Include any platform or pipework that limits straight withdrawal or lifting access.',
+    record: ['Bayonet service and fit drawing', 'Match the insert identifier to the installed sleeve. Check the common datum, hot and cold clearances, heated overlap and removal path. Confirm which seals stay in service and obtain the approved maintenance procedure.'],
+  }],
   ['chemical-immersion-heaters', {
     question: 'What if the bath supplier gives a concentration range instead of one set of properties?',
     answer: 'Request density and specific heat for each intended formulation at its actual temperatures. Calculate warm-up for the cases that can occur together. The formulation requiring the most heat may differ from the one that limits corrosion resistance or allowable surface loading.',

@@ -387,7 +387,7 @@ export const coreChecks = {
   oilBatch: {
     product: 'oil-immersion-heaters',
     title: 'Oil tank warm-up including steel',
-    button: 'Estimate ideal batch duty',
+    button: 'Compare batch duty and full-on loading',
     fields: [
       ['volume', 'Initial oil volume (L)', 200, 0.001, 100000],
       ['density', 'Initial density (kg/L)', 0.85, 0.001, 10],
@@ -395,15 +395,23 @@ export const coreChecks = {
       ['steel', 'Heated steel mass (kg)', 60, 0, 100000],
       ['rise', 'Common temperature rise (°C)', 50, 0.001, 500],
       ['minutes', 'Warm-up time (min)', 60, 0.001, 10000],
+      ['loss', 'Mean warm-up loss (kW)', 0.5, 0, 100000],
+      ['rated', 'Power when fully on (kW)', 6, 0.001, 100000],
+      ['area', 'Active heated sheath area (cm²)', 3000, 0.001, 10000000],
     ],
-    calculate({ volume, density, cp, steel, rise, minutes }) {
+    calculate({ volume, density, cp, steel, rise, minutes, loss, rated, area }) {
       const mass = volume * density;
       const oil = mass * cp * rise / (60 * minutes);
       const tank = steel * 0.5 * rise / (60 * minutes);
+      const total = oil + tank;
+      const demand = total + loss;
+      const percent = demand / rated * 100;
+      const loading = rated * 1000 / area;
       return {
-        mass, oil, tank, total: oil + tank,
-        message: `Oil ≈ ${format(mass)} kg. Oil load ≈ ${format(oil)} kW plus steel ≈ ${format(tank)} kW. Total before losses ≈ ${format(oil + tank)} kW.`,
-        note: 'Steel at 0.50 kJ/(kg·K). Verify actual fluid properties, viscosity, circulation and sheath temperature.',
+        mass, oil, tank, total, demand, percent, loading,
+        message: `Oil ≈ ${format(mass)} kg. Oil load ≈ ${format(oil)} kW plus steel ≈ ${format(tank)} kW. Total before losses ≈ ${format(total)} kW. With losses ≈ ${format(demand)} kW (${format(percent)}% of full power). Full-on loading ≈ ${format(loading)} W/cm².` +
+          (percent > 100 + 1e-10 ? ' Required mean power exceeds full power.' : ''),
+        note: 'Steel at 0.50 kJ/(kg·K). Uniform active area. Check full-on loading at cold viscosity and actual circulation. The mean demand is not a control setting.',
       };
     },
   },
@@ -1022,6 +1030,9 @@ export const coreChecks = {
       ['lift', 'Maximum heater bottom height above floor (mm)', 20, 0, 100000],
       ['height', 'Heater bottom to highest active point, maximum (mm)', 215.9, 0.001, 100000],
       ['required', 'Specified minimum cover above active point (mm)', 25, 0.001, 100000],
+      ['variation', 'Downward travel from maximum mount height (mm)', 0, 0, 100000],
+      ['sludge', 'Maximum sediment depth (mm)', 8, 0, 100000],
+      ['gap', 'Required gap above sediment (mm)', 10, 0, 100000],
     ],
     calculate: drumCover,
   },
@@ -1501,7 +1512,9 @@ function loggerMemory({ channels, interval, hours, capacity }) {
   };
 }
 
-function drumCover({ level, lift, height, required }) {
+function drumCover({ level, lift, height, required, variation, sludge, gap }) {
+  if (variation > lift) throw new RangeError('Downward travel cannot exceed the mounting height above the floor.');
+  const lowerMargin = (micrometres(lift) - micrometres(variation) - micrometres(sludge) - micrometres(gap)) / 1000;
   const top = micrometres(lift) + micrometres(height);
   const cover = (micrometres(level) - top) / 1000;
   const minimum = (top + micrometres(required)) / 1000;
@@ -1509,9 +1522,9 @@ function drumCover({ level, lift, height, required }) {
   const status = cover < 0 ? `Highest active point is ${-cover} mm above the liquid.`
     : cover === 0 ? 'Liquid is level with the highest active point.' : `Liquid cover is ${cover} mm.`;
   return {
-    cover, margin, minimum,
-    message: `${status} Required geometric level is ${minimum} mm above the floor. ${margin < 0 ? `Cover shortfall is ${-margin} mm.` : `Extra cover is ${margin} mm.`}`,
-    note: 'Geometry only. Confirm heater-specific cover, level protection, drawdown and operating limits separately.',
+    cover, margin, minimum, lowerMargin,
+    message: `${status} Required geometric level is ${minimum} mm above the floor. ${margin < 0 ? `Cover shortfall is ${-margin} mm.` : `Extra cover is ${margin} mm.`} Sediment gap margin = ${lowerMargin} mm.`,
+    note: 'Negative margin means inadequate separation. Confirm heater-specific cover, level protection, drawdown and operating limits separately.',
   };
 }
 
