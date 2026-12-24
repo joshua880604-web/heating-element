@@ -21,6 +21,26 @@ export const purchaseReview = new Map([
     answer: 'Check the withdrawal direction from the flange face. A 650 mm slide-out assembly in an aisle with 580 mm clear to a pipe lacks 70 mm before any handling allowance. Send a side view with the pipe, cable tray, door swing and access side marked.',
     record: ['Service clearance drawing', 'Compare the maximum withdrawal envelope and access to each limit reset with the as-built duct. Include the cover, glands and nearby supports in the clearance check.'],
   }],
+  ['flanged-immersion', {
+    question: 'Which flange details should I send if the original nameplate is unreadable?',
+    answer: 'Start with the vessel nozzle drawing and equipment records. Include the facing, outside diameter, thickness, bolt circle, hole size and count, plus a section showing the gasket and finished bore. Ask the vessel owner to confirm the material, standard and rating from records before approving a replacement.',
+    record: ['Flange and nozzle comparison', 'Match the heater drawing to the nozzle revision. Record the applicable pressure and temperature conditions, facing, gasket seating dimensions, clearance through the nozzle and space to withdraw the complete assembly.'],
+  }],
+  ['screw-plug-immersion', {
+    question: 'Can I specify where the terminal box faces after the plug is sealed?',
+    answer: 'Mark the required cable entry direction and any obstructions on an end view. Check the range of final orientations allowed by the joint and ask whether an independently adjustable enclosure is available. Keep the sealing procedure and approved engagement unchanged.',
+    record: ['Screw plug seating and orientation check', 'Verify both thread designations, seal location, seated dimensional limits and terminal access. Record the approved assembly procedure and the specified joint test result.'],
+  }],
+  ['tri-clamp-immersion-heaters', {
+    question: 'What evidence should I request for a heater exposed to cleaning in place?',
+    answer: 'Specify the product, cleaning chemicals, concentrations, temperatures, contact times and rinse sequence. Request a wetted section drawing that shows the ferrule, gasket, welds and supports. Agree how drainage and cleaning coverage will be verified in the actual tank.',
+    record: ['Hygienic joint review', 'Match the delivered seal and ferrule to the approved drawing. Check the agreed surface finish records, gasket position, joint inspection and cleaning validation scope, including which parts any certificate covers.'],
+  }],
+  ['thermostatic-immersion-heaters', {
+    question: 'How should I specify a temperature tolerance for a heater with a built-in thermostat?',
+    answer: 'State the acceptable liquid temperature range, measurement location, minimum fill and agitation conditions. Define any permitted startup excursion separately from steady cycling. Request measured peaks and troughs under the agreed load and a separate review of the independent limit.',
+    record: ['Thermostat cycle and safety test', 'Identify the thermostat and sensor position. Match a time-stamped temperature trace to the power switching events. Keep the independent high-limit trip and reset results separate from normal controller cycling.'],
+  }],
   ['oil-immersion-heaters', {
     question: 'Can two heater banks share the same oil surface loading calculation?',
     answer: 'Only if power is distributed in proportion to active area. Request a breakdown for each independently switched bank. The first bank may be the only one energized while the oil is cold, so compare its full-on load with the permitted conditions at its own position.',

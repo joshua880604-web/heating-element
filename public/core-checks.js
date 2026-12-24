@@ -114,10 +114,15 @@ export const coreChecks = {
       const last = micrometres(end) - micrometres(into);
       const wallMargin = (first - micrometres(wall)) / 1000;
       const tipMargin = (last - micrometres(gap)) / 1000;
+      // A new element drawing can move both features equally relative to a fixed seat.
+      const minShift = -wallMargin || 0;
+      const maxShift = tipMargin;
+      const window = minShift > maxShift ? 'No common shift meets both minima.'
+        : `Drawing shift range = ${minShift} to ${maxShift} mm (positive inward).`;
       return {
-        wallMargin, tipMargin,
-        message: `Minimum first heat past wall = ${first / 1000} mm (margin ${wallMargin} mm). Minimum tip gap = ${last / 1000} mm (margin ${tipMargin} mm). Negative margins miss the specified minimum.`,
-        note: 'Independent extreme positions along one axis. Confirm thread engagement, sealing, liquid cover and other tolerances separately.',
+        wallMargin, tipMargin, minShift, maxShift,
+        message: `Minimum first heat past wall = ${first / 1000} mm (margin ${wallMargin} mm). Minimum tip gap = ${last / 1000} mm (margin ${tipMargin} mm). ${window}`,
+        note: 'For design review only. Shift both element features relative to the fixed plug seat, keeping tolerances unchanged. Never alter thread engagement to obtain clearance.',
       };
     },
   },
@@ -1299,10 +1304,13 @@ function airPulse({ flow, density, rise, on, cycle }) {
 function flangePull({ reach, head, extra, space }) {
   const required = micrometres(reach) + micrometres(head) + micrometres(extra);
   const margin = (micrometres(space) - required) / 1000;
+  const headBudget = (micrometres(space) - micrometres(reach) - micrometres(extra)) / 1000;
   const result = margin < 0 ? `Short by ${-margin} mm.` : `Remaining space = ${margin} mm.`;
+  const budget = headBudget < 0 ? 'Reach and handling allowance alone exceed the space.'
+    : `Maximum attached projection = ${headBudget} mm.`;
   return {
-    required: required / 1000, margin,
-    message: `Required axial space including allowance = ${required / 1000} mm. ${result}`,
+    required: required / 1000, margin, headBudget,
+    message: `Required axial space including allowance = ${required / 1000} mm. ${result} ${budget}`,
     note: 'Straight axial withdrawal only. Verify the full removal path, supports and lifting clearances on the service drawing.',
   };
 }
