@@ -126,7 +126,8 @@ if (orderCard) {
   button.hidden = false;
   button.addEventListener('click', async () => {
     const fields = orderCard.querySelectorAll('[data-order-fields] li');
-    const text = [
+    const localizedMail = orderCard.querySelector('[data-checklist-mail]');
+    const text = localizedMail ? new URL(localizedMail.href).searchParams.get('body') : [
       document.querySelector('.detail-hero h1').textContent,
       'Quantity',
       'Original part number (if replacing)',
@@ -135,17 +136,17 @@ if (orderCard) {
     ].join('\n\n');
     try {
       await navigator.clipboard.writeText(text);
-      status.textContent = 'Checklist copied. Paste it into your email or Technical requirements and fill in the details you know.';
+      status.textContent = orderCard.dataset.copied || 'Checklist copied. Paste it into your email or Technical requirements and fill in the details you know.';
     } catch {
       const manual = orderCard.querySelector('textarea') || document.createElement('textarea');
-      manual.setAttribute('aria-label', 'RFQ checklist for manual copying');
+      manual.setAttribute('aria-label', localizedMail ? orderCard.querySelector('h2').textContent : 'RFQ checklist for manual copying');
       manual.rows = 8;
       manual.readOnly = true;
       manual.value = text;
       status.after(manual);
       manual.focus();
       manual.select();
-      status.textContent = 'Automatic copying is unavailable. Copy the selected checklist below.';
+      status.textContent = orderCard.dataset.manual || 'Automatic copying is unavailable. Copy the selected checklist below.';
     }
   });
 }

@@ -39,6 +39,9 @@ if (form) {
       const result = localizedResult(form.dataset.localTool, values, locale);
       output.textContent = form.dataset.title + ' ≈ ' + result.formatted + ' ' + form.dataset.unit;
       const lines = inputs.map(input => input.labels[0].firstChild.textContent + ' = ' + input.value.trim());
+      const sample = Array.from(form.querySelectorAll('[data-example]')).some(button =>
+        button.dataset.example.split(' ').every((value, i) => readDecimal(value) === values[i]));
+      if (sample && form.dataset.sample) lines.unshift(form.dataset.sample);
       const estimate = [...lines,output.textContent].join('\n');
       link.href = url + '#' + new URLSearchParams({ estimate });
       link.hidden = false;

@@ -63,6 +63,8 @@ export function inquiryFields(lang) {
     <span><strong>${t(key)}</strong><span>${t(key+'Info')}</span>${key==='engineering' ? '<small>'+t('recommended')+'</small>' : ''}</span>
   </a>`;
   return {
+    quick: t('quick'),
+    technical: t('engineering'),
     choices: `<nav class="inquiry-choices" hidden aria-label="${t('choose')}">
       ${choice('quick-inquiry','quick','external')}${choice('engineering-rfq','engineering','ruler')}
     </nav>`,

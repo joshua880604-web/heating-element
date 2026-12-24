@@ -158,3 +158,47 @@ test('Russian and Ukrainian editions each cover exactly the same core product ID
   assert.deepEqual(inventory.uk.sort(),ids);
   assert.equal(catalogPages.size,8);
 });
+
+test('all 130 localized checklists share their fields with the correct quote option and mail draft', async () => {
+  const briefs = new Map();
+  const lists = new Set();
+  const forms = [];
+  await intl.publish(async (path, title, description, html, {loc,quoteProduct:id}) => {
+    if (path === loc.ask) {
+      forms.push({loc,html});
+      return;
+    }
+    if (!id) return;
+    const key = loc.lang + '/' + id;
+    const list = html.match(/<ul data-order-fields>(.*?)<\/ul>/)[1];
+    const fields = [...list.matchAll(/<li>(.*?)<\/li>/g)].map(m => m[1]);
+    assert.equal(new Set(fields).size, 5, key);
+    assert.ok(!lists.has(list), key);
+    lists.add(list);
+    const mail = html.match(/data-checklist-mail href="([^"]+)"/)[1];
+    assert.ok(mail.length <= 2000, key);
+    const draft = new URL(mail);
+    const lines = draft.searchParams.get('body').split('\r\n');
+    assert.ok(draft.searchParams.get('subject').includes(lines[0]));
+    assert.equal(lines[1], loc.t.quantity + ':');
+    assert.equal(lines[2], loc.t.country + ':');
+    assert.equal(lines.at(-1), root + path);
+    const inputs = lines.slice(3,-1).map(line => line.replace(/:$/, ''));
+    assert.deepEqual(inputs.slice(0,5), fields);
+    assert.equal(inputs.length, 7);
+    briefs.set(key, inputs);
+  });
+  assert.equal(briefs.size, 130);
+  assert.equal(forms.length, 5);
+  for (const {loc,html} of forms) {
+    assert.match(html, /data-product-brief hidden disabled/);
+    const options = [...html.matchAll(/<option value="([^"]+)" data-specs="([^"]+)"/g)];
+    assert.equal(options.length, 26);
+    for (const [,id,spec] of options) {
+      const key = loc.lang + '/' + id;
+      assert.deepEqual(spec.split(' · '), briefs.get(key), key);
+      briefs.delete(key);
+    }
+  }
+  assert.equal(briefs.size, 0);
+});

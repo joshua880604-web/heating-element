@@ -469,8 +469,9 @@ const sizingScript = '<script type="module" src="/product-sizing.js"></script>';
 function layout({ loc, path, title, description, body, trail, type, article, image, photos, items, terms, faq, quoteProduct }) {
   const t = loc?.t;
   const selected = lookup.get(quoteProduct);
+  const localMail = loc?.items.find(item => item.path === path)?.mail;
   const contactEmail = !loc && selected?.path === path
-    ? productEmail(selected, email, origin) : inquiryEmail;
+    ? productEmail(selected, email, origin) : localMail || inquiryEmail;
   const localNav = loc && ['home','catalog','tools'].map(k => [loc[k], t[k], p => p === loc[k] || (k === 'catalog' && p.startsWith(loc.catalog))]);
   const navigation = (localNav || nav).map(([href, name, active]) => `<a href="${href}"${active(path) ? ' aria-current="page"' : ''}>${name}</a>`).join('');
   const quoteHref = loc ? loc.ask + (quoteProduct ? '?product=' + quoteProduct : '') : quoteLink(quoteProduct);
@@ -518,7 +519,7 @@ ${intl.languages(path)}
     <div>${logo}<p>${escape(companyName)}<br><span lang="zh-CN">${escape(chineseCompanyName)}</span></p></div>
     ${loc ? `<nav aria-label="${t.catalog}"><strong>${t.catalog}</strong>${['heaters','probes','controls'].map(key=>`<a href="${loc.catalog}#${key}">${t[key]}</a>`).join('')}</nav>
     <nav aria-label="${t.menu}"><strong>${t.menu}</strong><a href="${loc.tools}">${t.tools}</a><a href="${quoteHref}">${t.ask}</a><a href="/products/" hreflang="en">${t.all}</a></nav>
-    <div class="footer-contact"><strong>${t.contact}</strong><address class="sales-contacts"><a href="mailto:${escape(email)}">${escape(email)}</a><a href="${whatsApp}">WhatsApp ${whatsAppNumber}</a></address></div>` : `
+    <div class="footer-contact"><strong>${t.contact}</strong><address class="sales-contacts"><a href="${escape(localMail || 'mailto:' + email)}">${escape(email)}</a><a href="${whatsApp}">WhatsApp ${whatsAppNumber}</a></address></div>` : `
     <nav aria-label="Product families"><strong>Products</strong><a href="/thermocouples/">Industrial Thermocouples</a><a href="/heating-elements/tubular-heaters/">Tubular Heaters</a><a href="/heating-elements/">Heating Elements</a></nav>
     <nav aria-label="Footer navigation"><strong>Explore</strong><a href="/applications/">Applications</a><a href="/guides/">Guides</a><a href="${calculatorsPath}">Calculators</a><a href="/glossary/">Glossary</a><a href="/about-us/">About Us</a><a href="${escape(quoteHref)}">Request a Quote</a></nav>
     <div class="footer-contact"><strong>Contact Sales</strong>${salesContacts(contactEmail)}</div>`}

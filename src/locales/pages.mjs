@@ -1,5 +1,7 @@
 import { ru } from './ru.mjs';
 import { uk } from './uk.mjs';
+import { quoteFamilyFor } from '../quote-products.mjs';
+import { productInquiry, prompts, reviewScope } from './inquiry.mjs';
 import { inquiryFields } from '../inquiry.mjs';
 import { selectionCases } from './selection-cases.mjs';
 import { comparisonValues, exampleTable, sourceTable } from './comparison.mjs';
@@ -62,7 +64,9 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
         : product.path.startsWith('/thermocouples/') ? 'probes' : 'controls';
       const tool = model(key,i);
       if (tool.fields.length !== values.length) throw new Error('Incomplete translation ' + id);
-      return {id,key,values,name,intro,review,spec,group,product,tool,scenario,path:catalog+route+'/', image:'/assets/'+product.image+'.webp'};
+      const path = catalog + route + '/';
+      const {fields, inputs, mail} = productInquiry(loc, name, spec, path, email, origin);
+      return {id,key,values,name,intro,review,fields,inputs,mail,group,product,tool,scenario,path, image:'/assets/'+product.image+'.webp'};
     });
     return {...loc, items};
   });
@@ -98,6 +102,8 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
   async function publish(page) {
     for (const loc of editions) {
       const {lang,t,home,catalog,tools,ask,items} = loc;
+      const inquiry = inquiryFields(lang);
+      const prompt = prompts[lang];
       const rfq = item => ask+'?product='+item.id;
       const localPage = (path,title,description,body,options={}) =>
         page(path,title,description,body,{...options,loc});
@@ -125,7 +131,7 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
           `<a class="spec-card locale-tool" href="${p.path}#calc"><p class="card-category">${p.tool.title} · ${p.tool.unit}</p><h3>${e(p.name)} ${icon('arrow')}</h3></a>`).join('')}</div></div></section>`).join(''),
         {type:'CollectionPage',trail:[[t.tools,tools]],items:items.map(p=>({name:p.tool.title+' · '+p.name,path:p.path+'#calc'}))});
       for (const item of items) {
-        const {id,key,name,values,group,product,tool,path,intro,review,spec,image} = item;
+        const {id,key,name,values,group,product,tool,path,intro,review,fields,mail,image} = item;
         const nf = n => n.toLocaleString(lang,{useGrouping:false,maximumFractionDigits:3});
         const result = localizedResult(key,values,lang).formatted+' '+tool.unit;
         const [question, interpretation, check] = item.scenario;
@@ -135,21 +141,37 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
         await localPage(path,pageTitle,intro,`
           <section class="detail-hero"><div class="container">${crumb(item)}<div class="detail-grid"><div>
             <p class="eyebrow">${t[group]}</p><h1>${e(name)}</h1><p class="intro-copy">${e(intro)}</p>
-            <div class="actions">${btn(t.ask,rfq(item))}${btn(t.example,'#calc','secondary')}</div></div>
+            <div class="actions product-inquiries">
+              ${btn(inquiry.quick,rfq(item)+'#quick-inquiry','primary','external')}
+              ${btn(inquiry.technical,rfq(item)+'#engineering-rfq','secondary','ruler')}
+            </div>
+            <p class="inquiry-route" data-nosnippet>${e(prompt.route)}</p>
+            <nav class="product-jumps" aria-label="${e(name)}"><a href="#rfq-checklist">${t.request}</a><a href="#calc">${t.example}</a></nav></div>
             <figure class="detail-image"${photoToneStyle(product)}><img src="${image}" alt="${e(name)}" width="512" height="512"></figure></div></div></section>
           <section class="section"><div class="container"><div class="spec-grid">
-            <article class="spec-card"><h2>${t.spec}</h2><p>${e(review)}</p><a class="card-action" href="${product.path}" hreflang="en">${t.full} ${icon('arrow')}</a></article>
-            <article class="spec-card"><h2>${t.request}</h2><ul><li>${e(spec)}</li><li>${group==='heaters'? t.heaterSpec:t.sensorSpec}</li><li>${t.docs}</li></ul></article>
+            <article class="spec-card"><h2>${t.spec}</h2><p>${e(review)}</p>
+              <p>${e(reviewScope(quoteFamilyFor(product).id, loc.i))}</p>
+              <a class="card-action" href="${product.path}" hreflang="en">${t.full} ${icon('arrow')}</a></article>
+            <article class="spec-card" id="rfq-checklist" data-order-card data-copied="${e(prompt.copied)}" data-manual="${e(prompt.manual)}">
+              <h2>${t.request}</h2>
+              <ul data-order-fields>${fields.map(field=>`<li>${e(field)}</li>`).join('')}</ul>
+              <p class="form-hint">${t.docs}</p>
+              <div class="actions">${btn(inquiry.technical,rfq(item)+'#engineering-rfq')}
+                <button type="button" class="button button-secondary" data-copy-order hidden>${e(prompt.copy)}</button>
+              </div>
+              <p class="order-email" data-nosnippet><a data-checklist-mail href="${e(mail)}">${e(prompt.mail)}</a> ${e(prompt.attach)}</p>
+              <p class="form-hint" data-order-status role="status"></p>
+            </article>
           </div>
           <section id="calc" class="spec-card local-calc"><div><p class="eyebrow">${t.example}</p><h2>${tool.title}</h2>
             <p class="local-formula">${e(tool.formula)}</p><p>A ≈ <strong>${result}</strong></p>${exampleTable(item,loc,second)}<p>${e(tool.note)}</p></div>
-            <form hidden data-local-tool="${key}" data-unit="${tool.unit}" data-title="${e(tool.title)}" data-invalid="${t.invalid}">
+            <form hidden data-local-tool="${key}" data-sample="${e(prompt.sample)}" data-unit="${tool.unit}" data-title="${e(tool.title)}" data-invalid="${t.invalid}">
               <div class="local-examples">${[values, second].map((inputs, index) =>
                 `<button type="button" class="button button-secondary" data-example="${inputs.map(nf).join(' ')}">${t.loadExample.replace('{id}',index ? 'B' : 'A')}</button>`
               ).join('')}</div>
               <div class="form-grid">${tool.fields.map(({label,symbol,u,min,max},n)=>`<label>${e(label)} · ${symbol} (${u})<input name="v${n}" inputmode="${min<0?'text':'decimal'}" data-low="${min}" data-high="${max}" value="${nf(values[n])}" required maxlength="18"><small>${max === 1e6 ? '≥ '+nf(min) : nf(min)+' – '+nf(max)} ${u}</small></label>`).join('')}</div>
               <p class="form-hint">${t.help}</p><button class="button button-primary">${t.calc}</button>
-              <output class="calculator-result" aria-live="polite"></output><a class="button button-secondary" href="${rfq(item)}" hidden>${t.use} ${icon('arrow')}</a>
+              <output class="calculator-result" aria-live="polite"></output><a class="button button-secondary calculator-quote" href="${rfq(item)}" hidden>${t.use} ${icon('arrow')}</a>
             </form></section>
           <section class="use-case local-case" aria-labelledby="case-title">
             <h2 id="case-title">${e(question)}</h2>
@@ -160,7 +182,6 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
           <section class="locale-related"><h2>${t.related}</h2>${cards(related)}</section></div></section>`,
           {image,quoteProduct:id,type:'ItemPage',trail:[[t.catalog,catalog],[name,path]]});
       }
-      const inquiry = inquiryFields(lang);
       await localPage(ask,t.ask,t.rfqIntro,heading(t.ask,t.inquiryIntro)+`
         <section class="section inquiry-section"><div class="container quote-grid">
           ${inquiry.choices}
@@ -168,9 +189,18 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
           <form id="inquiry-form" class="spec-card" hidden data-local-rfq data-email="${e(email)}" data-whatsapp="${whatsApp}">
             ${inquiry.required}
             <div class="form-grid">
-              <label class="full">${t.product} *<select name="product" required><option value="">${t.chooseProduct}</option><option value="other">${t.other}</option>${items.map(p=>`<option value="${p.id}">${e(p.name)}</option>`).join('')}</select></label>
+              <label class="full">${t.product} *<select name="product" required><option value="">${t.chooseProduct}</option><option value="other">${t.other}</option>${items.map(p=>`<option value="${p.id}" data-specs="${e(p.inputs.join(' · '))}">${e(p.name)}</option>`).join('')}</select></label>
               ${inquiry.estimate}
-              <label class="full"><span data-quick-label="${inquiry.message} *">${t.requirements} *</span><textarea name="requirements" rows="7" required maxlength="6000"></textarea></label>
+              <p class="full form-hint" data-brief-excluded hidden>${e(prompt.excluded)}</p>
+              <fieldset class="full product-brief" data-product-brief hidden disabled>
+                <legend class="sr-only">${e(prompt.brief)}</legend>
+                <details class="quote-details"><summary>${e(prompt.brief)} <span data-brief-name></span></summary>
+                  <p class="form-hint">${e(prompt.hint)}</p>
+                  <div class="form-grid" data-brief-fields></div>
+                </details>
+              </fieldset>
+              <label class="full"><span data-quick-label="${inquiry.message} *">${t.requirements} *</span><textarea name="requirements" aria-describedby="requirements-help" rows="7" required maxlength="6000"></textarea></label>
+              <p class="full form-hint" data-engineering id="requirements-help">${e(prompt.help)}</p>
               <label><span>${t.name}<span data-engineering> *</span></span><input autocomplete="name" name="name" maxlength="150" required></label>
               <label>${t.email} *<input autocomplete="email" name="email" maxlength="150" type="email" required></label>
               ${inquiry.engineering}

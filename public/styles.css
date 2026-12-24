@@ -2290,6 +2290,12 @@ html:has([data-glossary]) {
 .product-inquiries {
   margin-top: 20px;
 }
+html:not([lang=en]) :is(.product-inquiries, [data-order-card]) .button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding-inline: 12px;
+  max-width: 100%;
+}
 .inquiry-route,
 .order-email {
   margin-top: 12px;
