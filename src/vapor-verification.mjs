@@ -1,0 +1,77 @@
+export const vaporVerification = [
+  ['steam-generator-heating-elements', [
+    'Can the same element bank meet demand with colder feedwater?',
+    ['The ', ['Spirax Sarco boiler rating guide', 'https://www.spiraxsarco.com/learn-about-steam/the-boiler-house/boiler-ratings'],
+      ' distinguishes reference evaporation from actual duty. The example below uses the liquid and vapor enthalpy columns of ', ['NISTIR 5078, Table 1', 'https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf'],
+      '. For a pressurized feed stream use its actual inlet properties.'],
+    {
+      anchor: 'generator-enthalpy-duty', sizingTool: 'generatorDuty',
+      answer: 'Compare the net heat available with the enthalpy increase per kilogram of steam. A fall in condensate return can lower the feed temperature enough to miss the production target even with all heater stages operating.',
+      table: [
+        ['Illustrative duty at 60 kW net and 85 kg/h demand', 'Dry saturated outlet at 150 °C and 0.47616 MPa absolute'],
+        ['Steam property', 'Use the vapor enthalpy of 2,745.9 kJ/kg. The latent heat alone omits the energy needed to bring the incoming liquid to saturation.'],
+        ['20 °C feed, approximately 83.91 kJ/kg', 'Each kilogram needs 2,661.99 kJ. At 216,000 kJ/h the generator supplies about 81.14 kg/h. The target would require 62.85 kW net.'],
+        ['80 °C feed, approximately 335.01 kJ/kg', 'The rise falls to 2,410.89 kJ/kg. The same net input now supports about 89.59 kg/h, leaving 4.59 kg/h above demand.'],
+      ],
+      selectionCase: 'If steam delivery drops after a change to the return line, compare feed temperature at the generator, condensate return fraction, blowdown and the power of the stages actually enabled. Check the element bank drawing before proposing a larger connected load.',
+      tableNote: 'Steam rate in kg/h = 3,600 × net kW / (outlet enthalpy − inlet enthalpy). The example uses saturated-liquid values as feed approximations. Deduct heat loss and the net heat carried away by blowdown once. Exclude warm-up time. This calculation does not establish a pressure rating.',
+      links: [['Compare the published evaporation basis', '#steam-element-feedwater-and-capacity-basis'], ['Review the generator connection', '#selection-checklist']],
+    },
+  ]],
+  ['steam-humidifier-heating-elements', [
+    'How much steam must reach the duct at peak dry air flow?',
+    ['The ', ['Condair Nortec RS engineering manual, section 5', 'https://www.condairgroup.com/downloads/manuals-na/rs/2596995-a-rs-series-engineering-manual.pdf'],
+      ' separates the base air load, moisture exchange with materials and distribution losses. Use the humidity ratios described in the ', ['ASHRAE humidifiers chapter', 'https://handbook.ashrae.org/Handbooks/S16/IP/S16_Ch22/s16_ch22_ip.aspx'],
+      ' for the two air states being compared.'],
+    {
+      anchor: 'humidifier-air-load', sizingTool: 'humidifierLoad',
+      answer: 'Multiply the dry air mass crossing the selected boundary each hour by the increase in grams of water per kilogram of dry air. Divide by 1,000 for kg/h. Add only moisture uptake and line losses outside that balance.',
+      table: [
+        ['Example moisture balance', 'Steam required per hour'],
+        ['2,400 kg/h of dry air from 4 to 8 g/kg', '2,400 × (8 − 4) / 1,000 = 9.6 kg/h. A relative humidity reading such as 40% cannot be entered as 40 g/kg.'],
+        ['Materials take up another 0.6 kg/h', 'The space needs 10.2 kg/h delivered during this period. Omit this allowance if the measured load already includes it.'],
+        ['1.2 kg/h condenses in the steam line', 'The chamber must generate 11.4 kg/h. Condensate returned to the tank can save heat, but that portion did not reach the air as vapor.'],
+      ],
+      selectionCase: 'For an outside-air balance use outside-air mass and the outside-to-room humidity ratio change. For a duct measurement use total dry air flow and the measured inlet-to-outlet change across the humidifier. Adding both results counts the same moisture twice.',
+      tableNote: 'Use concurrent air states at the project pressure. If the room stays dry despite adequate measured generation, inspect condensate drainage, distribution and duct absorption distance before requesting more heater kW. Check the resistive chamber and feedwater duty separately.',
+      links: [['Match the resistance element to its chamber', '#selection-checklist']],
+    },
+  ]],
+  ['autoclave-heating-elements', [
+    'Do the pressure gauge and heater drawing use the same pressure reference?',
+    ['The ', ['WIKA pressure reference guide', 'https://blog.wika.com/en/knowhow/difference-between-gauge-pressure-and-absolute-pressure-measurement'],
+      ' distinguishes ambient-referenced gauges from absolute instruments. The calculator uses ', ['IAPWS-IF97, region 4, equation 31', 'https://iapws.org/public/documents/UWTF-/IF97-Rev.pdf'],
+      ' for the pure water saturation reference.'],
+    {
+      anchor: 'autoclave-pressure-reference', sizingTool: 'steamPressureBasis',
+      answer: 'For a vented gauge, add the local atmospheric pressure to the gauge reading once. If the instrument already reports absolute pressure, use that reading directly in a steam table. Keep jacket, chamber and generator readings separate.',
+      table: [
+        ['Example instrument records', 'How to compare the entries'],
+        ['100 kPa gauge with 100 kPa ambient', 'The absolute pressure is 200 kPa. The pure water saturation reference is about 120.21 °C.'],
+        ['Same gauge reading with 90 kPa ambient', 'The absolute pressure is now 190 kPa. The reference changes to about 118.60 °C. Use local station pressure rather than a weather report corrected to sea level.'],
+        ['Transmitter already marked 200 kPa absolute', 'At 100 kPa ambient it agrees with the first gauge. Adding ambient a second time would produce an incorrect 300 kPa entry.'],
+      ],
+      selectionCase: 'If two records disagree, check the instrument tag, pressure unit, zero reference and tap location. Compare readings from the same space and timestamp. Trapped air contributes to total pressure, so the actual steam partial pressure can differ.',
+      tableNote: 'The examples compare instruments only. The equation assumes pure water at equilibrium. It cannot establish actual sheath temperature, component ratings or process acceptance. Obtain the approved assembly pressure and temperature limits from the equipment documentation.',
+      links: [['Check the original flange and generator interface', '#selection-checklist']],
+    },
+  ]],
+  ['distiller-heating-elements', [
+    'How much water remains after a batch distiller switches off?',
+    ['The ', ['Megahome distiller care guide', 'https://megahome.com.tw/en-ae/blogs/knowledge/how-to-clean-and-descale-a-water-distiller'],
+      ' explains why mineral residue remains in the boiling chamber. Compare the mass left after cooling with the mass inferred at switch-off. Heat stored in the chamber and element can continue to evaporate water.'],
+    {
+      anchor: 'distiller-coast-loss',
+      answer: 'Subtract water vaporized during heating and any additional evaporation after power stops from the original charge. Use the required residual mass for the actual chamber and element profile. A full receiver alone cannot confirm liquid coverage.',
+      table: [
+        ['Illustrative 4 kg charge with a 1 kg required minimum', 'Residual mass and ideal concentration'],
+        ['3.2 kg vaporized by switch-off', '0.8 kg remains. The ideal dissolved concentration is 4 / 0.8 = 5 times the initial value. The batch is already 0.2 kg below the example minimum.'],
+        ['Another 0.1 kg vaporizes while cooling', 'The final mass is 0.7 kg and the shortfall grows to 0.3 kg. The ideal factor reaches 4 / 0.7 ≈ 5.71 before precipitation.'],
+        ['Allow for continued evaporation', 'The mass balance permits at most 4 − 1 − 0.1 = 2.9 kg of evaporation before switch-off. At that boundary there is no additional margin for measurement error.'],
+      ],
+      selectionCase: 'For a replacement with a different bend height, request a revised relationship between water mass and level with the element installed. Compare the scale line with the highest active point. Use documented measurements from the equipment maker if the hot chamber cannot be safely measured.',
+      tableNote: 'The calculation assumes no makeup, drain loss or liquid carryover. A result below the required minimum calls for equipment review. Keep the original protective controls in service. Follow the manufacturer’s cooling, inspection and cleaning instructions.',
+      links: [['Calculate the residual charge and concentration', '#distiller-residual-charge'], ['Compare the chamber and seal', '#selection-checklist']],
+    },
+  ]],
+];

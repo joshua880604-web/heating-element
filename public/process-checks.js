@@ -113,18 +113,24 @@ export const processChecks = {
     button: 'Check batch endpoint',
     fields: [
       ['fill', 'Starting liquid mass (kg)', 4, 0.001, 100000],
-      ['removed', 'Total water vaporized (kg)', 3.2, 0, 100000],
+      ['removed', 'Water vaporized up to switch-off (kg)', 3.2, 0, 100000],
+      ['coast', 'Further evaporation after switch-off (kg)', 0.1, 0, 100000],
       ['minimum', 'Required liquid remaining (kg)', 1, 0.001, 100000],
     ],
-    calculate({ fill, removed, minimum }) {
+    calculate({ fill, removed, minimum, coast }) {
       if (removed >= fill) throw new RangeError('The batch must retain liquid. Check evaporation and initial charge.');
       if (minimum > fill) throw new RangeError('The starting charge is below the specified minimum.');
       const left = ticks(fill) - ticks(removed);
       const factor = ticks(fill) / left;
       const reserve = (left - ticks(minimum)) / 1000;
-      return { remaining: left / 1000, factor, reserve,
-        message: `Liquid remaining = ${left / 1000} kg. Ideal dissolved concentration ≈ ${fmt(factor)}× initial. ${reserve < 0 ? 'Below the specified minimum by ' + -reserve + ' kg.' : 'Mass above the minimum = ' + reserve + ' kg.'}`,
-        note: 'Closed batch mass balance with only water leaving as vapor. Assumes no refill, liquid carryover or precipitation. Verify actual minimum level and protective cutouts separately.' };
+      const final = left - ticks(coast);
+      const limit = (ticks(fill) - ticks(minimum) - ticks(coast)) / 1000;
+      if (final <= 0) throw new RangeError('No liquid would remain after further evaporation. Review the measured losses and low-water protection.');
+      const finalReserve = (final - ticks(minimum)) / 1000;
+      const finalFactor = ticks(fill) / final;
+      return { remaining: left / 1000, factor, reserve, finalMass: final / 1000, finalFactor, finalReserve, limit,
+        message: `At switch-off = ${left / 1000} kg (${fmt(factor)}× initial). After further evaporation = ${final / 1000} kg (${fmt(finalFactor)}× initial). ${finalReserve < 0 ? 'Below the specified minimum by ' + -finalReserve + ' kg.' : 'Final margin = ' + finalReserve + ' kg.'} ${limit < 0 ? 'Even the starting charge lacks the required reserve.' : 'Maximum evaporation before switch-off by mass balance = ' + limit + ' kg.'}`,
+        note: 'Ideal concentration factors for nonvolatile solutes. Only water leaves as vapor. Assumes no refill, liquid carryover or precipitation. Verify actual minimum level and protective cutouts separately.' };
     },
   },
   armorSweep: {

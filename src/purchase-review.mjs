@@ -1,6 +1,26 @@
 // One decision before ordering and one item of evidence to request at acceptance.
 // These are buyer checks, independent of factory capability or certification claims.
 export const purchaseReview = new Map([
+  ['steam-generator-heating-elements', {
+    question: 'Which steam demand should I use when condensate return varies by shift?',
+    answer: 'Pair the steam flow and feed temperature measured during the same interval. Compare a normal return period with a cold makeup period and record the available heater stages in both. Identify whether each quoted kW figure is electrical input or useful heat.',
+    record: ['Generator duty comparison', 'Log feed temperature, outlet pressure with its reference, steam demand, enabled circuits, measured power and blowdown for the two operating periods. Identify the steam table used for both enthalpies.'],
+  }],
+  ['steam-humidifier-heating-elements', {
+    question: 'Can I order a heater bank from a duct airflow figure in m³/h?',
+    answer: 'Supply the inlet air temperature, humidity and pressure as well as the measured volume flow. The designer needs specific volume per kilogram of dry air to convert that flow into dry air mass. Identify the outdoor air fraction and the steam distribution route.',
+    record: ['Humidifier moisture balance', 'Record the air measurement locations, dry air mass flow, humidity ratios, condensate loss and measured chamber output. Attach the element stage diagram and identify any high-limit interruptions.'],
+  }],
+  ['autoclave-heating-elements', {
+    question: 'Does a pressure reading on the front panel identify the heater flange rating?',
+    answer: 'Trace that display to its transmitter. The heater may sit in a separate generator with a different pressure boundary. Request the generator drawing, approved design conditions and mating flange data for the exact part revision.',
+    record: ['Pressure instrument and flange cross-check', 'Match the element tag to its vessel and nozzle. Record the transmitter tag, pressure reference, units and measurement location alongside the design limits, facing and seal details.'],
+  }],
+  ['distiller-heating-elements', {
+    question: 'Why can two replacement tubes leave different scale patterns at the same batch volume?',
+    answer: 'Compare the elevation and length of each active leg, its clearance from the chamber floor and the actual water level at the end of the batch. A change in displacement or active span can move the heated surface relative to the final waterline.',
+    record: ['Distiller end-of-batch record', 'Document the initial charge, cooled residual mass, collected distillate and any known losses. Attach the installed tube profile and a photograph of the deposit pattern before approved cleaning.'],
+  }],
   ['deep-fryer-heating-elements', {
     question: 'Can I compare recovery logs from two fryers with different sensor positions?',
     answer: 'Identify both sensing points on the oil well drawing. Repeat the same approved batch test with a reference probe at a common position clear of the tube and basket. Keep the control probe and safety limit in their original positions.',
