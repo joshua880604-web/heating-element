@@ -941,6 +941,33 @@ svg.photo-filters {
 .spec-card li::marker {
   color: var(--accent-dark);
 }
+.product-choice {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: .92rem;
+}
+.product-choice a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding-block: 6px;
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.product-choice a:hover {
+  color: var(--ink);
+}
+.product-choice svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
 .product-selection {
   margin-top: 28px;
 }

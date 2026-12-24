@@ -1,5 +1,6 @@
 import { inquiryFields } from './inquiry.mjs';
 import { serviceReviews, servicePrompt } from './service-reviews.mjs';
+import { choiceFor } from './product-choices.mjs';
 import { orderChecks, orderFields } from './order-checks.mjs';
 import { sourceForAnswer } from './answer-sources.mjs';
 import { decisionEvidence } from './decision-evidence.mjs';
@@ -949,6 +950,7 @@ for (const product of products) {
   const opening = lead ?? entrySelectionReference;
   const answerSource = sourceForAnswer(product.id, opening);
   const order = orderChecks.get(product.id);
+  const choice = choiceFor(product, lookup);
   if (!order || order.anchor !== opening[2].anchor) throw new Error(`Review order check for ${product.id}`);
   const capacity = productionCapacity.find(([category]) => category === productCapacityCategories.get(product.id));
   const comparisonReference = productSectionWithAnchor(product.comparison, 'fit-comparison');
@@ -1007,7 +1009,13 @@ for (const product of products) {
   ${product.comparisonBeforeSpecs ? comparison : ''}
   ${sectionHead('', 'Specifications and Ordering', order.check, 'specifications')}
   <div class="spec-grid">
-    <article class="spec-card"><h3>Configuration Options</h3><ul>${product.options.map(item => `<li>${escape(item)}</li>`).join('')}</ul></article>
+    <article class="spec-card"><h3>Configuration Options</h3>
+      <ul>${product.options.map(item => `<li>${escape(item)}</li>`).join('')}</ul>
+      <div class="product-choice">
+        <p>${escape(choice.question)}</p>
+        <a href="${escape(choice.target.path)}">${escape(choice.target.name)} ${icon('arrow')}</a>
+      </div>
+    </article>
     <article class="spec-card" id="rfq-checklist" data-order-card><h3>Include in Your RFQ</h3>
       <ul data-order-fields>${orderFields(product).map(item => `<li>${escape(item)}</li>`).join('')}</ul>
       <p class="form-hint">Add quantity and any original part number or label photo. Leave unknowns blank.</p>

@@ -482,7 +482,7 @@ export const products = [
       ['Can you quote an industrial oven heating element from an existing part?', 'Send an overall photo, electrical nameplate or original part reference, and measured tube profile, hole spacing and terminal positions. Include heated and unheated lengths if available and describe oven temperature and airflow.'],
       ['What is the difference between a plain and finned oven heater?', 'A plain tubular element transfers heat from its sheath. A finned tubular element adds surface area for a moving air stream. Review the air path, minimum airflow, mounting space and required heat output before choosing a construction.'],
     ],
-    related: ['tubular-heaters', 'electric-grill-heating-elements', 'finned-tubular-heaters', 'duct-heaters', 'high-temperature'],
+    related: ['tubular-heaters', 'industrial-oven-thermocouples', 'finned-tubular-heaters', 'duct-heaters', 'high-temperature'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
@@ -513,7 +513,7 @@ export const products = [
       ['How do I specify a grill with multiple heating zones?', 'Provide a wiring diagram and label each independently controlled circuit on the drawing. Give the voltage across that circuit and its power. Mark the area each zone should heat and the clearance to the cooking surface.'],
       ['Will another grill element with the same voltage and wattage fit?', 'Check the mounting hole centers, tube envelope, support locations, terminal projection and heated span against the installed drawing. All of these affect fit and heat distribution, even with identical electrical ratings.'],
     ],
-    related: ['tubular-heaters', 'industrial-oven-heating-elements', 'deep-fryer-heating-elements', 'food-steamer-heating-elements'],
+    related: ['tubular-heaters', 'industrial-oven-heating-elements', 'electric-smoker-heating-elements', 'electric-stove-coil-heating-elements'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density', 'heating-element-resistance'],
   },
   {
@@ -568,7 +568,7 @@ export const products = [
       ['What determines whether a replacement sauna element will fit?', 'Compare the tube and bends, support and terminal positions, and clearances with the installed drawing. Confirm the original element rating and the stove manufacturer’s service requirements before ordering.'],
       ['Why does the same sauna heater element list different wattages at 208 V and 240 V?', 'For the same resistance, electrical power changes with the square of the voltage. Use the published power at the actual voltage across that element. Refer to the stove parts list and wiring diagram for the permitted combinations.'],
     ],
-    related: ['tubular-heaters', 'industrial-oven-heating-elements', 'finned-tubular-heaters'],
+    related: ['tubular-heaters', 'temperature-limit-controllers', 'high-temperature-lead-wire'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
@@ -859,7 +859,7 @@ export const products = [
       ['What do I need to quote a replacement deep fryer element?', 'Provide the fryer model or original part number, an element photo, tube profile and mounting dimensions, oil well depth, original rating and lead or terminal layout.'],
       ['Why do the heated span and minimum oil level matter?', 'Oil carries heat away from the active sheath. Show the profile, cold ends and minimum oil level so the heated surface, placement and surface loading can be reviewed together.'],
     ],
-    related: ['oil-immersion-heaters', 'immersion-heaters', 'steam-table-heating-elements', 'pid-temperature-controllers'],
+    related: ['oil-immersion-heaters', 'immersion-heaters', 'capillary-thermostats', 'pid-temperature-controllers'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
   },
   {
@@ -1029,7 +1029,7 @@ export const products = [
       ['What is needed to quote an electric water boiler element?', 'Send the boiler model or drawing, a photo or original part marking, port and insertion dimensions, electrical rating and operating water conditions. Include the required sealing interface.'],
       ['What should the installed drawing show?', 'Show the mounting face, heated length, lowest operating water level and clearance around the element. Include space to remove it and any specified pressure and temperature conditions.'],
     ],
-    related: ['coffee-machine-heating-elements', 'copper-immersion-heaters', 'tankless-water-heater-elements', 'immersion-heaters', 'screw-plug-immersion', 'flanged-immersion', 'thermostatic-immersion-heaters', 'autoclave-heating-elements'],
+    related: ['coffee-machine-heating-elements', 'copper-immersion-heaters', 'tankless-water-heater-elements', 'immersion-heaters', 'screw-plug-immersion', 'flanged-immersion', 'thermostatic-immersion-heaters', 'commercial-dishwasher-heating-elements'],
     guides: [
       ["heating-element-resistance", "cold-and-insulation-resistance", "Distinguish rated resistance, cold resistance and insulation tests"],'immersion-heater-sizing', 'heating-element-watt-density'],
   },
@@ -1064,7 +1064,7 @@ export const products = [
       ['What information identifies a replacement tankless element?', 'Send the equipment model, original element marking and drawing or photos. Include the sealing and mounting dimensions, electrical rating and terminal layout.'],
       ['Why is minimum water flow needed in a tankless heater inquiry?', 'Water flow affects heat removal from the element. Provide the minimum specified by the equipment manufacturer and the protection requirements for low-flow conditions.'],
     ],
-    related: ['water-boiler-heating-elements', 'immersion-heaters', 'circulation-heaters', 'thermostatic-immersion-heaters'],
+    related: ['water-boiler-heating-elements', 'immersion-heaters', 'circulation-heaters', 'industrial-inline-water-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
   },
   {
@@ -1094,7 +1094,7 @@ export const products = [
       ['Which dimensions should I send for a distiller element?', 'Send the mount and gasket geometry, tube diameter and profile, distance to the furthest bend, terminal position and minimum operating water level. Include the nameplate rating.'],
       ['Why include feedwater and descaling details?', 'Deposits and cleaning solutions affect the sheath and heat transfer. Specify the feedwater, usual scale conditions and cleaning method so the construction can be reviewed for the application.'],
     ],
-    related: ['immersion-heaters', 'water-boiler-heating-elements', 'coil-immersion-heaters', 'autoclave-heating-elements'],
+    related: ['immersion-heaters', 'water-boiler-heating-elements', 'coil-immersion-heaters', 'steam-generator-heating-elements'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
   },
   {
@@ -1345,7 +1345,7 @@ export const products = [
         },
       ],
     },
-    related: ['type-k', 'strip-heaters', 'coil-heaters'],
+    related: ['pellet-stove-igniters', 'strip-heaters', 'coil-heaters'],
     guides: [
       ["choose-a-heating-element", "cartridge-heater-bore-and-diameter-tolerance-stack", "Cartridge Heater Mounting: Combine Bore and Heater Diameter Limits"],
       ['choose-a-heating-element', 'cartridge-heater-installation', 'Check bore fit and cartridge heater installation'],
@@ -1388,7 +1388,7 @@ export const products = [
       ['How should I measure a square cartridge heater?', 'Give dimensions across both pairs of flat faces, the length and corner radii. Measure the finished pocket separately and include its tolerance.'],
       ['What else do I need for a replacement quote?', 'Send the installed depth, heated and cold lengths, voltage, watts, lead arrangement and tool operating conditions. Include a drawing or photos of the original part.'],
     ],
-    related: ['cartridge-heaters', 'right-angle-cartridge-heaters', 'split-sheath-cartridge-heaters', 'strip-heaters'],
+    related: ['cartridge-heaters', 'right-angle-cartridge-heaters', 'split-sheath-cartridge-heaters', 'miniature-cartridge-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
   },
   {
@@ -1437,7 +1437,7 @@ export const products = [
       ['What should I include for a replacement ceramic cartridge heater?', 'Send a drawing or clear photos of the original body and markings. Include body profile, mounting dimensions, voltage, power, lead length and operating conditions.'],
       ['Does ceramic cartridge heater specify the electrical behavior?', 'Identify the original heater circuit and the intended power or resistance. The ceramic construction and the electrical behavior are both specified for the equipment.'],
     ],
-    related: ['cartridge-heaters', 'miniature-cartridge-heaters', 'ptc-ceramic-heaters', 'high-temperature-lead-wire'],
+    related: ['cartridge-heaters', 'pellet-stove-igniters', 'ptc-ceramic-heaters', 'high-temperature-lead-wire'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
   },
   {
@@ -1467,7 +1467,7 @@ export const products = [
       ['What measurements identify a replacement finned cartridge heater?', 'Send the body diameter and length, fin diameter and pitch, unheated lead end, and mount. Include airflow conditions and the original electrical rating.'],
       ['When should I compare a finned tubular heater?', 'Review available space and connection access. A straight finned cartridge places its leads at one end, and finned tubular elements can follow a formed profile. Send the air path and mounting envelope for either configuration.'],
     ],
-    related: ['cartridge-heaters', 'finned-tubular-heaters', 'duct-heaters', 'high-temperature-lead-wire'],
+    related: ['cartridge-heaters', 'finned-tubular-heaters', 'duct-heaters', 'finned-strip-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
@@ -1600,7 +1600,7 @@ export const products = [
       ['Can I replace a standard cartridge heater with a split-sheath heater?', 'Send the original part dimensions, measured bore and operating conditions for review. Confirm the heated span, electrical rating, lead exit and available removal space.'],
       ['How do I check the cold clearance on a nominal 1/2 in split-sheath cartridge?', 'Confirm the exact manufacturer and size designation. Use the listed cold sheath diameter and the actual finished bore for the clearance calculation. The allowance and dimensions depend on the cartridge design.'],
     ],
-    related: ['cartridge-heaters', 'high-density-cartridge-heaters', 'cartridge-heaters-with-thermocouple'],
+    related: ['cartridge-heaters', 'high-density-cartridge-heaters', 'square-cartridge-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
@@ -1707,7 +1707,7 @@ export const products = [
       ['Can two cartridges of the same size have different ratings?', 'Yes. Match the stated voltage and wattage to the controller and power supply, then confirm the hot zone, bore fit, wire insulation and connector for the installed assembly.'],
       ['Can I check if a 40 W hotend cartridge is 12 V or 24 V with a resistance reading?', 'Use the marking and part reference first. With the cartridge disconnected, compare resistance against the manufacturer’s range for that exact part. For the E3D 40 W examples, the two ranges do not overlap. Verify the part before applying power if the marking is missing or the reading is unexpected.'],
     ],
-    related: ['cartridge-heaters', 'miniature-cartridge-heaters', 'high-temperature-lead-wire'],
+    related: ['cartridge-heaters', 'miniature-cartridge-heaters', 'dc-cartridge-heaters'],
     guides: ['heating-element-watt-density', 'choose-a-heating-element'],
   },
   {
@@ -1814,7 +1814,7 @@ export const products = [
       ] },
     ],
     use: 'Common applications include injection molding barrels, extrusion equipment and nozzles.',
-    related: ['coil-heaters', 'type-j', 'crankcase-heaters'],
+    related: ['coil-heaters', 'pid-temperature-controllers', 'crankcase-heaters'],
     guides: [
       ['choose-a-heating-element', 'mount-contact-heaters', 'Check band heater mounting and contact'],
     ],
@@ -1912,7 +1912,7 @@ export const products = [
       ['What should I send for replacement extruder heater bands?', 'Send the original ratings, measured barrel diameter and zone widths, and photos of the cutouts, clamp and terminals. Identify which zones the replacement covers and any changes in cooling or wiring.'],
       ['Should I specify one band or separate sections for a zone?', 'Use the equipment drawing to identify installation access, clamp positions and heat coverage. Specify the total load and how each section is connected so the configuration can be reviewed.'],
     ],
-    related: ['band-heaters', 'mica-band-heaters', 'ceramic-band-heaters', 'nozzle-band-heaters', 'bolt-on-thermocouples', 'cast-barrel-extrusion-heaters'],
+    related: ['band-heaters', 'mica-band-heaters', 'ceramic-band-heaters', 'nozzle-band-heaters', 'retractable-melt-bolt-thermocouples', 'cast-barrel-extrusion-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
   },
   {
@@ -2035,7 +2035,7 @@ export const products = [
       ['What should I send to quote a cast iron heating plate?', 'Send the finished outline and mating-part drawing, including thickness, flatness, mounting holes and the heated area. Add the supply and wattage, temperature cycle and terminal locations.'],
       ['How do I specify temperature uniformity across the plate?', 'Define the working area, the allowed variation and the conditions for checking it, including the load, sensor positions and the time allowed to settle. Share the mounting and insulation details because they affect how heat moves through the assembly.'],
     ],
-    related: ['cast-in-aluminum-heaters', 'hot-plate-heating-elements', 'tubular-heaters', 'strip-heaters', 'surface-mount-rtd-probes'],
+    related: ['cast-in-aluminum-heaters', 'hot-plate-heating-elements', 'ring-heaters', 'strip-heaters', 'surface-mount-rtd-probes'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
   },
   {
@@ -2323,7 +2323,7 @@ export const products = [
       ['What affects the response of a needle thermocouple?', 'The sheath diameter, junction construction, medium and insertion affect response. Include actual contact conditions and the response target so the assembly can be reviewed for the measurement.'],
       ['Can a narrow needle tip pass through a deep guide?', 'Compare the maximum diameter and length of the reduced section with the clear guide bore and depth. Include the length needed beyond the guide to reach the intended sensing point.'],
     ],
-    related: ['type-k', 'fine-wire-thermocouples', 'thermocouple-connectors'],
+    related: ['type-k', 'fine-wire-thermocouples', 'handheld-thermocouple-probes'],
     guides: ['thermocouple-types', 'grounded-vs-ungrounded-thermocouples'],
   },
   {
@@ -2634,7 +2634,7 @@ export const products = [
       ['What determines the working temperature range of a Type R probe?', 'Review the process atmosphere, exposure time, protection tube, insulation, and temperatures at the mount and connection. The ITS-90 reference interval describes the electrical signal. The assembly is reviewed against the installed conditions.'],
       ['How do I identify Type R wire color and polarity?', 'Find the cable designation and color standard on the assembly documentation. Confirm the wire polarity at the Type R instrument and check the allowed temperature at the transition to the extension or compensating cable.'],
     ],
-    related: ['type-s', 'type-b', 'high-temperature', 'sensor-accessories'],
+    related: ['type-s', 'type-b', 'high-temperature', 'platinum-thermocouple-wire'],
     guides: ['thermocouple-types', 'thermocouple-wire-color-code', 'how-thermocouples-work'],
   },
   {
@@ -2665,7 +2665,7 @@ export const products = [
       ['What details should I send for a Type B thermocouple with a connection head?', 'Show the head position, cable entry, service clearance and connection temperature on the drawing. Include the Type B controller or transmitter, approved wiring specification, and mounting and insertion dimensions.'],
       ['How should I specify a Type B ceramic protection tube?', 'Provide the furnace atmosphere, continuous and peak temperatures, thermal cycling, tube diameter, insertion depth and orientation. Show support points and any exposed span so the probe construction can be considered for the actual mount.'],
     ],
-    related: ['type-r', 'type-s', 'high-temperature', 'flanged-thermocouple'],
+    related: ['type-r', 'type-s', 'high-temperature', 'ceramic-sheathed-thermocouples'],
     guides: ['thermocouple-types', 'thermocouple-wire-color-code', 'how-thermocouples-work'],
   },
   {
@@ -2831,7 +2831,7 @@ export const products = [
       ['What differs between the cited TCP10001 and TCP10003?', 'Both appear in the 48 in catalog L column for Style 1 Type J grounded probes. TCP10001 has spade lugs; TCP10003 has a standard plug. Match the complete termination and length convention as well as the installed sensing position.'],
       ['Does TCP Style 2 use the same 1–10 in adjustment specification?', 'The cited catalog describes Style 2 adjustment along its armor cable instead. Use its selected construction and drawing to establish the insertion range; keep catalog length, adapter fit and spring compression separate.'],
     ],
-    related: ['threaded-thermocouple', 'surface-mount-thermocouple', 'type-j', 'type-k'],
+    related: ['threaded-thermocouple', 'surface-mount-thermocouple', 'type-j', 'thermocouple-bayonet-adapters'],
     guides: ['thermocouple-types', 'type-k-vs-type-j-thermocouple', 'grounded-vs-ungrounded-thermocouples'],
   },
   {
@@ -3066,7 +3066,7 @@ export const products = [
       ['Where does a bolt-on thermocouple measure temperature?', 'It measures near the junction housed in the sensing bolt or contact lug. Contact, mounting geometry and heat conducted through the fastener and lead affect the installed reading. Mark the required sensing point on the drawing.'],
       ['What do you need to quote a replacement bolt-on thermocouple?', 'Send the original shape and installed dimensions, including thread and seated length or lug and hole size. Include the thermocouple type, surface temperature, lead dimensions and connector.'],
     ],
-    related: ['surface-mount-thermocouple', 'threaded-thermocouple', 'type-k', 'extruder-barrel-heaters', 'melt-bolt-thermocouples'],
+    related: ['surface-mount-thermocouple', 'threaded-thermocouple', 'type-k', 'extruder-barrel-heaters', 'magnetic-thermocouples'],
     guides: ['thermocouple-types', 'thermocouple-wire-color-code', 'grounded-vs-ungrounded-thermocouples'],
   },
   {
@@ -3173,7 +3173,7 @@ export const products = [
       ['Will a magnetic thermocouple fit any metal surface?', 'Check the actual surface material for magnetic attraction. Curvature, coatings and gaps affect both holding force and sensing contact, so provide the installation details.'],
       ['Which temperature should I give for a magnetic mount?', 'Provide the continuous and peak temperatures at the contact surface and any separate temperature at the lead exit. Magnet retention and cable insulation need to be reviewed for those conditions.'],
     ],
-    related: ['surface-mount-thermocouple', 'type-k', 'spring-loaded-thermocouple'],
+    related: ['surface-mount-thermocouple', 'type-k', 'self-adhesive-thermocouples'],
     guides: [['thermocouple-types', 'match-the-mounting-to-the-sensing-point', 'Define surface contact and retention'], 'how-thermocouples-work', 'thermocouple-wire-color-code'],
   },
   {
@@ -3560,7 +3560,7 @@ export const products = [
       ['What should I verify when replacing the complete probe and head assembly?', 'Match the process seat, probe projection, sheath diameter and junction type. Then check that the new head reaches the field cable and can be opened for service. Send the original label or drawing if available.'],
       ['How do I specify a probe for an existing thermowell?', 'Give the thermowell entry connection, usable bore depth and diameter, and the required probe seating arrangement. Include the instrument input and the space around the connection head.'],
     ],
-    related: ['threaded-thermocouple', 'flanged-thermocouple', 'thermowells', 'sensor-accessories', 'dual-element-thermocouples', 'thermocouple-temperature-transmitters'],
+    related: ['threaded-thermocouple', 'flanged-thermocouple', 'thermowells', 'explosion-proof-thermocouples', 'dual-element-thermocouples', 'thermocouple-temperature-transmitters'],
     guides: ['thermocouple-wire-color-code', 'thermowell-selection-guide', 'thermocouple-types'],
   },
   {
@@ -3772,7 +3772,7 @@ export const products = [
       ['Can a Type S probe replace a Type K kiln thermocouple?', 'Confirm that the controller supports the intended type and check the extension wire, polarity, probe mounting and protection tube. Give the firing cycle so the complete assembly can be reviewed.'],
       ['Which length should I measure for a replacement kiln thermocouple?', 'Measure the distance from the seating reference to the probe tip and record the portion projecting past the hot face of the lining. Include tube diameter and details of the port and terminal.'],
     ],
-    related: ['high-temperature', 'type-k', 'type-s', 'type-r', 'ceramic-thermocouple-protection-tubes'],
+    related: ['high-temperature', 'type-k', 'type-s', 'muffle-furnace-thermocouples', 'ceramic-thermocouple-protection-tubes'],
     guides: ['thermocouple-types', 'thermocouple-wire-color-code', 'how-to-test-a-thermocouple'],
   },
   {
@@ -3977,7 +3977,7 @@ export const products = [
       ['What should I specify for a replacement Pt100 element?', 'Send the nominal resistance and curve, operating range and tolerance, chip dimensions, lead configuration and any assembly restrictions.'],
       ['Is the thin-film RTD package length the same as the PCB footprint?', 'Use the manufacturer’s solder-pad drawing for the PCB. In the PTS 0805 example, the nominal package length is 2.00 mm and the recommended reflow lands occupy 2.70 mm end to end. Use the specified land pattern for the actual part and assembly method.'],
     ],
-    related: ['rtd', 'wire-wound-rtd-elements', 'pt1000-sensors', 'surface-mount-rtd-probes', 'rtd-temperature-transmitters'],
+    related: ['rtd', 'wire-wound-rtd-elements', 'pt1000-sensors', 'surface-mount-rtd-probes', 'miniature-rtd-probes'],
     guides: [
       ["pt100-resistance-chart", "pt100-resistance-table", "Look up the nominal Pt100 element curve"],'pt100-vs-pt1000', 'pt100-wiring-diagram'],
   },
@@ -5245,7 +5245,7 @@ export const products = [
         },
       ],
     },
-    related: ['immersion-heaters', 'screw-plug-immersion', 'over-the-side-immersion', 'circulation-heaters'],
+    related: ['immersion-heaters', 'screw-plug-immersion', 'diesel-fuel-tank-heaters', 'circulation-heaters'],
     guides: [['immersion-heater-sizing', 'immersion-heater-submergence', 'Check the active span against the lowest liquid level'], 'heating-element-watt-density'],
     questions: [
       ['Does 2 mm of nominal radial clearance approve a flanged heater replacement?', 'No. In the Ø88 mm opening / Ø84 mm support-plate example, 2 mm per side assumes centered circular profiles without tolerances. Use the smallest finished opening, largest passing part and actual alignment. Check the entire insertion and withdrawal path and the clearance required by the approved assembly drawing.'],
@@ -5295,7 +5295,7 @@ export const products = [
       ['Is the nominal Tri-Clamp size enough to specify the heater connection?', 'Provide the matching ferrule drawing and standard, including flange outside diameter and seal face dimensions. Include the gasket and clamp details to confirm the complete connection.'],
       ['How is insertion depth measured for a clamp-mounted immersion heater?', 'Show the insertion dimension from the ferrule sealing face to the furthest point of the element on the installed drawing. Also mark the heated section, lowest liquid level and available removal clearance.'],
     ],
-    related: ['brew-kettle-heating-elements', 'immersion-heaters', 'flanged-immersion', 'screw-plug-immersion', 'thermowells'],
+    related: ['brew-kettle-heating-elements', 'immersion-heaters', 'flanged-immersion', 'screw-plug-immersion', 'sanitary-rtd-probes'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
   },
   {
@@ -5363,7 +5363,7 @@ export const products = [
       ['What do I need for a replacement dishwasher element quote?', 'Share the machine model and original part reference if available, a photo of the marking, measured profile and mounting dimensions, and the voltage and wattage per element. Identify the wash tank or booster.'],
       ['Why does it matter where the element is installed?', 'The water level or flow, heat load, mounting and seal depend on the location. Send the installed drawing and conditions for the part of the machine it serves.'],
     ],
-    related: ['immersion-heaters', 'washing-machine-heating-elements', 'steam-table-heating-elements', 'circulation-heaters'],
+    related: ['immersion-heaters', 'washing-machine-heating-elements', 'water-boiler-heating-elements', 'circulation-heaters'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
   },
   {
@@ -5392,7 +5392,7 @@ export const products = [
       ['What should I send for a washing machine heater quote?', 'Share the equipment model or drawing, original heater marking, tub opening and gasket dimensions, tube outline and power rating. Include connector and sensor pocket details when present.'],
       ['Can the heater be matched by wattage alone?', 'Match the electrical rating together with the gasket, retention, tube outline and terminals. Include how the heating element clears the drum and fits its support.'],
     ],
-    related: ['immersion-heaters', 'commercial-dishwasher-heating-elements', 'water-boiler-heating-elements'],
+    related: ['immersion-heaters', 'electric-dryer-heating-elements', 'water-boiler-heating-elements'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
   },
   {
@@ -5435,7 +5435,7 @@ export const products = [
       ['What should I send to quote a replacement steamer element?', 'Send the original part marking or equipment model, photographs, the measured tube and mounting dimensions, and voltage and wattage per element. Show the mounting, seal and lowest water level.'],
       ['Which dimensions help compare squared and curved steamer elements?', 'Use the same installed reference for both. Include maximum width and depth, bend radii, mounting hole centers and clearance to the well, drain or supports.'],
     ],
-    related: ['immersion-heaters', 'steam-table-heating-elements', 'commercial-dishwasher-heating-elements'],
+    related: ['immersion-heaters', 'steam-table-heating-elements', 'steam-generator-heating-elements'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
   },
   {
@@ -5579,7 +5579,7 @@ export const products = [
       ] },
     ],
     use: 'Typical projects involve open process tanks with overhead access for installation and service. Include the positions of racks, baskets, vessel walls, tank covers and other obstructions in the drawing.',
-    related: ['plating-tank-heaters', 'immersion-heaters', 'flanged-immersion', 'screw-plug-immersion', 'circulation-heaters'],
+    related: ['plating-tank-heaters', 'immersion-heaters', 'flanged-immersion', 'screw-plug-immersion', 'stock-tank-heating-elements'],
     guides: ['immersion-heater-sizing', 'choose-a-heating-element', 'heating-element-watt-density'],
     questions: [
       ['Does the rim drawing’s 35 mm cover satisfy the cited PD411 guidance?', 'No. The 35 mm value belongs to a geometry example. PD411 gives 6–8 in, or 152.4–203.2 mm, above the effective heated portion. Even the 6 in end exceeds the example by 117.4 mm. Establish the applicable cover and level protection for the actual heater rather than treating the diagram as an approved installation.'],
@@ -5718,7 +5718,7 @@ export const products = [
       ] },
     ],
     use: 'Circulation heaters are scoped for moving fluids in equipment and process loops.',
-    related: ['immersion-heaters', 'flanged-immersion', 'rtd'],
+    related: ['immersion-heaters', 'flanged-immersion', 'heater-control-panels'],
     guides: ['immersion-heater-sizing', 'choose-a-heating-element', 'heating-element-watt-density'],
     questions: [
       ['Does the 6 L/min and 10.5 kW water example establish a minimum operating flow?', 'No. The approximately 10.5 kW value is the calculated heat delivered to water for a 25 °C rise at 6 L/min under the stated assumptions. It does not establish acceptable sheath temperature, a flow-switch setting or permission to operate that assembly at 6 L/min. Obtain the selected equipment’s permitted flow-power range, flow proving and independent temperature protection.'],
@@ -5786,7 +5786,7 @@ export const products = [
       ['Is the LDA catalog A dimension the active heated length?', 'The table gives A = 5.5 in for LDA00197 and LDA00198 but does not identify that span as the active heated length. Obtain the heated section and unheated ends on the selected part drawing before applying watts-per-heated-inch limits.'],
       ['What must be checked before using an LDA-style heater on compressed air?', 'Verify the actual unit’s working pressure, inlet and outlet conditions, fittings and flow reference basis. The cited LDA catalog requires flowing air and horizontal installation and asks for pressure when specifying a heater. Its wattage, diameter and temperature limits do not by themselves establish suitability for a pressurized line.'],
     ],
-    related: ['circulation-heaters', 'duct-heaters', 'tubular-heaters', 'heater-control-panels'],
+    related: ['circulation-heaters', 'duct-heaters', 'process-gas-heaters', 'heater-control-panels'],
     guides: ['choose-a-heating-element'],
   },
   {
@@ -5833,7 +5833,7 @@ export const products = [
       ['What should I provide for cold startup?', 'Provide the lowest inlet temperature, the oil viscosity at that temperature and the flow available at startup. Include allowable pressure drop and any heater permissives or limits specified for the equipment.'],
       ['What is the difference between an in-line oil heater and a tank heater?', 'An in-line heater is sized around flow and temperature rise through a chamber. A tank heater is sized around the oil inventory, heat losses and warm-up time, with the active section submerged in the reservoir.'],
     ],
-    related: ['circulation-heaters', 'oil-immersion-heaters', 'heater-control-panels', 'threaded-rtd-probes'],
+    related: ['circulation-heaters', 'oil-immersion-heaters', 'heater-control-panels', 'hydraulic-tank-immersion-heaters'],
     guides: [['immersion-heater-sizing', 'distinguish-warm-up-holding-and-flow-through-loads', 'Review cold-flow duty and control requirements'], 'choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
@@ -6005,7 +6005,7 @@ export const products = [
       ['Can a heated hose be used in a moving installation?', 'Provide the motion, bend envelope, cycling frequency and strain at the fittings. The appropriate assembly and bend limits depend on the hose, liner and heating construction.'],
       ['Where should I check the bend radius of a moving heated hose?', 'Show the route at both ends of travel and wherever it bends most tightly during motion. Verify the relevant limit for the complete hose assembly and the clearance around the fittings and sensor.'],
     ],
-    related: ['flexible-heaters', 'heating-cables', 'inline-oil-heaters', 'pid-temperature-controllers'],
+    related: ['flexible-heaters', 'heating-cables', 'inline-oil-heaters', 'heat-trace-controllers'],
     guides: ['choose-a-heating-element'],
   },
   {
@@ -6397,7 +6397,7 @@ export const products = [
       ['Does the catalog terminal spacing give the mounting-hole pattern?', 'For the illustrated T2/T3 post terminals, spacing A is measured between terminal centers: 3/4 in for 8-32 posts or 7/8 in for 10-32 posts. Mounting slots and their centers must be specified independently.'],
       ['Can new mounting holes be drilled anywhere in a mica strip body?', 'Tempco does not recommend body mounting holes except where other clamping is unavailable, because holes reduce winding space and change local loading. Use an approved heater drawing that identifies the heating track, cold areas and mounting features.'],
     ],
-    related: ['strip-heaters', 'ceramic-strip-heaters', 'mica-band-heaters', 'finned-strip-heaters', 'high-temperature-lead-wire'],
+    related: ['strip-heaters', 'ceramic-strip-heaters', 'ring-heaters', 'finned-strip-heaters', 'high-temperature-lead-wire'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
@@ -6528,7 +6528,7 @@ export const products = [
       ] },
     ],
     use: 'Applications include equipment enclosures with defined ventilation and industrial dryers or ducts that can support a straight strip assembly. Share the flow path and any obstructions around the fins.',
-    related: ['strip-heaters', 'finned-tubular-heaters', 'duct-heaters'],
+    related: ['strip-heaters', 'finned-tubular-heaters', 'baseboard-heating-elements'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
     questions: [
       ['How does a finned strip heater differ from a finned tubular heater?', 'Both use fins to transfer heat to air. A finned strip has a flat body and is typically specified by width, fin profile and mounting centers. A finned tubular heater uses a round sheath, so sheath diameter and element geometry are key inputs.'],
@@ -6762,7 +6762,7 @@ export const products = [
       ] },
     ],
     use: 'Potential applications include drying, curing and non-contact heating.',
-    related: ['ptc-ceramic-heaters', 'finned-tubular-heaters', 'open-coil-heaters'],
+    related: ['infrared-thermocouple-sensors', 'scr-power-controllers', 'open-coil-heaters'],
     guides: ['choose-a-heating-element'],
     questions: [
       ["Will a nominal 1000 W, 230 V infrared element necessarily draw 1000 W at 208 V?", "No. Using the source FTE configuration and an assumed constant effective resistance of 52.9 Ω, 208 V rms across the fully powered element gives about 818 W. This is an electrical calculation example; actual temperature-dependent resistance and controller behavior require verification."],
@@ -6855,7 +6855,7 @@ export const products = [
       ['How does working distance affect infrared heating?', 'The working distance and reflector position affect the area covered and how radiant heat is distributed. Provide the target dimensions, heater spacing, surface material and desired exposure so the layout can be reviewed.'],
       ['What changes when the target moves on a conveyor?', 'Line speed and the length of the heating zone determine how long each section passes under the heaters. Specify the usual speed range, required temperature and emitter arrangement to review the process.'],
     ],
-    related: ['infrared-heaters', 'ceramic-infrared-heating-elements', 'ptc-ceramic-heaters', 'finned-tubular-heaters'],
+    related: ['infrared-heaters', 'ceramic-infrared-heating-elements', 'infrared-heating-panels', 'scr-power-controllers'],
     guides: ['choose-a-heating-element'],
   },
   {
@@ -6970,7 +6970,7 @@ export const products = [
       ['Can two half-length ceramic emitters fit in the space for one full unit?', 'Add the required gap to both body lengths. For the cited Ceramicx trough models, two 122 mm bodies and a 5 mm gap span 249 mm, compared with a 245 mm FTE body. Confirm the mounting layout and heating performance of the proposed assembly.'],
       ['How do I specify emitters for a conveyor dryer?', 'Provide the product width, material and target temperature, the line speed range, active zone length and distance to the emitters. Include the proposed reflector and zoning layout.'],
     ],
-    related: ['infrared-heaters', 'quartz-infrared-heating-elements', 'ptc-ceramic-heaters'],
+    related: ['infrared-heaters', 'quartz-infrared-heating-elements', 'infrared-heating-panels'],
     guides: ['choose-a-heating-element'],
   },
   {
@@ -7032,7 +7032,7 @@ export const products = [
       ] },
     ],
     use: 'Common inquiry types include equipment warm-up, compact air heating and anti-condensation designs.',
-    related: ['infrared-heaters', 'duct-heaters', 'flexible-heaters'],
+    related: ['industrial-convection-heaters', 'duct-heaters', 'flexible-heaters'],
     guides: ['choose-a-heating-element'],
     questions: [
       ['How does a PTC heating element differ from a conventional resistive heater?', 'The resistance of a PTC element rises with temperature over its designed region, changing its electrical power at a given supply voltage. Operating temperature still depends on heat transfer and the assembly design. State the supply, ambient conditions, airflow or contact load and required temperature.'],
@@ -7113,7 +7113,7 @@ export const products = [
       ] },
     ],
     use: 'Typical inquiries include industrial air heaters, radiant equipment and replacement resistive elements.',
-    related: ['coil-heaters', 'duct-heaters', 'tubular-heaters'],
+    related: ['high-temperature-lead-wire', 'duct-heaters', 'tubular-heaters'],
     guides: ['choose-a-heating-element'],
     questions: [
       ['Can the installed coil span be used as wire length in a resistance calculation?', 'Use the conductor path between the specified terminals. In the hypothetical reference example, 50 complete turns with 2 mm axial advance per turn have 100 mm axial advance, but about 1.41725 m of wire on a 9 mm mean-diameter helix. Two 30 mm tails of the same 1 mm wire bring the total to about 1.47725 m. With Kanthal’s Nikrothal 80 resistivity at 20 °C, the nominal cold resistance is about 2.05 Ω. These assumed dimensions do not specify a rated heater.'],
@@ -7154,7 +7154,7 @@ export const products = [
       ['Why specify the reference temperature for cold resistance?', 'The resistance of the alloy depends on temperature. Give the reference temperature and tolerance used for acceptance so the replacement can be compared on the same basis.'],
       ['Does changing the diameter change a nichrome coil’s cold resistance?', 'Yes. With the alloy, wire length and temperature held constant, resistance varies inversely with wire area. A change from 0.50 mm to 0.80 mm round wire lowers the nominal resistance per metre. Check the actual conductor size and finished coil cold resistance.'],
     ],
-    related: ['open-coil-heaters', 'impulse-sealer-heating-elements', 'coil-heaters', 'duct-heaters', 'tubular-heaters'],
+    related: ['open-coil-heaters', 'impulse-sealer-heating-elements', 'kiln-heating-elements', 'heat-gun-heating-elements', 'tubular-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
   },
   {
@@ -7618,7 +7618,7 @@ export const products = [
       ['What do I provide for a controller with an external solid-state relay?', 'Send the relay input specification, required control output, heater supply and load, and the existing circuit drawing. The drive signal and power device must be compatible.'],
       ['What should I configure before tuning a PID temperature controller?', 'Confirm the sensor type and readings, heating control action, output and switching device, and required temperature limits. Establish the normal thermal load and use the controller manufacturer’s tuning sequence for that equipment.'],
     ],
-    related: ['temperature-limit-controllers', 'hot-runner-temperature-controllers', 'type-k', 'rtd', 'solid-state-relays', 'heater-control-panels', 'capillary-thermostats', 'cartridge-heaters'],
+    related: ['temperature-limit-controllers', 'hot-runner-temperature-controllers', 'type-k', 'rtd', 'solid-state-relays', 'heater-control-panels', 'capillary-thermostats', 'incubator-heating-elements'],
     guides: [
       ["solid-state-relay-heater-guide", "match-ssr-to-heater", "Match the controller drive signal to the SSR input"],'thermocouple-vs-rtd', 'choose-a-heating-element'],
   },
@@ -7691,7 +7691,7 @@ export const products = [
       ['How does a limit controller differ from a PID temperature controller?', 'A PID controller regulates routine operation around a setpoint. A limit controller monitors for a specified out-of-range condition and signals the equipment’s shutdown circuit.'],
       ['Can I specify manual reset after a limit trip?', 'Include the required manual reset and conditions for allowing a reset. Check that the selected model and complete circuit meet the equipment specification.'],
     ],
-    related: ['heater-control-panels', 'pid-temperature-controllers', 'scr-power-controllers', 'rtd'],
+    related: ['heater-control-panels', 'pid-temperature-controllers', 'scr-power-controllers', 'sauna-heating-elements'],
     guides: [
       ["solid-state-relay-heater-guide", "check-a-heater-ssr", "Review SSR off-state leakage and fault symptoms"],'choose-a-heating-element', 'thermocouple-vs-rtd'],
   },
@@ -7762,7 +7762,7 @@ export const products = [
       ['Can an AC solid-state relay switch a DC heater?', 'Select an output explicitly rated for the DC heater circuit. In the cited Omron examples, G3NA-210B-UTU DC5-24 has an AC load output, while G3NA-D210B-UTU DC5-24 has a DC load output. Their shared DC control-input range does not make the load outputs interchangeable. Check current, cooling and the complete circuit separately.'],
       ['Why can an SSR show voltage when the command is off?', 'Off-state leakage through a semiconductor output can produce a reading on a high-impedance meter. A wiring fault or failed output can also leave the circuit energized. Use the equipment’s isolation procedure and verify that the circuit is de-energized before checking terminals.'],
     ],
-    related: ['scr-power-controllers', 'pid-temperature-controllers', 'cartridge-heaters', 'high-temperature-lead-wire'],
+    related: ['scr-power-controllers', 'pid-temperature-controllers', 'heater-control-panels', 'temperature-limit-controllers'],
     guides: [
       ['solid-state-relay-heater-guide', 'ssr-heater-load-example', 'Estimate heater load current for an SSR'],
       'choose-a-heating-element',
@@ -8176,7 +8176,7 @@ export const products = [
       ['What is the difference between a capillary thermostat and a temperature probe?', 'The bulb and capillary assembly operates a mechanical switch at its switching temperatures. A standalone probe such as an RTD provides a measurement signal to a compatible instrument. Specify the control function and interface required by the equipment.'],
       ['What dimensions matter when replacing a capillary thermostat?', 'Match the bulb diameter and length, capillary route length, body mounting, shaft or adjustment clearance and terminals. Confirm the setpoint range and contact rating from the original specification.'],
     ],
-    related: ['bimetal-temperature-switches', 'thermostatic-immersion-heaters', 'pid-temperature-controllers', 'rtd'],
+    related: ['bimetal-temperature-switches', 'thermostatic-immersion-heaters', 'pid-temperature-controllers', 'deep-fryer-heating-elements'],
     guides: ['choose-a-heating-element', 'immersion-heater-sizing'],
   },
   {
@@ -8268,7 +8268,7 @@ export const products = [
       ['Can two 1.8 kW convectors have different supply currents?', 'Yes. The Thermon CX1 catalog lists CX1-120160-018-T3 at 120 V and 15.0 A, and CX1-240160-018-T3 at 240 V and 7.5 A. Both are single-phase 1.8 kW examples. Match the nameplate voltage and control configuration as well as the rated power.'],
       ['Can adding a built-in thermostat change the convector envelope?', 'Check the housing and extension options on the selected drawing. The CX1 owner’s manual states that its single-phase thermostat units require an extension. For the cited Defender size group, the listed extension changes overall dimension A from 938 to 991 mm. Those dimensions apply to that vendor configuration.'],
     ],
-    related: ['industrial-unit-heaters', 'duct-heaters', 'enclosure-heaters', 'finned-strip-heaters', 'heater-control-panels'],
+    related: ['industrial-unit-heaters', 'duct-heaters', 'enclosure-heaters', 'washdown-unit-heaters', 'heater-control-panels'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
@@ -8375,7 +8375,7 @@ export const products = [
       ['Why can polished metal give a different reading than expected?', 'A polished surface may have low emissivity and reflect radiation from other objects. Share the finish and measurement conditions so the emissivity setting, sight line and validation method can be reviewed.'],
       ['Why can the listed spot diameter differ from distance divided by the nominal ratio?', 'The optical spot changes with distance according to the instrument design. For the 62 MAX, 900 mm divided by the nominal 10:1 ratio gives 90 mm, while the manual shows a 100 mm spot at that distance. Use the manual’s chart when checking small targets.'],
     ],
-    related: ['handheld-thermocouple-readers', 'handheld-thermocouple-probes', 'infrared-thermocouple-sensors', 'infrared-heating-panels', 'surface-mount-thermocouple'],
+    related: ['handheld-thermocouple-readers', 'handheld-thermocouple-probes', 'infrared-thermocouple-sensors', 'industrial-digital-thermometers', 'surface-mount-thermocouple'],
     guides: ['thermocouple-vs-rtd'],
   },
   {
@@ -8524,7 +8524,7 @@ export const products = [
       ['Can the heater be matched from the coffee machine model alone?', 'Include the machine model and boiler part reference, plus the rating label and mounting drawing or dimensions. Models can have different boiler and supply configurations.'],
       ['What should I specify for a steam boiler heating element?', 'Provide the boiler pressure and temperature, permitted water level, sealing interface, available insertion space and electrical circuit details from the approved equipment specification.'],
     ],
-    related: ['water-boiler-heating-elements', 'copper-immersion-heaters', 'immersion-heaters', 'flanged-immersion'],
+    related: ['water-boiler-heating-elements', 'copper-immersion-heaters', 'immersion-heaters', 'capillary-thermostats'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
   },
   {
@@ -8882,7 +8882,7 @@ export const products = [
       ['Which zones should be listed in the quote request?', 'List nozzle and manifold zones separately and include the heater load, sensor type and connector pins for each. Identify spare capacity or special startup requirements.'],
       ['How do I check whether a 15 A hot runner zone can run my heater?', 'Divide the resistive circuit’s rated watts by the rated voltage across it to estimate the nominal full-output current. A 4.32 kW circuit rated at 240 V draws 18 A, above the 15 A zone rating. Confirm the actual load and any manufacturer limits before selecting the card.'],
     ],
-    related: ['coil-heaters', 'pid-temperature-controllers', 'heater-control-panels', 'type-k', 'thermocouple-terminal-blocks'],
+    related: ['coil-heaters', 'pid-temperature-controllers', 'heater-control-panels', 'type-k', 'ceramic-power-terminal-blocks'],
     guides: ['choose-a-heating-element', 'thermocouple-wire-color-code'],
   },
   {
@@ -9433,7 +9433,7 @@ export const products = [
       ['How do I specify temperature uniformity for a heating platen?', 'Give the measured area, locations, allowable variation and measurement method. State the load condition and when readings are taken after heat-up.'],
       ['Can a platen use replaceable cartridge heaters?', 'A machined plate can use cartridges when bore fit, depth and service access allow. Provide the plate drawing, heat zones and removal clearances.'],
     ],
-    related: ['cast-in-aluminum-heaters', 'cast-iron-plate-heaters', 'cartridge-heaters', 'vacuum-chamber-heaters'],
+    related: ['cast-in-aluminum-heaters', 'cast-iron-plate-heaters', 'cartridge-heaters', 'impulse-sealer-heating-elements'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
@@ -9592,7 +9592,7 @@ export const products = [
       ['Which dimensions should I measure on an evaporator defrost heater?', 'Measure tube diameter, bend profile, leg spacing and clip locations from the installed reference. Include the active span, cold ends and lead and connector geometry.'],
       ['Can two defrost heaters of the same wattage be interchanged?', 'Match the voltage, mount, heat distribution, leads, seals and defrost control as well as the watts. Compare the proposed element with the equipment documentation.'],
     ],
-    related: ['defrost-heaters', 'tubular-heaters', 'crankcase-heaters', 'temperature-limit-controllers'],
+    related: ['defrost-heaters', 'tubular-heaters', 'drain-pan-heating-elements', 'temperature-limit-controllers'],
     guides: ['heating-element-resistance', 'choose-a-heating-element'],
   },
   {
@@ -9853,7 +9853,7 @@ export const products = [
       ['Will a heater of the same wattage fit an incubator?', 'Check voltage, mounting, tube shape, active length and airflow together. Match the terminal, control and protection requirements to the cabinet documentation.'],
       ['How do I specify the heated area in a cabinet incubator?', 'Mark the active section along the tube and locate it relative to the fan, chamber surfaces and sensor. Give the airflow and the required warm-up and uniformity conditions.'],
     ],
-    related: ['tubular-heaters', 'industrial-oven-heating-elements', 'pid-temperature-controllers', 'temperature-limit-controllers'],
+    related: ['tubular-heaters', 'duct-temperature-sensors', 'pid-temperature-controllers', 'temperature-limit-controllers'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
   },
   {
@@ -9970,7 +9970,7 @@ export const products = [
       ['Which dimensions matter for a replacement impulse sealer ribbon?', 'Give active and overall length, width, thickness and terminal geometry. Include contact spacing, cold resistance and the jaw drawing.'],
       ['Can a wider ribbon be used to make a wider seal?', 'Check the jaw, approved ribbon profile, supply and cover together. Changing ribbon dimensions changes resistance and heat distribution, so use the configuration specified for the equipment.'],
     ],
-    related: ['nichrome-heating-elements', 'open-coil-heaters', 'strip-heaters', 'aluminum-platen-heaters'],
+    related: ['nichrome-heating-elements', 'pid-temperature-controllers', 'strip-heaters', 'aluminum-platen-heaters'],
     guides: ['heating-element-resistance', 'choose-a-heating-element'],
   },
   {
@@ -10139,7 +10139,7 @@ export const products = [
       ['Can I select this heater by wattage alone?', 'Check the supply, boiler mount, gasket, tube clearance and controls as well as the electrical rating. Send the original part drawing or reference for comparison.'],
       ['What boiler details should the replacement drawing show?', 'Show the sealing face, fasteners, insertion limits, water level and position of the existing sensors and terminals.'],
     ],
-    related: ['immersion-heaters', 'food-steamer-heating-elements', 'water-boiler-heating-elements', 'coffee-machine-heating-elements'],
+    related: ['immersion-heaters', 'food-steamer-heating-elements', 'water-boiler-heating-elements', 'steam-iron-heating-elements'],
     guides: ['immersion-heater-sizing', 'heating-element-resistance'],
   },
   {
@@ -10230,7 +10230,7 @@ export const products = [
       ['What should an air fryer heating element drawing show?', 'Show the tube profile, mounting plane, brackets, heated span and terminal ends. Add the installed fan, guard and sensor positions and the original electrical rating.'],
       ['Can two air fryer elements of the same wattage be interchanged?', 'Compare voltage, physical fit, airflow, heat distribution and protection interfaces along with watts. Use the equipment drawing and original part reference to confirm the match.'],
     ],
-    related: ['tubular-heaters', 'electric-grill-heating-elements', 'industrial-oven-heating-elements', 'deep-fryer-heating-elements'],
+    related: ['tubular-heaters', 'electric-grill-heating-elements', 'industrial-oven-heating-elements', 'convection-oven-heating-elements'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
   },
   {
@@ -10368,7 +10368,7 @@ export const products = [
       ['Why is the installed contact area important?', 'Thermal contact affects heat transfer into the plate and the temperature at the element surface. Include the mount, contact dimensions and insulation in the drawing.'],
       ['How do I specify a replacement annular heater for a hot plate?', 'Give inside and outside diameters, thickness, terminal geometry, mounting and sensor position. Include the electrical rating and original assembly drawing.'],
     ],
-    related: ['cast-iron-plate-heaters', 'aluminum-platen-heaters', 'mica-strip-heaters', 'surface-mount-rtd-probes'],
+    related: ['cast-iron-plate-heaters', 'aluminum-platen-heaters', 'electric-stove-coil-heating-elements', 'surface-mount-rtd-probes'],
     guides: ['choose-a-heating-element', 'heating-element-resistance'],
   },
   {
@@ -10670,7 +10670,7 @@ export const products = [
       ['What is the difference between resistive and electrode steam humidifier heating?', 'A resistive heater releases heat through a tubular sheath. In electrode steam humidifiers, electrical current through the water produces heat. Identify the equipment type and original heater or electrode assembly before requesting a quote.'],
       ['Why include the humidifier cleaning method?', 'The sheath and other wetted parts can be exposed to descaling solutions during service. Provide the cleaner, concentration, temperature and exposure time specified by the equipment documentation.'],
     ],
-    related: ['immersion-heaters', 'water-boiler-heating-elements', 'autoclave-heating-elements', 'low-watt-density-water-heating-elements'],
+    related: ['immersion-heaters', 'water-boiler-heating-elements', 'steam-generator-heating-elements', 'low-watt-density-water-heating-elements'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density', 'heating-element-resistance'],
   },
   {
@@ -10906,7 +10906,7 @@ export const products = [
       ['How do I measure insertion length for a replacement oven probe?', 'Measure from the drawing’s installed mounting plane to the tip. Record the projection beyond the inner oven liner separately so the new tip reaches the same location.'],
       ['Can a probe be selected by thermocouple type alone?', 'Match the instrument input, then review sheath geometry, junction, mount, insertion and the temperature at the cable transition.'],
     ],
-    related: ['thermocouples', 'type-k', 'mineral-insulated', 'industrial-oven-heating-elements'],
+    related: ['thermocouples', 'muffle-furnace-thermocouples', 'mineral-insulated', 'industrial-oven-heating-elements'],
     guides: ['thermocouple-types', 'grounded-vs-ungrounded-thermocouples', 'how-to-test-a-thermocouple'],
   },
   {
@@ -11000,7 +11000,7 @@ export const products = [
       ['Does cleaner concentration affect heater selection?', 'Yes. The sheath and seal contact the working solution. Provide its chemistry, concentration, temperature and deposits so the wetted materials and surface loading can be reviewed together.'],
       ['Can I use this page for a solvent-based parts washer?', 'This configuration is for specified aqueous baths. A solvent system requires a separate equipment specification, including process fluid and any applicable hazardous-area requirements.'],
     ],
-    related: ['immersion-heaters', 'flanged-immersion', 'screw-plug-immersion', 'plating-tank-heaters'],
+    related: ['immersion-heaters', 'flanged-immersion', 'screw-plug-immersion', 'ultrasonic-cleaner-heating-elements'],
     guides: ['immersion-heater-sizing', 'heating-element-watt-density'],
   },
   {
@@ -11563,7 +11563,7 @@ export const products = [
       ['Why specify each heating stage separately?', 'Stages can have different power and circuit connections. Provide the voltage and loading of each stage, along with the minimum operating airflow it is designed for.'],
       ['What do you need to review a replacement element?', 'Send the original assembly reference, heater geometry, terminals, electrical ratings, minimum airflow and the rack drawing.'],
     ],
-    related: ['duct-heaters', 'finned-tubular-heaters', 'tubular-heaters', 'industrial-unit-heaters'],
+    related: ['duct-heaters', 'finned-tubular-heaters', 'tubular-heaters', 'inline-duct-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density', 'heating-element-resistance'],
   },
   {
@@ -11791,7 +11791,7 @@ export const products = [
       ['Is a 40 ft air throw the required front clearance?', 'They are different fields. The cited HD3D-1000 catalog lists a 40 ft horizontal throw for air distribution. The PF200 installation manual requires at least 5 ft of clearance in front of the heater. Review room coverage and unobstructed installation space separately.'],
       ['Does the washdown designation allow high-pressure cleaning?', 'The cited HD3D manual explicitly prohibits high-pressure cleaning systems. Its maintenance procedure uses water at city pressure after power isolation and cooling. Confirm the selected unit’s approved cleaning method, agents and exposure before specifying it for a facility.'],
     ],
-    related: ['industrial-unit-heaters', 'industrial-convection-heaters', 'finned-tubular-heaters', 'duct-heaters'],
+    related: ['industrial-unit-heaters', 'industrial-convection-heaters', 'temperature-limit-controllers', 'duct-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
@@ -12035,7 +12035,7 @@ export const products = [
       ['What measurements should I send for a replacement kiln coil?', 'Send the kiln model or drawing, affected zone, original rating, groove profile, outside coil diameter, installed span and tail lengths. Include the wiring diagram and original cold resistance specification when available.'],
       ['Does each kiln zone use the same heating element?', 'Check the original zone schedule. Coils can differ in circuit voltage, resistance, installed length and watts. Identify the zone and terminal pair for each element on the drawing.'],
     ],
-    related: ['open-coil-heaters', 'heat-treatment-furnace-elements', 'nichrome-heating-elements', 'kiln-thermocouples'],
+    related: ['open-coil-heaters', 'heat-treatment-furnace-elements', 'ceramic-heating-element-insulators', 'kiln-thermocouples'],
     guides: [['choose-a-heating-element', 'furnace-heater-materials', 'Match the furnace element to its duty'], 'heating-element-resistance', 'thermocouple-types'],
   },
   {
@@ -12201,7 +12201,7 @@ export const products = [
       ['How do I specify the number of pairs for a multi-zone temperature system?', 'List one pair for each independent thermocouple channel and any required spares. Confirm the cable designation and polarity for each pair in the channel schedule.'],
       ['What data is needed for individually screened thermocouple pairs?', 'Give the pair construction, overall screen requirement if specified, drain wire and termination drawing. Include the permitted cable diameter, route, temperature and required breakout at both ends.'],
     ],
-    related: ['thermocouple-extension-wire', 'shielded-thermocouple-wire', 'multipoint-thermocouples', 'thermocouple-terminal-blocks', 'thermocouple-data-loggers'],
+    related: ['thermocouple-extension-wire', 'shielded-thermocouple-wire', 'multipoint-thermocouples', 'thermocouple-multiplexers', 'thermocouple-data-loggers'],
     guides: [['thermocouple-wire-color-code', 'thermocouple-cable-replacement', 'Specify the cable and terminal interfaces'], 'thermocouple-types'],
   },
   {
@@ -13081,7 +13081,7 @@ export const products = [
       ['Which color is positive for Type E thermocouple wire?', 'The usual positive conductor is purple under US ANSI/ASTM and violet under IEC. Check cable markings, the documented convention and the instrument polarity.'],
       ['How should I specify Type E cable for an existing harness?', 'Identify the cable designation, wire size, insulation and termination. Provide the length, temperature range along the route and polarity convention used at both ends.'],
     ],
-    related: ['type-e', 'thermocouple-extension-wire', 'type-k-thermocouple-wire', 'shielded-thermocouple-wire', 'thermocouple-connectors'],
+    related: ['type-e', 'thermocouple-extension-wire', 'high-temperature-thermocouple-wire', 'shielded-thermocouple-wire', 'thermocouple-connectors'],
     guides: [['thermocouple-wire-color-code', 'thermocouple-wire-colors', 'Compare Type E wire colors'], ['thermocouple-wire-color-code', 'extension-wire-and-compensating-cable', 'Specify the extension grade']],
   },
   {
@@ -13220,7 +13220,7 @@ export const products = [
       ['Can I order Type C wire as separate conductors?', 'List each alloy and the wire size, length, quantity and identification or documentation you need. Availability is reviewed against the requested dimensions and order form.'],
       ['What environment information matters for tungsten–rhenium wire?', 'Provide the hot-zone atmosphere or vacuum, sustained and peak temperatures, and any process or cooling phases that could expose the wire to oxidation or contamination.'],
     ],
-    related: ['type-c', 'bare-wire-thermocouples', 'thermocouple-extension-wire', 'high-temperature', 'platinum-thermocouple-wire'],
+    related: ['type-c', 'bare-wire-thermocouples', 'thermocouple-extension-wire', 'high-temperature', 'high-temperature-thermocouple-wire'],
     guides: ['thermocouple-types', ['thermocouple-wire-color-code', 'extension-wire-and-compensating-cable', 'Check the sensing and extension circuits']],
   },
   {
