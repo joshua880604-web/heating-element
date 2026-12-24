@@ -722,7 +722,11 @@ export const products = [
     title: 'Custom Oil Immersion Heaters for Industrial Tanks',
     description: 'Specify an industrial oil immersion heater by oil grade, cold-start viscosity, heat-up duty, minimum liquid level and the tank connection.',
     text: 'Made-to-spec immersion heaters for lubrication, hydraulic and heat-transfer oil reservoirs.',
-    intro: 'An oil immersion heater warms oil in a tank or reservoir by transferring heat from its wetted sheath. Provide the oil grade, starting and target temperatures, and the tank drawing. The oil condition and movement near the element guide the heated area, watt density and placement.',
+    intro: [
+      'Size an oil immersion heater for the oil charge and the tank metal that must warm up with it. Supply the oil grade, cold start temperature, target temperature and heating time. If cylinder movement changes the reservoir level, check ',
+      ['hydraulic tank heater coverage', immersion + 'oil/hydraulic-tanks/'],
+      ' through the full stroke.',
+    ],
     options: ['Flange or screw plug mounting by tank drawing', 'Heated length and surface loading matched to the oil and heat-up duty', 'Terminal and control interfaces specified for the installation'],
     entrySelection: [
       'How much extra heat does the oil tank itself require?',
@@ -1244,7 +1248,11 @@ export const products = [
     title: 'Custom Cartridge Heaters for Molds, Dies & Tooling',
     description: 'Specify custom cartridge heaters for molds and dies. Compare bore tolerance, heated and cold lengths, lead exit and integrated thermocouple requirements.',
     text: 'Compact cylindrical heaters for dies, molds, sealing jaws and other heated tooling.',
-    intro: 'Specify the bore, heated length and electrical requirements to scope a custom cartridge heater. Lead exit and fit matter when the heater is built into a tool or machine.',
+    intro: [
+      'For a custom cartridge heater, compare the tightest and loosest bores in the tool, then specify the heated length, voltage, power and lead exit. If a narrow bore leaves little room for the leads, check the ',
+      ['miniature cartridge heater', cartridge + 'miniature/'],
+      ' dimensions against the exit drawing.',
+    ],
     options: ['Low- and high-density designs by application', 'Axial or angled lead exit', 'Application-specific heated zones', 'Integrated temperature sensing options'],
     entrySelection: [
       'Will a custom cartridge heater fit every bore in a mold?',
@@ -1511,7 +1519,7 @@ export const products = [
     title: 'Custom High Density Cartridge Heaters for Tooling',
     description: 'Specify a high density cartridge heater by bore tolerance, sheath diameter, active length, electrical load, tool material and operating temperature.',
     text: 'High watt density cartridge heating for molds, dies and sealing jaws with limited bore space.',
-    intro: 'A high density cartridge heater delivers electrical power over a small active sheath area in a tool bore. Review the bore tolerance, heated length and required power together. The achievable loading depends on how well the installed heater transfers heat into the tooling.',
+    intro: 'For a high density cartridge heater in a short tool bore, check where the watts are concentrated. Compare power and active length for each winding zone against the bore fit and heat removal at that location. The average surface load can hide a hotter end section.',
     options: ['Active and unheated lengths by tooling drawing', 'Body dimensions and bore fit reviewed for the operating temperature', 'Lead exit, insulation and termination matched to the installation'],
     entrySelection: [
       'Can the short end of a high-density cartridge run at twice the average watt density?',
@@ -1604,7 +1612,7 @@ export const products = [
     title: 'Custom Miniature Cartridge Heaters for Small Bores',
     description: 'Specify a miniature cartridge heater by bore tolerance, body and heated length, lead routing, voltage and power for compact OEM tooling.',
     text: 'Small-diameter cartridge heaters matched to compact bores and limited lead clearance.',
-    intro: 'A miniature cartridge heater fits into a small cylindrical bore in a fixture, instrument or compact tool. Specify the actual bore diameter and tolerance, where the tool needs heat, and the space available for the leads. Those dimensions are used to review the heater body, heated length and electrical rating.',
+    intro: 'A miniature cartridge heater has to clear the smallest bore and leave space for the lead transition. On a compact fixture, dimension the bore entrance, usable depth and first obstruction beyond the opening. Check the lead bend separately from the heater diameter.',
     options: ['Small-diameter and short heater bodies by drawing', 'Active and unheated lengths matched to the tool', 'Lead length, insulation and exit orientation by installation'],
     entrySelection: [
       'Will every miniature cartridge fit a nominal 1/8 inch bore?',
@@ -1710,7 +1718,11 @@ export const products = [
     title: 'Custom Cartridge Heaters with Built-In Thermocouples',
     description: 'Specify a cartridge heater with a built-in thermocouple by bore fit, heater rating, sensor type, junction position and lead requirements.',
     text: 'Cylindrical heaters with a built-in thermocouple specified for local temperature measurement.',
-    intro: 'A cartridge heater with a built-in thermocouple combines a resistance heater and a temperature-sensing junction in one body. Mark the intended junction position on the drawing alongside the heated zone and installation depth. Specify the heater power circuit and the thermocouple input at the controller.',
+    intro: [
+      'A cartridge heater with a built-in thermocouple puts a measuring junction inside the heater body. Mark its depth relative to the heated zone and identify the sensor leads separately from the power leads. To specify the switching device and controls as well, review the ',
+      ['complete cartridge heater control zone', cartridge + 'with-controller/'],
+      '.',
+    ],
     options: ['Thermocouple type and junction position by drawing', 'Body dimensions and heated length matched to the bore', 'Identified power and sensor leads with specified routing and termination'],
     specs: ['Bore dimensions and tolerance, available depth, tool material and measured working temperature', 'Voltage, wattage, duty cycle, heated length and unheated lead end', 'Thermocouple type, junction location measured from the chosen datum, and isolation requirements', 'Power and sensor lead lengths, exit direction, labeling and controller input'],
     selection: [
@@ -2121,7 +2133,11 @@ export const products = [
     title: 'Custom Type K Thermocouple Probes & Assemblies',
     description: 'Specify a custom Type K thermocouple probe by operating temperature, sheath diameter, installation depth, junction and K-type connection.',
     text: 'Type K probes and assemblies with application-specific connections and mounting.',
-    intro: 'A Type K thermocouple uses nickel-alloy conductors to measure temperature. For a custom Type K probe, mark the sensing point, sheath dimensions and mount on your drawing. Include the process atmosphere, temperature at the tip and cable transition, and the instrument connection.',
+    intro: [
+      'For a Type K thermocouple probe in a cycling machine, specify the time available for the tip to respond, the sheath diameter and the mounting position. Include the process atmosphere and transition temperature. For the run back to the instrument, check ',
+      ['Type K wire and KX extension cable', accessories + 'extension-wire/type-k/'],
+      '.',
+    ],
     options: ['Probe, surface and assembly constructions', 'Grounded, ungrounded and exposed junctions', 'Miniature connector, leads or terminal head'],
     entrySelection: [
       'Will a Type K probe settle before the next machine cycle?',
@@ -2317,7 +2333,11 @@ export const products = [
     title: 'Type J Thermocouple Probes for Industrial Tooling',
     description: 'Configure Type J thermocouples for heated tooling and existing Type J inputs. Specify a bayonet or threaded mount, junction, probe size and leads.',
     text: 'Type J assemblies for industrial equipment and existing Type J instruments.',
-    intro: 'A Type J thermocouple pairs an iron positive conductor with a copper–nickel negative conductor. It is used in heated tooling and equipment with Type J inputs. Specify the temperatures at the probe tip and lead transition, plus the atmosphere and instrument input.',
+    intro: [
+      'A Type J thermocouple pairs an iron positive conductor with a copper–nickel negative conductor. For a tooling probe, give the tip depth, temperature at the lead transition and the instrument input. If the probe stays in place and the wiring changes, check ',
+      ['Type J wire and JX extension grade', accessories + 'extension-wire/type-j/'],
+      '.',
+    ],
     options: ['Threaded and bayonet mounting', 'Exposed or sheathed probes', 'Connector and terminal-head configurations'],
     entrySelection: [
       'Why does a Type J millivolt check disagree with a temperature simulator?',
@@ -2393,7 +2413,11 @@ export const products = [
     title: 'Custom Type T Thermocouple Probes for Low Temperatures',
     description: 'Specify a custom Type T thermocouple for cold-process measurement. Define the probe dimensions, mount, moisture exposure, wiring and temperature range.',
     text: 'Copper–constantan probes configured for cold processes and equipment with Type T inputs.',
-    intro: 'A Type T thermocouple pairs a copper positive leg with a copper–nickel (constantan) negative leg. For a custom cold-process probe, specify the temperatures at both the sensing tip and lead exit, plus any condensation, washdown or freeze–thaw cycling.',
+    intro: [
+      'For a Type T freezer probe, mark the insertion depth and wall penetration. Specify the copper positive leg and copper–nickel (constantan) negative leg. Describe condensation, washdown and freeze–thaw exposure at the lead exit. Check the coldest part of the ',
+      ['Type T wire and TX extension run', accessories + 'extension-wire/type-t/'],
+      ' separately.',
+    ],
     options: ['Sheathed insertion and surface-contact probes', 'Fixed or adjustable mounting by application', 'Lead and connector configurations for Type T inputs'],
     entrySelection: [
       'Is a Type T freezer probe reading warm because of its mounting?',
@@ -2443,7 +2467,11 @@ export const products = [
     title: 'Custom Type S Thermocouples for Furnaces & Kilns',
     description: 'Specify a Type S furnace thermocouple by temperature, atmosphere, ceramic protection tube, supported insertion length and instrument connection.',
     text: 'Platinum-based assemblies configured for furnace and kiln temperature measurement.',
-    intro: 'A Type S thermocouple pairs a platinum–10% rhodium positive leg with a platinum negative leg. For furnace and kiln projects, review the protection tube, atmosphere and mounting together. Show the insertion depth and the conditions at the external connection head.',
+    intro: [
+      'A Type S thermocouple pairs a platinum–10% rhodium positive leg with a platinum negative leg. Locate the junction within the mapped furnace zone and specify the protection tube and mounting. At the external head, check the permitted transition temperature for the ',
+      ['Type S compensating cable', accessories + 'extension-wire/type-s/'],
+      '.',
+    ],
     options: ['Ceramic protection tube configuration by atmosphere and temperature', 'Insertion length and mounting matched to the furnace wall', 'Connection head and wiring termination for Type S'],
     entrySelection: [
       'Will the Type S junction stay inside the mapped furnace zone?',
@@ -2493,7 +2521,11 @@ export const products = [
     title: 'Custom Type E Thermocouple Probes & Assemblies',
     description: 'Configure a custom Type E thermocouple by process temperature, probe diameter, junction, mounting and compatible Type E wiring.',
     text: 'Nickel-chromium and copper-nickel probes for compatible Type E instruments.',
-    intro: 'Type E uses a nickel-chromium positive leg and a copper–nickel negative leg. It produces a relatively large voltage change per degree among common thermocouple types over many practical temperature intervals. Specify the Type E input and the probe assembly for your process.',
+    intro: [
+      'A Type E thermocouple produces a relatively large voltage change per degree over many practical temperature intervals. To specify the probe, give the full process range, junction location and Type E instrument input. For a cable replacement, verify ',
+      ['Type E wire and EX polarity', accessories + 'extension-wire/type-e/'],
+      ' at both ends.',
+    ],
     options: ['Sheathed probes with application-specific mounts', 'Grounded or ungrounded junctions as specified', 'Type E connector, lead or terminal-head termination'],
     specs: ['Working temperature interval, process atmosphere or medium, and required measurement tolerance', 'Sheath dimensions and sensing tip position from the installed mounting face', 'Junction, electrical isolation and response requirements', 'Type E input, matching extension cable, connector and termination temperature'],
     selection: [
@@ -2529,7 +2561,11 @@ export const products = [
     title: 'Custom Type N Thermocouple Probes & Assemblies',
     description: 'Specify a custom Type N thermocouple by sheath, junction, installed depth, process atmosphere and compatible Type N extension wiring.',
     text: 'Type N probes for elevated-temperature service with compatible instruments and specified mounting.',
-    intro: 'A Type N thermocouple uses a nickel–chromium–silicon positive leg and a nickel–silicon negative leg. Consider Type N for elevated-temperature processes where stability is important. For a custom probe, describe the atmosphere, exposure duration, sheath and instrument input alongside the drawing.',
+    intro: [
+      'For a Type N furnace probe, compare drift at the same insertion depth, atmosphere and thermal cycle. The positive leg uses nickel–chromium–silicon and the negative leg uses nickel–silicon. When reusing field wiring, check the ',
+      ['Type N wire and NX extension requirements', accessories + 'extension-wire/type-n/'],
+      '.',
+    ],
     options: ['Metal-sheathed or mineral-insulated configurations reviewed by application', 'Junction and mounting selected for the sensing location', 'Type N leads, connector or terminal-head termination'],
     specs: ['Continuous and peak temperatures, time at peak, thermal cycling and process atmosphere', 'Sheath material and diameter, insertion length and mounting dimensions', 'Junction construction, response target and electrical isolation requirements', 'Type N instrument input, extension wire designation, termination and lead temperature'],
     comparison: [
@@ -2652,7 +2688,11 @@ export const products = [
     description: 'Check threaded thermocouple insertion depth with a tip projection calculator. Compare fixed threads and compression fittings using the port drawing.',
     quickCheck: ['Check installed tip projection and tolerances', 'threaded-probe-installed-projection-and-tolerance-stack'],
     text: 'Thread-mounted thermocouple probes configured to fit equipment ports and sensing positions.',
-    intro: 'Match a threaded thermocouple probe to the equipment port and the required sensing position. Confirm the complete thread designation, sealing interface and tip position measured from the installed reference face. Compare a fixed-thread body with an adjustable compression fitting using the mating-port drawing.',
+    intro: [
+      'For a threaded thermocouple probe with a fixed mount, measure tip reach from the installed sealing face. Confirm the thread designation and check that the head can turn past nearby pipework. If insertion depth must be set during assembly, compare a ',
+      ['compression fitting probe', thermo + 'threaded-probes/compression-fitting/'],
+      '.',
+    ],
     options: ['Fixed-thread probe body or compression fitting by application', 'Type K, Type J or other thermocouple input as specified', 'Grounded, ungrounded or exposed junction', 'Lead, connector or terminal-head termination'],
     specs: ['Thread standard, size, pitch and usable thread length', 'Seating or sealing face and mating-port drawing', 'Probe diameter and insertion length measured from the installed face to the tip', 'Medium, temperature, applicable pressure, sensor type and termination'],
     comparison: [
@@ -3211,7 +3251,11 @@ export const products = [
     title: 'Mineral Insulated (MI) Thermocouple Probes',
     description: 'Configure metal-sheathed mineral insulated thermocouples by alloy type, diameter, insertion length, junction, bend requirements and termination.',
     text: 'Metal-sheathed MI probes specified for insertion, routing and process conditions.',
-    intro: 'Mineral insulation separates the thermocouple conductors inside a metal sheath. Select the construction according to process compatibility, response needs and routing constraints.',
+    intro: [
+      'For a finished mineral insulated thermocouple probe, mark the measuring junction, bend centerlines and transition to the leads. Specify the sheath alloy and diameter for the process. If you plan to form and terminate the probe yourself, specify ',
+      ['MI cable stock for fabrication', accessories + 'extension-wire/mineral-insulated/'],
+      '.',
+    ],
     options: ['Single or dual sensing circuits', 'Grounded and ungrounded constructions', 'Straight or pre-formed sheaths', 'Compression fitting and fixed mounts'],
     entrySelection: [
       'How long is an MI thermocouple sheath with one 90° bend?',
@@ -3366,7 +3410,11 @@ export const products = [
     title: 'Custom Melt Bolt Thermocouples for Polymer Extrusion',
     description: 'Specify a melt bolt thermocouple by existing extruder port, seat, tip projection, polymer conditions and thermocouple input.',
     text: 'Extruder temperature probes made to the specified melt-channel port and tip position.',
-    intro: 'A melt bolt thermocouple measures temperature in flowing polymer at the position specified by the extrusion tool drawing. Send the existing port dimensions, seat and intended tip position. Include the original process and instrument requirements.',
+    intro: [
+      'For a melt bolt thermocouple at a fixed sensing depth, measure from the seated face to the inner barrel wall. Compare that distance with the seat-to-tip length to find the projection into the polymer stream. For measurements at several depths, review the travel of a ',
+      ['retractable melt bolt', thermo + 'melt-bolt/retractable/'],
+      '.',
+    ],
     options: ['Thread and seat matched to the approved die or barrel port', 'Flush or specified projecting tip reviewed against the original geometry', 'Thermocouple type, lead and termination by controller input'],
     specs: ['Equipment model, existing port drawing and original sensor reference', 'Thread, sealing seat and tip dimensions from the installed reference', 'Polymer and additives, working temperature, pressure and cleaning exposure specified by the equipment', 'Thermocouple type, response requirement, cable layout and quantity'],
     selection: [
@@ -3451,7 +3499,11 @@ export const products = [
     title: 'Complete Thermocouple Probe Assemblies with Connection Heads',
     description: 'Specify a complete thermocouple probe assembly with a terminal head. Match the junction, immersion depth, threaded or flanged mount and field wiring.',
     text: 'Complete thermocouple probes with a connection head for field wiring.',
-    intro: 'A thermocouple with a connection head combines the sensing probe with a terminal enclosure for field wiring. Show the process mounting, installed insertion length, head orientation and available service clearance in the equipment drawing.',
+    intro: [
+      'A thermocouple with a connection head is a complete probe assembly. Dimension the tip below the process connection and the neck above it separately so a taller head position preserves the sensing depth. To keep the existing probe, check the fit of the ',
+      ['replacement head housing', accessories + 'connection-heads/'],
+      '.',
+    ],
     options: ['Threaded or flanged installation by the mating drawing', 'Direct process insertion or matched thermowell configuration by application', 'Terminal, cable entry and head clearance to suit the installation'],
     entrySelection: [
       'Can I raise the connection head without moving the thermocouple tip?',
@@ -3559,7 +3611,11 @@ export const products = [
     title: 'Type C Tungsten–Rhenium Thermocouple Inquiries',
     description: 'Request a Type C thermocouple review by alloy designation, furnace atmosphere, temperature cycle, junction support, protection and instrument input.',
     text: 'Type C thermocouple configurations reviewed for specified vacuum or compatible controlled-atmosphere furnaces.',
-    intro: 'Type C designates a tungsten–rhenium thermocouple with a tungsten–5% rhenium positive leg and a tungsten–26% rhenium negative leg. For a project inquiry, send the temperature profile, the atmosphere at the hot junction and the drawing for the furnace installation. The construction and availability are reviewed for those conditions.',
+    intro: [
+      'For a Type C tungsten–rhenium probe, check the furnace atmosphere through heat-up, operation, venting and cooldown. Identify when the hot junction could encounter oxygen and specify the protection arrangement. For individual conductors, verify the ',
+      ['Type C wire pair', accessories + 'extension-wire/type-c/'],
+      ' by alloy and polarity.',
+    ],
     options: ['Element, insulator and protection construction reviewed by application', 'Junction position and support layout by furnace drawing', 'Type C termination and compatible measuring circuit specified for the installation'],
     entrySelection: [
       'Can a Type C probe stay installed while a vacuum furnace vents?',
@@ -4557,7 +4613,7 @@ export const products = [
     title: 'Thermocouple Connection Heads: Housing & Insert Fit',
     description: 'Match a replacement thermocouple connection head by neck thread, cable entry, terminal or transmitter fit, cover clearance and sealing conditions.',
     text: 'Standalone field-wiring housings configured for a probe mount, cable entry and terminal insert.',
-    intro: 'For a replacement thermocouple connection head, match the neck connection and cable-entry threads separately, then check the terminal insert or transmitter with its wiring and cover fitted. This page covers the head housing; identify whether the insert, gland and seals are also required. A matching port thread alone does not establish complete assembly fit or ingress protection.',
+    intro: 'For a replacement thermocouple connection head, match the housing to the existing neck thread and cable entry separately. Check cover clearance with the terminal insert or transmitter wired in place. Identify the gland, seals and insert required for the enclosure. A thread match alone cannot establish ingress protection.',
     options: ['Housing and cover dimensions by drawing', 'Probe-side thread and cable-entry orientation by assembly', 'Internal mounting layout for a terminal insert or transmitter'],
     entrySelection: [
       'Will the connection head close after adding a transmitter and wired terminals?',
@@ -4826,7 +4882,11 @@ export const products = [
     title: 'Custom Ceramic Thermocouple Protection Tubes',
     description: 'Request a ceramic thermocouple protection tube for a furnace or kiln by material, bore and wall dimensions, insertion depth, support and atmosphere.',
     text: 'Ceramic protection tubes reviewed to furnace, kiln and thermocouple assembly drawings.',
-    intro: 'A ceramic thermocouple protection tube surrounds a sensing element in a furnace or kiln. For a tube inquiry, send the tube and installed assembly drawings so the ceramic grade, wall dimensions, unsupported length and fit around the sensor can be reviewed together.',
+    intro: [
+      'To replace a ceramic thermocouple protection tube around an existing sensor, compare the usable internal depth and bore with the insert length and diameter. Specify the ceramic grade, wall and unsupported span. If the sensor is changing too, check the ',
+      ['ceramic-sheathed probe assembly', thermo + 'high-temperature/ceramic-sheathed/'],
+      '.',
+    ],
     options: ['Ceramic grade reviewed against the furnace atmosphere and thermal cycle', 'Outer diameter, bore and closed-tip geometry by drawing', 'Mounting and support matched to the probe assembly'],
     entrySelection: [
       'Why does a replacement ceramic protection tube leave the thermocouple short of the tip?',
@@ -5103,7 +5163,11 @@ export const products = [
     title: 'Flanged Immersion Heaters for Industrial Tanks',
     description: 'Compare round and square flange immersion heaters. Specify the vessel connection, bolt pattern, fluid, installed depth and electrical load.',
     text: 'Flange-mounted immersion assemblies for process vessels and tanks.',
-    intro: 'Specify the vessel flange and operating conditions when requesting a custom flanged immersion assembly.',
+    intro: [
+      'For a flanged immersion heater, match the vessel nozzle, flange facing and bolt pattern, then check the space needed to pull the entire bundle out for service. For a lined nozzle, compare the finished envelope of a ',
+      ['PTFE flanged immersion heater', immersion + 'flanged/ptfe/'],
+      ' with the clear opening.',
+    ],
     options: ['Round or square flange connection by drawing', 'Element bundle and sheath options', 'Terminal enclosure requirements'],
     entrySelection: [
       'How much space is needed to withdraw a flanged immersion heater?',
@@ -5779,7 +5843,13 @@ export const products = [
     description: 'Compare silicone rubber and polyimide flexible heaters. Calculate active watt density around cutouts and estimate the temperature drop across an adhesive layer.',
     quickCheck: ['Calculate active area and watt density', 'flexible-heater-active-area'],
     text: 'Low-profile heating pads shaped to fit equipment surfaces and enclosures.',
-    intro: 'Start with the available contact surface, power and operating temperature. The substrate, pattern and attachment method depend on the assembly.',
+    intro: [
+      'Choose a flexible heater by mapping the usable contact area around cutouts and unheated edges. Compare the available thickness for a ',
+      ['polyimide film heater', flexible + 'polyimide/'],
+      ' with the mounting and lead clearance for a ',
+      ['silicone rubber pad', flexible + 'silicone-rubber/'],
+      '. Mark the required power and working temperature on the surface drawing.',
+    ],
     options: ['Silicone rubber pads', 'Polyimide insulation and etched-foil element options', 'Custom outlines and cutouts'],
     specs: ['Surface outline, thickness, curvature, holes and cutouts', 'Surface material, finish and adhesive or mechanical retention requirement', 'Voltage, power, heated zones, lead exit and temperature sensor location if required', 'Operating temperature, moisture exposure and any flexing during use'],
     entrySelection: [
@@ -5945,7 +6015,7 @@ export const products = [
     title: 'Custom Aluminum Foil Heaters for Surface Warming & Defrost',
     description: 'Specify an aluminum foil heater by active area, outline, mounting surface, voltage, power and exposure to condensation.',
     text: 'Low-profile foil heater pads made to drawing for equipment surface warming and defrost applications.',
-    intro: 'An aluminum foil heater uses an insulated resistance element with a foil facing that helps spread heat into an equipment surface. Send the surface material, outline and required heated area. Include voltage, power and any condensation or cleaning exposure.',
+    intro: 'On an aluminum foil heater, the foil facing spreads heat from an insulated resistance element. For a defrost cycle, mark the frost area, drain path and mounting surface. Specify power, time energized and exposure to condensation so the facing and attachment can be reviewed together.',
     options: ['Foil laminate size and cutouts by equipment drawing', 'Heated pattern, unheated borders and lead exit by layout', 'Adhesive or mechanical retention reviewed for the surface and duty'],
     entrySelection: [
       'How much energy does a 24 W aluminum foil heater use during defrost?',
@@ -6005,7 +6075,7 @@ export const products = [
     title: 'Custom Polyimide Film Heaters for Compact Assemblies',
     description: 'Specify or replace a thin polyimide film heater. Check the outline, active foil pattern, mounting thickness, lead exit, voltage and wattage.',
     text: 'Low-profile polyimide film heaters patterned for confined spaces and defined heating zones.',
-    intro: 'A polyimide film heater can fit a compact assembly with limited space for a heating layer. The film can carry an etched resistive foil pattern shaped to the required heating area. Send the available thickness, drawing of the contact surface, and position of the leads and cutouts.',
+    intro: 'For a polyimide film heater with an etched foil circuit, overlay the pattern and adhesive outline on the mounting drawing. Check that the active tracks stay over the mating surface at the worst placement offset. Include the space for the film, bond layer and lead attachment.',
     options: ['Etched foil pattern and active area by drawing', 'Custom outline, holes and unheated keep-out areas', 'Lead tab, mounting and electrical connections specified for the assembly'],
     entrySelection: [
       'Will a polyimide film heater stay inside the bonding area after placement shift?',
@@ -6059,7 +6129,11 @@ export const products = [
     title: 'Custom Silicone Rubber Heaters & Heating Pads',
     description: 'Specify a silicone rubber heating pad by surface shape, heat zones, attachment, lead location and wattage for industrial equipment.',
     text: 'Silicone rubber heater pads configured for contact heating on flat and contoured surfaces.',
-    intro: 'A silicone rubber heater pad transfers heat into the equipment surface it contacts. Specify the panel, tool or enclosure shape, the active heating area, and how the pad will stay in contact during operation. Include the working temperatures and what the pad and leads will be exposed to.',
+    intro: [
+      'A silicone rubber heater pad needs sustained contact with the panel or tool. Mark the attachment method, lead exit and clearance under the cover, then specify the operating temperature and exposure to liquids. If the pad must switch locally, specify a ',
+      ['silicone pad with a thermostat', flexible + 'silicone-rubber/with-thermostat/'],
+      '.',
+    ],
     options: ['Flat or contoured mounting surface review', 'Pad outline, cutouts and heated zones by drawing', 'Attachment, lead exit and temperature-sensing requirements by assembly'],
     entrySelection: [
       'Can the cover pinch the lead exit on a silicone rubber heater pad?',
@@ -6333,7 +6407,11 @@ export const products = [
     title: 'Custom Ceramic-Insulated Strip Heaters for Industrial Equipment',
     description: 'Specify a ceramic strip heater by channel dimensions, active length, mount, terminal arrangement, voltage, watts and heat transfer conditions.',
     text: 'Ceramic-insulated channel strip heaters configured to the installed envelope and heating load.',
-    intro: 'A ceramic strip heater uses ceramic insulation to support and electrically separate a resistance element inside a strip or channel assembly. Define the heat transfer path and maximum installed envelope, then provide the channel profile, active span, terminal locations and electrical rating.',
+    intro: [
+      'For a ceramic strip heater clamped to a platen, check the contact face, mounting slots and space for thermal expansion. The ceramic insulates the resistance element inside the channel. For heat transfer to moving air, compare a ',
+      ['finned ceramic strip heater', strip + 'finned/ceramic/'],
+      '.',
+    ],
     options: ['Channel profile, length and heated span by installed drawing', 'Mounting holes or slots, cold ends and terminal position by equipment layout', 'Voltage, power and sheath requirements reviewed for the operating conditions'],
     entrySelection: [
       'Will a replacement ceramic strip bind as the platen expands?',
@@ -6389,7 +6467,11 @@ export const products = [
     title: 'Custom Finned Strip Heaters for Air Heating',
     description: 'Specify flat-body finned strip heaters for process air by strip width, fin height, mounting centers, minimum airflow, voltage and power.',
     text: 'Flat-bodied air heating elements with fins, sized to the airflow path and installation envelope.',
-    intro: 'A finned strip heater uses fins on a flat strip assembly to increase surface area for air heating. Choose the strip and fin envelope to suit the air path, support points and electrical clearances.',
+    intro: [
+      'For a bank of finned strip heaters, use the full fin width, mounting pitch and edge clearances to lay out the rows across the air passage. Check terminal access at both sides. If the drawing specifies ceramic insulation inside the channel, review the ',
+      ['finned ceramic strip construction', strip + 'finned/ceramic/'],
+      '.',
+    ],
     options: ['Strip length and mounting-hole centers by equipment drawing', 'Fin envelope with clearance for airflow and nearby parts', 'Terminal locations and lead or screw connection by specification', 'Material and surface loading review for the air temperature and process environment'],
     entrySelection: [
       'How many finned strip heaters fit side by side across a duct?',
@@ -9285,7 +9367,7 @@ export const products = [
     title: 'Hydraulic Tank Immersion Heaters for Oil Reservoirs',
     description: 'Specify a hydraulic tank immersion heater by fluid grade, cold-start viscosity, oil level, port geometry and power-unit warm-up duty.',
     text: 'Reservoir-mounted elements specified for hydraulic fluid, cold starts and minimum oil level.',
-    intro: 'A hydraulic tank immersion heater warms the fluid in a power unit reservoir. Size the heated area for the oil grade, lowest starting temperature and movement of oil around the sheath. Check immersion throughout the operating cycle and clearance from internal components.',
+    intro: 'For a hydraulic tank immersion heater, find the lowest reservoir level as cylinders move through their operating cycle. Mark that level against the entire heated length, baffles and return line. Include the hydraulic fluid grade and cold start conditions when reviewing surface loading.',
     options: ['Screw-plug or flange mount by reservoir drawing', 'Active length and sheath area by fluid and warm-up duty', 'Temperature control and level protection interfaces by system requirement'],
     specs: ['Hydraulic fluid grade, cold-start viscosity, bulk and film temperature limits', 'Working volume, minimum operating level, starting and target temperatures and warm-up time', 'Tank connection, insertion and removal clearance, pickup, return and baffles', 'Supply voltage, phase, power, temperature controls and level protection'],
     selection: [
@@ -10928,7 +11010,11 @@ export const products = [
     title: 'Custom Shielded Thermocouple Probes for Industrial Wiring',
     description: 'Specify a shielded thermocouple by probe mount, junction, cable shield and drain wire, lead temperature, signal routing and instrument input.',
     text: 'Thermocouple probes with electrically shielded leads for equipment with specified signal wiring and grounding requirements.',
-    intro: 'A shielded thermocouple probe uses an electrically conductive layer around its signal leads to help limit interference. Specify the probe and the shielded cable as an assembly. The shield termination, thermocouple junction and metal sheath connections each have a role in the instrument circuit.',
+    intro: [
+      'A shielded thermocouple probe includes a sensing junction and screened leads. Show the junction, metal sheath and shield connections separately on the wiring drawing so the instrument grounding arrangement can be checked. For a new run from an existing probe, select ',
+      ['shielded thermocouple wire', accessories + 'extension-wire/shielded/'],
+      '.',
+    ],
     options: ['Foil or braid shield construction by cable requirements', 'Drain or shield termination by equipment wiring drawing', 'Probe sheath, mount and junction matched to the sensing point'],
     specs: ['Thermocouple type, junction construction, sensing-point location and mounting dimensions', 'Cable length, conductor size, shield construction, drain termination and maximum cable temperature', 'Instrument input, grounding diagram, cable route and nearby switched loads', 'Lead transition dimensions, bend clearance, strain relief and enclosure entry'],
     selection: [
@@ -11563,7 +11649,7 @@ export const products = [
     title: 'Custom Ceramic Thermocouples with Protection Tubes',
     description: 'Specify a ceramic thermocouple assembly by tube material, supported length, furnace atmosphere, cycling, insertion and instrument input.',
     text: 'Complete thermocouple assemblies with closed ceramic protection tubes for specified high-temperature applications.',
-    intro: 'A ceramic thermocouple assembly places its measuring element inside a ceramic protection tube. Specify the ceramic grade, sensing element, support arrangement and furnace atmosphere as a system. Give the tube dimensions and location of the junction relative to the tube tip.',
+    intro: 'For a ceramic-sheathed thermocouple, locate the measuring junction relative to the closed end of the tube and the furnace support. Show where the assembly seats and how far it projects into the hot zone. Specify the thermocouple type, ceramic grade and furnace atmosphere together.',
     options: ['Closed ceramic tube profile and grade by application', 'Probe support and metal cold-end transition by drawing', 'Thermocouple alloy pair and termination by instrument input'],
     specs: ['Normal and peak temperatures, atmosphere, contaminants and thermal cycling', 'Ceramic material grade, outside diameter, wall, insertion and unsupported length', 'Metal support diameter and length, mounting, orientation and clearances at the hot and cold positions', 'Thermocouple type, sensing position, lead transition temperature and instrument connection'],
     selection: [
@@ -11876,7 +11962,7 @@ export const products = [
     title: 'Shielded Thermocouple Wire & Extension Cable',
     description: 'Specify shielded thermocouple wire by type, cable designation, foil or braid, drain wire, temperature and shield termination.',
     text: 'Shielded thermocouple extension cable specified by conductor pair, shield construction and installed route.',
-    intro: 'Shielded thermocouple wire carries a thermocouple signal inside a conducting screen. Specify the thermocouple type, extension or compensating cable designation and the intended shield termination. Include the equipment route and the temperature at both ends.',
+    intro: 'When ordering shielded thermocouple wire, trace the screen and drain wire through each connector between the sensor and instrument. Specify the cable grade, route length, temperatures at both ends and where the shield terminates. Check shield continuity separately from the two signal paths.',
     options: ['Foil shield with drain wire or braid construction by cable specification', 'Conductor size, insulation and jacket reviewed against exposure and routing', 'Bulk cable, cut lengths or terminated leads by inquiry'],
     specs: ['Thermocouple type and cable designation, wiring convention and conductor size', 'Shield construction and desired drain wire, insulation and jacket', 'Installed length, temperature at both transitions, bends and nearby electrical equipment', 'Connector or terminal interface and shield bonding as specified by the instrument or equipment drawing'],
     entrySelection: [
@@ -12451,7 +12537,7 @@ export const products = [
     title: 'Custom Low Density Cartridge Heaters for Tooling',
     description: 'Specify a low density cartridge heater by active surface loading, bore fit, heated length, electrical rating and process duty.',
     text: 'Low density cartridge heaters for tooling and fixtures where the design calls for lower sheath surface loading.',
-    intro: 'The watt density of a cartridge heater is its power divided by its active sheath surface. To specify lower loading, give the required power, outside diameter and available active length. Review those inputs with the actual bore fit, tool material and heating cycle so the heater can deliver the required heat without exceeding installation limits.',
+    intro: 'To lower cartridge heater watt density at the same power and diameter, allow more active length inside the tool. Longer unheated ends alone cannot spread the power. Mark the usable bore depth, cold sections and required heated span before choosing the overall length.',
     options: ['Power and active length by the expected surface loading and heat transfer', 'Diameter and cold-end lengths by tooling drawing', 'Lead exit, insulation and termination by installed temperature and clearance'],
     entrySelection: [
       'Will longer cold ends reduce the watt density of a cartridge heater?',
@@ -12644,7 +12730,11 @@ export const products = [
     title: 'Custom Electric Inline Duct Heaters for Process Air',
     description: 'Specify an inline duct heater assembly by duct connection, actual airflow, temperature rise, pressure drop, power stages and safety interlocks.',
     text: 'Inline duct heaters with a separate flanged duct section and an electric heater bank sized to the airflow and duct layout.',
-    intro: 'An inline duct heater adds a heated section between upstream and downstream ductwork. For a round duct assembly, give the inside diameter and both connection drawings. Size the heater bank using the actual airflow and temperature rise, and review available fan static pressure, control stages and protective interfaces with the system layout.',
+    intro: [
+      'To fit an inline duct heater between existing duct sections, measure the opening between connection faces and allow for both adapters. Check airflow and available static pressure from the system fan at the required temperature rise. If the fan is part of the order, specify an ',
+      ['inline heater with fan', '/heating-elements/duct-heaters/inline/with-fan/'],
+      '.',
+    ],
     options: ['Duct body and inlet and outlet connections reviewed against the installed ductwork drawing', 'Tubular heater bank, supports and electrical stages by airflow and duty', 'Temperature sensing, airflow proving and high-limit interfaces by system specification'],
     entrySelection: [
       'Will a 500 mm inline duct heater fit an 800 mm opening with two adapters?',
@@ -12692,7 +12782,7 @@ export const products = [
     title: 'Custom Finned Ceramic Strip Heaters for Air Heating',
     description: 'Specify a ceramic-insulated finned strip heater by channel profile, fin envelope, airflow, electrical rating and mounting.',
     text: 'Finned ceramic strip heaters use a ceramic-insulated strip construction and metal fins for specified process airflow.',
-    intro: 'A finned ceramic strip heater combines a ceramic-insulated resistance circuit in a flat metal channel with fins that transfer heat to moving air. Supply the strip profile, fin envelope and location of the terminals. Match the element to the available air passage, minimum airflow and equipment temperature limits.',
+    intro: 'A finned ceramic strip heater transfers heat from a ceramic-insulated channel into moving air. Mark the finned span against the duct opening and identify any end behind a support or baffle. Check local airflow there even when total duct flow meets the design value.',
     options: ['Flat channel and ceramic insulation requirements by drawing', 'Fin height, width, spacing and active length by installed air path', 'Mounting tabs, holes, terminals and cold ends by heater layout'],
     specs: ['Channel width and thickness, overall and active lengths, fin size and spacing', 'Normal and minimum airflow, inlet and outlet temperatures, flow direction and nearby obstructions', 'Voltage and watts per circuit, specified sheath and fin materials, terminal dimensions and wire clearance', 'Mounting position and hole centers, support and expansion allowances, and required quantity'],
     selection: [
@@ -12753,7 +12843,7 @@ export const products = [
     title: 'Cartridge Heater with Controller: Zone Selection',
     description: 'Specify the heater, sensor, controller and switching components for one zone. Check bore fit, rated load, input and output compatibility, and supply scope.',
     text: 'Specify a cartridge heater with controller, temperature sensor and switching components for an OEM tooling circuit.',
-    intro: 'For a cartridge heater with controller, define each heated zone and list the components required in the quotation. Give the bore drawing, heater voltage and watts, sensor location and controller input. Match the control output to the switching device and review load, cooling and protective interfaces as a complete zone.',
+    intro: 'For a cartridge heater with controller, group the heaters by which temperatures must be regulated independently. For each zone, list the sensor location and input, total connected load, switching device, cooling and protective limits. A built-in sensor alone cannot switch heater power.',
     options: ['Cartridge diameter, active length, cold ends and leads by tool drawing', 'Separate or integrated sensor with a compatible controller input', 'Controller and switching components listed by zone and requested scope'],
     entrySelection: [
       'Do four cartridge heaters need four temperature controllers?',
@@ -13287,7 +13377,11 @@ export const products = [
     title: 'Thermocouple Selector Switches for One Readout',
     description: 'Select one thermocouple pair for a shared readout. Compare channel positions, contact transfer, terminal mapping and panel fit before ordering.',
     text: 'Thermocouple selector switches for manually choosing a measurement channel on a shared compatible instrument.',
-    intro: 'Use a thermocouple selector switch to manually select one probe pair for a shared, compatible readout. Match the probe types and instrument input, then specify the channel positions, positive and negative paths, contact transfer and any separate OFF position. Check the panel opening and rear wiring space against the installed drawing.',
+    intro: [
+      'A manual thermocouple selector switch lets an operator choose one probe at a time for a shared readout. Specify the switch positions, contact sequence, both signal paths and any OFF position. If every channel needs a reading on a schedule, check the ',
+      ['thermocouple multiplexer scan time', '/temperature-controls/thermocouple-multiplexers/'],
+      '.',
+    ],
     options: ['Number of indexed positions and channel labels by panel drawing', 'Contact materials and two-pole or specified circuit layout by input', 'Knob, panel mount and rear terminals by installed space'],
     specs: ['Channel count, thermocouple type and instrument input for each position', 'Required contact materials, pole and terminal mapping and off position if specified', 'Panel hole and thickness, knob clearance and rear wiring depth', 'Ambient temperature range, expected switching and any channel isolation requirements'],
     selectionBeforeReferences: true,
@@ -13507,7 +13601,11 @@ export const products = [
     title: 'Thermocouple Multiplexers: Channel Scan Timing',
     description: 'Specify thermocouple channels, full-scan time and same-channel revisit interval. Match compensation, isolation and the readout or logger interface.',
     text: 'A thermocouple multiplexer automatically scans multiple probe channels for a compatible readout or data acquisition system.',
-    intro: 'A scanning thermocouple multiplexer selects probe circuits in sequence for a compatible measurement input. State how often each probe needs a valid reading, then review the complete scan with all intended channels and delays. Match the thermocouple type, reference-junction arrangement, isolation and readout or recording interface.',
+    intro: [
+      'For an automatic thermocouple multiplexer, set the longest acceptable interval between valid readings on each channel. Include switching, settling and conversion time in the scan. Confirm isolation, reference junctions and input compatibility. For occasional operator checks, compare a ',
+      ['manual selector switch', '/temperature-controls/thermocouple-selector-switches/'],
+      '.',
+    ],
     options: ['Channel count and sequence reviewed by measurement plan', 'Input circuits, reference-junction method and isolation by system specification', 'Readout connection, power and mounting reviewed by installation'],
     specs: ['Number of probes, thermocouple type and terminal map by channel', 'Required scan or revisit interval, settling time, resolution and response', 'Readout or data acquisition interface, trigger and synchronization requirements', 'Reference-junction arrangement, isolation and common-mode conditions, supply and enclosure'],
     selectionBeforeReferences: true,
@@ -13571,7 +13669,7 @@ export const products = [
     title: 'Custom Inline Duct Heater with Fan Assembly',
     description: 'Specify an inline duct heater with fan by required air volume, static pressure, temperature rise and coordinated controls.',
     text: 'An inline duct heater with fan can be configured around a specified operating airflow, duct connection and heat duty.',
-    intro: 'An inline duct heater with fan combines a heated duct section with a fan selected for the installation. State how the fan and heater are to be supplied and placed. Review airflow through the installed heater at the required static pressure, along with temperature rise, duct connections and protective control interfaces.',
+    intro: 'For an inline duct heater with fan, match the fan curve to the resistance of the complete air path, including a loaded filter. Check minimum airflow through the heated section at that operating point. Specify the fan location, required temperature rise and airflow protection.',
     options: ['Fan and heater supply scope reviewed against the duct drawing', 'Duct connections, fan position and heater stages by operating duty', 'Fan control, flow proving and temperature limits by system requirements'],
     specs: ['Duct sizes, connection and service openings, fan location and orientation', 'Actual minimum and normal volume flow, static pressure and inlet conditions', 'Required temperature rise, electrical supply and heater stage loads', 'Fan duty or speed inputs, specified control sequence, flow interlock and temperature limits'],
     entrySelection: [

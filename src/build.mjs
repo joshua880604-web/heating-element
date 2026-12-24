@@ -976,7 +976,7 @@ for (const product of products) {
   ${crumb(trail)}
   <div class="detail-grid${image ? '' : ' text-only'}"><div>
     <p class="eyebrow">${groups[product.group]}</p>
-    <h1>${escape(product.name)}</h1><p class="intro-copy">${escape(product.intro)}</p>
+    <h1>${escape(product.name)}</h1><p class="intro-copy">${Array.isArray(product.intro) ? product.intro.map(referenceText).join('') : escape(product.intro)}</p>
     <div class="actions">${btn('Request a Quote', quoteLink(product.id), 'primary', 'external')}${btn('View Specifications', '#specifications', 'secondary', '')}</div>${calculatorLinks(product)}
   </div>${image ? `<figure class="detail-image"${photoToneStyle(product)}><img src="${image}" alt="${escape(imageAlt)}" width="512" height="512">${imageCaption ? `<figcaption>${escape(imageCaption)}</figcaption>` : ''}</figure>` : ''}</div>
   ${productContents(contents)}
