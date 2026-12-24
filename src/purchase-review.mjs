@@ -1,6 +1,26 @@
 // One decision before ordering and one item of evidence to request at acceptance.
 // These are buyer checks, independent of factory capability or certification claims.
 export const purchaseReview = new Map([
+  ['coffee-machine-heating-elements', {
+    question: 'Can I use the total machine wattage to order a coffee boiler element?',
+    answer: 'Identify the boiler on the parts diagram and match the branch voltage, element marking and terminal links. A dual-boiler machine can split power between coffee and steam, and its controller may give one circuit priority. Include the machine revision and a photo of the mounting face.',
+    record: ['Brew and flush recovery log', 'List the brew and flush water masses, boiler inlet temperature, interval between shots and actual heater on-time. Mark any simultaneous steam draw and identify the temperature measurement point.'],
+  }],
+  ['brew-kettle-heating-elements', {
+    question: 'What should I compare if two kettle elements have the same kW rating?',
+    answer: 'Compare heated sheath area, cold ends and installed clearance under the basket or false bottom. Ask for a drawing that shows which sections generate heat. A shorter heated path at the same diameter increases local surface loading even if batch heat-up time is unchanged.',
+    record: ['Kettle ramp and evaporation trial', 'Record initial mass, temperature rise, elapsed time, power setting at the boil, mass removed as samples and final mass. Note the liquid level over the highest heated section and any deposits after cooldown.'],
+  }],
+  ['garment-steamer-heating-elements', {
+    question: 'How can I compare two steam output claims stated in g/min?',
+    answer: 'Ask for the collection interval, initial boiler condition and pause between draws. A rate extrapolated from a short trigger pull can exceed steady output. Agree on how the test accounts for liquid droplets, condensate and changes in boiler inventory.',
+    record: ['Repeated steam draw record', 'Log feed temperature, seconds of draw per minute, refill events and measured output over several cycles. Record visible droplets separately and state how steam was collected.'],
+  }],
+  ['hot-tub-heating-elements', {
+    question: 'Can I reuse the old spa heater tube with a replacement element?',
+    answer: 'Check whether the equipment maker permits a separate element for the exact pack and tube revision. Match sensor positions, terminal spacing, gasket seats and internal clearances. If the parts list specifies a complete assembly, quote that assembly with its original protection arrangement.',
+    record: ['Spa pack and circulation record', 'Match pack and heater part numbers to the service drawing. Record the heater branch flow, inlet and outlet readings, pump mode, heater on-time and any flow or high-limit faults during the approved service test.'],
+  }],
   ['parts-washer-heating-elements', {
     question: 'Should I specify the cleaner concentrate or the solution used in the sump?',
     answer: 'Provide the product name and safety data sheet together with the working dilution, temperature and concentration limits during service. Include any separate descaler and a photo of deposits on the old sheath. The seal can face a different exposure during cleaning.',

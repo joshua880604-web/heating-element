@@ -1,0 +1,75 @@
+export const applianceVerification = [
+  ['coffee-machine-heating-elements', [
+    'Why does the second espresso shot run cool after a group flush?',
+    ['The ', ['La Marzocco KB90 manual', 'https://lamarzoccousa.com/wp-content/uploads/2025/07/MAN.22.1.02_KB90_EN_V3.1_ONLINE-min.pdf'],
+      ' describes separate coffee and steam boilers. Trace the water path on the machine you are replacing. A hot water tap supplied by the steam boiler adds no direct makeup load to the coffee boiler, but its heater may compete for electrical power.'],
+    {
+      anchor: 'coffee-flush-duty', sizingTool: 'coffeeRecovery',
+      answer: 'Count all the water replaced in the coffee boiler between shots, including a flush through that boiler. Use the inlet temperature after any preheater. The drink weight misses water retained in the puck or sent to the drain.',
+      table: [
+        ['Example at 1,000 W net and 20 to 93 °C', 'What changes in a 30-second heating window?'],
+        ['60 g of brew water alone', '60 × 4.18 × 73 = 18,308.4 J. The heater needs about 18.31 s to replace that energy.'],
+        ['Add 40 g of flush water', 'The total rises to 30,514 J. Recovery takes 30.514 s, leaving a 514 J deficit each cycle.'],
+        ['Steam priority leaves only 24 s for heating', 'The same 100 g now requires about 1,271 W net during those 24 s. Compare the actual enable time with the controller sequence.'],
+      ],
+      selectionCase: 'If the first few shots meet target and later ones drift, compare matched runs with and without simultaneous steaming. Log the temperature entering the boiler and the heater command. If the boiler stays stable while the group cools, check the group and circulation path before changing element wattage.',
+      tableNote: 'Multiply makeup mass in grams by 4.18 J/(g·K) and the temperature rise. Divide by net watts for heating seconds. Stored heat can mask a deficit for several shots. This balance cannot predict extraction temperature or authorize a higher electrical rating.',
+      links: [['Check boiler fit and probe clearance', '#selection-checklist']],
+    },
+  ]],
+  ['brew-kettle-heating-elements', [
+    'Can a kettle heat too slowly and still boil off too much wort?',
+    ['The ', ['Brewtools B100/B180 brewing guide', 'https://docs.brewtools.com/brewing/b100-b180-brewing-system/brewing'],
+      ' describes reducing power for the boil and allowing for residual heat. ', ['BREWHA’s guidance on scorching', 'https://brewhaequipment.com/blogs/how-to-brew-beer/preventing-scorched-wort-and-burnt-flavor-in-your-beer'],
+      ' also addresses grain on the heating surface. Check for settled solids and deposits even when the overall evaporation rate is on target.'],
+    {
+      anchor: 'kettle-stage-losses',
+      answer: 'Yes. During warm-up the vessel absorbs heat along with the liquid. At a steady boil the vessel temperature changes little, so more of the available power can drive evaporation. Compare two separate operating points.',
+      table: [
+        ['Water trial with 5 kW available', 'How to interpret the test'],
+        ['50 kg from 20 to 100 °C', 'Allow 0.60 kW on average for vessel heating and other losses. The remaining 4.40 kW heats the water in 16,720 ÷ (4.40 × 60) ≈ 63.33 minutes, missing a one-hour target.'],
+        ['Full output at the boil', 'With 0.80 kW of non-evaporative losses, 4.20 kW remains. That can evaporate about 6.70 kg/h at atmospheric pressure.'],
+        ['Target of 5 kg/h', 'The boil needs about 3.135 kW for evaporation plus 0.80 kW for losses. This is about 79% of the available 5 kW if delivered heat scales linearly with duty.'],
+      ],
+      selectionCase: 'Weigh the batch at the start and end of a stable boil. Subtract samples and other liquid withdrawals from the apparent mass loss and add any makeup. If the measured rate exceeds target, review the boil control range before buying a larger element for the slow ramp.',
+      tableNote: 'Use average losses for the actual fill, lid and ventilation conditions. Do not count evaporation twice. Repeat the check with the intended wort and verify minimum element cover at the end of the boil.',
+      links: [['Calculate warm-up time and boil-off separately', '#brew-kettle-hold-and-boil']],
+    },
+  ]],
+  ['garment-steamer-heating-elements', [
+    'Can a 50 g/min burst be repeated every minute?',
+    ['The ', ['Jiffy Steamer owner’s manual', 'https://jiffysteamer.com/content/Jiffy_Steamer-Owners_Manual.pdf'],
+      ' explains how keeping the hose upright lets condensate drain back. If the head spits water, check the hose arrangement for that model before treating reservoir loss as delivered steam. The ', ['NIST saturated water table', 'https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf'], ' gives 2,256.4 kJ/kg for vaporization at 100 °C. The calculator uses the engineering approximation 2,257 J/g.'],
+    {
+      anchor: 'steamer-burst-duty',
+      answer: 'Multiply the burst rate by the fraction of each minute spent steaming. Compare that average with what the boiler can replace over repeated cycles. A short peak also needs enough stored heat and a feed system that can sustain the draw.',
+      table: [
+        ['50 g/min during each burst, zero between bursts', 'Example with 1,500 W net and 20 °C feedwater'],
+        ['30 seconds on', 'The average is 25 g/min. Generating that mass takes about 1,080 W on average. Check actual peak delivery at the head.'],
+        ['45 seconds on', 'Demand rises to 37.5 g/min, about 1,620 W net. Stored heat can cover the first burst but cannot replenish the deficit every minute.'],
+        ['Maximum time from the energy balance', 'At about 34.73 g/min continuous capacity, 60 × 34.73 ÷ 50 ≈ 41.68 seconds per minute. Shorten the burst if there is also idle steam flow.'],
+      ],
+      selectionCase: 'Compare two stable runs with the same feed temperature and hose position. If the longer burst loses output, record the refill timing and heater duty. If both runs spit droplets, investigate condensate and liquid carryover separately.',
+      tableNote: 'This energy limit assumes steady atmospheric operation. The actual burst duration also depends on stored heat, delivery losses and the feed system.',
+      links: [['Compare continuous and intermittent demand', '#continuous-steam-rate']],
+    },
+  ]],
+  ['hot-tub-heating-elements', [
+    'Why is the spa outlet warm while the whole tub heats slowly?',
+    ['The ', ['Hot Spring troubleshooting guide', 'https://www.hotspring.com/blog/fix-your-hot-tub-with-this-complete-troubleshooting-guide'],
+      ' identifies clogged filters and trapped air after filling as possible flow problems. Follow the model-specific checks for flow faults. Keep the flow switch and high-limit protection active.'],
+    {
+      anchor: 'spa-heat-window', sizingTool: 'spaWarmup',
+      answer: 'A temperature difference across the heater describes one pass. The time to warm the whole tub depends on water mass, actual heater on-time and average heat losses. A larger outlet rise can result from lower flow at the same power.',
+      table: [
+        ['Illustrative 4 kW heater output to water', 'What the two temperature readings mean'],
+        ['60 L/min through the heater', 'At about 1 kg/s, the heater adds 4 ÷ (1 × 4.18) ≈ 0.96 °C per pass while on. Use flow through the heater branch, excluding any bypass.'],
+        ['1,000 kg of water, 5 °C bulk rise', 'The water needs about 5.81 kWh. With continuous heating and 1 kW of losses, 3 kW remains and the rise takes about 1.94 hours.'],
+        ['45 minutes of heating per hour', 'Average heat input falls to 3 kW. After the same 1 kW loss, 2 kW remains and the rise takes about 2.90 hours.'],
+      ],
+      selectionCase: 'Compare the heating log with pump speed, jet use and cover position. If outlet rise looks normal but on-time drops when jets start, check whether the control pack limits simultaneous loads. If the heater trips on flow, resolve the fault before evaluating recovery.',
+      tableNote: 'Net heat equals heater-on kW × minutes on per hour ÷ 60 minus average loss. Divide water mass × 4.18 × temperature rise by 3,600 × net kW for hours. This well-mixed water estimate cannot establish minimum safe flow or control-pack compatibility.',
+      links: [['Check the replacement assembly and controls', '#selection-checklist']],
+    },
+  ]],
+];

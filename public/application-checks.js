@@ -42,15 +42,19 @@ export const applicationChecks = {
     button: 'Estimate continuous steam rate',
     fields: [['net', 'Average heat reaching the water (W)', 1500, 0, 100000],
       ['feed', 'Incoming water temperature (°C)', 20, 0, 100],
-      ['target', 'Requested continuous steam (g/min)', 35, 0, 100000]],
-    calculate({ net, feed, target }) {
+      ['target', 'Requested continuous steam (g/min)', 35, 0, 100000],
+      ['burst', 'Steam rate during a burst (g/min)', 50, 0.001, 100000],
+      ['active', 'Burst time per minute (s)', 30, 0, 60]],
+    calculate({ net, feed, target, burst, active }) {
       // kJ/kg is numerically equal to J/g at the same state.
       const perGram = 2257 + 4.18 * (100 - feed);
       const rate = 60 * net / perGram;
       const needed = target * perGram / 60;
-      return { perGram, rate, needed,
-        message: `Water-to-steam energy ≈ ${fmt(perGram)} J/g. Estimated output ≈ ${fmt(rate)} g/min. Target needs ≈ ${fmt(needed)} W net.`,
-        note: 'Steady atmospheric boiling at 100 °C with continuous makeup and dry saturated steam. Excludes startup, pressurized operation and droplet carryover.' };
+      const average = burst * active / 60;
+      const limit = Math.min(60, rate * 60 / burst);
+      return { perGram, rate, needed, average, limit,
+        message: `Water-to-steam energy ≈ ${fmt(perGram)} J/g. Estimated output ≈ ${fmt(rate)} g/min. Target needs ≈ ${fmt(needed)} W net. Burst average ≈ ${fmt(average)} g/min. Energy budget allows up to ${fmt(limit)} s/min at the burst rate.`,
+        note: 'Assumes zero output between bursts. Peak delivery depends on storage and feed. Steady atmospheric boiling at 100 °C with continuous makeup and dry saturated steam. Excludes startup, pressurized operation and droplet carryover.' };
     },
   },
   conduitArc: {

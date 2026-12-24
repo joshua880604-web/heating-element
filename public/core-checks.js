@@ -522,14 +522,22 @@ export const coreChecks = {
       ['rise', 'Rise to boiling (°C)', 80, 0.001, 100],
       ['minutes', 'Heat-up time (min)', 60, 0.001, 100000],
       ['rate', 'Evaporation (kg/h)', 5, 0, 100000],
+      ['available', 'Heat supplied to kettle at full duty (kW)', 5, 0, 100000],
+      ['warmLoss', 'Average heat-up losses and vessel load (kW)', 0.6, 0, 100000],
+      ['boilLoss', 'Boiling losses excluding evaporation (kW)', 0.8, 0, 100000],
     ],
-    calculate({ mass, rise, minutes, rate }) {
-      const warm = mass * 4.18 * rise / (60 * minutes);
+    calculate({ mass, rise, minutes, rate, available, warmLoss, boilLoss }) {
+      const energy = mass * 4.18 * rise;
+      const warm = energy / (60 * minutes);
       const boil = rate * 2257 / 3600;
+      const duration = available > warmLoss ? energy / (60 * (available - warmLoss)) : null;
+      const capacity = Math.max(0, available - boilLoss) * 3600 / 2257;
       return {
-        warm, boil,
-        message: `Heat-up ≈ ${format(warm)} kW. Boiling ≈ ${format(boil)} kW. Larger useful load ≈ ${format(Math.max(warm, boil))} kW.`,
-        note: 'Water near atmospheric boiling only. Add vessel and process losses for each stage before choosing installed power.',
+        warm, boil, duration, capacity,
+        message: `Useful heat-up load ≈ ${format(warm)} kW. Evaporation ≈ ${format(boil)} kW. ` +
+          (duration === null ? 'No net heat for warm-up. ' : `Full-duty heat-up ≈ ${format(duration)} min. `) +
+          `Once boiling, full-duty evaporation ≈ ${format(capacity)} kg/h.`,
+        note: 'Atmospheric water estimate. Use separate stage losses. Excludes wort properties and limits on local sheath heat flux.',
       };
     },
   },
