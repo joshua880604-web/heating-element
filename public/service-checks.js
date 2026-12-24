@@ -74,14 +74,18 @@ export const serviceChecks = {
     fields: [
       ['loading', 'Power per bare heated area (W/cm²)', 5, 0.001, 100],
       ['diameter', 'Bare sheath outside diameter (mm)', 10, 1, 100],
-      ['scale', 'Radial deposit thickness (mm)', 0.5, 0, 20],
+      ['scale', 'Initial radial deposit thickness (mm)', 0.5, 0, 20],
+      ['later', 'Comparison thickness at same point (mm)', 1, 0, 20],
       ['conductivity', 'Assumed deposit conductivity (W/(m·K))', 1, 0.01, 100],
     ],
-    calculate({ loading, diameter, scale, conductivity }) {
+    calculate({ loading, diameter, scale, later, conductivity }) {
       const radius = diameter / 2000;
-      const drop = loading * 10000 * radius * Math.log1p(scale / 1000 / radius) / conductivity;
-      return { drop,
-        message: `Sheath to outer deposit surface ≈ ${fmt(drop)} °C difference.`,
+      const factor = loading * 10000 * radius / conductivity;
+      const drop = factor * Math.log1p(scale / 1000 / radius);
+      const comparison = factor * Math.log1p(later / 1000 / radius);
+      const change = factor * Math.log1p((later - scale) / (diameter / 2 + scale));
+      return { drop, comparison, change,
+        message: `Initial scale drop ≈ ${fmt(drop)} K. Comparison ≈ ${fmt(comparison)} K. Change ≈ ${(change > 0 ? '+' : '') + fmt(change)} K.`,
         note: 'Steady radial conduction through a uniform layer only. Excludes contact and liquid film resistance, patchy deposits and boiling.' };
     },
   },

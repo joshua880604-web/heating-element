@@ -1,6 +1,26 @@
 // One decision before ordering and one item of evidence to request at acceptance.
 // These are buyer checks, independent of factory capability or certification claims.
 export const purchaseReview = new Map([
+  ['water-boiler-heating-elements', {
+    question: 'How should I specify a boiler that serves a queue during one short break?',
+    answer: 'Give the first draw volume, cup size, number of cups per interval and the minimum acceptable temperature at the tap. Include the coldest feed temperature and the refill sequence. Ask for the first draw and the repeated service test to be recorded separately.',
+    record: ['Boiler draw and refill log', 'Record the starting water mass, timed withdrawals, refill valve operation, heat-enable delay and outlet temperature at the end of each draw. Note any steam loss.'],
+  }],
+  ['tankless-water-heater-elements', {
+    question: 'Should my RFQ use the flow printed on the shower head?',
+    answer: 'A mixed outlet includes water that may bypass the heater. Measure the hot side through the chamber at simultaneous demand and give the corresponding pressure and temperatures. Identify any automatic flow restriction and the supply voltage during the test.',
+    record: ['Concurrent flow and stage test', 'Record single and combined hot flows, inlet and outlet temperatures, active circuits and measured input power after stabilization. Note whether the controller reduced flow or limited power.'],
+  }],
+  ['low-watt-density-water-heating-elements', {
+    question: 'Which measurements from a scaled element are worth keeping before cleaning?',
+    answer: 'Mark the top of the installed fitting and photograph the tube against a scale. Record local deposit thickness at the bend and on a straight leg, the tank sediment depth and the operating hours since the last cleaning. Use the bare tube diameter for the loading calculation.',
+    record: ['Deposit and clearance map', 'Locate each deposit reading and damage site on the element profile. Mark minimum operating level, the sediment line and the lowest return bend on the same drawing.'],
+  }],
+  ['water-dispenser-heating-elements', {
+    question: 'How do I compare two hot reservoirs with different refill controls?',
+    answer: 'Start each at the same measured water temperature. Repeat the same cup mass and spacing, then record when each pump and heater starts and stops. A long pause between cups can hide a slow restart after a short draw.',
+    record: ['Three-cup delivery trace', 'Record the hot reservoir mass, inlet temperature, draw times, cup masses and actual outlet temperatures. Align the heat indicator and measured heater on-time with the refill events.'],
+  }],
   ['industrial-oven-heating-elements', {
     question: 'Can I order just one failed element from a multi-element oven bank?',
     answer: 'Identify its zone and position on the circuit drawing. A 12 kW oven with six elements only implies 2 kW per element if the six loads are identical and fully energized together. Ask for the voltage across that branch, the support pattern and the heated span of the matching position.',
