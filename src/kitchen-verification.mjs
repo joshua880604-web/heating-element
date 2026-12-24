@@ -1,0 +1,75 @@
+export const kitchenVerification = [
+  ['deep-fryer-heating-elements', [
+    'Will the oil recover before the next basket goes in?',
+    ['The ', ['Oklahoma State University Extension frying guide', 'https://extension.okstate.edu/fact-sheets/deep-fat-frying-basics-for-food-services.html'],
+      ' explains why frozen loads can cause a deeper oil temperature drop and relates recovery to the end of the frying cycle. Compare the original and replacement elements with the same product mass, starting product temperature, oil fill and probe location.'],
+    {
+      anchor: 'fryer-basket-recovery', sizingTool: 'fryerTrace',
+      answer: 'Start the clock when the basket enters the oil. The oil can continue cooling before it starts to recover. Count that initial delay when comparing the measured return time with the production schedule.',
+      table: [
+        ['Example oil trace for one basket', 'How to interpret the reading'],
+        ['175 °C at loading, 146 °C at 40 s', 'The oil drops 29 K. Mark the lowest point on the trace. A probe close to the element can recover ahead of the oil beside the basket.'],
+        ['Agreed return point of 170 °C at 190 s', 'The 24 K rise takes 150 s from the minimum, averaging 9.6 K/min. The full wait from loading is 190 s.'],
+        ['Next basket planned at 180 s', 'The return occurs 10 s late. Counting only the rising part of the trace would suggest 30 s to spare.'],
+      ],
+      selectionCase: 'If the drop is deeper but the rise is similar, compare basket loading and frozen product temperature first. If the same load recovers more slowly, compare the heat demand signal with measured input on each stage. Have qualified service personnel check for a missing stage before specifying extra wattage.',
+      tableNote: 'Use a measured crossing of the agreed return temperature. If the oil never reaches it, record the missed target and the end temperature instead of extrapolating. The example is a timing check only. Follow the fryer limits for oil fill, high-temperature protection and food safety.',
+      links: [['Check oil coverage and mounting', '#selection-checklist']],
+    },
+  ]],
+  ['steam-table-heating-elements', [
+    'Will the wet well reach its refill mark before the next water check?',
+    ['The ', ['Hatco HW and CHW operating instructions, p. 7', 'https://www2.hatcocorp.com/cms/IOMANUALS/000000021337701-00000-20141201.PDF'],
+      ' describe monitoring the water between MIN and MAX during wet use. The manual also requires cooling a well that has run dry before adding water. Use the operating mode and refill procedure specified for your own model.'],
+    {
+      anchor: 'wet-well-refill', sizingTool: 'wetWellLevel',
+      answer: 'Measure water height twice from the same datum with the same pans seated and no refill between readings. Divide the height still above the specified refill mark by the measured rate of level loss. Restart the observation if the pan arrangement changes.',
+      table: [
+        ['Illustrative wet well in steady service', 'Height measured from the well floor'],
+        ['50 mm at the start and 44 mm after 30 min', 'The water level falls by 6 mm in 30 minutes, averaging 0.20 mm/min. Check for drain leakage if one well loses water unusually quickly.'],
+        ['Refill mark at 35 mm', 'The latest reading leaves 9 mm above the mark. With the same loss rate the level would reach it in 9 / 0.20 = 45 minutes.'],
+        ['Next check scheduled in 50 min', 'That check would be 5 minutes late. Bring the check forward and allow for higher losses during uncovered service.'],
+      ],
+      selectionCase: 'A deeper pan can raise the indicated level by displacement. Removing it can uncover a high bend even without evaporation. Compare the least favorable permitted pan arrangement with the uppermost active tube and the low-water device on a section drawing.',
+      tableNote: 'This trend assumes an unchanged water surface area and operating load. Automatic makeup, changing covers and uneven floors can invalidate it. Keep monitoring and follow the prescribed refill and isolation procedure. A marked level is specific to the equipment.',
+      links: [['Review water level and pan clearance', '#selection-checklist']],
+    },
+  ]],
+  ['commercial-dishwasher-heating-elements', [
+    'Why can the first final rinse pass while later racks lose temperature?',
+    ['The ', ['Hatco booster sizing worksheet, p. 6', 'https://www.hatcocorp.com/cms/MISC/000000031564880-00000-20201215.PDF'],
+      ' uses the dishwasher’s hourly water consumption and required temperature rise. For intermittent operation, also record how long the booster can draw power between rinses. Exclude recirculated wash water from the fresh rinse mass.'],
+    {
+      anchor: 'dishwasher-rinse-window', sizingTool: 'rinseWindow',
+      answer: 'Stored hot water can cover the first rinse. A booster that delivers less heat in each recovery window than the next rack removes will gradually draw down that reserve. Compare the energy balance with a sequence of rinse temperature readings.',
+      table: [
+        ['Example with 3 kg of fresh water per rack and a 25 K rise', 'Net heat into the rinse water'],
+        ['One rinse every 60 s', 'Each rack takes 3 × 4.18 × 25 = 313.5 kJ. The average over one minute is 5.225 kW.'],
+        ['15 s without heat in each minute', 'Only 45 s remain. The active window requires 313.5 / 45 ≈ 6.97 kW. Count only time when heating really is unavailable.'],
+        ['6 kW net during those 45 s', 'Each cycle restores 270 kJ and leaves 43.5 kJ unrecovered. Ten identical cycles leave 435 kJ unrecovered if the pattern persists.'],
+      ],
+      selectionCase: 'If the booster outlet stays steady but the final rinse manifold cools, check the delivery line, mixing and measurement points. If both readings fall, compare incoming temperature, actual rinse volume and heater stage availability under simultaneous wash demand.',
+      tableNote: 'Use the inlet temperature during peak demand. This is a steady repeating energy balance using 4.18 kJ/(kg·K). Confirm the storage volume, flow pressure, actual final rinse performance and applicable sanitation requirements separately.',
+      links: [['Identify wash tank and booster connections', '#selection-checklist']],
+    },
+  ]],
+  ['food-steamer-heating-elements', [
+    'How much steam can the well sustain while cold makeup water enters?',
+    ['At 100 °C, ', ['NISTIR 5078, Table 1, p. 5', 'https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf'],
+      ' gives 2,256.4 kJ/kg for vaporization. The ', ['Vulcan C24EO manual, p. 13', 'https://www.vulcanequipment.com/sites/default/files/webdam_asset/90554552.pdf'],
+      ' also explains how a low-water interruption affects manual-fill models. Their timer resumes when the steamer reaches cooking temperature again.'],
+    {
+      anchor: 'steamer-makeup-duty', sizingTool: 'steamerMakeup',
+      answer: 'Every kilogram of steam leaving an open well must be replaced to maintain the water level. The heater first warms that makeup water to boiling. Any hot liquid drained from the well needs replacement too, even though it produces no steam.',
+      table: [
+        ['Example with 3 kW net at an open well', 'Energy available in one hour is 10,800 kJ'],
+        ['Water already boiling, no refill', '10,800 / 2,256.4 ≈ 4.79 kg/h. This is a short-term evaporation rate while the water inventory falls.'],
+        ['Continuous makeup at 20 °C', 'Heating each incoming kilogram takes about 4.18 × 80 = 334.4 kJ. With no drain loss, 10,800 / (2,256.4 + 334.4) ≈ 4.17 kg/h.'],
+        ['Also lose 1 kg/h of hot liquid', 'Allow another 334.4 kJ/h to warm its replacement. Steam falls to approximately 4.04 kg/h and total incoming water is about 5.04 kg/h.'],
+      ],
+      selectionCase: 'If steaming slows only during a fill event, log the valve opening, water temperature and time until the timer resumes. If the well fills repeatedly, check the measured drain loss and level signal. Keep the low-water protection in service during diagnosis.',
+      tableNote: 'The estimate assumes steady operation, 100 °C saturation, constant liquid heat capacity and no condensate return. Include only liquid leaving the hot well during production. Exclude drain tempering water and end-of-day emptying. Pressure steamers require properties at the actual pressure.',
+      links: [['Check heated profile and level protection', '#selection-checklist']],
+    },
+  ]],
+];

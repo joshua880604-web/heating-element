@@ -1,6 +1,26 @@
 // One decision before ordering and one item of evidence to request at acceptance.
 // These are buyer checks, independent of factory capability or certification claims.
 export const purchaseReview = new Map([
+  ['deep-fryer-heating-elements', {
+    question: 'Can I compare recovery logs from two fryers with different sensor positions?',
+    answer: 'Identify both sensing points on the oil well drawing. Repeat the same approved batch test with a reference probe at a common position clear of the tube and basket. Keep the control probe and safety limit in their original positions.',
+    record: ['Basket recovery trace', 'Record basket mass, starting product temperature, oil fill, probe position, loading time, lowest oil reading and time back to the agreed temperature. Include stage power and the next planned load time.'],
+  }],
+  ['steam-table-heating-elements', {
+    question: 'Can a replacement wet-well element be used dry if the control has a low setting?',
+    answer: 'A low setting can cycle the element at full input. Specify wet operation for an immersed replacement. Require documented approval for the complete well, heater and controls before considering any dry mode.',
+    record: ['Pan and refill level survey', 'Show the refill mark, uppermost active bend, guard and pan bottom from one datum. Record the installed pans, operating mode, timed level readings and the specified low-water response.'],
+  }],
+  ['commercial-dishwasher-heating-elements', {
+    question: 'Does the wash tank run at the same time as the rinse booster?',
+    answer: 'Check the machine wiring diagram for a priority relay or shared power limit. Ask for a time trace of both heater commands and actual current during consecutive racks. Use the observed booster availability when comparing replacements.',
+    record: ['Consecutive rack test sheet', 'Identify the wash and booster circuits separately. Record fresh water per rinse, inlet and manifold readings, rack spacing, enabled stages and time without booster heat for each cycle.'],
+  }],
+  ['food-steamer-heating-elements', {
+    question: 'Can a supply meter reading tell me how much steam reaches the cabinet?',
+    answer: 'Trace which branches the meter serves. Some machines also use water to cool the drain. Separate that use and any hot liquid discharged from the well. Record starting and ending water levels and any condensate that returns during the run.',
+    record: ['Steamer fill and drain balance', 'Record well makeup mass and temperature, hot liquid losses, heating time, low-water events and timer pauses for a known load. Identify manual or automatic fill and show the level sensor on the well drawing.'],
+  }],
   ['water-boiler-heating-elements', {
     question: 'How should I specify a boiler that serves a queue during one short break?',
     answer: 'Give the first draw volume, cup size, number of cups per interval and the minimum acceptable temperature at the tap. Include the coldest feed temperature and the refill sequence. Ask for the first draw and the repeated service test to be recorded separately.',
