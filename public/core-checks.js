@@ -928,6 +928,7 @@ export const coreChecks = {
       ['rise', 'Water temperature rise (°C)', 10, 0.001, 100],
       ['minutes', 'Recovery time (min)', 30, 0.001, 100000],
       ['holding', 'Ongoing heat loss (kW)', 0.4, 0, 100000],
+      ['available', 'Heat delivered to tank before holding loss (kW)', 1.6, 0, 100000],
     ],
     calculate: curingRecovery,
   },
@@ -1398,13 +1399,18 @@ function inlineSpace({ opening, body, adapters, seals }) {
   };
 }
 
-function curingRecovery({ mass, rise, minutes, holding }) {
+function curingRecovery({ mass, rise, minutes, holding, available }) {
   const energy = mass * 4.18 * rise / 3600;
   const recovery = energy * 60 / minutes;
   const total = recovery + holding;
+  const net = (Math.round(available * 1000) - Math.round(holding * 1000)) / 1000;
+  const duration = net > 0 ? energy * 60 / net : null;
+  const timing = duration === null ? 'No heat remains for recovery.' :
+    'Estimated recovery ≈ ' + format(duration) + ' min.' +
+    (Math.abs(duration - minutes) < 1e-9 ? ' No time reserve.' : duration > minutes ? ' Beyond target time.' : ' Within target time.');
   return {
-    energy, recovery, total,
-    message: `Water energy ≈ ${format(energy)} kWh. Recovery ≈ ${format(recovery)} kW. Including heat loss ≈ ${format(total)} kW of useful heat.`,
+    energy, recovery, total, net, duration,
+    message: `Water energy ≈ ${format(energy)} kWh. Recovery ≈ ${format(recovery)} kW. Including heat loss ≈ ${format(total)} kW of useful heat. ${timing}`,
     note: 'Water only at 4.18 kJ/(kg·°C), with constant heat loss. Excludes specimen and rack loads and heater efficiency.',
   };
 }

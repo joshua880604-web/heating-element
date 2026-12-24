@@ -1,0 +1,75 @@
+export const wellVerification = [
+  ['parts-washer-heating-elements', [
+    'Why does an aqueous parts washer cool down during a run of heavy baskets?',
+    ['The ', ['Cuda SJ-15 operator’s manual, pp. 14–15', 'https://cudausa.com/wp-content/uploads/2026/06/SJ-15-Operator-Manual-8.642-662.0-Rev-1.0.4.pdf'],
+      ' covers detergent concentration, sludge removal and water level. Record the actual cleaner, dilution, temperature and deposits before comparing sheath and seal materials. Check the load that enters the washer every cycle as a separate step.'],
+    {
+      anchor: 'parts-washer-basket-load', sizingTool: 'partsBasket',
+      answer: 'A hot sump can supply the first basket from stored heat. For continuous work, add the heat absorbed by the parts and the carrier on each pass. Compare that load with the heat left after normal spray, makeup and tank losses.',
+      table: [
+        ['Example with a new basket every five minutes', 'Assume 0.50 kJ/(kg·K) for both metals'],
+        ['40 kg of parts warm by 40 K', 'The parts absorb 40 × 0.50 × 40 = 800 kJ. Use their actual temperature rise during the wash. Thick parts may leave cooler than the spray.'],
+        ['A cold 10 kg basket also warms by 40 K', 'The carrier takes another 200 kJ. Replacing 1,000 kJ in 300 s requires 3.33 kW on average. At 3 kW available, each cycle leaves a 100 kJ deficit.'],
+        ['The same basket returns warm and rises only 10 K', 'Basket demand drops to 50 kJ. The combined 850 kJ now takes 2.83 kW on average, leaving 50 kJ per cycle at the same available power.'],
+      ],
+      selectionCase: 'If the sump cools even with the washer running empty, review cold makeup, spray losses and heater stage availability. If it cools only under load, log basket return temperature and start times. A colder carrier can change the replacement duty without any change in part count.',
+      tableNote: 'Sum mass × specific heat × temperature rise for each load and divide by seconds between starts. Keep low-level protection active. Review the working solution and cleaning agents with the equipment and chemical suppliers. This example covers aqueous service only.',
+      links: [['Check the sump, liquid level and cleaner', '#selection-checklist']],
+    },
+  ]],
+  ['washing-machine-heating-elements', [
+    'Can a colder fill explain why the wash step ends below target?',
+    ['The ', ['LG washer heating guidance', 'https://www.lg.com/us/support/help-library/lg-washing-machine-why-isnt-the-water-heating-up-during-a-wash--20155130213566'],
+      ' describes how cold supply water lengthens heating and how some programs advance after a time limit. Confirm the actual machine model and program logic before comparing results.'],
+    {
+      anchor: 'washer-heat-window', sizingTool: 'washerWindow',
+      answer: 'Compare the heat needed by the water in one heated step with the time the program actually allows for heating. Start with the measured mixed fill temperature. Total cycle water consumption includes rinses that may never pass through this heating step.',
+      table: [
+        ['Example with 12 kg of water, 50 °C target and 1.8 kW net', 'Available heating time is 15 minutes'],
+        ['20 °C mixed fill', 'The 30 K rise needs 1,504.8 kJ. The estimated time is 13.93 minutes, leaving about 64 seconds.'],
+        ['15 °C mixed fill', 'The 35 K rise needs 1,755.6 kJ. Heating takes 16.26 minutes, about 75 seconds longer than the available time.'],
+        ['Same heater, 5 K colder start', 'The extra 250.8 kJ takes about 139 seconds. Compare a repeat run with the same laundry load, fill mass and program before attributing the difference to the element.'],
+      ],
+      selectionCase: 'If the step ends while the water is still cold, compare the programmed heat-enable interval, actual heater on-time and sensor trace. If heat stops early while the controller reports the target, review the sensor pocket fit and compare with an independent reading under the approved service procedure.',
+      tableNote: 'Water heating time in minutes = kg × 4.18 × temperature rise in K / (60 × net kW). Exclude time without heating. Account for heat absorbed by the tub and textiles when estimating net power. Split the calculation if water enters or drains during heating.',
+      links: [['Compare tub seal, sensor pocket and support', '#selection-checklist']],
+    },
+  ]],
+  ['water-bath-heating-elements', [
+    'Can the center reading stay steady while one side of the rack runs cold?',
+    ['The ', ['Fluke 6109A/7109A manual, p. 70', 'https://media.fluke.com/a68f8efc-ff91-47c8-b2c7-b109002454f8_original%20file.pdf'],
+      ' compares mean readings at a reference and test location. The ', ['NATA temperature metrology guidance, p. 5', 'https://nata.com.au/files/2021/05/Calibration-ISO-IEC-17025-Annex-Temperature-Metrology.pdf'],
+      ' also calls for assessing the effects of sample loading and thermal losses where applicable. The comparison below is a troubleshooting check for a loaded water bath.'],
+    {
+      anchor: 'bath-rack-temperature-map', sizingTool: 'bathPositions',
+      answer: 'Yes. The reference can change very little over time while a rack obstructs circulation at one end. Compare simultaneous readings at the same depth. Compute the hottest minus the coolest reading in each time window separately.',
+      table: [
+        ['Example with three fixed probes', 'Compare matched averaging windows after settling'],
+        ['First window', 'Reference 40.00 °C, near side 40.08 °C and far side 39.72 °C. The spatial range is 0.36 K.'],
+        ['Second window', 'Reference 40.02 °C, near side 40.10 °C and far side 39.70 °C. The spatial range is 0.40 K. The reference changed by just 0.02 K.'],
+        ['Identify the cold position', 'In the second window the far side is 0.32 K below the reference and the near side is 0.08 K above it. The 0.40 K span is the full range across the three probes.'],
+      ],
+      selectionCase: 'Repeat with the reference fixed and the two outer probes exchanged after the bath settles. If the cold reading follows the probe, check its correction and immersion depth. If it stays at the far position, compare the rack openings, return path and clearance around the heater with the original layout.',
+      tableNote: 'Use the same fluid, fill level, circulation setting and load in both windows. A change between two means cannot establish long-term stability. Formal acceptance requires the specified working volume, sampling method, tolerances and uncertainty assessment.',
+      links: [['Check sample recovery time', '#bath-sample-recovery'], ['Review metered warm-up energy', '#bath-metered-energy']],
+    },
+  ]],
+  ['curing-tank-heaters', [
+    'Can the existing curing tank heater recover before the next refill?',
+    ['The ', ['University of Arkansas CTTP tank verification procedure', 'https://cttp-dyn.uark.edu/uploads/equipment-calibration-procedure/curing-tank-in-house-procedure64691295ce2d0c2989694a9710ee464c.pdf'],
+      ' describes keeping the reference thermometer clear of the tank sides and allowing it to stabilize. Use the applicable test method for the permitted temperature range and monitoring requirements.'],
+    {
+      anchor: 'curing-tank-refill-time',
+      answer: 'Subtract the ongoing tank heat loss from the heat actually delivered by the heater. Only the balance can warm incoming water. Compare the calculated recovery time with the refill schedule and check the recorded water temperature independently.',
+      table: [
+        ['Example with 60 kg of replacement water 10 K below target', 'Assume a steady 0.40 kW holding loss'],
+        ['1.60 kW delivered to the tank', 'The available recovery power is 1.20 kW. Replacing 2,508 kJ takes 2,090 seconds, or 34 min 50 s. A 30-minute interval ends 4 min 50 s too soon.'],
+        ['2.00 kW delivered under the same conditions', 'The remaining 1.60 kW restores the same water energy in about 26 min 8 s. Confirm actual temperatures near the inlet and behind the rack.'],
+        ['Delivered heat falls to 0.40 kW', 'Holding loss consumes all the heat. Extending the timer alone cannot restore the original temperature under these assumptions.'],
+      ],
+      selectionCase: 'If a recorder near the heater recovers first, compare it with a reference near the specimens and a second reading at the refill end. Mark the inlet, heater, circulation path and rack on one drawing. Check for blocked circulation and deposits before increasing connected power.',
+      tableNote: 'The comparison assumes that water already in the tank, racks and specimens start at target. A refill can cause a temporary excursion even if the energy is restored on time. Review the complete time record against the applicable method.',
+      links: [['Compare required power and available recovery time', '#curing-tank-water-recovery'], ['Check bracket and specimen clearance', '#selection-checklist']],
+    },
+  ]],
+];

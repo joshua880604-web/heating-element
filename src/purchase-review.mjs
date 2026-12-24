@@ -1,6 +1,26 @@
 // One decision before ordering and one item of evidence to request at acceptance.
 // These are buyer checks, independent of factory capability or certification claims.
 export const purchaseReview = new Map([
+  ['parts-washer-heating-elements', {
+    question: 'Should I specify the cleaner concentrate or the solution used in the sump?',
+    answer: 'Provide the product name and safety data sheet together with the working dilution, temperature and concentration limits during service. Include any separate descaler and a photo of deposits on the old sheath. The seal can face a different exposure during cleaning.',
+    record: ['Loaded basket and sump log', 'Record the part and carrier masses, entry and exit temperatures, interval between loads, running liquid level and sump temperature over consecutive baskets. Identify the wash solution and its measured concentration.'],
+  }],
+  ['washing-machine-heating-elements', {
+    question: 'Which wash program should I use to compare a replacement heater?',
+    answer: 'Use the same manufacturer-approved heated program with the same options and load. Record inlet temperature and each fill event. Compare the heated step separately from rinsing, spinning and any pauses for load balancing.',
+    record: ['Heated wash step trace', 'Keep the program name, fill mass, mixed starting temperature, heater on-time and sensor readings together. Match the sensor pocket depth and heater support position to the approved tub drawing.'],
+  }],
+  ['water-bath-heating-elements', {
+    question: 'Should I test the bath empty or with the production rack installed?',
+    answer: 'Use the agreed working load for acceptance. A separate run without the rack can help locate flow restrictions. Keep probe locations, depth, fill level and circulation settings consistent so that changing the rack is the main difference.',
+    record: ['Loaded bath probe map', 'Label the reference and outer probes on a plan view, record immersion depths and corrections, and retain the synchronized readings with the rack layout and averaging windows.'],
+  }],
+  ['curing-tank-heaters', {
+    question: 'What refill data should accompany the concrete tank drawing?',
+    answer: 'Give the largest routine replacement mass, inlet temperature, refill duration and interval between additions. Mark the inlet and monitoring points relative to the specimen rack. Identify full water changes separately from routine top-ups.',
+    record: ['Curing tank refill trace', 'Keep the pre-fill temperature, minimum reading, return time and stabilized reference reading for each monitored position. Record rack loading, lid position and room conditions with the applicable temperature limits.'],
+  }],
   ['steam-generator-heating-elements', {
     question: 'Which steam demand should I use when condensate return varies by shift?',
     answer: 'Pair the steam flow and feed temperature measured during the same interval. Compare a normal return period with a cold makeup period and record the available heater stages in both. Identify whether each quoted kW figure is electrical input or useful heat.',
