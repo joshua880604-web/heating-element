@@ -736,6 +736,15 @@ function questionsSection(title, questions, anchor) {
     `<dt>${escape(question)}</dt><dd>${escape(answer)}</dd>`).join('')}</dl></section>`;
 }
 
+function orderingQuestions(questions) {
+  if (questions.length < 5) return questionsSection('Ordering Questions', questions, 'ordering-questions');
+  return `<section class="use-case" id="ordering-questions"><h2>Ordering Questions</h2>
+    ${questions.map(([question, answer]) => `<details class="order-question">
+      <summary>${escape(question)}</summary><p>${escape(answer)}</p>
+    </details>`).join('')}
+  </section>`;
+}
+
 function filters() {
   return `<div class="catalog-tools" hidden>
     <div class="filters" role="group" aria-label="Filter product families">
@@ -947,10 +956,9 @@ for (const product of products) {
   const applicationDetails = product.applicationDetails;
   const sectionLink = section => [section[0], section[2].anchor];
   const contents = [
-    ...(lead ? [sectionLink(lead)] : []),
-    ['Specifications and Ordering', 'specifications'],
-    ...(entrySelectionReference ? [sectionLink(entrySelectionReference)] : []),
+    sectionLink(opening),
     ...(product.comparisonBeforeSpecs && comparisonReference ? [sectionLink(comparisonReference)] : []),
+    ['Specifications and Ordering', 'specifications'],
     ...(applicationDetails ? [['Typical Applications', 'typical-applications']] : []),
     ...(product.selectionBeforeReferences && selectionReference ? [sectionLink(selectionReference)] : []),
     ...(product.dewPointCheck ? [['Check Cabinet Dew Point', 'enclosure-dew-point-check']] : []),
@@ -981,18 +989,28 @@ for (const product of products) {
   <div class="detail-grid${image ? '' : ' text-only'}"><div>
     <p class="eyebrow">${groups[product.group]}</p>
     <h1>${escape(product.name)}</h1><p class="intro-copy">${Array.isArray(product.intro) ? product.intro.map(referenceText).join('') : escape(product.intro)}</p>
-    <div class="actions">${btn('Request a Quote', quoteLink(product.id), 'primary', 'external')}${btn('View Specifications', '#specifications', 'secondary', '')}</div>${calculatorLinks(product)}
+    <div class="actions product-inquiries">
+      ${btn('Quick inquiry', quoteLink(product.id) + '#quick-inquiry', 'primary', 'external')}
+      ${btn('Engineering RFQ', quoteLink(product.id) + '#engineering-rfq', 'secondary', '')}
+    </div>
+    <nav class="product-jumps" aria-label="Product shortcuts">
+      <a href="#${escape(order.anchor)}">Selection</a>
+      <a href="#specifications">Specifications</a>
+      <a href="#rfq-checklist">RFQ checklist</a>
+    </nav>${calculatorLinks(product)}
   </div>${image ? `<figure class="detail-image"${photoToneStyle(product)}><img src="${image}" alt="${escape(imageAlt)}" width="512" height="512">${imageCaption ? `<figcaption>${escape(imageCaption)}</figcaption>` : ''}</figure>` : ''}</div>
   ${productContents(contents)}
   ${factoryPhotoLink()}
 </div></section>
-<section class="section detail-section"${lead ? '' : ' id="specifications"'}><div class="container">
-  ${lead ? referenceSection(lead, 'product-selection', answerSource) : ''}${sectionHead('', 'Specifications and Ordering', order.check, lead ? 'specifications' : '')}
-  ${entrySelectionReference ? `${referenceSection(entrySelectionReference, 'product-selection', lead ? undefined : answerSource)}\n  ` : ''}${product.comparisonBeforeSpecs ? `${comparison}\n  ` : ''}<div class="spec-grid">
+<section class="section detail-section"><div class="container">
+  ${referenceSection(opening, 'product-selection', answerSource)}
+  ${product.comparisonBeforeSpecs ? comparison : ''}
+  ${sectionHead('', 'Specifications and Ordering', order.check, 'specifications')}
+  <div class="spec-grid">
     <article class="spec-card"><h3>Configuration Options</h3><ul>${product.options.map(item => `<li>${escape(item)}</li>`).join('')}</ul></article>
-    <article class="spec-card" data-order-card><h3>Include in Your RFQ</h3>
+    <article class="spec-card" id="rfq-checklist" data-order-card><h3>Include in Your RFQ</h3>
       <ul data-order-fields>${orderFields(product).map(item => `<li>${escape(item)}</li>`).join('')}</ul>
-      <p class="form-hint">Include the quantity and, for replacements, the original part number or a label photo. Leave unknowns blank.</p>
+      <p class="form-hint">Add quantity and any original part number or label photo. Leave unknowns blank.</p>
       <div class="actions">
         ${btn('Engineering RFQ', quoteLink(product.id) + '#engineering-rfq', 'primary')}
         <button type="button" class="button button-secondary" data-copy-order hidden>Copy RFQ checklist</button>
@@ -1003,7 +1021,7 @@ for (const product of products) {
   ${applicationDetails ? typicalApplications : ''}
   ${product.selectionBeforeReferences && selectionReference ? referenceSection(selectionReference, 'product-selection') : ''}${product.dewPointCheck ? enclosureDewPointCheck() : ''}${technicalReferences.map(reference => `${referenceSection(reference, 'product-selection')}\n  `).join('')}${referenceSection([
     'Model and Verification Records',
-    'Use the drawing revision and specification for the same configuration to check model fit and rated conditions.',
+    'Match the drawing and ratings to the same order code and revision.',
     {
       anchor: 'model-verification',
       table: [['Record', 'What to check'], ...productModelRecords(product, lookup), ...(review ? [review.record] : [])],
@@ -1031,7 +1049,7 @@ for (const product of products) {
     <div class="product-photos-grid">${product.photographs.map(photoFigure).join('')}</div>
   </section>` : ''}
   <div class="detail-support">
-    ${questionsSection('Ordering Questions', orderQuestions, 'ordering-questions')}
+    ${orderingQuestions(orderQuestions)}
     <section class="use-case" id="selection-guides"><h2>Selection Guides</h2>${selectionGuides(product.guides)}</section>
   </div>
 </div></section>

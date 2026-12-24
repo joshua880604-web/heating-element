@@ -1013,6 +1013,25 @@ svg.photo-filters {
 .ordering-questions dd + dt {
   margin-top: 15px;
 }
+.order-question {
+  border-bottom: 1px solid var(--line);
+}
+.order-question summary {
+  padding-block: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.order-question summary::marker {
+  color: var(--accent-dark);
+}
+.order-question p {
+  margin: 0 0 16px;
+}
+@media print {
+  .order-question::details-content {
+    content-visibility: visible;
+  }
+}
 .product-application-details {
   display: grid;
   align-items: start;
@@ -2198,6 +2217,55 @@ html:has([data-glossary]) {
   }
 }
 
+.product-inquiries {
+  margin-top: 20px;
+}
+.product-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 12px;
+}
+.product-jumps a {
+  color: var(--accent-dark);
+  font-size: .9rem;
+  font-weight: 600;
+  padding-block: 7px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.product-jumps + .quick-check {
+  margin-top: 6px;
+}
+@media (max-width: 480px) {
+  .product-inquiries {
+    gap: 8px;
+  }
+  .product-inquiries .button {
+    padding-inline: 10px;
+    gap: 6px;
+    font-size: .8rem;
+  }
+  .product-jumps {
+    gap: 0 12px;
+  }
+  .product-jumps a {
+    font-size: .8rem;
+  }
+}
+@media (max-width: 360px) {
+  html[lang=en]:has(.product-jumps) .header-actions .button svg,
+  html[lang=en]:has(.product-jumps) .header-inner .brand small {
+    display: none;
+  }
+  html[lang=en]:has(.product-jumps) .header-inner .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .product-jumps {
+    column-gap: 9px;
+  }
+}
 .quick-check {
   display: flex;
   align-items: baseline;

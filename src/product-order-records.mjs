@@ -262,9 +262,206 @@ const generalRecords = [
   ['Specification or inspection record', 'Match the required ratings, measurement conditions and acceptance limits to the same configuration.'],
 ];
 
+// These checks describe a particular installation. A child product may use a
+// different mount or duty, so only apply them to the listed product IDs.
+const installationProfiles = [
+  [
+    ['surface-mount-thermocouple', 'bolt-on-thermocouples', 'pipe-clamp-thermocouples',
+      'magnetic-thermocouples', 'surface-mount-rtd-probes', 'self-adhesive-thermocouples',
+      'tube-skin-thermocouples', 'washer-thermocouples'],
+    [
+      ['Contact footprint', 'Locate the sensing point on the actual flat or curved surface. Show how the pad, lug or clamp stays seated without tension from the lead.'],
+      ['Installed response check', 'Match the sensor and wiring to the input. Compare readings at the same surface point with the production attachment, insulation and airflow.'],
+    ],
+  ],
+  [
+    ['roller-surface-thermocouples'],
+    [
+      ['Roller and contact head', 'Check the roll profile, contact angle, tracking range and lead restraint through the full change in roll diameter.'],
+      ['Contact wheel limits', 'Match the wheel to peak surface speed and temperature together. Verify the allowable load and wear inspection interval.'],
+    ],
+  ],
+  [
+    ['spring-loaded-thermocouple', 'spring-loaded-rtd-probes', 'bearing-rtd-probes',
+      'bearing-metal-thermocouples'],
+    [
+      ['Seat and spring stack', 'Compare the pocket depth with the probe’s free reach from the locked position. Check both contact force and remaining travel at the hot and cold limits.'],
+      ['Installed sensor record', 'Verify the element type, terminal assignments and temperature range at the spring and leads. Record the reference reading with the probe seated.'],
+    ],
+  ],
+  [
+    ['needle-thermocouples', 'micro-thermocouples', 'food-thermocouple-probes'],
+    [
+      ['Tip and guide profile', 'Show the point, sensing region, shoulder and any fixed stop on a single drawing. Check the largest section that must pass through the guide or sample holder.'],
+      ['Probe response record', 'Compare the same alloy pair and tip construction at the required depth. Record the medium, reference reading and time allowed to settle.'],
+    ],
+  ],
+  [
+    ['dual-element-thermocouples', 'dual-element-rtd-probes', 'multipoint-thermocouples'],
+    [
+      ['Circuit identification', 'Map each sensing element to a terminal pair or lead set and its physical measuring point. Identify any shared connections.'],
+      ['Channel comparison', 'Keep the element code and wiring with each result. Compare channels at a common reference temperature before attributing differences to the process.'],
+    ],
+  ],
+  [
+    ['type-s', 'type-r', 'type-b', 'type-c', 'high-temperature', 'kiln-thermocouples',
+      'muffle-furnace-thermocouples', 'industrial-oven-thermocouples', 'ceramic-sheathed-thermocouples'],
+    [
+      ['Hot-zone section', 'Place the junction relative to the finished wall and mapped working zone. Check tube support, insertion and clearance for thermal movement.'],
+      ['Furnace cycle and input', 'Match the alloy and extension circuit to the instrument. Verify protection materials against the atmosphere during heating, holds and cooldown.'],
+    ],
+  ],
+  [
+    ['melt-bolt-thermocouples', 'retractable-melt-bolt-thermocouples'],
+    [
+      ['Melt passage section', 'Dimension the sensing tip from the sealed seat to the flow wall. Verify screw clearance at maximum reach and identify any travel stops.'],
+      ['Pressure seal and signal', 'Check the approved seal and pressure rating at melt temperature. Match sensor polarity and termination to the machine input.'],
+    ],
+  ],
+  [
+    ['autoclave-thermocouples', 'retort-thermocouples'],
+    [
+      ['Load and cable map', 'Match probe identity to the load position, cable route and chamber penetration. Check the feedthrough seal through the pressure and temperature cycle.'],
+      ['Validation record', 'Retain the calibration results and time base for each logger channel. Record load arrangement and exposure interval with the run.'],
+    ],
+  ],
+  [
+    ['waterproof-thermocouples', 'immersion-thermocouples'],
+    [
+      ['Wet boundary drawing', 'Locate the junction, transition, mating connector and cable entry relative to maximum and minimum liquid levels. Include washdown exposure.'],
+      ['Seal qualification', 'Match the tested cable and mating parts to the order. Compare medium, depth, duration and temperature with the required service.'],
+    ],
+  ],
+  [
+    ['type-j', 'type-t', 'type-e', 'type-n', 'inconel-thermocouples'],
+    [
+      ['Probe and extension circuit', 'Identify the thermocouple pair, polarity and extension grade independently of the sheath alloy. Locate splices and the reference junction.'],
+      ['Temperature range and tolerance', 'Match the junction and sheath to the medium and depth. Check the declared tolerance interval separately from the assembly service limit.'],
+    ],
+  ],
+  [
+    ['rtd', 'threaded-rtd-probes', 'flanged-rtd-probes', 'sanitary-rtd-probes', 'pt1000-sensors',
+      'miniature-rtd-probes'],
+    [
+      ['Element location and fitting', 'Check the full active length against the installed fitting or pocket. Confirm the seal, transition position and removal clearance.'],
+      ['RTD input and error budget', 'Verify nominal resistance, curve, wire count and excitation. Include the applicable tolerance interval and any residual lead error in the acceptance check.'],
+    ],
+  ],
+  [
+    ['ntc-thermistor-probes'],
+    [
+      ['Probe and cable drawing', 'Check the capsule, mounting face, cable exit and connector against the sensor location. Confirm the temperature limits of the encapsulation and leads.'],
+      ['Resistance table', 'Compare the resistance band at the controller’s actual trip points. Match the curve or specified beta interval and test current to the selected part.'],
+    ],
+  ],
+  [
+    ['shielded-thermocouples', 'vacuum-chamber-thermocouples', 'armored-thermocouples'],
+    [
+      ['Installed cable route', 'Trace movement, bend limits and strain relief from the probe transition to the fixed termination. Identify shielding or armor connections separately from signal conductors.'],
+      ['Continuity and isolation', 'Verify alloy polarity and junction grounding against the instrument. Define the cable position and termination state used for inspection.'],
+    ],
+  ],
+  [
+    ['type-k-exhaust-gas-thermocouples', 'gas-turbine-exhaust-thermocouples'],
+    [
+      ['Exhaust section and support', 'Show probe penetration past the boss and wall. Check support, flow exposure, vibration and lead routing against the approved installation.'],
+      ['Station record', 'Tie the probe and connector code to the correct input. Keep insertion, channel assignment and exhaust load with the comparison reading.'],
+    ],
+  ],
+  [
+    ['ibc-immersion-heaters', 'diesel-fuel-tank-heaters', 'drum-immersion-heaters',
+      'hydraulic-tank-immersion-heaters', 'stock-tank-heating-elements'],
+    [
+      ['Low-level drawing', 'Locate the highest active point from the installed support. Show the lowest local liquid line after drawdown and the specified minimum cover.'],
+      ['Protection and duty', 'Confirm fluid compatibility and electrical rating. Verify the approved low-level shutdown and restart behavior under the worst operating condition.'],
+    ],
+  ],
+  [
+    ['ptfe-immersion-heaters', 'titanium-immersion-heaters', 'plating-tank-heaters',
+      'copper-immersion-heaters', 'quartz-immersion-heaters', 'stainless-steel-immersion-heaters',
+      'chemical-immersion-heaters', 'ptfe-flanged-immersion-heaters'],
+    [
+      ['Wetted material schedule', 'Identify every exposed sheath, weld, joint, guard and seal. Review the process bath and cleaning chemicals separately at their highest concentrations and temperatures.'],
+      ['Layout and heat removal', 'Mark active length, rack clearance and minimum cover. Match circuit watts and local surface loading to the available circulation and protection.'],
+    ],
+  ],
+  [
+    ['water-boiler-heating-elements', 'steam-table-heating-elements',
+      'commercial-dishwasher-heating-elements', 'washing-machine-heating-elements',
+      'coffee-machine-heating-elements', 'parts-washer-heating-elements', 'water-dispenser-heating-elements',
+      'water-bath-heating-elements', 'curing-tank-heaters'],
+    [
+      ['Installed heating section', 'Match the mounting and seal to the vessel. Check active coverage at the lowest fill and clearance to baskets, moving parts or racks.'],
+      ['Recovery record', 'Compare circuit power and available on-time at the coldest refill or load. Record the temperature just before the next cycle as well as after initial warm-up.'],
+    ],
+  ],
+  [
+    ['distiller-heating-elements', 'autoclave-heating-elements', 'food-steamer-heating-elements',
+      'brew-kettle-heating-elements', 'garment-steamer-heating-elements',
+      'steam-humidifier-heating-elements', 'steam-generator-heating-elements'],
+    [
+      ['Liquid and vapor boundary', 'Locate the heated section against the minimum operating level. Identify feed, cutoff, seals and any pressure-retaining parts on the approved assembly.'],
+      ['Sustained output', 'Check supply and stage ratings against feed temperature, evaporation rate and losses during a full run. Verify applicable pressure test and low-water protection records.'],
+    ],
+  ],
+  [
+    ['tankless-water-heater-elements', 'hot-tub-heating-elements'],
+    [
+      ['Water circuit drawing', 'Check the flow passage, element position, connections and sensor locations. Identify the approved minimum flow and isolation provisions.'],
+      ['Loaded temperature rise', 'Match element voltage and staging to inlet temperature and measured flow. Confirm the required flow interlock and high-limit response.'],
+    ],
+  ],
+  [
+    ['bayonet-tank-heaters'],
+    [
+      ['Pocket and insert section', 'Identify which component retains the process fluid. Compare pocket depth and bore with the active insert length and space needed for withdrawal.'],
+      ['Service procedure', 'Verify the pocket integrity requirements, electrical isolation and approved removal method. Confirm heat transfer through the pocket at rated power.'],
+    ],
+  ],
+  [
+    ['defrost-heaters', 'evaporator-defrost-heaters', 'drain-pan-heating-elements',
+      'ice-maker-heating-elements'],
+    [
+      ['Defrost routing', 'Locate the heated span and cold ends relative to the frozen area, drain and clips. Check lead protection along the wet path.'],
+      ['Cycle and termination', 'Match voltage and watts by circuit. Record heater on-time, termination condition and drainage interval under the specified frost load.'],
+    ],
+  ],
+  [
+    ['industrial-oven-heating-elements', 'electric-grill-heating-elements', 'air-fryer-heating-elements',
+      'electric-stove-coil-heating-elements', 'toaster-oven-heating-elements',
+      'convection-oven-heating-elements', 'pizza-oven-heating-elements', 'electric-smoker-heating-elements'],
+    [
+      ['Appliance fit drawing', 'Match the appliance revision, supports, terminals and hot element envelope. Check the nearest tray, fan or guard through its full movement.'],
+      ['Circuit and switching schedule', 'Identify the approved element code and voltage for each switch position. Compare power per branch and retain all specified protective devices.'],
+    ],
+  ],
+  [
+    ['finned-cartridge-heaters', 'finned-strip-heaters', 'finned-ceramic-strip-heaters'],
+    [
+      ['Fin bank drawing', 'Check the maximum fin envelope, mounting clearances and support locations in the direction of airflow. Confirm the removal path.'],
+      ['Air distribution and rating', 'Match the circuit watts to the minimum local airflow along the full heated length. Check airflow loss protection against the equipment design.'],
+    ],
+  ],
+  [
+    ['ceramic-heating-element-insulators'],
+    [
+      ['Ceramic guide drawing', 'Check the minimum fired bore, edge profile and support spacing against the winding dimensions. Allow for movement as the wire expands.'],
+      ['Material and inspection record', 'Verify ceramic grade, atmosphere and service temperature. Agree on the bore gauge and rejection criteria for cracks or chipped edges.'],
+    ],
+  ],
+  [
+    ['thermocouple-selector-switches'],
+    [
+      ['Selector contact diagram', 'Trace both thermocouple legs through each switch position. Identify the contact materials, common output and any unused poles.'],
+      ['Measurement sequence', 'Confirm reader input type and settling time after switching. Check whether any channel needs continuous independent monitoring.'],
+    ],
+  ],
+];
+
 // These exact-page checklists tie an order to its own assembly evidence.
 // Descendant configurations retain their existing, separately selected profiles.
 const assemblyRecordsByProduct = new Map([
+  ...installationProfiles.flatMap(([ids, rows]) => ids.map(id => [id, rows])),
   ['threaded-thermocouple', [
     ['Probe and mating-port drawings', 'Keep the probe order code and drawing revision with the port drawing. Match the full thread designation, seal, installed reference face, sheath diameter and reference-to-tip length. Locate the sensing junction when its position is specified separately from the tip.'],
     ['Assembly range and calibration record', 'Match the actual probe identification, thermocouple type, declared tolerance and applicable temperature interval. For required calibration points, retain the results and reference information, with uncertainty and the acceptance rule where specified. A class interval alone does not rate the complete assembly.'],
