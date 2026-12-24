@@ -1,3 +1,4 @@
+import { productEmail, reviewFor } from './product-inquiry.mjs';
 import { inquiryFields } from './inquiry.mjs';
 import { serviceReviews, servicePrompt } from './service-reviews.mjs';
 import { choiceFor } from './product-choices.mjs';
@@ -270,9 +271,9 @@ function brandMark(loc) {
   return `<a class="brand" href="${loc?.home || '/'}" aria-label="${escape(brand)} ${loc?.t.home || 'home'}"><img src="/assets/mark.svg" width="38" height="38" alt=""><span>${escape(brand.toUpperCase())}<small>INDUSTRIAL HEATING</small></span></a>`;
 }
 
-function salesContacts() {
+function salesContacts(contactEmail = inquiryEmail) {
   return `<address class="sales-contacts">
-    <a href="${escape(inquiryEmail)}" aria-label="Email sales at ${escape(email)}">${escape(email)}</a>
+    <a href="${escape(contactEmail)}" aria-label="Email sales at ${escape(email)}">${escape(email)}</a>
     <a href="${whatsApp}">WhatsApp ${escape(whatsAppNumber)} ${icon('external')}</a>
   </address>`;
 }
@@ -467,6 +468,9 @@ const sizingScript = '<script type="module" src="/product-sizing.js"></script>';
 
 function layout({ loc, path, title, description, body, trail, type, article, image, photos, items, terms, faq, quoteProduct }) {
   const t = loc?.t;
+  const selected = lookup.get(quoteProduct);
+  const contactEmail = !loc && selected?.path === path
+    ? productEmail(selected, email, origin) : inquiryEmail;
   const localNav = loc && ['home','catalog','tools'].map(k => [loc[k], t[k], p => p === loc[k] || (k === 'catalog' && p.startsWith(loc.catalog))]);
   const navigation = (localNav || nav).map(([href, name, active]) => `<a href="${href}"${active(path) ? ' aria-current="page"' : ''}>${name}</a>`).join('');
   const quoteHref = loc ? loc.ask + (quoteProduct ? '?product=' + quoteProduct : '') : quoteLink(quoteProduct);
@@ -505,7 +509,7 @@ ${intl.languages(path)}
 <div class="quote-notice" data-nosnippet>
   <div class="container">
     ${icon('clock')}
-    <p>${t?.requestDetails || 'Please email your detailed requirements and any drawings to'} <a href="${escape(inquiryEmail)}">${escape(email)}</a>. <strong>${t?.replyTime || 'Our team will provide a full response within 24 hours.'}</strong></p>
+    <p>${t?.requestDetails || 'Please email your detailed requirements and any drawings to'} <a href="${escape(contactEmail)}">${escape(email)}</a>. <strong>${t?.replyTime || 'Our team will provide a full response within 24 hours.'}</strong></p>
   </div>
 </div>
 <main id="main">${body.replaceAll(sizingScript, '')}</main>
@@ -517,7 +521,7 @@ ${intl.languages(path)}
     <div class="footer-contact"><strong>${t.contact}</strong><address class="sales-contacts"><a href="mailto:${escape(email)}">${escape(email)}</a><a href="${whatsApp}">WhatsApp ${whatsAppNumber}</a></address></div>` : `
     <nav aria-label="Product families"><strong>Products</strong><a href="/thermocouples/">Industrial Thermocouples</a><a href="/heating-elements/tubular-heaters/">Tubular Heaters</a><a href="/heating-elements/">Heating Elements</a></nav>
     <nav aria-label="Footer navigation"><strong>Explore</strong><a href="/applications/">Applications</a><a href="/guides/">Guides</a><a href="${calculatorsPath}">Calculators</a><a href="/glossary/">Glossary</a><a href="/about-us/">About Us</a><a href="${escape(quoteHref)}">Request a Quote</a></nav>
-    <div class="footer-contact"><strong>Contact Sales</strong>${salesContacts()}</div>`}
+    <div class="footer-contact"><strong>Contact Sales</strong>${salesContacts(contactEmail)}</div>`}
   </div>
   <div class="container footer-bottom"><small>© ${new Date().getUTCFullYear()} ${escape(brand)}</small><small>${t?.tagline || 'Made to specification'}</small></div>
 </footer>
@@ -1014,6 +1018,7 @@ for (const product of products) {
       ${btn('Quick inquiry', quoteLink(product.id) + '#quick-inquiry', 'primary', 'external')}
       ${btn('Engineering RFQ', quoteLink(product.id) + '#engineering-rfq', 'secondary', '')}
     </div>
+    <p class="inquiry-route" data-nosnippet>Use Quick inquiry for a part number or photo. Choose Engineering RFQ for a drawing or sizing review.</p>
     <nav class="product-jumps" aria-label="Product shortcuts">
       <a href="#${escape(order.anchor)}">Selection</a>
       <a href="#specifications">Specifications</a>
@@ -1037,11 +1042,12 @@ for (const product of products) {
     </article>
     <article class="spec-card" id="rfq-checklist" data-order-card><h3>Include in Your RFQ</h3>
       <ul data-order-fields>${orderFields(product).map(item => `<li>${escape(item)}</li>`).join('')}</ul>
-      <p class="form-hint">Add quantity and any original part number or label photo. Leave unknowns blank.</p>
+      <p class="form-hint">Include quantity and destination. For a replacement, attach the label and an installed view. Leave unknowns blank.</p>
       <div class="actions">
         ${btn('Engineering RFQ', quoteLink(product.id) + '#engineering-rfq', 'primary')}
         <button type="button" class="button button-secondary" data-copy-order hidden>Copy RFQ checklist</button>
       </div>
+      <p class="order-email" data-nosnippet><a href="${escape(productEmail(product, email, origin))}">Open this checklist in email</a> and attach your drawing or photos before sending.</p>
       <p class="form-hint" data-order-status role="status"></p>${usesSensorChecklist ? `
       <ul class="link-list"><li><a href="${escape(`${quoteLink(product.id)}#${sensorRfqChecklistAnchor}`)}">View the sensor RFQ checklist ${icon('arrow')}</a></li></ul>` : ''}</article>
   </div>
@@ -1084,7 +1090,7 @@ for (const product of products) {
   ${sectionHead('Product catalog', children.length ? 'Configurations & Related Products' : 'Related Products')}
   ${catalog(relatedProducts)}
 </div></section>
-${callout('Request this configuration', 'Include your technical requirements, target quantity and any supporting drawings.', 'Request a Quote', quoteLink(product.id))}
+${callout('Request this configuration', reviewFor(product), 'Engineering RFQ', quoteLink(product.id) + '#engineering-rfq')}
 `, { trail, ...listing, image, quoteProduct: product.id });
 }
 
@@ -1625,12 +1631,21 @@ ${pageIntro('Made to specification', 'Request a Quote', 'Choose an option, then 
       </fieldset>
       <label class="full" data-quote-product-fallback>Product type *<select name="product" id="quote-product" required><option value="">Select a product type</option>${productOptions}<option value="other">Not sure / custom product</option></select></label>
       ${inquiry.estimate}
+      <p class="full form-hint" data-brief-excluded hidden>Your saved checklist entries are excluded from this quick inquiry. Switch to Engineering RFQ to include them.</p>
       <div class="full"><label><span data-quick-label="${inquiry.message} *">Technical requirements *</span><textarea name="requirements" id="technical-requirements" rows="5" required maxlength="6000" aria-describedby="spec-hint"></textarea></label><div data-engineering><p class="form-hint" id="spec-hint">Include dimensions, operating conditions and any required materials.</p><div data-service-record hidden>
         <button type="button" class="quote-text-button" data-add-service-record>Add a blank service record</button>
         <p class="form-hint" role="status" data-service-status></p>
       </div><p class="form-hint" data-replacement-checklist-link hidden><a href="#replacement-checklists">View the matching replacement checklist</a></p></div></div>
       <label><span>Your name<span data-engineering> *</span></span><input name="name" autocomplete="name" required maxlength="120"></label>
       <label>Email *<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+      <fieldset class="full product-brief" data-product-brief hidden disabled>
+        <legend class="sr-only">Product specifications</legend>
+        <details class="quote-details">
+          <summary>Fill in the checklist for <span data-brief-name></span></summary>
+          <p class="form-hint">Include units. Skip anything you don’t know. You can attach a drawing below.</p>
+          <div class="form-grid" data-brief-fields></div>
+        </details>
+      </fieldset>
       ${inquiry.engineering}
       <fieldset class="full inquiry-extra" data-engineering>
       <details class="quote-details full">

@@ -2290,6 +2290,32 @@ html:has([data-glossary]) {
 .product-inquiries {
   margin-top: 20px;
 }
+.inquiry-route,
+.order-email {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.order-email a,
+.product-brief summary {
+  color: var(--accent-dark);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+.product-brief .quote-details {
+  background: var(--soft);
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  padding-inline: 16px;
+  overflow-wrap: anywhere;
+}
+.product-brief .quote-details .form-grid {
+  margin-top: 14px;
+}
+.product-brief .form-grid label {
+  font-weight: 600;
+  line-height: 1.5;
+}
 .product-jumps {
   display: flex;
   flex-wrap: wrap;

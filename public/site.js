@@ -9,7 +9,9 @@ if (window.gtag) {
       language: document.documentElement.lang,
       rfq_source_page: location.pathname,
       placement: link.closest('.quote-notice') ? 'notice' : link.closest('footer') ? 'footer' :
-        link.closest('header') ? 'header' : 'content',
+        link.closest('header') ? 'header' : link.closest('.product-inquiries') ? 'product_intro' :
+        link.closest('[data-order-card]') ? 'product_checklist' : link.closest('.calculator-quote') ? 'calculator' :
+        link.closest('.callout') ? 'callout' : 'content',
     };
     const selected = document.querySelector('#inquiry-form select[name=product]');
     const header = document.querySelector('.header-actions a[href*="?product="]');
@@ -22,6 +24,11 @@ if (window.gtag) {
       const id = target.searchParams.get('product');
       if (id) params.product_id = id;
       params.has_estimate = new URLSearchParams(target.hash.slice(1)).has('estimate') ? 1 : 0;
+      if (params.has_estimate || target.hash === '#engineering-rfq' || target.hash.startsWith('#replacement-') || target.hash === '#sensor-rfq-checklist') {
+        params.rfq_mode = 'engineering-rfq';
+      } else if (target.hash === '#quick-inquiry' || !target.hash) {
+        params.rfq_mode = 'quick-inquiry';
+      }
       window.gtag('event', 'quote_click', params);
     }
   });
@@ -173,8 +180,11 @@ if (quote) {
       serviceRecord.hidden = !servicePrompts.has(product.value);
       serviceRecord.querySelector('[data-service-status]').textContent = '';
     }
-    specs.textContent = product.selectedOptions[0].dataset.specs ||
-      'Include dimensions, operating conditions and any required materials.';
+    const details = product.selectedOptions[0].dataset.specs;
+    const hasBrief = quote.querySelector('[data-product-brief]') && details && !product.value.startsWith('family:');
+    specs.textContent = hasBrief
+      ? 'Describe the application or fill in the product checklist below. Leave unknown values blank.'
+      : details || 'Include dimensions, operating conditions and any required materials.';
     const reviewLink = quote.querySelector('[data-replacement-checklist-link]');
     const checklistId = product.selectedOptions[0].dataset.replacementChecklist;
     if (reviewLink) {

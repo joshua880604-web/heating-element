@@ -143,13 +143,62 @@ function messageBody(form, productName, calculation) {
   }
   const title = form.querySelector('[data-quick-label]').textContent.replace(/\s*\*$/, '');
   const details = [calculation, data.get('requirements').trim()].filter(Boolean).join('\r\n\r\n');
-  return [...lines, '', title, details].join('\r\n');
+  if (details) lines.push('', title, details);
+  return lines.join('\r\n');
+}
+
+// Only the current product's controls belong to the form. Keep switched-out
+// controls in memory for this visit, never in URLs or browser storage.
+function productBrief(form, product) {
+  const panel = form.querySelector('[data-product-brief]');
+  if (!panel) return;
+  const list = panel.querySelector('[data-brief-fields]');
+  const generic = form.querySelector('.inquiry-specs');
+  const excluded = form.querySelector('[data-brief-excluded]');
+  const title = panel.querySelector('[data-brief-name]');
+  const summary = panel.querySelector('details');
+  const drafts = new Map();
+  let current;
+  function filled() {
+    return Array.from(list.querySelectorAll('input')).some(input => input.value.trim());
+  }
+  function update(engineering) {
+    const option = product.selectedOptions[0];
+    const exact = option?.dataset.specs && product.value !== 'other' && !product.value.startsWith('family:');
+    if (current !== product.value) {
+      current = product.value;
+      let fields = drafts.get(current);
+      if (exact && !fields) {
+        fields = option.dataset.specs.split(' · ').map((spec, index) => {
+          const label = document.createElement('label');
+          label.className = 'full';
+          const input = document.createElement('input');
+          input.name = 'spec-' + index;
+          input.maxLength = 300;
+          input.autocomplete = 'off';
+          label.append(spec, input);
+          return label;
+        });
+        drafts.set(current, fields);
+      }
+      list.replaceChildren(...(fields || []));
+      title.textContent = exact ? option.text : '';
+      summary.open = filled();
+    }
+    panel.disabled = panel.hidden = !engineering || !exact;
+    excluded.hidden = engineering || !filled();
+    // Retain any general specifications already entered before an exact selection.
+    const hasGeneral = Array.from(generic.querySelectorAll('input')).some(input => input.value.trim());
+    generic.disabled = generic.hidden = !engineering || (!!exact && !hasGeneral);
+  }
+  return { update, hasDetails: () => !panel.disabled && filled() };
 }
 
 export function setupInquiry(form, status) {
   const locale = ['en','de','es','pt-BR','ru','uk'].indexOf(document.documentElement.lang);
   const show = key => { status.textContent = messages[key][locale]; };
   const { product, requirements, drawings } = form.elements;
+  const brief = productBrief(form, product);
   const choices = document.querySelector('.inquiry-choices');
   const picker = form.querySelector('[data-quote-picker]:not([hidden])');
   const label = form.querySelector('[data-quick-label]');
@@ -176,6 +225,7 @@ export function setupInquiry(form, status) {
     return {
       language: document.documentElement.lang, rfq_mode: mode,
       has_estimate: activeCalculation() ? 1 : 0,
+      ...(brief && { has_product_specs: brief.hasDetails() ? 1 : 0 }),
       ...(product.value && { product_id: product.value }),
       ...(source && { rfq_source_page: source }),
     };
@@ -191,9 +241,10 @@ export function setupInquiry(form, status) {
       panel.querySelector('[role=status]').hidden = matching;
       include.disabled = !matching;
     }
-    requirements.required = !calculation;
+    brief?.update(mode === 'engineering-rfq');
+    requirements.required = !calculation && !brief?.hasDetails();
     const caption = mode === 'engineering-rfq' ? technical : label.dataset.quickLabel;
-    label.textContent = calculation ? caption.replace(/\s*\*$/, '') : caption;
+    label.textContent = !requirements.required ? caption.replace(/\s*\*$/, '') : caption;
     status.textContent = '';
     if (!languages) return;
     const available = supported.has(product.value);
@@ -208,6 +259,7 @@ export function setupInquiry(form, status) {
     include.addEventListener('change', syncCalculation);
   }
   product.addEventListener('change', syncCalculation);
+  form.querySelector('[data-product-brief]')?.addEventListener('input', syncCalculation);
 
   function selectMode() {
     const engineering = engineeringMode(location.hash);
@@ -275,7 +327,7 @@ export function setupInquiry(form, status) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const calculation = activeCalculation();
-    if (!product.value || (!calculation && !requirements.value.trim()) || (form.elements.name.required && !form.elements.name.value.trim())) {
+    if (!product.value || (!calculation && !brief?.hasDetails() && !requirements.value.trim()) || (form.elements.name.required && !form.elements.name.value.trim())) {
       show('invalid');
       return;
     }

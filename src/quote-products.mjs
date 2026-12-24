@@ -36,11 +36,16 @@ export const quoteFamilies = [
   family('calibrators', 'controls', 'Calibrators & calibration baths', [], ['thermocouple-calibrators', 'rtd-calibrators', 'dry-block-calibrators', 'temperature-calibration-baths']),
 ];
 
+export function quoteFamilyFor(product) {
+  // More specific accessory prefixes precede the catch-all accessory family.
+  const match = quoteFamilies.find(type => type.ids.includes(product.id) || type.prefixes.some(prefix => product.path.startsWith(prefix)));
+  if (!match) throw new Error(`RFQ product type missing: ${product.id}`);
+  return match;
+}
+
 export function quoteProductCatalog(products, checklistByProduct) {
   return products.map(product => {
-    // More specific accessory prefixes precede the catch-all accessory family.
-    const match = quoteFamilies.find(type => type.ids.includes(product.id) || type.prefixes.some(prefix => product.path.startsWith(prefix)));
-    if (!match) throw new Error(`RFQ product type missing: ${product.id}`);
+    const match = quoteFamilyFor(product);
     return {
       id: product.id, name: product.name, family: match.id, category: match.category,
       specs: product.specs.join(' · '), checklist: checklistByProduct.get(product.id) || '',
