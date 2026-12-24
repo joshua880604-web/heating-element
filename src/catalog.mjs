@@ -2655,7 +2655,6 @@ export const products = [
     intro: 'Match a threaded thermocouple probe to the equipment port and the required sensing position. Confirm the complete thread designation, sealing interface and tip position measured from the installed reference face. Compare a fixed-thread body with an adjustable compression fitting using the mating-port drawing.',
     options: ['Fixed-thread probe body or compression fitting by application', 'Type K, Type J or other thermocouple input as specified', 'Grounded, ungrounded or exposed junction', 'Lead, connector or terminal-head termination'],
     specs: ['Thread standard, size, pitch and usable thread length', 'Seating or sealing face and mating-port drawing', 'Probe diameter and insertion length measured from the installed face to the tip', 'Medium, temperature, applicable pressure, sensor type and termination'],
-    comparisonBeforeSpecs: true,
     comparison: [
       'Thread Forms and Sealing Interfaces',
       'Replacing a threaded thermocouple probe? Record the port thread and sheath diameter separately. A 1/4 NPT callout identifies the pipe thread. It tells you neither the probe diameter nor how far the tip reaches inside the equipment.',

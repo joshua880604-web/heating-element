@@ -552,14 +552,104 @@ export const decisions = new Map([
   }],
 ]);
 
+// These pages already have a complete worked answer. Pick the question by
+// its permanent link so adding another reference cannot change the lead.
+export const leadAnchors = new Map([
+  ['3d-printer-cartridge-heaters', 'hotend-harness-loss'],
+  ['air-fryer-heating-elements', 'fan-sweep-clearance'],
+  ['air-handler-heating-elements', 'ahu-mixed-air-duty'],
+  ['armored-thermocouples', 'armor-travel-coverage'],
+  ['autoclave-heating-elements', 'autoclave-pressure-reference'],
+  ['bayonet-tank-heaters', 'bayonet-tip-and-removal'],
+  ['bimetal-temperature-switches', 'bimetal-reclosure-range'],
+  ['capillary-thermostats', 'capillary-route-length'],
+  ['carbon-fiber-infrared-heating-elements', 'carbon-web-absorption'],
+  ['cartridge-heaters-with-thermocouple', 'cartridge-junction-depth'],
+  ['ceramic-band-heaters', 'ceramic-energy-per-kg'],
+  ['ceramic-power-terminal-blocks', 'ceramic-terminal-path-loss'],
+  ['coffee-machine-heating-elements', 'coffee-flush-duty'],
+  ['commercial-dishwasher-heating-elements', 'dishwasher-rinse-window'],
+  ['deep-fryer-heating-elements', 'fryer-basket-recovery'],
+  ['distiller-heating-elements', 'distiller-residual-charge'],
+  ['drain-pan-heating-elements', 'runoff-timing'],
+  ['electric-dryer-heating-elements', 'dryer-branch-power'],
+  ['explosion-proof-thermocouples', 'assembly-approval-review'],
+  ['finned-cartridge-heaters', 'cartridge-fin-stack'],
+  ['finned-ceramic-strip-heaters', 'finned-ceramic-strip-velocity'],
+  ['food-steamer-heating-elements', 'steamer-makeup-duty'],
+  ['garment-steamer-heating-elements', 'continuous-steam-rate'],
+  ['gas-turbine-exhaust-thermocouples', 'exhaust-channel-comparison'],
+  ['halogen-infrared-heating-elements', 'halogen-lamp-cold-start'],
+  ['heat-gun-heating-elements', 'heat-gun-air-rise'],
+  ['heat-treatment-furnace-elements', 'nicr-fecral'],
+  ['heater-control-panels', 'panel-filter-airflow'],
+  ['high-temperature-thermocouple-connectors', 'high-temperature-connector-mating-half-and-cable-limits'],
+  ['hot-tub-heating-elements', 'spa-heat-window'],
+  ['hydraulic-tank-immersion-heaters', 'hydraulic-cylinder-drawdown'],
+  ['ibc-immersion-heaters', 'ibc-shutdown-reserve'],
+  ['immersion-heaters', 'immersion-cold-start'],
+  ['impulse-sealer-heating-elements', 'seal-pulse-energy'],
+  ['incubator-heating-elements', 'shelf-temperature-spread'],
+  ['kiln-heating-elements', 'kiln-series-power'],
+  ['muffle-furnace-thermocouples', 'lining-junction-projection'],
+  ['nozzle-band-heaters', 'nozzle-seat-window'],
+  ['ntc-thermistor-probes', 'ntc-replacement-window'],
+  ['open-coil-heaters', 'open-coil-wire-surface-load'],
+  ['panel-mount-thermometers', 'panel-thermometer-depth'],
+  ['parts-washer-heating-elements', 'parts-washer-basket-load'],
+  ['pvc-conduit-heaters', 'conduit-bend-coverage'],
+  ['quartz-immersion-heaters', 'quartz-rack-approach'],
+  ['quartz-infrared-heating-elements', 'quartz-working-distance'],
+  ['radiator-heating-elements', 'radiator-hot-clearance'],
+  ['retort-thermocouples', 'retort-sample-time'],
+  ['right-angle-cartridge-heaters', 'right-angle-lead-turn'],
+  ['solid-state-relays', 'ssr-high-line-current'],
+  ['split-sheath-cartridge-heaters', 'split-sheath-withdrawal'],
+  ['square-cartridge-heaters', 'square-pocket-corners'],
+  ['stainless-steel-immersion-heaters', 'stainless-chloride-concentration'],
+  ['steam-generator-heating-elements', 'generator-enthalpy-duty'],
+  ['steam-humidifier-heating-elements', 'humidifier-air-load'],
+  ['steam-iron-heating-elements', 'soleplate-channel-web'],
+  ['steam-table-heating-elements', 'wet-well-refill'],
+  ['tankless-water-heater-elements', 'tankless-peak-flow'],
+  ['temperature-limit-controllers', 'limit-peak-after-cutoff'],
+  ['thermocouple-multiplexers', 'thermocouple-multiplexer-channel-and-scan'],
+  ['thermocouple-panel-jacks', 'panel-jack-array'],
+  ['thermocouple-selector-switches', 'thermocouple-selector-switch-channel-mapping'],
+  ['thermostatic-immersion-heaters', 'thermostat-liquid-swing'],
+  ['thermowells', 'well-tip-position'],
+  ['threaded-thermocouple', 'threaded-head-clearance'],
+  ['threaded-thermowells', 'threaded-well-seal-identification'],
+  ['titanium-immersion-heaters', 'titanium-active-surface-load'],
+  ['tri-clamp-immersion-heaters', 'clamp-gasket-passage'],
+  ['type-n', 'type-n-drift-trial'],
+  ['uhv-loop-thermocouple-feedthroughs', 'uhv-pressure-rise'],
+  ['vacuum-furnace-heating-elements', 'hot-zone-support-travel'],
+  ['washing-machine-heating-elements', 'washer-heat-window'],
+  ['water-boiler-heating-elements', 'boiler-refill-interval'],
+  ['water-dispenser-heating-elements', 'dispenser-three-draws'],
+]);
+
 // Select by stable anchor, never by the order in the reference registry.
 export function prioritizeDecision(id, entry, selection, references) {
   const decision = decisions.get(id);
-  if (!decision) return { entry, selection, references };
-  const { anchor, question, answer, example, reading } = decision;
+  const anchor = leadAnchors.get(id) ?? decision?.anchor;
+  if (!anchor) return { entry, selection, references };
   const matches = [selection, ...references].filter(section => section?.[2]?.anchor === anchor);
-  if (entry || matches.length !== 1) throw new Error('Ambiguous decision source for ' + id);
+  if (matches.length !== 1 || (decision && (entry || leadAnchors.has(id)))) {
+    throw new Error('Ambiguous decision source for ' + id);
+  }
   const [source] = matches;
+  const remaining = {
+    selection: selection === source ? undefined : selection,
+    references: references.filter(section => section !== source),
+  };
+  if (!decision) {
+    // Preserve the previous introductory material just after the order fields.
+    if (entry) remaining.references.unshift(entry);
+    return { lead: source, ...remaining };
+  }
+  const { question, answer, example, reading } = decision;
   const [, copy, options] = source;
   const details = {
     ...options,
@@ -571,7 +661,6 @@ export function prioritizeDecision(id, entry, selection, references) {
   if (reading) details.links = [...(options.links ?? []), reading];
   return {
     entry: [question, copy, details],
-    selection: selection === source ? undefined : selection,
-    references: references.filter(section => section !== source),
+    ...remaining,
   };
 }

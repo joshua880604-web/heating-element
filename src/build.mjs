@@ -110,7 +110,7 @@ const nav = [
 
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const btn = (text, href, style = 'primary', iconName = 'arrow') => `<a class="button button-${style}" href="${escape(href)}">${escape(text)}${iconName ? icon(iconName) : ''}</a>`;
-const sectionHead = (label, title, copy = '') => `<div class="section-heading"><div><p class="eyebrow">${escape(label)}</p><h2>${escape(title)}</h2></div>${copy ? `<p>${escape(copy)}</p>` : ''}</div>`;
+const sectionHead = (label, title, copy = '', id = '') => `<div class="section-heading"${id ? ` id="${escape(id)}"` : ''}><div><p class="eyebrow">${escape(label)}</p><h2>${escape(title)}</h2></div>${copy ? `<p>${escape(copy)}</p>` : ''}</div>`;
 const quoteLink = (id = '') => `/request-a-quote/${id ? '?product=' + encodeURIComponent(id) : ''}`;
 const photo = product => product.image && existsSync(resolve(staticRoot, 'assets', product.image + '.webp'));
 const photoBackground = [238, 237, 240]; // Matches the catalog backdrop in styles.css.
@@ -931,7 +931,7 @@ for (const product of products) {
   const image = photo(product) ? `/assets/${product.image}.webp` : undefined;
   const imageAlt = product.imageAlt || `${product.name} configuration illustration`;
   const imageCaption = product.imageCaption ?? 'Illustrative configuration';
-  const { entry: entrySelectionReference, selection: selectionReference, references: technicalReferences } = prioritizeDecision(
+  const { lead, entry: entrySelectionReference, selection: selectionReference, references: technicalReferences } = prioritizeDecision(
     product.id,
     productSectionWithAnchor(product.entrySelection, 'start-selection'),
     productSectionWithAnchor(product.selection, 'selection-checklist'),
@@ -943,6 +943,7 @@ for (const product of products) {
   const applicationDetails = product.applicationDetails;
   const sectionLink = section => [section[0], section[2].anchor];
   const contents = [
+    ...(lead ? [sectionLink(lead)] : []),
     ['Specifications and Ordering', 'specifications'],
     ...(entrySelectionReference ? [sectionLink(entrySelectionReference)] : []),
     ...(product.comparisonBeforeSpecs && comparisonReference ? [sectionLink(comparisonReference)] : []),
@@ -981,8 +982,8 @@ for (const product of products) {
   ${productContents(contents)}
   ${factoryPhotoLink()}
 </div></section>
-<section class="section detail-section" id="specifications"><div class="container">
-  ${sectionHead('', 'Specifications and Ordering', 'For a replacement, include the original part number or a label photo. For a new design, share the installation drawing and intended operating conditions.')}
+<section class="section detail-section"${lead ? '' : ' id="specifications"'}><div class="container">
+  ${lead ? referenceSection(lead, 'product-selection') : ''}${sectionHead('', 'Specifications and Ordering', 'For a replacement, include the original part number or a label photo. For a new design, share the installation drawing and intended operating conditions.', lead ? 'specifications' : '')}
   ${entrySelectionReference ? `${referenceSection(entrySelectionReference, 'product-selection')}\n  ` : ''}${product.comparisonBeforeSpecs ? `${comparison}\n  ` : ''}<div class="spec-grid">
     <article class="spec-card"><h3>Configuration Options</h3><ul>${product.options.map(item => `<li>${escape(item)}</li>`).join('')}</ul></article>
     <article class="spec-card"><h3>Include in Your RFQ</h3><ul>${product.specs.map(item => `<li>${escape(item)}</li>`).join('')}</ul>${usesSensorChecklist ? `
