@@ -13,6 +13,7 @@ import { applicationPhotoExamples, applications, groups, guides, heaterAmpsCalcu
 import { contentFingerprinter, sitemapDates } from './sitemap.mjs';
 import { glossary } from './glossary.mjs';
 import { purchaseReview } from './purchase-review.mjs';
+import { prioritizeDecision } from './product-decisions.mjs';
 import { productModelRecords } from './product-order-records.mjs';
 import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
@@ -707,9 +708,12 @@ function sizingForm(key) {
   ${sizingScript}`;
 }
 
-function referenceSection([title, copy, { kicker, answer, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
+function referenceSection([title, copy, { kicker, answer, decisionExample, referenceHeading, referenceDetail, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
-  return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}${kicker ? `<p class="eyebrow">${escape(kicker)}</p>` : ''}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}<p>${paragraph}</p>
+  return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}${kicker ? `<p class="eyebrow">${escape(kicker)}</p>` : ''}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}${decisionExample ? `
+    <p class="decision-example">${escape(decisionExample)}</p>` : ''}${referenceHeading ? `
+    <h3>${escape(referenceHeading)}</h3>` : ''}${referenceDetail ? `
+    <p>${escape(referenceDetail)}</p>` : ''}<p>${paragraph}</p>
     ${sizingTool ? sizingForm(sizingTool) : ''}${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
@@ -927,11 +931,14 @@ for (const product of products) {
   const image = photo(product) ? `/assets/${product.image}.webp` : undefined;
   const imageAlt = product.imageAlt || `${product.name} configuration illustration`;
   const imageCaption = product.imageCaption ?? 'Illustrative configuration';
-  const technicalReferences = productReferences.get(product.id) ?? [];
+  const { entry: entrySelectionReference, selection: selectionReference, references: technicalReferences } = prioritizeDecision(
+    product.id,
+    productSectionWithAnchor(product.entrySelection, 'start-selection'),
+    productSectionWithAnchor(product.selection, 'selection-checklist'),
+    productReferences.get(product.id) ?? [],
+  );
   const capacity = productionCapacity.find(([category]) => category === productCapacityCategories.get(product.id));
   const comparisonReference = productSectionWithAnchor(product.comparison, 'fit-comparison');
-  const entrySelectionReference = productSectionWithAnchor(product.entrySelection, 'start-selection');
-  const selectionReference = productSectionWithAnchor(product.selection, 'selection-checklist');
   const comparison = comparisonReference ? referenceSection(comparisonReference, 'product-selection') : '';
   const applicationDetails = product.applicationDetails;
   const sectionLink = section => [section[0], section[2].anchor];
