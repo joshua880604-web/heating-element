@@ -1,5 +1,6 @@
 import { inquiryFields } from './inquiry.mjs';
 import { serviceReviews, servicePrompt } from './service-reviews.mjs';
+import { sourceForAnswer } from './answer-sources.mjs';
 import { decisionEvidence } from './decision-evidence.mjs';
 import { escape, referenceTable, referenceText } from './reference-table.mjs';
 import { international } from './locales/pages.mjs';
@@ -703,10 +704,11 @@ function sizingForm(key) {
   ${sizingScript}`;
 }
 
-function referenceSection([title, copy, { kicker, answer, decisionExample, referenceHeading, referenceDetail, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
+function referenceSection([title, copy, { kicker, answer, decisionExample, referenceHeading, referenceDetail, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '', answerSource) {
   const evidence = className === 'product-selection' && decisionEvidence.get(anchor);
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
-  return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}${kicker ? `<p class="eyebrow">${escape(kicker)}</p>` : ''}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}${decisionExample ? `
+  return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}${kicker ? `<p class="eyebrow">${escape(kicker)}</p>` : ''}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}${answerSource ? `
+    <p class="decision-evidence">${answerSource.map(referenceText).join('')}</p>` : ''}${decisionExample ? `
     <p class="decision-example">${escape(decisionExample)}</p>` : ''}${referenceHeading ? `
     <h3>${escape(referenceHeading)}</h3>` : ''}${referenceDetail ? `
     <p>${escape(referenceDetail)}</p>` : ''}<p>${paragraph}</p>
@@ -934,6 +936,7 @@ for (const product of products) {
     productSectionWithAnchor(product.selection, 'selection-checklist'),
     productReferences.get(product.id) ?? [],
   );
+  const answerSource = sourceForAnswer(product.id, lead ?? entrySelectionReference);
   const capacity = productionCapacity.find(([category]) => category === productCapacityCategories.get(product.id));
   const comparisonReference = productSectionWithAnchor(product.comparison, 'fit-comparison');
   const comparison = comparisonReference ? referenceSection(comparisonReference, 'product-selection') : '';
@@ -980,8 +983,8 @@ for (const product of products) {
   ${factoryPhotoLink()}
 </div></section>
 <section class="section detail-section"${lead ? '' : ' id="specifications"'}><div class="container">
-  ${lead ? referenceSection(lead, 'product-selection') : ''}${sectionHead('', 'Specifications and Ordering', 'For a replacement, include the original part number or a label photo. For a new design, share the installation drawing and intended operating conditions.', lead ? 'specifications' : '')}
-  ${entrySelectionReference ? `${referenceSection(entrySelectionReference, 'product-selection')}\n  ` : ''}${product.comparisonBeforeSpecs ? `${comparison}\n  ` : ''}<div class="spec-grid">
+  ${lead ? referenceSection(lead, 'product-selection', answerSource) : ''}${sectionHead('', 'Specifications and Ordering', 'For a replacement, include the original part number or a label photo. For a new design, share the installation drawing and intended operating conditions.', lead ? 'specifications' : '')}
+  ${entrySelectionReference ? `${referenceSection(entrySelectionReference, 'product-selection', lead ? undefined : answerSource)}\n  ` : ''}${product.comparisonBeforeSpecs ? `${comparison}\n  ` : ''}<div class="spec-grid">
     <article class="spec-card"><h3>Configuration Options</h3><ul>${product.options.map(item => `<li>${escape(item)}</li>`).join('')}</ul></article>
     <article class="spec-card"><h3>Include in Your RFQ</h3><ul>${product.specs.map(item => `<li>${escape(item)}</li>`).join('')}</ul>${usesSensorChecklist ? `
       <ul class="link-list"><li><a href="${escape(`${quoteLink(product.id)}#${sensorRfqChecklistAnchor}`)}">View the sensor RFQ checklist ${icon('arrow')}</a></li></ul>` : ''}</article>
