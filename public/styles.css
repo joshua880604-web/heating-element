@@ -2443,7 +2443,18 @@ html:not([lang=en]) h2 + :is(.product-grid,.resource-grid) { margin-top:24px; }
 .local-examples { display:flex; flex-wrap:wrap; gap:8px; }
 .local-calc .local-examples button { margin:0; padding-inline:12px; }
 .local-case p { max-width:92ch; margin-top:12px; }
-.local-case strong { color:var(--ink); }
+.local-case strong, .local-case .case-answer { color:var(--ink); }
+.local-case .case-source {
+  border-top:1px solid var(--line);
+  padding-top:12px;
+  font-size:.9rem;
+  overflow-wrap:anywhere;
+}
+.local-case .case-source a {
+  color:var(--accent-dark);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
 .local-calc .local-formula { font-size:18px; font-weight:700; color:var(--ink); }
 .local-calc small { font-size:12px; color:var(--muted); font-weight:400; }
 .local-calc [aria-invalid=true] { border:2px solid var(--accent-dark); }

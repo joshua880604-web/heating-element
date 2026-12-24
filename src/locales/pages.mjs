@@ -3,6 +3,7 @@ import { uk } from './uk.mjs';
 import { quoteFamilyFor } from '../quote-products.mjs';
 import { productInquiry, prompts, reviewScope } from './inquiry.mjs';
 import { inquiryFields } from '../inquiry.mjs';
+import { caseReference } from './case-references.mjs';
 import { selectionCases } from './selection-cases.mjs';
 import { comparisonValues, exampleTable, sourceTable } from './comparison.mjs';
 import { entries } from './products.mjs';
@@ -57,7 +58,7 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
       const [name,intro,review,spec] = copy ? [copy.name,copy.intro,copy.review,copy.spec] : translations[i].split('|');
       const route = copy ? copy.slug : slug(name);
       const scenario = copy ? copy.scenario : selectionCases[id][i];
-      if (![name,intro,review,spec,route].every(Boolean) || !/^[a-z0-9-]+$/.test(route) || !scenario?.every(Boolean) || scenario.length !== 3) {
+      if (![name,intro,review,spec,route].every(Boolean) || !/^[a-z0-9-]+$/.test(route) || !scenario?.every(Boolean) || scenario.length !== 4) {
         throw new Error('Incomplete product page ' + loc.lang + '/' + id);
       }
       const group = product.path.startsWith('/heating-elements/') ? 'heaters'
@@ -134,7 +135,8 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
         const {id,key,name,values,group,product,tool,path,intro,review,fields,mail,image} = item;
         const nf = n => n.toLocaleString(lang,{useGrouping:false,maximumFractionDigits:3});
         const result = localizedResult(key,values,lang).formatted+' '+tool.unit;
-        const [question, interpretation, check] = item.scenario;
+        const [question, answer, interpretation, check] = item.scenario;
+        const reference = caseReference(id, loc.i);
         const second = comparisonValues(item);
         const related = relatedProducts[id].map(key => items.find(p => p.id === key));
         const pageTitle = name.length > 41 ? name : name + ' – ' + t.spec;
@@ -146,7 +148,7 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
               ${btn(inquiry.technical,rfq(item)+'#engineering-rfq','secondary','ruler')}
             </div>
             <p class="inquiry-route" data-nosnippet>${e(prompt.route)}</p>
-            <nav class="product-jumps" aria-label="${e(name)}"><a href="#rfq-checklist">${t.request}</a><a href="#calc">${t.example}</a></nav></div>
+            <nav class="product-jumps" aria-label="${e(name)}"><a href="#rfq-checklist">${t.request}</a><a href="#calc">${t.example}</a><a href="#case-title">${t.caseLink}</a></nav></div>
             <figure class="detail-image"${photoToneStyle(product)}><img src="${image}" alt="${e(name)}" width="512" height="512"></figure></div></div></section>
           <section class="section"><div class="container"><div class="spec-grid">
             <article class="spec-card"><h2>${t.spec}</h2><p>${e(review)}</p>
@@ -175,8 +177,10 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
             </form></section>
           <section class="use-case local-case" aria-labelledby="case-title">
             <h2 id="case-title">${e(question)}</h2>
+            <p class="case-answer">${e(answer)}</p>
             <p><strong>${t.example} A / B</strong> · ${e(interpretation)}</p>
             <p><strong>${t.fieldCheck}</strong> · ${e(check)}</p>
+            <p class="case-source"><a href="${e(reference.url)}">${e(reference.topic)} · ${e(reference.name)}</a></p>
           </section>
           ${sourceTable(id,lang)}
           <section class="locale-related"><h2>${t.related}</h2>${cards(related)}</section></div></section>`,

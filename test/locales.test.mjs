@@ -202,3 +202,28 @@ test('all 130 localized checklists share their fields with the correct quote opt
   }
   assert.equal(briefs.size, 0);
 });
+
+test('local engineering answers and sources are readable without executing the calculator', async () => {
+  const answers = new Set();
+  const cases = new Map();
+  await intl.publish(async (path, title, description, html, {loc,quoteProduct:id}) => {
+    if (!id) return;
+    assert.ok(html.includes('href="#case-title"'), path);
+    const section = html.match(/<section class="use-case local-case"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const answer = section.match(/<p class="case-answer">([^<]+)<\/p>/)[1];
+    assert.ok(!answers.has(answer) && section.indexOf(answer) < section.indexOf('A / B'), path);
+    answers.add(answer);
+    const [,url,topic] = section.match(/<p class="case-source"><a href="(https:\/\/[^"]+)">([^<]+)<\/a>/);
+    assert.notEqual(new URL(url).hostname, 'heatthermo.com');
+    if (id === 'type-k') assert.ok(topic.endsWith('BIPM · § 5.2, § 5.8'));
+    if (id === 'type-t') assert.ok(topic.endsWith('BIPM · § 5.8'));
+    const entry = cases.get(id) || {url, labels: new Map()};
+    assert.equal(url, entry.url, path);
+    assert.ok(!entry.labels.has(loc.lang));
+    entry.labels.set(loc.lang, topic);
+    cases.set(id, entry);
+  });
+  assert.equal(answers.size, 130);
+  assert.equal(cases.size, 26);
+  for (const entry of cases.values()) assert.equal(entry.labels.size, 5);
+});

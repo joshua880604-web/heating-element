@@ -1,4 +1,5 @@
 const text = {
+  caseLink:'Praxisfrage|Caso práctico|Caso prático|Практический вопрос|Практичне питання',
   home:'Startseite|Inicio|Início|Главная|Головна',
   catalog:'Produkte|Productos|Produtos|Каталог|Каталог',
   tools:'Rechner|Calculadoras|Calculadoras|Калькуляторы|Калькулятори',
