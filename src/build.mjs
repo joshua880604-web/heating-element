@@ -1,5 +1,6 @@
 import { inquiryFields } from './inquiry.mjs';
 import { serviceReviews, servicePrompt } from './service-reviews.mjs';
+import { decisionEvidence } from './decision-evidence.mjs';
 import { escape, referenceTable, referenceText } from './reference-table.mjs';
 import { international } from './locales/pages.mjs';
 import { calculatorDirectory, productTools } from './calculator-directory.mjs';
@@ -13,7 +14,7 @@ import { applicationPhotoExamples, applications, groups, guides, heaterAmpsCalcu
 import { contentFingerprinter, sitemapDates } from './sitemap.mjs';
 import { glossary } from './glossary.mjs';
 import { purchaseReview } from './purchase-review.mjs';
-import { prioritizeDecision } from './product-decisions.mjs';
+import { prioritizeDecision, productSectionWithAnchor } from './product-decisions.mjs';
 import { productModelRecords } from './product-order-records.mjs';
 import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
@@ -562,12 +563,6 @@ function selectionGuides(references) {
   }).join('')}</ul>`;
 }
 
-function productSectionWithAnchor(section, fallback) {
-  if (!section) return null;
-  const [title, copy, options = {}] = section;
-  return [title, copy, { ...options, anchor: options.anchor ?? fallback }];
-}
-
 function productContents(sections) {
   return `<details class="guide-contents product-contents">
     <summary>On this page</summary>
@@ -709,12 +704,14 @@ function sizingForm(key) {
 }
 
 function referenceSection([title, copy, { kicker, answer, decisionExample, referenceHeading, referenceDetail, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '') {
+  const evidence = className === 'product-selection' && decisionEvidence.get(anchor);
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}${kicker ? `<p class="eyebrow">${escape(kicker)}</p>` : ''}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}${decisionExample ? `
     <p class="decision-example">${escape(decisionExample)}</p>` : ''}${referenceHeading ? `
     <h3>${escape(referenceHeading)}</h3>` : ''}${referenceDetail ? `
     <p>${escape(referenceDetail)}</p>` : ''}<p>${paragraph}</p>
-    ${sizingTool ? sizingForm(sizingTool) : ''}${drawing ? `<figure class="reference-diagram reference-drawing">
+    ${evidence ? `<p class="decision-evidence">${evidence.map(referenceText).join('')}</p>
+    ` : ''}${sizingTool ? sizingForm(sizingTool) : ''}${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
     </figure>

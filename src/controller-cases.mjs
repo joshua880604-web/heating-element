@@ -1,12 +1,11 @@
-const ewikon = 'https://www.ewikon.com/fileadmin/Resources/Public/Media/pdf/Betriebsanleitungen/Heisskanalregeltechnik_ab_10-2019/proCONTROL_BA_1.0_en.pdf';
 const raychem = 'https://cdn.chemelex.com/Product%20Documents/Design%20Guides-Forms/RAYCHEM-DG-H56882-SelfRegulating-EN.pdf';
 const weidmuller = 'https://assets.dam.weidmueller.com/assets/api/1ea9acb1-6173-47de-bf7a-92508902d4e2/Original/MB_KC_TERMINAL_BLOCKS_INSIDE_LABORATORY_EN_Web.pdf';
 
 export const controllerCases = [
   ['hot-runner-temperature-controllers', [
     'Why does a manifold zone still heat after a low-current warning?',
-    ['The ', ['EWIKON pro CONTROL manual, section 5.3.1.2.5', ewikon],
-      ', compares heating current with a reference and tolerance. On that model a zero reference disables current monitoring even though current is still displayed. Check the saved mold recipe and the monitoring settings before treating the absence of an alarm as evidence of a healthy zone.'],
+    ['For equal resistive branches, ', ['the parallel circuit rule', 'https://openstax.org/books/college-physics-2e/pages/21-1-resistors-in-series-and-parallel'],
+      ' gives the same voltage across each branch. Losing one of four paths at constant voltage reduces total current by 25%. The EWIKON pro CONTROL operating manual (article 18405, version 1.0, section 5.3.1.2.5) compares heating current with a reference and tolerance. On that model a zero reference disables current monitoring even though current is still displayed. Check the saved mold recipe and the monitoring settings before treating the absence of an alarm as evidence of a healthy zone.'],
     {
       anchor: 'runner-current-deviation', sizingTool: 'runnerCurrent',
       answer: 'Several manifold heaters can share one output in parallel. If one path opens, the others can still warm the thermocouple. Compare full-on current at the same element temperature and account for the voltage actually present at the zone.',

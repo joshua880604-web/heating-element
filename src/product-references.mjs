@@ -2030,10 +2030,10 @@ const boilCoilKettleEnvelopeReference = [
     anchor: 'blichmann-boilcoil-envelope-reference',
     table: [
       ['Blichmann model', 'Listed power at 240 V AC', 'Reach D', 'Width d', 'Coil center CL from reference'],
-      [['BoilCoil 10', 'https://morebeer.com/products/blichmann-boilcoil-10-gallon-240v'], '3,750 W', '12.4 in', '11.4 in', '6.7 in'],
-      [['BoilCoil 30', 'https://morebeer.com/products/blichmann-boilcoil-30-gal-240'], '5,750 W', '18.4 in', '17.4 in', '9.7 in'],
+      ['BoilCoil 10', '3,750 W', '12.4 in', '11.4 in', '6.7 in'],
+      ['BoilCoil 30', '5,750 W', '18.4 in', '17.4 in', '9.7 in'],
     ],
-    tableNote: 'Use the mounting reference on the manufacturer’s drawing. Check the reach, transverse clearance and path for insertion and removal with the actual vessel, fittings and internals. Verify minimum liquid coverage for the selected heater.',
+    tableNote: 'Read the voltage column first. The drawing lists the same BoilCoil 10 dimensions at 2,250 W for 120 V and 3,750 W for 240 V. The table above uses the 240 V row. Use the mounting reference on the manufacturer’s drawing. Check the reach, transverse clearance and path for insertion and removal with the actual vessel, fittings and internals. Verify minimum liquid coverage for the selected heater.',
     links: [['Calculate reach and compare it with the assumed obstruction', '#brew-kettle-reach-width-and-obstruction-check']],
   },
 ];
@@ -2893,11 +2893,7 @@ const pelletIgniterMountingAndResistanceReference = [
 
 const spaHeaterPlatformReference = [
   'Spa Heater Assemblies With Similar Power and Different Control Platforms',
-  [
-    'The ',
-    ['Gecko Depot heat.wav catalog', 'https://www.geckodepot.com/Produit/ListeProduit.aspx?IdCat=783&IdSCat=10002350'],
-    ' lists these complete heater assemblies with a nominal 2 in heater designation, a flow sensor and a temperature probe. Read the original assembly code and the listed control platform together. These references identify complete OEM assemblies rather than dimensions or approvals for a custom bare element.',
-  ],
+  'The Gecko Depot heat.wav catalog lists these assemblies with a nominal 2 in heater designation, a flow sensor and a temperature probe. Match the full part number in the Spa Heaters section to the control platform. For a bare element, request a separate dimensioned drawing.',
   {
     anchor: 'spa-heater-part-and-control-platform',
     answer: 'The cited Gecko listings identify complete heat.wav assemblies, not bare heating elements. Codes 0613-421009 and 9920-102283 are both listed at 4 kW with a nominal 2 in designation, but the first names in.yj and the second names in.xe, in.ye and in.yt. Match the exact original part, control-pack generation, connectors, sensors and seals; equal power and the nominal connection description alone do not establish interchangeability.',

@@ -1,3 +1,9 @@
+export function productSectionWithAnchor(section, fallback) {
+  if (!section) return null;
+  const [title, copy, options = {}] = section;
+  return [title, copy, { ...options, anchor: options.anchor ?? fallback }];
+}
+
 // Preserve the source section and its deep links when bringing one decision
 // ahead of the ordering fields. The cases illustrate checks, not product ratings.
 const reading = {
