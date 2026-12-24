@@ -21,6 +21,7 @@ import { prioritizeDecision, productSectionWithAnchor } from './product-decision
 import { productModelRecords } from './product-order-records.mjs';
 import { productReferences, pt100ReferenceChart, pt100ResistanceChart, typeKMillivoltChart, typeKReferenceChart } from './product-references.mjs';
 import { catalogPageSize, catalogPagePath, catalogPagination, catalogResultCount } from '../public/catalog.js';
+import { workedCases } from './worked-cases.mjs';
 import { comparisonTable } from './parameter-comparison.mjs';
 import { sizingGroups, sizingTools } from '../public/product-sizing.js';
 import { replacementChecklists } from './replacement-review.mjs';
@@ -692,21 +693,37 @@ function projectionForm() {
 function sizingForm(key) {
   const tool = sizingTools[key];
   const comparison = comparisonTable(key);
-  return `${comparison ? '<p>Fixed inputs for both examples · ' + escape(comparison.fixed) + '</p>' + referenceTable(comparison.table, tool.title + ' — fixed examples') + '\n  ' : ''}<form class="engineering-calculator spec-card form-actions" data-sizing="${key}" data-sizing-group="${sizingGroups[key]}" aria-label="${escape(tool.title)}" hidden>
+  const example = comparison ? `<details class="sizing-example">
+    <summary>Compare two cases · ${escape(comparison.table[0][0])}</summary>
+    <p><strong>Held constant</strong> · ${escape(comparison.fixed)}</p>
+    ${referenceTable(comparison.table, tool.title + ' — two fixed examples')}
+    ${comparison.notes.map(note => `<p>${escape(note)}</p>`).join('')}
+  </details>
+  ` : '';
+  return `${example}<form class="engineering-calculator spec-card form-actions" data-sizing="${key}" data-sizing-group="${sizingGroups[key]}" aria-label="${escape(tool.title)}" hidden>
     <fieldset>
       <legend><strong>${escape(tool.title)}</strong> · Replace the example values below.</legend>
       <div class="form-grid">
         ${tool.fields.map(([name, label, value, min, max]) => `<label>${escape(label)}<input name="${name}" type="number" inputmode="${min < 0 ? 'text' : 'decimal'}" min="${min}" max="${max}" step="0.001" value="${value}" required></label>`).join('')}
-        <div class="form-actions"><button class="button button-primary" type="submit">${escape(tool.button)}</button></div>
+        <div class="form-actions${comparison ? ' sizing-actions' : ''}"><button class="button button-primary" type="submit">${escape(tool.button)}</button>${comparison ? `
+          <button class="restore-example" type="reset">Restore example inputs</button>` : ''}</div>
       </div>
     </fieldset>
     <output class="calculator-result" aria-live="polite" aria-atomic="true"></output>
-    <a class="button button-secondary calculator-quote" href="${quoteLink(tool.product)}" hidden>Use in RFQ ${icon('arrow')}</a>
+    ${comparison ? '<p class="sizing-note" hidden></p>\n    ' : ''}<a class="button button-secondary calculator-quote" href="${quoteLink(tool.product)}" hidden>Use in RFQ ${icon('arrow')}</a>
   </form>
   ${sizingScript}`;
 }
 
-function referenceSection([title, copy, { kicker, answer, decisionExample, referenceHeading, referenceDetail, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '', answerSource) {
+function workedExample({ title, text, sources = [] }) {
+  return `<div class="decision-example worked-example">
+    <strong>${escape(title)}</strong>
+    <p>${escape(text)}</p>
+    ${sources.length ? `<p>${sources.map(referenceText).join(' · ')}</p>` : ''}
+  </div>`;
+}
+
+function referenceSection([title, copy, { kicker, answer, decisionExample, referenceHeading, referenceDetail, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '', answerSource, example) {
   const evidence = className === 'product-selection' && decisionEvidence.get(anchor);
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}${kicker ? `<p class="eyebrow">${escape(kicker)}</p>` : ''}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}${answerSource ? `
@@ -723,7 +740,7 @@ function referenceSection([title, copy, { kicker, answer, decisionExample, refer
     <div class="actions" id="${escape(anchor)}-dataset">${btn(chartLink[0], chartLink[1], 'secondary')}</div>` : ''}${selectionCase ? `
     <p>${escape(selectionCase)}</p>` : ''}${tableNote ? `
     <p class="reference-note">${escape(tableNote)}</p>` : ''}
-    ${diagram ? `<figure class="reference-diagram">
+    ${example ? workedExample(example) : ''}${diagram ? `<figure class="reference-diagram">
       <pre aria-hidden="true">${escape(diagram[1].join('\n'))}</pre>
       <figcaption>${escape(diagram[0])}</figcaption>
     </figure>` : ''}${links ? `
@@ -949,6 +966,8 @@ for (const product of products) {
   );
   const opening = lead ?? entrySelectionReference;
   const answerSource = sourceForAnswer(product.id, opening);
+  const example = workedCases.get(product.id);
+  if (example && example.anchor !== opening[2].anchor) throw new Error('Review worked example for ' + product.id);
   const order = orderChecks.get(product.id);
   const choice = choiceFor(product, lookup);
   if (!order || order.anchor !== opening[2].anchor) throw new Error(`Review order check for ${product.id}`);
@@ -1005,7 +1024,7 @@ for (const product of products) {
   ${factoryPhotoLink()}
 </div></section>
 <section class="section detail-section"><div class="container">
-  ${referenceSection(opening, 'product-selection', answerSource)}
+  ${referenceSection(opening, 'product-selection', answerSource, example)}
   ${product.comparisonBeforeSpecs ? comparison : ''}
   ${sectionHead('', 'Specifications and Ordering', order.check, 'specifications')}
   <div class="spec-grid">

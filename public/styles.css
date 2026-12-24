@@ -1003,6 +1003,9 @@ svg.photo-filters {
   color: var(--ink);
   background: #fff;
 }
+.product-selection .worked-example p {
+  margin: 6px 0;
+}
 .use-case {
   background: #fff;
   border: 1px solid var(--line);
@@ -1208,6 +1211,7 @@ svg.photo-filters {
   top: 0;
 }
 .product-selection .decision-evidence a,
+.product-selection .worked-example a,
 .detail-hero .intro-copy a,
 .reference-table a,
 .guide-grid > article.prose section > p > a {
@@ -1912,6 +1916,45 @@ html:has([data-glossary]) {
 }
 .form-actions .form-hint {
   min-height: 19px;
+}
+.sizing-example {
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding-inline: 16px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.sizing-example summary {
+  padding-block: 13px;
+  color: var(--accent-dark);
+  font-weight: 650;
+  cursor: pointer;
+}
+.sizing-example p,
+.engineering-calculator .sizing-note {
+  margin: 10px 0 14px;
+  font-size: .9rem;
+}
+.sizing-example table {
+  font-variant-numeric: tabular-nums;
+}
+.sizing-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+}
+.restore-example {
+  background: none;
+  border: none;
+  min-height: 44px;
+  padding: 0;
+  color: var(--accent-dark);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .engineering-calculator .button {
   max-width: 100%;

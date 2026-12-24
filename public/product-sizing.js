@@ -73,12 +73,18 @@ function enableSizing(form) {
   const output = form.querySelector('output');
   const quote = form.querySelector('a');
   const base = quote.href;
+  const guidance = form.querySelector('.sizing-note');
   function clear() {
     output.textContent = '';
+    if (guidance) {
+      guidance.hidden = true;
+      guidance.textContent = '';
+    }
     quote.hidden = true;
     quote.href = base;
   }
   form.addEventListener('input', clear);
+  form.addEventListener('reset', clear);
   form.addEventListener('submit', event => {
     event.preventDefault();
     clear();
@@ -86,7 +92,13 @@ function enableSizing(form) {
     try {
       const { message, note } = evaluateSizing(tool, values);
       const inputs = tool.fields.map(([name, label]) => `${label} = ${Number(values[name])}`);
-      const estimate = [tool.title, ...inputs, message, note].join('\n');
+      const unchanged = tool.fields.every(([name, , initial]) => Number(values[name]) === Number(initial));
+      const context = guidance && unchanged ? 'Example inputs unchanged. Confirm these values before ordering. ' + note : note;
+      const estimate = [tool.title, ...inputs, message, context].join('\n');
+      if (guidance) {
+        guidance.textContent = context;
+        guidance.hidden = false;
+      }
       output.textContent = message;
       quote.href = base + '#' + new URLSearchParams({ estimate });
       quote.hidden = false;
