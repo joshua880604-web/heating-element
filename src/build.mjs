@@ -1,5 +1,6 @@
 import { inquiryFields } from './inquiry.mjs';
 import { serviceReviews, servicePrompt } from './service-reviews.mjs';
+import { orderChecks, orderFields } from './order-checks.mjs';
 import { sourceForAnswer } from './answer-sources.mjs';
 import { decisionEvidence } from './decision-evidence.mjs';
 import { escape, referenceTable, referenceText } from './reference-table.mjs';
@@ -936,7 +937,10 @@ for (const product of products) {
     productSectionWithAnchor(product.selection, 'selection-checklist'),
     productReferences.get(product.id) ?? [],
   );
-  const answerSource = sourceForAnswer(product.id, lead ?? entrySelectionReference);
+  const opening = lead ?? entrySelectionReference;
+  const answerSource = sourceForAnswer(product.id, opening);
+  const order = orderChecks.get(product.id);
+  if (!order || order.anchor !== opening[2].anchor) throw new Error(`Review order check for ${product.id}`);
   const capacity = productionCapacity.find(([category]) => category === productCapacityCategories.get(product.id));
   const comparisonReference = productSectionWithAnchor(product.comparison, 'fit-comparison');
   const comparison = comparisonReference ? referenceSection(comparisonReference, 'product-selection') : '';
@@ -983,10 +987,17 @@ for (const product of products) {
   ${factoryPhotoLink()}
 </div></section>
 <section class="section detail-section"${lead ? '' : ' id="specifications"'}><div class="container">
-  ${lead ? referenceSection(lead, 'product-selection', answerSource) : ''}${sectionHead('', 'Specifications and Ordering', 'For a replacement, include the original part number or a label photo. For a new design, share the installation drawing and intended operating conditions.', lead ? 'specifications' : '')}
+  ${lead ? referenceSection(lead, 'product-selection', answerSource) : ''}${sectionHead('', 'Specifications and Ordering', order.check, lead ? 'specifications' : '')}
   ${entrySelectionReference ? `${referenceSection(entrySelectionReference, 'product-selection', lead ? undefined : answerSource)}\n  ` : ''}${product.comparisonBeforeSpecs ? `${comparison}\n  ` : ''}<div class="spec-grid">
     <article class="spec-card"><h3>Configuration Options</h3><ul>${product.options.map(item => `<li>${escape(item)}</li>`).join('')}</ul></article>
-    <article class="spec-card"><h3>Include in Your RFQ</h3><ul>${product.specs.map(item => `<li>${escape(item)}</li>`).join('')}</ul>${usesSensorChecklist ? `
+    <article class="spec-card" data-order-card><h3>Include in Your RFQ</h3>
+      <ul data-order-fields>${orderFields(product).map(item => `<li>${escape(item)}</li>`).join('')}</ul>
+      <p class="form-hint">Include the quantity and, for replacements, the original part number or a label photo. Leave unknowns blank.</p>
+      <div class="actions">
+        ${btn('Engineering RFQ', quoteLink(product.id) + '#engineering-rfq', 'primary')}
+        <button type="button" class="button button-secondary" data-copy-order hidden>Copy RFQ checklist</button>
+      </div>
+      <p class="form-hint" data-order-status role="status"></p>${usesSensorChecklist ? `
       <ul class="link-list"><li><a href="${escape(`${quoteLink(product.id)}#${sensorRfqChecklistAnchor}`)}">View the sensor RFQ checklist ${icon('arrow')}</a></li></ul>` : ''}</article>
   </div>
   ${applicationDetails ? typicalApplications : ''}
@@ -1527,7 +1538,9 @@ ${pageIntro(`${companyCity}, ${companyCountry}`, 'About Lichengda', 'Xiamen Lich
 `, { trail: aboutTrail, type: 'AboutPage', image: factoryPhoto, photos: [factoryExterior, receptionPhoto, ...workshopPhotos] });
 
 const replacementChecklistByProduct = new Map(replacementChecklists.flatMap(checklist => checklist.products.map(id => [id, checklist.id])));
-const quoteCatalog = quoteProductCatalog(products, replacementChecklistByProduct);
+const quoteCatalog = quoteProductCatalog(products.map(product => ({
+  ...product, specs: orderFields(product),
+})), replacementChecklistByProduct);
 const servicePrompts = Object.fromEntries(serviceReviews.map(review =>
   [review.id, servicePrompt(review, lookup.get(review.id).name)]));
 const productOptions = quoteCategories.filter(category => category.id !== 'other').map(category => `<optgroup label="${escape(category.name)}">${quoteFamilies.filter(type => type.category === category.id).map(type => `<option value="family:${type.id}">${escape(type.name)}</option>`).join('')}</optgroup>`).join('');

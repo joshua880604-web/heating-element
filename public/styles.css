@@ -1689,6 +1689,7 @@ html:has([data-glossary]) {
 }
 .form-grid input,
 .form-grid select,
+[data-order-card] textarea,
 .form-grid textarea {
   width: 100%;
   min-width: 0;
@@ -1699,6 +1700,7 @@ html:has([data-glossary]) {
   color: var(--ink);
   font-weight: 450;
 }
+[data-order-card] textarea,
 .form-grid textarea {
   resize: vertical;
 }

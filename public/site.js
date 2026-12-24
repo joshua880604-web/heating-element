@@ -112,6 +112,37 @@ if (glossary) {
   filterTerms();
 }
 
+const orderCard = document.querySelector('[data-order-card]');
+if (orderCard) {
+  const button = orderCard.querySelector('[data-copy-order]');
+  const status = orderCard.querySelector('[data-order-status]');
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const fields = orderCard.querySelectorAll('[data-order-fields] li');
+    const text = [
+      document.querySelector('.detail-hero h1').textContent,
+      'Quantity',
+      'Original part number (if replacing)',
+      ...Array.from(fields, item => item.textContent.trim()),
+      'Questions or requested changes',
+    ].join('\n\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = 'Checklist copied. Paste it into your email or Technical requirements and fill in the details you know.';
+    } catch {
+      const manual = orderCard.querySelector('textarea') || document.createElement('textarea');
+      manual.setAttribute('aria-label', 'RFQ checklist for manual copying');
+      manual.rows = 8;
+      manual.readOnly = true;
+      manual.value = text;
+      status.after(manual);
+      manual.focus();
+      manual.select();
+      status.textContent = 'Automatic copying is unavailable. Copy the selected checklist below.';
+    }
+  });
+}
+
 const checklist = document.querySelector('[data-sensor-rfq-checklist]');
 if (checklist && navigator.clipboard?.writeText) {
   const copyChecklist = checklist.querySelector('[data-copy-checklist]');
