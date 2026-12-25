@@ -1,3 +1,4 @@
+import { installationExamples } from './thermocouple-installation.mjs';
 import { thermocoupleOrderExamples } from './thermocouple-order-examples.mjs';
 import { heaterOrderExamples } from './heater-order-examples.mjs';
 import { cardRoutes, directorySearch, featuredProducts } from './directory.mjs';
@@ -706,8 +707,8 @@ function projectionForm() {
   </div>`;
 }
 
-const orderExamples = new Map([...heaterOrderExamples, ...thermocoupleOrderExamples]);
-const exampleLabel = id => thermocoupleOrderExamples.has(id) ? 'Selection example' : 'Catalog example';
+const orderExamples = new Map([...heaterOrderExamples, ...thermocoupleOrderExamples, ...installationExamples]);
+const exampleLabel = id => heaterOrderExamples.has(id) ? 'Catalog example' : 'Selection example';
 
 function orderExampleSection(id, example) {
   const { title, intro, table, caseText, next, source, tool, presets } = example;
