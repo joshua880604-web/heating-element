@@ -3,6 +3,31 @@ const milli = value => Math.round(value * 1000);
 const fmt = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6 }).format;
 
 export const heaterFit = {
+  drumWrap: {
+    product: 'silicone-drum-heaters', title: 'Drum band closure gap', button: 'Check wrap and closure',
+    fields: [
+      ['small', 'Smallest measured circumference (mm)', 1780, 0.001, 1e5],
+      ['large', 'Largest measured circumference (mm)', 1800, 0.001, 1e5],
+      ['body', 'Nominal band body length without closure (mm)', 1710, 0.001, 1e5],
+      ['tolerance', 'Body length tolerance (±mm)', 5, 0, 1e5],
+      ['minGap', 'Minimum permitted end gap (mm)', 60, 0.001, 1e5],
+      ['maxGap', 'Maximum permitted end gap (mm)', 100, 0.001, 1e5],
+    ],
+    calculate({small, large, body, tolerance, minGap, maxGap}) {
+      if (small > large) throw new RangeError('Check the order of the two circumferences.');
+      if (minGap > maxGap) throw new RangeError('Check the order of the closure limits.');
+      if (tolerance >= body) throw new RangeError('The shortest band body must have a positive length.');
+      const least = (milli(small) - milli(body) - milli(tolerance)) / 1000;
+      const most = (milli(large) - milli(body) + milli(tolerance)) / 1000;
+      const checks = [];
+      if (least < 0) checks.push(`Possible overlap up to ${-least} mm. Do not overlap the heater.`);
+      else if (least < minGap) checks.push('Insufficient gap for the closure at the tightest fit.');
+      if (most > maxGap) checks.push('Gap exceeds closure reach at the loosest fit.');
+      return {least, most,
+        message: `End gap range = ${least} to ${most} mm. ${checks.join(' ') || 'Within the stated closure limits.'}`,
+        note: 'Use installed dimensions along the same wrap path. A negative gap means overlap. Verify full contact, wall material, fill level and thermal limits separately.'};
+    },
+  },
   padZones: {
     product: 'flexible-heaters', title: 'Flexible heater zone loads', button: 'Compare zone loads',
     fields: [

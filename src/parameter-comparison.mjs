@@ -115,6 +115,7 @@ export const alternatives = {
   airPulse: ['on', 20],
   oilDuty: ['flow', 20],
   pad: ['border', 10],
+  drumWrap: ['large', 1810],
   padZones: ['wb', 5.2],
   bondDrop: ['thickness', 0.1],
   tapeWrap: ['turns', 20],

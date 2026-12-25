@@ -17,3 +17,16 @@ The engineering references in the page sections cover measurement and selection 
 - Tank connection standards inferred from DN dimensions, actual insertion inferred from tube length and phase inferred from voltage.
 
 Run `node --test test/heater-order-examples.test.mjs` to compare the presets and displayed results with independent calculations. After a production build check the catalog shortcut, both presets, return link, clear and reset behavior and the product and estimate in the quote preview.
+
+## Flexible heaters
+
+Reviewed against `971da14` on 2026-12-25. The following four additional cases use nominal identifiers from the owner's earlier catalog. Each example states its own assumptions. The examples do not establish a production range, certification, current stock or safe power limit.
+
+| Product and source | Data used | Scope of the example |
+| --- | --- | --- |
+| [Flexible heater](https://www.basstor.com/flexible-heater/flexible-heater-polyimide-12v-18w.html) | 12 V and 18 W | The two parallel circuits and their active areas are proposed layouts. Compare the power split at the same supply current. |
+| [Silicone rubber pad](https://www.basstor.com/flexible-heater/silicone-heater-pad-12v-60w.html) | 12 V and 60 W | The first-article readings, allowance and temperature ceiling are hypothetical. Compare the same sensor position through switch-off. |
+| [Polyimide heater](https://www.basstor.com/flexible-heater/kapton-heater-10x40mm-12v.html) | 10 × 40 mm and 12 V | The film envelope, flat land, placement error and required gap belong to an example assembly drawing. The ASME reference covers drawing conventions only. |
+| [Silicone drum band](https://www.basstor.com/flexible-heater/200-liter-silicone-heater-for-drums.html) and [second size table](https://www.basstor.com/flexible-heater/200-litre-drum-silicone-heater.html) | 250 × 1,740 mm and 250 × 1,840 mm, both listed with 2 kW options | Confirm installed body length without hardware. Circumference extremes, length tolerance and permitted closure gaps are assumed. BriskHeat supplies the no-overlap guidance. |
+
+Exclude conflicting silicone surface temperature and polyimide watt density entries. Do not combine the size of the film example with the power of the separate two-zone example. The drum calculator only checks closure geometry. Its signed results use thousandths of a millimeter internally so the zero gap boundary is exact.

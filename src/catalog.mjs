@@ -6210,6 +6210,7 @@ export const products = [
   {
     id: 'silicone-drum-heaters', path: flexible + 'silicone-rubber/drum-heaters/', parent: 'silicone-rubber-heaters', group: 'specialty',
     name: 'Silicone Drum Heaters & Blankets', image: 'silicone-drum-heaters',
+    quickCheck: ['Check the drum band closure gap', 'drum-band-closure-gap'],
     imageAlt: 'Illustration of a silicone drum heater band and a wrapped drum heating blanket',
     title: 'Custom 55 Gallon Drum Heaters, Bands & Blankets',
     description: 'Specify a custom silicone drum heater band or heating blanket for 55 gallon and other drums by diameter, wrap coverage, temperature and controls.',

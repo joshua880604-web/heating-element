@@ -11,6 +11,16 @@ export const stageSelection = [
 ];
 
 export const dutyCases = [
+  ['silicone-drum-heaters', [
+    'How much closure travel does a batch of drums need?',
+    'Measure around the clean wall at band height on the smallest and largest drums. Subtract the longest installed band body from the smallest circumference for the minimum end gap. Subtract the shortest body from the largest circumference for the maximum gap.',
+    {
+      anchor: 'drum-band-closure-gap', sizingTool: 'drumWrap',
+      answer: 'Compare both gaps with the permitted distance between the band ends on the closure drawing. Use the whole silicone body including cold ends, excluding the spring and buckle. Check the installed length under the specified tension.',
+      tableNote: 'For a single measured drum, enter its circumference twice. If the drawing gives only the overall length including fastening hardware, request the band body dimension before using this check.',
+      links: [['Review drum wall compatibility', '#briskheat-drum-band-material-reference'], ['Check coverage between ribs', '#silicone-drum-heater-metal-vs-poly']],
+    },
+  ]],
   ['flexible-heaters', [
     'Why does the smaller zone run hotter at the same wattage?',
     'Take the 71 cm² active footprint from the cutout example. A slot leaves 45 cm² in zone A and 26 cm² in zone B. At 9 W each, A carries 0.200 W/cm² and B carries 0.346 W/cm². The combined average of 0.254 W/cm² hides a 73% higher load in B than in A.',
