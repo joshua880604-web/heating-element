@@ -162,7 +162,7 @@ const ds18b20Reference = [
   'DS18B20 IC Specifications',
   'These values apply to the DS18B20 sensing IC under the conditions in its Rev. 4 datasheet. Confirm the assembled probe’s temperature and immersion limits, cable rating and response time for the installation.',
   {
-    anchor: 'ds18b20-ic-specifications',
+    anchor: 'ds18b20-ic-specifications', sizingTool: 'dsBusCycle',
     table: [
       ['IC parameter', 'Value and condition'],
       ['Measurement range', '−55 to +125 °C'],
@@ -549,7 +549,7 @@ const ductSensorLengthReference = [
     ' lists these probe length options and identifies DFG as duct mounting with a general-purpose enclosure. Specify the sensor type separately when comparing configurations.',
   ],
   {
-    anchor: 'duct-sensor-catalog-lengths',
+    anchor: 'duct-sensor-catalog-lengths', sizingTool: 'ductReach',
     table: [
       ['Catalog probe length code', 'Listed probe length', 'Metric equivalent'],
       ['04', '4 in', '101.6 mm'],
@@ -2443,7 +2443,7 @@ const wikaBimetalDialRangeAndErrorReference = [
     ' gives the scale and the accuracy-valid measuring range separately. In the range table the 0–100 °C dial uses 10–90 °C for the measuring range.',
   ],
   {
-    anchor: 'wika-bimetal-dial-range-and-error',
+    anchor: 'wika-bimetal-dial-range-and-error', sizingTool: 'dialInterval',
     table: [
       ['Nominal size for the 0–100 °C scale', 'Measuring range', 'Listed error limit'],
       ['25 or 33 mm', '10–90 °C', '±5 °C'],

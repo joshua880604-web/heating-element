@@ -17,13 +17,22 @@ function run(key, changes = {}) {
 test('each instrument case has one directory link, matching destination and bounded inputs', () => {
   const items = calculatorDirectory().flatMap(group => group.items);
   assert.equal(sensorCases.length, 6);
-  assert.deepEqual(sensorCases.map(([, section]) => section[2].sizingTool).sort(), Object.keys(sensorChecks).sort());
   for (const [id, section] of sensorCases) {
+    assert.ok(purchaseReview.has(id) && productReferences.get(id).includes(section));
+  }
+  // Three calculators live on existing manufacturer reference tables.
+  const references = [
+    ['ds18b20-sensors', 'ds18b20-ic-specifications'],
+    ['duct-temperature-sensors', 'duct-sensor-catalog-lengths'],
+    ['bimetal-thermometers', 'wika-bimetal-dial-range-and-error'],
+  ].map(([id, anchor]) => [id, productReferences.get(id).find(s => s[2].anchor === anchor)]);
+  const sections = [...sensorCases, ...references];
+  assert.deepEqual(sections.map(([, section]) => section[2].sizingTool).sort(), Object.keys(sensorChecks).sort());
+  for (const [id, section] of sections) {
     const {sizingTool: key, anchor} = section[2];
     const tool = sensorChecks[key];
     const path = products.find(product => product.id === id).path + '#' + anchor;
     assert.deepEqual(items.filter(item => item.path === path), [{path, name:tool.title}]);
-    assert.ok(purchaseReview.has(id) && productReferences.get(id).includes(section));
     assert.equal(tool.product, id);
     assert.equal(sizingTools[key], tool);
     assert.equal(sizingGroups[key], 'sensorChecks');

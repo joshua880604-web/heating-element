@@ -5,6 +5,72 @@ const fmt = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 7 }).form
 const degrees = value => fmt(Math.round(value * 1000) / 1000 || 0);
 
 export const sensorChecks = {
+  dsBusCycle: {
+    product: 'ds18b20-sensors', title: 'DS18B20 shared conversion timing',
+    button: 'Check the polling cycle',
+    fields: [
+      ['bits', 'Highest resolution on the bus (9, 10, 11 or 12 bits)', 10, 9, 12],
+      ['count', 'Number of probes', 4, 1, 10000],
+      ['read', 'Worst time per addressed read including reset (ms)', 12, 0.001, 100000],
+      ['other', 'Start command and other reserved time per cycle (ms)', 4, 0, 100000],
+      ['cycle', 'Required polling interval (ms)', 250, 0.001, 10000000],
+    ],
+    calculate({ bits, count, read, other, cycle }) {
+      if (!Number.isInteger(bits) || !Number.isInteger(count)) throw new RangeError('Use whole numbers for resolution and probe count.');
+      const conversion = [93.75, 187.5, 375, 750][bits - 9];
+      const total = milli(conversion) + count * milli(read) + milli(other);
+      const margin = (milli(cycle) - total) / 1000;
+      return { conversion, total: total / 1000, margin,
+        message: `Conversion up to ${conversion} ms. Cycle total = ${total / 1000} ms. ${margin < 0 ? 'Shortfall' : 'Time left'} = ${Math.abs(margin)} ms.`,
+        note: 'One simultaneous conversion followed by individual reads. Include command overhead, retries and scheduling delays. Verify power delivery and probe response separately.' };
+    },
+  },
+  ductReach: {
+    product: 'duct-temperature-sensors', title: 'Duct sensing depth and tip clearance',
+    button: 'Check installed position',
+    fields: [
+      ['reach', 'Installed seating face to tip (mm)', 203.2, 0.001, 100000],
+      ['wall', 'Seating face to inner wall (mm)', 65, 0, 100000],
+      ['setback', 'Sensing point behind tip (mm)', 5, 0, 100000],
+      ['obstacle', 'Inner wall to nearest obstruction along probe (mm)', 140, 0, 100000],
+      ['gap', 'Minimum tip clearance (mm)', 5, 0, 100000],
+    ],
+    calculate({ reach, wall, setback, obstacle, gap }) {
+      if (setback > reach) throw new RangeError('The sensing point must lie on the installed stem.');
+      const tip = milli(reach) - milli(wall);
+      const depth = (tip - milli(setback)) / 1000;
+      const clearance = milli(obstacle) - tip;
+      const margin = (clearance - milli(gap)) / 1000;
+      const location = depth > 0 ? 'in the duct' : depth < 0 ? 'behind the inner wall' : 'at the inner wall';
+      return { tip: tip / 1000, depth, clearance: clearance / 1000, margin,
+        message: `Sensing point = ${Math.abs(depth)} mm ${location}. Tip clearance = ${clearance / 1000} mm. Clearance margin = ${margin} mm.`,
+        note: 'Straight insertion along the measurement axis. Negative clearance means interference. A negative margin misses the specified gap. Verify a representative air temperature at the sensing point.' };
+    },
+  },
+  dialInterval: {
+    product: 'bimetal-thermometers', title: 'Bimetal dial measuring interval and error allowance',
+    button: 'Check the required temperature band',
+    fields: [
+      ['low', 'Lowest required point (°C)', 85, -273.15, 2000],
+      ['high', 'Highest required point (°C)', 95, -273.15, 2000],
+      ['start', 'Specified measuring minimum (°C)', 10, -273.15, 2000],
+      ['end', 'Specified measuring maximum (°C)', 90, -273.15, 2000],
+      ['error', 'Listed absolute error limit (°C)', 1, 0, 1000],
+      ['budget', 'Allowed instrument error (°C)', 2, 0, 1000],
+    ],
+    calculate({ low, high, start, end, error, budget }) {
+      if (high < low || end <= start) throw new RangeError('Check the order of both temperature intervals.');
+      const below = Math.max(0, milli(start) - milli(low)) / 1000;
+      const above = Math.max(0, milli(high) - milli(end)) / 1000;
+      if (below || above) return { below, above, fits: false,
+        message: `Outside measuring interval. Lower shortfall = ${below} °C. Upper shortfall = ${above} °C.`,
+        note: 'The stated error limit cannot be applied to the entire required band. Check a different measuring range.' };
+      const margin = (milli(budget) - milli(error)) / 1000;
+      return { below, above, margin, fits: margin >= 0,
+        message: `Within measuring interval. Instrument error ${margin < 0 ? 'exceeds allowance by' : 'reserve ='} ${Math.abs(margin)} °C.`,
+        note: 'Use the measuring range and absolute error for the exact size and scale. Check immersion, response and reading uncertainty separately.' };
+    },
+  },
   fittingSweep: {
     product: 'threaded-thermocouple', title: 'Threaded probe rotation clearance',
     button: 'Check clearance for a full turn',

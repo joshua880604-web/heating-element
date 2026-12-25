@@ -4392,6 +4392,7 @@ export const products = [
     use: 'Typical inquiries include water temperature monitoring and equipment with a compatible 1-Wire input and defined wet conditions.',
     questions: [
       ['How does a DS18B20 report temperature on a 1-Wire bus?', 'The sensor converts temperature to a digital reading inside the device. The host addresses each compatible sensor by its device identifier and reads its value through the shared bus. Check the host pinout, supply mode and cable layout before specifying the probe.'],
+      ['Why do I get exactly 85 °C at startup?', 'The temperature register powers up at +85 °C. Wait for a successful conversion before using the first reading. If the value recurs, check supply dips and resets. With parasite power, verify that the master applies a strong pullup within 10 µs after Convert T and holds it throughout conversion. A real 85 °C reading is possible, so do not discard it solely by value.'],
       ['What input does a DS18B20 temperature probe require?', 'The host must support the DS18B20 1-Wire interface and planned power arrangement. Send the host model or circuit and pinout with the inquiry.'],
       ['What should I provide for a probe that will be immersed?', 'Specify the liquid, depth, duration and temperature, as well as the expected exposure of the cable entry. Include the required ingress protection and mounting arrangement.'],
     ],
