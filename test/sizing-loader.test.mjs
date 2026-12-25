@@ -4,7 +4,7 @@ import { sizingGroups } from '../public/product-sizing.js';
 
 // Each import gets a fresh module scope, like visiting a new product page.
 async function load(query, ...forms) {
-  globalThis.document = { querySelectorAll: () => forms };
+  globalThis.document = { querySelectorAll: () => forms, querySelector: () => null };
   try {
     const result = await import('../public/product-sizing.js?' + query);
     assert.ok(forms.every(form => !form.hidden));

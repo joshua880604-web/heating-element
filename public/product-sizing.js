@@ -74,6 +74,23 @@ function enableSizing(form) {
   const quote = form.querySelector('a');
   const base = quote.href;
   const guidance = form.querySelector('.sizing-note');
+  const examples = document.querySelector(`[data-order-tool="${form.dataset.sizing}"]`);
+  const presets = [];
+  if (examples) {
+    for (const button of examples.querySelectorAll('[data-order-values]')) {
+      const values = JSON.parse(button.dataset.orderValues);
+      presets.push(values);
+      button.addEventListener('click', () => {
+        clear();
+        for (const [name] of tool.fields) form.elements.namedItem(name).value = values[name];
+        form.requestSubmit();
+        output.tabIndex = -1;
+        output.focus({ preventScroll: true });
+        output.scrollIntoView({ block: 'center' });
+      });
+    }
+    examples.hidden = false;
+  }
   function clear() {
     output.textContent = '';
     if (guidance) {
@@ -93,7 +110,9 @@ function enableSizing(form) {
       const { message, note } = evaluateSizing(tool, values);
       const inputs = tool.fields.map(([name, label]) => `${label} = ${Number(values[name])}`);
       const unchanged = tool.fields.every(([name, , initial]) => Number(values[name]) === Number(initial));
-      const context = guidance && unchanged ? 'Example inputs unchanged. Confirm these values before ordering. ' + note : note;
+      const isExample = unchanged || presets.some(preset =>
+        tool.fields.every(([name]) => Number(values[name]) === preset[name]));
+      const context = guidance && isExample ? 'Example inputs unchanged. Confirm these values before ordering. ' + note : note;
       const estimate = [tool.title, ...inputs, message, context].join('\n');
       if (guidance) {
         guidance.textContent = context;
