@@ -1,3 +1,4 @@
+import { thermocoupleOrderExamples } from './thermocouple-order-examples.mjs';
 import { heaterOrderExamples } from './heater-order-examples.mjs';
 import { cardRoutes, directorySearch, featuredProducts } from './directory.mjs';
 import { productEmail, reviewFor } from './product-inquiry.mjs';
@@ -705,20 +706,23 @@ function projectionForm() {
   </div>`;
 }
 
-function orderExampleSection(example) {
+const orderExamples = new Map([...heaterOrderExamples, ...thermocoupleOrderExamples]);
+const exampleLabel = id => thermocoupleOrderExamples.has(id) ? 'Selection example' : 'Catalog example';
+
+function orderExampleSection(id, example) {
   const { title, intro, table, caseText, next, source, tool, presets } = example;
   return `<section class="product-selection" id="order-example">
-    <p class="eyebrow">Catalog example</p>
+    <p class="eyebrow">${exampleLabel(id)}</p>
     <h2>${escape(title)}</h2>
     <p>${escape(intro)}</p>
     ${referenceTable(table, title, true)}
     <p>${escape(caseText)}</p>
     <p class="decision-example">${escape(next)}</p>
     <p class="form-hint">Confirm dimensions and ratings on the order drawing.</p>
-    <div class="actions" data-order-tool="${escape(tool)}" hidden>
+    ${tool ? `<div class="actions" data-order-tool="${escape(tool)}" hidden>
       <span class="form-hint">Replace calculator inputs</span>
       ${presets.map(([label, values]) => `<button type="button" class="button button-secondary" data-order-values="${escape(JSON.stringify(values))}">Load example · ${escape(label)}</button>`).join('')}
-    </div>
+    </div>` : ''}
     <p class="decision-evidence">Method reference · ${referenceText(source)}</p>
   </section>`;
 }
@@ -726,8 +730,8 @@ function orderExampleSection(example) {
 function sizingForm(key) {
   const tool = sizingTools[key];
   const comparison = comparisonTable(key);
-  const exampleLink = heaterOrderExamples.get(tool.product)?.tool === key
-    ? '<p class="decision-evidence"><a href="#order-example">Back to the catalog example</a></p>' : '';
+  const exampleLink = orderExamples.get(tool.product)?.tool === key
+    ? `<p class="decision-evidence"><a href="#order-example">Back to the ${exampleLabel(tool.product).toLowerCase()}</a></p>` : '';
   const example = comparison ? `<details class="sizing-example">
     <summary>Compare two cases · ${escape(comparison.table[0][0])}</summary>
     <p><strong>Held constant</strong> · ${escape(comparison.fixed)}</p>
@@ -997,7 +1001,7 @@ for (const product of products) {
   const answerSource = sourceForAnswer(product.id, opening);
   const example = workedCases.get(product.id);
   if (example && example.anchor !== opening[2].anchor) throw new Error('Review worked example for ' + product.id);
-  const orderExample = heaterOrderExamples.get(product.id);
+  const orderExample = orderExamples.get(product.id);
   const order = orderChecks.get(product.id);
   const choice = choiceFor(product, lookup);
   if (!order || order.anchor !== opening[2].anchor) throw new Error(`Review order check for ${product.id}`);
@@ -1048,7 +1052,7 @@ for (const product of products) {
     <p class="inquiry-route" data-nosnippet>Use Quick inquiry for a part number or photo. Choose Engineering RFQ for a drawing or sizing review.</p>
     <nav class="product-jumps" aria-label="Product shortcuts">
       <a href="#${escape(order.anchor)}">Selection</a>
-      <a href="#specifications">Specifications</a>${orderExample ? '\n      <a href="#order-example">Catalog example</a>' : ''}
+      <a href="#specifications">Specifications</a>${orderExample ? `\n      <a href="#order-example">${exampleLabel(product.id)}</a>` : ''}
       <a href="#rfq-checklist">RFQ checklist</a>
     </nav>${calculatorLinks(product)}
   </div>${image ? `<figure class="detail-image"${photoToneStyle(product)}><img src="${image}" alt="${escape(imageAlt)}" width="512" height="512">${imageCaption ? `<figcaption>${escape(imageCaption)}</figcaption>` : ''}</figure>` : ''}</div>
@@ -1077,7 +1081,7 @@ for (const product of products) {
       <p class="order-email" data-nosnippet><a href="${escape(productEmail(product, email, origin))}">Open this checklist in email</a> and attach your drawing or photos before sending.</p>
       <p class="form-hint" data-order-status role="status"></p>${usesSensorChecklist ? `
       <ul class="link-list"><li><a href="${escape(`${quoteLink(product.id)}#${sensorRfqChecklistAnchor}`)}">View the sensor RFQ checklist ${icon('arrow')}</a></li></ul>` : ''}</article>
-  </div>${orderExample ? '\n  ' + orderExampleSection(orderExample) : ''}
+  </div>${orderExample ? '\n  ' + orderExampleSection(product.id, orderExample) : ''}
   ${applicationDetails ? typicalApplications : ''}
   ${product.selectionBeforeReferences && selectionReference ? referenceSection(selectionReference, 'product-selection') : ''}${product.dewPointCheck ? enclosureDewPointCheck() : ''}${technicalReferences.map(reference => `${referenceSection(reference, 'product-selection')}\n  `).join('')}${referenceSection([
     'Model and Verification Records',
