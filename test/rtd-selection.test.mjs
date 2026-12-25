@@ -134,3 +134,11 @@ test('static examples agree with element limits, power, wall comparisons, travel
   for (const [,temp,margin] of rows('miniature-rtd-probes')) close(margin,85-temp);
   for (const [,loop,reading] of rows('rtd-calibrators')) close(reading,pt100Ohms(100)+loop);
 });
+
+test('equal-looking rounded Pt1000 resistances explain opposite decisions a millimeter apart', () => {
+  const cold = rtdExamples.get('pt1000-sensors').presets[0][1];
+  const run = length => evaluateSizing(sizingTools.pt1000,{...cold,length}).message;
+  assert.match(run(9.042), /within.*Remaining margin before rounding ≈ 66.1 µΩ/);
+  assert.match(run(9.043), /exceeds.*Excess before rounding ≈ 13.9 µΩ/);
+  assert.doesNotMatch(run(9), /before rounding/);
+});

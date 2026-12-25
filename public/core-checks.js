@@ -1786,12 +1786,15 @@ function cableLength({ temperature, error, rate, contacts, length }) {
   const wholeMillimeters = Math.floor(maxLength * 1000);
   const status = contacts > budget ? 'Connections alone exceed the allowance.'
     : loop > budget ? 'The run exceeds the wiring allowance.' : 'The run is within the wiring allowance.';
+  // A millimeter change can cross the limit while both readings still round alike.
+  const detail = format(loop) === format(budget) && loop !== budget
+    ? ` ${loop > budget ? 'Excess' : 'Remaining margin'} before rounding ≈ ${format(Math.abs(loop - budget) * 1e6)} µΩ.` : '';
   const limit = contacts >= budget ? 'No allowance remains for cable.'
     : wholeMillimeters === 0 ? 'Less than 1 mm remains for the one-way run.'
     : `One-way limit rounded down to whole millimeters = ${wholeMillimeters / 1000} m.`;
   return {
     budget, loop, maxLength,
-    message: `Wiring allowance ≈ ${format(budget)} Ω. Leads and connections add ${format(loop)} Ω. ${status} ${limit}`,
+    message: `Wiring allowance ≈ ${format(budget)} Ω. Leads and connections add ${format(loop)} Ω. ${status}${detail} ${limit}`,
     note: 'For two equal, uncompensated leads. Confirm the instrument and complete error budget.',
   };
 }
