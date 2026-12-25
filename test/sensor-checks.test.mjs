@@ -22,6 +22,9 @@ test('each instrument case has one directory link, matching destination and boun
   }
   // These calculators live on existing reference tables and the calibration decision.
   const references = [
+    ['silicon-carbide-thermocouple-protection-tubes', 'sic-protection-tube-grade-and-test-conditions'],
+    ['silicon-nitride-thermocouple-protection-tubes', 'silicon-nitride-tube-minimum-bore-fit'],
+    ['quartz-thermocouple-protection-tubes', 'quartz-tube-softening-and-service-conditions'],
     ['ds18b20-sensors', 'ds18b20-ic-specifications'],
     ['duct-temperature-sensors', 'duct-sensor-catalog-lengths'],
     ['bimetal-thermometers', 'wika-bimetal-dial-range-and-error'],

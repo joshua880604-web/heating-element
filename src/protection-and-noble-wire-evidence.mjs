@@ -16,7 +16,7 @@ export const protectionAndNobleWireEvidence = [
       ['International Syalons silicon carbide material references', sicSource],
       ', distinguish sintered SiC from silicon reaction-bonded SiC. The two published material examples below have different properties even though both are described as silicon carbide. Identify the actual tube grade before using a material table in a replacement inquiry.',
     ], {
-      anchor: 'sic-protection-tube-grade-and-test-conditions',
+      anchor: 'sic-protection-tube-grade-and-test-conditions', sizingTool: 'sicEnvelope',
       table: [
         ['Published material property', 'Sycarb 10', 'Sycarb 20'],
         ['Material designation', 'Sintered SiC (SSiC)', 'Silicon reaction-bonded SiC (SiSiC)'],
@@ -38,7 +38,7 @@ export const protectionAndNobleWireEvidence = [
       ['International Syalons thermocouple protection sheath guide, p. 1', nitrideSource],
       ', includes asymmetric bore tolerances. The nominal size pairs below also appear on the supplier’s current sheath page. They show why a replacement probe must be checked against the minimum bore and its own maximum diameter.',
     ], {
-      anchor: 'silicon-nitride-tube-minimum-bore-fit',
+      anchor: 'silicon-nitride-tube-minimum-bore-fit', sizingTool: 'nitridePassage',
       table: [
         ['Supplier guide example', 'Dimensions and interpretation'],
         ['Nominal 28 mm OD × 16 mm ID', 'The guide gives OD 28 ± 1 mm, ID 16 +1/−2 mm and maximum length 2,000 ± 3 mm. The stated bore interval is 14–17 mm; 16 mm is not a guaranteed minimum.'],
@@ -62,7 +62,7 @@ export const protectionAndNobleWireEvidence = [
       ['Heraeus Covantics’ properties page', quartzSource],
       ', gives separate softening, continuous-working and short-term-working temperatures for its material categories. A softening temperature is not a continuous service rating for a finished protection tube.',
     ], {
-      anchor: 'quartz-tube-softening-and-service-conditions',
+      anchor: 'quartz-tube-softening-and-service-conditions', sizingTool: 'quartzDuty',
       table: [
         ['Source material category', 'Published thermal fields'],
         ['Electrically fused quartz', 'Softening: 1,710 °C; maximum working temperature continuous: 1,160 °C; short-term: 1,300 °C.'],

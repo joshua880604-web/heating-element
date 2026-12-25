@@ -5,6 +5,65 @@ const fmt = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 7 }).form
 const degrees = value => fmt(Math.round(value * 1000) / 1000 || 0);
 
 export const sensorChecks = {
+  sicEnvelope: {
+    product: 'silicon-carbide-thermocouple-protection-tubes',
+    title: 'SiC tube length and furnace opening',
+    button: 'Check the tube envelope',
+    fields: [
+      ['required', 'Required overall tube length (mm)', 1100, 0.001, 100000],
+      ['limit', 'Maximum length for this size (mm)', 1050, 0.001, 100000],
+      ['opening', 'Minimum clear opening (mm)', 26, 0.001, 100000],
+      ['od', 'Tube outside diameter (mm)', 22, 0.001, 100000],
+      ['radial', 'Required gap per side (mm)', 1, 0, 10000],
+    ],
+    calculate({required, limit, opening, od, radial}) {
+      const lengthMargin = (milli(limit) - milli(required)) / 1000;
+      const sideMargin = (milli(opening) - milli(od) - 2 * milli(radial)) / 2000;
+      return { lengthMargin, sideMargin,
+        message: `Length reserve = ${lengthMargin} mm. Reserve per side after required gap = ${sideMargin} mm.`,
+        note: 'A negative reserve rules out that size. Use the maximum OD for final review. Check alignment, expansion, usable bore and grade separately.' };
+    },
+  },
+  nitridePassage: {
+    product: 'silicon-nitride-thermocouple-protection-tubes',
+    title: 'Silicon nitride minimum bore and insert fit',
+    button: 'Check worst-case passage',
+    fields: [
+      ['bore', 'Nominal bore (mm)', 16, 0.001, 10000],
+      ['minus', 'Lower tolerance magnitude (mm)', 2, 0, 10000],
+      ['insert', 'Largest insert diameter including joints (mm)', 15, 0.001, 10000],
+      ['gap', 'Required diametral clearance (mm)', 0.5, 0, 10000],
+    ],
+    calculate({bore, minus, insert, gap}) {
+      const minimum = milli(bore) - milli(minus);
+      if (minimum <= 0) throw new RangeError('Lower tolerance must leave a positive bore.');
+      const space = minimum - milli(insert);
+      const margin = (space - milli(gap)) / 1000;
+      return { minimum: minimum / 1000, clearance: space / 1000, margin,
+        message: `Minimum bore = ${minimum / 1000} mm. Diametral clearance = ${space / 1000} mm. Reserve after required clearance = ${margin} mm.`,
+        note: 'Negative clearance means interference at the size limits. A negative reserve misses the specified gap. Verify straightness and passage along the full working depth.' };
+    },
+  },
+  quartzDuty: {
+    product: 'quartz-thermocouple-protection-tubes',
+    title: 'Quartz continuous and peak temperature limits',
+    button: 'Compare both temperatures',
+    fields: [
+      ['hold', 'Highest sustained tube temperature (°C)', 1140, -273.15, 3000],
+      ['peak', 'Maximum tube temperature including peaks (°C)', 1200, -273.15, 3000],
+      ['continuous', 'Continuous material limit (°C)', 1160, 0, 3000],
+      ['short', 'Short-term material limit (°C)', 1300, 0, 3000],
+    ],
+    calculate({hold, peak, continuous, short}) {
+      if (peak < hold) throw new RangeError('Maximum temperature must include the sustained temperature.');
+      if (short < continuous) throw new RangeError('Check the two limits for the same material grade.');
+      const steadyMargin = (milli(continuous) - milli(hold)) / 1000;
+      const peakMargin = (milli(short) - milli(peak)) / 1000;
+      return { steadyMargin, peakMargin,
+        message: `Continuous margin = ${steadyMargin} °C. Short-term margin = ${peakMargin} °C.`,
+        note: 'A negative margin exceeds that limit. Positive margins cannot establish allowable peak duration. Confirm cycle frequency, contamination, load and the finished assembly rating.' };
+    },
+  },
   dtBand: {
     product: 'industrial-digital-thermometers', title: 'Reotemp DT error across a Celsius band',
     button: 'Check the instrument allowance',
