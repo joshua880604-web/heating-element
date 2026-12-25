@@ -4316,7 +4316,7 @@ export const products = [
       {
         anchor: 'pt1000-cable-length', sizingTool: 'pt1000',
         answer: 'Start with the error you can allocate to both leads and their connections. A cable length alone cannot tell you the error. Use the resistance of one conductor at the expected cable temperature.',
-        tableNote: 'For an uncompensated IEC 60751 Pt1000, the wiring allowance is the resistance change from the sensor temperature to that temperature plus the allowed error. Subtract connection resistance and divide by twice the resistance per meter. The calculator uses the 0 to 850 °C portion of the nominal curve. Check the actual probe range, input limits, self-heating and sensor tolerance separately.',
+        tableNote: 'For an uncompensated IEC 60751 Pt1000, the wiring allowance is the resistance change from the sensor temperature to that temperature plus the allowed error. Subtract connection resistance and divide by twice the resistance per meter. The calculator uses the nominal −200 to 850 °C curve, including the Callendar–Van Dusen correction below zero. Both temperatures must lie on the curve. Check the actual probe range, input limits, self-heating and sensor tolerance separately.',
         links: [
           ['See the two-wire Pt1000 drawing and resistance example', '#pt1000-resistance-and-lead-wire'],
           ['Check the Pt1000 input setting and supported wire modes', '/guides/pt100-wiring-diagram/#pt1000-wiring-and-input-setting'],

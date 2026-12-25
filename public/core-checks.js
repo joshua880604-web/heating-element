@@ -1207,7 +1207,7 @@ export const coreChecks = {
     title: 'Two-wire Pt1000 cable length',
     button: 'Check cable length',
     fields: [
-      ['temperature', 'Sensor temperature (°C)', 25, 0, 850],
+      ['temperature', 'Sensor temperature (°C)', 25, -200, 850],
       ['error', 'Allowed wiring error (°C)', 0.25, 0.001, 850],
       ['rate', 'One conductor at cable temperature (Ω/km)', 50, 0.001, 100000],
       ['contacts', 'Total connection resistance (Ω)', 0.1, 0, 10000],
@@ -1773,15 +1773,22 @@ function conditioner({ low, high, plcLow, plcHigh, temperature }) {
 }
 
 function cableLength({ temperature, error, rate, contacts, length }) {
-  if (temperature + error > 850) throw new RangeError('Sensor temperature plus wiring error must be at most 850 °C for this curve.');
-  // Nominal IEC 60751 Pt1000 R(T + error) − R(T), expanded to avoid cancellation.
-  const budget = 1000 * error * (3.9083e-3 - 5.775e-7 * (2 * temperature + error));
+  const end = (Math.round(temperature * 1000) + Math.round(error * 1000)) / 1000;
+  if (end > 850) throw new RangeError('Sensor temperature plus wiring error must be at most 850 °C for this curve.');
+  // IEC 60751 Pt1000 R(end) − R(start). Factor the quadratic difference for
+  // small allowances. Apply the subzero term separately at each endpoint.
+  const correction = t => t < 0 ? -4.183e-9 * (t - 100) * t ** 3 : 0;
+  const budget = 1000 * error * (3.9083e-3 - 5.775e-7 * (temperature + end))
+    + correction(end) - correction(temperature);
   const loop = contacts + 2 * length * rate / 1000;
   const maxLength = Math.max(0, (budget - contacts) * 1000 / (2 * rate));
+  // Never offer a rounded-up length that would fail if entered back into the form.
+  const wholeMillimeters = Math.floor(maxLength * 1000);
   const status = contacts > budget ? 'Connections alone exceed the allowance.'
     : loop > budget ? 'The run exceeds the wiring allowance.' : 'The run is within the wiring allowance.';
   const limit = contacts >= budget ? 'No allowance remains for cable.'
-    : `Estimated one-way limit is ${format(maxLength)} m.`;
+    : wholeMillimeters === 0 ? 'Less than 1 mm remains for the one-way run.'
+    : `One-way limit rounded down to whole millimeters = ${wholeMillimeters / 1000} m.`;
   return {
     budget, loop, maxLength,
     message: `Wiring allowance ≈ ${format(budget)} Ω. Leads and connections add ${format(loop)} Ω. ${status} ${limit}`,

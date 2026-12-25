@@ -1,3 +1,4 @@
+import { rtdExamples } from './rtd-selection.mjs';
 import { serviceExamples } from './thermocouple-service.mjs';
 import { installationExamples } from './thermocouple-installation.mjs';
 import { thermocoupleOrderExamples } from './thermocouple-order-examples.mjs';
@@ -708,7 +709,7 @@ function projectionForm() {
   </div>`;
 }
 
-const orderExamples = new Map([...heaterOrderExamples, ...thermocoupleOrderExamples, ...installationExamples, ...serviceExamples]);
+const orderExamples = new Map([...heaterOrderExamples, ...thermocoupleOrderExamples, ...installationExamples, ...serviceExamples, ...rtdExamples]);
 const exampleLabel = id => heaterOrderExamples.has(id) ? 'Catalog example' : 'Selection example';
 
 function orderExampleSection(id, example) {

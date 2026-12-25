@@ -19,13 +19,13 @@ test('the two-wire example includes both conductors and counts contacts once', (
 });
 
 test('wiring allowance follows the nominal Pt1000 curve at both ends of the supported interval', () => {
-  const resistance = t => 1000 * (1 + 0.0039083 * t - 0.0000005775 * t * t);
-  for (const temperature of [0, 100, 849.75]) {
+  const resistance = t => 10 * pt100Ohms(t);
+  for (const temperature of [-200, -100, -1, -0.25, -0.1, 0, 100, 849.75]) {
     const { budget } = check('pt1000', { temperature });
     assert.ok(Math.abs(budget - (resistance(temperature + 0.25) - resistance(temperature))) < 1e-10);
   }
   assert.throws(() => check('pt1000', { temperature: 849.751 }), /850/);
-  assert.throws(() => check('pt1000', { temperature: -1 }), RangeError);
+  assert.throws(() => check('pt1000', { temperature: -200.001 }), RangeError);
 });
 
 test('no positive length remains when connection resistance consumes the budget', () => {
