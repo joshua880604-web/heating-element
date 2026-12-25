@@ -1,5 +1,10 @@
 document.body.classList.add('enhanced');
 
+const directorySearch = document.querySelector('[data-directory-search]');
+if (directorySearch) {
+  import('./directory.js').then(({ setupDirectory }) => setupDirectory(directorySearch));
+}
+
 if (window.gtag) {
   const destinations = new Set(['/request-a-quote/','/de/angebot/','/es/cotizacion/','/pt-br/orcamento/','/ru/zapros-tseny/','/uk/zapyt-tsiny/']);
   document.addEventListener('click', event => {
@@ -11,13 +16,16 @@ if (window.gtag) {
       placement: link.closest('.quote-notice') ? 'notice' : link.closest('footer') ? 'footer' :
         link.closest('header') ? 'header' : link.closest('.product-inquiries') ? 'product_intro' :
         link.closest('[data-order-card]') ? 'product_checklist' : link.closest('.calculator-quote') ? 'calculator' :
+        link.closest('.card-routes') ? 'product_card' : link.matches('[data-open-tool]') ? 'calculator_directory' :
         link.closest('.callout') ? 'callout' : 'content',
     };
     const selected = document.querySelector('#inquiry-form select[name=product]');
     const header = document.querySelector('.header-actions a[href*="?product="]');
-    const product = selected?.value || (header && new URL(header.href).searchParams.get('product'));
+    const product = link.closest('[data-route-product]')?.dataset.routeProduct || selected?.value || (header && new URL(header.href).searchParams.get('product'));
     if (product) params.product_id = product;
-    if (link.protocol === 'mailto:' || link.hostname === 'wa.me') {
+    if (link.hasAttribute('data-open-tool')) {
+      window.gtag('event', 'calculator_click', {...params, calculator_path: link.pathname + link.hash});
+    } else if (link.protocol === 'mailto:' || link.hostname === 'wa.me') {
       window.gtag('event', link.protocol === 'mailto:' ? 'email_click' : 'whatsapp_click', params);
     } else if (link.origin === location.origin && destinations.has(link.pathname) && link.pathname !== location.pathname) {
       const target = new URL(link.href);

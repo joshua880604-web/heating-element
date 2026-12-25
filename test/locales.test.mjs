@@ -227,3 +227,31 @@ test('local engineering answers and sources are readable without executing the c
   assert.equal(cases.size, 26);
   for (const entry of cases.values()) assert.equal(entry.labels.size, 5);
 });
+
+test('localized directory cards open the same product, calculator and engineering RFQ', async () => {
+  const directories = [], paths = new Map();
+  await intl.publish(async (path, title, description, html, {loc, quoteProduct}) => {
+    if (quoteProduct) paths.set(loc.lang + '/' + quoteProduct, path);
+    if ([loc.home, loc.catalog, loc.tools].includes(path)) directories.push({loc, path, html});
+  });
+  assert.equal(directories.length, locales.length * 3);
+  for (const {loc, path, html} of directories) {
+    const ids = [...html.matchAll(/data-route-product="([^"]+)"/g)].map(m => m[1]);
+    const count = path === loc.home ? 9 : entries.length;
+    assert.equal(new Set(ids).size, count);
+    assert.equal(ids.length, count);
+    assert.equal(html.includes('data-directory-search'), path !== loc.home);
+    for (const id of ids) {
+      const target = paths.get(loc.lang + '/' + id);
+      assert.ok(target);
+      if (path === loc.tools) {
+        assert.ok(html.includes('data-route-product="' + id + '" data-open-tool href="' + target + '#calc"'));
+        assert.equal(html.match(/class="tool-inputs"/g).length, count);
+      } else {
+        const card = html.split('data-route-product="' + id + '"')[1].split('</article>')[0];
+        assert.ok(card.includes('href="' + target + '#calc" data-open-tool'));
+        assert.ok(card.includes('href="' + loc.ask + '?product=' + id + '#engineering-rfq"'));
+      }
+    }
+  }
+});

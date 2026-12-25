@@ -1,3 +1,4 @@
+import { cardRoutes, directorySearch, featuredProducts } from './directory.mjs';
 import { productEmail, reviewFor } from './product-inquiry.mjs';
 import { inquiryFields } from './inquiry.mjs';
 import { serviceReviews, servicePrompt } from './service-reviews.mjs';
@@ -549,13 +550,21 @@ function pageIntro(kicker, title, copy, trail) {
   return `<section class="page-intro"><div class="container">${crumb(trail)}<p class="eyebrow">${escape(kicker)}</p><h1>${escape(title)}</h1><p class="intro-copy">${escape(copy)}</p></div></section>`;
 }
 
-function card(product) {
+const calculatorGroups = calculatorDirectory();
+const toolsByProduct = productTools(calculatorGroups);
+const byPath = new Map(products.map(p => [p.path, p]));
+
+function card(product, routes = false) {
+  const first = toolsByProduct.get(product.path)[0];
+  const calculator = first ? {name:first.name, path:product.path+'#'+first.anchor}
+    : product.id === 'thermocouples' ? {name:'Thermocouple calculator', path:thermocoupleCalculatorPath}
+    : null;
   const visual = photo(product) ? `<div class="card-image"${photoToneStyle(product)}><img src="/assets/${product.image}.webp" width="512" height="512" loading="lazy" alt=""></div>` : '';
-  return `<article class="product-card" data-group="${product.group}">
+  return `<article class="product-card" data-group="${product.group}"${routes ? ' data-directory-item="'+escape(product.id)+'"' : ''}>
     <a href="${product.path}" class="card-link">
       ${visual}
       <div class="card-body"><p class="card-category">${groups[product.group]}</p><h3>${escape(product.name)}</h3><p>${escape(product.text)}</p><span class="card-action">View product ${icon('arrow')}</span></div>
-    </a>
+    </a>${routes ? cardRoutes(product, 'en', quoteLink(), calculator) : ''}
   </article>`;
 }
 
@@ -782,8 +791,8 @@ function catalogOrder(items) {
   return [...items.filter(photo), ...items.filter(item => !photo(item))];
 }
 
-function catalog(items) {
-  return `<div><div class="product-grid">${catalogOrder(items).map(card).join('')}</div></div>`;
+function catalog(items, routes = false) {
+  return `<div><div class="product-grid">${catalogOrder(items).map(product=>card(product, routes)).join('')}</div></div>`;
 }
 
 function capabilities() {
@@ -820,11 +829,7 @@ function applicationSceneCard(app, index) {
   </article>`;
 }
 
-const homeProducts = catalogOrder([
-  'thermocouples', 'tubular-heaters', 'cartridge-heaters',
-  'rtd', 'immersion-heaters', 'band-heaters',
-  'flexible-heaters', 'strip-heaters', 'pid-temperature-controllers',
-].map(id => lookup.get(id)));
+const homeProducts = catalogOrder(featuredProducts.map(id => lookup.get(id)));
 
 const home = `
 <section class="hero">
@@ -839,7 +844,7 @@ const home = `
 ${capabilities()}
 <section class="section catalog-section" id="products"><div class="container">
   ${sectionHead('Product catalog', 'Explore Our Products', 'Start with the product family, then specify the dimensions, materials and electrical requirements for your equipment.')}
-  ${catalog(homeProducts)}
+  ${catalog(homeProducts, true)}
   <div class="catalog-footer">
     ${btn('View All Products', '/products/', 'secondary')}
     <a class="capacity-link" href="${capacityPath}">Production Capacity &amp; Lead Times</a>
@@ -865,7 +870,7 @@ const orderedCatalog = catalogOrder(products);
 const catalogCards = orderedCatalog.map(product => ({
   group: product.group,
   search: [product.name, product.text, ...product.options, product.use].join(' ').toLowerCase(),
-  html: card(product),
+  html: card(product, true),
 }));
 const catalogSearch = JSON.stringify(catalogCards);
 const catalogSearchVersion = createHash('sha256').update(catalogSearch).digest('hex').slice(0, 12);
@@ -923,7 +928,8 @@ await page('/heating-elements/', 'Industrial Heating Elements & Custom Electric 
 ${pageIntro('Industrial heating', 'Industrial Heating Elements', 'Find made-to-spec electric heating elements for air, liquids, tooling and equipment surfaces. Compare heater types by how the heat reaches the load and where the element mounts.', heatingTrail)}
 <section class="section catalog-section catalog-page"><div class="container">
   ${referenceSection(heatingSelection, 'heating-selection')}
-  ${catalog(heatingProducts)}
+  ${directorySearch('en',false,icon)}
+  ${catalog(heatingProducts, true)}
   ${referenceSection(stageSelection, "heating-selection")}
   ${questionsSection('Selecting an Electric Heating Element', [
     ['What should I send to replace an industrial heating element?', 'Include the existing part number or a photo of its markings, measured dimensions, voltage and wattage. Add the process medium and working temperature, plus the connector or lead layout. Show any changes to the original mounting or operating conditions on the drawing.'],
@@ -932,9 +938,6 @@ ${pageIntro('Industrial heating', 'Industrial Heating Elements', 'Find made-to-s
 </div></section>
 ${callout('Specify a custom heating element', 'Include voltage, wattage, operating conditions and a drawing or dimensions.')}
 `, { trail: heatingTrail, type: 'CollectionPage', items: catalogOrder(heatingProducts) });
-
-const calculatorGroups = calculatorDirectory();
-const toolsByProduct = productTools(calculatorGroups);
 
 function calculatorLinks(product) {
   const items = toolsByProduct.get(product.path);
@@ -1296,25 +1299,29 @@ const sensorReferenceCharts = [
   { name: 'Pt100 Resistance Chart', path: pt100ResistanceChart, description: pt100ReferenceChart.description },
 ];
 
-function calculatorGrid(items, heading = 'h3') {
-  return `<div class="resource-grid">${items.map(({ path, name, description }) => `<article class="resource-card"><a href="${escape(path)}"><${heading}>${escape(name)}</${heading}><p>${escape(description)}</p><span class="card-action">Open calculator ${icon('arrow')}</span></a></article>`).join('')}</div>`;
+function calculatorGrid(items, heading = 'h3', searchable = false) {
+  return `<div class="resource-grid"${searchable ? ' data-directory-group' : ''}>${items.map(({ path, name, description }) => `<article class="resource-card"${searchable ? ' data-directory-item' : ''}><a href="${escape(path)}"${searchable ? ' data-open-tool' : ''}><${heading}>${escape(name)}</${heading}><p>${escape(description)}</p><span class="card-action">Open calculator ${icon('arrow')}</span></a></article>`).join('')}</div>`;
 }
 
 await page(calculatorsPath, 'Heater, Thermocouple, RTD & NTC Calculators', 'Calculate heater current, watt density and tank recovery. Convert Pt100 and NTC readings or check thermocouple accuracy, probe fit and control loads.', `
 ${pageIntro('Engineering tools', 'Engineering Calculators', 'Start with a common calculation or find a tool by equipment type. Each application calculator opens beside its worked example and assumptions.', calculatorsTrail)}
 <div class="section"><div class="container guide-library">
-  <section class="spec-card tool-directory" aria-labelledby="application-calculators">
+  ${directorySearch('en',true,icon)}
+  <section class="spec-card tool-directory" data-directory-group aria-labelledby="application-calculators">
     <h2 id="application-calculators">Calculators by application</h2>
-    ${calculatorGroups.map(({ name, items }) => `<details>
+    ${calculatorGroups.map(({ name, items }) => `<details data-directory-group>
       <summary>${escape(name)} <span>(${items.length})</span></summary>
-      <ul class="link-list">${items.map(item => `<li><a href="${escape(item.path)}">${escape(item.name)} ${icon('arrow')}</a></li>`).join('')}</ul>
+      <ul class="link-list">${items.map(item => {
+        const product = byPath.get(item.path.split('#')[0]);
+        return `<li data-directory-item="${escape(product?.name || '')}"><a href="${escape(item.path)}" data-open-tool${product ? ' data-route-product="'+product.id+'"' : ''}>${escape(item.name)} ${icon('arrow')}</a></li>`;
+      }).join('')}</ul>
     </details>`).join('')}
   </section>
-  ${calculatorGrid(calculatorIndex, 'h2')}
-  <section class="spec-card" aria-labelledby="reference-charts">
+  ${calculatorGrid(calculatorIndex, 'h2', true)}
+  <section class="spec-card" data-directory-group aria-labelledby="reference-charts">
     <h2 id="reference-charts">Sensor Reference Charts</h2>
     <ul class="link-list">
-      ${sensorReferenceCharts.map(({ name, path }) => `<li><a href="${escape(path)}">${escape(name)} ${icon('arrow')}</a></li>`).join('\n      ')}
+      ${sensorReferenceCharts.map(({ name, path }) => `<li data-directory-item><a href="${escape(path)}">${escape(name)} ${icon('arrow')}</a></li>`).join('\n      ')}
     </ul>
   </section>
 </div></div>

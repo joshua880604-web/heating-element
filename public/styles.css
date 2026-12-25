@@ -2502,3 +2502,72 @@ html:not([lang=en]) h2 + :is(.product-grid,.resource-grid) { margin-top:24px; }
 .inquiry-estimate label { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 .inquiry-estimate input[type=checkbox] { width: 18px; height: 18px; margin: 0; flex: none; }
 .inquiry-estimate [data-estimate-text] { margin-top: 8px; white-space: pre-wrap; }
+
+/* Product and calculator directories */
+.product-card[data-directory-item] {
+  flex-direction: column;
+}
+.card-routes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-top: 1px solid var(--line);
+  background: var(--soft);
+}
+.card-routes a {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: .83rem;
+  text-align: center;
+  color: var(--ink);
+}
+.card-routes a + a {
+  border-left: 1px solid var(--line);
+  color: var(--accent-dark);
+}
+.card-routes a:hover, .card-routes a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  outline-offset: -3px;
+}
+.directory-bar {
+  margin-top: 24px;
+}
+.directory-search {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.directory-search .catalog-search {
+  width: min(100%, 440px);
+}
+.directory-search input {
+  flex: 1;
+  min-width: 0;
+  font-size: 1rem;
+  min-height: 44px;
+}
+.directory-search button {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  min-height: 40px;
+}
+.catalog-page .directory-search {
+  margin: 24px 0 16px;
+}
+.locale-tool .tool-inputs {
+  font-size: .875rem;
+  line-height: 1.55;
+}

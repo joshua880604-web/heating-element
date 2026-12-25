@@ -1,3 +1,5 @@
+import { matchesWords, searchWords } from './directory.js';
+
 export const catalogPageSize = 24;
 export const catalogPagePath = page => page === 1 ? '/products/' : `/products/page/${page}/`;
 
@@ -50,6 +52,7 @@ export function setupCatalog(catalog) {
         if (!response.ok) throw new Error('Catalog search request failed');
         return response.json();
       })
+      .then(items => items.map(item => ({...item, words: searchWords(item.search)})))
       .catch(error => {
         indexRequest = undefined;
         throw error;
@@ -82,7 +85,7 @@ export function setupCatalog(catalog) {
       return;
     }
 
-    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = searchWords(query);
     status.textContent = 'Searching products…';
     let index;
     try {
@@ -94,7 +97,7 @@ export function setupCatalog(catalog) {
     if (version !== renderVersion) return;
 
     const matches = index.filter(item =>
-      (group === 'all' || item.group === group) && words.every(word => item.search.includes(word)));
+      (group === 'all' || item.group === group) && matchesWords(item.words, words));
     const pageCount = Math.ceil(matches.length / catalogPageSize);
     page = Math.max(1, Math.min(page, pageCount));
     const start = (page - 1) * catalogPageSize;

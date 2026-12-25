@@ -1,3 +1,4 @@
+import { cardRoutes, directorySearch, featuredProducts } from '../directory.mjs';
 import { ru } from './ru.mjs';
 import { uk } from './uk.mjs';
 import { quoteFamilyFor } from '../quote-products.mjs';
@@ -108,28 +109,33 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
       const rfq = item => ask+'?product='+item.id;
       const localPage = (path,title,description,body,options={}) =>
         page(path,title,description,body,{...options,loc});
-      const cards = list => `<div class="product-grid">${list.map(p=>`<article class="product-card">
+      const cards = (list, routes = false) => `<div class="product-grid">${list.map(p=>`<article class="product-card"${routes ? ' data-directory-item="' + e(p.id + ' ' + p.tool.title) + '"' : ''}>
         <a class="card-link" href="${p.path}"><div class="card-image"${photoToneStyle(p.product)}><img src="${p.image}" alt="" loading="lazy" width="512" height="512"></div>
-        <div class="card-body"><p class="card-category">${t[p.group]}</p><h3>${e(p.name)}</h3><p>${e(p.intro)}</p><span class="card-action">${t.detail} ${icon('arrow')}</span></div></a>
+        <div class="card-body"><p class="card-category">${t[p.group]}</p><h3>${e(p.name)}</h3><p>${e(p.intro)}</p><span class="card-action">${t.detail} ${icon('arrow')}</span></div></a>${routes ? cardRoutes(p, lang, ask, {name:p.tool.title + ' · ' + p.name, path:p.path+'#calc'}) : ''}
       </article>`).join('')}</div>`;
       const crumb = item => `<nav class="breadcrumb"><ol><li><a href="${home}">${t.home}</a></li><li><a href="${catalog}">${t.catalog}</a></li><li aria-current="page">${e(item.name)}</li></ol></nav>`;
       const heading = (title,desc)=>`<section class="page-intro"><div class="container"><p class="eyebrow">${t.tagline}</p><h1>${e(title)}</h1><p class="intro-copy">${e(desc)}</p></div></section>`;
-      const featured = ['cartridge-heaters','tubular-heaters','immersion-heaters','thermocouples','rtd','pid-temperature-controllers']
+      const featured = featuredProducts
         .map(id=>items.find(item=>item.id===id));
       await localPage(home,t.homeTitle,t.intro,`
         <section class="hero"><div class="container hero-inner"><p class="eyebrow hero-eyebrow">${t.tagline}</p>
         <h1>${t.hero}<br><span>${t.highlight}</span></h1><p class="hero-copy">${t.intro}</p>
         <div class="actions">${btn(t.ask,ask)}${btn(t.browse,catalog,'outline')}</div></div>
         <img class="hero-image" width="2172" height="724" fetchpriority="high" alt="${t.tagline}" src="${homeImage}"></section>
-        <section class="section catalog-section"><div class="container"><h2>${t.featured}</h2>${cards(featured)}
+        <section class="section catalog-section"><div class="container"><h2>${t.featured}</h2>${cards(featured,true)}
         <div class="actions">${btn(t.browse,catalog)}${btn(t.tools,tools,'secondary')}</div></div></section>`,{image:homeImage,items:featured});
       const jumps = `<div class="container locale-jumps">${families.map(group=>`<a href="#${group}">${t[group]}</a>`).join('')}</div>`;
-      await localPage(catalog,t.productsTitle,t.productsIntro,heading(t.productsTitle,t.productsIntro)+jumps+
-        families.map(group=>`<section class="section locale-group" id="${group}"><div class="container"><h2>${t[group]}</h2>${cards(items.filter(p=>p.group===group))}</div></section>`).join(''),
+      await localPage(catalog,t.productsTitle,t.productsIntro,heading(t.productsTitle,t.productsIntro)+
+        `<div class="container directory-bar">${directorySearch(lang,false,icon)}</div>`+jumps+
+        families.map(group=>`<section class="section locale-group" id="${group}" data-directory-group><div class="container"><h2>${t[group]}</h2>${cards(items.filter(p=>p.group===group),true)}</div></section>`).join(''),
         {type:'CollectionPage',trail:[[t.catalog,catalog]],items});
-      await localPage(tools,t.toolsTitle,t.toolsIntro,heading(t.toolsTitle,t.toolsIntro)+jumps+
-        families.map(group=>`<section class="section locale-group" id="${group}"><div class="container"><h2>${t[group]}</h2><div class="resource-grid">${items.filter(p=>p.group===group).map(p=>
-          `<a class="spec-card locale-tool" href="${p.path}#calc"><p class="card-category">${p.tool.title} · ${p.tool.unit}</p><h3>${e(p.name)} ${icon('arrow')}</h3></a>`).join('')}</div></div></section>`).join(''),
+      await localPage(tools,t.toolsTitle,t.toolsIntro,heading(t.toolsTitle,t.toolsIntro)+
+        `<div class="container directory-bar">${directorySearch(lang,true,icon)}</div>`+jumps+
+        families.map(group=>`<section class="section locale-group" id="${group}" data-directory-group><div class="container"><h2>${t[group]}</h2><div class="resource-grid">${items.filter(p=>p.group===group).map(p=>
+          `<a class="spec-card locale-tool" data-directory-item="${p.id}" data-route-product="${p.id}" data-open-tool href="${p.path}#calc">
+            <p class="card-category">${p.tool.title} · ${p.tool.unit}</p><h3>${e(p.name)} ${icon('arrow')}</h3>
+            <p class="tool-inputs">${p.tool.fields.map(f=>e(f.label+' ('+f.u+')')).join(' · ')}</p>
+          </a>`).join('')}</div></div></section>`).join(''),
         {type:'CollectionPage',trail:[[t.tools,tools]],items:items.map(p=>({name:p.tool.title+' · '+p.name,path:p.path+'#calc'}))});
       for (const item of items) {
         const {id,key,name,values,group,product,tool,path,intro,review,fields,mail,image} = item;
