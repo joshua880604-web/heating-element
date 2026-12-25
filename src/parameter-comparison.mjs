@@ -4,6 +4,10 @@ import { sizingTools, evaluateSizing } from '../public/product-sizing.js';
 export const alternatives = {
   radiatorGrowth: ['divider', 607],
   ntcFit: ['upper', 3690],
+  ntcDivider: ['supply', 5],
+  ntcResistance: ['r25', 100000],
+  ntcTemperature: ['beta', 3435],
+  ntcBeta: ['warm', 4100],
   lidStack: ['height', 42],
   defrostEnergy: ['on', 16],
   conduitArc: ['active', 300],

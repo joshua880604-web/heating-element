@@ -41,11 +41,34 @@ export const ntcChecks = {
         note: 'An interval estimate from two stable readings. Small temperature differences amplify measurement error.' };
     },
   },
+  ntcDivider: {
+    product, title: 'NTC divider voltage and self-heating', button: 'Estimate self-heating',
+    fields: [
+      ['supply', 'Continuous DC supply (V)', 3.3, 0.001, 24],
+      resistance('fixed', 'Fixed series resistor', 10000),
+      resistance('element', 'NTC at the test temperature', 10000),
+      ['delta', 'Dissipation factor in this mounting (mW/K)', 2, 0.001, 1000],
+    ],
+    calculate({ supply, fixed, element, delta }) {
+      const current = supply / (fixed + element);
+      const voltage = current * element;
+      const power = 1000 * current * voltage;
+      const rise = power / delta;
+      // At fixed supply and series resistor, maximum NTC power occurs at Rntc = Rfixed.
+      const peak = 1000 * supply ** 2 / (4 * fixed);
+      const fmt = value => Number(value.toPrecision(6));
+      return {
+        current, voltage, power, rise, peak,
+        message: `NTC voltage ≈ ${fmt(voltage)} V. Current ≈ ${fmt(current * 1000)} mA. NTC power ≈ ${fmt(power)} mW. First-order rise ≈ ${fmt(rise)} K. Peak possible NTC power ≈ ${fmt(peak)} mW.`,
+        note: 'Steady DC at unchanged resistance. Large changes require a thermal model. Verify the allowable measuring current, power and temperature rise in the installed medium.',
+      };
+    },
+  },
   ntcFit: {
     product, title: 'Replacement probe resistance window', button: 'Compare resistance ranges',
     fields: [['point', 'Common test temperature (°C)', 50, -100, 300],
       resistance('min', 'Controller minimum', 3500), resistance('max', 'Controller maximum', 3700),
-      resistance('lower', 'Candidate minimum', 3550), resistance('upper', 'Candidate maximum', 3730)],
+      resistance('lower', 'Candidate minimum at input', 3550), resistance('upper', 'Candidate maximum at input', 3730)],
     calculate({ min, max, lower, upper, point }) {
       if (min > max || lower > upper) throw new RangeError('Each minimum must be at or below its maximum.');
       const lowMargin = display(lower - min);

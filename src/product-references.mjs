@@ -1618,7 +1618,7 @@ const vishayNtcResistanceReference = [
     ],
     selectionCase: 'At 50 °C the manufacturer lists 3,605 Ω. The single B₂₅/₈₅ approximation with 3,977 K gives about 3,563 Ω. The 42 Ω difference illustrates why a fitted model can disagree with the published curve between its reference points.',
     links: [['Estimate resistance using a specified B value', '/guides/ntc-thermistor-guide/#ntc-resistance-calculator']],
-    tableNote: 'These values are for the sensing element at thermal equilibrium. Apply the tolerance specified for the actual temperature and part. For the assembled probe, use the controller’s matching curve and the probe’s drawing or test specification. Account for lead resistance, reference temperature uncertainty and measurement self-heating.',
+    tableNote: 'Vishay lists −40 to +125 °C for continuous use at zero power and up to 150 °C for short periods. The coating has no specified insulation properties. The chart gives nominal element values only. Check tolerance at each temperature and verify the completed probe’s sealing, insulation and working limits separately.',
   },
 ];
 
@@ -5470,7 +5470,7 @@ const referenceEntries = [
       anchor: 'ntc-replacement-window', sizingTool: 'ntcFit',
       answer: 'Compare both ends of the specified resistance range at the same temperature and measurement point. Matching the nominal resistance at 25 °C only checks one point.',
       selectionCase: 'A second candidate rated 3,540 to 3,660 Ω leaves 40 Ω on each side at this point. Repeat at cold start and the hottest operating point, including any harness resistance seen by the controller.',
-      tableNote: 'These are illustrative limits. Obtain the tolerance at each temperature from the probe specification. The R25 tolerance alone does not describe the whole curve.',
+      tableNote: 'Enter candidate limits as seen at the controller. Add the minimum external loop resistance to the probe minimum and the maximum to the probe maximum. These examples assume no parallel leakage. If a reading drops after washdown, isolate and inspect the connector before accepting a new curve.',
       links: [['Check the example 10K chart', '#vishay-ntc-10k-curve-reference'], ['Estimate B from two readings', '/guides/ntc-thermistor-guide/#ntc-beta-calculator']],
     },
   ]],

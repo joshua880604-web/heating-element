@@ -4418,9 +4418,11 @@ export const products = [
       }, table: [
         ['Selection input', 'What to provide'],
         [['Resistance curve and beta value', '/guides/ntc-thermistor-guide/#ntc-resistance-curve'], 'State R25, tolerance and the required resistance table. If using a beta value, supply the temperature pair used to define it.'],
-        ['Threaded mounting', 'Give the thread standard, pitch and sealing feature. Measure the distance from the installed seating face to the sensing tip.'],
-        ['Straight probe mounting', 'Give the sheath diameter, usable depth and contact or insertion arrangement. Include the exposure at the cable transition.'],
+        ['Threaded mounting', 'Match thread standard, pitch and seal. For example, a 30 mm shoulder-to-tip length minus a 2 mm compressed gasket and an 18 mm port leaves 10 mm inside the pipe. If the final 12 mm is sensitive, 2 mm remains in the port. Confirm the active zone and clearance on a section drawing.'],
+        ['Straight probe mounting', 'For a dry pocket, measure bore and usable depth to the bottom. Mark any gap between the tip and the seat. Check the assembled response in the actual pocket before changing the controller offset.'],
+        ['Sealed or waterproof probe', 'Mark the waterline, cable entry and connector on a sketch. Specify splash, washdown or immersion, including depth, duration, fluid, temperature cycling and process pressure. Ask which parts of the complete assembly were tested and under what conditions.'],
         [['Controller and cable', '/temperature-sensors/ds18b20/'], 'Confirm a resistance-measuring input for the NTC probe. A DS18B20 probe uses a digital interface. Share the controller input circuit, pinout and lead details.'],
+        [['Reading changes when connected', '/guides/ntc-thermistor-guide/#ntc-divider-heating'], 'Include excitation voltage, series resistor and whether the controller samples continuously. A warm reading that develops after power-up can come from the measuring circuit.'],
         [['Check the existing probe', '/guides/ntc-thermistor-guide/#test-ntc-thermistor'], 'If you have test results, include the measured resistance, reference temperature and whether the probe was disconnected from the controller.'],
         [['Record the controller\'s required curve at two temperatures', '/guides/ntc-thermistor-guide/#ntc-two-point-resistance-check'], 'For a replacement, provide the manufacturer resistance table or measure the isolated probe at two stable known temperatures. Use the readings to check an initial match and verify tolerances across the working range.'],
         [['Compare the resistance at a second temperature', '#vishay-ntc-10k-curve-reference'], 'Check R25 and at least one point in the equipment’s operating range against the approved curve. These Vishay values illustrate the check for the part shown. Verify the installed probe against its own part specification.'],
@@ -13989,7 +13991,11 @@ export const guides = [
     terms: ['ntc-thermistor', 'thermistor-beta-value', 'rtd'],
     sections: [
       ['How an NTC thermistor works', 'A typical controller measures the voltage in a divider that contains the thermistor and a known resistor. The voltage changes as the sensor resistance changes. The direction of that voltage change depends on the circuit and measuring point. Probe position, thermal contact and heat from the measuring current affect how closely the element follows the process temperature.'],
-      ['Compare NTC and PTC thermistors', 'The coefficient describes how resistance changes with temperature in the specified operating region. Check the device curve and the function it performs in the circuit.', {
+      ['Compare NTC and PTC thermistors', [
+        'Read the controller input specification before interpreting a two-wire measurement. A motor protection relay may expect a ',
+        ['PTC limit sensor', 'https://product.tdk.com/en/techlibrary/applicationnote/howto_limt-sensor.html'],
+        ' whose resistance rises sharply at a specified temperature. For a series chain, verify the permitted sensor count, cold loop resistance and relay trip and reset limits. A room-temperature resistance match cannot validate the protection function.',
+      ], {
         table: [
           ['Type', 'Resistance as temperature rises', 'Typical application'],
           [['NTC thermistor', '/temperature-sensors/ntc-thermistor-probes/#ntc-10k-resistance-check'], 'Decreases.', 'Temperature measurement or feedback to a controller that supports the curve.'],
@@ -14008,7 +14014,7 @@ export const guides = [
           ['B25/85 = 3,950 K', '10.0 kΩ', '3.59 kΩ'],
         ],
       }],
-      ['NTC thermistor calculator for temperature to resistance', 'For a 10K thermistor, enter 10000 Ω. At 50 °C with B = 3950 K, the estimated resistance is 3,588 Ω. A 5K element with the same B gives about 1,794 Ω at that temperature.', {
+      ['NTC thermistor calculator for temperature to resistance', 'A printer probe marked 100K, B₂₅/₅₀ = 3950 K and a 10K probe with the same beta give about 35,882 Ω and 3,588 Ω at 50 °C respectively. Enter 100000 or 10000 Ω for R25. The shared 3950 marking describes the slope over that interval. It cannot identify the controller setting by itself.', {
         anchor: 'ntc-resistance-calculator', sizingTool: 'ntcResistance',
         answer: 'Use the R25 and B value for the exact sensor. The calculator converts Celsius to kelvin before applying the exponential model.',
         tableNote: 'The calculator accepts −100 to 300 °C. Stay within the sensor rating and the interval supported by the selected curve.',
@@ -14018,6 +14024,17 @@ export const guides = [
         anchor: 'ntc-temperature-calculator', sizingTool: 'ntcTemperature',
         answer: 'Use T = 1 / [1/298.15 + ln(R/R25)/B] − 273.15 for the estimated temperature in °C. Enter both resistances in ohms.',
         tableNote: 'Use the resistance of the element alone. Account for leads, parallel paths and self-heating before interpreting a discrepancy.',
+      }],
+      ['Why does an NTC read warmer after the controller powers up?', [
+        'For a DC divider with the NTC connected to ground, use I = V / (Rfixed + Rntc). The voltage at the input is I × Rntc. Power in the NTC is I² × Rntc. Divide that power in mW by the ',
+        ['thermal dissipation factor for the installed sensor', 'https://www.murata.com/en-us/products/thermistor/ntc/overview/basic/characteristic'],
+        ' in mW/K to estimate the temperature rise. Airflow, encapsulation and immersion change this factor.',
+      ], {
+        anchor: 'ntc-divider-heating', sizingTool: 'ntcDivider',
+        answer: 'The measuring current can warm the sensing element. In a stable medium, compare a low-current reference reading with the settled controller reading. Check the curve setting and lead resistance before attributing a difference to self-heating.',
+        selectionCase: 'With two 10 kΩ resistances and an assumed 2 mW/K dissipation factor, a 3.3 V supply gives about 0.136 K rise. At 5 V the estimate is 0.313 K. Only the first meets an illustrative 0.20 K self-heating budget. Verify the result with the actual probe in its final mounting.',
+        tableNote: 'Peak power occurs when the NTC equals the fixed resistance, if the operating range reaches that point. This first estimate assumes negligible input loading and little change in resistance. For pulsed excitation, check acquisition time and the thermal response separately. Never exceed the specified measurement current.',
+        links: [['Check the resistance range at the controller terminals', '/temperature-sensors/ntc-thermistor-probes/#order-example']],
       }],
       ['How to test an NTC thermistor probe with a multimeter', 'Follow the equipment isolation procedure before disconnecting the probe. Use a reference thermometer and let the sensing tip reach a stable temperature at each test point. Choose a test setup compatible with the probe and cable seal.', {
         anchor: 'test-ntc-thermistor',
@@ -14040,8 +14057,8 @@ export const guides = [
       ['How do I calculate the NTC beta value from two readings?', 'The example readings of 10,000 Ω at 25 °C and 3,590 Ω at 50 °C give B₂₅/₅₀ ≈ 3,948 K. To compare with a published B₂₅/₈₅, use stable measurements at 25 and 85 °C if the probe is rated for both.', {
         anchor: 'ntc-beta-calculator', sizingTool: 'ntcBeta',
         answer: 'Divide ln(R₁/R₂) by (1/T₁ − 1/T₂) using absolute temperatures in kelvin. Enter Celsius below and the calculator handles the conversion.',
-        tableNote: 'A two-point fit cannot establish full-range interchangeability. Check a third temperature near the control point against the specified table.',
-        links: [['Compare replacement probe resistance limits', '/temperature-sensors/ntc-thermistor-probes/#ntc-replacement-window']],
+        tableNote: 'A two-point fit can match its endpoints and miss the control point. For example, compare the manufacturer’s table at 50 °C with a calculation using B₂₅/₈₅. A disagreement can reflect curvature. Use the specified tolerance band to judge the probe.',
+        links: [['Check the 50 °C difference on the Vishay curve', '/temperature-sensors/ntc-thermistor-probes/#vishay-ntc-10k-curve-reference'], ['Compare replacement probe resistance limits', '/temperature-sensors/ntc-thermistor-probes/#ntc-replacement-window']],
       }],
       ['NTC probe selection by application', 'Use the controller’s specified resistance curve in each application. Then check how the probe contacts the temperature target and what the housing, seal and lead will be exposed to.', {
         anchor: 'ntc-probe-applications',
