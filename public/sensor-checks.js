@@ -5,6 +5,84 @@ const fmt = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 7 }).form
 const degrees = value => fmt(Math.round(value * 1000) / 1000 || 0);
 
 export const sensorChecks = {
+  dtBand: {
+    product: 'industrial-digital-thermometers', title: 'Reotemp DT error across a Celsius band',
+    button: 'Check the instrument allowance',
+    fields: [
+      ['low', 'Lowest required temperature (°C)', -40, -200, 600],
+      ['high', 'Highest required temperature (°C)', 50, -200, 600],
+      ['budget', 'Allowed instrument error (°C)', 0.5, 0, 1000],
+    ],
+    calculate({ low, high, budget }) {
+      if (high < low) throw new RangeError('Enter the required temperatures in increasing order.');
+      // The largest absolute endpoint sets the error. Compare in millionths of a degree.
+      const point = Math.abs(low) > Math.abs(high) ? low : high;
+      const limit = 400000 + 2 * milli(Math.abs(point));
+      const margin = (milli(budget) * 1000 - limit) / 1e6;
+      const codes = low >= -50 && high <= 200 ? '2 or 4' : '4 only';
+      return { point, error: limit / 1e6, margin,
+        message: `Largest listed error = ±${limit / 1e6} °C at ${point} °C. Error reserve = ${margin} °C. Range coverage by code = ${codes}.`,
+        note: 'Reotemp DT standard formula only. A negative reserve exceeds the allowance. Check display resolution, housing ambient and installed uncertainty separately.' };
+    },
+  },
+  referenceDecision: {
+    product: 'reference-thermometers', title: 'Reference correction and guarded acceptance',
+    button: 'Apply the agreed inclusive rule',
+    fields: [
+      ['reference', 'Reference indication (°C)', 100, -273.15, 3000],
+      ['correction', 'Signed correction to add (°C)', 0, -1000, 1000],
+      ['reading', 'Test instrument indication (°C)', 100.24, -273.15, 3000],
+      ['uncertainty', 'Expanded uncertainty of comparison (°C)', 0.04, 0, 1000],
+      ['tolerance', 'Symmetric tolerance half-width (°C)', 0.3, 0, 1000],
+    ],
+    calculate({ reference, correction, reading, uncertainty, tolerance }) {
+      const corrected = milli(reference) + milli(correction);
+      if (corrected < -273150) throw new RangeError('Corrected temperature is below absolute zero.');
+      const error = milli(reading) - corrected;
+      const margin = milli(tolerance) - Math.abs(error) - milli(uncertainty);
+      return { corrected: corrected / 1000, error: error / 1000, margin: margin / 1000, accepted: margin >= 0,
+        message: `Corrected reference = ${corrected / 1000} °C. Signed error = ${error / 1000} °C. Acceptance margin = ${margin / 1000} °C. ${margin >= 0 ? 'Meets' : 'Outside'} the agreed acceptance band.`,
+        note: 'This check requires absolute error + expanded uncertainty ≤ tolerance half-width. Non-acceptance alone does not establish nonconformity. Do not apply a correction twice.' };
+    },
+  },
+  remoteFit: {
+    product: 'remote-reading-digital-thermometers', title: 'Remote lead and minimum stem reach',
+    button: 'Check both lengths',
+    fields: [
+      ['lead', 'Available connection length (ft)', 10, 0.001, 10000],
+      ['route', 'Measured cable path (mm)', 3200, 0, 10000000],
+      ['loop', 'Extra service length (mm)', 0, 0, 10000000],
+      ['stem', 'Usable stem length (in)', 24, 0.001, 10000],
+      ['required', 'Minimum stem reach from same face (mm)', 600, 0, 1000000],
+    ],
+    calculate({ lead, route, loop, stem, required }) {
+      // Exact 304.8 mm/ft and 25.4 mm/in conversions in tenths of a micrometre.
+      const leadMargin = (milli(lead) * 3048 - (milli(route) + milli(loop)) * 10) / 10000;
+      const stemMargin = (milli(stem) * 254 - milli(required) * 10) / 10000;
+      return { leadMargin, stemMargin, fits: leadMargin >= 0 && stemMargin >= 0,
+        message: `Connection margin = ${leadMargin} mm. Stem margin = ${stemMargin} mm.`,
+        note: 'Each negative margin is a shortfall. Verify maximum insertion, fitting datum, bend clearance and the approved sensor connection separately.' };
+    },
+  },
+  gasCapillaryFit: {
+    product: 'gas-actuated-thermometers', title: 'Gas thermometer capillary length and bend limits',
+    button: 'Check the capillary route',
+    fields: [
+      ['run', 'Routed length including bends (m)', 19.6, 0.001, 10000],
+      ['extra', 'Additional length for service (m)', 0.6, 0, 10000],
+      ['radius', 'Tightest installed bend radius (mm)', 28, 0.001, 100000],
+      ['maximum', 'Maximum length for this construction (m)', 20, 0.001, 10000],
+      ['minimum', 'Minimum radius for this construction (mm)', 30, 0.001, 100000],
+    ],
+    calculate({ run, extra, radius, maximum, minimum }) {
+      const total = milli(run) + milli(extra);
+      const lengthMargin = (milli(maximum) - total) / 1000;
+      const radiusMargin = (milli(radius) - milli(minimum)) / 1000;
+      return { total: total / 1000, lengthMargin, radiusMargin, fits: lengthMargin >= 0 && radiusMargin >= 0,
+        message: `Length needed = ${total / 1000} m. Length margin = ${lengthMargin} m. Bend margin = ${radiusMargin} mm.`,
+        note: 'Use limits from one construction. Both margins must be nonnegative. Verify bulb immersion and the supplied capillary length before ordering.' };
+    },
+  },
   dsBusCycle: {
     product: 'ds18b20-sensors', title: 'DS18B20 shared conversion timing',
     button: 'Check the polling cycle',

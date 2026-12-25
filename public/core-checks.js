@@ -252,15 +252,18 @@ export const coreChecks = {
       ['ratio', 'Distance-to-spot ratio', 12, 0.001, 1000],
       ['target', 'Target width (mm)', 60, 0.001, 100000],
       ['offset', 'Lateral aiming error (mm)', 8, 0, 100000],
+      ['chart', 'Chart spot at this distance (mm, 0 uses ratio)', 0, 0, 100000],
     ],
-    calculate({ distance, ratio, target, offset }) {
-      const spot = distance / ratio;
+    calculate({ distance, ratio, target, offset, chart }) {
+      const spot = chart || distance / ratio;
       const free = micrometres(target) - 2 * micrometres(offset);
-      const margin = (free * Math.round(ratio * 1000) - micrometres(distance) * 1000) / (2e6 * ratio);
+      const margin = chart ? (free - micrometres(chart)) / 2000
+        : (free * Math.round(ratio * 1000) - micrometres(distance) * 1000) / (2e6 * ratio);
       return {
         spot, margin,
-        message: `Approximate spot ≈ ${format(spot)} mm. ${margin < 0 ? 'Overhang' : 'Edge margin'} ≈ ${format(Math.abs(margin))} mm.`,
-        note: 'Simple D:S model at normal incidence. Use the instrument spot chart, especially near focus.',
+        message: `${chart ? 'Chart spot = ' + chart : 'Approximate spot ≈ ' + format(spot)} mm. ${margin < 0 ? 'Overhang' : 'Edge margin'} ≈ ${format(Math.abs(margin))} mm.`,
+        note: chart ? 'Chart diameter overrides the ratio. Verify the distance and optical version. Normal incidence only.'
+          : 'Simple D:S model at normal incidence. Use the instrument spot chart, especially near focus.',
       };
     },
   },

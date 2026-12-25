@@ -9793,7 +9793,7 @@ export const products = [
       'Can a 0.24 °C difference pass a ±0.30 °C thermometer check?',
       'Suppose the corrected reference reads 100.00 °C and the unit under test reads 100.24 °C. The absolute difference is 0.24 °C. Here is how two possible uncertainty budgets change the decision under the same rule.',
       {
-        anchor: 'reference-comparison-guard-band',
+        anchor: 'reference-comparison-guard-band', sizingTool: 'referenceDecision',
         answer: 'It depends on the agreed decision rule and the uncertainty of the complete comparison. Under a rule requiring absolute error plus expanded uncertainty to stay within tolerance, an uncertainty of 0.08 °C puts this result outside the acceptance band.',
         table: [
           ['Example expanded uncertainty', 'Largest accepted absolute error', 'Result under this rule'],

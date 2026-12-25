@@ -2462,7 +2462,7 @@ const wikaF73CapillaryBendReference = [
     ' lists three capillary constructions with separate maximum lengths and minimum bend radii.',
   ],
   {
-    anchor: 'wika-f73-capillary-bend',
+    anchor: 'wika-f73-capillary-bend', sizingTool: 'gasCapillaryFit',
     drawing: {
       src: '/assets/heatthermo-gas-actuated-thermometer-capillary-selection.webp', width: 2304, height: 1776,
       alt: 'WIKA F73 capillary routing comparison showing an illustrative 25 metre route and 18 millimetre bend against three catalog options.',
@@ -2924,7 +2924,7 @@ const digitalThermometerResolutionReference = [
     ' distinguish the Celsius range codes and their display increments. The specified accuracy is ±(0.40 + 0.002 × |t|) °C, where t is the measured temperature in °C. These are third-party instrument specifications rather than a HeatThermo accuracy claim.',
   ],
   {
-    anchor: 'digital-thermometer-resolution-and-accuracy',
+    anchor: 'digital-thermometer-resolution-and-accuracy', sizingTool: 'dtBand',
     drawing: {
       src: '/assets/heatthermo-digital-thermometer-resolution-and-accuracy.webp', width: 2304, height: 1776,
       alt: 'Digital thermometer comparison: Reotemp DT display resolution versus accuracy at 100 and 400 °C, with a separate 0–50 °C display ambient range',
@@ -2951,7 +2951,7 @@ const remoteDigitalThermometerLengthReference = [
     ' gives DTRBXNA01013A240A-R3 as an example order number. Its connection-length code 010 and stem-length code 240 use different units. Compare them with the protected route and the insertion needed on the equipment drawing.',
   ],
   {
-    anchor: 'remote-digital-thermometer-length-codes',
+    anchor: 'remote-digital-thermometer-length-codes', sizingTool: 'remoteFit',
     drawing: {
       src: '/assets/heatthermo-remote-thermometer-connection-and-stem-length.webp', width: 2304, height: 1776,
       alt: 'Remote digital thermometer length diagram: Reotemp DTR 10 ft connection and 24 in stem, with separate mounting and connection-style requirements',

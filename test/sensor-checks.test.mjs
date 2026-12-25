@@ -20,12 +20,17 @@ test('each instrument case has one directory link, matching destination and boun
   for (const [id, section] of sensorCases) {
     assert.ok(purchaseReview.has(id) && productReferences.get(id).includes(section));
   }
-  // Three calculators live on existing manufacturer reference tables.
+  // These calculators live on existing reference tables and the calibration decision.
   const references = [
     ['ds18b20-sensors', 'ds18b20-ic-specifications'],
     ['duct-temperature-sensors', 'duct-sensor-catalog-lengths'],
     ['bimetal-thermometers', 'wika-bimetal-dial-range-and-error'],
+    ['industrial-digital-thermometers', 'digital-thermometer-resolution-and-accuracy'],
+    ['remote-reading-digital-thermometers', 'remote-digital-thermometer-length-codes'],
+    ['gas-actuated-thermometers', 'wika-f73-capillary-bend'],
   ].map(([id, anchor]) => [id, productReferences.get(id).find(s => s[2].anchor === anchor)]);
+  const reference = products.find(p => p.id === 'reference-thermometers');
+  references.push([reference.id, reference.entrySelection]);
   const sections = [...sensorCases, ...references];
   assert.deepEqual(sections.map(([, section]) => section[2].sizingTool).sort(), Object.keys(sensorChecks).sort());
   for (const [id, section] of sections) {

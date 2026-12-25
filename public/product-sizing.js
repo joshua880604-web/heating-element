@@ -100,6 +100,15 @@ function enableSizing(form) {
     quote.hidden = true;
     quote.href = base;
   }
+  // The chart diameter applies only to a specific standoff and optical model.
+  if (form.dataset.sizing === 'pyrometerTarget') {
+    const chart = form.elements.namedItem('chart');
+    form.addEventListener('input', event => {
+      if (chart && Number(chart.value) > 0 && ['distance', 'ratio'].includes(event.target.name)) {
+        chart.value = '';
+      }
+    });
+  }
   form.addEventListener('input', clear);
   form.addEventListener('reset', clear);
   form.addEventListener('submit', event => {
