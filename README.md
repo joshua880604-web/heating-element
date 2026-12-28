@@ -56,3 +56,9 @@ All six languages use the same GA4 event names. The production tag reports the p
 | `rfq_download` | A draft or text download, distinguished by `file_format` |
 
 Use `rfq_mode`, `language`, `product_id` and `rfq_source_page` as event dimensions when reporting. The old localized `rfq_email_open` event only applies to historical data. None of these actions proves delivery. Reconcile qualified requests with the sales inbox or CRM separately.
+
+## IndexNow
+
+The IndexNow key file in `public/` is intentionally public. Keep its name and contents in sync with `scripts/indexnow.mjs`. No Cloudflare credentials are needed. The main branch workflow waits for the matching Cloudflare build to succeed, checks the public key and sitemap, then sends new and changed content hashes from `src/page-revisions.json` to the shared IndexNow endpoint. Follow the sitemap revision process above for all languages. Date-only edits, previews, removed pages and unchanged pages are skipped. No submissions occur in the website build or in visitor browsers.
+
+To preview a batch locally, run `node scripts/indexnow.mjs <previous-production-commit>` from a clean checkout of the published commit. Supply a full Git SHA. Only append `--send` to recover a missed submission after confirming the live deployment. HTTP 200 acknowledges receipt. HTTP 202 indicates pending verification. Neither guarantees indexing. Check Bing Webmaster Tools under IndexNow for submission history.
