@@ -44,7 +44,7 @@ Review and commit the revision file with the content. Unchanged pages keep their
 
 ## Inquiry measurement
 
-All six languages use the same GA4 event names. The production tag reports the page path without the search string or fragment. Custom inquiry events use the selected catalog ID, language, inquiry mode and a numeric flag for an included calculation. Do not add message text, contact details, filenames or calculator inputs to analytics.
+All seven languages use the same GA4 event names. The production tag reports the page path without the search string or fragment. Custom inquiry events use the selected catalog ID, language, inquiry mode and a numeric flag for an included calculation. Do not add message text, contact details, filenames or calculator inputs to analytics.
 
 | Event | Meaning |
 | --- | --- |

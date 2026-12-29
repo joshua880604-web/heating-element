@@ -5,6 +5,11 @@ export function searchWords(value) {
     .replace(/(\p{Script=Latin})\p{M}+/gu, '$1').normalize('NFC')
     .replaceAll('ß', 'ss')
     .replace(/\bpt[ -]+(?=\d)/g, 'pt')
+    // Treat model codes the same with or without a space before Chinese text.
+    .replace(/([a-z0-9])(\p{Script=Han})/gu, '$1 $2')
+    .replace(/(\p{Script=Han})([a-z0-9])/gu, '$1 $2')
+    // Keep K 型 together so a kelvin unit on a different sensor cannot match.
+    .replace(/\b([a-z])\s+型/gu, '$1型')
     .match(/[\p{L}\p{N}]+/gu) || [];
   if (/\bsolid state relays?\b/.test(words.join(' '))) words.push('ssr');
   return words;

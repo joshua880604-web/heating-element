@@ -36,3 +36,12 @@ test('a card without a matched tool keeps the buyer on the product checklist', (
   assert.match(html, /A &amp; B/);
   assert.doesNotMatch(html, /data-open-tool/);
 });
+
+test('Chinese product searches accept model codes directly next to Han characters', () => {
+  assert.ok(matches('K 型热电偶', 'Ｋ型热电偶'));
+  assert.ok(!matches('J 型热电偶', 'K型热电偶'));
+  assert.ok(!matches('示值偏差 · K T 型热电偶', 'K 型热电偶'));
+  assert.ok(matches('Pt100 铂电阻温度传感器', 'PT100铂电阻'));
+  assert.ok(!matches('Pt1000 铂电阻传感器', 'Pt100铂电阻'));
+  assert.ok(matches('加热器用固态继电器（SSR）', '固态继电器SSR'));
+});

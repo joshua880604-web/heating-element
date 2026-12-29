@@ -64,41 +64,49 @@ const messages = {
     'Please enter the required details.', 'Bitte füllen Sie die Pflichtfelder aus.',
     'Complete los campos obligatorios.', 'Preencha os campos obrigatórios.',
     'Заполните обязательные поля.', 'Заповніть обов’язкові поля.',
+    '请填写必填项。',
   ],
   files: [
     'Choose PDF, image or CAD files up to 10 MB in total.', 'Wählen Sie PDF-, Bild- oder CAD-Dateien mit insgesamt höchstens 10 MB.',
     'Seleccione archivos PDF, imágenes o CAD de hasta 10 MB en total.', 'Selecione arquivos PDF, imagens ou CAD de até 10 MB no total.',
     'Выберите PDF, изображения или файлы САПР общим объёмом до 10 МБ.', 'Виберіть PDF, зображення або файли САПР загальним обсягом до 10 МБ.',
+    '请选择 PDF、图片或 CAD 文件，合计不超过 10 MB。',
   ],
   failed: [
     'Could not create the draft. Please email us directly.', 'Der Entwurf konnte nicht erstellt werden. Bitte schreiben Sie uns direkt per E-Mail.',
     'No se pudo crear el borrador. Envíenos un correo directamente.', 'Não foi possível criar o rascunho. Envie um e-mail diretamente.',
     'Не удалось создать черновик. Напишите нам по электронной почте.', 'Не вдалося створити чернетку. Напишіть нам електронною поштою.',
+    '无法生成草稿，请直接发邮件联系我们。',
   ],
   long: [
     'This message is too long for WhatsApp. Use email instead.', 'Die Nachricht ist für WhatsApp zu lang. Bitte nutzen Sie E-Mail.',
     'El mensaje es demasiado largo para WhatsApp. Use el correo electrónico.', 'A mensagem é longa demais para o WhatsApp. Use o e-mail.',
     'Сообщение слишком длинное для WhatsApp. Отправьте его по электронной почте.', 'Повідомлення задовге для WhatsApp. Надішліть його електронною поштою.',
+    '内容过长，无法通过 WhatsApp 发送，请改用电子邮件。',
   ],
   chat: [
     'Review and send in WhatsApp. Add any files in the chat.', 'Prüfen und senden Sie die Nachricht in WhatsApp. Fügen Sie Dateien im Chat hinzu.',
     'Revise y envíe el mensaje en WhatsApp. Añada los archivos en el chat.', 'Confira e envie a mensagem no WhatsApp. Adicione os arquivos na conversa.',
     'Проверьте и отправьте сообщение в WhatsApp. Файлы добавьте в чате.', 'Перевірте й надішліть повідомлення у WhatsApp. Файли додайте в чаті.',
+    '请在 WhatsApp 中核对并发送消息，附件需在聊天中添加。',
   ],
   review: [
     'Review and send the draft in your email app.', 'Prüfen und senden Sie den Entwurf in Ihrem E-Mail-Programm.',
     'Revise y envíe el borrador en su aplicación de correo.', 'Confira e envie o rascunho no aplicativo de e-mail.',
     'Проверьте и отправьте письмо в почтовой программе.', 'Перевірте й надішліть лист у поштовій програмі.',
+    '请在邮件应用中核对并发送草稿。',
   ],
   download: [
     'Open the downloaded draft in your email app to review and send it.', 'Öffnen Sie den heruntergeladenen Entwurf in Ihrem E-Mail-Programm, prüfen und versenden Sie ihn.',
     'Abra el borrador descargado en su aplicación de correo para revisarlo y enviarlo.', 'Abra o rascunho baixado no aplicativo de e-mail para conferir e enviar.',
     'Откройте скачанный черновик в почтовой программе, проверьте и отправьте его.', 'Відкрийте завантажену чернетку в поштовій програмі, перевірте й надішліть її.',
+    '请用邮件应用打开已下载的草稿，核对后发送。',
   ],
   saved: [
     'Email the saved text to our team.', 'Senden Sie den gespeicherten Text per E-Mail an unser Team.',
     'Envíe el texto guardado a nuestro equipo por correo.', 'Envie o texto salvo por e-mail à nossa equipe.',
     'Отправьте сохранённый текст нам по электронной почте.', 'Надішліть збережений текст нам електронною поштою.',
+    '请将保存的询价文本通过邮件发给我们。',
   ],
 };
 
@@ -195,7 +203,7 @@ function productBrief(form, product) {
 }
 
 export function setupInquiry(form, status) {
-  const locale = ['en','de','es','pt-BR','ru','uk'].indexOf(document.documentElement.lang);
+  const locale = ['en','de','es','pt-BR','ru','uk','zh-CN'].indexOf(document.documentElement.lang);
   const show = key => { status.textContent = messages[key][locale]; };
   const { product, requirements, drawings } = form.elements;
   const brief = productBrief(form, product);

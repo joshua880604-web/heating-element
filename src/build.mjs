@@ -520,7 +520,7 @@ ${intl.languages(path)}
 <div class="quote-notice" data-nosnippet>
   <div class="container">
     ${icon('clock')}
-    <p>${t?.requestDetails || 'Please email your detailed requirements and any drawings to'} <a href="${escape(contactEmail)}">${escape(email)}</a>. <strong>${t?.replyTime || 'Our team will provide a full response within 24 hours.'}</strong></p>
+    <p>${t?.requestDetails || 'Please email your detailed requirements and any drawings to'} <a href="${escape(contactEmail)}">${escape(email)}</a>${loc?.lang === 'zh-CN' ? '。' : '.'} <strong>${t?.replyTime || 'Our team will provide a full response within 24 hours.'}</strong></p>
   </div>
 </div>
 <main id="main">${body.replaceAll(sizingScript, '')}</main>

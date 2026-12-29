@@ -1,5 +1,6 @@
 import { cardRoutes, directorySearch, featuredProducts } from '../directory.mjs';
 import { ru } from './ru.mjs';
+import { zh } from './zh.mjs';
 import { uk } from './uk.mjs';
 import { quoteFamilyFor } from '../quote-products.mjs';
 import { productInquiry, prompts, reviewScope } from './inquiry.mjs';
@@ -12,7 +13,7 @@ import { locales } from './labels.mjs';
 import { model } from './engineering.mjs';
 import { localizedResult } from '../../public/local-tools.js';
 
-const names = { en:'English', de:'Deutsch', es:'Español', 'pt-BR':'Português (BR)', ru:'Русский', uk:'Українська' };
+const names = { en:'English', de:'Deutsch', es:'Español', 'pt-BR':'Português (BR)', ru:'Русский', uk:'Українська', 'zh-CN':'简体中文' };
 const slug = text => text.toLowerCase().replaceAll('ß','ss').replaceAll('ä','ae').replaceAll('ö','oe').replaceAll('ü','ue').normalize('NFD')
   .replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // Link to local alternatives and compatible components by application, not catalog order.
@@ -50,7 +51,7 @@ export function international({ lookup, origin, escape:e, btn, icon, photo, phot
   const byPath = new Map();
   const editions = locales.map(loc => {
     const {i,t,catalog} = loc;
-    const localized = {ru, uk}[loc.lang];
+    const localized = {ru, uk, 'zh-CN':zh}[loc.lang];
     const items = entries.map(([id,key,values,...translations]) => {
       const product = lookup.get(id);
       if (!product || !photo(product)) throw new Error('Missing product or photo ' + id);

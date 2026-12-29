@@ -58,16 +58,16 @@ test('each localized B column changes one input and reproduces the correct outpu
 
 test('decimal ties round consistently in every language without truncating raw values', () => {
   for (const {lang} of locales) {
-    assert.equal(localizedResult('pt100',[100],lang).formatted,'138,506');
+    assert.equal(localizedResult('pt100',[100],lang).formatted,lang === 'zh-CN' ? '138.506' : '138,506');
     const air = localizedResult('air',[450,1.2,30],lang);
-    assert.equal(air.formatted,'4,523');
+    assert.equal(air.formatted,lang === 'zh-CN' ? '4.523' : '4,523');
     assert.ok(Math.abs(air.answer-4.5225)<1e-12);
     assert.match(localizedResult('energy',[0.1,0.1],lang).formatted,/E-7/);
   }
 });
 
 test('model benchmarks identify their external sources and preserve applicable units', () => {
-  for (const lang of ['en','de','es','pt-BR','ru','uk']) {
+  for (const lang of ['en','de','es','pt-BR','ru','uk','zh-CN']) {
     const sources = entries.map(([id])=>benchmark(id,lang)).filter(Boolean);
     assert.equal(sources.length,6);
     for (const [title,copy,{tableNote,table}] of sources) {

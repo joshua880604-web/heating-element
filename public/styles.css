@@ -2416,6 +2416,12 @@ html:not([lang=en]) :is(.product-inquiries, [data-order-card]) .button {
 }
 
 /* The language links stay outside the sticky header and work without scripts. */
+html[lang="zh-CN"] {
+  --font: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --display: Manrope, var(--font);
+}
+html[lang="zh-CN"] main :is(p, li) { line-height:1.75; }
+html[lang="zh-CN"] main :is(h1, h2, h3) { letter-spacing:normal; text-wrap:balance; }
 .languages { color: #d6dfe5; background: var(--dark); font-size: 12px; }
 .languages .container { display:flex; justify-content:flex-end; align-items:center; gap:18px; flex-wrap:wrap; }
 .languages svg, .locale-tool svg { width:16px; height:16px; }
@@ -2476,7 +2482,7 @@ html:not([lang=en]) h2 + :is(.product-grid,.resource-grid) { margin-top:24px; }
 @media (max-width: 530px) {
   .languages .container {
     display:grid;
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(3,1fr) max-content;
     text-align:center;
     gap:0 4px;
   }

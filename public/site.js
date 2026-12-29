@@ -6,7 +6,7 @@ if (directorySearch) {
 }
 
 if (window.gtag) {
-  const destinations = new Set(['/request-a-quote/','/de/angebot/','/es/cotizacion/','/pt-br/orcamento/','/ru/zapros-tseny/','/uk/zapyt-tsiny/']);
+  const destinations = new Set(['/request-a-quote/','/de/angebot/','/es/cotizacion/','/pt-br/orcamento/','/ru/zapros-tseny/','/uk/zapyt-tsiny/','/zh-cn/request-a-quote/']);
   document.addEventListener('click', event => {
     const link = event.target.closest?.('a[href]');
     if (!link || link.closest('.languages, .inquiry-choices') || event.defaultPrevented) return;

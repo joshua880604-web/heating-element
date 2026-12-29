@@ -20,9 +20,9 @@ test('localized pages use distinct paths, one catalog ID and reciprocal hreflang
     assert.ok(description && !html.includes('undefined'));
     assert.equal(html.match(/<h1>/g).length,1);
     const tags = intl.alternates(path);
-    assert.equal(tags.match(/rel="alternate"/g).length,7);
+    assert.equal(tags.match(/rel="alternate"/g).length,locales.length+2);
     const versions = Object.fromEntries([...tags.matchAll(/hreflang="(.*?)" href="https:\/\/heatthermo.com(.*?)"/g)].map(m=>m.slice(1)));
-    assert.deepEqual(Object.keys(versions),['en','de','es','pt-BR','ru','uk','x-default']);
+    assert.deepEqual(Object.keys(versions),['en','de','es','pt-BR','ru','uk','zh-CN','x-default']);
     assert.equal(versions[loc.lang],path);
     assert.equal(versions['x-default'],versions.en);
     if (quoteProduct) assert.equal(lookup.get(quoteProduct).path,versions.en);
@@ -43,7 +43,7 @@ test('Localized examples share numeric results',()=>{
         return readDecimal(value.toLocaleString(lang,{useGrouping:false}));
       });
       const {answer,formatted} = localizedResult(key,parsed,lang);
-      assert.ok(Number.isFinite(answer) && !formatted.includes('.'));
+      assert.ok(Number.isFinite(answer) && !formatted.includes(lang === 'zh-CN' ? ',' : '.'));
       return answer;
     });
     assert.equal(new Set(answers).size,1);
@@ -102,7 +102,7 @@ test('fixed A/B cases and their calculator presets agree across all catalog lang
     if (!id) return;
     const key = html.match(/data-local-tool="([^"]+)"/)[1];
     const question = html.match(/<h2 id="case-title">([^<]+)<\/h2>/)[1];
-    assert.ok(question.endsWith('?') && !headings.has(question),path);
+    assert.ok(question.endsWith(loc.lang === 'zh-CN' ? '？' : '?') && !headings.has(question),path);
     headings.add(question);
     const presets = [...html.matchAll(/data-example="([^"]+)"/g)].map(m=>m[1].split(' ').map(readDecimal));
     assert.equal(presets.length,2);
@@ -159,7 +159,7 @@ test('Russian and Ukrainian editions each cover exactly the same core product ID
   assert.equal(catalogPages.size,8);
 });
 
-test('all 130 localized checklists share their fields with the correct quote option and mail draft', async () => {
+test('all localized checklists share their fields with the correct quote option and mail draft', async () => {
   const briefs = new Map();
   const lists = new Set();
   const forms = [];
@@ -188,8 +188,8 @@ test('all 130 localized checklists share their fields with the correct quote opt
     assert.equal(inputs.length, 7);
     briefs.set(key, inputs);
   });
-  assert.equal(briefs.size, 130);
-  assert.equal(forms.length, 5);
+  assert.equal(briefs.size, entries.length * locales.length);
+  assert.equal(forms.length, locales.length);
   for (const {loc,html} of forms) {
     assert.match(html, /data-product-brief hidden disabled/);
     const options = [...html.matchAll(/<option value="([^"]+)" data-specs="([^"]+)"/g)];
@@ -223,9 +223,9 @@ test('local engineering answers and sources are readable without executing the c
     entry.labels.set(loc.lang, topic);
     cases.set(id, entry);
   });
-  assert.equal(answers.size, 130);
+  assert.equal(answers.size, entries.length * locales.length);
   assert.equal(cases.size, 26);
-  for (const entry of cases.values()) assert.equal(entry.labels.size, 5);
+  for (const entry of cases.values()) assert.equal(entry.labels.size, locales.length);
 });
 
 test('localized directory cards open the same product, calculator and engineering RFQ', async () => {
@@ -253,5 +253,40 @@ test('localized directory cards open the same product, calculator and engineerin
         assert.ok(card.includes('href="' + loc.ask + '?product=' + id + '#engineering-rfq"'));
       }
     }
+  }
+});
+
+test('Simplified Chinese covers the shared catalog, selection cases and both inquiry modes', async () => {
+  const ids = new Set(entries.map(([id]) => id));
+  const pages = new Set();
+  await intl.publish(async (path,title,description,html,{loc,quoteProduct:id}) => {
+    if (loc.lang !== 'zh-CN') return;
+    pages.add(path);
+    assert.ok(path.startsWith('/zh-cn/'));
+    assert.match(intl.languages(path), /lang="zh-CN" aria-current="true">简体中文/);
+    for (const text of [title,description,loc.t.requestDetails,loc.t.replyTime]) {
+      assert.match(text,/\p{Script=Han}/u);
+    }
+    assert.equal(html.includes('如果最低价是您唯一的采购标准'),path === loc.ask);
+    if (path === loc.ask) {
+      assert.match(html,/快速询价/);
+      assert.match(html,/工程询价/);
+    }
+    if (!id) return;
+    assert.ok(ids.delete(id));
+    assert.match(html,/现场核对/);
+    assert.match(html,/将结果带入询价单/);
+    const key = html.match(/data-local-tool="([^"]+)"/)[1];
+    const tool = model(key,loc.i);
+    for (const text of [tool.title,tool.note,...tool.fields.map(f => f.label)]) {
+      assert.match(text,/\p{Script=Han}/u);
+    }
+    if (key === 'air') assert.ok(tool.formula.includes('1.005'));
+    if (key === 'batch') assert.ok(tool.formula.includes('4.18'));
+  });
+  assert.equal(ids.size,0);
+  assert.equal(pages.size,30);
+  for (const path of ['/zh-cn/', '/zh-cn/products/', '/zh-cn/calculators/', '/zh-cn/request-a-quote/']) {
+    assert.ok(pages.has(path));
   }
 });

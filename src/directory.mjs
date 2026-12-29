@@ -12,6 +12,7 @@ const labels = {
   es: ['Buscar calculadora', 'Buscar producto', 'Resultados', 'Borrar búsqueda', 'Pruebe con un término más corto.', 'Calcular', 'Cotización técnica'],
   'pt-BR': ['Buscar calculadora', 'Buscar produto', 'Resultados', 'Limpar busca', 'Tente um termo mais curto.', 'Calcular', 'Orçamento técnico'],
   ru: ['Найти калькулятор', 'Найти изделие', 'Найдено', 'Очистить поиск', 'Попробуйте сократить запрос.', 'Рассчитать', 'Технический запрос'],
+  'zh-CN': ['搜索计算器', '搜索产品', '搜索结果', '清空搜索', '请尝试更短的产品名称。', '计算', '工程询价'],
   uk: ['Знайти калькулятор', 'Знайти виріб', 'Знайдено', 'Очистити пошук', 'Спробуйте скоротити запит.', 'Розрахувати', 'Технічний запит'],
 };
 
