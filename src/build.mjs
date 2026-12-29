@@ -120,7 +120,6 @@ const nav = [
   ['/applications/', 'Applications', navPath => navPath === '/applications/'],
   ['/guides/', 'Guides', navPath => navPath.startsWith('/guides/')],
   [calculatorsPath, 'Calculators', navPath => navPath.startsWith(calculatorsPath)],
-  ['/glossary/', 'Glossary', navPath => navPath === '/glossary/'],
   ['/about-us/', 'About Us', navPath => navPath === '/about-us/'],
 ];
 
