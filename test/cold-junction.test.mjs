@@ -50,3 +50,39 @@ test('reject unsupported types, invalid references and either signal outside its
     assert.throws(() => junctionError(...args), RangeError);
   }
 });
+
+test('missing and double compensation use the actual junction independently of the instrument sensor', () => {
+  const raw = emf('K', 100) - emf('K', 25);
+  const { missing, tip, doubled, correctedMv, correction } = junctionError('K', raw, 25, 25);
+  assert.deepEqual([raw, correctedMv, correctedMv + correction].map(v => v.toFixed(6)), ['3.095988', '4.096230', '5.096473']);
+  assert.deepEqual([missing, tip, doubled].map(v => v.toFixed(2)), ['75.89', '100.00', '124.32']);
+  const wrongSensor = junctionError('K', raw, 25, 40);
+  assert.equal(wrongSensor.doubled, doubled);
+  assert.equal(wrongSensor.missing, missing);
+  assert.notEqual(wrongSensor.display, tip);
+});
+
+test('a hypothetical fault outside either curve leaves the valid tip intact', () => {
+  for (const [type, [min, max]] of Object.entries(thermocoupleRangesC)) {
+    const low = junctionError(type, emf(type, min) - emf(type, 25), 25, 25);
+    const high = junctionError(type, emf(type, max) - emf(type, 25), 25, 25);
+    assert.ok(Number.isNaN(low.missing) && Number.isNaN(high.doubled));
+    assert.ok(Math.abs(low.tip - min) < 1e-9);
+    assert.ok(Math.abs(high.tip - max) < 1e-9);
+    const ice = junctionError(type, -1, 0, 0);
+    assert.equal(ice.missing, ice.tip);
+    assert.equal(ice.doubled, ice.tip);
+    const belowZero = junctionError(type, 1, -10, -10);
+    assert.ok(belowZero.missing > belowZero.tip && belowZero.tip > belowZero.doubled);
+  }
+});
+
+test('Type J guide preserves enough raw voltage digits to reproduce the 100 °C point', () => {
+  const raw = emf('J', 100) - emf('J', 25);
+  assert.equal(raw.toFixed(6), '3.991628');
+  const result = junctionError('J', Number(raw.toFixed(6)), 25, 25);
+  assert.equal(result.correction.toFixed(6), '1.277288');
+  assert.equal(result.correctedMv.toFixed(6), '5.268916');
+  assert.equal(result.tip.toFixed(2), '100.00');
+  assert.equal(junctionError('J', Number(raw.toFixed(3)), 25, 25).tip.toFixed(2), '100.01');
+});

@@ -14,5 +14,9 @@ export function junctionError(type, rawMv, terminalC, sensorC) {
   if (!Number.isFinite(tip) || !Number.isFinite(display)) {
     throw new RangeError('The compensated signal is outside the selected curve. Check polarity, units and whether compensation was already applied.');
   }
-  return { correction, correctedMv, tip, display, error: display - tip };
+  // Hold the actual transitions fixed for the two hypothetical faults.
+  // Either fault can exceed the curve even when the measured case is valid.
+  const missing = referenceTemperatureC(type, rawMv);
+  const doubled = referenceTemperatureC(type, correctedMv + correction);
+  return { correction, correctedMv, tip, display, error: display - tip, missing, doubled };
 }

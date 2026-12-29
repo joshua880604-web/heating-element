@@ -1159,11 +1159,33 @@ const guideCalculators = {
       <label>IEC class<select name="grade"><option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option></select></label>
       <label class="full">Temperature (°C)<input name="point" type="number" step="0.001" value="500" required></label>`,
   },
+  'sensor-choice': {
+    title: 'RTD vs thermocouple selection check',
+    instructions: 'Compare a wire-wound Pt100 Class A with a Type K Class 1 thermocouple. The check subtracts the initial sensor tolerance at one operating point from your total error allowance. The peak only checks the class interval.',
+    example: ['Load 120 °C tank example', { channel: 'both', point: 120, peak: 150, budget: 0.5, response: 10 }],
+    quoteHint: 'Add the input card model, lead arrangement and mounting drawing. Specify the minimum temperature and conditions for the response test.',
+    fields: `
+      <label class="full">Supported input<select name="channel">
+        <option value="other">Unknown or other signal</option><option value="both">Pt100 and Type K</option>
+        <option value="pt100">Pt100 only</option><option value="k">Type K only</option>
+      </select></label>
+      <label>Operating point (°C)<input name="point" type="number" min="-273.15" max="10000" step="0.001" required></label>
+      <label>Peak temperature (°C)<input name="peak" type="number" min="-273.15" max="10000" step="0.001" required></label>
+      <label>Installed error limit ± (°C)<input name="budget" type="number" min="0.001" max="10000" step="0.001" required></label>
+      <label>Target t90 (s, optional)<input name="response" type="number" min="0.001" step="0.001"></label>`,
+  },
   deviation: {
     title: 'Calibration deviation and guard band calculator',
-    instructions: 'Use the corrected reference reading and the device indication at one stable point. This example accepts |deviation| + U ≤ tolerance. Use only when that decision rule is agreed. Enter all values in °C.',
-    quoteHint: 'Record the instrument, reference, uncertainty coverage factor and decision rule with your comparison.',
+    instructions: 'Enter the corrected reference and indication at one stable point in °C. For a simulated input, use the equivalent reference temperature. The default values illustrate the Type K dry-block check. Use |deviation| + U ≤ tolerance only when that rule is agreed.',
+    example: ['Load Pt100 example', { setup: 'temperature-calibration-baths', reference: 100, indicated: 100.4, tolerance: 0.5, uncertainty: 0.15 }],
+    quoteHint: 'Include the instrument model, test range, reference, uncertainty coverage factor and agreed decision rule.',
     fields: `
+      <label class="full">Test setup<select name="setup">
+        <option value="dry-block-calibrators">Probe or channel in a dry block</option>
+        <option value="temperature-calibration-baths">Probe or channel in a bath</option>
+        <option value="thermocouple-calibrators">Simulated thermocouple input</option>
+        <option value="rtd-calibrators">Simulated RTD input</option>
+      </select></label>
       <label>Reference (°C)<input name="reference" type="number" min="-273.15" max="10000" step="0.001" value="500.2" required></label>
       <label>Indication (°C)<input name="indicated" type="number" min="-273.15" max="10000" step="0.001" value="501.9" required></label>
       <label>Symmetric tolerance ± (°C)<input name="tolerance" type="number" min="0.001" max="10000" step="0.001" value="2" required></label>
@@ -1171,8 +1193,9 @@ const guideCalculators = {
   },
   cjc: {
     title: 'Cold junction compensation error calculator',
-    instructions: 'Enter signed raw millivolts before compensation. Use the measured temperature of the two copper transitions and the temperature the instrument uses for compensation. Choose 0 °C (32 °F) for an input using a fixed ice-point reference.',
-    quoteHint: 'Include the wire type, splice locations and instrument model with the result.',
+    instructions: 'Enter signed raw millivolts before compensation. Use the measured temperature of the two copper transitions and the temperature the instrument uses for compensation. The default example has a 40 °C splice and a 25 °C instrument. For a fixed ice-point reference, set the instrument to 0 °C (32 °F) here.',
+    example: ['Load 25 °C terminal example', { thermocoupleType: 'K', temperatureUnit: 'c', rawMv: 3.095988, terminal: 25, sensor: 25 }],
+    quoteHint: 'Include the wire type, splice locations, instrument model and compensation mode with the result.',
     fields: `
       <label>Thermocouple type<select name="thermocoupleType"><option value="K">Type K</option><option value="J">Type J</option></select></label>
       <label>Temperature units<select name="temperatureUnit"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option></select></label>

@@ -14103,7 +14103,8 @@ export const guides = [
     },
     description: 'Learn how to calibrate thermocouples and Pt100 or Pt1000 RTDs with a reference, and verify instrument inputs and 4–20 mA transmitters separately.',
     quoteProduct: 'dry-block-calibrators',
-    answer: ['Can thermocouples and RTDs be calibrated?', 'Yes. Compare the probe reading with a suitable reference at defined temperatures in a stable source. Record the deviation at each point. To check the receiving instrument separately, simulate the expected thermocouple or RTD signal.'],
+    answer: ['Can thermocouples and RTDs be calibrated?', 'Yes. Compare the probe with a traceably calibrated reference at stable temperatures across its working range. Record the indicated temperature minus the corrected reference at each point. Simulating millivolts or resistance checks the receiving instrument and leaves the probe untested.'],
+    quickLinks: [['Follow the thermocouple procedure', '#thermocouple-calibration-procedure'], ['Follow the RTD procedure', '#rtd-calibration-procedure'], ['Check the deviation and acceptance limit', '#deviation-calculator'], ['Use the Pt100 record template', '#pt100-calibration-record-template']],
     readNext: ['cold-junction-compensation', 'how-to-test-a-thermocouple', 'pt100-wiring-diagram', 'pt100-vs-pt1000'],
     related: ['reference-thermometers', 'dry-block-calibrators', 'temperature-calibration-baths', 'thermocouple-calibrators', 'rtd-calibrators', 'rtd-temperature-transmitters', 'thermocouple-temperature-transmitters', 'bimetal-thermometers'],
     terms: ['dry-block-calibrator', 'temperature-calibration-bath', 'cold-junction-compensation', 'rtd-signal-calibrator', 'thermocouple-signal-conditioner', 'thermocouple-multiplexer'],
@@ -14130,13 +14131,27 @@ export const guides = [
         ],
         links: [['Compare reference-thermometer readout-only and named probe-pair accuracy', '/temperature-sensors/digital-thermometers/reference/#reference-thermometer-readout-and-probe-accuracy'], ['Distinguish dry-block insert length, drilling depth and nominal bore fit', '/temperature-controls/dry-block-calibrators/#dry-block-insert-length-and-bore-clearance']],
       }],
-      ['Compare readings at stable test points', 'Place the reference and test sensing regions in the verified working zone. Reach the intended immersion depth and let both readings stabilize. Record the reference temperature and the device reading at each point. Calculate the deviation by subtracting the reference reading from the device reading. For a dial thermometer, follow the stem immersion requirements.', {
+      ['Compare readings at stable test points', 'Put both sensing regions in the verified working zone. Align the active lengths, which may sit at different distances from the tips. Use the procedure’s stability criterion for both readings. Record the reference, then the device, then the reference again. If the reference drift exceeds the allowed change, wait and repeat the sequence.', {
         table: [
           ['Sensor', 'Configuration to confirm'],
           [['Thermocouple', '/guides/thermocouple-wire-color-code/'], 'Match the thermocouple type, polarity, extension wire and reference-junction treatment to the readout.'],
           [['Pt100 or Pt1000 RTD', '/guides/pt100-wiring-diagram/'], 'Confirm the resistance curve, wire count and measurement setup. Include lead resistance and self-heating in the review where they affect the result.'],
         ],
         links: [['For an infrared thermocouple, retain calibration-band, emissivity and working-distance conditions', '/temperature-sensors/infrared-thermocouples/#infrared-thermocouple-calibration-band-and-target'], ['Check a bath holder’s access passage and loaded immersion conditions', '/temperature-controls/calibration-baths/#calibration-bath-opening-and-holder-passage'], ['Check RTD excitation current and the units of the self-heating coefficient', '/temperature-sensors/rtd/#rtd-excitation-current-and-self-heating-units']],
+      }],
+      ['How to calibrate a thermocouple by comparison', [
+        'For a Type K channel that reads high, preserve the wiring and input settings for the first run. The ',
+        ['DwyerOmega thermocouple calibration guide', 'https://www.dwyeromega.com/en-us/resources/calibrating-thermocouples'],
+        ' describes comparison against a reference. Define whether the result will cover the individual probe or the channel through the display.',
+      ], {
+        anchor: 'thermocouple-calibration-procedure',
+        table: [
+          ['Step', 'What to do', 'What can change the result'],
+          ['1. Trace the circuit', 'Record the thermocouple type, polarity, extension alloy and where both legs change to copper.', 'Check that the compensation sensor measures the temperature of those transitions. Record internal, external or fixed reference mode.'],
+          ['2. Compare at temperature', 'Use suitable immersion and stable conditions at each agreed point. Apply the reference certificate correction with its specified sign.', 'Use the corrected reference reading for the comparison. A block setpoint alone does not establish the temperature at the junction.'],
+          ['3. Isolate a discrepancy', 'After the as-found run, use an approved input simulation at the same nominal point. Match the simulator leads and reference mode to the instrument procedure.', 'If the input agrees, investigate the probe, splice temperatures and immersion. A copper mV source and a thermocouple simulator may require different compensation settings.'],
+        ],
+        links: [['Check for missing or repeated reference compensation', '/guides/cold-junction-compensation/#missing-or-double-cjc'], ['Review Type K signal simulation equipment', '/temperature-controls/thermocouple-calibrators/']],
       }],
       ['How to evaluate a Type K calibration result at 500 °C', 'Use the reference reading after applying the correction on its certificate. Keep the readout, extension wire and reference compensation in the test if the requirement covers the complete channel. Record which parts were present when the reading was taken.', {
         anchor: 'thermocouple-calibration-example',
@@ -14151,6 +14166,22 @@ export const guides = [
         selectionCase: 'The measured deviation lies inside ±2.0 °C but outside the narrower acceptance band. Record the as-found result before any adjustment. If a simulator check agrees while the complete channel does not, review the probe, immersion and lead transitions at the original test point.',
         tableNote: 'The channel tolerance is an example purchase requirement. Use the expanded uncertainty of the comparison, including relevant source stability, uniformity, resolution and repeatability contributions. An outside result under this rule alone does not prove the true error exceeds tolerance.',
         links: [['Try another reference and indication', '#deviation-calculator'], ['Look up initial thermocouple conductor tolerances', '/guides/thermocouple-accuracy/']],
+      }],
+      ['How to calibrate an RTD probe or Pt100 channel', [
+        'Decide whether to report resistance in ohms or the complete channel indication in °C. For an RTD comparison, ',
+        ['Fluke’s RTD calibration procedure', 'https://www.fluke.com/en-us/learn/blog/calibration/5-steps-calibrate-rtd'],
+        ' covers reference placement, connections and measurement. Keep the original lead configuration for a channel check.',
+      ], {
+        anchor: 'rtd-calibration-procedure',
+        table: [
+          ['Step', 'Check before recording a deviation'],
+          ['1. Match the curve', 'Confirm Pt100 or Pt1000, the resistance curve and any individual coefficients. A nominal table and an individually fitted probe curve serve different purposes.'],
+          ['2. Connect the leads', 'For two wires include round-trip lead resistance. For three wires check lead matching. For four wires verify the separate excitation and sense pairs at the probe. Record the measuring current to assess self-heating.'],
+          ['3. Compare at each point', 'Allow the full sensing length to stabilize beside the reference. For a resistance report, subtract the nominal resistance at the corrected reference temperature from the measured resistance. For a channel report, compare both readings in °C.'],
+          ['4. Check repeatability', 'Repeat a critical point on the return run. Investigate any change against the reference stability, immersion and lead connections before adjusting the instrument.'],
+        ],
+        selectionCase: 'If a three-wire channel disagrees with a reference but the removed element agrees on a four-wire bridge, check lead imbalance and the input configuration. Keep both records so the bench result cannot be mistaken for the installed channel result.',
+        links: [['Check Pt100 wiring before a comparison', '/guides/pt100-wiring-diagram/'], ['Check the instrument by simulating resistance', '/temperature-controls/rtd-calibrators/']],
       }],
       ['Example calibration record at three temperatures', 'Use the measured reference temperature to calculate the deviation. For example, a device reading of 50.15 °C and a reference reading of 49.98 °C give a deviation of +0.17 °C.', {
         anchor: 'calibration-record-example',
@@ -14170,7 +14201,7 @@ export const guides = [
             "JCGM 106:2012",
             "https://www.bipm.org/documents/20126/2071204/JCGM_106_2012_E.pdf"
           ],
-          " distinguish the tolerance interval from an acceptance interval placed inside it by guard bands. The document discusses a common choice w = U, where U is expanded uncertainty. The worked example below independently chooses that rule; it does not prescribe it for every Pt100 calibration. Agree the tolerance, uncertainty evaluation and reporting rule before judging the results."
+          " distinguish the tolerance interval from an acceptance interval placed inside it by guard bands. The document discusses a common choice w = U, where U is expanded uncertainty. The worked example uses that rule for illustration. Agree the tolerance, uncertainty evaluation and reporting rule before judging the results."
         ],
         {
           "anchor": "pt100-calibration-uncertainty-and-acceptance-rule",
@@ -14260,21 +14291,25 @@ export const guides = [
           ['Compare thermocouple multiplexer scan rates and full-scan timing', '/temperature-controls/thermocouple-multiplexers/#thermocouple-multiplexer-model-comparison'],
         ],
       }],
-      ['Record the as-found results and pass criteria', 'Record the reference and device identifiers, test conditions, points, deviations, uncertainty and acceptance limits. Calibration establishes the measurement relationship. If adjustment is authorized, document it and repeat the checks to record the as-left condition.'],
+      ['Record the as-found results and pass criteria', 'Record the device and reference IDs, certificate references, procedure, wiring, immersion, environment and readings before adjustment. Include the uncertainty, coverage factor, tolerance and decision rule at each point. If adjustment is authorized, retain the original results and repeat the measurements for the as-left record.', {
+        selectionCase: 'With a ±0.50 °C tolerance and U = 0.15 °C, this example accepts an absolute deviation up to 0.35 °C. At +0.40 °C, the margin is −0.05 °C. Record that conformity has not been demonstrated under this rule. If U exceeds the tolerance, even zero deviation cannot meet this rule.',
+        links: [['Check the Pt100 bath example in the calculator', '#deviation-calculator']],
+      }],
     ],
     faq: [
+      ['Can an RTD be calibrated without removing it?', 'An in-place comparison can cover the installed channel if the reference samples the same temperature and the uncertainty accounts for gradients, timing and immersion. If those conditions cannot be established, compare the probe in a controlled source.'],
+      ['How often do thermocouples need calibration?', 'Check any required interval in the process specification or quality plan. Use as-found drift, peak exposure, cycling and the consequence of an error to review that interval. Recheck after overheating, mechanical damage or a significant wiring change.'],
       ["Does a Pt100 calibration error inside the tolerance automatically mean a pass?", "The outcome depends on the agreed decision rule and uncertainty. In the stated independent example, ±0.50°C tolerance and U = 0.15°C give a ±0.35°C acceptance interval when the chosen rule is |error| + U ≤ 0.50°C. A +0.40°C measured error does not demonstrate conformity under that rule."],
       ["Are standard uncertainty u and expanded uncertainty U interchangeable?", "No. Expanded uncertainty is obtained using the selected coverage factor, U = ku. The example uses u = 0.075°C and k = 2, giving U = 0.15°C. The actual uncertainty budget, factor and reporting conditions must come from the applicable procedure."],
 
       ['When should I use a dry block or a liquid bath?', 'Choose a source with a working zone that accommodates the probe geometry and required immersion. Compare the source’s stability, uniformity, temperature range and uncertainty in the intended setup.'],
       ['Does a simulated input check the probe itself?', 'A simulated input checks the receiving instrument. Comparing the actual probe and reference in a controlled source checks the probe reading under the stated test conditions.'],
-      ['What belongs in the calibration record?', 'Record the device and reference identifiers, setup, stable temperatures, measured readings, deviation and the procedure’s pass criteria. Include the applicable measurement uncertainty.'],
     ],
     rfqChecklist: ['What to send for a calibration equipment quote', 'Identify whether your procedure checks the probe, the readout or the complete measurement chain.', {
       anchor: 'rfq-checklist',
       table: [
         ['Item', 'What to include'],
-        ['Device under test', 'Sensor type, instrument model and input, probe dimensions and usable immersion.'],
+        ['Device under test', 'Sensor type, instrument model and input, lead count or reference mode, probe dimensions and usable immersion.'],
         ['Test range', 'Required test points, stabilization criteria and useful working depth.'],
         ['Reference and limits', 'Reference instrument, required uncertainty, tolerance and approval procedure.'],
         ['Setup and quantity', 'Available source, environment, accessories and quantity required.'],
@@ -14352,8 +14387,8 @@ export const guides = [
     slug: 'cold-junction-compensation', group: 'sensing', name: 'Cold Junction Compensation for Thermocouples',
     description: 'Calculate Type K or J cold junction compensation error from raw millivolts. Trace a low reading to a copper splice, warm terminal block or remote CJC sensor.',
     calculator: 'cjc', quoteProduct: 'thermocouples',
-    answer: ['What does cold junction compensation do?', 'Cold junction compensation (CJC) adds the voltage equivalent of the reference junction temperature to the measured thermocouple signal. The instrument then converts the sum to a tip temperature. A sensor inside a 25 °C cabinet can give a misleading result if the thermocouple wires actually meet copper at 40 °C.'],
-    quickLinks: [['Calculate the effect of a reference error', '#cjc-calculator'], ['Trace the two copper transitions', '#copper-splice'], ['Check a PLC or transmitter', '#input-checks']],
+    answer: ['What does cold junction compensation do?', 'Cold junction compensation (CJC) adds the equivalent voltage of the reference junction to the raw thermocouple voltage before converting the sum to temperature. Find where both thermocouple wires change to copper, check the temperature there and identify which device applies the correction. Apply it once.'],
+    quickLinks: [['Calculate a reference error', '#cjc-calculator'], ['Compare missing and double compensation', '#missing-or-double-cjc'], ['Trace a warm copper splice', '#copper-splice'], ['Check a PLC or transmitter', '#input-checks']],
     related: ['thermocouple-extension-wire', 'thermocouple-terminal-blocks', 'thermocouple-temperature-transmitters', 'thermocouple-calibrators'],
     readNext: ['how-thermocouples-work', 'how-to-test-a-thermocouple', 'type-k-thermocouple-chart', 'temperature-sensor-calibration'],
     terms: ['reference-junction', 'seebeck-effect', 'cold-junction-compensation'],
@@ -14389,6 +14424,22 @@ export const guides = [
         tableNote: 'Nominal curve ranges are −270 to 1,372 °C for K and −210 to 1,200 °C for J. Actual probe and instrument limits may be narrower. Calculations assume uniform conductors, equal temperatures at both transitions and no other sources of error. Display rounding does not establish measurement accuracy.',
         links: [['Convert a single voltage or temperature with a known reference', '/calculators/thermocouple/']],
       }],
+      ['What happens if cold junction compensation is missing or applied twice?', [
+        'Consider a 100 °C Type K tip with both copper transitions and the reference sensor at 25 °C. The raw signal is about 3.095988 mV. The reference contribution is about 1.000242 mV. As ',
+        ['Fluke explains in its CJC guide', 'https://www.fluke.com/en-us/learn/blog/calibration/what-is-cold-junction-compensation-in-thermocouples'],
+        ', the correction belongs in the voltage calculation. Simply adding 25 °C to the uncompensated indication would give 100.89 °C.',
+      ], {
+        anchor: 'missing-or-double-cjc',
+        table: [
+          ['Signal path', 'Voltage converted on the Type K curve', 'Predicted indication'],
+          ['Raw mV interpreted against 0 °C', '3.095988 mV', '75.89 °C'],
+          ['Correct reference added once', '4.096230 mV', '100.00 °C'],
+          ['Same reference added twice', '5.096473 mV', '124.32 °C'],
+        ],
+        selectionCase: 'A data logger may export either raw mV or a voltage already referred to 0 °C. Check the channel documentation before adding a correction in software. If it exports temperature, use the reported units. For a transmitter sending 4–20 mA, verify the configured span at the receiving end.',
+        tableNote: 'Each row uses the unrounded NIST curve values. These comparisons hold the actual terminal temperature fixed. The separate instrument result in the calculator uses the entered reference sensor reading. Similar offsets can have other causes.',
+        links: [['Go to the calculator and load the 25 °C example', '#cjc-calculator'], ['Review reference sensor placement with Analog Devices', 'https://www.analog.com/en/resources/technical-articles/cold-junction-compensation-in-thermocouple-guide.html']],
+      }],
       ['What changes as the terminal box warms up?', 'Hold the Type K tip at 100 °C and keep the reference sensor at 25 °C. As the copper transitions warm, the raw signal falls. An instrument using the correct transition temperature would continue to indicate 100 °C.', {
         anchor: 'terminal-drift',
         table: [
@@ -14413,10 +14464,22 @@ export const guides = [
       }],
     ],
     faq: [
+      ['How can I check a built-in CJC sensor?', 'With the process in a safe state, follow the input manufacturer’s shorted-input test if supported. A thermally stable short at the compensated terminals gives approximately zero differential mV. In internal CJC mode the reading should be near the local terminal temperature. Compare with an independent thermometer and account for both instruments’ limits. This check leaves the remote wiring and probe untested.'],
       ['Does the cold junction have to be colder than the probe?', 'No. A colder measuring tip can generate a negative voltage. Enter the signed value with the correct polarity.'],
-      ['What should a Type J input measure at 100 °C with 25 °C terminals?', 'The raw signal is approximately 3.992 mV. Adding the nominal 1.277 mV reference contribution gives about 5.269 mV relative to 0 °C.'],
+      ['What should a Type J input measure at 100 °C with 25 °C terminals?', 'On the nominal Type J curve, the raw signal is about 3.991628 mV. Adding the 1.277288 mV reference contribution gives 5.268916 mV relative to 0 °C. Rounding the raw signal to 3.992 mV before conversion gives 100.01 °C on this calculator.'],
       ['Can I use the temperature shown on my controller as the raw input?', 'The calculator requires uncompensated millivolts. If the controller only displays compensated temperature, use its diagnostics or a documented input test to obtain the raw signal.'],
     ],
+    rfqChecklist: ['What to send for a thermocouple wiring review', 'Send the probe-to-input wiring sketch and observations from one stable test point. Include the terminal locations on the sketch so the reference temperature can be matched to the correct pair of transitions.', {
+      anchor: 'rfq-checklist',
+      table: [
+        ['Item', 'Information to include'],
+        ['Probe and cable', 'Thermocouple type, extension or compensating wire designation, connector alloys, polarity and first permanent copper transitions.'],
+        ['Instrument', 'Model, channel type, internal or external reference arrangement and signal received by the PLC.'],
+        ['Readings at the same time', 'Signed raw mV if available, temperatures at both transitions, reference sensor reading, displayed value and independent reference.'],
+        ['Required change', 'Identify the component to replace, installation limits, required accuracy and quantity.'],
+      ],
+      links: [['Review extension wire specifications', '/temperature-sensors/accessories/extension-wire/#specifications'], ['Check thermocouple terminal block specifications', '/temperature-sensors/accessories/terminal-blocks/#specifications']],
+    }],
   },
   {
     slug: 'how-thermocouples-work', group: 'sensing', name: 'What Is a Thermocouple and How Does It Work?',
@@ -15343,7 +15406,9 @@ export const guides = [
     terms: ['thermocouple', 'rtd', 'pt100', 'cold-junction-compensation'],
     description: 'Compare thermocouple and Pt100 RTD signals, wiring, temperature requirements and instrument compatibility for industrial sensor selection.',
     related: ['thermocouples', 'type-k', 'rtd', 'duct-temperature-sensors', 'pid-temperature-controllers', 'ntc-thermistor-probes', 'ds18b20-sensors'],
-    answer: ['When should I choose a thermocouple or a Pt100 RTD?', 'Consider a thermocouple for elevated temperatures or a small measuring junction. Consider a Pt100 RTD when stability and repeatability matter within its working range. Confirm that the instrument supports the chosen input and wiring.'],
+    answer: ['When should I choose a thermocouple or a Pt100 RTD?', 'Check the input card first. Type K needs a thermocouple input with reference compensation. A Pt100 needs a resistance input with excitation. If the card supports both, start with a Pt100 for tight, stable measurements and a thermocouple for high temperatures or a very small junction. Check the installed error and response time at your operating point.'],
+    calculator: 'sensor-choice',
+    quickLinks: [['Check the input and error allowance', '#sensor-choice-calculator'], ['Compare four applications', '#thermocouple-rtd-selection-examples'], ['Review the 120 °C tank example', '#tank-sensor-budget']],
     readNext: ['pt100-wiring-diagram', 'pt100-vs-pt1000', 'thermocouple-types', 'grounded-vs-ungrounded-thermocouples', 'ntc-thermistor-guide'],
     sections: [
       ['How each sensor measures temperature', [
@@ -15351,7 +15416,11 @@ export const guides = [
         ['Pt100 RTD', '/glossary/#rtd'],
         ' uses the resistance of platinum, nominally 100 ohms at 0 °C. Its instrument measures resistance using an excitation current.',
       ]],
-      ['Compare the usable temperature range and response', 'Choose for the measurement point and the whole assembly. Include the sheath or thermowell, diameter, mounting, medium and the electronics when comparing usable temperature range, response and uncertainty.', {
+      ['Compare the usable temperature range and response', [
+        'For a useful RTD vs thermocouple comparison, specify the process excursion as well as the normal temperature. A short cleaning cycle can exceed the limits of the cable or seal even when the sensing element survives. See ',
+        ['Fluke’s sensor comparison', 'https://www.fluke.com/en-us/learn/blog/calibration/rtd-vs-thermocouple-difference'],
+        ' and ', ['DwyerOmega’s comparison of RTDs and thermocouples', 'https://www.dwyeromega.com/en-us/resources/rtd-vs-thermocouple'], ' for the trade-offs in stability, range and response.',
+      ], {
         anchor: 'thermocouple-rtd-selection-examples',
         table: [
           ['Measurement task', 'Sensor to evaluate', 'Check before selecting'],
@@ -15360,6 +15429,25 @@ export const guides = [
           ['Fast changes in a compatible air stream', ['Fine-wire thermocouple', thermo + 'fine-wire/'], 'Check response in the intended airflow and temperature step. Verify the support and exposure limits of the junction.'],
           ['Replacement for an existing PLC input', 'Match the configured input', 'Confirm the thermocouple type or RTD curve and wire count, as well as the pinout and installed dimensions.'],
         ],
+      }],
+      ['Can a 120 °C tank measurement stay within ±0.50 °C?', [
+        'Assume a card that supports both sensors, a 150 °C cleaning peak and an installed error limit of ±0.50 °C at 120 °C. Reserve the full initial sensor tolerance before adding other error limits. The example uses the wire-wound Class A interval in the ',
+        ['WIKA TR10-A data sheet, p. 4', 'https://www.wika.com/media/Data-sheets/Temperature/Resistance-thermometers/ds_te6001_en_co.pdf'],
+        ' and the Type K Class 1 limits in ', ['IEC 60584-1', 'https://webstore.iec.ch/en/publication/2521'], '. Confirm the ordered construction and declared range.',
+      ], {
+        anchor: 'tank-sensor-budget',
+        table: [
+          ['Sensor and class interval', 'Initial tolerance at 120 °C', 'What remains for the channel'],
+          ['IEC 60751 wire-wound Pt100 Class A, −100 to 450 °C', '±(0.15 + 0.002 × |120|) = ±0.39 °C', '0.50 − 0.39 = 0.11 °C for leads, readout, drift and installation combined.'],
+          ['Type K Class 1, −40 to 1,000 °C', '±max(1.5, 0.004 × |120|) = ±1.50 °C', 'The class limit exceeds the allowance by 1.00 °C. A class label alone cannot establish compliance.'],
+        ],
+        selectionCase: 'Suppose the readout alone is rated ±0.10 °C under the expected cabinet conditions. That leaves only 0.01 °C for everything else with the Pt100. Ask for a comparison of the complete channel at 120 °C and agree how uncertainty will affect acceptance. If the limit also applies at 150 °C, repeat the calculation there.',
+        tableNote: 'This is a conservative sum of absolute limits. The peak field checks class coverage only. Verify the probe, connector and cable ratings separately. The cited thin-film Class A interval is narrower at −30 to 300 °C.',
+        links: [['Compare lead errors for Pt100 and Pt1000', '/guides/pt100-vs-pt1000/'], ['Check the complete channel against a reference', '/guides/temperature-sensor-calibration/#decide-which-part-of-the-measurement-chain-to-check']],
+      }],
+      ['Will the probe meet a 10-second response target?', 'Specify t90, the time to complete 90% of a temperature step. For a 20 to 120 °C step, time the rise to 110 °C. A probe that reaches 110 °C after 14 seconds misses a 10-second target even if its final reading is exact.', {
+        anchor: 'installed-response',
+        selectionCase: 'Compare test results at the same flow, immersion and temperature step with the specified sheath diameter and thermowell. A bare junction timed in moving water gives little guidance for a protected probe in still air. Include transmitter filtering if the requirement applies at the PLC display.',
       }],
       ['Match the instrument and wiring', 'For a thermocouple, confirm the instrument input type and the matching extension cable. For a Pt100, check the input configuration and the number of wires. Lead resistance affects a two-wire RTD. Three-wire measurement compensates for matched lead resistance, and four-wire measurement separates sensing from excitation to reduce lead resistance error.', {
         links: [
@@ -15370,15 +15458,15 @@ export const guides = [
       ['Identify a digital probe input', 'When an equipment drawing specifies a digital probe, confirm the host protocol and wiring. A DS18B20 probe sends readings with a 1-Wire interface. Specify the host model, pinout and sealing requirements for a wet installation.'],
     ],
     faq: [
-      ['Which sensor should I consider for repeatable measurements?', 'Compare the sensor tolerance, long-term stability, electronics, mounting and environmental conditions against the measurement requirement. A platinum RTD is often considered for stable, repeatable measurement within its usable operating range.'],
+      ['Which sensor will respond faster?', 'A fine exposed thermocouple can respond quickly in a clean air stream. For protected probes, request t90 measurements for the two assemblies under the same flow and mounting conditions.'],
       ['Can an RTD replace a thermocouple in the same instrument?', 'Check whether the instrument provides a compatible resistance input and excitation, or can use a suitable transmitter. Confirm the supported curve, lead count and installed probe dimensions.'],
-      ['Which sensor will respond faster?', 'Compare the complete assemblies using the same medium, flow, thermal step and acceptance criterion. Probe diameter, junction or element location, sheath and mounting all influence response.'],
+      ['What if the PLC only accepts 4–20 mA?', 'Check the transmitter at the probe. Its sensor input determines whether a Pt100 or thermocouple can connect. Match the transmitter span to the PLC scaling and include the transmitter error in the channel allowance.'],
     ],
     rfqChecklist: ['What to send when comparing sensor options', 'Provide the measurement requirements and the existing instrument input so both possible constructions can be reviewed.', {
       anchor: 'rfq-checklist',
       table: [
         ['Item', 'What to include'],
-        ['Temperature and tolerance', 'Normal and peak temperatures, required measurement tolerance, stability and response targets.'],
+        ['Temperature and tolerance', 'Minimum, normal and peak temperatures, dwell time, installed error limit, stability interval and t90 test conditions.'],
         ['Medium and installation', 'Medium, pressure or flow as applicable, insertion, mount, contact conditions and drawing.'],
         ['Instrument and lead', 'Instrument model, configured input, wire count, connector and cable route.'],
         ['Replacement and quantity', 'Original sensor reference, acceptance testing requirements and required quantity.'],

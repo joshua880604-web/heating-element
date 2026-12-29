@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { iecTolerance, calibrationCheck } from '../public/measurement-checks.js';
+import { iecTolerance, calibrationCheck, sensorScreen } from '../public/measurement-checks.js';
 
 test('base-metal fixed limits, percentage terms and low-temperature classes', () => {
   for (const type of ['K', 'N', 'E', 'J']) {
@@ -55,5 +55,38 @@ test('calibration uses the measured reference, signed correction and inclusive g
   assert.equal(calibrationCheck(0, 0, 0.1, 0.2).margin, -0.1);
   for (const args of [[0, 1, 0, 0], [0, 0, 1, -1], [0, 0.0001, 1, 0], [NaN, 0, 1, 0]]) {
     assert.throws(() => calibrationCheck(...args), RangeError);
+  }
+});
+
+test('tank selection keeps the installed error allowance separate from class tolerance', () => {
+  const [pt, k] = sensorScreen('both', 120, 150, 0.5);
+  assert.deepEqual([pt.limit, pt.remaining, k.limit, k.remaining], [0.39, 0.11, 1.5, -1]);
+  assert.equal(sensorScreen('pt100', 150, 150, 0.5)[0].remaining, 0.05);
+  assert.equal(sensorScreen('pt100', -20, 20, 0.19)[0].remaining, 0);
+  assert.equal(sensorScreen('k', 500, 950, 3)[1].remaining, 1);
+  assert.equal(sensorScreen('k', 375.001, 400, 1.5)[1].remaining, -0.000004);
+});
+
+test('the input and the peak must both support each candidate', () => {
+  assert.ok(sensorScreen('other', 20, 200, 3).every(c => c.reason && c.limit === undefined));
+  assert.ok(sensorScreen('pt100', 20, 200, 3)[1].reason);
+  assert.ok(sensorScreen('k', 20, 200, 3)[0].reason);
+  for (const [index, min, max] of [[0, -100, 450], [1, -40, 1000]]) {
+    assert.ok(sensorScreen('both', min, max, 3)[index].remaining > 0);
+    assert.ok(sensorScreen('both', min - 0.001, max, 3)[index].reason);
+    assert.ok(sensorScreen('both', min, max + 0.001, 3)[index].reason);
+  }
+  for (const args of [['unknown', 20, 21, 1], ['k', 20, 19, 1], ['pt100', NaN, 20, 1],
+    ['both', 120, 150, 0], ['both', 120, 150, 0.0001], ['both', -274, 20, 1]]) {
+    assert.throws(() => sensorScreen(...args), RangeError);
+  }
+});
+
+test('Pt100 guard band includes either boundary and excludes the next millidegree', () => {
+  for (const sign of [-1, 1]) {
+    for (const [magnitude, margin] of [[0.35, 0], [0.351, -0.001], [0.4, -0.05]]) {
+      const error = magnitude * sign;
+      assert.deepEqual(calibrationCheck(100, 100 + error, 0.5, 0.15), { error, correction: -error, margin });
+    }
   }
 });

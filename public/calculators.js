@@ -1,5 +1,5 @@
 import { heaterOhms, compareRtdLeads, waterLoad, litersPerUsGallon } from './guide-calculations.js';
-import { iecTolerance, calibrationCheck } from './measurement-checks.js';
+import { iecTolerance, calibrationCheck, sensorScreen } from './measurement-checks.js';
 import { junctionError } from './cold-junction.js';
 import { referenceMillivolts, referenceTemperatureC, thermocoupleRangesC } from './thermocouple-reference.js';
 
@@ -191,9 +191,10 @@ function coldJunction() {
   const reading = value => Number((fahrenheit ? toFahrenheit(value) : value).toFixed(2));
   try {
     const result = junctionError(type, raw, celsius(terminal), celsius(sensor));
+    const scenario = value => Number.isFinite(value) ? `${reading(value)} ${unit}` : 'outside reference curve';
     const error = Number((result.error * (fahrenheit ? 1.8 : 1)).toFixed(2));
     return {
-      message: `Reference correction ${result.correction.toFixed(4)} mV. At 0 °C reference, ${result.correctedMv.toFixed(4)} mV. Corrected tip ≈ ${reading(result.tip)} ${unit}. Instrument ≈ ${reading(result.display)} ${unit}. Display minus tip ≈ ${error > 0 ? '+' : ''}${error} ${unit}.`,
+      message: `Reference correction ${result.correction.toFixed(6)} mV. At 0 °C reference, ${result.correctedMv.toFixed(6)} mV. Corrected tip ≈ ${reading(result.tip)} ${unit}. Instrument ≈ ${reading(result.display)} ${unit}. Display minus tip ≈ ${error > 0 ? '+' : ''}${error} ${unit}.\nAt the actual terminals, no correction gives ${scenario(result.missing)}, one correction gives ${scenario(result.tip)} and double compensation gives ${scenario(result.doubled)}.`,
       details: [
         `Type ${type} cold junction check, raw signal ${raw} mV`,
         `Copper transitions ${terminal} ${unit}, instrument reference ${sensor} ${unit}`,
@@ -216,17 +217,55 @@ function toleranceCheck() {
   };
 }
 
+function sensorChoice() {
+  const channel = inputs.namedItem('channel');
+  const [point, peak, budget, response] = ['point', 'peak', 'budget', 'response'].map(name => inputs.namedItem(name).valueAsNumber);
+  const candidates = sensorScreen(channel.value, point, peak, budget);
+  if (channel.value === 'other') {
+    return { message: 'Check the input card model and signal first. For a current loop, identify the transmitter and check its sensor input.' };
+  }
+  const lines = candidates.map(({ name, reason, limit, remaining }) => {
+    if (reason) return `${name} — ${reason}`;
+    const result = remaining < 0 ? `exceeds the budget by ${-remaining} °C` : `leaves ${remaining} °C for other errors`;
+    return `${name} at ${point} °C — ±${limit} °C, which ${result}.`;
+  });
+  const shortlist = candidates.filter(c => c.remaining > 0).sort((a, b) => b.remaining - a.remaining);
+  if (!shortlist.length) {
+    lines.push('Neither class leaves a usable allowance on the selected input. Review the grade, individual calibration or input options.');
+    return { message: lines.join('\n') };
+  }
+  const first = shortlist[0];
+  lines.push(`Review ${first.name} first${shortlist.length > 1 ? ' for its larger allowance' : ''}. Verify the wiring, readout, drift and installation before accepting the assembly.`);
+  if (Number.isFinite(response)) lines.push(`Request a t90 test against ${response} s in the specified medium, flow and mounting.`);
+  return {
+    product: first.id === 'pt100' ? 'rtd' : 'type-k',
+    message: lines.join('\n'),
+    details: [`Supported input — ${channel.selectedOptions[0].text}. Operating point ${point} °C, peak ${peak} °C, installed limit ±${budget} °C.`],
+  };
+}
+
 function deviationCheck() {
+  const setup = inputs.namedItem('setup');
   const [ref, indicated, limit, u] = ['reference', 'indicated', 'tolerance', 'uncertainty'].map(name => inputs.namedItem(name).valueAsNumber);
   const { error, correction, margin } = calibrationCheck(ref, indicated, limit, u);
-  const decision = margin >= 0 ? 'Within the example acceptance band.' : 'Outside the example acceptance band. Review the agreed rule.';
+  const band = Number((limit - u).toFixed(3));
+  const decision = band < 0 ? 'U exceeds the tolerance. No indication can satisfy this rule.'
+    : `Acceptance limit ±${band} °C. ${margin >= 0 ? 'Within the example acceptance band.' : 'Outside the example acceptance band. Review before declaring conformity.'}`;
+  const check = {
+    'dry-block-calibrators': 'Check bore fit and immersion at the reference depth.',
+    'temperature-calibration-baths': 'Confirm uniformity around both sensing regions under load.',
+    'thermocouple-calibrators': 'Verify the reference mode and leads. The probe remains untested.',
+    'rtd-calibrators': 'Confirm curve, wire count and excitation. The probe remains untested.',
+  }[setup.value];
   return {
-    message: `Deviation = ${error} °C. Correction = ${correction} °C. Margin = ${margin} °C. ${decision}`,
-    details: [`Reference ${ref} °C, indicated ${indicated} °C. Example rule |deviation| + ${u} °C ≤ ${limit} °C.`],
+    product: setup.value,
+    message: `Deviation = ${error} °C. Correction = ${correction} °C. Margin = ${margin} °C.\n${decision} ${check}`,
+    details: [setup.selectedOptions[0].text, `Reference ${ref} °C, indicated ${indicated} °C. Example rule |deviation| + ${u} °C ≤ ${limit} °C.`],
   };
 }
 
 const calculate = {
+  'sensor-choice': sensorChoice,
   tolerance: toleranceCheck,
   deviation: deviationCheck,
   cjc: coldJunction,
@@ -327,7 +366,8 @@ function showQuoteAction(visible) {
   if (quoteHint) quoteHint.hidden = !visible;
 }
 
-let exampleLoaded = false;
+// These two tools start with worked values even before the example button is used.
+let exampleLoaded = calculate === coldJunction || calculate === deviationCheck;
 form.addEventListener('input', () => {
   exampleLoaded = false;
   output.textContent = '';
@@ -342,10 +382,11 @@ form.addEventListener('submit', event => {
     if (!(error instanceof RangeError)) throw error;
     result = { message: error.message };
   }
-  const { message, details } = result;
+  const { message, details, product } = result;
   output.textContent = message;
   showQuoteAction(Boolean(details));
   if (details) {
+    if (product) quoteUrl.searchParams.set('product', product);
     if (exampleLoaded) details.unshift('Worked example from the guide. Please confirm the inputs for this application.');
     // Transport the calculation in the fragment, which stays out of the HTTP request.
     quoteUrl.hash = new URLSearchParams({ estimate: [...details, message].join('\n') }).toString();

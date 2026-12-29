@@ -29,6 +29,30 @@ export function iecTolerance(type, grade, temperature) {
     : fixed + factor * Math.max(0, temperature - threshold);
 }
 
+// Compare initial sensor limits at one operating point. The peak is a
+// separate range check. Neither number establishes installed accuracy.
+export function sensorScreen(input, point, peak, budget) {
+  if (!['both', 'pt100', 'k', 'other'].includes(input) ||
+      ![point, peak, budget].every(Number.isFinite) || point < -273.15 || peak < point ||
+      peak > 10000 || budget <= 0 || budget > 10000 ||
+      [point, peak, budget].some(v => Math.round(v * 1000) / 1000 !== v)) {
+    throw new RangeError('Check the temperatures and positive error allowance. The peak must be at least the operating temperature.');
+  }
+  const options = [
+    { id: 'pt100', name: 'Wire-wound Pt100 Class A', min: -100, max: 450,
+      tolerance: () => 0.15 + 0.002 * Math.abs(point) },
+    { id: 'k', name: 'Type K Class 1', min: -40, max: 1000,
+      tolerance: () => iecTolerance('K', 1, point) },
+  ];
+  return options.map(({ id, name, min, max, tolerance }) => {
+    if (input !== 'both' && input !== id) return { id, name, reason: 'Input support unconfirmed.' };
+    if (point < min || peak > max) return { id, name, reason: `Outside the ${min} to ${max} °C class interval. Check another construction or grade.` };
+    // Millidegree inputs and the two slopes need up to six decimal places.
+    const limit = Math.round(tolerance() * 1e6);
+    return { id, name, limit: limit / 1e6, remaining: (Math.round(budget * 1e6) - limit) / 1e6 };
+  });
+}
+
 export function calibrationCheck(reference, indicated, tolerance, uncertainty) {
   const values = [reference, indicated, tolerance, uncertainty];
   if (!values.every(v => Number.isFinite(v) && Math.abs(v) <= 10000 && Math.round(v * 1000) / 1000 === v)
