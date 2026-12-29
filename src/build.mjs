@@ -491,7 +491,7 @@ function layout({ loc, path, title, description, body, trail, type, article, ima
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="${escape(description)}">
+${loc?.lang === 'zh-CN' ? '<meta name="googlebot" content="noindex">\n' : ''}<meta name="description" content="${escape(description)}">
 <meta name="theme-color" content="#131a20">
 <title>${escape(title)} | ${escape(brand)}</title>
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
