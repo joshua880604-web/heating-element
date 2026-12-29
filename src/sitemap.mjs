@@ -9,6 +9,7 @@ export function contentFingerprinter(root) {
   return body => {
     const main = body
       .replace(/<a class="factory-photo-link"[^>]*>[\s\S]*?<\/a>/g, '')
+      .replace(/<span class="guide-answer-label">[^<]*<\/span>/g, '')
       .replace(/<details class="guide-contents[^"]*">[\s\S]*?<\/details>/g, '');
     const text = main.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
     const hash = createHash('sha256').update(text);

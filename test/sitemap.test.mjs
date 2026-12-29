@@ -22,6 +22,15 @@ test('technical edits count, navigation and factory shortcuts do not', t => {
   assert.notEqual(hash('<img alt="Probe">'), hash('<img alt="Probe tip">'));
 });
 
+test('guide revisions track the question and answer, independent of the shared label', t => {
+  const hash = contentFingerprinter(workspace(t));
+  const original = '<section class="use-case guide-answer"><h2>Pt100 at 0 °C?</h2><p>100 Ω</p></section>';
+  const labeled = original.replace('<h2>', '<span class="guide-answer-label">Quick Answer</span><h2>');
+  assert.equal(hash(labeled), hash(original));
+  assert.notEqual(hash(labeled.replace('0 °C', '25 °C')), hash(original));
+  assert.notEqual(hash(labeled.replace('100 Ω', '109.73 Ω')), hash(original));
+});
+
 test('same URL can carry a revised drawing', t => {
   const dir = workspace(t);
   const page = '<img src="/assets/probe.svg" alt="Probe drawing">';
