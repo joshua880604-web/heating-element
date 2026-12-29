@@ -1203,11 +1203,26 @@ const guideCalculators = {
   },
   'heater-resistance': {
     title: 'Heating Element Resistance Calculator',
-    instructions: 'Enter the rated voltage and power for one resistive circuit. For AC, use the rated RMS voltage across that circuit. Convert kilowatts to watts before entering the power.',
-    quoteHint: 'Add the original circuit drawing, tested terminal pair, measured cold resistance and test temperature before sending. Include insulation resistance results separately if available.',
+    instructions: 'Use rated volts (RMS for AC) and power for the same circuit. For a balanced three-phase bank, use line-to-line voltage and total bank power. Have qualified personnel isolate the heater and verify absence of voltage before measuring resistance.',
+    quoteHint: 'Include the tested terminals, wiring drawing, cold limits and any separate insulation test record.',
+    example: ['Load 240 V example', { connection: 'single', voltage: 240, power: 1000, powerUnit: 'w', measured: 55, testTemperature: 20 }],
     fields: `
-      <label>Rated circuit voltage (V)<input name="voltage" type="number" inputmode="decimal" min="0" step="any" required></label>
-      <label>Rated circuit power (W)<input name="power" type="number" inputmode="decimal" min="0" step="any" required></label>`,
+      <label class="full">Circuit under test<select name="connection"><option value="single">One resistive circuit</option><option value="star">Balanced three-phase star (Y)</option><option value="delta">Balanced three-phase delta (Δ)</option></select></label>
+      <label><span data-voltage-label>Rated circuit voltage (V)</span><input name="voltage" type="number" min="0" step="any" required></label>
+      <label><span data-power-label>Rated circuit power</span><input name="power" type="number" min="0" step="any" required></label>
+      <label class="full">Power units (converts the value above)<select name="powerUnit"><option value="w">Watts (W)</option><option value="kw">Kilowatts (kW)</option></select></label>
+      <label><span data-measured-label>Measured circuit Ω (optional)</span><input name="measured" type="number" min="0" step="any"></label>
+      <label>Test temperature (°C, optional)<input name="testTemperature" type="number" min="-273.15" step="any"></label>`,
+  },
+  'rtd-comparison': {
+    title: 'Pt100 vs Pt1000 two-wire error calculator',
+    instructions: 'Enter the total uncompensated resistance of both leads and contacts at service temperature. Compare the two nominal IEC 60751 curves at one operating point. Leave the allowance blank to see the errors alone.',
+    quoteHint: 'Include the input model, wiring mode, cable length, temperature range and total permitted error.',
+    example: ['Load 2 Ω example', { temperature: 0, loop: 2, budget: 0.5 }],
+    fields: `
+      <label>Element temperature (°C)<input name="temperature" type="number" min="-200" max="850" step="any" required></label>
+      <label>Two leads combined (Ω)<input name="loop" type="number" min="0" step="any" required></label>
+      <label class="full">Allowed error from leads alone (°C, optional)<input name="budget" type="number" min="0" step="any"></label>`,
   },
   'watt-density': {
     title: 'Tubular Heater Watt Density Calculator',
@@ -1221,7 +1236,8 @@ const guideCalculators = {
   },
   'water-heating': {
     title: 'Water Heating Power and Time Calculator',
-    instructions: 'Estimate the ideal heat-up power or time for liquid water at atmospheric pressure. Allow separately for the tank, losses and other loads when sizing the heater.',
+    instructions: 'Use the working fill of a batch tank with liquid water at atmospheric pressure. Leave both optional fields blank for the ideal water-only result. Enter delivered power for a time estimate. Changing units converts values already entered.',
+    example: ['Load 100 L example', { mode: 'power', volume: 100, volumeUnit: 'l', temperatureUnit: 'c', start: 20, target: 60, amount: 60, loss: 0.6, capacity: '' }],
     quoteHint: 'Use in RFQ carries over this estimate. Add the liquid composition, lowest operating liquid level, mounting drawing, available voltage and phase before sending your inquiry.',
     fields: `
       <label class="full">Calculate<select name="mode"><option value="power">Required heat-up power</option><option value="time">Heat-up time</option></select></label>
@@ -1230,18 +1246,21 @@ const guideCalculators = {
       <label class="full">Temperature units<select name="temperatureUnit"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option></select></label>
       <label>Starting water temperature<input name="start" type="number" inputmode="decimal" step="any" required></label>
       <label>Target water temperature<input name="target" type="number" inputmode="decimal" step="any" required></label>
-      <label class="full"><span data-amount-label>Allowed heat-up time (minutes)</span><input name="amount" type="number" inputmode="decimal" min="0" step="any" required></label>`,
+      <label class="full"><span data-amount-label>Allowed heat-up time (minutes)</span><input name="amount" type="number" inputmode="decimal" min="0" step="any" required></label>
+      <label>Average heat loss (kW, optional)<input name="loss" type="number" min="0" step="any" placeholder="0"></label>
+      <label>Tank heat capacity (kJ/°C, optional)<input name="capacity" type="number" min="0" step="any" placeholder="0"></label>`,
   },
 };
 
 function guideCalculator(kind, quoteProduct) {
-  const { title, instructions, fields, quoteHint } = guideCalculators[kind];
+  const { title, instructions, fields, quoteHint, example } = guideCalculators[kind];
   return `<section class="spec-card" id="${kind}-calculator" aria-labelledby="${kind}-calculator-title">
     <h2 id="${kind}-calculator-title">${escape(title)}</h2><p>${escape(instructions)}</p>
     <form class="engineering-calculator" data-calculator="${kind}" aria-labelledby="${kind}-calculator-title">
       <fieldset disabled>
         <div class="form-grid">${fields}</div>
-        <div class="form-actions"><button class="button button-primary" type="submit">Calculate</button></div>
+        <div class="form-actions${example ? ' quote-actions' : ''}"><button class="button button-primary" type="submit">Calculate</button>${example ? `
+          <button class="button button-secondary" type="button" data-example="${escape(JSON.stringify(example[1]))}">${escape(example[0])}</button>` : ''}</div>
       </fieldset>
       <output class="calculator-result" aria-live="polite" aria-atomic="true"></output>
       <a class="button button-secondary calculator-quote" data-calculator-quote href="${escape(quoteLink(quoteProduct))}" hidden>Use in RFQ ${icon('arrow')}</a>${quoteHint ? `

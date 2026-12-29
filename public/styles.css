@@ -1983,6 +1983,7 @@ html:has([data-glossary]) {
   border: 0;
 }
 .calculator-result {
+  white-space: pre-line;
   display: block;
   color: var(--ink);
   font-weight: 650;

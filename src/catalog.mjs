@@ -15459,9 +15459,11 @@ export const guides = [
     description: 'Calculate nominal heater resistance from rated voltage and watts. Learn how to check a de-energized element and interpret cold and insulation resistance.',
     calculator: 'heater-resistance',
     quoteProduct: 'tubular-heaters',
-    answer: ['How much resistance should a heating element have?', 'For one resistive heater circuit, divide the square of its rated voltage by the watts for that same circuit (R = V² ÷ P). A 240 V, 1,000 W circuit gives a nominal 57.6 Ω at rated conditions. Compare a cold meter reading with the heater’s specified resistance at the measured temperature.'],
+    answer: ['How much resistance should a heating element have?', 'For one resistive circuit, use R = V² ÷ P with rated volts and watts for the same terminals. A 240 V, 1,000 W element gives 57.6 Ω at rated conditions. A cold reading of 55 Ω is about 4.51% lower. Check the specified cold range at the test temperature before deciding to replace it.'],
     quickLinks: [
       ['Calculate resistance from rated volts and watts', '#heater-resistance-calculator'],
+      ['Compare a cold reading with the rated value', '#heater-cold-reading-example'],
+      ['Check star and delta terminal readings', '#three-phase-heater-resistance'],
       ['Test an isolated, de-energized heater', '#how-to-test-an-industrial-heating-element'],
       ['Check continuity but no heat', '#heater-continuity-but-no-heat'],
       ['Compare cold resistance and insulation checks', '#cold-and-insulation-resistance'],
@@ -15470,6 +15472,20 @@ export const guides = [
     readNext: ['heating-element-watt-density', 'immersion-heater-sizing', 'choose-a-heating-element'],
     terms: ['heater-insulation-resistance', 'watt-density', 'soldering-iron-heating-element'],
     sections: [
+      ['Does a 55 Ω reading mean a 240 V heater has failed?', [
+        'The reading alone cannot tell you. Suppose a technician has isolated a 240 V, 1,000 W element and measured 55 Ω at 20 °C. The difference is 55 − 57.6 = −2.6 Ω. Divide by 57.6 and multiply by 100 to get −4.51%. The missing piece is the permitted resistance at 20 °C for that part. ',
+        ['Watlow’s ohmmeter guide', 'https://www.watlow.com/en/blog/posts/how-to-determine-if-an-electric-heater-is-good-or-bad-using-an-ohmmeter'],
+        ' explains why a conductor check and a separate insulation check answer different questions.',
+      ], {
+        anchor: 'heater-cold-reading-example',
+        table: [
+          ['What you have', 'What to do with the 55 Ω reading'],
+          ['Only the nameplate', 'Ask for the cold resistance range, reference temperature and terminal diagram. Keep the reading with the part number.'],
+          ['A drawing with a cold range', 'Verify that the temperature and isolated pair match. Account for test lead resistance and meter uncertainty, especially near a limit.'],
+          ['An apparently good circuit but a ground fault', 'Keep the equipment isolated. Have qualified personnel check insulation to the sheath under the specified test procedure.'],
+        ],
+        tableNote: 'Never use an ohmmeter on a live heater. Qualified personnel must isolate and lock out all energy sources and verify absence of voltage before testing.',
+      }],
       ['Calculate resistance for the circuit across the terminals', 'Use the rated voltage across the heater circuit and the power dissipated by that circuit. For a multi-element assembly, identify which terminals and circuits the rating covers. A reading at line terminals can include several branches connected in series or parallel. Use the wiring drawing and per-circuit ratings when checking a bank or three-phase assembly.', {
         table: [
           ['Rated circuit voltage', 'Rated circuit power', 'Nominal resistance (V² ÷ P)'],
@@ -15480,6 +15496,16 @@ export const guides = [
         links: [
           ['Distinguish a flanged heater element, parallel phase bank and line-terminal equivalent', immersion + 'flanged/#flanged-heater-element-bank-and-line-resistance'],
           ['Review an infrared element’s rated voltage, nominal resistance and lower-voltage input example', '/heating-elements/infrared-heaters/#infrared-heater-rated-voltage-and-input-power'], ['Calculate line current for a single-phase or three-phase heater', heaterAmpsCalculatorPath]],
+      }],
+      ['Why can star and delta heaters read the same between lines?', 'Consider two balanced resistive banks, each rated 400 V line to line and 12 kW total. Each branch dissipates 4 kW. The star branch sees 400 ÷ √3 V and the delta branch sees 400 V. For the line-pair check, assume the bank is isolated from the supply, neutral and other circuits, the internal links remain fitted and the third line is free.', {
+        anchor: 'three-phase-heater-resistance',
+        table: [
+          ['Connection', 'One branch at rated conditions', 'Equivalent between two lines'],
+          ['Star (Y)', '400² ÷ 12,000 ≈ 13.33 Ω', 'Two branches in series give about 26.67 Ω.'],
+          ['Delta (Δ)', '3 × 400² ÷ 12,000 = 40 Ω', '40 Ω in parallel with 80 Ω gives about 26.67 Ω.'],
+        ],
+        tableNote: 'For either balanced bank, the nominal pair value is 2 × line voltage² ÷ total watts. A single pair reading cannot identify the connection. For a replacement, send the link diagram and all three pair readings at the same temperature. Investigate unequal readings before choosing a branch rating.',
+        links: [['Compare a bank reading with an isolated element', '#heater-resistance-calculator']],
       }],
       ['Example resistance for a parallel heater bank', 'Each of three identical 240 V, 1,200 W elements has a calculated resistance of 48 Ω at rated conditions. If all three elements are wired in parallel across the same two terminals, the nominal bank resistance is 16 Ω. If one branch is open, the two remaining 48 Ω branches give a nominal equivalent of 24 Ω.', {
         anchor: 'parallel-heater-bank-resistance',
@@ -15494,7 +15520,7 @@ export const guides = [
       ['How to test an industrial heating element', 'Have qualified personnel follow the equipment isolation procedure and verify the circuit is de-energized. With the element circuit isolated from parallel branches and disconnected as specified in the equipment documentation, let the element stabilize at a known temperature. Measure across its power terminals in resistance mode and record the reading and temperature.', {
         table: [
           ['Meter reading', 'What to verify'],
-          ['Open or overrange', 'Verify meter range, probe contact and terminal identification. An open heating circuit may have a broken conductor or lead connection.'],
+          ['OL, open or overrange', 'Verify meter range, probe contact and terminal identification. An open heating circuit may have a broken conductor or lead connection.'],
           ['Unusually low resistance', 'Check meter lead resistance, the circuit diagram and whether another element remains connected in parallel. Compare with the specified cold resistance for that circuit.'],
           ['A stable reading near specification', 'Record the test temperature and circuit identification. Insulation and operating checks have their own test procedures and acceptance criteria.'],
         ],
@@ -15902,6 +15928,7 @@ export const guides = [
   },
   {
     slug: 'pt100-vs-pt1000', group: 'sensing', name: 'Pt100 vs. Pt1000 RTD Sensors',
+    calculator: 'rtd-comparison',
     quoteProduct: 'rtd',
     inlineQuote: {
       after: 'pt100-pt1000-compatibility',
@@ -15912,8 +15939,28 @@ export const guides = [
     related: ['rtd', 'miniature-rtd-probes', 'thin-film-rtd-elements', 'wire-wound-rtd-elements', 'pt1000-sensors', 'rtd-temperature-transmitters', 'sensor-accessories'],
     readNext: ['pt100-wiring-diagram', 'temperature-sensor-calibration', 'thermocouple-vs-rtd'],
     terms: ['pt1000-sensor', 'iec-60751', 'pt100-tolerance-class', 'rtd-self-heating'],
-    answer: ['What is the difference between Pt100 and Pt1000?', 'A Pt100 has a nominal resistance of 100 Ω at 0 °C. A Pt1000 has 1,000 Ω at 0 °C. For the same platinum curve, the Pt1000 changes resistance by ten times as much per degree. The instrument must support the chosen nominal resistance and wiring.'],
+    answer: ['Which is better, Pt100 or Pt1000?', 'Keep Pt100 if your input only accepts Pt100. If it supports both and you have two wires, Pt1000 usually gives less lead error. At 0 °C, 2 Ω of uncompensated wiring adds about 5.12 °C with Pt100 and 0.512 °C with Pt1000. With three or four wires, compare the complete measurement uncertainty and excitation current.'],
+    quickLinks: [
+      ['Compare both sensors on the same cable', '#rtd-comparison-calculator'],
+      ['Check a 0.50 °C lead allowance', '#lead-resistance-and-accuracy'],
+      ['Check input and replacement compatibility', '#pt100-pt1000-compatibility'],
+    ],
     sections: [
+      ['What is the difference between Pt100 and Pt1000?', [
+        'At 0 °C a Pt100 measures 100 Ω and a Pt1000 measures 1,000 Ω nominally. On the same IEC curve the Pt1000 changes by ten times as many ohms per degree. Accuracy still depends on the tolerance class and the installed circuit. ',
+        ['WIKA', 'https://blog.wika.com/us/products/temperature-products/pt100-and-pt1000-sensors-important-facts-and-differences/'],
+        ' and ',
+        ['DwyerOmega', 'https://www.dwyeromega.com/en-us/resources/rtd-pt100-vs-pt1000'],
+        ' discuss how instrument support and lead wiring affect this choice.',
+      ], {
+        anchor: 'pt100-pt1000-selection',
+        table: [
+          ['Installation', 'First choice to evaluate', 'Check before ordering'],
+          ['Existing Pt100-only PLC card', 'Match the original Pt100 curve and lead count.', 'Confirm the channel configuration and connector pins. A matching sheath diameter only establishes mechanical fit.'],
+          ['Two conductors, either input supported', 'Evaluate Pt1000 with the highest expected loop resistance.', 'Include both leads, terminals and connectors at the warmest cable condition.'],
+          ['Matched three-wire or true four-wire input', 'Keep a compatible probe if it meets the error budget.', 'Check residual lead imbalance on three wires, input accuracy and sensing current.'],
+        ],
+      }],
       ['RTD Resistance Chart for Pt100 and Pt1000', [
         'Look up the nominal element resistance at a known temperature. The values follow the ',
         ['IEC 60751', '/glossary/#iec-60751'],
@@ -15924,14 +15971,22 @@ export const guides = [
         chartLink: ['View the full Pt100 resistance chart', pt100ResistanceChart],
         links: [['Identify 2-, 3- and 4-wire Pt100 connections', '/guides/pt100-wiring-diagram/']],
       }],
-      ['Estimate lead-wire error for Pt100 and Pt1000', 'For a two-wire connection, estimate the temperature error by dividing the resistance of both leads by the element sensitivity near the measurement temperature. From 0 to 100 °C, the average sensitivities are 0.385 Ω/°C for Pt100 and 3.85 Ω/°C for Pt1000. With 2 Ω of total lead resistance, they give estimated errors of +5.2 °C and +0.52 °C respectively. Allow for changes in lead resistance over the cable’s operating temperature.', {
+      ['Will a Pt1000 meet a 0.50 °C lead error allowance?', 'At 0 °C with 1 Ω in each lead, both two-wire options exceed this example allowance. The Pt1000 comes close, so rounding the result to one decimal place would hide the problem. Compare the unrounded error with the allowance.', {
         anchor: 'lead-resistance-and-accuracy',
         table: [
-          ['When selecting the circuit', 'What to check'],
-          ['Two-wire connection', 'Estimate the combined resistance of both leads at the installed length and at their expected temperatures. Compare its contribution with the allowed measurement error.'],
-          [['Tighter error budget or long cable', '/guides/pt100-wiring-diagram/'], 'Check whether the instrument supports three-wire compensation with matched leads or four-wire sensing. Include element tolerance, instrument accuracy and self-heating in the comparison.'],
+          ['At a true 0 °C', 'Pt100', 'Pt1000'],
+          ['Input resistance including both leads', '100 + 2 = 102 Ω', '1,000 + 2 = 1,002 Ω'],
+          ['Nominal indicated temperature', '+5.121 °C', '+0.512 °C'],
+          ['Maximum loop for +0.50 °C at this point', 'About 0.1954 Ω', 'About 1.954 Ω'],
         ],
-        links: [['View the two-wire Pt1000 diagram and lead resistance budget', rtd + 'pt1000/#pt1000-resistance-and-lead-wire']],
+        selectionCase: 'Reducing the 2 Ω loop by just 0.046 Ω would put the Pt1000 right at the limit. Allow for higher resistance as the cable warms and contacts age. If the two-wire run cannot meet the limit, check whether the input accepts three or four wires or move the transmitter closer to the probe.',
+        tableNote: 'The calculator adds loop resistance to R(T) and solves the IEC 60751 Callendar–Van Dusen curve for indicated temperature. The loop limit is R(T + allowance) − R(T). The familiar 0.385 and 3.85 Ω/°C are averages from 0 to 100 °C. Dividing by those slopes gives a rough estimate. Check other operating points and cable temperatures before approving a run.',
+        links: [
+          ['Texas Instruments, A Basic Guide to RTD Measurements, section 1.1 (PDF)', 'https://www.ti.com/lit/an/sbaa275/sbaa275.pdf'],
+          ['Review matched three-wire compensation or four-wire sensing', '/guides/pt100-wiring-diagram/'],
+          ['View the two-wire Pt1000 diagram and lead resistance budget', rtd + 'pt1000/#pt1000-resistance-and-lead-wire'],
+          ['Consider a transmitter near the probe if the cable run is fixed', '/temperature-controls/rtd-transmitters/'],
+        ],
       }],
       ['Check excitation and self-heating', [
         'Measuring current dissipates power in the element according to P = I²R. The table shows the calculated power at 0 °C. The resulting ',
@@ -16371,19 +16426,56 @@ export const guides = [
     related: ['immersion-heaters', 'flanged-immersion', 'screw-plug-immersion', 'tri-clamp-immersion-heaters', 'over-the-side-immersion', 'ptfe-immersion-heaters', 'oil-immersion-heaters', 'hydraulic-tank-immersion-heaters', 'copper-immersion-heaters', 'coffee-machine-heating-elements', 'brew-kettle-heating-elements', 'quartz-immersion-heaters', 'garment-steamer-heating-elements', 'hot-tub-heating-elements'],
     readNext: ['heating-element-watt-density', 'choose-a-heating-element'],
     terms: ['minimum-submergence', 'immersion-heater-dry-firing', 'heater-sheath-temperature', 'watt-density', 'industrial-inline-water-heater', 'immersion-cartridge-heater', 'ptfe-flanged-immersion-heater', 'bayonet-tank-heater', 'dc-immersion-heater'],
-    answer: ['How do I size an immersion heater for a tank?', 'Multiply the liquid mass by its specific heat and the required temperature rise, then divide by the allowed heat-up time. Add the heat needed for the vessel and other loads plus heat losses during warm-up. Use the minimum liquid level, available power and safe surface loading to evaluate the heater construction.'],
+    answer: ['How do I size an immersion heater for a tank?', 'Divide the energy needed to heat the liquid and tank by the allowed time, then add average heat loss. Heating 100 L of water from 20 to 60 °C in one hour takes 4.65 kW for the water alone. With an assumed 0.60 kW average heat loss, allow about 5.25 kW before heating the vessel. A 5 kW heater would take about 63.42 minutes. Check delivered power, minimum liquid cover and sheath loading before choosing a rating.'],
+    quickLinks: [
+      ['Calculate tank heating power or time', '#water-heating-calculator'],
+      ['Compare 5 and 6 kW for a 100 L batch', '#tank-heater-100-litre-case'],
+      ['Check the lowest operating level', '#immersion-heater-submergence'],
+    ],
     sections: [
-      ['Calculate heat-up power or time', 'With mass in kilograms, specific heat in kJ/(kg·°C) and temperature rise in °C, their product gives the energy in kJ. Divide that energy by the allowed time in seconds to estimate power in kW. If you know the available power in kW, divide the energy by the power to estimate time in seconds.', {
+      ['Can a 5 kW or 6 kW heater heat 100 L in an hour?', 'For a well-mixed 100 L batch starting at 20 °C with a 60 °C target, the water needs 100 × 4.186 × 40 = 16,744 kJ. Assume a continuous heater input, 0.60 kW average loss and no incoming water. First leave out the vessel to see how much time the water alone needs under that loss.', {
+        anchor: 'tank-heater-100-litre-case',
         table: [
-          ['Example for 100 L of water from 20 °C to 60 °C', 'Ideal water-only result'],
-          ['Reach the target in 60 minutes', 'About 4.65 kW.'],
-          ['Use a heater delivering 6 kW', 'About 46.5 minutes.'],
+          ['Condition', 'Power available to heat the batch', 'Time to reach 60 °C'],
+          ['5 kW delivered, water only', '5 − 0.60 = 4.40 kW', '63.42 min, beyond the hour.'],
+          ['6 kW delivered, water only', '6 − 0.60 = 5.40 kW', '51.68 min, leaving 8.32 min.'],
+          ['6 kW delivered, including the tank', '5.40 kW shared by water and a tank with 10 kJ/°C heat capacity', '52.91 min, including 400 kJ for the tank.'],
         ],
+        tableNote: 'The 6 kW candidate meets the time target under these assumptions. Confirm the input at the actual supply voltage, then check the heated area, material, low-level cutout and high-limit protection. A larger rating on the same area raises the sheath watt density.',
+        links: [
+          ['Check the available power at a different terminal voltage', immersion + '#immersion-heater-rated-voltage-and-delivered-power'],
+          ['Check power per unit of active sheath area', '/guides/heating-element-watt-density/'],
+        ],
+      }],
+      ['Calculate heat-up power or time', 'Use the working water volume, approximating 1 L as 1 kg and specific heat as 4.186 kJ/(kg·°C). One US gallon is 3.785411784 L. Multiply a Fahrenheit temperature rise by 5/9. The tank heat capacity is the effective heated mass times its specific heat. For example, 20 kg × 0.50 kJ/(kg·°C) gives 10 kJ/°C if that mass follows the water temperature.', {
+        table: [
+          ['Calculation', 'Formula', '100 L, 40 °C rise, 60 minutes'],
+          ['Water and tank energy in kJ', '(Water kg × 4.186 + tank kJ/°C) × rise in °C', '(418.6 + 10) × 40 = 17,144 kJ.'],
+          ['Required input in kW', 'Energy ÷ (60 × minutes) + average loss in kW', '17,144 ÷ 3,600 + 0.60 ≈ 5.362 kW.'],
+          ['Heating time in minutes', 'Energy ÷ (delivered kW − loss kW) ÷ 60', '17,144 ÷ (6 − 0.60) ÷ 60 ≈ 52.91 min.'],
+        ],
+        tableNote: 'With zero loss and no vessel load, 6 kW heats the same water in 46.51 minutes. If delivered power is at or below the assumed loss, this model cannot predict a finite warm-up time. Use a separate calculation for boiling, continuous flow or fluids other than water.',
         links: [
           ['Calculate water heat-up power or time', '#water-heating-calculator'],
           ['Convert oil volume to mass with the correct density temperature', immersion + 'oil/#oil-heater-volume-mass-and-density-reference'],
           ['Choose an industrial immersion heater by liquid and duty', immersion + '#industrial-immersion-heater-liquid-and-duty'],
         ],
+      }],
+      ['What heat loss should I enter for my tank?', [
+        'Use an average over the warm-up period. ',
+        ['Chromalox', 'https://www.chromalox.com/en/resources-and-support/engineering-design-tools/calculators'],
+        ' lists separate fluid-heating and tank-loss calculations. ',
+        ['EXHEAT', 'https://www.exheat-industrial.com/technical/tank-heating-calculator'],
+        ' distinguishes the power needed to maintain temperature from the required heating duty. Record the lid position, insulation, exposed surface and ambient conditions for your estimate.',
+      ], {
+        anchor: 'tank-warm-up-heat-loss',
+        table: [
+          ['Available evidence', 'How to use it'],
+          ['Logged warm-up with a fixed fill', 'For a well-mixed batch without inflow or other loads, subtract water and vessel energy from measured heater energy. Divide the remainder in kJ by elapsed seconds to estimate average loss in kW.'],
+          ['Holding power at the target temperature', 'Use it to check the holding duty. Heat loss usually changes during warm-up. Check the temperature profile before using the same value for the entire cycle.'],
+          ['Only the tank dimensions', 'Request a loss estimate using wall area, insulation, ambient temperature and surface conditions. Leave the field blank for a water-only baseline if the tank capacity is also unknown.'],
+        ],
+        tableNote: 'Count each load once. If a measured energy difference already includes heating the vessel, separate that energy before adding tank heat capacity. Do not add the same loss again through an efficiency factor.',
       }],
       ['Distinguish warm-up, holding and flow-through loads', 'Warm-up depends on energy and allowed time. Holding conditions depend on ongoing heat losses and any heat removed by the process. Continuous flow depends on mass flow and the required rise in temperature.', {
         table: [
@@ -16523,7 +16615,7 @@ export const guides = [
           "tableNote": "The water mass and constant specific-heat assumptions match the site calculator. In this simplified model, time = water energy ÷ net power, with kJ divided by kW giving seconds. Neither 3.0 kW nor 0.6 kW is a measured value for a HeatThermo installation. Confirm actual delivered power at the operating voltage and control output rather than assuming the nameplate rating is continuously available. An actual heat balance also includes the vessel and fixtures, changing losses during warm-up, inflow or outflow, evaporation and mixing. The assumed average-loss model is not a universal efficiency factor. Use measured or justified heat-load inputs and the required heater fit, materials, surface loading and minimum liquid cover to select an assembly.",
           "links": [
             [
-              "Use the existing water-only calculator",
+              "Compare the same warm-up with and without losses",
               "#water-heating-calculator"
             ],
             [
@@ -16539,10 +16631,10 @@ export const guides = [
       ],
     ],
     faq: [
-      ["Why can my tank take longer to heat than the water calculator predicts?", "The calculator estimates an ideal water-only load. Vessel heat capacity, heat loss, additional process loads and reduced delivered power can increase the installed time. In the stated independent example, 3.0 kW heats the water in 93.02 min without losses; an assumed 0.6 kW average loss leaves 2.4 kW and gives 116.28 min before adding vessel heat capacity."],
+      ["Why can my tank take longer to heat than the water calculator predicts?", "Blank loss and tank fields give an ideal water-only estimate. For 100 L from 20 to 60 °C at 3 kW, an average loss of 0.6 kW increases the estimate from 93.02 to 116.28 minutes before adding vessel heat capacity. Check controller cycling, cold makeup water, evaporative loss and mixing if the observed time is longer."],
       ["Can I use 0.6 kW as the heat loss of any water tank?", "No. It is an independently assumed average for the example. Actual losses depend on temperature, ambient conditions, tank geometry, insulation and exposed surface. Obtain measured or justified losses for the intended installation."],
 
-      ['Can I use the water calculator result as the heater rating?', 'Treat it as an ideal water-only estimate. Review the heat absorbed by the tank and other loads and the heat lost during warm-up. Then confirm available electrical power, compatible materials, surface loading and element fit.'],
+      ['Can I use the water calculator result as the heater rating?', 'The result covers the loads entered. Verify any missing tank or process loads and the required design margin. Then confirm available electrical power, compatible materials, surface loading and element fit.'],
       ['Can I use the water calculator for oil or a chemical solution?', 'Use the actual liquid mass and specific heat over the operating range to estimate the duty. Provide the fluid grade or composition, circulation conditions and any allowable film temperature for heater selection.'],
       ['Where do I measure the minimum operating liquid level?', 'Use the lowest liquid level expected during normal operation in the approved installation. Mark it on the drawing relative to the entire energized heated span, including the installed orientation and normal level changes.'],
     ],
