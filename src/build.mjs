@@ -15,6 +15,7 @@ import { choiceFor } from './product-choices.mjs';
 import { orderChecks, orderFields } from './order-checks.mjs';
 import { sourceForAnswer } from './answer-sources.mjs';
 import { decisionEvidence } from './decision-evidence.mjs';
+import { guideTool } from './guide-tools.mjs';
 import { escape, referenceTable, referenceText } from './reference-table.mjs';
 import { international } from './locales/pages.mjs';
 import { calculatorDirectory, productTools } from './calculator-directory.mjs';
@@ -768,7 +769,7 @@ function workedExample({ title, text, sources = [] }) {
   </div>`;
 }
 
-function referenceSection([title, copy, { kicker, answer, decisionExample, referenceHeading, referenceDetail, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool } = {}], className = '', answerSource, example) {
+function referenceSection([title, copy, { kicker, answer, decisionExample, referenceHeading, referenceDetail, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool, tool } = {}], className = '', answerSource, example) {
   const evidence = className === 'product-selection' && decisionEvidence.get(anchor);
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
   return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}${kicker ? `<p class="eyebrow">${escape(kicker)}</p>` : ''}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}${answerSource ? `
@@ -777,7 +778,7 @@ function referenceSection([title, copy, { kicker, answer, decisionExample, refer
     <h3>${escape(referenceHeading)}</h3>` : ''}${referenceDetail ? `
     <p>${escape(referenceDetail)}</p>` : ''}<p>${paragraph}</p>
     ${evidence ? `<p class="decision-evidence">${evidence.map(referenceText).join('')}</p>
-    ` : ''}${sizingTool ? sizingForm(sizingTool) : ''}${drawing ? `<figure class="reference-diagram reference-drawing">
+    ` : ''}${tool ? guideTool(tool) : ''}${sizingTool ? sizingForm(sizingTool) : ''}${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
     </figure>

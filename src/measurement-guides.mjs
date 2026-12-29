@@ -77,7 +77,7 @@ export const limitsGuide = {
   name: 'Thermocouple Temperature Ranges and Service Limits',
   description: 'Check the temperature range of eight thermocouple types against the ordered class, continuous service, peak exposure, sheath, transition and instrument limits.',
   quoteProduct: 'thermocouples',
-  answer: ['Can a Type K probe run continuously at 1372 °C?', 'The Type K reference curve reaches 1372 °C. Continuous service at that temperature requires separate evidence for the particular construction and atmosphere. For example, the IEC Class 2 interval ends at 1200 °C even though the curve continues.'],
+  answer: ['Can a Type K probe run continuously at 1372 °C?', 'The NIST Type K reference curve reaches 1372 °C. Continuous service at that temperature requires separate evidence for the particular construction and atmosphere. For example, the IEC Class 2 interval ends at 1200 °C even though the curve continues.'],
   quickLinks: [['Compare reference intervals', '#reference-ranges'], ['Check a furnace order', '#furnace-review'], ['Review the lead exit', '#local-exposure']],
   related: ['type-k', 'type-t', 'type-s', 'type-b', 'ceramic-thermocouple-protection-tubes'],
   readNext: ['thermocouple-accuracy', 'thermocouple-types', 'thermocouple-installation'],
@@ -95,6 +95,17 @@ export const limitsGuide = {
       ],
       tableNote: 'Neither column gives a continuous service rating for a finished probe. For Type B, verify the readout’s minimum usable input and low-temperature sensitivity during startup.',
       links: [iec, ['Compare all available classes and calculate tolerance', accuracy + '#class-table']],
+    }],
+    ['When does a Type K or Type T reading fall outside its tolerance class?', 'Use the ordered class at every required temperature. A value can be inside the reference table and outside the tolerance interval. These examples use IEC 60584-1 initial conductor tolerances.', {
+      anchor: 'k-t-range-examples',
+      table: [
+        ['Required point', 'Class check', 'Decision'],
+        ['Type K at 1100 °C', 'Class 1 ends at 1000 °C. Class 2 allows ±8.25 °C (0.0075 × 1100).', 'For a ±5 °C requirement, a Class 2 marking alone cannot establish compliance. Request evidence at the working point.'],
+        ['Type T at 375 °C', 'The NIST curve reaches 400 °C. IEC Classes 1 and 2 end at 350 °C.', 'Do not extrapolate either tolerance to 375 °C. Specify the required error there and review another construction or type.'],
+        ['Type T at −80 °C', 'Class 3 allows ±1.20 °C (the greater of 1 and 0.015 × 80).', 'Request low-temperature qualification explicitly. A Class 1 certificate alone does not cover −80 °C.'],
+      ],
+      tableNote: 'Add separate allowances for the extension circuit, input, installation and drift. Check the permitted duration and temperature at the sheath, transition and cable for the actual order.',
+      links: [iec, ['Check the published class intervals', 'https://www.tc.co.uk/thermocouple-information/thermocouple-tolerances.html']],
     }],
     ['Check continuous operation and peak excursions separately', [
       'For orders using ', astm, ', section 1.4 points to Table 6 for upper temperature recommendations. Record conductor diameter and construction, atmosphere, support, duration and cycle count. Request ratings for the actual assembly.',

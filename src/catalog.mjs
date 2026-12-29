@@ -14503,6 +14503,11 @@ export const guides = [
     readNext: ['how-thermocouples-work', 'type-k-vs-type-j-thermocouple', 'thermocouple-wire-color-code', 'grounded-vs-ungrounded-thermocouples', 'thermocouple-vs-rtd', 'how-to-test-a-thermocouple'],
     related: ['thermocouples', 'type-k', 'type-j', 'threaded-thermocouple', 'spring-loaded-thermocouple', 'surface-mount-thermocouple', 'high-temperature', 'type-c', 'multipoint-thermocouples', 'silicon-nitride-thermocouple-protection-tubes', 'micro-thermocouples'],
     terms: ['type-k-thermocouple', 'type-j-thermocouple', 'type-t-thermocouple', 'type-e-thermocouple', 'type-n-thermocouple', 'type-r-thermocouple', 'type-s-thermocouple', 'type-b-thermocouple', 'platinum-rhodium-thermocouple', 'type-c-thermocouple', 'iec-60584', 'inconel-thermocouple', 'armored-thermocouple', 'type-c-thermocouple-wire', 'mineral-insulated-thermocouple-cable'],
+    quickLinks: [
+      ['Compare types by application', '#thermocouple-types-chart'],
+      ['Check a furnace retrofit', '#furnace-input-selection'],
+      ['Compare a cold chamber specification', '#type-k-vs-type-t'],
+    ],
     sections: [
       ['Compare thermocouple types by application', 'K, J, T, N and E are common base-metal types. R, S and B use platinum-based alloys. Type C uses tungsten–rhenium alloys. Start with the instrument input, normal and peak temperatures, and process atmosphere, then check the limits of the protected assembly.', {
         anchor: 'thermocouple-types-chart',
@@ -14518,6 +14523,21 @@ export const guides = [
           [['B', thermo + 'type-b/'], 'Two platinum–rhodium legs for selected high-temperature service. Check the measurement interval, tube support and terminal head temperature.'],
           [['Type C', thermo + 'type-c/#type-c-furnace-assembly'], 'Tungsten–rhenium for specified vacuum or compatible controlled-atmosphere furnaces. Confirm the Type C input, gas or vacuum conditions through the furnace cycle and the materials at the junction.'],
         ],
+      }],
+      ['Which thermocouple types fit a furnace that runs from startup to 1300 °C?', [
+        'For an air furnace with a 200 °C startup check, a 1300 °C soak and an input supporting K, R, S and B, shortlist R and S if the order requires IEC Class 2 at both points. Check the ',
+        ['IEC class intervals and reference ranges', '/guides/thermocouple-temperature-limits/#reference-ranges'],
+        ' before comparing prices.',
+      ], {
+        anchor: 'furnace-input-selection',
+        table: [
+          ['Candidate', 'Decision for this specification'],
+          ['Type K', 'The Class 2 upper boundary is 1200 °C. The controller may display 1300 °C, but the specified class does not cover the soak.'],
+          ['Type B', 'Class 2 starts at 600 °C. A separate startup sensor would change the design and needs its own review.'],
+          ['Type R or S', 'Both cover the two points. At 1300 °C the Class 2 initial limit for either is ±3.25 °C. Preserve the installed type if the instrument and documented compensating cable already match it.'],
+        ],
+        selectionCase: 'For an existing Type S channel, ask for a Type S quote first. Send the protection tube material, unsupported length, atmosphere, ramp rate and dwell time. Have the supplier confirm contamination resistance and support at temperature.',
+        links: [['IEC 60584-1 reference functions and tolerances', 'https://webstore.iec.ch/en/publication/2521'], ['Check the conductor tolerance at another operating point', '/guides/thermocouple-accuracy/#tolerance-calculator']],
       }],
       ['Base-Metal Thermocouple Types and Alloy Pairs', [
         'A base-metal thermocouple uses a pair of conductors made from non-precious metals or alloys. Types K, J, T, N and E each have their own ',
@@ -14718,6 +14738,11 @@ export const guides = [
     readNext: ['thermocouple-installation', 'cold-junction-compensation', 'temperature-sensor-calibration', 'grounded-vs-ungrounded-thermocouples', 'thermocouple-wire-color-code', 'thermocouple-types'],
     terms: ['cold-junction-compensation', 'thermocouple-polarity', 'thermocouple-response-time'],
     answer: ['How do I test a thermocouple with a multimeter?', 'With the probe isolated from the instrument and process equipment, check continuity between its two leads. Compare lead-to-sheath continuity with the specified junction type. Then use a DC millivolt meter and a controlled temperature source to check signal polarity and response. Use a thermocouple meter or calibrator for a compensated temperature reading.'],
+    quickLinks: [
+      ['Check the DC millivolt signal', '#check-millivolt-polarity-and-response'],
+      ['Diagnose a reading that changes as the panel warms', '#warm-terminals-test'],
+      ['Find an open or drifting signal', '#thermocouple-troubleshooting'],
+    ],
     sections: [
       ['Identify the probe and isolate the measurement circuit', [
         'Record the thermocouple type, junction, ',
@@ -14741,6 +14766,20 @@ export const guides = [
           [['Tip and reference at the same temperature', '/glossary/#cold-junction-compensation'], 'Approximately 0 mV. The two reference voltages cancel when both junctions are at the same temperature.'],
         ],
         links: [['Check welder wire capacity and sample-junction acceptance', '/temperature-sensors/accessories/thermocouple-welders/#thermocouple-welder-wire-and-envelope']],
+      }],
+      ['Why does a Type K probe pass continuity but read low as the panel warms?', [
+        'A warmer reference junction reduces the raw millivolts even when the tip stays steady. On an isolated bench setup, record the temperature of the two alloy-to-copper connections together with the DC millivolts. Use the ',
+        ['NIST Type K function', nistThermocoupleReference], ' to subtract the reference voltage from the tip voltage.',
+      ], {
+        anchor: 'warm-terminals-test',
+        table: [
+          ['Tip held at 200 °C', 'Expected raw DC voltage', 'Indication with correct compensation'],
+          ['Both terminals at 25 °C', '+7.138 mV', '200 °C'],
+          ['Both terminals at 40 °C', '+6.527 mV', '200 °C'],
+        ],
+        selectionCase: 'If the raw voltage follows these values while the controller reading falls, check where the controller senses terminal temperature and where the wire changes to copper. If the isolated probe also disagrees with the reference, check immersion, polarity and the probe itself.',
+        tableNote: 'Calculated examples assume isothermal terminals and a stable tip. Use raw DC mode for this comparison. A thermocouple meter in temperature mode may already apply compensation.',
+        links: [['Check the effect of a misplaced terminal sensor', '/guides/cold-junction-compensation/#cjc-calculator'], ['TI thermocouple measurement guide, §1.3 (PDF)', 'https://www.ti.com/lit/an/sbaa274/sbaa274.pdf']],
       }],
       ['Troubleshoot open, drifting or intermittent readings', 'Record the symptom and the process conditions when it occurs. Follow the equipment isolation procedure before checking wiring or disconnecting the probe.', {
         anchor: 'thermocouple-troubleshooting',
@@ -14840,6 +14879,11 @@ export const guides = [
     readNext: ['thermocouple-types', 'thermocouple-vs-rtd'],
     terms: ['grounded-junction', 'ungrounded-junction', 'exposed-junction', 'thermocouple-response-time', 'dual-element-thermocouple', 'fine-wire-thermocouple'],
     related: ['thermocouples', 'mineral-insulated', 'dual-element-thermocouples', 'fine-wire-thermocouples', 'exposed-junction-thermocouples'],
+    quickLinks: [
+      ['Compare junctions', '#thermocouple-junction-comparison'],
+      ['Check interference between channels', '#two-grounded-probes'],
+      ['Compare response time', '#compare-junction-response-time'],
+    ],
     sections: [
       ['Compare the three junction constructions', [
         'Compare junctions in the intended process. A ',
@@ -14863,6 +14907,20 @@ export const guides = [
           [['Is the original junction type unknown?', '/guides/how-to-test-a-thermocouple/#check-conductor-continuity-and-sheath-isolation'], 'Look for the junction designation on the probe drawing or datasheet. A lead-to-sheath check on an isolated probe can help identify the connection. Compare unexpected results with the specified insulation test.'],
         ],
         links: [['Specify sheath and junction options for a mineral insulated probe', thermo + 'mineral-insulated/#mi-sheath-and-junction-selection']],
+      }],
+      ['Why does the first channel shift when a second grounded probe is connected?', [
+        'A shared input return can complete a path between two bonded sheaths at different potentials. Suspect a ground loop if the shift follows the second connection while an independent temperature reference stays steady. ',
+        ['WIKA describes the ground-loop mechanism', 'https://blog.wika.com/us/products/temperature-products/faqs-thermocouple-selection-grounded-vs-ungrounded/'],
+        ' and why separating the junction from the sheath can help.',
+      ], {
+        anchor: 'two-grounded-probes',
+        table: [
+          ['Observation on a two-zone heater', 'Decision before ordering'],
+          ['Each probe reads correctly alone', 'Check the input schematic for a common return. Verify channel-to-channel isolation and common-mode limits with the equipment supplier.'],
+          ['The shift appears with both sheaths bonded', 'Review an insulated junction or individually isolated inputs. If the process needs the original response speed, qualify the new probe under the same flow and immersion conditions.'],
+          ['Noise follows drive speed on one channel alone', 'Review cable separation, shielding and input filtering first. Changing the junction alone may leave inductive pickup unchanged.'],
+        ],
+        tableNote: 'Keep protective earth and safety interlocks intact. Use approved isolation procedures for any wiring changes. A differential input can still share a common reference with adjacent channels.',
       }],
       [
         "Grounded Thermocouple Compatibility: Differential, Common-Mode and Protection Limits",
@@ -15492,6 +15550,8 @@ export const guides = [
     quoteProduct: 'rtd',
     description: 'Identify Pt100 2-, 3- and 4-wire leads, Pt1000 input settings and dual-element RTD circuits. Match sensor lead groups to the instrument terminal diagram.',
     quickLinks: [
+      ['Diagnose an open three-wire RTD', '#pt100-open-lead'],
+      ['Enter three measured resistances', '#pt100-three-wire-meter-readings'],
       ['Go to the four-wire current and sense diagram', '#four-wire-pt100-wiring'],
       ['Check Pt1000 wiring and the input setting', '#pt1000-wiring-and-input-setting'],
       ['Identify dual-element or duplex RTD circuits', '#dual-element-rtd-wiring'],
@@ -15628,6 +15688,17 @@ export const guides = [
         ],
         links: [['Look up nominal Pt100 resistance by temperature', pt100ResistanceChart]],
       }],
+      ['Which wire is open on a three-wire Pt100?', 'With the circuit safely isolated and all three leads disconnected, measure all three pairs. With one finite reading and two open readings, trace the branch shared by the two open paths. The test cannot always locate the break inside that branch.', {
+        anchor: 'pt100-open-lead',
+        table: [
+          ['Meter result at room temperature', 'What this suggests', 'Next check'],
+          ['A1–A2 reads about 1 Ω', 'The two leads on one end still connect. Both paths through the element are open.', 'Check the B terminal and return cable. An open element gives the same pattern.'],
+          ['A1–B reads about 110 Ω', 'The element conducts. The common lead in both open readings is A2.', 'Check A2 at the head and the extension splice. Reverse A1 and A2 in this example if A2–B is the finite pair.'],
+          ['All three pairs are finite', 'A complete break is unlikely during this test. Unequal contacts may still bias the channel.', 'Compare the three paths below at a stable temperature.'],
+        ],
+        tableNote: 'Here A1 and A2 connect to the same end of a single element. Confirm the terminal map and meter range first. OL means overrange and must never be entered as 0 Ω.',
+        links: [['TI RTD wiring arrangements, Figure 1-3 (PDF)', 'https://www.ti.com/lit/an/sbaa275/sbaa275.pdf']],
+      }],
       ['Example meter readings for a three-wire Pt100', [
         'For a disconnected nominal ',
         ['IEC 60751 Pt100', '/glossary/#iec-60751'],
@@ -15702,6 +15773,11 @@ export const guides = [
     readNext: ['pt100-vs-pt1000', 'pt100-wiring-diagram', 'temperature-sensor-calibration'],
     terms: ['iec-60751', 'pt100-tolerance-class', 'rtd-self-heating'],
     answer: ['What is the resistance of a Pt100 at 0 °C, 25 °C and 100 °C?', 'An IEC 60751 Pt100 element has a nominal resistance of 100.00 Ω at 0 °C, 109.73 Ω at 25 °C and 138.51 Ω at 100 °C. These values describe the platinum element. Lead resistance and the element tolerance affect a meter reading.'],
+    quickLinks: [
+      ['Find ohms by temperature', '#pt100-resistance-table'],
+      ['Convert ohms to °C', '#pt100-inverse'],
+      ['Check a 100 Ω curve before replacement', '#pt100-curve-identification'],
+    ],
     sections: [
       ['Pt100 RTD Resistance Table', [
         'The quick table shows Celsius and equivalent Fahrenheit points. The complete table lists nominal element resistance in 1 °C increments calculated using the Callendar–Van Dusen relationship for the ',
@@ -15722,6 +15798,22 @@ export const guides = [
         answer: 'Enter zero series resistance for a reading already corrected by the instrument. For an uncompensated measurement, subtract only the known resistance outside the element.',
         tableNote: 'Both conversions use the IEC 60751 Callendar–Van Dusen equation including the additional term below zero. The inverse uses numerical bisection. Displayed digits do not establish measurement accuracy.',
         links: [['Estimate two-wire lead error at a known temperature', '/temperature-sensors/rtd/#pt100-lead-error']],
+      }],
+      ['Which 100 ohm platinum RTD chart matches my instrument?', [
+        'Check the curve code on both the probe record and the input module. Two platinum sensors can agree at the ice point and differ at process temperature. Compare the ',
+        ['WIKA 385 table (°C)', 'https://blog.wika.com/us/files/2019/04/pt100-385.pdf'],
+        ' with the ', ['Thermometrics 0.00392 table (°F)', 'https://thermometricscorp.com/PDFs/100-ohm-plt-rtd-0.00392-in-F.PDF'],
+        ' at the same physical temperatures.',
+      ], {
+        anchor: 'pt100-curve-identification',
+        table: [
+          ['Reference point', 'IEC 60751 (385)', '0.00392 curve'],
+          ['0 °C / 32 °F', '100.00 Ω', '100.00 Ω'],
+          ['100 °C / 212 °F', '138.51 Ω', '139.20 Ω'],
+        ],
+        selectionCase: 'With no lead error, a 385 input interprets 139.20 Ω as about 101.83 °C. A zero adjustment at the ice point would leave that +1.83 °C mismatch at 100 °C. Check the input curve before ordering a replacement.',
+        tableNote: 'For an unknown probe, compare against a traceable reference at two separated points within its rating. Account for lead resistance, self-heating and measurement uncertainty before attributing a difference to the curve.',
+        links: [['Check the complete measurement chain', '/guides/temperature-sensor-calibration/']],
       }],
       ['How to Read the Pt100 Resistance Chart', [
         'Use the stabilized element temperature to look up its nominal resistance. For a two-wire reading, subtract any known total lead resistance before comparing it with the table. A nominal Pt100 at 100 °C with 2.00 Ω total lead resistance would read about 140.51 Ω at the meter. See the ',
@@ -15912,7 +16004,16 @@ export const guides = [
     readNext: ['type-k-vs-type-j-thermocouple', 'thermocouple-types'],
     terms: ['thermocouple-polarity', 'thermocouple-extension-wire', 'thermocouple-connection-head', 'iec-60584-3', 'type-j-thermocouple-wire', 'type-k-thermocouple-wire', 'type-t-thermocouple-wire', 'type-n-thermocouple-wire', 'type-e-thermocouple-wire', 'type-s-thermocouple-compensating-wire', 'pcb-thermocouple-connector', 'thermocouple-selector-switch', 'uhv-loop-thermocouple-feedthrough', 'high-temperature-thermocouple-connector'],
     answer: ['What color is the negative thermocouple wire?', 'For Types K, J, T, E and N, the negative conductor is red under US ANSI/ASTM conventions and white under IEC 60584-3. Check the marked thermocouple type, the applicable standard and the instrument terminals before wiring.'],
+    quickLinks: [
+      ['Identify a pair by color', '#identify-wire-colors'],
+      ['Compare US and IEC colors', '#thermocouple-wire-colors'],
+    ],
     sections: [
+      ['Which thermocouple uses red and yellow or red and white wires?', 'Under US ANSI/ASTM conventions, yellow (+) with red (−) indicates Type K, while white (+) with red (−) indicates Type J. Under IEC, white is the negative conductor for all five types below. Read the two insulated conductors inside the jacket.', {
+        anchor: 'identify-wire-colors', tool: 'wireColors',
+        tableNote: 'This lookup covers K, J, T, E and N only. Colors can fade and older national codes differ. If the pair is unmarked, confirm the alloy pair from a traceable cable record or replace the unidentified section before commissioning.',
+        links: [['ASTM E230/E230M, §1.3 on US insulation colors', 'https://store.astm.org/e0230_e0230m-23.html'], ['OMEGA ANSI and IEC color chart (PDF)', 'https://assets.omega.com/landing-pages/colorcodes/tc_colorcodes.pdf']],
+      }],
       ['US and IEC conductor colors', [
         'The chart compares insulated conductor colors. Jacket colors vary with cable grade and standard. Use the documented convention, such as ',
         ['IEC 60584-3', '/glossary/#iec-60584-3'],
@@ -16086,6 +16187,11 @@ export const guides = [
     readNext: ['thermocouple-types', 'thermocouple-wire-color-code', 'grounded-vs-ungrounded-thermocouples'],
     terms: ['type-k-thermocouple', 'type-j-thermocouple', 'iec-60584'],
     answer: ['When should I choose Type K or Type J?', 'Choose the thermocouple type required by the instrument, then verify the probe assembly against the process. Type K is commonly considered for higher-temperature service. Type J often suits compatible equipment with an existing Type J input. Its iron conductor needs protection in conditions that promote oxidation or corrosion.'],
+    quickLinks: [
+      ['Compare alloys and wiring', '#type-k-type-j-comparison'],
+      ['Calculate the wrong-input error', '#kj-input-error'],
+      ['Review a replacement', '#switching-thermocouple-types'],
+    ],
     sections: [
       ['Compare the alloys and installation', 'K and J generate different thermoelectric voltages at the same temperature. Check the conductor combination and complete signal chain when selecting a replacement.', {
         anchor: 'type-k-type-j-comparison',
@@ -16098,6 +16204,20 @@ export const guides = [
           [['Output at 100 °C with a 0 °C reference', nistThermocoupleReference], '4.096 mV', '5.269 mV'],
         ],
         tableNote: 'The voltage values are NIST ITS-90 reference values at the stated measuring and reference temperatures. The installed circuit also depends on correct polarity and reference-junction compensation.',
+      }],
+      ['What happens if a Type K probe is connected to a Type J input?', [
+        'At a 200 °C tip and 25 °C terminals, the K probe supplies about 7.138 mV. A J input with its own cold-junction compensation would indicate about 157.35 °C. At room temperature with the tip and terminals both at 25 °C, the same mismatch can go unnoticed.',
+      ], {
+        anchor: 'kj-input-error', tool: 'kjMismatch',
+        table: [
+          ['Actual tip with terminals at 25 °C', 'K probe on J input', 'J probe on K input'],
+          ['25 °C', '25.00 °C', '25.00 °C'],
+          ['100 °C', '83.46 °C', '121.76 °C'],
+          ['200 °C', '157.35 °C', '258.54 °C'],
+        ],
+        selectionCase: 'A low indication can keep a heater energized past the intended temperature. Verify the configured input and test the full channel at a known working point before enabling heat. A fixed offset cannot correct this error across the span.',
+        tableNote: 'The model assumes matching probe wire up to isothermal input terminals. It subtracts the probe reference EMF, adds the input type’s reference EMF and inverts the input curve. Mixed extension alloys, drift and controller limits require separate checks.',
+        links: [['NIST ITS-90 thermocouple reference data', 'https://srdata.nist.gov/its90/main/'], ['Convert a signal for a correctly configured channel', '/calculators/thermocouple/']],
       }],
       ['Check the working range of the assembled probe', 'Reference tables describe the voltage–temperature relationship of the alloy pair. The usable range depends on wire diameter, sheath, insulation, junction, protection and atmosphere. Include continuous and peak temperatures, duration and thermal cycling when asking for a range.'],
       ['Match the process atmosphere', 'Assess moisture, oxidation and contaminants when using iron-based Type J. Type K performance also depends on atmosphere and protection, especially at elevated temperatures. Share the operating environment and any existing probe failure so the sheath and installation can be reviewed.'],
