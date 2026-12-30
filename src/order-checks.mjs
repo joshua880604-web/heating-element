@@ -269,7 +269,7 @@ export const orderChecks = new Map([
   ['surface-mount-thermocouple', {
     anchor: 'stationary-surface-mount-choice',
     check: 'Locate the junction relative to a fixed feature. A wider pad can shift it across a steep surface gradient.',
-    record: 'Contact footprint and junction coordinates on the mounting surface',
+    record: 'Spot check or continuous duty, contact footprint, junction coordinates and surface speed if moving',
   }],
   ['handheld-thermocouple-probes', {
     anchor: 'handheld-probe-meter-match',
@@ -954,7 +954,7 @@ export const orderChecks = new Map([
   ['self-adhesive-thermocouples', {
     anchor: 'adhesive-thermocouple-junction-offset',
     check: 'Locate the junction inside the patch before centering it. An asymmetric pad can put the sensing point beside the feature.',
-    record: 'Target boundaries, patch orientation and junction location on the backing',
+    record: 'Target boundaries and bondable length from one datum, pad orientation, junction offset and placement tolerance',
   }],
   ['reference-thermometers', {
     anchor: 'reference-comparison-guard-band',
@@ -1339,7 +1339,7 @@ export const orderChecks = new Map([
   ['inconel-thermocouples', {
     anchor: 'inconel-600-material-identity-and-probe-temperature',
     check: 'Identify the conductors separately from the sheath. The same outer alloy can enclose a different thermocouple pair.',
-    record: 'Sheath grade, thermocouple pair designation and receiving input configuration',
+    record: 'Separate sheath and braid callouts, tip-to-transition length and hot zone beyond the mounting face',
   }],
   ['low-density-cartridge-heaters', {
     anchor: 'low-density-cartridge-cold-ends',
@@ -1379,7 +1379,7 @@ export const orderChecks = new Map([
   ['cartridge-heaters-with-controllers', {
     anchor: 'cartridge-heater-zone-count',
     check: 'Group only heaters that can share a measurement and control action. A common sensor can miss a locally unloaded cartridge.',
-    record: 'Zone map with sensor positions, branch loads and separate protection needs',
+    record: 'Zone map with branch loads, separate protection and a list of existing parts versus parts to quote',
   }],
   ['type-s-thermocouple-compensating-wire', {
     anchor: 'type-s-transition-limit',

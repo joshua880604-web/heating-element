@@ -11,7 +11,7 @@ export const alloyAndCfEvidence = [
       ['Special Metals publication SMC-027, September 2008', alloySource],
       ', identifies INCONEL alloy 600 as UNS N06600 / W.Nr. 2.4816. Its chemistry table and typical physical constants describe the material; they do not qualify a finished temperature probe for a process.',
     ], {
-      anchor: 'inconel-600-material-identity-and-probe-temperature',
+      anchor: 'inconel-600-material-identity-and-probe-temperature', quickAnswer: true,
       table: [
         ['Alloy source field or probe check', 'How to use it in a replacement specification'],
         ['Specific sheath alloy', 'The source identifies alloy 600 as UNS N06600 / W.Nr. 2.4816. Request the actual sheath material designation, applicable purchase specification and traceable material documentation. A trade-family name alone does not identify every alloy grade or the delivered tube condition.'],

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="486" viewBox="0 0 840 486" role="img" aria-labelledby="title desc">
+  <title id="title">Will the entire patch fit on the surface?</title>
+  <desc id="desc">Two bond lengths on the same scale. On 24 mm the latest patch start is 4 mm, so the junction only reaches 8 mm. On 30 mm a 9 mm start puts the junction at 13 mm inside the 10 to 16 mm target.</desc>
+  <defs>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 10 0" stroke="#b96327" stroke-width="2"/></pattern>
+    <g id="target"><rect x="288" y="-19" width="132" height="90" fill="#ffedcb"/><rect x="288" y="-19" width="132" height="90" fill="url(#hatch)"/></g>
+    <g id="pad">
+      <rect width="440" height="40" rx="4" y="5" fill="#d9edf6" fill-opacity=".85" stroke="#164664" stroke-width="3"/>
+      <path d="M440 20H505M440 30H505" stroke="#164664" stroke-width="3"/>
+      <circle cx="88" cy="25" r="10" fill="#153c56" stroke="#fff" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="840" height="486" fill="#fff"/>
+  <g fill="#13354a" font-family="Arial, sans-serif" font-size="23">
+    <text x="30" y="44" font-weight="bold" font-size="28">Will the entire patch fit on the surface?</text>
+    <rect x="32" y="65" width="30" height="23" fill="url(#hatch)"/>
+    <text x="76" y="85" font-size="21">Target 10–16 mm</text><circle cx="312" cy="77" r="9"/>
+    <text x="331" y="85" font-size="21">Junction 4 mm from left edge</text><text x="665" y="85" font-size="21">Pad 20 mm</text>
+    <g transform="translate(0,164)">
+      <text x="34" y="-38" fill="#a04519" font-weight="bold">A · 24 mm available · junction falls short</text>
+      <rect x="68" width="528" height="50" fill="#d6e1e7"/><use href="#target"/><use href="#pad" x="156"/>
+      <path d="M68 -10V76M596 -10V76M156 47V76M244 36V76" fill="none" stroke="#164664" stroke-width="2"/>
+      <g text-anchor="middle"><text x="68" y="100">0</text><text x="156" y="100">4</text><text x="244" y="100" fill="#a04519" font-weight="bold">8</text><text x="596" y="100">24 mm</text></g>
+    </g>
+    <g transform="translate(0,348)">
+      <text x="34" y="-38" fill="#006456" font-weight="bold">B · 30 mm available · junction centered</text>
+      <rect x="68" width="660" height="50" fill="#d6e1e7"/><use href="#target"/><use href="#pad" x="266"/>
+      <path d="M68 -10V76M728 -10V76M266 47V76M354 36V76M706 47V76" fill="none" stroke="#164664" stroke-width="2"/>
+      <g text-anchor="middle"><text x="68" y="100">0</text><text x="266" y="100">9</text><text x="354" y="100" fill="#006456" font-weight="bold">13</text></g>
+      <text x="702" y="100" text-anchor="end">29</text><text x="720" y="100">30 mm</text>
+    </g>
+  </g>
+</svg>

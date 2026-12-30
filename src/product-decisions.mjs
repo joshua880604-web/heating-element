@@ -513,9 +513,9 @@ export const decisions = new Map([
   }],
   ['inconel-thermocouples', {
     anchor: 'inconel-600-material-identity-and-probe-temperature',
-    question: 'Does an Inconel 600 sheath identify the thermocouple input type?',
-    answer: 'No. The sheath surrounds the sensing conductors. A material marking on the tube cannot identify the thermoelectric pair or the required extension cable.',
-    example: 'If the drawing calls for alloy 600 but the instrument channel is Type N, request separate confirmation of the sheath grade, conductor pair and extension designation. Verify polarity and junction construction before comparing the replacement signal with the old probe.',
+    question: 'Can I replace a probe marked “Inconel 600” without knowing the thermocouple type?',
+    answer: 'Confirm the thermocouple type first. Alloy 600 can describe the metal sheath or a protective braid on the leads. Neither marking identifies the sensing pair. Match the input type, junction construction, sheath grade and installed geometry before accepting a replacement.',
+    example: 'An old drawing says “Type K, Ø6 mm, Inconel.” A proposed spare says “Type K, Inconel overbraid.” Only the input type matches so far. Request the tube alloy, diameter tolerance, mounting reference and transition drawing before releasing the order.',
   }],
   ['stainless-steel-tubular-heaters', {
     anchor: 'tempco-tubular-stainless-sheath',

@@ -31,7 +31,7 @@ const reviews = {
 };
 
 export function reviewFor(product) {
-  const review = reviews[quoteFamilyFor(product).id];
+  const review = product.inquiryReview ?? reviews[quoteFamilyFor(product).id];
   if (!review) throw new Error('Missing inquiry guidance for ' + product.id);
   return review;
 }

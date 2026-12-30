@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="486" viewBox="0 0 840 486" role="img" aria-labelledby="title desc">
+  <title id="title">Two jaws, two feedback loops</title>
+  <desc id="desc">Each process sensor measures its own jaw. At 230 volts zone A switches two parallel 300 W cartridges. Zone B switches one 450 W cartridge. This is a functional example, not a wiring diagram.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 11 5 0 10Z" fill="#194764"/></marker>
+    <marker id="return" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 11 5 0 10Z" fill="#007568"/></marker>
+    <g id="loop">
+      <rect x="26" width="788" height="156" rx="12" fill="#f1f6f8"/>
+      <rect x="97" y="25" width="109" height="54" rx="6" fill="#194764"/>
+      <rect x="270" y="25" width="124" height="54" rx="6" fill="#194764"/>
+      <g fill="#fff" text-anchor="middle"><text x="152" y="60">PID</text><text x="332" y="60">Switch</text></g>
+      <path d="M206 52H268" fill="none" stroke="#194764" stroke-width="3" marker-end="url(#arrow)"/>
+      <path d="M394 52H454" fill="none" stroke="#194764" stroke-width="3" marker-end="url(#arrow)"/>
+      <rect x="458" y="15" width="166" height="82" rx="8" fill="#f6e6d6" stroke="#b47033" stroke-width="2"/>
+      <path d="M540 97V125H152V80" fill="none" stroke="#007568" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#return)"/>
+      <circle cx="540" cy="97" r="7" fill="#007568"/>
+      <rect x="211" y="110" width="273" height="31" fill="#f1f6f8"/>
+      <text x="348" y="133" text-anchor="middle" fill="#006456">Jaw sensor feedback</text>
+    </g>
+  </defs>
+  <rect width="840" height="486" fill="#fff"/>
+  <g fill="#13354a" font-family="Arial, sans-serif" font-size="23">
+    <text x="30" y="44" font-weight="bold" font-size="28">Two jaws, two feedback loops</text>
+    <g transform="translate(0,68)">
+      <use href="#loop"/>
+      <text x="48" y="61" font-weight="bold" font-size="30">A</text>
+      <g fill="#a04519"><rect x="475" y="25" width="132" height="26" rx="13"/><rect x="475" y="59" width="132" height="26" rx="13"/></g>
+      <g fill="white" font-size="20" text-anchor="middle"><text x="541" y="45">300 W</text><text x="541" y="79">300 W</text></g>
+      <text x="651" y="50" font-weight="bold">600 W</text><text x="651" y="82">≈ 2.61 A</text>
+    </g>
+    <g transform="translate(0,238)">
+      <use href="#loop"/>
+      <text x="48" y="61" font-weight="bold" font-size="30">B</text>
+      <rect x="475" y="40" width="132" height="30" rx="15" fill="#a04519"/>
+      <text x="541" y="62" text-anchor="middle" font-size="20" fill="white">450 W</text>
+      <text x="651" y="50" font-weight="bold">450 W</text><text x="651" y="82">≈ 1.96 A</text>
+    </g>
+    <text x="30" y="432" font-weight="bold">230 V per heater  ·  1,050 W total at full output</text>
+    <text x="30" y="464" font-size="20">Function only. Power feeds and protective circuits are omitted.</text>
+  </g>
+</svg>

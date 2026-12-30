@@ -31,6 +31,10 @@ Before release, check the arithmetic at a boundary and at a second operating poi
 
 | Search task | Destination and scope |
 | --- | --- |
+| Match a cartridge heater with controller | [Heater and controller](https://heatthermo.com/heating-elements/cartridge-heaters/with-controller/) covers zone loads and quotation scope. Refer instrument-only selection to PID controllers and embedded junction orders to cartridges with thermocouples. |
+| Replace an Inconel thermocouple | [Sheathed probe](https://heatthermo.com/thermocouples/mineral-insulated/inconel/) covers alloy 600, sheath identity and transition clearance. Keep cable insulation, general MI routing and Type K curves with their existing pages. |
+| Compare surface thermocouple mounts | [Surface family](https://heatthermo.com/thermocouples/surface-mount/) covers surface mount and contact selection. Route handheld spot checks, moving rolls, clamps and specific attachments to their own products. |
+| Position a stick-on thermocouple | [Self-adhesive sensor](https://heatthermo.com/thermocouples/surface-mount/self-adhesive/) covers backing fit, junction location and bonding limits. Disambiguate adhesive compounds in the FAQ. |
 | Specify a high accuracy thermocouple | [Industrial thermocouples](https://heatthermo.com/thermocouples/#specify-accuracy) collects the operating interval, channel limit, calibration evidence and fit. Keep the family title and H1. |
 | Check Type K, J or T thermocouple accuracy | [Accuracy guide](https://heatthermo.com/guides/thermocouple-accuracy/) owns IEC calculations, accuracy charts and channel budgets. The type pages cover assembly and installation. |
 | Explain the thermocouple working principle | [Working principle](https://heatthermo.com/guides/how-thermocouples-work/) illustrates the voltage difference and junction position. The Type K chart owns voltage lookup, including Fahrenheit setpoints and the printable PDF. |

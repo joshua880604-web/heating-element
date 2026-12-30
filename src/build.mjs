@@ -772,16 +772,17 @@ function workedExample({ title, text, sources = [] }) {
   </div>`;
 }
 
-function referenceSection([title, copy, { kicker, answer, decisionExample, referenceHeading, referenceDetail, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool, tool } = {}], className = '', answerSource, example) {
+function referenceSection([title, copy, { kicker, answer, quickAnswer, decisionExample, referenceHeading, referenceDetail, table, tableNote, selectionCase, diagram, drawing, anchor, aliases = [], links, download, chart, chartLink, finClearanceCheck, projectionCheck, sizingTool, sizingAfter, tool } = {}], className = '', answerSource, example) {
   const evidence = className === 'product-selection' && decisionEvidence.get(anchor);
   const paragraph = Array.isArray(copy) ? copy.map(referenceText).join('') : escape(copy);
-  return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}${kicker ? `<p class="eyebrow">${escape(kicker)}</p>` : ''}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${escape(answer)}</p>` : ''}${answerSource ? `
+  const label = quickAnswer ? '<span class="guide-answer-label">Quick Answer</span>' : '';
+  return `<section${className ? ` class="${className}"` : ''}${anchor ? ` id="${escape(anchor)}"` : ''}>${aliases.map(alias => `<span id="${escape(alias)}" aria-hidden="true"></span>`).join('')}${kicker ? `<p class="eyebrow">${escape(kicker)}</p>` : ''}<h2>${escape(title)}</h2>${answer ? `<p class="reference-answer">${label}${escape(answer)}</p>` : ''}${answerSource ? `
     <p class="decision-evidence">${answerSource.map(referenceText).join('')}</p>` : ''}${decisionExample ? `
     <p class="decision-example">${escape(decisionExample)}</p>` : ''}${referenceHeading ? `
     <h3>${escape(referenceHeading)}</h3>` : ''}${referenceDetail ? `
     <p>${escape(referenceDetail)}</p>` : ''}<p>${paragraph}</p>
     ${evidence ? `<p class="decision-evidence">${evidence.map(referenceText).join('')}</p>
-    ` : ''}${tool ? guideTool(tool) : ''}${sizingTool ? sizingForm(sizingTool) : ''}${drawing ? `<figure class="reference-diagram reference-drawing">
+    ` : ''}${tool ? guideTool(tool) : ''}${sizingTool && !sizingAfter ? sizingForm(sizingTool) : ''}${drawing ? `<figure class="reference-diagram reference-drawing">
       <img src="${escape(drawing.src)}" width="${drawing.width}" height="${drawing.height}" loading="lazy" decoding="async" alt="${escape(drawing.alt)}">
       <figcaption>${escape(drawing.caption)} <a href="${escape(drawing.src)}">View full-size drawing</a>${drawing.download ? ` · <a href="${escape(drawing.download[1])}" download>${escape(drawing.download[0])}</a>` : ''}</figcaption>
     </figure>
@@ -789,7 +790,7 @@ function referenceSection([title, copy, { kicker, answer, decisionExample, refer
     <div class="actions" id="${escape(anchor)}-dataset">${btn(chartLink[0], chartLink[1], 'secondary')}</div>` : ''}${selectionCase ? `
     <p>${escape(selectionCase)}</p>` : ''}${tableNote ? `
     <p class="reference-note">${escape(tableNote)}</p>` : ''}
-    ${example ? workedExample(example) : ''}${diagram ? `<figure class="reference-diagram">
+    ${sizingTool && sizingAfter ? sizingForm(sizingTool) : ''}${example ? workedExample(example) : ''}${diagram ? `<figure class="reference-diagram">
       <pre aria-hidden="true">${escape(diagram[1].join('\n'))}</pre>
       <figcaption>${escape(diagram[0])}</figcaption>
     </figure>` : ''}${links ? `
