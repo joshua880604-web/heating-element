@@ -1354,6 +1354,29 @@ const thermocoupleClassRange = ([minimum, maximum]) => `${minimum} to ${maximum}
 const thermocoupleToleranceAnchor = 'iec-thermocouple-tolerance';
 const thermocoupleToleranceStandard = ['IEC 60584-1', '/glossary/#iec-60584'];
 
+const thermocoupleAccuracyOrder = [
+  'How to specify a high accuracy thermocouple for your application',
+  'State the largest permitted error at each critical temperature and identify the equipment covered by that limit. A probe certificate alone cannot establish the accuracy of an installed controller, extension cable and probe together.',
+  {
+    anchor: 'specify-accuracy',
+    table: [
+      ['RFQ field', 'Freezer alarm example', 'Ask the supplier to confirm'],
+      ['Limit', 'Rack air at −80 °C, ±0.5 °C for the full channel', 'Which parts the limit covers, including cold junction compensation.'],
+      ['Range', 'Existing Type T input, −90 to −60 °C', 'Alloy, standard and class over this range. Is extra testing needed?'],
+      ['Probe fit', 'Through-wall probe, insulated junction, TX extension pair', 'Depth, sheath diameter, seal and wire exit on the drawing. Check cable limits along its route.'],
+      ['Test data', 'Requested points at −90, −80 and −60 °C', 'Serial numbers of parts tested together, deviations, uncertainty, corrections and acceptance rule.'],
+    ],
+    selectionCase: 'Would a Type T Class 3 certificate be enough? At −80 °C the IEC initial limit is ±1.2 °C. For the ±0.5 °C alarm example, request evidence for the complete channel at the alarm point before approving the quote. If the controller cannot apply the required corrections, review the input and sensor choice together.',
+    tableNote: 'Illustrative purchase requirements. Include the controller model, wiring sketch, probe dimensions and quantity. Ask which calibration points and documentation can be supplied before placing an order.',
+    links: [
+      ['Check the IEC allowance at your temperature', '/guides/thermocouple-accuracy/#tolerance-calculator'],
+      ['Review Type T installation in a freezer', '/thermocouples/type-t/'],
+      ['Compare sensor options if the input can change', '/guides/thermocouple-vs-rtd/'],
+      ['Send the required limits and drawing for engineering review', '/request-a-quote/?product=thermocouples#engineering-rfq'],
+    ],
+  },
+];
+
 const thermocoupleFamilyTolerance = [
   'Thermocouple Tolerance Class Ranges',
   [
@@ -5410,6 +5433,7 @@ const referenceEntries = [
   ['high-temperature-cartridge-heaters', tempcoHighTempCartridgeLeadLimitsReference],
 
   ...thermocoupleReferences,
+  ['thermocouples', thermocoupleAccuracyOrder],
   ['thermocouples', thermocoupleFamilyReference],
   ['thermocouples', thermocoupleFamilyTolerance],
   ...thermocoupleToleranceReferences,

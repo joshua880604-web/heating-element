@@ -1152,12 +1152,23 @@ ${callout('Working on an OEM project?', 'Share the equipment and operating condi
 const guideCalculators = {
   tolerance: {
     title: 'Thermocouple tolerance calculator',
-    instructions: 'Select the IEC 60584-1 class ordered for new thermocouple conductors. Enter the measuring junction temperature in °C. The result excludes the extension wire, readout and installation.',
+    instructions: 'Choose the ordered IEC 60584-1 class. For a channel check, enter error bounds as magnitudes in °C at the same operating point. Enter zero only for a known zero contribution, such as an absent extension pair. If a bound is unknown, use the conductor check alone.',
+    example: ['Load 500 °C oven example', { sensorType: 'K', grade: '1', point: 500, scope: 'included', target: 3, extension: 0.6, instrument: 0.5, cjc: '' }],
     quoteHint: 'Attach the specified class, full operating interval and required calibration points.',
     fields: `
       <label>Thermocouple type<select name="sensorType">${['K','J','T','E','N','R','S','B'].map(t => `<option value="${t}">Type ${t}</option>`).join('')}</select></label>
       <label>IEC class<select name="grade"><option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option></select></label>
-      <label class="full">Temperature (°C)<input name="point" type="number" step="0.001" value="500" required></label>`,
+      <label>Measuring junction (°C)<input name="point" type="number" step="0.001" value="500" required></label>
+      <label>Check<select name="scope">
+        <option value="conductor">Conductor only</option>
+        <option value="included">Channel · input includes CJC</option>
+        <option value="separate">Channel · separate CJC</option>
+      </select></label>
+      <label hidden>Channel limit ± (°C)<input name="target" type="number" min="0.001" step="0.001" required disabled></label>
+      <label hidden>Extension pair ± (°C)<input name="extension" type="number" min="0" step="0.001" required disabled></label>
+      <label hidden>Instrument input ± (°C)<input name="instrument" type="number" min="0" step="0.001" required disabled></label>
+      <label hidden>Cold junction compensation ± (°C)<input name="cjc" type="number" min="0" step="0.001" required disabled></label>
+      <span class="form-hint full">CJC means cold junction compensation. Check the input specification to avoid counting it twice.</span>`,
   },
   'sensor-choice': {
     title: 'RTD vs thermocouple selection check',

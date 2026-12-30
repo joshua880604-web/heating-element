@@ -1,7 +1,7 @@
 import { heaterOhms, compareRtdLeads, waterLoad, litersPerUsGallon } from './guide-calculations.js';
-import { iecTolerance, calibrationCheck, sensorScreen } from './measurement-checks.js';
+import { iecTolerance, channelBudget, calibrationCheck, sensorScreen } from './measurement-checks.js';
 import { junctionError } from './cold-junction.js';
-import { referenceMillivolts, referenceTemperatureC, thermocoupleRangesC } from './thermocouple-reference.js';
+import { referenceMillivolts, convertReading, thermocoupleRangesC } from './thermocouple-reference.js';
 
 const form = document.querySelector('[data-calculator]');
 const output = form.querySelector('output');
@@ -24,16 +24,18 @@ function thermocoupleConversion() {
   const millivoltsToTemperature = inputs.namedItem('mode').value === 'temperature';
   const unit = fahrenheit ? '°F' : '°C';
   const fromCelsius = fahrenheit ? toFahrenheit : value => value;
-  const coldMv = referenceMillivolts(type, fahrenheit ? toCelsius(cold) : cold);
+  const coldC = fahrenheit ? toCelsius(cold) : cold;
+  const coldMv = referenceMillivolts(type, coldC);
   const [min, max] = thermocoupleRangesC[type];
   const temperatureRange = `${temperatureFormat.format(fromCelsius(min))} to ${temperatureFormat.format(fromCelsius(max))} ${unit}`;
   if (!Number.isFinite(coldMv)) return { message: `Enter a reference junction temperature within ${temperatureRange} for Type ${type}.` };
 
   let message;
   if (millivoltsToTemperature) {
-    const tipC = referenceTemperatureC(type, reading + coldMv);
+    const { temperature: tipC, printedMinimum } = convertReading(type, reading, coldC);
     if (!Number.isFinite(tipC)) return { message: `This measured voltage is outside the Type ${type} reference curve for the entered cold-junction temperature. Check the value and polarity.` };
     message = `Nominal Type ${type} tip temperature: ${temperatureFormat.format(fromCelsius(tipC))} ${unit}.`;
+    if (printedMinimum) message += ' This is the rounded lower endpoint of the Type K table. Verify raw measurements at the limit.';
   } else {
     const hotMv = referenceMillivolts(type, fahrenheit ? toCelsius(reading) : reading);
     if (!Number.isFinite(hotMv)) return { message: `Enter a Type ${type} tip temperature within ${temperatureRange}.` };
@@ -211,10 +213,20 @@ function toleranceCheck() {
   const grade = Number(inputs.namedItem('grade').value);
   const point = inputs.namedItem('point').valueAsNumber;
   const limit = iecTolerance(type, grade, point);
-  return {
-    message: `Initial Type ${type} Class ${grade} tolerance at ${point} °C = ±${Number(limit.toFixed(7))} °C (±${Number((1.8 * limit).toFixed(8))} °F difference).`,
-    details: ['IEC 60584-1:2013 thermocouple tolerance, excluding the rest of the circuit'],
-  };
+  const scope = inputs.namedItem('scope').value;
+  const initial = `Initial Type ${type} Class ${grade} tolerance at ${point} °C = ±${Number(limit.toFixed(7))} °C (±${Number((1.8 * limit).toFixed(8))} °F difference).`;
+  const details = ['IEC 60584-1:2013 initial conductor tolerance'];
+  if (scope === 'conductor') return { message: initial + ' The rest of the channel is excluded.', details };
+  const [target, extension, instrument] = ['target', 'extension', 'instrument'].map(numeric);
+  const cjc = scope === 'separate' ? numeric('cjc') : 0;
+  const { total, remaining } = channelBudget(limit, target, extension, instrument, cjc);
+  const compensation = scope === 'separate' ? `separate CJC ±${cjc} °C` : 'CJC included in input';
+  const balance = remaining < 0 ? `Exceeds the allowance by ${-remaining} °C.`
+    : remaining === 0 ? 'No allowance remains.' : `${remaining} °C remains for other effects.`;
+  const message = [initial, `Worst-case sum ±${total} °C against ±${target} °C. ${balance}`,
+    'Excludes drift and installation effects. Verify the installed channel before acceptance.'].join('\n');
+  details.push(`Extension ±${extension} °C, input ±${instrument} °C, ${compensation}.`);
+  return { message, details };
 }
 
 function sensorChoice() {
@@ -364,6 +376,22 @@ if (calculate === waterHeating) {
 function showQuoteAction(visible) {
   quoteLink.hidden = !visible;
   if (quoteHint) quoteHint.hidden = !visible;
+}
+
+if (calculate === toleranceCheck) {
+  const scope = inputs.namedItem('scope');
+  function updateBudgetFields() {
+    for (const name of ['target', 'extension', 'instrument', 'cjc']) {
+      const field = inputs.namedItem(name);
+      field.disabled = scope.value === 'conductor' || (name === 'cjc' && scope.value !== 'separate');
+      field.closest('label').hidden = field.disabled;
+    }
+    // Changing the CJC convention changes the meaning of the input bound.
+    inputs.namedItem('instrument').value = '';
+    inputs.namedItem('cjc').value = '';
+  }
+  scope.addEventListener('change', updateBudgetFields);
+  updateBudgetFields();
 }
 
 // These two tools start with worked values even before the example button is used.

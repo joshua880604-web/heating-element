@@ -1,4 +1,4 @@
-import { iecClasses } from '../public/measurement-checks.js';
+import { iecClasses, iecTolerance } from '../public/measurement-checks.js';
 
 function classRule(rule) {
   if (!rule) return '—';
@@ -14,14 +14,25 @@ const astm = ['ASTM E230/E230M-23', 'https://store.astm.org/e0230_e0230m-23.html
 const limits = '/guides/thermocouple-temperature-limits/';
 const accuracy = '/guides/thermocouple-accuracy/';
 
+function pointTable(type, points, classes) {
+  return [
+    ['Measuring point', ...classes.map(n => 'Class ' + n)],
+    ...points.map(t => [t + ' °C', ...classes.map(n => {
+      const band = iecClasses[type][n - 1];
+      if (!band || t < band[0] || t > band[1]) return 'Outside class';
+      return '±' + Number(iecTolerance(type, n, t).toFixed(7)) + ' °C';
+    })]),
+  ];
+}
+
 export const accuracyGuide = {
   slug: 'thermocouple-accuracy', group: 'sensing',
   name: 'Thermocouple Accuracy and IEC Tolerance Calculator',
   description: 'Compare IEC tolerance classes for K, J, T, E, N, R, S and B. Calculate the initial limit at a test point and check how much room remains for the measurement circuit.',
   calculator: 'tolerance', quoteProduct: 'thermocouples',
   answer: ['How accurate is a Type K thermocouple at 500 °C?', 'At 500 °C, IEC Class 1 permits an initial deviation of ±2 °C and Class 2 permits ±3.75 °C. A process that requires the complete channel to stay within ±2 °C would use up its entire allowance on the Class 1 conductors alone.'],
-  quickLinks: [['Calculate a tolerance', '#tolerance-calculator'], ['Compare eight types', '#class-table'], ['Review the complete channel', '#channel-budget']],
-  related: ['type-k', 'type-t', 'type-s', 'thermocouple-extension-wire', 'thermocouple-calibrators'],
+  quickLinks: [['Calculate a tolerance', '#tolerance-calculator'], ['Compare eight types', '#class-table'], ['Check Type K and J', '#type-k-and-j-accuracy'], ['Check Type T at low temperatures', '#type-t-accuracy'], ['Review the complete channel', '#channel-budget']],
+  related: ['type-k', 'type-j', 'type-t', 'type-s', 'thermocouple-extension-wire', 'thermocouple-calibrators'],
   readNext: ['thermocouple-temperature-limits', 'temperature-sensor-calibration', 'cold-junction-compensation', 'thermocouple-types'],
   sections: [
     ['IEC thermocouple tolerance chart', [
@@ -37,6 +48,19 @@ export const accuracyGuide = {
       ],
       tableNote: 'Class 3 at low temperatures may require specially selected conductors. A Class 1 certificate alone does not establish Class 3 performance. For contractual acceptance, use the specified edition and material certificate.',
       links: [['Cross-check the published thermocouple tolerance tables from TC Ltd', 'https://www.tc.co.uk/thermocouple-information/thermocouple-tolerances.html'], ['Check exposure and assembly limits', limits]],
+    }],
+    ['How accurate are Type K and Type J thermocouples at the same temperature?', 'At 500 °C, Type J and Type K have the same IEC Class 1 initial limit of ±2 °C. Changing the alloy alone buys no extra margin at this point. The two types use different voltage curves, so check the input setting before changing probes.', {
+      anchor: 'type-k-and-j-accuracy',
+      table: pointTable('K', [100, 375, 500, 750], [1, 2]),
+      tableNote: 'Each row applies to both types. At 800 °C, Type K gives ±3.2 °C in Class 1 and ±6 °C in Class 2. Both Type J classes stop at 750 °C, even if the display can show higher temperatures.',
+      links: [['Check what a mismatched J or K input will display', '/guides/type-k-vs-type-j-thermocouple/#kj-input-error'], ['Look up nominal Type K millivolts', '/guides/type-k-thermocouple-chart/']],
+    }],
+    ['How accurate is a Type T thermocouple at low temperatures?', 'At −80 °C, IEC Type T Class 3 allows an initial deviation of ±1.2 °C. Classes 1 and 2 start at −40 °C. A Class 1 result at the ice point cannot establish performance in a deep freezer.', {
+      anchor: 'type-t-accuracy',
+      table: pointTable('T', [-100, -80, -40, 0, 100, 200], [1, 2, 3]),
+      selectionCase: 'For a freezer alarm with a ±0.5 °C channel limit at −80 °C, the Class 3 allowance alone exceeds the target by 0.7 °C. Ask for comparison data at the alarm point, including uncertainty. Check the installed probe against a nearby reference before attributing a warm reading to probe drift.',
+      tableNote: 'At −40 °C the class intervals overlap. Use the class documented for the supplied pair. The limits do not add together.',
+      links: [['Check a Type T probe near the freezer wall', '/thermocouples/type-t/'], ['Compare probe and reference readings', '/guides/temperature-sensor-calibration/#deviation-calculator']],
     }],
     ['When does the percentage term control?', 'For Type K Class 1, compare 1.5 °C with 0.004 × |t|. They coincide at 375 °C. At 200 °C the fixed term controls. At 500 °C the calculated term is 2 °C. Use the larger value once.', {
       table: [
@@ -63,10 +87,12 @@ export const accuracyGuide = {
       ],
       selectionCase: 'Against a ±3 °C requirement this combination exceeds the allowance by 0.1 °C before drift or installation bias. Request tighter component bounds or characterize the installed channel at the required points.',
       tableNote: 'This sum is a screening bound. An uncertainty evaluation also needs a measurement model, distributions, sensitivities and correlations. Use the agreed decision rule when assessing measured deviations.',
-      links: [['Calculate deviation from a calibrated reference', '/guides/temperature-sensor-calibration/#deviation-calculator'], ['Trace a temperature-dependent wiring offset', '/guides/cold-junction-compensation/']],
+      links: [['Try the oven example with your own limits', '#tolerance-calculator'], ['Trace a temperature-dependent wiring offset', '/guides/cold-junction-compensation/'], ['Specify the required accuracy in a probe inquiry', '/thermocouples/#specify-accuracy']],
     }],
   ],
   faq: [
+    ['What is the difference between thermocouple precision and accuracy?', 'Suppose a stable reference reads 100.0 °C and three readings are 101.3, 101.4 and 101.3 °C. The spread is only 0.1 °C, yet all three readings are high by at least 1.3 °C. Repeating the measurement can reveal scatter. A comparison with a reference reveals the offset.'],
+    ['How can I improve thermocouple accuracy before changing probes?', 'Compare the probe and a reference at the same depth after both settle. Repeat with the input terminals at a different stable ambient temperature. If the offset follows terminal temperature, check the extension pair and the location of the compensation sensor before adjusting the instrument.'],
     ['Does a display resolution of 0.1 °C guarantee accuracy within 0.1 °C?', 'Resolution describes the smallest displayed step. A channel may repeat to one digit and still have a systematic offset. Compare it with a suitable independent reference.'],
     ['Does an initial tolerance still apply after furnace service?', 'Exposure can change the thermoelectric response along the wire. Compare as-found results with earlier records under similar immersion and gradient conditions to assess drift.'],
   ],

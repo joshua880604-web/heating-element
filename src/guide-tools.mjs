@@ -1,5 +1,9 @@
+import { typeKLookup, seebeckDemo } from './thermocouple-figures.mjs';
+
 // The printed tables and worked examples remain usable without JavaScript.
 export function guideTool(kind) {
+  if (kind === 'typeKLookup') return typeKLookup();
+  if (kind === 'seebeck') return seebeckDemo();
   if (kind === 'wireColors') return `
     <div class="guide-tool" data-wire-colors hidden>
       <div class="form-grid">

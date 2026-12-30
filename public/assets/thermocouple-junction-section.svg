@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 342" width="700" height="342" font-family="Arial, sans-serif" font-size="20" fill="#192d40">
+  <title>Ungrounded thermocouple inside a threaded probe</title>
+  <desc>The two conductors meet inside the closed tip without touching the metal wall. Insertion runs from the fitting seat to the tip. The internal junction sits behind the tip.</desc>
+  <defs>
+    <pattern id="metal" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <rect width="9" height="9" fill="#ccd9df"/><path d="M0 0V9" stroke="#879da9" stroke-width="2"/>
+    </pattern>
+    <pattern id="powder" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#f5ecdc"/><circle cx="3" cy="5" r="1.2" fill="#cbb69a"/>
+    </pattern>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse">
+      <path d="M0 0L6 3L0 6Z" fill="#165d71"/>
+    </marker>
+  </defs>
+  <rect width="700" height="342" fill="#f9fbfc"/>
+  <path d="M591 120H85A38 38 0 0 0 85 196H591Z" fill="url(#metal)" stroke="#3e596b" stroke-width="2"/>
+  <path d="M591 134H85A24 24 0 0 0 85 182H591Z" fill="url(#powder)" stroke="#6d7d84"/>
+  <path d="M103 158L139 145H666" fill="none" stroke="#ac3918" stroke-width="6"/>
+  <path d="M103 158L139 171H666" fill="none" stroke="#195e78" stroke-width="6"/>
+  <circle cx="103" cy="158" r="7" fill="#1a2b39" stroke="white" stroke-width="2"/>
+  <g fill="url(#metal)" stroke="#3e596b" stroke-width="2" stroke-linejoin="round">
+    <path id="mount" d="M365 120V105l10 -9 10 9 10 -9 10 9 10 -9 10 9 10 -9 10 9 10 -9 10 9H479V80H535L546 92V120Z"/>
+    <use href="#mount" transform="translate(0 316) scale(1 -1)"/>
+  </g>
+  <g stroke="#4f677a" stroke-width="1.7" fill="none">
+    <path d="M103 151V54H28M268 126V54H207M413 98V54H370M612 139V54H565"/>
+    <path d="M247 180V232H152M479 236V258H526"/>
+  </g>
+  <g font-weight="bold">
+    <text x="26" y="40">Junction</text><text x="205" y="40">Sheath</text>
+    <text x="365" y="40">Thread</text><text x="563" y="40">Alloy pair</text>
+    <text x="149" y="222">Insulation</text><text x="536" y="265">Seat</text>
+  </g>
+  <g stroke="#165d71" stroke-width="1.8">
+    <path d="M47 168V305M479 247V305" stroke-dasharray="5 4"/>
+    <path d="M49 288H477" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  </g>
+  <text x="263" y="322" text-anchor="middle" fill="#165d71" font-weight="bold">Insertion from seat to tip</text>
+</svg>

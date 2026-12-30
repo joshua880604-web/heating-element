@@ -1210,6 +1210,43 @@ svg.photo-filters {
   position: sticky;
   top: 0;
 }
+.reference-lookup .tc-selected > * {
+  background: #fff0d6;
+  color: #72300e;
+  font-weight: 750;
+  box-shadow: inset 0 1px #e99a56, inset 0 -1px #e99a56;
+}
+.tc-panel {
+  margin-block: 16px;
+  padding: clamp(12px, 3vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+}
+.tc-panel .form-grid { margin-top: 0; }
+.tc-panel .actions { margin-block: 12px; }
+.tc-panel .calculator-result { background: white; border-left: 3px solid var(--accent); }
+.tc-figure { margin: 0; }
+.tc-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font: 500 18px Arial, sans-serif;
+  fill: var(--ink);
+  stroke: none;
+  stroke-width: 1;
+}
+.tc-figure figcaption { color: var(--muted); font-size: .875rem; margin-top: 8px; }
+.tc-panel input[type=range] { padding: 0; accent-color: var(--accent-dark); min-height: 32px; cursor: pointer; }
+.tc-panel [data-tc-demo] { margin-top: 16px; }
+.tc-panel .button { white-space: normal; }
+@media (max-width: 530px) {
+  #specify-accuracy .reference-table thead th:first-child { width: 22%; }
+  #specify-accuracy .reference-table thead th:nth-child(2) { width: 35%; }
+  .tc-figure svg { font-size: 25px; }
+  .tc-figure svg g[font-size] { font-size: 23px; }
+  .tc-figure svg .tc-intermediate-tick { display: none; }
+}
 .product-selection .decision-evidence a,
 .product-selection .worked-example a,
 .detail-hero .intro-copy a,

@@ -29,6 +29,16 @@ export function iecTolerance(type, grade, temperature) {
     : fixed + factor * Math.max(0, temperature - threshold);
 }
 
+// Bounds refer to indicated temperature at the same operating point. Keep
+// seven decimal places for a 0.001 °C input times an IEC coefficient.
+export function channelBudget(conductor, target, extension, instrument, separateCjc = 0) {
+  if (![conductor, target, extension, instrument, separateCjc].every(n => Number.isFinite(n) && n >= 0)
+      || target === 0) throw new RangeError('Enter a positive channel limit and nonnegative bounds for all applicable components.');
+  const total = Number((conductor + extension + instrument + separateCjc).toFixed(7));
+  if (!Number.isFinite(total)) throw new RangeError('Check the units of the component bounds.');
+  return { total, remaining: Number((target - total).toFixed(7)) };
+}
+
 // Compare initial sensor limits at one operating point. The peak is a
 // separate range check. Neither number establishes installed accuracy.
 export function sensorScreen(input, point, peak, budget) {

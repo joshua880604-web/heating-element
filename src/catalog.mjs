@@ -139,6 +139,7 @@ export const products = [
       'Start with the measurement point and how the probe fits the equipment. Open the matching configuration to check mounting details and the dimensions to include in an inquiry.',
       {
         anchor: 'industrial-thermocouple-measurement-location',
+        links: [['Specify accuracy and calibration points for a quotation', '#specify-accuracy']],
         table: [
           ['Installation', 'Probe configuration', 'First fit check'],
           ['Threaded port in equipment', ['Threaded probe drawing', thermo + 'threaded-probes/#threaded-probe-measurements'], 'Match the port thread, seating or sealing face and required tip position.'],
@@ -14483,6 +14484,7 @@ export const guides = [
   },
   {
     slug: 'how-thermocouples-work', group: 'sensing', name: 'What Is a Thermocouple and How Does It Work?',
+    quickLinks: [['Explore the circuit', '#seebeck-effect-in-thermocouples'], ['See inside a probe', '#what-changes-when-the-junction-is-built-into-a-probe'], ['Check a mold temperature difference', '#mold-temperature']],
     quoteProduct: 'thermocouples',
     description: 'Learn how a thermocouple generates a millivolt signal, how cold-junction compensation works, and what an industrial probe measures.',
     answer: ['What is a thermocouple?', 'A thermocouple is a temperature sensor made from two different conductors joined at a sensing junction. The two conductors produce a small voltage that depends on the sensing and reference temperatures. An instrument converts this voltage to temperature using the reference function for the thermocouple type.'],
@@ -14496,10 +14498,9 @@ export const guides = [
         ' produces a voltage along a conductor when its ends are at different temperatures. Two dissimilar conductors develop different voltages. Joining them at the sensing end allows the instrument to measure the difference at the reference end. The alloy pair determines how much the voltage changes with temperature.',
       ], {
         anchor: 'seebeck-effect-in-thermocouples',
-        diagram: [
-          'The conductors meet at the sensing junction on the left. The positive and negative connections on the right go to the measuring instrument.',
-          ['Sensing end      Instrument', '┌── Alloy A ───────── (+)', '│', '└── Alloy B ───────── (−)'],
-        ],
+        tool: 'seebeck',
+        selectionCase: 'Why can a warm probe produce 0 mV? Hold the tip and both terminals at 100 °C. With homogeneous wires and equal end temperatures, the net signal is zero. A meter that also measures the reference temperature can still indicate 100 °C.',
+        links: [['Texas Instruments, A Basic Guide to Thermocouple Measurements (PDF)', 'https://www.ti.com/lit/an/sbaa274/sbaa274.pdf']],
       }],
       ['What is a reference junction?', [
         'The ', ['reference junction', '/glossary/#reference-junction'],
@@ -14517,6 +14518,7 @@ export const guides = [
           ['0 °C', '0.000 mV', '4.096 mV'],
           ['25 °C', '1.000 mV', '3.096 mV'],
           ['50 °C', '2.023 mV', '2.073 mV'],
+          ['100 °C', '4.096 mV', '0.000 mV'],
         ],
         links: [
           ['Type K thermocouple millivolt chart', typeKMillivoltChart],
@@ -14524,6 +14526,11 @@ export const guides = [
         ],
       }],
       ['What changes when the junction is built into a probe?', 'A probe adds mechanical protection, mounting and a wiring connection around the sensing junction. Those choices affect where the probe measures, how fast it responds and what environments it can tolerate.', {
+        drawing: {
+          src: '/assets/thermocouple-junction-section.svg', width: 700, height: 342,
+          alt: 'Threaded probe section showing the welded measuring junction insulated from the sheath and set back from the tip.',
+          caption: 'Ungrounded probe, schematic only. The installed tip and the measuring junction occupy different positions. Mark both on the drawing.',
+        },
         table: [
           ['Part of the assembly', 'What it affects'],
           ['Measuring junction', 'The effective sensing location, electrical isolation and thermal response.'],
@@ -14531,6 +14538,17 @@ export const guides = [
           ['Mount and insertion length', 'Probe position in a vessel, duct or tool.'],
           ['Extension wire and connector', 'Polarity and compatibility with the selected type and instrument.'],
         ],
+      }],
+      ['Why does the controller show 200 °C when the mold surface is at 180 °C?', 'An embedded thermocouple measures its own junction. A heater close to the bore can keep that junction warmer than the cavity surface. In this example the two readings differ by 20 °C. The difference alone cannot establish a 20 °C probe error.', {
+        anchor: 'mold-temperature',
+        table: [
+          ['Check during a repeatable cycle', 'What the result changes'],
+          ['Record both readings at the same cycle phase and again after a stable dwell.', 'If the gap narrows during the dwell, compare thermal response and contact before specifying a faster probe.'],
+          ['Check the bore depth, spring travel and junction setback against the installed drawing.', 'A probe that bottoms on its adapter may leave an air gap at the tip. Correct the fit before applying an offset.'],
+          ['Compare against a suitable reference at the same measuring location.', 'If the probes agree locally but the surface stays cooler, review which location the process must control.'],
+        ],
+        selectionCase: 'For a replacement, send a cross-section showing the heater, bore bottom and cavity surface. Include the cycle times and both readings. Verify the equipment is isolated and cool before inspecting the mount.',
+        links: [['Check a spring-loaded probe for bottom contact', '/thermocouples/spring-loaded/'], ['Review surface sensor contact', '/thermocouples/surface-mount/'], ['Review the installed measurement point', '/guides/thermocouple-installation/']],
       }],
       ['What are thermocouples used for?', 'Industrial thermocouples measure temperatures in furnaces, heated tools, process vessels and ducts. For an OEM replacement, match the type configured at the instrument and the installed sensing position. Share the working atmosphere and temperatures together with the drawing, because the same alloy type can be built into probes with different mounting and working limits.'],
     ],
@@ -14763,14 +14781,17 @@ export const guides = [
     slug: typeKReferenceChart.slug, group: 'sensing', name: 'Type K Thermocouple Chart (°C to mV)',
     description: 'Look up Type K thermocouple voltage from −270 to 1,372 °C in 1 °C steps. NIST ITS-90 values use a 0 °C reference junction.',
     quoteProduct: 'type-k',
+    quickLinks: [['Find a voltage', '#type-k-millivolt-chart'], ['Print the Type K chart (PDF)', '/assets/type-k-thermocouple-millivolt-chart.pdf'], ['Convert measured mV to temperature', thermocoupleCalculatorPath]],
     related: ['type-k', 'thermocouple-calibrators', 'thermocouple-temperature-transmitters'],
     readNext: ['how-to-test-a-thermocouple', 'thermocouple-types', 'temperature-sensor-calibration'],
     terms: ['cold-junction-compensation', 'thermocouple-polarity'],
     answer: ['What voltage does a Type K thermocouple produce at 100 °C?', 'The NIST ITS-90 Type K reference value is 4.096 mV at a 100 °C sensing tip with the reference junction at 0 °C (32 °F). With a 25 °C reference junction, the uncompensated voltage for the same tip temperature is about 3.096 mV.'],
     sections: [
-      ['Type K Millivolt Table', 'The quick table gives Celsius and equivalent Fahrenheit points. The complete millivolt table below lists each whole degree Celsius with a 0 °C reference junction. Confirm the working temperature range and tolerance of your actual probe assembly.', {
+      ['Type K Millivolt Table', 'Use the temperature at the measuring junction. The chart assumes a 0 °C (32 °F) reference. Use the full table for whole degrees Celsius or check a Fahrenheit setpoint on the curve.', {
         anchor: 'type-k-millivolt-chart',
-        table: chartReadings(typeKReferenceChart, [-200, -50, 0, 25, 50, 100, 200, 400, 600, 800, 1000, 1200]),
+        tool: 'typeKLookup',
+        table: chartReadings(typeKReferenceChart, [-200, -50, 0, 25, 50, 100, 200, 260, 400, 500, 600, 800, 1000, 1200]),
+        tableNote: 'The reference curve extends beyond many probe ratings. Check the sheath, junction, lead transition and ordered tolerance separately.',
         chart: typeKReferenceChart,
         download: ['Download Type K Millivolt Chart (PDF)', '/assets/type-k-thermocouple-millivolt-chart.pdf'],
       }],
@@ -14780,11 +14801,24 @@ export const guides = [
         ' handles this correction and converts between mV and °C or °F.',
       ], {
         anchor: 'how-to-read-type-k-chart',
-        links: [['How to measure thermocouple voltage with a multimeter', '/guides/how-to-test-a-thermocouple/']],
+        selectionCase: 'A maintenance sheet calls for a 500 °F check with a 32 °F reference. Convert the setpoint to (500 − 32) × 5/9 = 260 °C and look up 10.561 mV. The 500 °C row gives 20.644 mV and corresponds to 932 °F. Record the units and the reference setting on the test sheet.',
+        links: [['How to measure thermocouple voltage with a multimeter', '/guides/how-to-test-a-thermocouple/'], ['Check Type K accuracy at the test point', '/guides/thermocouple-accuracy/#type-k-and-j-accuracy'], ['Check for double compensation', '/guides/cold-junction-compensation/']],
+      }],
+      ['Which voltage equation does the chart use?', [
+        'For a uniform Type K pair with isothermal terminals, the raw voltage is E(temperature at tip) − E(temperature at terminals). E is the ', ['NIST ITS-90 Type K reference function', nistThermocoupleReference], ' in mV. It uses separate polynomials below and above 0 °C, with an exponential correction on the positive branch.',
+      ], {
+        table: [
+          ['Temperature interval', 'Change in output', 'Mean sensitivity'],
+          ['200 to 210 °C', '0.4001 mV', '40.01 µV/°C'],
+          ['500 to 510 °C', '0.4263 mV', '42.63 µV/°C'],
+          ['800 to 810 °C', '0.4095 mV', '40.95 µV/°C'],
+        ],
+        tableNote: 'Differences use unrounded reference values. Near −270 °C, very small changes in voltage matter. The −6.458 mV entry is a rounded endpoint. Keep extra digits for calculations and round only the final result.',
       }],
     ],
     faq: [
       ['Is the Type K temperature-to-voltage relationship linear?', 'Use the Type K ITS-90 curve over the working interval. The voltage change per degree varies with temperature, so a constant millivolts-per-degree factor introduces error.'],
+      ['Is there a Type K thermocouple resistance chart in ohms?', 'There is no universal ohms-to-temperature table for a Type K probe. Wire length, diameter, materials and temperature along the entire loop affect resistance. A continuity check can help find an open circuit. Use the voltage and reference temperature to determine the tip temperature.'],
       ['Can I use this chart for a Type J thermocouple?', 'Select the reference curve that matches the thermocouple type. Type J and Type K produce different voltages at the same tip and reference temperatures.'],
     ],
   },

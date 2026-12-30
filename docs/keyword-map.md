@@ -18,6 +18,9 @@ Before release, check the arithmetic at a boundary and at a second operating poi
 
 | Search task | Destination and scope |
 | --- | --- |
+| Specify a high accuracy thermocouple | [Industrial thermocouples](https://heatthermo.com/thermocouples/#specify-accuracy) collects the operating interval, channel limit, calibration evidence and fit. Keep the family title and H1. |
+| Check Type K, J or T thermocouple accuracy | [Accuracy guide](https://heatthermo.com/guides/thermocouple-accuracy/) owns IEC calculations, accuracy charts and channel budgets. The type pages cover assembly and installation. |
+| Explain the thermocouple working principle | [Working principle](https://heatthermo.com/guides/how-thermocouples-work/) illustrates the voltage difference and junction position. The Type K chart owns voltage lookup, including Fahrenheit setpoints and the printable PDF. |
 | Investigate a reference sensor error | [Cold junction compensation](https://heatthermo.com/guides/cold-junction-compensation/) compares two reference temperatures. [Thermocouple calculator](https://heatthermo.com/calculators/thermocouple/) converts a reading with one known reference. |
 | Specify a Type K assembly | [Probe](https://heatthermo.com/thermocouples/type-k/) covers construction and operating range. [Chart](https://heatthermo.com/guides/type-k-thermocouple-chart/) owns nominal mV values. [Cable](https://heatthermo.com/temperature-sensors/accessories/extension-wire/type-k/) owns KX grade and length. |
 | Identify a termination issue | [Wire colors](https://heatthermo.com/guides/thermocouple-wire-color-code/) covers polarity. [Extension wire](https://heatthermo.com/temperature-sensors/accessories/extension-wire/) covers cable selection. [Terminal blocks](https://heatthermo.com/temperature-sensors/accessories/terminal-blocks/) covers the hardware. |

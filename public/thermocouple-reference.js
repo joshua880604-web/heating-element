@@ -37,6 +37,18 @@ export function referenceMillivolts(type, temperatureC) {
     + 0.1185976 * Math.exp(-0.0001183432 * (temperatureC - 126.9686) ** 2);
 }
 
+// Only the user-facing converter can interpret a printed table endpoint.
+// Leave the strict inverse untouched for CJC, simulations and error checks.
+export function convertReading(type, reading, referenceC) {
+  const printedMinimum = type === 'K' && referenceC === 0
+    && reading === Number(referenceMillivolts('K', thermocoupleRangesC.K[0]).toFixed(3));
+  return {
+    temperature: printedMinimum ? thermocoupleRangesC.K[0]
+      : referenceTemperatureC(type, reading + referenceMillivolts(type, referenceC)),
+    printedMinimum,
+  };
+}
+
 export function referenceTemperatureC(type, millivolts) {
   const range = thermocoupleRangesC[type];
   if (!range || !Number.isFinite(millivolts)) return NaN;
