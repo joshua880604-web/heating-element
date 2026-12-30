@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 334" width="640" height="334" role="img" aria-labelledby="title desc">
+  <title id="title">Tubular heating element materials and exposed coil</title>
+  <desc id="desc">A typical sheathed element contains a resistance wire coil embedded in compacted MgO. In the open coil example the wire is exposed.</desc>
+  <defs>
+    <pattern id="powder" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#fff1d9"/><path d="M3 3h2M8 9h2" stroke="#c1a782" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#587689"/><stop offset=".32" stop-color="#e2ebf0"/><stop offset="1" stop-color="#496678"/>
+    </linearGradient>
+    <path id="coil" d="M0 0q10 -45 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" stroke="#ad3916" stroke-linecap="round" stroke-width="6" fill="none"/>
+  </defs>
+  <rect width="640" height="334" fill="#f6f9fb"/>
+  <g font-family="Arial, sans-serif" font-size="21" fill="#142f40">
+    <text x="24" y="35" font-size="23" font-weight="bold">Sheathed tube · longitudinal section</text>
+    <rect x="24" y="79" width="292" height="102" fill="url(#tube)" stroke="#3f6172" stroke-width="2" rx="4"/>
+    <rect x="24" y="93" width="292" height="74" fill="url(#powder)" stroke="#3f6172" stroke-width="1.5"/>
+    <use href="#coil" x="30" y="130"/>
+    <g fill="none" stroke="#334e60" stroke-width="2">
+      <path d="M279 86l58 -17h38M228 101l115 20h32M260 152l79 25h36"/>
+    </g>
+    <circle cx="279" cy="86" r="5" fill="#334e60"/><circle cx="228" cy="101" r="5" fill="#95743b"/><circle cx="260" cy="152" r="5" fill="#ad3916"/>
+    <text x="385" y="76">Outer metal sheath</text>
+    <text x="385" y="128">Compacted MgO</text>
+    <text x="385" y="184" fill="#ad3916">Resistance wire</text>
+    <path d="M24 214H616" stroke="#ccd7de"/>
+    <use href="#coil" x="30" y="273"/>
+    <text x="385" y="267" font-weight="bold">Open coil</text>
+    <text x="385" y="296" fill="#506779">Wire faces the air</text>
+  </g>
+</svg>

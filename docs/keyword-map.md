@@ -14,6 +14,12 @@ Show the input units, limiting assumption, numerical result and what the buyer s
 
 Before release, check the arithmetic at a boundary and at a second operating point, run the build and tests, compare canonical and alternate URLs, and exercise the calculator-to-inquiry handoff on mobile and desktop. Track quote intent separately from confirmed orders.
 
+## December 30 guide updates
+
+- The NTC guide owns general 10K thermistor chart queries, Type 2 and Type 3 comparison and beta estimates. Keep the specific Vishay part table and replacement limits on the probe page.
+- The relay guide owns three-phase SSR heater control, diagram interpretation and SSR vs SCR. Keep installed thermal checks on the SSR page, burst measurements on the SCR page and unequal stages on the panel page.
+- The heater selection guide owns heating element materials and types by application. Keep full watt density calculations in their guide and the allowable bore limits on the cartridge product page.
+
 ## Editorial boundaries
 
 | Search task | Destination and scope |

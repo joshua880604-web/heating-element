@@ -2629,3 +2629,24 @@ html:not([lang=en]) h2 + :is(.product-grid,.resource-grid) { margin-top:24px; }
   font-size: .875rem;
   line-height: 1.55;
 }
+
+/* Keep the reference points available without JavaScript and on paper. */
+#ntc-table { margin-top: 20px; font-variant-numeric: tabular-nums; }
+#ntc-table p { font-size: .875rem; }
+#ntc-table a { color: var(--accent-dark); text-decoration: underline; }
+#ntc-table :is(td,th) { text-align: right; padding-block: 6px; }
+#ntc-table .is-point { background: #fff2e9; }
+#ntc-table .is-reading { color: var(--accent-dark); font-weight: 800; box-shadow: inset 0 -2px currentColor; }
+[data-ntc-pairs] .tc-figure { margin-inline: 0; }
+@media print {
+  body.print-ntc > :not(main),
+  body.print-ntc main > :not(:has(#ntc-table)),
+  body.print-ntc .guide-grid > :not(article),
+  body.print-ntc article > :not(#ntc-10k-thermistor-chart),
+  body.print-ntc #ntc-10k-thermistor-chart > :not([data-ntc-pairs]),
+  body.print-ntc [data-ntc-pairs] > :not(#ntc-table) { display: none !important; }
+  body.print-ntc :is(.container, .guide-grid, .section, #ntc-table, .reference-table) {
+    display: block; width: 100%; margin: 0; padding: 0; overflow: visible;
+  }
+  body.print-ntc #ntc-table :is(th, td) { font-size: 10pt; padding: 3pt 6pt; box-shadow: none; }
+}

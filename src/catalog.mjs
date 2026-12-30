@@ -13894,23 +13894,61 @@ export const guides = [
   {
     slug: 'solid-state-relay-heater-guide', group: 'heating', name: 'Solid-State Relays and SCR Power Control for Heaters',
     inlineQuote: {
-      after: 'match-ssr-to-heater',
-      title: 'Have the controller and load ratings?',
-      text: 'Send the controller output, heater circuit voltage and current, panel temperature and duty cycle so the relay and heat sink can be reviewed together.',
+      after: 'ssr-vs-scr',
+      title: 'Which control arrangement is on the drawing?',
+      text: 'Send the nameplate, wiring diagram, controller output, duty cycle and highest cabinet air temperature. Mark the switches and any neutral connection. If a detail is missing, send the drawing for review.',
+      routes: [['Review an SSR', 'solid-state-relays'], ['Review an SCR controller', 'scr-power-controllers'], ['Help me choose']],
     },
     description: 'Learn how a solid-state relay switches a heater, when to use an SCR power controller, and how to check load ratings, heat sinks and common faults.',
-    quoteProduct: 'solid-state-relays',
-    answer: ['What is a solid-state relay and how does it work?', 'A solid-state relay (SSR) uses a control signal to switch a semiconductor output. When the output conducts, the separate load supply powers the heater. Match the SSR input to the temperature controller output and the SSR output to the heater supply and current.'],
+    pageDescription: 'Read a three-phase heater wiring diagram, calculate SSR line and branch current, and compare SSR and SCR control for your load and cabinet temperature.',
+    engineeringReview: true,
+    quickLinks: [
+      ['Calculate three-phase current', '#three-phase-ssr-heater-control'],
+      ['Read the control diagram', '#match-ssr-to-heater'],
+      ['Compare SSR and SCR', '#ssr-vs-scr'],
+      ['Check a fault', '#check-a-heater-ssr'],
+    ],
+    answer: ['How do I size an SSR for a three-phase heater?', 'Locate the solid-state relay (SSR) on the heater drawing. For a balanced resistive load at full conduction, divide total watts by √3 times the line-to-line voltage to find line current. A switch inside a delta carries branch current instead. Check startup current and the relay’s derating curve at the actual panel temperature before choosing a rating.'],
     readNext: ['choose-a-heating-element', 'heating-element-resistance'],
     related: ['solid-state-relays', 'scr-power-controllers', 'pid-temperature-controllers', 'heater-control-panels', 'temperature-limit-controllers'],
     terms: ['solid-state-relay', 'scr-power-controller', 'zero-cross-switching'],
     sections: [
-      ['Match the SSR to the controller and heater', [
+      ['Three-phase SSR heater control and load current', [
+        'Read total kW for one switched stage and the RMS voltage between lines. Use the rated connection shown on the ',
+        ['three-phase heater drawing', 'https://www.sensata.com/sites/default/files/a/sensata-ssr-3-phase-heating-control-whitepaper.pdf'],
+        '. This comparison assumes three equal resistive branches at rated voltage, full conduction and unity power factor. Each option represents a heater designed for that connection. Never reconnect the same elements to match a calculated result.',
+      ], {
+        anchor: 'three-phase-ssr-heater-control', tool: 'lineAndBranch',
+        drawing: {
+          src: '/assets/heater-line-branch.svg', width: 680, height: 374,
+          alt: 'Delta branches connect pairs of lines. Wye branches meet at a star point. A blue line and an orange element mark the current paths to compare.',
+          caption: 'Current paths in balanced loads. The star point is shown without a neutral. Use the equipment drawing to identify the actual switch position.',
+        },
+        table: [
+          ['18 kW at 480 V', 'Line current', 'Current per element'],
+          ['Delta (Δ)', '18,000 / (√3 × 480) = 21.65 A', '18,000 / (3 × 480) = 12.50 A'],
+          ['Wye (Y)', '18,000 / (√3 × 480) = 21.65 A', '21.65 A at 480 / √3 ≈ 277.13 V per element'],
+        ],
+        selectionCase: 'A delta heater drawing shows the relay in the incoming line. Using 12.50 A would understate the current through that pole by 9.15 A. Start the thermal review at 21.65 A, then check the supply range, cold resistance, switching duty and cooling. A controller at half burst demand still passes full current during each on-cycle.',
+        tableNote: 'With the same three fixed resistances and line voltage, changing from delta to wye would reduce total power to one third. The table holds total rated power constant and compares two different designs. These currents do not specify an SSR, fuse or conductor rating.',
+        links: [
+          ['Check unequal or independently controlled heater zones', '/temperature-controls/heater-control-panels/#panel-unequal-zones'],
+          ['Check a single-phase 240 V heater', '#ssr-heater-load-example'],
+        ],
+      }],
+      ['How to read a solid-state relay wiring diagram for a heater', [
         'An ',
         ['SSR', '/glossary/#solid-state-relay'],
         ' has a control input and a load output. Read both ratings on the model data sheet and compare them with the control drawing. For example, a PID controller’s DC drive signal can command an SSR rated to switch an AC heater supply.',
       ], {
         anchor: 'match-ssr-to-heater',
+        drawing: {
+          src: '/assets/heater-ssr-control.svg', width: 640, height: 360,
+          alt: 'The PID command drives the SSR input. An independent high limit trips a separate disconnecting contactor in the heater power path.',
+          caption: 'Functional overview only. Protective devices and terminals vary by system. A qualified designer must check the complete safety circuit and isolation provisions.',
+        },
+        selectionCase: 'Two or three switched legs? A three-wire delta or a wye with an isolated star point may permit two-leg switching when the approved design allows it. A remaining line can still be live. With a connected neutral, an unswitched branch can keep heating. Have the designer review every current path, including any independent zones, before choosing the switching arrangement.',
+        tableNote: 'An SSR can leak current when off or fail shorted. Use independent overtemperature protection and the specified isolating device. Isolate all sources and verify absence of voltage before service.',
         table: [
           ['Check', 'What to verify'],
           [['Control input', '/temperature-controls/pid/'], 'Confirm the command type and input voltage and current. Check that the controller output can drive the relay and that the switching interval meets both devices’ specifications.'],
@@ -13918,6 +13956,20 @@ export const guides = [
           [['AC switching behavior', '/glossary/#zero-cross-switching'], 'A zero-cross SSR waits until the AC voltage is near zero before turning on. A random-turn-on SSR can switch on during the AC cycle. Check the approved switching method for the load and control strategy.'],
         ],
         links: [['For heater panels with contactors, distinguish the load category and coil voltage', '/temperature-controls/heater-control-panels/#heater-panel-contactor-load-category-and-coil']],
+      }],
+      ['SSR vs SCR for heater control', [
+        'An SSR is a switching assembly. An SCR is a silicon-controlled rectifier, a semiconductor that can also be used inside an SSR. Compare what the complete controller does with your command signal and heater load. ',
+        ['Rockwell Automation’s switching comparison', 'https://www.rockwellautomation.com/en-us/company/news/articles/which-temperature-control-device-should-you-use.html'],
+        ' discusses how switching strategy affects heater operation.',
+      ], {
+        anchor: 'ssr-vs-scr',
+        table: [
+          ['Control requirement', 'First option to evaluate', 'Check before ordering'],
+          ['Steady resistive load and a time-proportioned PID output', 'Zero-cross AC SSR', 'Input drive, cycle interval, simultaneous zone load and heat sink.'],
+          ['Variable demand with groups of complete AC cycles', 'SCR controller with burst firing', 'Command range, minimum burst duration and supply load steps.'],
+          ['Low cold resistance or a controlled ramp', 'Power controller with documented soft start or current limiting', 'Startup current, feedback mode, harmonics and actual protection limits.'],
+        ],
+        links: [['Check burst duty and meter readings', '/temperature-controls/scr-power-controllers/#scr-burst-meter']],
       }],
       ['Phase-Angle Control and Burst Firing', [
         'With phase-angle control, the ',
@@ -13935,7 +13987,7 @@ export const guides = [
       }],
       ['Size the heat sink for the installed panel', 'Use the relay manufacturer’s loss and current derating data at the expected current, duty and maximum air temperature around the relay. Check the heat sink, thermal interface, mounting orientation and airflow together. For a cabinet with several heater zones, add the heat dissipated by the equipment inside the enclosure when reviewing the cooling requirements.', {
         anchor: 'ssr-heat-sink',
-        links: [['Review heater control panel requirements', '/temperature-controls/heater-control-panels/']],
+        links: [['Check relay losses and case temperature', '/temperature-controls/solid-state-relays/#ssr-case-temperature'], ['Review heater control panel requirements', '/temperature-controls/heater-control-panels/']],
       }],
       ['Example load calculation for an SSR-controlled heater', 'A single-phase resistive heater rated 3,000 W at 240 V draws 12.5 A at its rated conditions. Use that load current and the installation conditions to read the relay’s current derating and loss curves.', {
         anchor: 'ssr-heater-load-example',
@@ -13959,6 +14011,7 @@ export const guides = [
       }],
     ],
     faq: [
+      ['Can I size an SSR from the average kW shown on the controller?', 'Use the full on-state current at the switch location. A burst controller can cut average power by skipping cycles while the conducting cycles still carry full load current. Check the device data for repetitive duty and the installed cooling arrangement.'],
       ['Can a DC control output drive an SSR for an AC heater?', 'Yes, when the controller output suits the SSR input and the relay output is rated for the AC load. Check the input voltage and current separately from the load voltage, current and switching requirements.'],
       ['When should I consider a zero-cross SSR for an electric heater?', 'Zero-cross switching is commonly used with resistive AC loads under on-off or time-proportioning control. Requirements for phase-angle control, transformer loads or fast current limiting need a review of the load and controller.'],
       ['Why does an SSR need a heat sink?', 'The relay dissipates power while conducting. Use the model’s dissipation and derating data with the cabinet temperature, ventilation and mounting arrangement to select a heat sink.'],
@@ -13968,6 +14021,7 @@ export const guides = [
       table: [
         ['Item', 'What to include'],
         ['Heater load', 'Rated AC or DC voltage, phase, current or watts per stage, load type and inrush if specified.'],
+        ['Switch position', 'Line or branch, delta or wye, star point and neutral status. Identify which zones can run together.'],
         ['Control signal', 'Controller model and output type, voltage or current range, switching mode and duty cycle.'],
         ['Panel and cooling', 'Ambient temperature, ventilation, available mounting space and heat sink details.'],
         ['Protection and quantity', 'Approved isolation and protection scheme, equipment requirements and required quantity.'],
@@ -13981,17 +14035,33 @@ export const guides = [
   {
     slug: 'ntc-thermistor-guide', group: 'sensing', name: 'What Is an NTC Thermistor? Selection & Testing',
     description: 'Learn how NTC thermistors work, compare NTC and PTC sensors, and test a replacement temperature probe against its resistance curve.',
+    pageDescription: 'Compare 10K thermistor charts in °C and °F, convert resistance to temperature and check whether a replacement NTC probe matches your controller.',
     quoteProduct: 'ntc-thermistor-probes',
+    quickLinks: [
+      ['10K chart in °C and °F', '#ntc-10k-thermistor-chart'],
+      ['Resistance to temperature', '#ntc-temperature-calculator'],
+      ['Temperature to resistance', '#ntc-resistance-calculator'],
+      ['Beta from two readings', '#ntc-beta-calculator'],
+    ],
     inlineQuote: {
       after: 'ntc-resistance-curve',
       title: 'Have a curve or an original part number?',
-      text: 'Send the controller model, probe drawing or dimensions, and the resistance table if available. Lichengda can review a threaded or straight probe against your mounting and cable requirements.',
+      text: 'Send the controller model, curve code or table, probe dimensions and cable length. Include two resistance readings with their reference temperatures if available. We can check the electrical match and mounting together.',
     },
-    answer: ['What is an NTC thermistor?', 'An NTC thermistor is a temperature-sensitive resistor with a negative temperature coefficient. Its resistance decreases as it gets warmer. A compatible controller reads that resistance and uses the specified resistance–temperature curve to report temperature.'],
+    answer: ['Can I replace a 10K NTC thermistor with any other 10K probe?', 'No. An NTC thermistor has a negative temperature coefficient, so its resistance falls as it warms. A 10 kΩ rating at 25 °C identifies just one point. Match the controller’s curve and tolerance across the working range, then check the probe at a second stable temperature near the operating point.'],
     readNext: ['thermocouple-vs-rtd', 'temperature-sensor-calibration'],
     related: ['ntc-thermistor-probes', 'rtd', 'pt1000-sensors', 'ds18b20-sensors'],
     terms: ['ntc-thermistor', 'thermistor-beta-value', 'rtd'],
     sections: [
+      ['10K thermistor chart for Type 2 and Type 3 inputs', 'Start with the code in the controller manual. For the two Belimo curves below, both probes read 10,000 Ω at 25 °C (77 °F). At 50 °C (122 °F), 10k2 reads 3,600 Ω and Precon 10k3 reads 3,890 Ω. A room-temperature test would miss that 290 Ω difference.', {
+        anchor: 'ntc-10k-thermistor-chart', tool: 'ntcChart',
+        tableNote: 'Type numbers can vary by supplier. Compare the actual table for your input. A missing temperature calls for the manufacturer’s curve or equation. The beta examples below use independent assumptions.',
+        links: [
+          ['Test a disconnected probe at two stable temperatures', '#test-ntc-thermistor'],
+          ['Check an actual replacement against the permitted input window', '/temperature-sensors/ntc-thermistor-probes/#ntc-replacement-window'],
+          ['Look up a part number in the Vishay NTC calculator', 'https://www.vishay.com/en/thermistors/ntc-rt-calculator/'],
+        ],
+      }],
       ['How an NTC thermistor works', 'A typical controller measures the voltage in a divider that contains the thermistor and a known resistor. The voltage changes as the sensor resistance changes. The direction of that voltage change depends on the circuit and measuring point. Probe position, thermal contact and heat from the measuring current affect how closely the element follows the process temperature.'],
       ['Compare NTC and PTC thermistors', [
         'Read the controller input specification before interpreting a two-wire measurement. A motor protection relay may expect a ',
@@ -14015,6 +14085,7 @@ export const guides = [
           ['B25/85 = 3,435 K', '10.0 kΩ', '4.10 kΩ'],
           ['B25/85 = 3,950 K', '10.0 kΩ', '3.59 kΩ'],
         ],
+        tableNote: 'These are constant-B calculations. Neither B value identifies a Type 2 or Type 3 curve. Check the specified temperature pair before entering a beta value.',
       }],
       ['NTC thermistor calculator for temperature to resistance', 'A printer probe marked 100K, B₂₅/₅₀ = 3950 K and a 10K probe with the same beta give about 35,882 Ω and 3,588 Ω at 50 °C respectively. Enter 100000 or 10000 Ω for R25. The shared 3950 marking describes the slope over that interval. It cannot identify the controller setting by itself.', {
         anchor: 'ntc-resistance-calculator', sizingTool: 'ntcResistance',
@@ -14022,7 +14093,7 @@ export const guides = [
         tableNote: 'The calculator accepts −100 to 300 °C. Stay within the sensor rating and the interval supported by the selected curve.',
         links: [['Look up the Vishay 10K thermistor resistance chart', '/temperature-sensors/ntc-thermistor-probes/#vishay-ntc-10k-curve-reference']],
       }],
-      ['What temperature does a measured NTC resistance represent?', 'At a reference temperature of 50 °C, suppose a replacement reads 4,100 Ω. A controller using the 10K, 3950 K model would indicate about 46.51 °C. Check the configured curve before applying an offset that could spoil the reading at 25 °C.', {
+      ['What temperature does a measured NTC resistance represent?', 'At a reference temperature of 50 °C, suppose a replacement reads 4,100 Ω. A controller using the 10K, 3950 K model would indicate about 46.51 °C, or 3.49 °C below the reference. Check the configured curve before applying an offset that could spoil the reading at 25 °C.', {
         anchor: 'ntc-temperature-calculator', sizingTool: 'ntcTemperature',
         answer: 'Use T = 1 / [1/298.15 + ln(R/R25)/B] − 273.15 for the estimated temperature in °C. Enter both resistances in ohms.',
         tableNote: 'Use the resistance of the element alone. Account for leads, parallel paths and self-heating before interpreting a discrepancy.',
@@ -14073,7 +14144,7 @@ export const guides = [
       }],
     ],
     faq: [
-      ['Can any 10 kΩ NTC thermistor replace a 10 kΩ probe?', 'Confirm the controller’s resistance–temperature curve and tolerance, as well as 10 kΩ at 25 °C. The example above shows two 10 kΩ probes with different resistance at 50 °C. Match the mount, connector and operating range as well.'],
+      ['Can I identify a 10K thermistor from one resistance reading?', 'A reading of 10,000 Ω at 25 °C is consistent with multiple curves. Compare a second stable reading where the candidate curves separate by more than the combined probe and measurement uncertainties. If the ranges overlap, obtain the original part number or controller table.'],
       ['What does B25/85 mean on an NTC thermistor?', 'B25/85 is the beta value in kelvin calculated from resistance at 25 °C and 85 °C. Compare beta values defined over the same temperature pair. Use the controller’s specified resistance table to check compatibility across the working range.'],
       ['Should I use an NTC or PTC thermistor for temperature measurement?', 'Use the thermistor type and curve supported by the measuring circuit. NTCs are commonly used for continuous temperature feedback. A PTC with a steep resistance change can suit a circuit designed to detect an overtemperature threshold.'],
     ],
@@ -15140,26 +15211,82 @@ export const guides = [
     terms: ['tubular-heating-element', 'cartridge-heater', 'watt-density', 'minimum-submergence', 'ceramic-heating-element-insulator', 'low-density-cartridge-heater', 'inline-duct-heater', 'cartridge-heater-controller-kit', 'flat-ring-heater', 'drum-base-heater', 'cast-barrel-heater', 'thermostatic-silicone-heater-pad', 'ceramic-contact-plate-heater', 'composite-repair-heating-blanket', 'fan-assisted-inline-duct-heater', 'ptc-air-heating-element'],
     inlineQuote: {
       after: 'industrial-tubular-heater-options',
+      routes: [['Review my tubular heater', 'tubular-heaters']],
       title: 'Have a drawing for a tubular heater?',
       text: 'Send the tube profile, heated medium, voltage and watts per circuit. Mark the active length, cold ends, mounting and terminal positions.',
     },
-    quoteProduct: 'tubular-heaters',
+    engineeringReview: true,
+    pageDescription: 'Compare industrial heating element types and materials by medium and mounting. Check sheath compatibility and active length before replacing a heater.',
+    quickLinks: [
+      ['Select by application', '#start-with-heat-transfer'],
+      ['Compare wire and sheath materials', '#heating-element-materials'],
+      ['Check a replacement length', '#replacement-active-length'],
+      ['Check cartridge bore fit', '#cartridge-heater-installation'],
+    ],
     description: 'Choose an industrial heating element by heat transfer, installation and electrical load. Compare heater types, contact mounting and PID controller setup.',
-    answer: ['How do I choose an industrial heating element?', 'Identify what the heater must warm and how heat will reach it. Match the heater family to the fluid, moving air, solid contact or radiant load. Then check the available geometry, supply and required temperature rise.'],
+    answer: ['How do I choose an industrial heating element?', 'Start with the medium and mounting space. Match the heater geometry to the heat transfer path. For a tubular heater, select a sheath compatible with the process and specify the resistance alloy separately. Before approving a replacement, check the active length, surface loading and expected sheath temperature at the lowest flow or poorest contact.'],
     readNext: ['immersion-heater-sizing', 'heating-element-watt-density', 'solid-state-relay-heater-guide'],
     related: ['tubular-heaters', 'finned-strip-heaters', 'immersion-heaters', 'over-the-side-immersion', 'cartridge-heaters', 'industrial-convection-heaters', 'pvc-conduit-heaters', 'industrial-unit-heaters', 'ceramic-fiber-heaters', 'heat-trace-controllers', 'hot-runner-temperature-controllers', 'industrial-radiant-heaters', 'vacuum-chamber-heaters', 'aluminum-platen-heaters'],
     sections: [
-      ['Start with heat transfer', 'Identify where the heat must go and how it will reach the load. Use the installation and operating cycle to select a heater family for review.', {
+      ['Heating element types and materials by application', 'Two heaters with the same nameplate can run at different temperatures. Identify the surface that removes heat and the condition that reduces that cooling most. Use the last column to decide what to measure first.', {
         anchor: 'start-with-heat-transfer',
         table: [
           ['Where heat goes', 'Heater family to evaluate', 'First detail to confirm'],
-          ['Into a solid mold or die', ['Cartridge heater', cartridge], 'Bore diameter, tolerance and depth.'],
+          ['Into a solid mold or die', ['Cartridge heater', cartridge], 'Measure bore limits, usable depth and contact along the heated span.'],
           ['Against the outside of a barrel', ['Band heater', band], 'Barrel diameter, available width and obstructions.'],
-          ['Into moving air', ['Finned tubular heater', tubular + 'finned/'], 'Minimum airflow and installation envelope.'],
-          ['Directly into liquid in a tank', ['Immersion heater', immersion], 'Liquid composition, minimum fill and available port.'],
+          ['Into moving air', ['Finned tubular heater', tubular + 'finned/'], 'Check minimum airflow, pressure drop, air temperature and fan failure protection.'],
+          ['Directly into liquid in a tank', ['Immersion heater', immersion], 'Check liquid chemistry, deposits, minimum level, circulation and the port.'],
+          ['Inside an industrial furnace', ['Resistance alloy, SiC or MoSi₂', '#furnace-heater-materials'], 'Check atmosphere, element temperature, supports and available power control.'],
           ['Into a target across an air gap', ['Infrared heater', infrared], 'Emitter-to-target distance, coverage and target surface.'],
         ],
         links: [['Check washdown unit-heater mounting and cleaning conditions', '/heating-elements/unit-heaters/washdown/#washdown-unit-heater-mounting-and-cleaning']],
+      }],
+      ['Heating element materials — resistance wire, insulation and sheath', [
+        'A drawing marked “stainless steel” may identify only the tube touching the process. Ask which layer the grade applies to. ',
+        ['Kanthal’s metallic element data', 'https://www.kanthal.com/en/products/furnace-products/electric-heating-elements/metallic-heating-elements/'],
+        ' distinguish nickel-chromium (NiCr) and iron-chromium-aluminum (FeCrAl) heating alloys. In an exposed coil the alloy itself faces the furnace atmosphere.',
+      ], {
+        anchor: 'heating-element-materials',
+        drawing: {
+          src: '/assets/heater-material-layers.svg', width: 640, height: 334,
+          alt: 'Cutaway of a tubular heater with a coiled resistance wire in compacted magnesium oxide, surrounded by a metal sheath. An exposed coil has no enclosing sheath.',
+          caption: 'Typical sheathed tubular construction compared with an open coil. The metal grade on the outside does not identify the wire inside.',
+        },
+        table: [
+          ['Part', 'What it does', 'What to specify'],
+          ['Resistance wire', 'Converts electrical power to heat.', 'For NiCr or FeCrAl, check grade, required hot resistance, wire temperature, atmosphere and support.'],
+          ['Compacted MgO', 'Electrically separates the wire from the tube while conducting heat outward.', 'Check insulation requirements, end seals and moisture exposure at the terminals.'],
+          ['Metal sheath', 'Transfers heat to the load and contacts the process.', 'Give the exact alloy, medium, concentration, cleaning chemicals, peak sheath temperature and joint materials.'],
+        ],
+        links: [['Check wire diameter and resistance for an exposed NiCr coil', '/heating-elements/open-coil-heaters/nichrome/#nichrome-wire-calculator']],
+      }],
+      ['Specify the sheath material for the working medium', 'Record the liquid chemistry or air atmosphere, minimum flow, maximum temperature and cleaning process. For alloy callouts such as 800 or 840, provide the complete material designation or datasheet so chemical compatibility, allowable sheath temperature and forming constraints can be reviewed.', { links: [['Compare copper water-heater sheath and plug materials by service', immersion + 'copper/#copper-water-heater-wetted-materials']] }],
+      ['Match furnace element materials and geometry', 'Use the furnace drawing, atmosphere and original electrical specification to identify the element construction and support requirements. When changing between silicon carbide and MoSi2, check the available voltage and current, startup behavior, control range and mounting against the proposed element.', {
+        anchor: 'furnace-heater-materials',
+        table: [
+          ['Element', 'What to specify'],
+          [['Silicon carbide heating elements', '/heating-elements/silicon-carbide-heating-elements/#sic-rod-hot-zone-position'], 'Rod profile, hot and cold lengths, terminal clearance and resistance reference conditions.'],
+          [['Nichrome heating elements', '/heating-elements/open-coil-heaters/nichrome/#nichrome-wire-diameter-and-resistance'], 'Specified alloy, finished coil geometry, support points and cold resistance reference temperature.'],
+          [['Electric kiln heating elements', '/heating-elements/open-coil-heaters/kilns/#kiln-heating-element-coil-fit'], 'Installed coil length and pitch, refractory groove, terminal tails and circuit rating by kiln zone.'],
+          [['Ceramic heating element insulators', '/heating-elements/open-coil-heaters/ceramic-insulators/#ceramic-heater-insulator-fit'], 'Groove or bore dimensions, mounting details, application temperature and conductor movement.'],
+          [['MoSi2 heating elements', '/heating-elements/mosi2-heating-elements/#mosi2-terminal-diameter-and-passage-brick'], 'Hot and cold section diameters, leg centers, wall openings and terminal layout.'],
+          [['Ceramic fiber heater modules', '/heating-elements/ceramic-fiber-heaters/#ceramic-fiber-heater-roof-envelope'], 'Module thickness, hot-face geometry, insulation seams, heat zones and support layout.'],
+        ],
+      }],
+      ['Will a shorter heated length work at the same wattage?', 'Measure the active span on both drawings. Exclude unheated ends and use the developed centerline length through active bends. For a uniformly heated round tube, average watt density is P / (π × D × L) with watts and centimeters. At fixed power and diameter the new density divided by the original equals the original active length divided by the new one.', {
+        anchor: 'replacement-active-length', tool: 'heatedLength',
+        table: [
+          ['500 W, 12 mm OD', 'Active area', 'Average watt density'],
+          ['100 mm heated length', 'π × 1.2 × 10 ≈ 37.70 cm²', '13.26 W/cm²'],
+          ['80 mm heated length', 'π × 1.2 × 8 ≈ 30.16 cm²', '16.58 W/cm²'],
+        ],
+        selectionCase: 'The replacement has longer cold ends within the same envelope. The active length falls 20% and the average surface load rises 25%. In a tank, mark the new hot zone against the lowest liquid level and any scale deposits. In a bore, check where that span loses contact. Hold approval until the proposed load and sheath temperature are verified for those conditions.',
+        tableNote: 'This comparison excludes end faces and assumes uniform heating. For split zones, compare watts and heated area for each zone. The averages are examples only and do not establish permissible surface loading.',
+        links: [
+          ['Recalculate with a different diameter or wattage', '/guides/heating-element-watt-density/#watt-density-calculator'],
+          ['Identify active length on a U-bend drawing', '/heating-elements/tubular-heaters/#tubular-heater-u-bend-length'],
+          ['Check the measured cartridge bore limits', '/heating-elements/cartridge-heaters/#custom-cartridge-heater-bore-limits'],
+        ],
       }],
       ['Fit the available space', 'Record the installation envelope, heated length, mounting points and lead exit. Cartridge heaters are often fitted into bores, while tubular elements can be formed around a defined envelope.', {
         links: [['Check a convector cabinet, connection housing and overall width separately', '/heating-elements/convection-heaters/#convector-housing-and-voltage-reference']],
@@ -15180,20 +15307,14 @@ export const guides = [
           ['Constant wattage heating cable and circuit layout', heatingCables + 'constant-wattage/'],
         ],
       }],
-      ['Set up and tune a PID temperature controller', 'Match the sensor input and switching device before tuning. Use the controller manual and approved equipment drawings for wiring and setup. Isolate power before checking terminals. Assess the tuned loop under a representative heating cycle with the required limits in service.', {
-        anchor: 'pid-controller-setup',
-        table: [
-          ['Step', 'What to check'],
-          [['1. Match the measurement input', '/guides/thermocouple-vs-rtd/'], 'Select the actual thermocouple type or RTD curve and wire count. Verify the temperature units and compare the displayed value with a suitable reference.'],
-          [['2. Check the output and protection', '/temperature-controls/pid/#pid-controller-output-model-comparison'], 'Match the controller output to the switching device. Confirm heating control action, output cycle limits where applicable and the specified independent overtemperature protection.'],
-          ['3. Tune with the normal load', 'Use the approved tuning or autotune procedure for the controller. Account for normal process load and heat loss. Check whether the tuning cycle can stay within the permitted temperature range.'],
-          [['4. Verify the operating cycle', '/temperature-controls/pid/'], 'Record heat-up time, overshoot, settling and steady temperature with the intended load. Compare the results with process limits and save the validated settings.'],
-        ],
-      }],
       ['Compare tubular and cartridge heaters', 'A formed tubular element fits an envelope and can be evaluated for air, liquid or contact heating. A cartridge heater fits a cylindrical bore in a mold, die or tool. The choice affects what you specify: sheath and bend geometry for tubular elements, bore fit and lead exit for cartridge heaters.', {
         links: [['Right-angle cartridge heaters for limited lead clearance', cartridge + 'right-angle/']],
       }],
-      ['Check the installation of a cartridge heater', 'Use the equipment drawing and the heater specification to confirm bore fit and insertion depth. Isolate power before replacing the element. Mark the active and cold sections from the installed reference face.', {
+      ['Check the installation of a cartridge heater', [
+        'Use the equipment drawing and heater specification to confirm fit and insertion depth. ',
+        ['Hotwatt’s cartridge installation guidance', 'https://www.hotwatt.com/download/18.5191821516de2b54437dc8d/1572433453292/157-159-Installation.pdf'],
+        ' explains how close fit improves heat transfer. Apply the limits for your actual heater and tool. Isolate power before replacement. Mark active and cold sections from the installed reference face.',
+      ], {
         anchor: 'cartridge-heater-installation',
         table: [
           ['Check', 'What to verify'],
@@ -15385,32 +15506,25 @@ export const guides = [
           ['Identify the sensing point on a band heater with a thermocouple', '/heating-elements/band-heaters/with-thermocouple/#band-heater-thermocouple-sensing-location'],
         ],
       }],
-      ['Plan electric heat trace installation and checks', 'Start with the pipe or vessel drawing, required maintenance temperature and the lowest ambient temperature. Use the cable manufacturer’s approved layout and installation procedure for the specified system.', {
+      ['Check PID setup with the selected heater', [
+        'Match the ', ['sensor input and units', '/guides/thermocouple-vs-rtd/'], ' to the probe. Verify the ',
+        ['controller output', '/temperature-controls/pid/#pid-controller-output-model-comparison'],
+        ' against the switch and confirm independent overtemperature protection. Follow the ',
+        ['PID controller', '/temperature-controls/pid/'],
+        ' procedure under representative load and record heat-up time, overshoot and settling before accepting the settings.',
+      ], { anchor: 'pid-controller-setup' }],
+      ['Check heat trace cable and controls', [
+        'Size the ', ['cable', heatingCables], ' from heat loss at the minimum ambient temperature with the specified insulation. Include fittings and supports on the layout. Check ',
+        ['cold-start current', heatingCables + 'self-regulating/'], ', circuit lengths and ',
+        ['controller derating', '/temperature-controls/heat-trace-controllers/#heat-trace-controller-current-derating'],
+        '. Verify routing, sensor placement, terminations and the manufacturer’s tests before and after insulation.',
+      ], {
         anchor: 'heat-trace-installation',
-        table: [
-          ['Step', 'What to confirm'],
-          [['1. Select the cable and circuits', heatingCables], 'Estimate heat loss with the specified insulation. Confirm cable output at the maintenance temperature, exposure limits, circuit lengths and supply.'],
-          [['2. Lay out the pipe run', heatingCables + 'self-regulating/'], 'Mark valves, supports and other heat sinks, plus cable routing and attachment. Verify bending, crossings and any overlap against the approved cable layout.'],
-          [['3. Define the sensors and controls', '/temperature-controls/heat-trace-controllers/#heat-trace-controller-current-derating'], 'Mark sensor positions and control setpoints. Check cold-start load, controller current derating, circuit protection and the approved termination kits and enclosures.'],
-          ['4. Document the checks', 'Follow the cable and equipment procedure for electrical checks before and after insulation. Record circuit identification, test results and final insulation and sensor locations.'],
-        ],
         links: [['Distinguish heat trace continuous and intermittent exposure limits', heatingCables + '#heat-trace-exposure-and-voltage-reference']],
-      }],
-      ['Specify the sheath material for the working medium', 'Record the liquid chemistry or air atmosphere, minimum flow, maximum temperature and cleaning process. For alloy callouts such as 800 or 840, provide the complete material designation or datasheet so chemical compatibility, allowable sheath temperature and forming constraints can be reviewed.', { links: [['Compare copper water-heater sheath and plug materials by service', immersion + 'copper/#copper-water-heater-wetted-materials']] }],
-      ['Match furnace element materials and geometry', 'Use the furnace drawing, atmosphere and original electrical specification to identify the element construction and support requirements. When changing between silicon carbide and MoSi2, check the available voltage and current, startup behavior, control range and mounting against the proposed element.', {
-        anchor: 'furnace-heater-materials',
-        table: [
-          ['Element', 'What to specify'],
-          [['Silicon carbide heating elements', '/heating-elements/silicon-carbide-heating-elements/#sic-rod-hot-zone-position'], 'Rod profile, hot and cold lengths, terminal clearance and resistance reference conditions.'],
-          [['Nichrome heating elements', '/heating-elements/open-coil-heaters/nichrome/#nichrome-wire-diameter-and-resistance'], 'Specified alloy, finished coil geometry, support points and cold resistance reference temperature.'],
-          [['Electric kiln heating elements', '/heating-elements/open-coil-heaters/kilns/#kiln-heating-element-coil-fit'], 'Installed coil length and pitch, refractory groove, terminal tails and circuit rating by kiln zone.'],
-          [['Ceramic heating element insulators', '/heating-elements/open-coil-heaters/ceramic-insulators/#ceramic-heater-insulator-fit'], 'Groove or bore dimensions, mounting details, application temperature and conductor movement.'],
-          [['MoSi2 heating elements', '/heating-elements/mosi2-heating-elements/#mosi2-terminal-diameter-and-passage-brick'], 'Hot and cold section diameters, leg centers, wall openings and terminal layout.'],
-          [['Ceramic fiber heater modules', '/heating-elements/ceramic-fiber-heaters/#ceramic-fiber-heater-roof-envelope'], 'Module thickness, hot-face geometry, insulation seams, heat zones and support layout.'],
-        ],
       }],
     ],
     faq: [
+      ['What is the best heating element material for a liquid tank?', 'First identify every wetted part, including the sheath, fitting, joints and seal. Check the liquid composition, concentration, cleaning cycle and hottest expected metal temperature against compatibility data. Specifying the resistance wire alloy alone leaves the wetted materials undecided.'],
       ["How do I calculate cartridge clearance when both bore and heater diameter have tolerances?", "Minimum diametral clearance is smallest bore minus largest heater; maximum is largest bore minus smallest heater. Use limits at the same reference temperature, then review shape, thermal expansion, surface loading and the approved installation fit separately."],
       ["Is diametral clearance the gap on each side of a cartridge heater?", "No. For ideal circular sections with a centered heater, the radial gap is half the diameter difference. Actual contact or off-center positioning can leave unequal local gaps, so do not treat the centered calculation as a measured contact condition."],
 
@@ -15429,6 +15543,8 @@ export const guides = [
         ['Order details', 'Original part number or drawing, required verification and quantity.'],
       ],
       links: [
+        ['Request a cartridge heater review', '/request-a-quote/?product=cartridge-heaters#engineering-rfq'],
+        ['Request an immersion heater review', '/request-a-quote/?product=immersion-heaters#engineering-rfq'],
         ['View Tubular Heater Specifications', '/heating-elements/tubular-heaters/#specifications'],
         ['View Cartridge Heater Specifications', '/heating-elements/cartridge-heaters/#specifications'],
         ['View Immersion Heater Specifications', '/heating-elements/immersion-heaters/#specifications'],

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">SSR switching and independent high-limit trip</title>
+  <desc id="desc">The temperature controller signals the relay. A separate high limit can drop out the contactor to interrupt power even with a failed relay.</desc>
+  <defs>
+    <marker id="arrow" orient="auto" markerWidth="6" markerHeight="6" refX="5.5" refY="3"><path d="M0 0L6 3 0 6Z" fill="#132c40"/></marker>
+    <marker id="signal" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5 0 7Z" fill="#146580"/></marker>
+  </defs>
+  <rect width="640" height="360" fill="#f6f9fb"/>
+  <g font-family="Arial, sans-serif" font-size="20" text-anchor="middle" fill="#132c40">
+    <g font-weight="700"><text x="320" y="33">Separate sensing and control paths</text></g>
+    <g stroke="#146580" fill="#e4f3f7" stroke-width="2">
+      <rect x="107" y="55" width="204" height="74" rx="8"/><rect x="341" y="55" width="204" height="74" rx="8"/>
+    </g>
+    <text x="209" y="85">Independent</text><text x="209" y="110" font-weight="bold">high limit</text>
+    <text x="443" y="85">Process</text><text x="443" y="110" font-weight="bold">PID controller</text>
+    <g fill="#146580" font-size="19">
+      <text x="148" y="177">Trip</text><text x="512" y="177">Command</text>
+    </g>
+    <g fill="none" stroke="#146580" stroke-width="3.5" stroke-dasharray="8 4" marker-end="url(#signal)">
+      <path d="M209 129V216"/><path d="M443 129V150L393 179V216"/>
+    </g>
+    <g fill="none" stroke="#132c40" stroke-width="3.4" marker-end="url(#arrow)">
+      <path d="M115 252H138"/><path d="M281 252H335"/><path d="M450 252H499"/>
+    </g>
+    <g fill="#132c40">
+      <rect x="9" y="221" width="106" height="62" rx="6"/>
+      <rect x="141" y="221" width="140" height="62" rx="6"/>
+      <rect x="338" y="221" width="112" height="62" rx="6"/>
+      <rect x="502" y="221" width="128" height="62" rx="6" fill="#aa3917"/>
+    </g>
+    <g fill="white" font-weight="bold">
+      <text x="62" y="259">Supply</text><text x="211" y="259">Contactor</text>
+      <text x="394" y="259">SSR</text><text x="566" y="259">Heater</text>
+    </g>
+    <text x="320" y="329" font-weight="bold">Power path · simplified single-line view</text>
+  </g>
+</svg>

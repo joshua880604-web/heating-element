@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 374" width="680" height="374" role="img" aria-labelledby="title desc">
+  <title id="title">Line and branch currents for equal three-phase heater elements</title>
+  <desc id="desc">Each line feeds one wye branch. In a delta the line current is the vector difference of two branch currents.</desc>
+  <defs>
+    <g id="supply" stroke="#146580" stroke-width="4">
+      <path d="M0 -59V0"/><path d="M-5 -36L0 -26 5 -36" fill="none"/>
+    </g>
+    <g id="resistor" stroke="currentColor" stroke-width="4" fill="white">
+      <path d="M-44 0H44"/><rect x="-23" y="-8" width="46" height="16" rx="2"/>
+    </g>
+    <circle id="joint" r="6" fill="#142f40"/>
+  </defs>
+  <rect width="680" height="374" fill="#f6f9fb"/>
+  <path d="M340 16V358" stroke="#d1dee4"/>
+  <g font-family="Arial, sans-serif" font-size="21" fill="#142f40" text-anchor="middle">
+    <g font-size="24" font-weight="bold"><text x="170" y="36">Delta (Δ)</text><text x="510" y="36">Wye (Y)</text></g>
+    <g fill="#146580" font-weight="bold">
+      <text x="135" y="78">L1</text><text x="32" y="276">L2</text><text x="303" y="276">L3</text>
+      <text x="475" y="78">L1</text><text x="372" y="276">L2</text><text x="643" y="276">L3</text>
+    </g>
+    <use href="#supply" transform="translate(170 116)"/>
+    <use href="#supply" transform="translate(510 116)"/>
+    <path d="M17 239H96M244 239H323M357 239H436M584 239H663" fill="none" stroke="#146580" stroke-width="4"/>
+    <g color="#455e70" fill="none" stroke="#455e70" stroke-width="4">
+      <path d="M170 116L96 239H244M510 116V191L436 239"/>
+      <use href="#resistor" transform="translate(133 177.5) rotate(-59)"/>
+      <use href="#resistor" transform="translate(170 239)"/>
+      <use href="#resistor" transform="translate(510 153.5) rotate(90) scale(.85 1)"/>
+      <use href="#resistor" transform="translate(473 215) rotate(-33)"/>
+    </g>
+    <g color="#b53f16" stroke="#b53f16" stroke-width="4">
+      <path d="M170 116L244 239M510 191L584 239"/>
+      <use href="#resistor" transform="translate(207 177.5) rotate(59)"/>
+      <use href="#resistor" transform="translate(547 215) rotate(33)"/>
+    </g>
+    <g fill="#ad3916"><text x="266" y="155">Branch</text><text x="604" y="192">Branch</text></g>
+    <text x="510" y="271">Star point</text>
+    <path d="M510 199V250" stroke="#718390" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <use href="#joint" x="170" y="116"/><use href="#joint" x="96" y="239"/><use href="#joint" x="244" y="239"/>
+    <use href="#joint" x="510" y="116"/><use href="#joint" x="510" y="191"/><use href="#joint" x="436" y="239"/><use href="#joint" x="584" y="239"/>
+    <g font-weight="bold" font-size="22"><text x="170" y="329">Line = √3 × branch</text><text x="510" y="329">Line = branch</text></g>
+    <g fill="#506779" font-size="18"><text x="170" y="354">RMS current</text><text x="510" y="354">RMS current</text></g>
+  </g>
+</svg>

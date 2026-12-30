@@ -1474,6 +1474,8 @@ ${pageIntro('Engineering guides', 'Heating & Temperature Sensor Guides', 'Test a
 ] });
 for (const guide of guides) {
   const trail = [...guidesTrail, [guide.name]];
+  const description = guide.pageDescription ?? guide.description;
+  const reviewLink = id => quoteLink(id) + (guide.engineeringReview ? '#engineering-rfq' : '');
   const terms = (guide.terms || []).map(id => termLookup.get(id));
   const contents = [];
   const datasets = [];
@@ -1484,11 +1486,14 @@ for (const guide of guides) {
     if (options.chart) datasets.push({ chart: options.chart, anchor, download: options.download });
     const content = referenceSection([title, copy, { ...options, anchor }]);
     if (!guide.inlineQuote || anchor !== guide.inlineQuote.after) return content;
+    const routes = guide.inlineQuote.routes ?? [['Request a Quote', guide.quoteProduct]];
+    const actions = routes.map(([label, id], index) =>
+      btn(label, reviewLink(id), index === 0 ? 'primary' : 'secondary', 'external')).join('');
     return content + `
     <section class="use-case">
       <h2>${escape(guide.inlineQuote.title)}</h2>
       <p>${escape(guide.inlineQuote.text)}</p>
-      <div class="actions">${btn('Request a Quote', quoteLink(guide.quoteProduct), 'primary', 'external')}</div>
+      <div class="actions">${actions}</div>
     </section>`;
   }).join('');
   const faqTitle = 'Frequently Asked Questions';
@@ -1497,8 +1502,8 @@ for (const guide of guides) {
   const checklist = guide.rfqChecklist;
   if (checklist) contents.push([checklist[0], checklist[2].anchor]);
   const [guideSection] = guideGroups.find(([, entries]) => entries.includes(guide));
-  await page(`/guides/${guide.slug}/`, guide.name, guide.description, `
-${pageIntro('Selection guide', guide.name, guide.description, trail)}
+  await page(`/guides/${guide.slug}/`, guide.name, description, `
+${pageIntro('Selection guide', guide.name, description, trail)}
 <section class="section"><div class="container guide-grid">
   <article class="prose">
     <p class="guide-byline">By <a href="/about-us/">${escape(brand)}</a></p>
@@ -1526,7 +1531,7 @@ ${pageIntro('Selection guide', guide.name, guide.description, trail)}
     <a class="glossary-link" href="/glossary/">Browse the glossary ${icon('arrow')}</a>
   </aside>
 </div></section>
-${callout('Have a specification to review?', 'Share your equipment, operating conditions and dimensions in a custom RFQ.', 'Request a Quote', quoteLink(guide.quoteProduct))}
+${callout('Have a specification to review?', 'Share your equipment, operating conditions and dimensions in a custom RFQ.', guide.engineeringReview ? 'Request an engineering review' : 'Request a Quote', reviewLink(guide.quoteProduct))}
 `, {
   trail,
   article: { section: guideSection, download: checklist?.[2].download, datasets },
