@@ -33,6 +33,27 @@ export const dutyCases = [
     },
   ]],
   ['immersion-heaters', [
+    'Will an industrial immersion heater keep up when cold water enters the tank?',
+    'A 500 L tank heats from 20 to 60 °C in two hours with no draw. Once production starts, each minute 5 L of hot water leaves and 5 L at 20 °C enters. The tank volume stays constant. Assume 12 kW available to the water throughout.',
+    {
+      anchor: 'immersion-makeup-duty', sizingTool: 'tankMakeup', sizingAfter: true, quickAnswer: true,
+      answer: 'Compare the initial warm-up with the heat needed to replace the hot water leaving the tank. Here the water needs 11.63 kW to warm up on time and 13.95 kW to hold temperature during continuous draw. With 12 kW available to the water, warm-up is on time but production falls 1.95 kW short.',
+      drawing: {
+        src: '/assets/immersion-water-duty.svg', width: 840, height: 480,
+        alt: 'A 500 L batch warms from 20 to 60 °C in 120 minutes, followed by continuous replacement at 5 L per minute. A 12 kW supply lies between the two thermal demands.',
+        caption: 'Separate stages. The 12 kW line marks available heat. At 4 L/min, the replacement water would need about 11.16 kW, leaving 0.84 kW before any losses.',
+      },
+      selectionCase: 'Warm-up load = 500 × 4.186 × 40 ÷ 7,200 seconds. Continuous makeup load = 5 × 4.186 × 40 ÷ 60. Use the actual inlet temperature during production if it differs from the initial fill temperature.',
+      tableNote: 'For well-mixed liquid water at an assumed 1 kg/L and 4.186 kJ/(kg·K). The two loads occur at different times. Include vessel heating and losses in the final duty. If draw starts during warm-up, review the overlapping loads together.',
+      links: [
+        ['Choose the connection for the vessel', '#industrial-immersion-heater-tank-connection'],
+        ['Include the metal tank and heat losses', '#immersion-cold-start'],
+        ['Check recovery between intermittent draws', '#tank-recovery-time'],
+        ['Verify power at the actual supply voltage', '#immersion-heater-rated-voltage-and-delivered-power'],
+      ],
+    },
+  ]],
+  ['immersion-heaters', [
     'Will an industrial immersion heater bring a cold tank up to temperature in one hour?',
     'Consider a 200 kg water batch heating from 20 to 60 °C. The water needs 33,440 kJ at 4.18 kJ/(kg·K). A 50 kg steel tank at an assumed 0.50 kJ/(kg·K) adds 25 kJ/K of heat capacity and another 1,000 kJ. With 0.8 kW average heat loss, the one-hour duty is about 10.37 kW.',
     {
@@ -52,6 +73,23 @@ export const dutyCases = [
       selectionCase: 'At 4 mm pitch the same deposits leave just 1.5 mm. Before choosing tighter spacing, compare pressure drop across a clean and a loaded bank at the same measured airflow. A larger gap also changes the available heat transfer area.',
       tableNote: 'Send the pitch, fin thickness, deposit pattern and cleaning interval. This geometry check cannot predict airflow, allowable wattage or sheath temperature. Verify fan performance, airflow interlock and high limit independently.',
       links: [['Check air bypass around the fin bank', '#fin-bank-bypass'], ['Review pitch and loading together', '#finned-tubular-heater-fin-width-pitch-and-loading']],
+    },
+  ]],
+  ['over-the-side-immersion', [
+    'Check Submergence and Lift-Out Clearance From the Tank Rim',
+    'Use the rim or support face as the dimension reference and measure down into the tank. Check both the installed position during operation and the full path the heater takes during removal.',
+    {
+      anchor: 'over-the-side-rim-and-lift-clearance',
+      answer: 'The rim-layout example gives 245 − 210 = 35 mm of liquid cover above the highest active sheath. This geometry example does not meet the cited PD411 manual’s 6–8 in cover guidance: 6 in is 152.4 mm, already 117.4 mm more than the example. Confirm the selected heater’s applicable requirement separately from its riser length, bottom clearance and lift-out height.',
+      table: [
+        ['Fit check', 'How to read the installed drawing'],
+        [['Liquid cover at the highest heated point', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'In a tank example, the lowest liquid surface while heating is 210 mm below the rim and the highest active sheath surface is 245 mm below it. The difference is 35 mm of liquid cover. Compare that value with the specified minimum.'],
+        ['Compare the geometry example with the cited manual', 'PD411 gives 6–8 in above the effective heated portion, equivalent to 152.4–203.2 mm. Compared with 35 mm in this separate rim-layout example, the shortfall is 117.4 mm at the 6 in end and 168.2 mm at the 8 in end. Do not use the example’s positive cover as installation acceptance; obtain the selected unit’s required cover and operating-level protection.'],
+        ['Clearance below the heater', 'If the lowest point of the sheath is 390 mm below the rim and a rack immediately beneath it is 420 mm below the rim, the vertical gap is 30 mm. Check the closest clearances to walls, racks and baskets in each operating position.'],
+        ['Lift-out path above the rim', 'In the worked straight-lift example, the lowest sheath point is 390 mm below the rim and the top of the terminal enclosure starts 120 mm above it. The top reaches 510 mm above the rim when the lowest point reaches rim level. Check the opening and allow additional clearance for full withdrawal, handling and lifting equipment.'],
+        ['Maximum fill and splashing', 'Check the highest liquid level and splash or cleaning exposure at the support, lead entry and terminal enclosure. Compare those conditions with the specified protection for the assembly.'],
+      ],
+      links: [['Compare liquid cover with the cited installation guidance', '#over-the-side-heater-catalog-tank-clearance']],
     },
   ]],
   ['over-the-side-immersion', [

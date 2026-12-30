@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Tank warm-up and makeup duty</title>
+  <desc id="desc">A 12 kW heat input exceeds the 11.63 kW start-up requirement. It falls 1.95 kW short at a continuous cold water flow of 5 litres per minute.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 22px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 20px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">One tank, two different heat loads</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <path d="M420 84V235M44 250H796" stroke="#c0d1d9" stroke-width="2"/>
+  <g transform="translate(50 117)">
+    <rect y="34" width="132" height="76" fill="#b2e4eb"/>
+    <path class="edge" d="M0 0V110H132V0"/>
+    <path class="heat" d="M0 70H88a10 10 0 0 1 0 20H0"/>
+  </g>
+  <g transform="translate(448 117)">
+    <rect y="34" width="132" height="76" fill="#b2e4eb"/>
+    <path class="edge" d="M0 0V110H132V0"/>
+    <path class="heat" d="M0 70H88a10 10 0 0 1 0 20H0"/>
+    <path d="M30 -5V45M102 45V-5" stroke="#164861" stroke-width="4" marker-end="url(#arrow)"/>
+  </g>
+  <text x="48" y="102" class="bold">1   Warm-up</text>
+  <text x="446" y="102" class="bold">2   Production</text>
+  <text x="206" y="145">500 L in 2 h</text>
+  <text x="206" y="180">20 to 60 °C</text>
+  <text x="206" y="215" class="muted">No draw</text>
+  <text x="602" y="145">5 L/min at 20 °C in</text>
+  <text x="602" y="180">5 L/min at 60 °C out</text>
+  <text x="602" y="215" class="muted">Steady volume</text>
+  <text x="522" y="281" class="bold" text-anchor="middle">12 kW available</text>
+  <text x="46" y="325">Warm-up</text>
+  <text x="46" y="383">Makeup</text>
+  <rect x="162" y="304" width="348.83" height="25" rx="3" fill="#007666"/>
+  <rect x="162" y="362" width="418.60" height="25" rx="3" fill="#b84b1d"/>
+  <path d="M522 288V402" class="ref" style="stroke:#163d52;stroke-width:3"/>
+  <text class="green" x="606" y="325">11.63 kW</text>
+  <text class="rust" x="606" y="383">13.95 kW</text>
+  <text x="28" y="455" class="muted">Water only. Add vessel heating and heat losses when selecting the heater.</text>
+</svg>

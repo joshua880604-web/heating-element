@@ -577,12 +577,14 @@ export const products = [
     imageAlt: 'Illustration of a flanged immersion heater with multiple tubular elements',
     title: 'Industrial Immersion Heaters for Water & Oil',
     description: 'Compare screw plug, flanged and over-the-side immersion heaters for water or oil. Calculate tank recovery time and check minimum liquid coverage.',
-    quickCheck: ['Calculate recovery time between tank draws', 'tank-recovery-time'],
     text: 'Configurable immersion assemblies for water, oil and other compatible process fluids.',
-    intro: 'Industrial immersion heaters transfer heat directly into water, oil or another compatible process fluid. Start with the fluid composition, target temperature and tank connection. Those inputs inform the sheath, surface watt density and mounting style.',
+    intro: ['Choose an industrial immersion heater by the liquid, connection and production load. Match a ', ['screw plug', immersion + 'screw-plug/'], ' or ', ['flange', immersion + 'flanged/'], ' to an existing port. For an open tank without a wall opening, check the support and lifting space for an ', ['over-the-side heater', immersion + 'over-the-side/'], '.'],
+    quickCheck: ['Compare warm-up and running loads', 'immersion-makeup-duty'],
+    inquiryReview: 'Email the port drawing, working volume, temperatures and peak refill rate. Tell us when production starts so we can check which loads occur together.',
     options: ['Flanged assemblies', 'Screw plug assemblies', 'Clamp-mounted assemblies by connection drawing', 'Over-the-side mounting', 'Tank and circulation system integration'],
     specs: ['Liquid composition, starting and target temperatures, and warm-up time', 'Tank volume, minimum liquid level or circulation flow', 'Voltage, phase and wattage if known', 'Port or rim drawing, operating pressure, insertion depth and removal clearance', 'For a clamp mount, the mating ferrule standard, connection dimensions and gasket requirements'],
-    entrySelection: [
+    comparisonBeforeSpecs: true,
+    comparison: [
       'Match the Immersion Heater to the Tank Connection',
       'For an industrial water tank, give the water chemistry, working volume, temperature rise and lowest operating level. For oil, include the grade, viscosity and thermal limits. Match the existing vessel connection, then review the wetted materials, heat load and available removal space for the selected assembly.',
       { anchor: 'industrial-immersion-heater-tank-connection', table: [
@@ -594,11 +596,12 @@ export const products = [
         [['Pumped flow: circulation heater', '/heating-elements/circulation-heaters/'], 'Fluid, minimum and design flow, inlet/outlet temperatures, pressure, connections and control requirements.'],
       ], tableNote: 'A connection that fits does not by itself establish fluid compatibility, heat output, pressure acceptance or low-level protection. Use the actual heater and vessel drawings and operating requirements.', links: [
         ['Estimate water tank heat-up power or time', '/guides/immersion-heater-sizing/#water-heating-calculator'],
-        ['Compare tank warm-up and cold makeup water loads', '#industrial-immersion-heater-liquid-and-duty'],
+        ['Compare tank warm-up and cold makeup water loads', '#immersion-makeup-duty'],
+        ['Find requirements by liquid and application', '#industrial-immersion-heater-liquid-and-duty'],
         ['Check minimum liquid level from a common reference', '#minimum-liquid-level-example'],
       ] },
     ],
-    comparison: [
+    entrySelection: [
       'Check the Minimum Liquid Level',
       [
         'Measure the lowest operating liquid level and the highest heated point on the sheath from the same tank reference. Compare the resulting ',
@@ -618,14 +621,13 @@ export const products = [
     ],
     selection: [
       'Specify an Industrial Immersion Heater by Liquid and Duty',
-      'Consider a well-mixed 500 L water tank heated from 20 to 60 °C in two hours with no draw. Production then removes 5 L/min at 60 °C and replaces it with 20 °C water. The estimates below use 1 kg/L and a specific heat of 4.186 kJ/(kg·K). They exclude vessel heating and heat losses.',
+      'Use the row closest to your application to prepare a quote. For a custom immersion heater, mark the cold ends and the highest heated point on a section of the vessel. Include the duty at the lowest liquid level and the controls that prevent dry firing.',
       { anchor: 'industrial-immersion-heater-liquid-and-duty',
-        answer: 'A tank can reach its setpoint before production and cool down during use. In this example, 12 kW delivered to the water covers the initial 11.63 kW warm-up load but falls 1.95 kW short during continuous draw.',
         table: [
         ['Liquid or service', 'Include in your inquiry', 'Selection check'],
         [['Verify rated voltage and actual input power', '#immersion-heater-rated-voltage-and-delivered-power'], 'Provide the nameplate, approved circuit, actual operating supply and power-control conditions.', 'The single-phase 240 V to 208 V example shows why a rated kilowatt figure alone does not establish available heat input.'],
-        [['Batch water tank heat-up', '/guides/immersion-heater-sizing/#water-heating-calculator'], 'Working volume, starting and target temperatures, warm-up time and water chemistry.', 'Warm-up requires 500 × 4.186 × 40 ÷ 7,200 seconds ≈ 11.63 kW for the water. Include the energy to warm the vessel and the losses during heat-up when sizing.'],
-        [['Hot-water holding and makeup', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'Tank setpoint, insulation, heat loss estimate, and the flow and inlet temperature of any cold makeup water.', 'Makeup alone requires (5 ÷ 60) × 4.186 × 40 ≈ 13.95 kW. Add holding losses. Compare these separate phases and combine only loads that occur together.'],
+        [['Batch water tank heat-up', '/guides/immersion-heater-sizing/#water-heating-calculator'], 'Working volume, starting and target temperatures, warm-up time and water chemistry.', 'Use the loaded water volume. Include the energy to warm the vessel and the losses during heat-up.'],
+        [['Hot-water holding and makeup', '/guides/immersion-heater-sizing/#distinguish-warm-up-holding-and-flow-through-loads'], 'Tank setpoint, insulation, heat loss estimate, and the flow and inlet temperature of any cold makeup water.', 'Check the sustained draw rate and the coldest expected inlet during production. Add holding losses. A short draw followed by a recovery interval needs a separate time check.'],
         [['Continuous inline water heating', circulation + 'inline-water/'], 'Minimum, normal and maximum flow with inlet and target outlet temperatures. Give operating pressure and the connections.', 'Check the required rise at design flow and heat removal at minimum flow. Identify the specified flow and temperature protection for the equipment.'],
         [['Replacement circuit checks', '/guides/heating-element-resistance/#cold-and-insulation-resistance'], 'Original heater marking or drawing, rated voltage and power per circuit, and any cold resistance readings.', 'Compare the readings with the equipment specification and review the sheath and mount for the liquid and duty.'],
         [['Electric water boilers', immersion + 'water-boiler/'], 'Port or flange drawing, working water level, operating pressure and required heat output.', 'Confirm the mating connection, sheath loading and installed clearance.'],
@@ -667,9 +669,9 @@ export const products = [
       ["Does immersion-heater nameplate power by itself determine water heat-up time?", "No. Confirm the actual heat input and the water mass, temperature rise, vessel heat capacity and heat losses. The linked guide separates an ideal water-only estimate from an independent example that includes an assumed average loss."],
       ["Will a 240 V, 3 kW immersion heater still provide 3 kW at 208 V?", "Not in the stated fixed-resistance example. The cited single-phase TSP01855 rating gives 19.2 Ω nominal. With unchanged wiring and resistance, 208 V across the same terminals gives approximately 2253.3 W, or 75.1% of 3000 W. Actual input requires the operating voltage, resistance and control conditions."],
       ["Can I apply the single-phase voltage-power example to any three-phase immersion heater?", "No. Identify the actual circuit, rated voltage across each branch and approved terminal arrangement first. Line-to-line and line-to-neutral values, separately switched stages and dual-voltage connections cannot be substituted without checking the selected circuit."],
-      ["Can the voltage-power calculation alone predict tank warm-up time?", "No. Use the available operating power with the actual liquid mass and specific heat, starting and target temperatures, tank heating, losses and concurrent process duty. Controller output and temperature-dependent element resistance can also affect the input. The comparison is not an installed heating-time guarantee."],
+      ['What drawing do I need for a custom immersion heater?', 'Mark the mounting face, usable depth to the first obstruction, lowest liquid level, terminal space and withdrawal path. Add an operating schedule with the cold fill, peak makeup flow and available supply. For a replacement, include a clear nameplate photo.'],
 
-      ['What is an industrial immersion heater and how does it work?', 'An industrial immersion heater uses electrical resistance to heat a metal sheath in direct contact with a compatible liquid. It can warm a tank or heat liquid as it flows through an assembly. Submergence and fluid movement help carry heat away from the active section. The vessel connection and liquid chemistry determine which construction to review.'],
+      ['What is an industrial immersion heater and how does it work?', 'An industrial electric immersion heater uses electrical resistance to heat a metal sheath in direct contact with a compatible liquid. It can warm a tank or heat liquid as it flows through an assembly. Submergence and fluid movement help carry heat away from the active section. The vessel connection and liquid chemistry determine which construction to review.'],
       ['What size immersion heater do I need, and how long will it take to heat the tank?', 'Use the liquid volume or mass, specific heat, starting and target temperatures and allowed heat-up time to estimate power. If the available power is fixed, use it to estimate heat-up time. Include the tank, heat losses and process load when selecting wattage. Use the tank opening and minimum liquid level to check the installed element size.'],
       ['How can I check whether an immersion heater element needs replacing?', 'Use the equipment service procedure to isolate the element and check cold resistance at the specified power terminals. Compare the reading with the equipment specification, and have the required insulation test performed separately. For a replacement inquiry, send the rating label, connection drawing, readings and operating conditions.'],
       ['When should I ask about an over-the-side immersion heater?', 'An over-the-side configuration may fit an open tank when access is available from above. Provide the rim geometry, operating liquid levels and clearance to remove the heater. The heated section must remain submerged during operation.'],
@@ -5539,37 +5541,46 @@ export const products = [
     title: 'Over-the-Side Immersion Heaters for Open Tanks',
     description: 'Specify a custom over-the-side immersion heater by tank rim geometry, minimum liquid level, fluid, heated depth, mounting clearance and electrical load.',
     text: 'Top-entry immersion elements configured for open tanks and compatible process liquids.',
-    intro: 'An over-the-side immersion heater enters an open tank from above and mounts at the rim or on a support. It can suit tanks with top access. The layout must keep the active section submerged at the minimum operating liquid level and leave enough clearance to remove the assembly.',
+    intro: 'An over-the-side immersion heater hangs from the rim or a separate support when a tank wall cannot be drilled. Check how the heated leg clears the rack at low liquid level and how the complete assembly will pass the rim during maintenance.',
+    quickCheck: ['Check L-shaped heater removal', 'l-shaped-heater-lift-path'],
+    inquiryReview: 'Email a side view with the tank rim, minimum level, moving rack, guard outline and narrowest lift opening. Show the hood and available headroom above the terminals.',
     options: ['Rim or support mounting by tank drawing', 'Vertical drop and formed active section by tank geometry', 'Sheath and cold-zone length selected for the medium and liquid level', 'Lead or terminal enclosure placement above the intended liquid level'],
     entrySelection: [
-      'Will a longer riser put the heater too close to the tank rack?',
+      'Will an over-the-side heater clear the rack in service and during removal?',
       'In the rim drawing example below, the lowest liquid surface is 210 mm below the rim and the rack starts at 420 mm. That leaves 210 mm between them. The heater extends 145 mm from its highest active surface to its lowest point (390 − 245 mm).',
       {
-        anchor: 'over-the-side-heater-depth-window', sizingTool: 'tankDepth',
-        answer: 'Add the required liquid cover, the vertical height from the top of the active sheath to the bottom of the heater, and the required gap beneath it. If their sum exceeds the space available at low level, changing the riser length alone cannot make the heater fit.',
+        anchor: 'over-the-side-heater-depth-window', sizingTool: 'tankDepth', quickAnswer: true,
+        answer: 'Check two positions. At the lowest operating level, the entire heated section needs its specified cover and a gap above the rack. During removal, the widest part of the heater and guard must clear every brace along the lift path. A longer riser cannot solve a blocked exit.',
+        referenceHeading: 'Will a longer riser put the heater too close to the tank rack?',
+        referenceDetail: 'Add the required cover, the height from the highest active surface to the lowest point and the bottom gap. Compare the sum with the distance from the lowest liquid level to the rack.',
         tableNote: 'With an illustrative 152.4 mm cover and 20 mm bottom gap, the assembly needs 317.4 mm. The drawing shows 35 mm of cover, a 117.4 mm deficit. Its 30 mm rack gap leaves only 10 mm for downward adjustment, so the remaining shortfall is 107.4 mm. Replace both allowances with the requirements for your unit. Measure down from the same rim face and use the closest obstruction directly below the heater. Check the actual fixed mounting depth and worst-case tolerances against the resulting interval.',
         links: [
+          ['Check the horizontal leg against the lift opening', '#l-shaped-heater-lift-path'],
           ['Check the current mounting depth and the lift-out path', '#over-the-side-rim-and-lift-clearance'],
           ['Review minimum liquid level and submergence', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
         ],
       },
     ],
     specs: ['Tank dimensions, rim profile and mounting details', 'Minimum and maximum liquid levels, including operating changes', 'Liquid chemistry, working temperatures and warm-up time', 'Riser length, tank clearance, active-section depth, removal clearance, voltage, phase and target power'],
+    comparisonBeforeSpecs: true,
     comparison: [
-      'Check Submergence and Lift-Out Clearance From the Tank Rim',
-      'Use the rim or support face as the dimension reference and measure down into the tank. Check both the installed position during operation and the full path the heater takes during removal.',
+      'Can an L-shaped immersion heater lift straight out past a crossbar?',
+      ['An L shape describes the bend. Over-the-side describes the mounting. For the ', ['L-shaped arrangement shown by DwyerOmega', 'https://www.dwyeromega.com/en-us/steel-l-shaped-immersion-heater-over-the-side/p/TLO-KTLO-SERIES'], ', trace the outer edge of the horizontal leg as it rises. Include any guard or bracket that travels with it. Measure every horizontal distance from the same riser axis.'],
       {
-        anchor: 'over-the-side-rim-and-lift-clearance',
-        answer: 'The rim-layout example gives 245 − 210 = 35 mm of liquid cover above the highest active sheath. This geometry example does not meet the cited PD411 manual’s 6–8 in cover guidance: 6 in is 152.4 mm, already 117.4 mm more than the example. Confirm the selected heater’s applicable requirement separately from its riser length, bottom clearance and lift-out height.',
-        table: [
-          ['Fit check', 'How to read the installed drawing'],
-          [['Liquid cover at the highest heated point', '/guides/immersion-heater-sizing/#immersion-heater-submergence'], 'In a tank example, the lowest liquid surface while heating is 210 mm below the rim and the highest active sheath surface is 245 mm below it. The difference is 35 mm of liquid cover. Compare that value with the specified minimum.'],
-          ['Compare the geometry example with the cited manual', 'PD411 gives 6–8 in above the effective heated portion, equivalent to 152.4–203.2 mm. Compared with 35 mm in this separate rim-layout example, the shortfall is 117.4 mm at the 6 in end and 168.2 mm at the 8 in end. Do not use the example’s positive cover as installation acceptance; obtain the selected unit’s required cover and operating-level protection.'],
-          ['Clearance below the heater', 'If the lowest point of the sheath is 390 mm below the rim and a rack immediately beneath it is 420 mm below the rim, the vertical gap is 30 mm. Check the closest clearances to walls, racks and baskets in each operating position.'],
-          ['Lift-out path above the rim', 'In the worked straight-lift example, the lowest sheath point is 390 mm below the rim and the top of the terminal enclosure starts 120 mm above it. The top reaches 510 mm above the rim when the lowest point reaches rim level. Check the opening and allow additional clearance for full withdrawal, handling and lifting equipment.'],
-          ['Maximum fill and splashing', 'Check the highest liquid level and splash or cleaning exposure at the support, lead entry and terminal enclosure. Compare those conditions with the specified protection for the assembly.'],
+        anchor: 'l-shaped-heater-lift-path', sizingTool: 'rimWithdrawal', sizingAfter: true,
+        drawing: {
+          src: '/assets/immersion-rim-withdrawal.svg', width: 840, height: 480,
+          alt: 'Side view of a 310 mm guarded leg below a crossbar that starts 300 mm from the vertical lift axis. The wall is 360 mm from the axis.',
+          caption: 'Example in millimetres. The leg overlaps the crossbar by 10 mm on the way up. With an assumed 15 mm side gap, the opening falls short by 25 mm.',
+        },
+        selectionCase: 'The guarded reach is 310 mm. Allowing 15 mm requires 325 mm from the axis. The 360 mm working space leaves 35 mm spare. If the narrowest opening increases from 300 to 330 mm, the lift has 5 mm spare. Check both rack positions and the full lifting height before specifying the bend.',
+        tableNote: 'This check assumes a straight vertical lift without rotation. If the path is blocked, request a revised profile or a reviewed removal plan before ordering. Confirm the liner clearance and approved support loads separately.',
+        links: [
+          ['Check the terminal box and overhead space', '#over-the-side-rim-and-lift-clearance'],
+          ['Check minimum cover during pump-down', '#rim-drawdown'],
+          ['Review moving racks in a plating tank', immersion + 'plating-tanks/'],
+          ['Check bath chemistry against wetted materials', immersion + 'chemical-tanks/'],
         ],
-        links: [['Compare liquid cover with the cited installation guidance', '#over-the-side-heater-catalog-tank-clearance']],
       },
     ],
     selection: [
@@ -5612,9 +5623,33 @@ export const products = [
     title: 'Custom Submersible Drum & Bucket Immersion Heaters',
     description: 'Specify a submersible drum or bucket immersion heater by opening or rim, insertion depth, minimum liquid level, contents and electrical rating.',
     text: 'Submersible drum heater elements for direct heating of compatible liquid in drums, buckets and pails.',
-    intro: 'A drum immersion heater transfers heat directly from the submerged active sheath to the liquid. Send the drum or pail drawing, the liquid specification and the planned mounting and withdrawal path. The available opening, insertion depth and minimum fill level determine which tube layouts can be reviewed.',
+    intro: 'To select a submersible drum heater for a 55-gallon drum, start with the clear bore through the bung and adapter. For an open drum or bucket, check the rim support, wall clearance and lowest fill level.',
+    quickCheck: ['Check the drum opening', 'drum-bung-clear-bore'],
+    inquiryReview: 'Email a photo of the bung with the measured bore marked. Include the adapter drawing, drum material, liquid, sediment depth, lowest fill level and a photo of the old nameplate if available.',
     options: ['Container opening or supported rim mounting reviewed by drawing', 'Tube profile, sheath and wetted materials by liquid and geometry', 'Active length, load and terminal enclosure by installed conditions'],
     entrySelection: [
+      'Will a submersible drum heater fit a 55-gallon drum?',
+      'A nominal 2-inch bung does not guarantee a 50.8 mm clear passage. Measure the narrowest opening through the installed adapter. On the heater drawing, circle the largest profile that has to pass through, including guards or fittings below the mount.',
+      {
+        anchor: 'drum-bung-clear-bore', sizingTool: 'drumPassage', sizingAfter: true, quickAnswer: true,
+        answer: 'Check the opening first and the lowest liquid level second. For a straight, centered insertion, the clear bore must accommodate the heater plus the required gap on both sides. In service, keep the entire heated section covered. The word “submersible” alone gives no immersion rating for the terminal box or cable entry.',
+        drawing: {
+          src: '/assets/immersion-drum-bore.svg', width: 840, height: 480,
+          alt: 'Plan view comparing a 46 mm opening with a 44 mm heater envelope and a side view of the heated zone below the minimum liquid level, above sediment.',
+          caption: 'Example for a 55-gallon drum. The diameter difference is 2 mm, leaving 1 mm on each side. A separate section view shows where to check liquid cover.',
+        },
+        selectionCase: 'If the drawing requires 1.5 mm per side, a 44 mm assembly needs at least 47 mm of clear bore. A 46 mm adapter leaves a 0.5 mm shortfall per side. At 48 mm, the spare gap is 0.5 mm per side. Use the smallest bore and largest passing profile within tolerance.',
+        tableNote: 'An angled or offset bundle needs a full insertion and withdrawal drawing. Confirm the thread, support, container material and process compatibility independently. Never energize an exposed heated section.',
+        links: [
+          ['Check minimum liquid cover above the drum floor', '#drum-heater-floor-datum'],
+          ['Compare an external drum heater when direct contact is unsuitable', '/heating-elements/flexible-heaters/silicone-rubber/drum-heaters/'],
+          ['Check the support on an open vessel', immersion + 'over-the-side/'],
+          ['Review a caged IBC tote opening', immersion + 'ibc-tote/'],
+        ],
+      },
+    ],
+    comparisonBeforeSpecs: true,
+    comparison: [
       'Does a 230 mm liquid level cover a drum heater mounted above the floor?',
       'Take the 215.9 mm upper heated-height limit in the example below. If the heater bottom sits 20 mm above the floor, the highest active point reaches 235.9 mm above the floor. At a floor-based liquid level of 230 mm, that point is 5.9 mm above the liquid.',
       {
@@ -5647,8 +5682,8 @@ export const products = [
     ],
     use: 'Typical inquiries include direct heating of compatible liquids in drums, pails and buckets with a defined mounting interface and liquid level.',
     questions: [
-      ['Can I use liquid depth from the drum floor as height above a raised heater bottom?', 'No. Subtract the installed element-bottom elevation from the floor-referenced liquid level before checking the active height. For the cited construction, also use the 215.9 mm upper heated-height bound and the specified operating margin. The 200 mm and 230 mm examples on this page are already referenced to the element bottom.'],
-      ['Can I specify a drum immersion heater by container capacity?', 'Share the actual opening, container material, depth and lowest operating level along with capacity. Include the support or adapter details and room to insert and remove the heater.'],
+      ['Can I use liquid depth from the drum floor as height above a raised heater bottom?', 'No. Subtract the installed element-bottom elevation from the floor-referenced liquid level before checking the active height. For the cited construction, also use the 215.9 mm upper heated-height bound and the specified operating margin. Check the datum on each example. The floor-based 230 mm case here has 20 mm less depth above the element bottom than the 230 mm catalog comparison.'],
+      ['Can a bucket immersion heater use the same mounting as a 55-gallon drum heater?', 'Only if the support, container rating and clearances suit the smaller vessel. Check the rim profile, stability, wall separation and cover at the lowest fill. A part specified for a metal drum needs a separate review for a plastic pail.'],
       ['Which part of the heater must remain submerged?', 'Mark the entire active heated span and the lowest normal liquid level on the drawing. Specify the terminal and mounting exposure separately so each part can be reviewed for its installed conditions.'],
       ['Is 200 mm of liquid above the element bottom enough for the catalog example?', 'The cited Tempco drawing marks a heated height of 8 ± ½ in. Its upper limit is 215.9 mm, so an illustrative 200 mm fill above the element bottom would leave 15.9 mm of that active span exposed. Verify the actual unit’s drawing, installed height and required operating level margin.'],
       ['Can two drum heaters with the same outside dimensions have different surface loading?', 'Yes. Tempco lists stainless steel parts TAT30002 at 1,000 W and 120 V, and TAT30001 at 4,000 W and 240 V, with the same listed A and B dimensions. Their listed loadings are 8 and 32 W/in². Match voltage, liquid compatibility and surface loading as well as geometry. These are third-party reference parts.'],
@@ -10614,14 +10649,18 @@ export const products = [
     title: 'Custom Low Watt Density Water Heater Elements',
     description: 'Specify a low watt density water heater element by active sheath area, tank clearance, water chemistry, mount, rated voltage and watts.',
     text: 'Tubular water heater elements with active sheath area reviewed against the required power and tank layout.',
-    intro: 'A low watt density water heater element spreads electrical power over more wetted sheath area. A longer U-shaped tube or folded profile can increase that area within the available tank envelope. Lichengda reviews active length, water chemistry, mounting and the lowest operating water level against your drawing.',
+    intro: 'A low watt density water heater element spreads the same power over more active sheath area. When replacing a folded or U-shaped element, compare the installed reach and width before accepting a match on thread, voltage and watts.',
+    quickCheck: ['Compare two replacement lengths', 'water-element-replacement-depth'],
+    inquiryReview: 'Send the old nameplate and a sketch from the installed fitting to the first obstruction. Mark the available width, thread, minimum water level and any deposits. Include water chemistry and circulation.',
     options: ['Long U-shaped or folded tubular profiles by tank drawing', 'Screw plug or flange mounting by interface drawing', 'Sheath material and electrical rating reviewed for the water conditions'],
     entrySelection: [
-      'Does the watt density change if a 240 V water heater element runs at 208 V?',
+      'Can a lower watt density water heater element replace the original?',
       'Consider a single resistive element rated 3,000 W at 240 V with 62.5 in² of active surface. Its nominal resistance is 19.2 Ω. At 208 V across the same element, the estimate is 208² ÷ 19.2 ≈ 2,253 W.',
       {
-        anchor: 'water-element-voltage-and-loading',
-        answer: 'Yes. With a fixed resistance and unchanged active surface area, both power and watt density scale with the square of the applied voltage ratio. At 208 V the example element delivers about 75.1% of its 240 V power.',
+        anchor: 'water-element-voltage-and-loading', quickAnswer: true,
+        answer: 'Confirm the installed depth, fold width and power at the actual supply voltage. A lower surface load at equal power needs more heated area. The extra tube may protrude farther into the tank or require a wider opening. Also check sheath compatibility, circulation and the water level above the entire heated section.',
+        referenceHeading: 'Does the watt density change if a 240 V water heater element runs at 208 V?',
+        referenceDetail: 'Yes. With a fixed resistance and unchanged active surface area, both power and watt density scale with the square of the applied voltage ratio.',
         table: [
           ['Voltage across element', 'Estimated heat input', 'Average surface loading'],
           ['240 V', '3,000 W', '48.0 W/in²'],
@@ -10629,17 +10668,38 @@ export const products = [
         ],
         tableNote: 'This comparison assumes steady resistance and the same circuit. Use the actual voltage across the element. Confirm the approved voltage, circuit arrangement, water conditions and heat-up requirement before selecting a replacement.',
         links: [
+          ['Check how far the replacement extends into the tank', '#water-element-replacement-depth'],
           ['Compare loading at a fixed 3,000 W instead', '#water-heater-loading-percent-and-active-area'],
         ],
       },
     ],
     specs: ['Water composition, working temperature, deposits history and minimum flow or agitation', 'Rated voltage and wattage per circuit, plus the specified allowable sheath watt density if available', 'Active heated length, sheath diameter, cold ends and installed envelope', 'Port thread or flange drawing, insertion clearance, lowest operating water level and withdrawal path'],
+    comparisonBeforeSpecs: true,
+    comparison: [
+      'Will a replacement with the same 2-inch NPT thread reach the baffle?',
+      ['The ', ['Tempco screw plug catalog, pp. 11-15 and 11-14', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'], ' lists two 3 kW, 240 V three-phase assemblies with 2-inch NPT connections. The copper TSP01881 lists 206 mm immersed length. The Incoloy 800 TSP01787 lists 248 mm. These are rounded catalog dimensions for different water services.'],
+      {
+        anchor: 'water-element-replacement-depth', sizingTool: 'waterElementFit', sizingAfter: true,
+        drawing: {
+          src: '/assets/immersion-water-element-fit.svg', width: 840, height: 480,
+          alt: 'Two immersed lengths from one installed datum. In the example a 206 mm element clears a baffle at 240 mm and a 248 mm element extends beyond it.',
+          caption: 'Hypothetical tank with a 10 mm end gap. The 230 mm limit applies to axial reach. Active tube length follows the bends and cannot be read from this dimension.',
+        },
+        selectionCase: 'Suppose the first baffle is 240 mm from the installed datum. With a required end gap of 10 mm, the maximum reach is 230 mm. A leaves 24 mm spare. B would extend 8 mm into the baffle and needs 18 mm more space to provide the gap. Ask for a different fold and verify its width before ordering.',
+        tableNote: 'Use the same installed reference after thread engagement for all dimensions. Check tolerances, gasket or fitting position where applicable, clear opening, leg spacing and room to withdraw the bundle. The two catalog models illustrate fit only.',
+        links: [
+          ['Check the 60 and 48 W/in² surface areas', '#low-watt-density-water-heater-active-area'],
+          ['Review threaded port and seal details', immersion + 'screw-plug/'],
+          ['Review heat transfer through scale', '#water-element-scale'],
+        ],
+      },
+    ],
     selection: [
       'Check Active Area and Tank Clearance',
       'Use the actual heated length along the tube, including active bends. The installed length measured from the port face is a separate dimension. A folded element still needs adequate spacing between legs and clearance around its heated section.',
       { table: [
         ['Selection input', 'What to check'],
-        [['Compare calculated active area at the same 3 kW power', '#water-heater-loading-percent-and-active-area'], 'The cited 60 and 48 W/in² nominal fields imply 50 and 62.5 in² of active area. Keep this arithmetic separate from insertion length and unverified scale or life claims.'],
+        [['Compare calculated active area at the same 3 kW power', '#water-heater-loading-percent-and-active-area'], 'Compare each circuit at the same delivered power. Ask for the active tube length, outside diameter and cold ends on the production drawing.'],
         [['Active sheath watt density', '/guides/heating-element-watt-density/'], 'Divide power by the active wetted sheath area. Exclude cold ends and check each independently powered circuit.'],
         ['Water conditions', 'Provide chemistry, operating temperature, minimum flow or agitation and any existing scale or deposits. These conditions affect heat transfer and material selection.'],
         ['Tank connection and fit', 'Show the thread or flange seat, space between passes, clearance to the tank and room to insert and remove the element.'],
@@ -10649,7 +10709,7 @@ export const products = [
     ],
     use: 'Applications include hot-water storage and process water tanks where the equipment design calls for a lower surface loading at a specified power.',
     questions: [
-      ["How much active area is implied by 3000 W at 60 versus 48 W/in²?", "Divide total power by the nominal loading. The displayed fields give 50 in² at 60 W/in² and 62.5 in² at 48 W/in², an increase of 25%. These are calculations from catalog fields, not measured tube area, tolerances or a guaranteed life improvement."],
+      ['Does lower watt density mean a longer water heating element?', 'At the same power and sheath diameter it requires more active tube length. Extra folds may keep the installed reach short while increasing width. Check the clear opening and the first internal obstruction on a section drawing.'],
       ["Can a folded element’s insertion length be used as its active length?", "Insertion is an axial installation dimension. Active length follows the heated tube centerline, including active bends and excluding cold ends. Use the selected drawing and each powered zone to calculate active surface area, then check fold spacing, minimum liquid cover and removal access separately."],
       ["Is 48 W/in² an allowable low-loading value for every water heater?", "No. In the cited catalog it is a process-water family field, while 60 W/in² appears in a different clean-water construction. Review water chemistry, material, temperature, flow, deposits and minimum coverage for the selected design. The two source families are not a controlled scale or service-life test."],
 

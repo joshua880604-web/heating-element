@@ -31,6 +31,10 @@ Before release, check the arithmetic at a boundary and at a second operating poi
 
 | Search task | Destination and scope |
 | --- | --- |
+| Size an industrial immersion heater for a tank | [Industrial immersion heaters](https://heatthermo.com/heating-elements/immersion-heaters/) compares connections and sustained makeup against initial warm-up for custom tanks. General heating-time calculations stay in the sizing guide. |
+| Remove an L-shaped immersion heater | [Over-the-side heaters](https://heatthermo.com/heating-elements/immersion-heaters/over-the-side/) checks lift-out past a brace. The bend is one possible shape. Plating chemistry and material selection stay on the bath pages. |
+| Fit a submersible drum heater | [Drum immersion heaters](https://heatthermo.com/heating-elements/immersion-heaters/drum/) covers the 55-gallon bung, adapter and low fill. External bands and IBC frames have separate owners. |
+| Replace a low watt density water heater element | [Water elements](https://heatthermo.com/heating-elements/immersion-heaters/low-watt-density-water/) checks tank fit, delivered power and water quality. Keep general surface-loading formulas in the watt density guide. |
 | Match a cartridge heater with controller | [Heater and controller](https://heatthermo.com/heating-elements/cartridge-heaters/with-controller/) covers zone loads and quotation scope. Refer instrument-only selection to PID controllers and embedded junction orders to cartridges with thermocouples. |
 | Replace an Inconel thermocouple | [Sheathed probe](https://heatthermo.com/thermocouples/mineral-insulated/inconel/) covers alloy 600, sheath identity and transition clearance. Keep cable insulation, general MI routing and Type K curves with their existing pages. |
 | Compare surface thermocouple mounts | [Surface family](https://heatthermo.com/thermocouples/surface-mount/) covers surface mount and contact selection. Route handheld spot checks, moving rolls, clamps and specific attachments to their own products. |

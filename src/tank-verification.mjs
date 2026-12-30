@@ -51,7 +51,7 @@ export const tankVerification = [
       ],
       selectionCase: 'If the two clearances cannot be met together, isolate the heater and review cleaning, a revised minimum fill or a different heated height. For a replacement drum, measure the local floor under the heater and check the wall clearance again. A rolled seam or dished floor can change the installed position.',
       tableNote: 'The gap and cover requirements here are hypothetical. Check the exact heater, liquid and container approval. Include the lowest level during withdrawal and verify the independent low-level cutoff. Never energize a partly exposed heated section.',
-      links: [['Check both mounting limits', '#drum-heater-floor-datum'], ['Review the heated-height tolerance', '#drum-heater-upper-heated-height-and-cover']],
+      links: [['Check the replacement drum opening', '#drum-bung-clear-bore'], ['Check both mounting limits', '#drum-heater-floor-datum'], ['Review the heated-height tolerance', '#drum-heater-upper-heated-height-and-cover']],
     },
   ]],
   ['bayonet-tank-heaters', [

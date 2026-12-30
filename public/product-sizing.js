@@ -1,6 +1,7 @@
 // Build and tests need the full registry. In the browser the static form tells us
 // which modules to load. Only these explicit imports can be selected by the HTML.
 const modules = {
+  immersionChecks: () => import('./immersion-checks.js'),
   zoneAndContactChecks: () => import('./zone-and-contact-checks.js'),
   applianceChecks: () => import('./appliance-checks.js'),
   wellChecks: () => import('./well-checks.js'),

@@ -32,9 +32,9 @@ export const orderChecks = new Map([
     record: 'Approved element connections for the available line supply and stove revision',
   }],
   ['immersion-heaters', {
-    anchor: 'immersion-cold-start',
-    check: 'Include the vessel and starting load in the duty calculation. A unit sized for holding temperature can miss the first heat-up deadline.',
-    record: 'Cold-start temperature log, tank mass and maximum permitted start time',
+    anchor: 'immersion-makeup-duty',
+    check: 'Compare start-up duty and peak continuous draw at the available voltage. Include losses and note any overlap between heating and filling.',
+    record: 'Tank mass, warm-up log, makeup temperature and peak sustained flow during production',
   }],
   ['ibc-immersion-heaters', {
     anchor: 'ibc-shutdown-reserve',
@@ -519,12 +519,12 @@ export const orderChecks = new Map([
   ['over-the-side-immersion', {
     anchor: 'over-the-side-heater-depth-window',
     check: 'Check both vertical reach and lateral offset from the rim. A longer riser can put the bundle in the moving rack path.',
-    record: 'Rim cross-section and rack envelope at the lowest working position',
+    record: 'Rim section, rack travel, guarded reach and narrowest lift opening from the riser axis',
   }],
   ['drum-immersion-heaters', {
-    anchor: 'drum-heater-floor-datum',
-    check: 'Add the bottom stand height to the heated height. Comparing liquid depth with the bundle alone can leave the top turn exposed.',
-    record: 'Installed stand height and minimum liquid depth at the heater',
+    anchor: 'drum-bung-clear-bore',
+    check: 'Check the narrowest adapter passage against the complete bundle. Then add the stand height to the heated height when checking minimum fill.',
+    record: 'Minimum clear bore through the adapter, largest passing profile, stand height and lowest liquid depth at the heater',
   }],
   ['circulation-heaters', {
     anchor: 'circulation-heater-peak-duty',
@@ -1078,8 +1078,8 @@ export const orderChecks = new Map([
   }],
   ['low-watt-density-water-heating-elements', {
     anchor: 'water-element-voltage-and-loading',
-    check: 'Compare delivered power at the actual supply. Lower voltage reduces surface loading and can extend recovery beyond the available interval.',
-    record: 'Element rated voltage, actual supply, heated area and required recovery time',
+    check: 'Check maximum immersed length from the installed fitting, then compare delivered power at the actual supply. Lower voltage can extend recovery time.',
+    record: 'Nameplate, actual supply voltage, folded width and installed distance to the first baffle or tank wall',
   }],
   ['electric-stove-coil-heating-elements', {
     anchor: 'parameter-example',

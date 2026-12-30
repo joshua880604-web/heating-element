@@ -3989,10 +3989,10 @@ const waterLoadingActiveAreaReference = [
   [
     'The ',
     ['Tempco Screw Plug Immersion Heaters catalog', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
-    ' lists TSP01881 in a 60 W/in² clean-water family on p. 11-15 and TSP01787 in a 48 W/in² process-water family on p. 11-14. Both selected entries are 3 kW, 240 V, three phase. They use different sheath and plug materials. The comparison below calculates area from the nominal power and loading fields; it is not a controlled test of scaling or life.',
+    ' lists TSP01881 in a 60 W/in² clean-water family on p. 11-15 and TSP01787 in a 48 W/in² process-water family on p. 11-14. Both selected entries are 3 kW, 240 V, three phase. The figures describe different constructions and cannot predict scale buildup or service life.',
   ],
   {
-    anchor: 'low-watt-density-water-heater-active-area',
+    anchor: 'low-watt-density-water-heater-active-area', aliases: ['water-heater-loading-percent-and-active-area'],
     drawing: {
       src: '/assets/heatthermo-low-watt-density-water-heater-active-area.webp', width: 2304, height: 1776,
       alt: 'Low watt density water heater calculation comparing 3000 W at 60 and 48 W/in2, giving 50 and 62.5 in2 of active area and a 25 percent increase in required heated surface',
@@ -4003,37 +4003,12 @@ const waterLoadingActiveAreaReference = [
       ['TSP01881, clean-water family', '3000 W / 60 W/in²', '3000 ÷ 60 = 50 in²'],
       ['TSP01787, process-water family', '3000 W / 48 W/in²', '3000 ÷ 48 = 62.5 in²'],
     ],
-    tableNote: '62.5 ÷ 50 = 1.25, so the lower-loading case needs 25% more active area at this power. These results are calculated from displayed nominal fields, not measured areas or tolerances. For round tubing, use the actual outside circumference and active centerline length, including active bends and excluding cold ends. Sum the active surfaces of the assembly and check independently powered zones. Axial insertion length, fold count and tank volume do not supply active area by themselves. TSP01881 uses a copper sheath/brass plug; TSP01787 uses an Incoloy 800 sheath/304 stainless steel plug. Their different constructions and service labels prevent treating the pair as evidence of a fixed life improvement, scale reduction, heat-up-time or energy saving. Neither 48 nor 60 W/in² is a universal allowable value for every water heater. Review chemistry, temperature, flow, deposits, minimum coverage and qualified sheath limits for the selected design.',
+    tableNote: 'Loading drops by (60 − 48) ÷ 60 = 20%. At fixed power, area rises by (62.5 − 50) ÷ 50 = 25%. The nominal areas are 322.58 and 403.225 cm². For a round tube, multiply its outside circumference by the heated centerline length including active bends and excluding cold ends. Sum the surfaces by circuit. TSP01881 has a copper sheath and brass plug. TSP01787 has an Incoloy 800 sheath and 304 stainless plug. Neither loading is a universal water-service limit or a measure of energy savings.',
     links: [
       ['Calculate tubular loading from diameter and active centerline length', '/guides/heating-element-watt-density/#tubular-watt-density-examples'],
       ['Check water-service and wetted-material fields separately', '/heating-elements/immersion-heaters/copper/#copper-water-heater-wetted-materials'],
       ['Check the active span at the lowest liquid level', '/guides/immersion-heater-sizing/#immersion-heater-submergence'],
-      ['Compare loading reduction with the active-area increase', '#water-heater-loading-percent-and-active-area'],
-    ],
-  },
-];
-
-const waterLoadingPercentageCheck = [
-  'Water Heater Loading: A 20% Reduction Requires 25% More Active Area at the Same Power',
-  [
-    'The 3 kW / 60 W/in² and 3 kW / 48 W/in² fields in the ',
-    ['Tempco screw plug catalog, pp. 11-15 and 11-14', 'https://www.tempco.com/Tempco/Resources/11-Process-Resources/ScrewPlugHtrCatalogPages.pdf'],
-    ', are the source inputs already compared on this page. The percentages below use different denominators: loading changes relative to the original 60 W/in², while required area changes relative to the original 50 in². Keep the original power fixed for this arithmetic.',
-  ], {
-    anchor: 'water-heater-loading-percent-and-active-area',
-    answer: 'At the same 3,000 W, reducing nominal loading from 60 to 48 W/in² is a 20% loading reduction. Required active area changes from 50 to 62.5 in², which is a 25% increase. These are reciprocal comparisons, not conflicting percentages, and they do not establish an energy saving or an allowable loading for every water condition.',
-    table: [
-      ['Independent comparison', 'Calculation and interpretation'],
-      ['Change in nominal surface loading', '(60 − 48) / 60 = 0.20, or a 20% reduction relative to the original loading. The new value is 0.80 times the original; the total power in this comparison stays 3,000 W.'],
-      ['Area at each displayed loading', 'Area = power / loading. At 60 W/in²: 3,000 / 60 = 50 in². At 48 W/in²: 3,000 / 48 = 62.5 in². These are areas implied by nominal catalog fields, not measured manufacturing areas.'],
-      ['Change in required active area', '(62.5 − 50) / 50 = 0.25, or 25% more area. Equivalently, at fixed power, 1 / 0.80 = 1.25 times the original area. A 20% loading reduction therefore does not mean only 20% more active area.'],
-      ['Keep area separate from installed length', 'Using 1 in² = 6.4516 cm², the calculated areas are 322.58 and 403.225 cm². Obtain actual tube outside diameters and active centerline lengths, including active bends and excluding cold ends. These areas do not determine the axial insertion length or folded bundle envelope by themselves.'],
-      ['What this comparison cannot establish', 'Both nominal power fields remain 3 kW. The source examples also differ in materials and water-service labels. These calculations alone do not demonstrate a fixed energy saving, heat-up-time change, scale reduction or longer life. Review chemistry, temperature, circulation, deposits, actual surface loading, tank fit and minimum liquid cover for the selected heater.'],
-    ],
-    tableNote: 'The source examples are TSP01881 in the clean-water family and TSP01787 in the process-water family. Their nominal fields support the stated arithmetic, not a controlled performance test or HeatThermo manufacturing specification. Neither 48 nor 60 W/in² is adopted here as a universal allowable value. Confirm the actual assembly drawing, material and operating conditions before selecting the design.',
-    links: [
-      ['Retain the source models and original 50 / 62.5 in² comparison', '#low-watt-density-water-heater-active-area'],
-      ['Calculate actual tubular surface area from the active centerline', '/guides/heating-element-watt-density/#tubular-watt-density-examples'],
+      ['Check the two immersed lengths against a baffle', '#water-element-replacement-depth'],
     ],
   },
 ];
@@ -5391,7 +5366,6 @@ const referenceEntries = [
   ['copper-immersion-heaters', copperWaterWettedMaterialReference],
   ['copper-immersion-heaters', copperEqualLoadReplacementCheck],
   ['low-watt-density-water-heating-elements', waterLoadingActiveAreaReference],
-  ['low-watt-density-water-heating-elements', waterLoadingPercentageCheck],
   ['thermostatic-immersion-heaters', immersionThermostatContactLoadReference],
   ['food-thermocouple-probes', foodTipThreadDepthReference],
   ['waterproof-thermocouples', waterproofM12BoundaryReference],

@@ -593,7 +593,7 @@ export const leadAnchors = new Map([
   ['hot-tub-heating-elements', 'spa-heat-window'],
   ['hydraulic-tank-immersion-heaters', 'hydraulic-cylinder-drawdown'],
   ['ibc-immersion-heaters', 'ibc-shutdown-reserve'],
-  ['immersion-heaters', 'immersion-cold-start'],
+  ['immersion-heaters', 'immersion-makeup-duty'],
   ['impulse-sealer-heating-elements', 'seal-pulse-energy'],
   ['incubator-heating-elements', 'shelf-temperature-spread'],
   ['kiln-heating-elements', 'kiln-series-power'],

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">L-shaped heater removal path</title>
+  <desc id="desc">Side view. The tip is 310 mm from the axis, with 360 mm available during use. During a straight lift a brace begins 300 mm from the axis.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 22px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 20px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Check the whole lift path, including the guard</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <rect x="62" y="238" width="540" height="151" fill="#ccebee"/>
+  <path class="edge" d="M62 145V389H602V145"/>
+  <path class="ref" d="M134 80V400"/>
+  <rect x="103" y="94" width="62" height="42" rx="5" fill="#164861"/>
+  <path class="edge" d="M62 148H134V321"/>
+  <text class="muted" x="182" y="108">Riser axis</text>
+  <path d="M134 310H526Q537 310 537 321T526 332H134Z" stroke="#164861" stroke-width="3" fill="white"/>
+  <path class="heat" d="M145 321H516"/>
+  <path d="M134 195H537" stroke="#c7501f" stroke-width="8" stroke-dasharray="11 7"/>
+  <rect x="524" y="175" width="78" height="40" rx="2" fill="#526e7d"/>
+  <rect x="524" y="175" width="13" height="40" fill="#c7501f"/>
+  <path d="M524 131V174M537 275V309M134 268V306M537 195H524" class="ref"/>
+  <path d="M135 143H523" class="dim"/>
+  <path d="M135 275H536" class="dim"/>
+  <path d="M135 368H601" class="dim"/>
+  <g text-anchor="middle">
+    <text x="330" y="134" class="bold">300 mm</text>
+    <text x="336" y="263" class="bold">310 mm reach</text>
+    <text x="365" y="359" class="bold">360 mm in service</text>
+  </g>
+  <path d="M201 306V205" stroke="#164861" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="222" y="230">Lift</text>
+  <text x="624" y="201" class="bold">Crossbar</text>
+  <text x="624" y="252" class="rust">10 mm overlap</text>
+  <text x="624" y="288">+ 15 mm gap</text>
+  <path d="M624 306H787" stroke="#b1c5ce" stroke-width="2"/>
+  <text x="624" y="342" class="rust">25 mm short</text>
+  <text x="28" y="455" class="muted">Illustrative side view. Verify liquid cover and overhead clearance separately.</text>
+</svg>

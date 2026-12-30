@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Water heater replacement clearance</title>
+  <desc id="desc">At a 240 mm baffle depth with a required gap of 10 mm, element A leaves 24 mm spare. Element B exceeds the 230 mm limit by 18 mm.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 22px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 20px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Measure both lengths from the installed fitting</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <rect x="558" y="138" width="20" height="236" fill="#ffdfbb"/>
+  <rect x="578" y="138" width="13" height="236" fill="#607a88"/>
+  <path d="M98 95V391M558 128V394M578 95V138" class="ref"/>
+  <path d="M99 110H577" class="dim"/>
+  <text x="340" y="99" class="bold" text-anchor="middle">240 mm to baffle</text>
+  <text x="607" y="153">Baffle</text>
+  <path class="edge" d="M98 137V232M98 266V361"/>
+  <rect x="65" y="159" width="33" height="54" rx="4" fill="#164861"/>
+  <rect x="65" y="288" width="33" height="54" rx="4" fill="#164861"/>
+  <path d="M103 172H490a14 14 0 0 1 0 28H103" stroke="#007566" stroke-width="12" fill="none"/>
+  <path d="M103 301H574a14 14 0 0 1 0 28H103" class="heat"/>
+  <path class="ref" d="M510 184V248M594 315V375"/>
+  <path d="M99 238H509M99 368H593" class="dim"/>
+  <text class="bold" x="120" y="151">A   206 mm</text>
+  <text class="bold" x="120" y="278">B   248 mm</text>
+  <text class="green" x="611" y="205">24 mm spare</text>
+  <text class="rust" x="611" y="326">18 mm short</text>
+  <text class="muted" x="65" y="402">Datum</text>
+  <text class="muted" x="310" y="402">230 mm reach limit</text>
+  <path d="M503 394H558" fill="none" stroke="#164861" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="28" y="455" class="muted">Assumed 10 mm end gap. Outlines show axial reach only, with no fold detail.</text>
+</svg>

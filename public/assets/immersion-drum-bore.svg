@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Check the smallest drum opening and the lowest liquid level</title>
+  <desc id="desc">Top view of a 44 mm bundle in a 46 mm clear bore. Side view of an immersed vertical heater above sediment with terminals outside the drum.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 22px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 20px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Two measurements for a 55-gallon drum</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <path d="M410 86V394" stroke="#bdcfd7" stroke-width="2"/>
+  <text x="47" y="105" class="bold">1   Clear bore · top view</text>
+  <circle cx="216" cy="244" r="110" fill="#c4d4dc" stroke="#617d8b" stroke-width="2"/>
+  <circle cx="216" cy="244" r="96" fill="#fff" stroke="#164861" stroke-width="3"/>
+  <circle cx="216" cy="244" r="76" stroke="#bb4c18" stroke-width="3" stroke-dasharray="6 4" fill="#ffecdb"/>
+  <circle cx="188" cy="213" r="15" fill="#c7501f"/>
+  <circle cx="244" cy="213" r="15" fill="#c7501f"/>
+  <path class="dim" d="M142 244H290"/>
+  <text x="216" y="277" class="rust" text-anchor="middle">44 mm</text>
+  <path d="M120 245V362M312 245V362" class="ref"/>
+  <path class="dim" d="M121 363H311"/>
+  <text x="216" y="393" text-anchor="middle" class="bold">46 mm opening</text>
+  <text x="438" y="105" class="bold">2   Liquid cover · side view</text>
+  <rect x="452" y="226" width="176" height="156" fill="#b2e4eb"/>
+  <path d="M452 367l39 -7 41 6 36 -4 60 6V382H452Z" fill="#aa8b65"/>
+  <path class="edge" d="M520 169H452V382H628V169H560"/>
+  <path d="M452 226H628" stroke="#00787b" stroke-width="3" stroke-dasharray="7 3"/>
+  <rect x="509" y="120" width="62" height="36" rx="4" fill="#164861"/>
+  <path d="M524 149V274M555 149V274" class="edge"/>
+  <path class="heat" d="M524 275V323A15.5 15.5 0 0 0 555 323V275"/>
+  <path d="M582 227V274" class="dim"/>
+  <path d="M571 138H640M628 226H640M561 296H640M609 373H640" class="ref"/>
+  <text x="649" y="145">Terminals</text>
+  <text x="649" y="233" class="green">Lowest fill</text>
+  <text x="649" y="300" class="rust">Heated</text>
+  <text x="649" y="325" class="rust">section</text>
+  <text x="649" y="380">Sediment</text>
+  <text x="28" y="455" class="muted">Gap enlarged for clarity. Check the heater drawing and actual adapter bore.</text>
+</svg>
