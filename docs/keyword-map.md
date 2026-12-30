@@ -20,6 +20,13 @@ Before release, check the arithmetic at a boundary and at a second operating poi
 - The relay guide owns three-phase SSR heater control, diagram interpretation and SSR vs SCR. Keep installed thermal checks on the SSR page, burst measurements on the SCR page and unequal stages on the panel page.
 - The heater selection guide owns heating element materials and types by application. Keep full watt density calculations in their guide and the allowable bore limits on the cartridge product page.
 
+### Installation and surface loading
+
+- The thermowell guide answers “what is a thermowell”, explains U length and prepares wake frequency inputs. Keep replacement fit, simultaneous flow cases and assembly specifications on the product pages.
+- The watt density guide owns the chart, unit conversion and zone comparison. Keep reverse sizing on tubular heaters and water-specific limits on the immersion product page.
+- The installation guide owns industrial thermocouple mounting and junction depth tolerances. Keep pipe clamps and surface probe orders on their existing product URLs.
+- The fitting guide compares probe OD, ferrule size and thread. Keep compression fitting thermocouple purchase queries on the adjustable probe page.
+
 ## Editorial boundaries
 
 | Search task | Destination and scope |

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="392" viewBox="0 0 680 392" role="img" aria-labelledby="title desc">
+<title id="title">Probe grip and equipment thread are independent dimensions</title>
+<desc id="desc">A metric probe runs through the compression nut, ferrule and body. The body engages the threaded equipment port and seats against a face seal. Reach is measured from the seat to the probe tip.</desc>
+<defs>
+ <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="#aec4cc" stroke-width="3"/></pattern>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#146580"/></marker>
+ <g id="section" stroke="#27485a" stroke-width="2" stroke-linejoin="round">
+  <path d="M116 176V116L131 101H278V126H171V176Z" fill="#7793a4"/>
+  <path d="M217 127H294V92H365V137H511V172H272L217 143Z" fill="#b5c8d2"/>
+  <path d="M171 176V143H211L264 176Z" fill="#e5783c"/>
+  <path d="M375 76H534V176H511V137H375Z" fill="url(#hatch)"/>
+  <path d="M375 136l8 7 8 -12 8 12 8 -12 8 12 8 -12 8 12 8 -12 8 12 8 -12 8 12 8 -12 8 12 8 -12 8 12 8 -12 8 6" fill="none"/>
+  <path d="M365 104h10v30h-10z" fill="#16758a"/>
+ </g>
+</defs>
+<rect width="680" height="392" fill="#f7fafb"/>
+<use href="#section"/><use href="#section" transform="translate(0 380) scale(1 -1)"/>
+<path d="M22 176H628Q642 176 642 190T628 204H22" fill="#d7edf1" stroke="#155f78" stroke-width="2"/>
+<path d="M22 190H658" stroke="#75919c" stroke-dasharray="8 5"/>
+<g stroke="#234458" stroke-width="2" fill="none">
+ <path d="M158 45V101M304 45L327 92M477 45L450 136M210 333L191 223M330 328L370 263L370 249"/>
+ <path d="M375 302V375M642 190V375" stroke-dasharray="4 4"/>
+</g>
+<g stroke="#146580" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)">
+ <path d="M67 143V175"/><path d="M67 237V205"/><path d="M375 362H642"/>
+</g>
+<g font-family="Arial, sans-serif" text-anchor="middle" font-size="22" fill="#17394b" font-weight="bold">
+ <text x="151" y="34">Nut</text><text x="300" y="34">Body</text><text x="503" y="34">Port thread</text>
+ <text x="63" y="105" fill="#105e78">Probe</text><text x="63" y="131" fill="#105e78">OD</text>
+ <text x="193" y="359" fill="#af3f18">Ferrule</text><text x="315" y="351">Seal</text>
+ <text x="508" y="345" fill="#105e78">Installed reach</text>
+</g></svg>

@@ -1260,7 +1260,8 @@ const guideCalculators = {
   },
   'watt-density': {
     title: 'Tubular Heater Watt Density Calculator',
-    instructions: 'Enter the power and dimensions of one round tubular element. Measure the active heated span along the tube centerline, excluding cold ends. The calculation uses the round sheath surface.',
+    example: ['Load 1,000 W example', { lengthUnit: 'mm', power: 1000, diameter: 10, length: 400 }],
+    instructions: 'Enter the power and dimensions of one round tubular element. Measure the active heated span along the tube centerline, excluding cold ends. Switching units converts both entered lengths.',
     quoteHint: 'Add the working medium, minimum flow or liquid level, sheath temperature limit and installed tube drawing to the estimate before sending.',
     fields: `
       <label>Length units<select name="lengthUnit"><option value="mm">Millimeters (mm)</option><option value="in">Inches (in)</option></select></label>
@@ -1502,8 +1503,8 @@ for (const guide of guides) {
   const checklist = guide.rfqChecklist;
   if (checklist) contents.push([checklist[0], checklist[2].anchor]);
   const [guideSection] = guideGroups.find(([, entries]) => entries.includes(guide));
-  await page(`/guides/${guide.slug}/`, guide.name, description, `
-${pageIntro('Selection guide', guide.name, description, trail)}
+  await page(`/guides/${guide.slug}/`, guide.pageTitle ?? guide.name, description, `
+${pageIntro('Selection guide', guide.heading ?? guide.name, description, trail)}
 <section class="section"><div class="container guide-grid">
   <article class="prose">
     <p class="guide-byline">By <a href="/about-us/">${escape(brand)}</a></p>
@@ -1520,7 +1521,7 @@ ${pageIntro('Selection guide', guide.name, description, trail)}
       </ul></nav>
     </details>
     ${guide.calculator ? guideCalculator(guide.calculator, guide.quoteProduct) : ''}
-    ${sections}${faq}${checklist ? referenceSection(checklist) : ''}
+    ${sections}${faq}${checklist ? referenceSection(checklist) : ''}${sections.includes('data-guide-check=') ? '<script type="module" src="/guide-checks.js"></script>' : ''}
   </article>
   <aside class="spec-card">
     <h2>Related Products</h2>${related(guide.related)}

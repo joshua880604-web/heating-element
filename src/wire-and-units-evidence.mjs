@@ -64,7 +64,7 @@ export const wireAndUnitsGuideAdditions = [
         ['NIST SP 811 (2008), Appendix B.8, p. 50', unitSource],
         ', gives 1 international inch = 2.54 cm. Squaring the length factor gives exactly 1 in² = 6.4516 cm². Power per unit area therefore uses the square-area conversion, not just the length factor.',
       ], {
-        anchor: 'watt-density-square-inch-square-centimetre-conversion',
+        anchor: 'watt-density-square-inch-square-centimetre-conversion', tool: 'loadingUnits',
         table: [
           ['Stated surface loading', 'Independent conversion on the same active area'],
           ['1 W/cm²', '1 × 6.4516 = 6.4516 W/in².'],

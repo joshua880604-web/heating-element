@@ -1,8 +1,10 @@
+import { guideChecks } from './guide-checks.mjs';
 import { ntcChart, lineAndBranch, heatedLength } from './guide-comparisons.mjs';
 import { typeKLookup, seebeckDemo } from './thermocouple-figures.mjs';
 
 // The printed tables and worked examples remain usable without JavaScript.
 export function guideTool(kind) {
+  if (Object.hasOwn(guideChecks, kind)) return guideChecks[kind]();
   if (kind === 'ntcChart') return ntcChart();
   if (kind === 'lineAndBranch') return lineAndBranch();
   if (kind === 'heatedLength') return heatedLength();

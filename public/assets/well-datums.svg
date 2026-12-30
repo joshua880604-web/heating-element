@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="474" viewBox="0 0 680 474" role="img" aria-labelledby="title desc">
+<title id="title">Reading the insertion and bore dimensions on a radial thermowell</title>
+<desc id="desc">The flange face is 40 mm outside the pipe. A 150 mm insertion gives 110 mm in the fluid, 10 mm past the centerline. Bore depth is measured from the sensor seat.</desc>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#146580"/></marker>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8L8 0" stroke="#99afba" stroke-width="2"/></pattern>
+</defs>
+<rect width="680" height="474" fill="#f7fafb"/>
+<rect x="220" y="12" width="400" height="450" fill="#def1f5"/>
+<path d="M208 12v174h-68v18h80V12M208 462V274h-68v-18h80v206M620 12h12v450h-12z" fill="#97abbb" stroke="#365465" stroke-width="2"/>
+<path d="M173 12h34v152h-34zM173 294h34v168h-34z" fill="url(#hatch)"/>
+<path d="M420 12v450M16 230h637" stroke="#718e9b" stroke-width="1.5" stroke-dasharray="8 6"/>
+<path d="M50 204h65v-39h25v45l300 5v30l-300 5v45h-25v-39H50v-18h380v-16H50z" stroke="#234458" stroke-width="2" fill="#acc2ce"/>
+<path d="M50 222h380v16H50" fill="white" stroke="#365465" stroke-width="2"/>
+<path d="M430 216h9v28h-9z" fill="#c65326"/>
+<g stroke="#668492" fill="none"><path d="M50 200V36M430 214V36M140 162v-52M440 212V110M220 262v164M440 250v104M620 345v82"/></g>
+<g stroke="#146580" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)">
+ <path d="M50 46H430"/><path d="M140 119H440"/><path d="M220 347H440"/><path d="M220 420H620"/>
+</g>
+<g font-family="Arial, sans-serif" font-size="21" text-anchor="middle" fill="#173a4e">
+ <g font-weight="bold" fill="#105e78"><text x="238" y="35" stroke="#f7fafb" stroke-width="6" paint-order="stroke">Bore depth 190 mm</text><text x="290" y="107">U = 150 mm</text>
+ <text x="325" y="336">Projection 110 mm</text><text x="420" y="408" stroke="#def1f5" stroke-width="6" paint-order="stroke">Pipe ID 200 mm</text></g>
+ <text x="99" y="143">Seat</text><path d="M76 150L51 199" fill="none" stroke="#234458" stroke-width="2"/>
+ <text x="69" y="336">Extension</text><path d="M69 313v-53" stroke="#234458" stroke-width="2"/>
+ <text x="525" y="50">Pipe axis</text><path d="M479 56L423 72" stroke="#234458" stroke-width="2"/>
+ <text x="530" y="293" fill="#aa3c15">Tip wall</text><path d="M501 275l-65 -36" stroke="#aa3c15" stroke-width="2"/>
+ <text x="548" y="135">Flow</text><path d="M548 148v65m-12 -15l12 15 12 -15" fill="none" stroke="#146580" stroke-width="4"/>
+ <text x="114" y="407">Face</text><path d="M138 387L140 297" stroke="#234458" stroke-width="2"/>
+</g>
+</svg>

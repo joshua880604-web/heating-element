@@ -354,6 +354,12 @@ if (calculate === heaterResistance) {
   const unit = inputs.namedItem('powerUnit');
   unit.addEventListener('change', () => convertField('power', n => unit.value === 'kw' ? n / 1000 : n * 1000));
 }
+if (calculate === wattDensity) {
+  const unit = inputs.namedItem('lengthUnit');
+  unit.addEventListener('change', () => {
+    for (const name of ['diameter', 'length']) convertField(name, n => unit.value === 'in' ? n / 25.4 : n * 25.4);
+  });
+}
 if (calculate === waterHeating) {
   const mode = inputs.namedItem('mode');
   const label = form.querySelector('[data-amount-label]');

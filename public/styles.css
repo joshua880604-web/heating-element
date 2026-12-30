@@ -1224,6 +1224,18 @@ svg.photo-filters {
   background: var(--soft);
 }
 .tc-panel .form-grid { margin-top: 0; }
+.guide-check .form-grid { margin-top: 12px; }
+.guide-check .form-grid > * { min-width: 0; }
+.guide-check fieldset { margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 6px; }
+.guide-check legend { padding: 0 6px; font-weight: 700; }
+.guide-check fieldset label + label { margin-top: 8px; }
+.guide-check .calculator-quote { margin-top: 0; }
+.guide-check .actions { margin-bottom: 0; }
+.guide-check .form-grid :is(select, input) { font-size: 1rem; }
+.guide-check .form-hint { margin: 0; }
+@media (max-width: 760px) {
+  .guide-check .form-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .tc-panel .actions { margin-block: 12px; }
 .tc-panel .calculator-result { background: white; border-left: 3px solid var(--accent); }
 .tc-figure { margin: 0; }

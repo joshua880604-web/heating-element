@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="430" viewBox="0 0 680 430" role="img" aria-labelledby="title desc">
+<title id="title">Thermocouple mounting positions in a pipe</title>
+<desc id="desc">The direct probe contacts fluid. A removable insert senses through the closed well. A clamp reads the outer pipe surface.</desc>
+<defs>
+  <g id="probe" stroke="#234458" stroke-width="3">
+    <rect x="-12" y="60" width="24" height="252" rx="9" fill="#fff"/>
+    <path d="M-5 63v226l5 10 5 -10V63" stroke-width="2" fill="none"/>
+    <circle cy="299" r="7" fill="#c54d19" stroke="white" stroke-width="2"/>
+  </g>
+  <g id="arrows" fill="none" stroke="#16758a" stroke-width="4"><path d="M0 0h88m-14 -12L88 0 74 12"/></g>
+</defs>
+<rect width="680" height="430" fill="#f7fafb"/>
+<rect x="14" y="188" width="652" height="193" fill="#dbf2f6"/>
+<g stroke="#35586b" stroke-width="2" fill="#a3b7c5">
+ <path d="M14 160H56V128H88V188H14M112 188V128H144V160H265V150H285V188H112M355 188V150H375V160H666V188H355M14 381H666V401H14"/>
+ <path d="M66 103H134V128H66Z" fill="#486b7c"/>
+ <path d="M260 120H380V150H357L346 336H294L283 150H260Z" fill="#92aabc"/>
+ <path d="M305 109V317H335V109" fill="#f7fafb"/>
+ <path d="M481 149H609V159H481Z" fill="#476279"/>
+ <path d="M474 401V109H616V401" fill="none" stroke-width="6" stroke="#456775" stroke-dasharray="9 6"/>
+</g>
+<use href="#probe" x="100"/><use href="#probe" x="320" y="5"/>
+<path d="M550 144V81Q550 68 563 68H631" fill="none" stroke="#234458" stroke-width="8"/>
+<path d="M520 148V125H581V148Z" fill="#e1ebef" stroke="#234458" stroke-width="3"/>
+<circle cx="550" cy="153" r="7" fill="#c54d19" stroke="#fff" stroke-width="2"/>
+<g text-anchor="middle" font-family="Arial, sans-serif" fill="#17394b" font-size="22">
+ <g font-weight="bold"><text x="100" y="36">Direct probe</text><text x="320" y="36">In a well</text><text x="550" y="36">Pipe clamp</text></g>
+ <text x="100" y="347">In fluid</text><text x="320" y="366">Behind tip wall</text>
+ <text x="550" y="228">Outer wall</text>
+ <path d="M550 204V165" stroke="#ac411d" stroke-width="2"/>
+ <text x="197" y="256" fill="#136779">Flow</text>
+</g>
+<use href="#arrows" x="153" y="277"/><use href="#arrows" x="483" y="294"/>
+</svg>

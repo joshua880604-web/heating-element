@@ -14394,10 +14394,13 @@ export const guides = [
   },
   {
     slug: 'thermocouple-installation', group: 'sensing', name: 'Thermocouple Installation Guide',
+    pageTitle: 'Thermocouple Installation, Mounting & Insertion Depth',
+    heading: 'Thermocouple Installation, Mounting & Insertion Depth',
+    pageDescription: 'Check thermocouple insertion depth with tolerances, compare industrial mounting methods and trace measurement errors after replacing a probe.',
     description: 'Locate the sensing junction from the mounting seat, check insertion depth and lead routing, and verify an installed thermocouple against a local reference.',
     quoteProduct: 'thermocouples',
-    answer: ['Where should the thermocouple junction sit?', 'Place the junction in the region whose temperature controls the process. Start with the target on a section drawing, then work back to the mounting seat. A sheath tip can reach the target while a recessed junction remains near the wall.'],
-    quickLinks: [['Calculate installed junction depth', '#locate-junction'], ['Compare mounting arrangements', '#mounting'], ['Check an unexpected reading', '#commissioning']],
+    answer: ['Where should the thermocouple junction sit?', 'Place the measuring junction in the region you need to control. For a direct probe in a pipe, subtract the seated wall distance and junction setback from the installed tip reach. Check both tolerance extremes against the target zone before ordering.'],
+    quickLinks: [['Check installed depth and tolerance', '#junction-depth-check'], ['Compare mounting arrangements', '#mounting'], ['Check an unexpected reading', '#commissioning']],
     related: ['threaded-thermocouple', 'compression-fitting-thermocouples', 'surface-mount-thermocouple', 'thermowells'],
     readNext: ['thermocouple-compression-fitting-size', 'thermowell-selection-guide', 'cold-junction-compensation', 'how-to-test-a-thermocouple'],
     terms: ['thermocouple', 'thermocouple-extension-wire', 'reference-junction'],
@@ -14420,17 +14423,44 @@ export const guides = [
         tableNote: 'The example checks geometry only. Required immersion depends on the medium, velocity, stem conduction, wall temperature and allowable error. Confirm mechanical and pressure limits with the equipment designer.',
         links: [['Check Type S junction position in a furnace zone', '/thermocouples/type-s/#type-s-zone'], ['Compare a 6 mm sheath with a 1/4 inch fitting', '/guides/thermocouple-compression-fitting-size/']],
       }],
-      ['Which mounting detail controls the reading?', 'Record the location under the conditions that matter. A vessel at minimum fill, a machine at full speed and a furnace at soak can present different constraints from an empty, cold assembly.', {
+      ['Thermocouple insertion depth calculator with tolerances', 'Use axial dimensions in mm to three decimal places. For a direct probe, the shallowest junction combines the shortest reach, greatest wall distance and largest setback. Reverse these limits for the deepest junction. Enter zero for an exact dimension only. Obtain unknown offsets from the probe drawing.', {
+        anchor: 'junction-depth-check', tool: 'installedDepth',
+        selectionCase: 'Try 153 mm in the first field. The whole 96–104 mm interval fits the example target, but the longest sheath tip reaches 111 mm past the wall. An obstruction at 110 mm rules out this change despite a good junction position.',
+        tableNote: 'The result assumes independent worst-case limits measured along one axis. A negative value puts the junction behind the inner wall. With a well, start from the insert seat and verify the bore separately.',
+        links: [['Check the well drawing and usable bore', '/guides/thermowell-selection-guide/#thermowell-insertion']],
+      }],
+      ['Which thermocouple mounting method fits the measurement?', [
+        'Decide whether you need fluid, wall or workpiece temperature. A clamp measures the pipe surface. Even an insulated clamp can disagree with a probe in the flow. See the ',
+        ['DwyerOmega installation guide', 'https://www.dwyeromega.com/en-us/resources/thermocouple-installations'],
+        ' for immersion and stem conduction effects.',
+      ], {
         anchor: 'mounting',
+        drawing: {src: '/assets/pipe-sensing-points.svg', width: 680, height: 430,
+          alt: 'A direct probe and a thermowell reach into a flowing pipe, while a contact shoe measures the outside pipe wall.',
+          caption: 'The three orange points represent different thermal paths. Compare measurements only after identifying the intended measurand and time response.'},
         table: [
           ['Mounting arrangement', 'Field check', 'Common source of bias'],
+          [['Fixed thread', thermo + 'threaded-probes/'], 'Measure reach from the installed seat with the actual seal.', 'A thicker boss moves the junction toward the wall.'],
+          [['Compression fitting', thermo + 'threaded-probes/compression-fitting/'], 'Mark the grip location and confirm permitted adjustment before tightening.', 'Copying the exposed length can change insertion.'],
           ['Direct immersion', 'Mark the active liquid level or representative flow region. Locate the junction away from the wall boundary layer.', 'A long boss can leave the junction in stagnant fluid.'],
           ['Insert in a thermowell', 'Measure usable bore depth from the insert seat. Verify the specified tip contact or gap and permitted spring travel.', 'A short insert or a heavy well can delay the response.'],
-          ['Surface attachment', 'Mark the contact patch and lead exit. Confirm the shoe follows the local curvature and remains seated.', 'Nearby air and heat conducted along leads can shift the reading.'],
+          [['Spring-loaded insert', thermo + 'spring-loaded/'], 'Compare travel at the shortest and deepest pockets with the specified preload range.', 'Lost preload can open a gap during a heat cycle.'],
+          [['Pipe clamp', thermo + 'surface-mount/pipe-clamp/'], 'Match the outside diameter and mark the clock position around the pipe.', 'Insulation gaps, welds and supports can change the local wall temperature.'],
+          [['Surface attachment', thermo + 'surface-mount/'], 'Mark the contact patch and lead exit. Confirm the shoe follows the local curvature and remains seated.', 'Nearby air and heat conducted along leads can shift the reading.'],
           ['Furnace protection tube', 'Use the mapped zone and operating-temperature position. Confirm tube support and load clearance.', 'The ceramic tip and the sensing junction may occupy different zones.'],
         ],
         tableNote: 'Before changing a connection, follow the site isolation procedure and confirm safe temperature and pressure. Use the specified seal, mounting method and torque. Have the thermowell and process connection reviewed for the actual flow and pressure conditions.',
         links: [['Review thermowell selection and flow conditions', '/guides/thermowell-selection-guide/'], ['Check Type K response against available dwell', '/thermocouples/type-k/#type-k-dwell']],
+      }],
+      ['Why does a replacement read low in a pipe?', [
+        'Check whether the junction has moved into a nozzle or a stagnant pocket. Compare the installed positions on the original and replacement drawings. ',
+        ['Thermo Sensors’ installation notes', 'https://www.thermosensors.com/industrial-thermocouples/installation/'],
+        ' describe the effects of stagnant regions and heat loss along the stem.',
+      ], {
+        anchor: 'pipe-location',
+        selectionCase: 'Retrofit example. A 120 mm probe with 5 mm setback sits 80 mm inside the pipe when the installed wall distance is 35 mm. A 60 mm boss and wall stack leaves only 55 mm. A repeatable calibration result on the bench cannot tell you whether this new point represents the process.',
+        tableNote: 'Compare a co-located reference at steady load and during a controlled ramp. Record position, flow, insulation, filter settings and time stamps. Do not loosen a fitting to test immersion on a live line.',
+        links: [['Review a replacement probe with the installation drawing', '/request-a-quote/?product=thermocouples#engineering-rfq']],
       }],
       ['Trace the conductors from the probe to the input', 'Record the thermocouple type and polarity at both ends of every cable section. Match the connector contacts, extension grade and instrument setting. Check the hottest and coldest points along the route, including cleaning cycles.', {
         anchor: 'lead-route',
@@ -14442,6 +14472,7 @@ export const guides = [
         anchor: 'commissioning',
         table: [
           ['Observation', 'Next comparison'],
+          ['A new probe reads consistently lower', 'Compare installed seat, setback and wall stack first. Then verify type, polarity and lead material.'],
           ['Reading follows the room temperature', 'Compare the copper transition temperatures with the indicated reference temperature as the cabinet warms.'],
           ['Steady reading agrees but ramps lag', 'Trend the probe and reference on the same time base. Review sheath mass, well contact, scan interval and filtering.'],
           ['Deviation depends on insertion depth', 'Compare stabilized paired measurements at two approved positions. Check for a thermal gradient or stem conduction.'],
@@ -14451,6 +14482,7 @@ export const guides = [
       }],
     ],
     faq: [
+      ['Can a clamp replace a thermocouple inserted into the pipe?', 'A clamp senses the outside wall. Compare it against a suitable fluid reference over the operating range and during transients before relying on a wall reading for process control.'],
       ['Is ten sheath diameters always enough immersion?', 'No single ratio guarantees an installation error limit. Confirm immersion under representative conditions using a reference and a documented acceptance criterion.'],
       ['Can I order from the old probe’s overall length?', 'Include the installed seat, tip reach, junction setback and external clearance. The same overall length can put the junction at a different depth when the head or fitting changes.'],
     ],
@@ -15629,30 +15661,68 @@ export const guides = [
   },
   {
     slug: 'heating-element-watt-density', group: 'heating', name: 'Heating Element Watt Density & Calculator',
+    pageTitle: 'Heater Watt Density Calculator, Formula & Chart',
+    heading: 'Heater Watt Density Calculator, Formula & Chart',
+    pageDescription: 'Calculate heater watt density in W/cm² and W/in². Compare two tubular heater zones, check a flat pad and see how cold ends affect surface loading.',
+    quickLinks: [['Calculate one tube', '#watt-density-calculator'], ['Read the watt density chart', '#tubular-watt-density-examples'], ['Compare two zones', '#check-total-surface-area-and-separate-heating-zones'], ['Check a flat pad', '#pad-loading'], ['Convert W/in² and W/cm²', '#watt-density-square-inch-square-centimetre-conversion']],
     terms: ['watt-density', 'cold-end', 'heater-sheath-temperature', 'minimum-submergence', 'finned-ceramic-strip-heater', 'stainless-steel-tubular-heater'],
     description: 'Use the watt density calculator for a round tubular heater. Enter power, active heated length and sheath diameter in millimeters or inches.',
     calculator: 'watt-density',
     quoteProduct: 'tubular-heaters',
     related: ['tubular-heaters', 'finned-tubular-heaters', 'immersion-heaters', 'cartridge-heaters', 'high-density-cartridge-heaters', 'miniature-cartridge-heaters', 'cartridge-heaters-with-thermocouple'],
-    answer: ['How do I calculate heating element watt density?', 'Divide electrical power in watts by the active surface area of the element. For the cylindrical sheath of a tubular heater, that area is π × sheath diameter × active heated length. Use consistent length units and exclude cold ends.'],
+    answer: ['How do I calculate heating element watt density?', 'Divide watts by the active heating area. For a round tube, q = P / (π × outside diameter × heated length). Use centimeters for W/cm² or inches for W/in². Exclude cold ends and calculate separately powered zones individually.'],
     readNext: ['immersion-heater-sizing', 'heating-element-resistance', 'choose-a-heating-element'],
     sections: [
       ['What surface watt density measures', [
         ['Surface watt density', '/glossary/#watt-density'],
         ' is electrical power divided by the active surface area of the element, typically expressed in W/cm² or W/in². At the same power, an element with a smaller active area has a higher watt density. How hot its sheath gets also depends on how quickly heat leaves that surface.',
       ], { anchor: 'surface-watt-density' }],
-      ['Calculate watt density for a round tubular element', 'For the cylindrical surface, multiply π by the outside sheath diameter and the active centerline length. Convert both lengths to centimeters for a result in W/cm². At 100 W, a 10 mm diameter with 100 mm of active length gives about 31.4 cm² and 3.18 W/cm². The table shows how geometry changes the result at the same power.', {
+      ['Heater watt density chart for a 10 mm tube at 1,000 W', [
+        'Use the heated centerline length on the element drawing. With both dimensions in millimeters, area in cm² = π × D × L / 100. A 10 mm tube with 400 mm active has 125.66 cm² of heated surface. Compare this approach with ',
+        ['Tempco’s tubular heater formula and application notes', 'https://www.tempco.com/wp-content/uploads/Resources/10-Tubular-Resources/TubularWattDnsty.pdf'], '.',
+      ], {
         anchor: 'tubular-watt-density-examples',
+        drawing: {src: '/assets/heater-active-area.svg', width: 680, height: 380,
+          alt: 'Two 500 mm tubes each supply 1,000 W. Lengthening the cold ends reduces the heated span from 400 to 300 mm and raises the surface loading.',
+          caption: 'Same overall length, OD and power. Only the copper-colored span contributes to the calculated active area.'},
         table: [
-          ['Sheath diameter', 'Active length', 'Area', 'Watt density at 100 W'],
-          ['10 mm', '100 mm', '31.4 cm²', '3.18 W/cm²'],
-          ['10 mm', '150 mm', '47.1 cm²', '2.12 W/cm²'],
-          ['12 mm', '100 mm', '37.7 cm²', '2.65 W/cm²'],
+          ['Active length', 'Area (cm²)', 'W/cm²', 'W/in²'],
+          ['100 mm', '31.42', '31.83', '205.36'],
+          ['150 mm', '47.12', '21.22', '136.91'],
+          ['300 mm', '94.25', '10.61', '68.45'],
+          ['400 mm', '125.66', '7.96', '51.34'],
+          ['500 mm', '157.08', '6.37', '41.07'],
         ],
-        tableNote: 'Exclude unheated ends. These are calculated examples. Suitability depends on the working medium, minimum flow or liquid level, and sheath temperature limits.',
-        links: [['Compare nominal water-heater loading at the same power', immersion + 'low-watt-density-water/#low-watt-density-water-heater-active-area']],
+        selectionCase: 'Replacement example. Changing each cold end from 50 to 100 mm on a straight 500 mm tube reduces the heated span by 25%. Surface loading rises by one third. To retain the original loading on the shorter span you would need 750 W, so check heat-up time before reducing power.',
+        tableNote: 'These calculated values illustrate geometry only. Each column uses the unrounded area. Check the permitted load for the actual heater and medium.',
+        links: [['Find heated length from a target loading', tubular + '#required-sheath-length'], ['Review the U-bend and both cold ends', tubular + '#tubular-heater-u-bend-length']],
       }],
-      ['Check total surface area and separate heating zones', 'For a bundle, add the active surface areas of its elements when calculating an average across the assembly. Also check each separately powered zone. For example, two 10 mm tubes with 80 mm and 120 mm of active length have about 62.8 cm² of total active area. With 120 W in each tube, the bundle average is about 3.8 W/cm². The shorter tube is about 4.8 W/cm² and the longer tube about 3.2 W/cm².'],
+      ['High vs low watt density: which should I specify?', 'For the same watts, increasing active surface reduces average watt density. A longer heater can put an active section above the minimum liquid level or outside a heated block. Check where the new surface transfers heat before approving it.', {
+        anchor: 'loading-by-medium',
+        table: [
+          ['Application', 'Check before choosing a loading', 'Risk if missed'],
+          [['Water', immersion + 'low-watt-density-water/#low-watt-density-water-heater-active-area'], 'Minimum level, hardness, flow and cleaning interval.', 'Deposits insulate the sheath. A dry section loses liquid cooling.'],
+          [['Thermal oil', immersion + 'oil/'], 'Cold viscosity, circulation at startup and oil film limit.', 'Local oil degradation can occur below the bulk temperature alarm.'],
+          [['Moving air', tubular + 'finned/'], 'Lowest local velocity through each row and maximum inlet temperature.', 'A bypass can leave one bank with little cooling.'],
+          [['Mold block', cartridge], 'Bore fit and heated length inside the metal.', 'An air gap increases the temperature drop to the block.'],
+          [['Corrosive bath', immersion], 'Composition, concentration, cleaning and sheath compatibility.', 'Lower loading alone cannot correct incompatible wetted material.'],
+          [['Bonded pad', flexible], 'Actual contact, cutouts and insulation behind the pad.', 'A lifted edge can overheat locally.'],
+        ],
+        tableNote: 'Ask for the allowable load under your operating conditions. A W/cm² value by itself gives neither the sheath temperature nor an expected life.',
+      }],
+      ['Compare two heater zones or two replacement options', [
+        'Enter watts per tube at the proposed supply voltage. Compare rows A and B for two alternative designs. Use the combined result only when both groups run together. Divide total watts by total active area, as in ',
+        ['Indeeco’s multi-element example', 'https://indeeco.com/news/2014/11/03/watt-density-what-is-it/'], '.',
+      ], {
+        anchor: 'check-total-surface-area-and-separate-heating-zones', tool: 'heatZones',
+        selectionCase: 'Two 10 mm tubes each deliver 120 W. With 80 and 120 mm active, the loads are 4.77 and 3.18 W/cm². The combined 3.82 W/cm² hides a 25% higher load on the shorter zone. If both zones need equal loading at 240 W total, compare 96 W and 144 W respectively.',
+        tableNote: 'For more than two groups, sum all powers and all active areas separately. Retain each individual zone calculation.',
+      }],
+      ['How do cutouts change a flat heater’s watt density?', 'Use one heated footprint when that is the specified rating basis. Subtract the combined unheated area only once, including any terminal strip, margins and openings. Check separate circuits individually.', {
+        anchor: 'pad-loading', tool: 'padArea',
+        selectionCase: 'A 180 W pad covers 100 × 200 mm, or 200 cm². After subtracting 20 cm² for cutouts and margins, the active footprint is 180 cm². The average rises from 0.90 to 1.00 W/cm². Ask for a zone drawing if traces crowd around a hole.',
+        links: [['Review flexible heater mounting and coverage', flexible]],
+      }],
       ['Check the medium and allowable sheath temperature', 'Air velocity, liquid flow, oil viscosity, deposits and contact with a solid block all change heat transfer. Check the target process temperature and the allowed sheath temperature separately. Review heat removal at the minimum expected airflow or liquid flow and, for immersion, at the lowest specified liquid level. For a finned element, distinguish the tube surface used to specify watt density from the fin area that helps transfer heat into air.', {
         anchor: 'sheath-temperature-in-service',
         table: [
@@ -15671,6 +15741,7 @@ export const guides = [
       }],
     ],
     faq: [
+      ['Can I use the same watt density in oil and water?', 'Review the oil film temperature, viscosity and minimum circulation first. Identical watt density can produce very different sheath temperatures as the fluid and flow change.'],
       ['Should I include cold ends when calculating heater watt density?', 'Use the active heated surface area of the element. On a round tubular heater, use the active centerline length and outside sheath diameter, excluding the unheated ends.'],
       ['Is there one maximum watt density for all tubular heaters?', 'The allowable value depends on heat removal, working medium, flow or circulation, sheath material and specified temperature limits. Provide the operating conditions and installation drawing for a review.'],
       ['Can I average separate heater zones together?', 'Use total power and total area for an assembly average. Also calculate each separately loaded zone from its own power and active area, since a shorter or more heavily loaded zone can run at higher surface watt density.'],
@@ -16552,6 +16623,10 @@ export const guides = [
   },
   {
     slug: 'thermowell-selection-guide', group: 'sensing', name: 'Thermowell Selection Guide',
+    pageTitle: 'What Is a Thermowell? Selection & Insertion Length Guide',
+    heading: 'What Is a Thermowell? Selection & Insertion Length Guide',
+    pageDescription: 'Choose a thermowell for a pipe or tank. Read U length, check the tip position and calculate flow inputs for a wake frequency review.',
+    quickLinks: [['Read the insertion drawing', '#thermowell-insertion'], ['Check flow inputs', '#well-crossflow'], ['Prepare the specification', '#thermowell-rfq-checklist']],
     description: 'Specify a thermowell by process connection, material, insertion length and probe fit. Identify the pressure and flow inputs needed for mechanical review.',
     quoteProduct: 'thermowells',
     inlineQuote: {
@@ -16562,9 +16637,19 @@ export const guides = [
     related: ['thermowells', 'sanitary-thermowells', 'bimetal-thermometers', 'industrial-digital-thermometers', 'sensor-accessories', 'flanged-thermocouple', 'thermocouples', 'rtd', 'threaded-thermocouple'],
     readNext: ['thermocouple-types', 'thermocouple-vs-rtd'],
     terms: ['thermowell', 'threaded-thermowell', 'flanged-thermowell', 'thermowell-insertion-length', 'thermocouple-response-time', 'bimetal-thermometer'],
-    answer: ['How do I choose a thermowell?', 'Start with the process connection, fluid, operating conditions and the place where temperature needs to be measured. Specify the insertion length and the probe bore from the same assembly drawing. Confirm material compatibility, pressure rating and flow-induced loading for the actual installation.'],
+    answer: ['What does a thermowell do and how do I choose one?', 'A thermowell is a closed-end pocket that isolates a temperature sensor from the process fluid. Choose the measuring point first. Work back to the mounting face for insertion length, then match the bore to the sensor and verify the connection, material, pressure rating and resistance to flow-induced vibration.'],
     sections: [
-      ['Choose the process connection', 'A thermowell encloses the sensor and isolates it from the process fluid. Match the vessel or pipe connection and check access to withdraw the sensor.', {
+      ['Thermowell vs thermocouple vs RTD', 'If the transmitter still shows a temperature after a sensor change but responds slowly, check the new insert against the old well before changing the instrument settings. A shorter insert can leave an insulating gap at the bottom.', {
+        anchor: 'well-versus-sensor',
+        table: [
+          ['Part', 'Job in the assembly', 'What the buyer specifies'],
+          [['Thermowell', accessories + 'thermowells/'], 'Separates fluid from the removable insert. Carries process loads.', 'Wetted material, connection, stem profile, insertion and bore.'],
+          [['Thermocouple', thermo], 'Produces a small voltage related to the measuring and reference temperatures.', 'Type, junction location, sheath OD, reach and extension cable.'],
+          [['RTD', rtd], 'Changes resistance with temperature. The instrument supplies excitation.', 'Platinum curve, wire count, sensing length, OD and reach.'],
+        ],
+        tableNote: 'Either sensor can use a suitable well. To replace just the insert, confirm the pressure boundary is intact and follow the site isolation and removal procedure.',
+      }],
+      ['Choose the process connection', 'Check the pressure boundary on the section drawing. Match the vessel or pipe connection and check access to withdraw the sensor.', {
         table: [
           ['Connection', 'Drawing details'],
           [['Threaded thermowell', accessories + 'thermowells/threaded/'], 'Thread standard, size, sealing method and installed reference face'],
@@ -16597,11 +16682,21 @@ export const guides = [
           ['B. Projection into the process', 'From the inner pipe wall to the outside tip of the thermowell.', '110 mm'],
           ['C. Usable bore depth', 'From the instrument seating face to the usable bottom of the bore. Check where the actual probe tip can seat.', '190 mm'],
         ],
+        selectionCase: 'Cooling-water line. With a 200 mm pipe ID and a radial well on a diameter, the centerline is 100 mm from the wall. A 150 mm U length minus 40 mm to the wall places the tip 10 mm beyond center. A new nozzle 25 mm taller moves the same tip back to 85 mm inside the pipe. Check the target region before copying the old part number.',
+        tableNote: 'Use the reference face on the actual drawing. The example assumes a full pipe and a perpendicular radial installation. An elbow or angled entry needs its own section view.',
         links: [
+          ['Check projection and opposite-wall clearance with your dimensions', accessories + 'thermowells/#well-tip-position'],
           ['Check sheath and transition diameters before passing a probe through the opening', '/thermocouples/type-k/#type-k-probe-sheath-and-transition-clearance'],
           ['Check the fixed-probe fit against the bore', accessories + 'thermowells/#thermowell-projection-and-probe-fit'],
           ['Read remote thermometer connection and stem length codes separately', '/temperature-sensors/digital-thermometers/remote-reading/#remote-digital-thermometer-length-codes'],
         ],
+      }],
+      ['Which dimensions change when the pipe is insulated?', 'Keep the well tip at its specified location. The lagging extension gives the instrument room above the insulation. A longer extension can move the sensor seat even when U stays fixed. Check usable bore depth again before reusing the old insert.', {
+        anchor: 'well-datums',
+        drawing: {src: '/assets/well-datums.svg', width: 680, height: 474,
+          alt: 'Radial well section showing the instrument seat, extension, mounting face, closed tip, bore, pipe centerline and the projection into a 200 mm pipe.',
+          caption: 'Illustrative flanged section. U and projection share the outside tip. Bore depth ends inside the tip wall and starts at the instrument seat.'},
+        links: [['Compare well extension and probe reach on two drawings', accessories + 'thermowells/#thermowell-lagging-and-sensor-extension']],
       }],
       ['Fit a local dial thermometer', 'With a bimetal dial thermometer, verify both the thermowell connection to the process and the thermometer connection at the top of the well. Measure the usable bore from the instrument seating reference. Show where the sensing section will sit and confirm that the dial faces the operator when installed.', {
         links: [['Bimetal thermometer drawing checklist', '/temperature-sensors/bimetal-thermometers/#bimetal-thermometer-drawing']],
@@ -16614,12 +16709,41 @@ export const guides = [
       }],
       ['Should a stainless steel thermowell be 304 or 316?', 'Start with the approved wetted material specification. Molybdenum generally gives 316 better resistance to chloride pitting than 304. Hot chloride exposure, crevices and cleaning chemicals can still rule out both grades.', {
         anchor: 'stainless-well-grade',
+        table: [
+          ['Candidate', 'Check before specifying'],
+          ['304 stainless', 'Verify the approved grade against the water analysis and all cleaning agents. Identify stagnant pockets.'],
+          ['316 or 316L', 'Check chloride concentration and peak metal temperature. The L identifies a low-carbon grade. Confirm the weld and material specification.'],
+          ['High-temperature alloy', 'For steam, check allowable stress at temperature, oxidation, thermal cycling and compatibility with the connection.'],
+          ['Special corrosion service', 'Request a materials review using composition, concentration, contaminants and both operating and shutdown conditions.'],
+        ],
         selectionCase: 'A water line runs at 25 °C but sees a hot cleaning cycle. Send the cleaning solution composition, concentration, temperature and dwell time along with the normal water chemistry. Confirm compatibility for both conditions before reusing a 304 drawing.',
         tableNote: 'Specify the exact grade and required material records for the wetted stem and connection. Verify pressure and vibration limits separately.',
         links: [['Check installed tip position', accessories + 'thermowells/#well-tip-position']],
       }],
-      ['Review material and flow conditions', 'Provide fluid composition, temperature and pressure at normal and extreme operation. Include pipe diameter, flow velocity, density and viscosity. As fluid passes the well, shedding vortices can apply a repeating load. Wake frequency describes how often that load repeats. Where applicable, use a qualified evaluation under ASME PTC 19.3 TW for wake frequency and associated loading checks.', {
+      ['What does a thermowell wake frequency calculation check?', [
+        'Flow sheds vortices behind the stem. A periodic force near a natural frequency can amplify vibration and fatigue the root. ',
+        ['ASME PTC 19.3 TW', 'https://www.asme.org/codes-standards/find-codes-standards/thermowells'],
+        ' covers specified bar-stock thermowells, including some welded connections. It excludes wells made from pipe. Check the exact construction and applicable edition before commissioning a calculation.',
+      ], {
         anchor: 'review-material-and-flow-conditions',
+        table: [
+          ['Send for mechanical review', 'Why it matters'],
+          ['Support plane, unsupported length, shielded length and nozzle geometry', 'A longer unsupported stem generally lowers its natural frequency. The distance exposed to flow can differ from the unsupported length.'],
+          ['Root OD, tip OD, taper, bore, tip wall and material at temperature', 'Diameter and bore change stiffness and mass. The tip diameter also affects vortex shedding.'],
+          ['Paired flow, density, viscosity, temperature and pressure for each case', 'Include startup and intermediate operating conditions. Excitation can cross a resonance below peak flow.'],
+        ],
+        selectionCase: 'Steam header. The line list gives kg/h, while a calculator expects actual m³/h. Divide mass flow by the steam density at each operating point. Confirm phase and local flow with the process engineer. Send startup and full-load cases for dynamic, stress and pressure checks.',
+        tableNote: 'See WIKA IN 00.15 for the distinction between static and dynamic checks. The system designer must confirm the process data.',
+        links: [['WIKA technical information on wake frequency', 'https://www.wika.com/media/Technical-information/English/ds_in0015_en_co.pdf']],
+      }],
+      ['Calculate mean velocity and Reynolds number at the well tip', 'For a full round pipe, mean velocity v = (Q / 3600) / (π D² / 4) with actual Q in m³/h and inside diameter D in meters. For a straight stem in crossflow use Re = ρ v d / μ with tip diameter d in meters and dynamic viscosity μ in Pa·s. The tool converts mm and mPa·s for you.', {
+        anchor: 'well-crossflow', tool: 'wellCrossflow',
+        selectionCase: 'Cooling-water example. At 72 m³/h and 200 mm ID, mean velocity is 0.6366 m/s. With a 16 mm tip, density 998 kg/m³ and viscosity 1 mPa·s, Re is about 10,166. Doubling actual flow doubles both results if geometry and fluid properties stay fixed.',
+        tableNote: 'This preliminary estimate uses bulk velocity for single-phase crossflow. Disturbances near an elbow, restriction or second well can change local velocity. A qualified engineer must assess vibration, pressure and stress.',
+        links: [['Compare actual flow at two conditions', accessories + 'thermowells/#thermowell-actual-flow-and-mechanical-review']],
+      }],
+      ['What if the port size stays the same during replacement?', 'A matching connection can still leave the wrong stem in the flow or the wrong fit inside the bore. Obtain both section drawings and compare the connection, bore and support points.', {
+        anchor: 'well-replacement-fit',
         links: [['Separate nominal flange size, stem diameters and sensor bore', accessories + 'thermowells/flanged/#flanged-thermowell-nominal-size-and-stem-diameters'], ['Separate well lagging from the matched probe extension', accessories + 'thermowells/#thermowell-lagging-and-sensor-extension']],
       }],
       ['Account for measurement response', 'A thermowell adds metal mass and an interface between the process and probe. Bore clearance, wall thickness, immersion and process flow affect response time. If a response limit applies, specify the medium and the definition of response time used in the acceptance test.', {
@@ -16637,6 +16761,7 @@ export const guides = [
       }],
     ],
     faq: [
+      ['Can I specify the same U length for two different nozzles?', 'Only after checking both installed projections. If the mounting face moves outward by 25 mm and the well length stays fixed, the tip also moves outward by 25 mm. Review the resulting sensing location and loading.'],
       ['Is thermowell insertion length the same as projection into the process?', 'Insertion length is measured from the specified connection reference to the tip. Projection is the length that extends past the inner wall into the process. Show both dimensions on the drawing when a nozzle or fitting separates the reference face from the inner wall.'],
       ['What bore size do I need for a thermowell?', 'Start with the sensor stem diameter, insertion length and seating reference. Confirm usable bore depth, clearance and the tip contact arrangement against the probe drawing. Required removal clearance belongs in the installation review.'],
       ['What data are needed for a thermowell wake frequency review?', 'Provide the actual well and pipe geometry, material, fluid density and viscosity, and the operating flow, pressure and temperature range. The responsible engineer can determine whether ASME PTC 19.3 TW applies to the installation.'],

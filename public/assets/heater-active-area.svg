@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="380" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+<title id="title">Watt density with two different cold ends</title>
+<desc id="desc">Two 500 millimeter long, 10 millimeter diameter tubular heaters are shown with the same power but different active spans. Axial dimensions in millimeters. Diameter exaggerated.</desc>
+<defs>
+ <linearGradient id="heat" x2="0" y2="1"><stop stop-color="#b34a1b"/><stop offset=".36" stop-color="#ffb170"/><stop offset="1" stop-color="#b3360e"/></linearGradient>
+ <linearGradient id="cold" x2="0" y2="1"><stop stop-color="#879cab"/><stop offset=".35" stop-color="#ecf3f5"/><stop offset="1" stop-color="#899eae"/></linearGradient>
+ <g id="tube"><path d="M-19 16H579" stroke="#445f73" stroke-width="9"/><rect width="560" height="32" rx="5" fill="url(#cold)" stroke="#516a7c" stroke-width="2"/></g>
+</defs>
+<rect width="680" height="380" fill="#f6f9fb"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" font-size="22" fill="#193749">
+ <text x="340" y="36" font-weight="bold" font-size="25">1,000 W  ·  Ø10 mm  ·  500 mm overall</text>
+ <g transform="translate(60 65)">
+  <use href="#tube"/><rect x="56" width="448" height="32" fill="url(#heat)"/>
+  <path d="M0 42v12H560V42M56 36v25M504 36v25" fill="none" stroke="#587180" stroke-width="2"/>
+  <text x="28" y="79">50</text><text x="532" y="79">50</text>
+  <text x="280" y="79" fill="#a53c16" font-weight="bold">400 mm active</text>
+  <text x="280" y="110">7.96 W/cm²</text>
+ </g>
+ <path d="M30 192H650" stroke="#cad8df"/>
+ <g transform="translate(60 216)">
+  <use href="#tube"/><rect x="112" width="336" height="32" fill="url(#heat)"/>
+  <path d="M0 42v12H560V42M112 36v25M448 36v25" fill="none" stroke="#587180" stroke-width="2"/>
+  <text x="56" y="79">100</text><text x="504" y="79">100</text>
+  <text x="280" y="79" fill="#a53c16" font-weight="bold">300 mm active</text>
+  <text x="280" y="110">10.61 W/cm²</text>
+ </g>
+ <text x="340" y="363" fill="#496171" font-size="19">Cold ends in gray · Axial dimensions in mm</text>
+</g></svg>
