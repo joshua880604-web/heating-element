@@ -254,7 +254,7 @@ export const orderChecks = new Map([
   ['threaded-thermocouple', {
     anchor: 'threaded-head-clearance',
     check: 'Check the swept radius of the head during installation. The final cable position can clear even when the head cannot turn.',
-    record: 'Thread-axis clearance to nearby pipework throughout a full turn',
+    record: 'Photo marking process thread and cable entry separately, with clearance from the thread axis throughout a full turn',
   }],
   ['compression-fitting-thermocouples', {
     anchor: 'compression-fitting-ferrule-adjustment-and-pressure',
@@ -754,7 +754,7 @@ export const orderChecks = new Map([
   ['thermocouple-data-loggers', {
     anchor: 'thermocouple-logger-memory-endpoint',
     check: 'Count stored records across all enabled channels. A per-reading capacity can run out before the last test cycle.',
-    record: 'Channel count, logging interval, run duration and overwrite policy',
+    record: 'First and last required samples, usable memory units, overwrite policy and behavior if the host or network disconnects',
   }],
   ['handheld-thermocouple-readers', {
     anchor: 'handheld-type-k-reader-comparison',
@@ -1439,7 +1439,7 @@ export const orderChecks = new Map([
   ['thermocouple-selector-switches', {
     anchor: 'thermocouple-selector-switch-channel-mapping',
     check: 'Allow for manual switching and meter settling. A selector can leave other channels unobserved during a critical event.',
-    record: 'Required revisit interval, meter settling time and independent alarm needs',
+    record: 'Maximum time per round, switching and recording time per point, meter settling time and independent alarm needs',
   }],
   ['ceramic-plate-heaters', {
     anchor: 'parameter-example',
@@ -1469,7 +1469,7 @@ export const orderChecks = new Map([
   ['thermocouple-multiplexers', {
     anchor: 'thermocouple-multiplexer-channel-and-scan',
     check: 'Include channel settling and conversion overhead in the full scan. A fast switching rate alone cannot guarantee fresh readings on every channel.',
-    record: 'Timing breakdown for one complete scan including settling, conversion and transfer',
+    record: 'Readout model, maximum time difference across channels and scan breakdown including settling, conversion and transfer',
   }],
   ['dc-immersion-heaters', {
     anchor: 'dc-immersion-heater-relay-input-and-load',

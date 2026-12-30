@@ -238,6 +238,8 @@ export const alternatives = {
   typeSContact: ['high', 85],
   ringLand: ['circle', 180],
   linedBore: ['lining', 1],
+  selectorRound: ['points', 5],
+  scanTiming: ['channels', 6],
   selectorSettling: ['elapsed', 10],
   conditioner: ['plcLow', -50],
   bayonetGap: ['depth', 905],

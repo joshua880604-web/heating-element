@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="490" viewBox="0 0 880 490" role="img" aria-labelledby="title desc">
+  <title id="title">Which connection does the thread size describe?</title>
+  <desc id="desc">A is the cable entry on the head. B is a separate threaded fitting in the equipment wall. Reach is measured from the installed face to the tip. Outside diameter is measured across the smooth sheath.</desc>
+  <defs>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 12 0" stroke="#90aabc" stroke-width="2"/></pattern>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto-start-reverse"><path d="M0 0 12 5 0 10Z" fill="#164664"/></marker>
+  </defs>
+  <rect width="880" height="490" fill="#fff"/>
+  <g font-family="Arial, sans-serif" font-size="26" fill="#13354a">
+    <g font-weight="bold">
+      <text x="32" y="46" fill="#934120">A   Cable entry</text><text x="337" y="46" fill="#00675c">B   Process thread</text>
+    </g>
+    <rect x="535" y="102" width="313" height="230" fill="#ecf6f9"/>
+    <text x="690" y="145" text-anchor="middle" font-size="23">Process side</text>
+    <g stroke="#254a61" stroke-width="3" stroke-linejoin="round">
+      <path fill="#dce8ed" d="M422 102H535V332H422Z"/>
+      <path fill="url(#hatch)" d="M422 102H535V332H422Z" stroke="none"/>
+      <path d="M27 226H95" stroke-width="12"/>
+      <path fill="#dfebf0" d="M132 155H242L269 185V267L245 295H132L111 270V182Z"/>
+      <rect x="112" y="134" width="155" height="35" rx="9" fill="#b8cdd8"/>
+      <path fill="#fce8d9" stroke="#934120" d="M55 196H91V205H111V247H91V256H55Z"/>
+      <path d="M93 207V246M101 207V246" stroke="#934120"/>
+      <path fill="#bed4df" d="M269 204H350V248H269Z"/>
+      <path fill="#fff" stroke="#00675c" d="M422 183H535V269H422Z"/>
+      <path fill="#cbe9e1" stroke="#00675c" d="M405 188H504V264H405Z"/>
+      <path d="M422 187l6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6M422 265l6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6 6 6 6 -6" fill="none" stroke="#00675c"/>
+      <rect x="405" y="166" width="17" height="120" stroke="none" fill="#14675b"/>
+      <path fill="#b9dbd5" d="M344 162H405V290H344Z" stroke="#00675c"/>
+      <path d="M344 190H405M344 262H405" stroke="#00675c"/>
+      <path fill="#fff" d="M504 206H766Q782 206 782 222V230Q782 246 766 246H504Z"/>
+      <path stroke="#7a98a9" stroke-width="2" stroke-dasharray="19 6 3 6" d="M268 226H815"/>
+      <path stroke="#934120" d="M73 63V189" fill="none"/><circle cx="73" cy="189" r="5" fill="#934120" stroke="none"/>
+      <path stroke="#00675c" d="M366 63V128H466V184" fill="none"/><circle cx="466" cy="184" r="5" fill="#00675c" stroke="none"/>
+    </g>
+    <text x="190" y="234" text-anchor="middle">Head</text>
+    <g stroke="#164664" stroke-width="2" fill="none">
+      <path d="M422 332V425M782 241V425M690 206H742M690 246H742"/>
+      <g marker-start="url(#arrow)" marker-end="url(#arrow)">
+        <path d="M423 406H781M727 207V245"/>
+      </g>
+      <path d="M727 246V280M405 339H354L317 368"/>
+    </g>
+    <text x="704" y="310" text-anchor="middle" font-weight="bold">Sheath OD</text>
+    <text x="306" y="378" text-anchor="end">Installed face</text>
+    <path d="M404 339H422" stroke="#164664" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="602" y="458" text-anchor="middle" font-weight="bold">Reach to tip</text>
+    <text x="32" y="458" fill="#526e80" font-size="21">Example · Not to scale</text>
+  </g>
+</svg>

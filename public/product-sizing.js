@@ -76,6 +76,18 @@ function enableSizing(form) {
   const guidance = form.querySelector('.sizing-note');
   const examples = document.querySelector(`[data-order-tool="${form.dataset.sizing}"]`);
   const presets = [];
+  if (tool.channelOptions) {
+    const defaults = Object.fromEntries(tool.fields.map(([name,,value]) => [name, value]));
+    for (const button of form.querySelectorAll('[data-logger-channels]')) {
+      const channels = Number(button.dataset.loggerChannels);
+      presets.push({...defaults, channels});
+      button.addEventListener('click', () => {
+        clear();
+        form.elements.namedItem('channels').value = channels;
+        form.requestSubmit();
+      });
+    }
+  }
   if (examples) {
     for (const button of examples.querySelectorAll('[data-order-values]')) {
       const values = JSON.parse(button.dataset.orderValues);

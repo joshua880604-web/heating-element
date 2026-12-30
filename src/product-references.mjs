@@ -192,6 +192,31 @@ const pipeThreadPitchReference = [
   },
 ];
 
+// The pitch data also serves RTDs, thermowells and immersion heaters. Only the
+// fixed thermocouple probe needs this two-port replacement example.
+const probeThreadIdentification = [
+  pipeThreadPitchReference[0],
+  'A replacement request says “1/2 inch” and the old head is stamped 1/2 NPT. That marking may identify the cable entry. Trace the sheath to the fitting that actually screws into the equipment. If the port drawing calls for G 1/2, order the matching process connection and confirm the specified seal. Both threads have 14 threads per inch (TPI). They are not interchangeable.',
+  {
+    ...pipeThreadPitchReference[2],
+    answer: 'Mark the process thread and the cable entry separately on a photo. Measure the smooth sheath outside diameter with calipers. A 1/2-inch sheath measures 12.7 mm across, while 1/2 NPT is a nominal pipe size.',
+    drawing: {
+      src: '/assets/threaded-probe-interfaces.svg', width: 880, height: 490,
+      alt: 'Section through a fixed threaded probe with a cable entry at the head, a separate process connection at the wall, and dimensions for sheath diameter and installed reach.',
+      caption: 'Example of a parallel process thread with a face seal. Mark reach from the agreed installed face to the tip. For tapered NPT, obtain the installed reference and engagement from the drawing before comparing lengths.',
+    },
+    selectionCase: 'For a 1/8 NPT thermocouple, expect 27 TPI versus 28 on G 1/8. At 1/4 inch, compare 18 TPI on NPT with 19 on G 1/4. Use a pitch gauge to narrow the choices. Check taper, profile and sealing details against the mating drawing before ordering. Never force a trial fit.',
+    tableNote: 'ASME B1.20.1 NPT has a tapered 60° thread form. ISO 228-1 G (BSPP) has parallel threads with a 55° form and seals outside the threads. A tapered port can also be a different standard, such as ISO 7-1 Rc.',
+    links: [
+      ['ASME B1.20.1 pipe threads', 'https://www.asme.org/codes-standards/find-codes-standards/b1201-pipe-threads-general-purpose-inch'],
+      ['ISO 228-1 parallel pipe threads', 'https://www.iso.org/standard/33777.html'],
+      ['Swagelok thread identification guide (PDF)', 'https://www.swagelok.com/downloads/webcatalogs/EN/MS-13-77.pdf'],
+      ['Check installed reach and tolerance', '#threaded-probe-projection-check'],
+      ['Need adjustable depth? Compare compression fitting probes', '/thermocouples/threaded-probes/compression-fitting/'],
+    ],
+  },
+];
+
 const screwInTypeKSelection = [
   'Specify a Screw-In Type K Thermocouple',
   'Start with the mating port and the required tip position. Record the temperatures at the measuring tip and at the cable exit separately so the probe and lead can be reviewed for the conditions at each location.',
@@ -5441,7 +5466,7 @@ const referenceEntries = [
   ['pt1000-sensors', platinumRtdReference],
   ['ds18b20-sensors', ds18b20Reference],
   ['threaded-thermocouple', screwInTypeKSelection],
-  ['threaded-thermocouple', pipeThreadPitchReference],
+  ['threaded-thermocouple', probeThreadIdentification],
   ['threaded-thermocouple', threadedProbeDrawingLengthCheck],
   ['type-k', typeKProbeClearanceCheck],
   ['threaded-rtd-probes', pipeThreadPitchReference],

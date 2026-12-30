@@ -4,11 +4,11 @@ export const sensorCases = [
     'Will the head clear the pipe when I screw in the probe?',
     'A side outlet extends 45 mm from the thread axis. A neighboring pipe passes 42 mm from that axis at the same height. Allowing 2 mm extra clearance requires a 47 mm radius, so the assembly falls short by 5 mm even if the outlet clears the pipe in its final position.',
     {
-      anchor: 'threaded-head-clearance', sizingTool: 'fittingSweep', kicker: 'Replacement drawing',
+      anchor: 'threaded-head-clearance', sizingTool: 'fittingSweep', kicker: 'Quick Answer',
       answer: 'Trace the circle swept by the widest rotating part at every height it passes during installation. Measure from the thread centerline to the nearest face of the obstruction.',
       selectionCase: 'A compact head with a 38 mm rotating radius leaves 2 mm after the same allowance. Ask for a dimensioned view with the gland fitted. If the head can be fitted separately, confirm the approved assembly sequence and access for sealing and wiring.',
       tableNote: 'This conservative check assumes a full turn and a fixed obstacle. Confirm wrench swing, lead routing and extraction space on the actual equipment. Follow the specified sealing procedure even if the outlet faces the wrong way.',
-      links: [['Check the thread and seal', '#thread-form-and-seal'], ['Check installed tip projection', '#threaded-probe-installed-projection-and-tolerance-stack']],
+      links: [['Which 1/2-inch connection is marked on the probe?', '#pipe-thread-pitch'], ['Check the thread and seal', '#thread-form-and-seal'], ['Check installed tip projection', '#threaded-probe-installed-projection-and-tolerance-stack']],
     },
   ]],
   ['high-temperature', [

@@ -2031,6 +2031,21 @@ html:has([data-glossary]) {
   padding: 0;
   border: 0;
 }
+.logger-channels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 340px;
+  margin-top: 14px;
+}
+.logger-channels span {
+  grid-column: 1 / -1;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.logger-channels .button {
+  padding-inline: 2px;
+}
 .calculator-result {
   white-space: pre-line;
   display: block;

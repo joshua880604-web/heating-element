@@ -1030,6 +1030,7 @@ export const coreChecks = {
     product: 'thermocouple-data-loggers',
     title: 'Thermocouple logger memory',
     button: 'Check storage',
+    channelOptions: [4, 8, 12, 16],
     fields: [
       ['channels', 'Enabled channels', 4, 1, 10000],
       ['interval', 'Recording interval per channel (s)', 5, 0.001, 86400],
@@ -1528,12 +1529,16 @@ function loggerMemory({ channels, interval, hours, capacity }) {
   const period = Math.round(interval * 1000);
   const perChannel = Math.ceil(duration / period);
   const before = channels * perChannel;
-  const inclusive = before + (duration % period === 0 ? channels : 0);
+  const onGrid = duration % period === 0;
+  const inclusive = before + (onGrid ? channels : 0);
   const balance = total => total > capacity ? `short by ${total - capacity}` : `${capacity - total} spare`;
   return {
     perChannel, before, inclusive,
     message: `Before the stop time, ${perChannel} per channel, ${before} readings total (${balance(before)}). Including any scheduled reading at the stop time, ${inclusive} total (${balance(inclusive)}).`,
-    note: 'First sample at zero. One stored value per enabled channel per interval. Verify memory units and scan timing.',
+    note: (onGrid
+      ? `The stop falls on a scheduled sample. Including it gives ${inclusive / channels} values per channel.`
+      : `The final scheduled sample is ${(duration % period) / 1000} s before the stop. A forced reading at the stop would add ${channels} values.`)
+      + ' Start at zero. Verify usable memory in individual readings and timing with all channels enabled.',
   };
 }
 

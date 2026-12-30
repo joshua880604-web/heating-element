@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" aria-labelledby="title desc">
+  <title id="title">One eight-channel scan, two timing limits</title>
+  <desc id="desc">The first six readings lie within 100 milliseconds. The eighth is 140 milliseconds after the first. Channel 1 is read again after 200 milliseconds.</desc>
+  <defs>
+    <marker id="head" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="13" refX="14" refY="6.5" orient="auto-start-reverse"><path d="M0 0 15 6.5 0 13Z" fill="#174059"/></marker>
+  </defs>
+  <rect width="880" height="500" fill="#fff"/>
+  <g font-family="Arial, sans-serif" font-size="25" text-anchor="middle" fill="#163a51">
+    <text x="440" y="49" font-size="30" font-weight="bold">Channel 1 to next channel 1</text>
+    <path d="M81 83H799" stroke="#174059" stroke-width="3" marker-start="url(#head)" marker-end="url(#head)"/>
+    <path d="M80 68V305M800 68V221" fill="none" stroke="#abc0cb" stroke-width="2"/>
+    <rect x="284" y="61" width="312" height="43" fill="#fff"/>
+    <text x="440" y="91" font-weight="bold" fill="#00675c">200 ms · at the limit</text>
+    <rect x="80" y="129" width="360" height="117" fill="#e0f3ee"/>
+    <rect x="440" y="129" width="144" height="117" fill="#fff0e2"/>
+    <path d="M440 117V140M440 167V205M440 238V321M584 129V140M584 167V205M584 238V321" fill="none" stroke="#b85823" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M55 184H823" stroke="#174059" stroke-width="3"/>
+    <g fill="#067463" stroke="#fff" stroke-width="3">
+      <circle cx="80" cy="184" r="12"/><circle cx="152" cy="184" r="12"/><circle cx="224" cy="184" r="12"/>
+      <circle cx="296" cy="184" r="12"/><circle cx="368" cy="184" r="12"/><circle cx="440" cy="184" r="12"/>
+      <circle cx="512" cy="184" r="12" fill="#a74316"/><circle cx="584" cy="184" r="12" fill="#a74316"/>
+      <circle cx="800" cy="184" r="12"/>
+    </g>
+    <g font-weight="bold">
+      <text x="37" y="163" font-size="20">CH</text><text x="80" y="163">1</text><text x="152" y="163">2</text><text x="224" y="163">3</text><text x="296" y="163">4</text>
+      <text x="368" y="163">5</text><text x="440" y="163">6</text><text x="512" y="163">7</text><text x="584" y="163">8</text>
+      <text x="792" y="163">1 again</text>
+    </g>
+    <g font-size="23">
+      <text x="80" y="229">0</text><text x="152" y="229">20</text><text x="224" y="229">40</text><text x="296" y="229">60</text>
+      <text x="368" y="229">80</text><text x="440" y="229">100</text><text x="512" y="229">120</text><text x="584" y="229">140</text>
+      <text x="793" y="229">200 ms</text>
+    </g>
+    <path d="M81 268H439M441 268H583" fill="none" stroke="#174059" stroke-width="2.5" marker-start="url(#head)" marker-end="url(#head)"/>
+    <text x="260" y="306" fill="#00675c" font-weight="bold">100 ms allowed</text>
+    <text x="512" y="306" fill="#9c3b13" font-weight="bold">+40 ms</text>
+    <rect x="35" y="345" width="810" height="126" rx="10" fill="#eff4f7"/>
+    <text x="440" y="393" font-size="29" font-weight="bold">Channel 1 to channel 8</text>
+    <text x="440" y="439" fill="#9c3b13" font-size="29" font-weight="bold">7 gaps × 20 ms = 140 ms</text>
+  </g>
+</svg>

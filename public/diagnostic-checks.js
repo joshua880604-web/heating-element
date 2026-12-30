@@ -4,7 +4,53 @@ const diff = (a, b) => (ticks(a) - ticks(b)) / 1000;
 const show = new Intl.NumberFormat('en-US', {maximumSignificantDigits: 6}).format;
 const temp = (id,label,value) => [id,label+' (°C)',value,-273.15,3000];
 
+// Compare integer ticks so a decimal sum exactly on a limit stays on it.
+function timingMargin(margin, unit) {
+  if (!margin) return 'at the limit with no margin';
+  return margin < 0 ? `over by ${-margin / 1000} ${unit}` : `${margin / 1000} ${unit} to spare`;
+}
+
 export const diagnosticChecks = {
+  selectorRound: {
+    product: 'thermocouple-selector-switches', title: 'Manual thermocouple round time',
+    button: 'Check round time',
+    fields: [
+      ['points','Measuring positions (exclude OFF)',6,1,10000],
+      ['handling','Switch, read and record per point (s)',2,0.001,86400],
+      ['wait','Wait for a stable reading per point (s)',4,0,86400],
+      ['limit','Maximum round time (s)',30,0.001,604800],
+    ],
+    calculate({points,handling,wait,limit}) {
+      if (!Number.isInteger(points)) throw new RangeError('Enter a whole number of measuring positions.');
+      const perPoint = ticks(handling) + ticks(wait);
+      const total = points * perPoint;
+      const margin = ticks(limit) - total;
+      return {seconds: total / 1000, margin: margin / 1000,
+        message: `${points} × ${perPoint / 1000} s = ${total / 1000} s per round, ${timingMargin(margin,'s')}.`,
+        note: 'Assumes equal times per point and no interruptions. Include the return to the first point in switching time. Verify settling on the readout. Unselected points remain unobserved.'};
+    },
+  },
+  scanTiming: {
+    product: 'thermocouple-multiplexers', title: 'Thermocouple scan interval and sample skew',
+    button: 'Check both limits',
+    fields: [
+      ['channels','Sequential channels',8,2,10000],
+      ['slot','Time per channel including settling (ms)',20,0.001,60000],
+      ['overhead','Extra time after each scan (ms)',40,0,3600000],
+      ['revisitLimit','Maximum same-channel interval (ms)',200,0.001,86400000],
+      ['skewLimit','Maximum first-to-last time difference (ms)',100,0,86400000],
+    ],
+    calculate({channels,slot,overhead,revisitLimit,skewLimit}) {
+      if (!Number.isInteger(channels)) throw new RangeError('Enter a whole number of channels.');
+      const revisit = channels * ticks(slot) + ticks(overhead);
+      const skew = (channels - 1) * ticks(slot);
+      const revisitMargin = ticks(revisitLimit) - revisit;
+      const skewMargin = ticks(skewLimit) - skew;
+      return {revisit: revisit / 1000, skew: skew / 1000, revisitMargin: revisitMargin / 1000, skewMargin: skewMargin / 1000,
+        message: `Same-channel interval = ${revisit / 1000} ms, ${timingMargin(revisitMargin,'ms')}.\nFirst-to-last difference = ${skew / 1000} ms, ${timingMargin(skewMargin,'ms')}.`,
+        note: 'One sequential path, equal slots and a fixed sampling offset in each slot. Verify the largest gaps in actual acquisition timestamps. A zero skew requirement calls for synchronized simultaneous acquisition.'};
+    },
+  },
   selectorSettling: {
     product: 'thermocouple-selector-switches', title: 'Readout settling after switching thermocouples',
     button: 'Estimate display lag',
