@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">MI probe   /   Dimensions to the virtual corner</title>
+  <desc id="desc">One right angle, with separate straight sections at the tip and lead transition. All dimensions in millimeters.</desc>
+  <defs>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 1 11 6 0 11Z" fill="#17445c"/></marker>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fbe2ce"/><path d="M-3 7L7 -3M2 12L12 2" stroke="#c2632f" stroke-width="2"/></pattern>
+    <style>
+      text {font: 22px Arial, sans-serif; fill: #153f54}
+      .title {font-weight: bold; font-size: 27px}
+      .bold {font-weight: bold}
+      .green {fill: #00695e; font-weight: bold}
+      .rust {fill: #a43a13; font-weight: bold}
+      .edge, .dim, .ref, .axis {stroke: #17445c; stroke-width: 2; fill: none}
+      .dim {marker-start: url(#tip); marker-end: url(#tip)}
+      .ref {stroke-dasharray: 6 6}
+      .axis {stroke: #bdd0d9; stroke-width: 1.5}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#f6fafb"/>
+  <text x="30" y="42" class="title" text-anchor="start">MI probe   /   Dimensions to the virtual corner</text>
+<path class="dim" d="M92 109L572 109"/>
+<path class="ref" d="M92 95L92 196"/>
+<path class="ref" d="M476 170L572 170"/>
+<path class="ref" d="M572 96L572 266"/>
+<text x="332" y="94" class="bold" text-anchor="middle">A = 150 mm</text>
+<text x="624" y="135" class="" text-anchor="start">Virtual corner</text>
+<path class="edge" d="M612 140L572 170"/>
+<path class="dim" d="M701 170L701 426"/>
+<path class="ref" d="M577 170L720 170"/>
+<path class="ref" d="M586 426L720 426"/>
+<text x="766" y="285" class="bold" text-anchor="middle">B = 80</text>
+<text x="766" y="311" class="" text-anchor="middle">mm</text>
+<path d="M92 170 H476 A96 96 0 0 1 572 266 V426" fill="none" stroke="#19435c" stroke-width="25"/>
+<rect x="92" y="157.5" width="64" height="25" fill="url(#hatch)"/>
+<rect x="559.5" y="346" width="25" height="80" fill="url(#hatch)"/>
+<circle cx="476" cy="170" r="7" fill="#007369" stroke="white" stroke-width="2"/>
+<circle cx="572" cy="266" r="7" fill="#007369" stroke="white" stroke-width="2"/>
+<path class="dim" d="M476 266L544 198"/>
+<path class="ref" d="M476 266L476 180"/>
+<path class="ref" d="M475 266L563 266"/>
+<text x="419" y="284" class="bold" text-anchor="middle">R = 30 mm</text>
+<path class="dim" d="M92 218L476 218"/>
+<text x="284" y="247" class="" text-anchor="middle">Tip straight · 120 mm</text>
+<path class="dim" d="M618 266L618 426"/>
+<path class="ref" d="M583 266L628 266"/>
+<text x="638" y="329" class="" text-anchor="start">50</text>
+<text x="638" y="355" class="" text-anchor="start">mm</text>
+<text x="542" y="454" class="bold" text-anchor="middle">Transition</text>
+<text x="44" y="140" class="bold" text-anchor="start">Tip</text>
+<rect x="53" y="321" width="45" height="24" fill="url(#hatch)"/>
+<text x="113" y="341" class="" text-anchor="start">Straight only · 20 / 25 mm</text>
+<circle cx="76" cy="383" r="7" fill="#007369" stroke="white" stroke-width="2"/>
+<text x="113" y="390" class="" text-anchor="start">Bend tangent</text>
+<text x="53" y="439" class="green" text-anchor="start">Arc = πR/2 ≈ 47.12 mm</text>
+</svg>

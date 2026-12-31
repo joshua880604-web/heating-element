@@ -1470,3 +1470,62 @@ test('time alignment interpolates cooling and heating records without extrapolat
   assert.equal(check('retortTime', { first: 114, last: 110, probe: 111 }).residual, 0);
   assert.throws(() => check('retortTime', { elapsed: 20.001 }), RangeError);
 });
+
+test('peak hold allowance applies only at the specified furnace temperature', () => {
+  const {dutyMargin, peakMargin, timeMargin} = check('furnaceCycle');
+  assert.deepEqual([dutyMargin, peakMargin, timeMargin], [50, 0, -5]);
+  assert.equal(check('furnaceCycle', {allowed:20}).timeMargin, 5);
+  assert.equal(check('furnaceCycle', {hold:10.001}).timeMargin, -0.001);
+  assert.equal(check('furnaceCycle', {normal:1200.001}).dutyMargin, -0.001);
+  assert.match(check('furnaceCycle', {allowed:15}).message, /no time reserve/);
+  for (const ratedPeak of [1249.999, 1250.001]) {
+    const result = check('furnaceCycle', {ratedPeak});
+    assert.equal(result.timeMargin, null);
+    assert.match(result.message, /Hold unverified/);
+  }
+  assert.throws(() => check('furnaceCycle', {peak:1100}), RangeError);
+  assert.throws(() => check('furnaceCycle', {continuous:1300}), RangeError);
+});
+
+test('muffle replacement offsets both the new hot face and change in junction setback', () => {
+  const v = check('furnaceLining', {newSetback:12});
+  assert.deepEqual([v.before, v.after, v.required, v.reserve], [42,23,199,-9]);
+  for (const d of [7.999, 8, 8.001]) {
+    const r = check('furnaceLining', {newSetback:d, limit:195});
+    assert.equal(Math.round((r.required - 145 - d) * 1000), 42000);
+    assert.equal(r.reserve, (8000 - Math.round(d * 1000))/1000);
+  }
+  assert.match(check('furnaceLining', {limit:195}).message, /no reserve/);
+  assert.throws(() => check('furnaceLining', {limit:144.999}), RangeError);
+  assert.throws(() => check('furnaceLining', {newSetback:181}), RangeError);
+});
+
+test('MI drawing checks retain both exclusion zones, including missing and impossible limits', () => {
+  const v = check('miElbow', {first:120, second:60, radius:40});
+  assert.deepEqual([v.tip, v.tail, v.maxRadius, v.tailMargin], [80,20,35,-5]);
+  assert.match(v.message, /Transition straight short by 5 mm/);
+  assert.equal(check('miElbow', {first:49.999}).tipMargin, -0.001);
+  assert.equal(check('miElbow', {radius:19.999}).bendMargin, -0.001);
+  assert.match(check('miElbow', {minRadius:55.001}).message, /No radius/);
+  assert.match(check('miElbow', {radius:55}).message, /at minimum/);
+  for (const k of ['minRadius','tipMin','tailMin']) {
+    const result = check('miElbow', {[k]:''});
+    assert.equal(result.total, check('miElbow').total);
+    assert.match(result.message, /Limits incomplete/);
+    assert.doesNotMatch(result.message, /Nominal radius range/);
+  }
+});
+
+test('the Type K replacement is compared against the unrounded time to band', () => {
+  const v = check('kResponse');
+  assert.equal(v.within, false);
+  assert.equal(v.candidate.within, true);
+  assert.ok(Math.abs(v.candidate.required - 9.780057513570365) < 1e-12);
+  assert.ok(Math.abs(v.candidate.residual - 1.831563888873418) < 1e-12);
+  assert.equal(check('kResponse', {candidate:2.556}).candidate.within, true);
+  assert.equal(check('kResponse', {candidate:2.557}).candidate.within, false);
+  assert.equal(check('kResponse', {candidate:''}).candidate, null);
+  assert.equal(check('kResponse', {time:0, band:100}).candidate.within, true);
+  assert.equal(check('kResponse', {time:0}).candidate.within, false);
+  assert.throws(() => check('kResponse', {candidate:0}), RangeError);
+});

@@ -28,25 +28,36 @@ export const coreChecks = {
   },
   kResponse: {
     product: 'type-k',
-    title: 'Type K probe response to a temperature step',
-    button: 'Estimate response time',
+    title: 'Type K probe response at the sampling deadline',
+    button: 'Compare probe lag',
     fields: [
       ['step', 'Absolute temperature step (°C)', 100, 0.001, 2000],
-      ['band', 'Allowed remaining error (°C)', 2, 0.001, 2000],
-      ['tau', 'Measured time constant (s)', 4, 0.001, 10000],
+      ['band', 'Allowed dynamic lag (°C)', 2, 0.001, 2000],
+      ['tau', 'Original time constant (s)', 4, 0.001, 10000],
       ['time', 'Available dwell (s)', 10, 0, 100000],
+      ['candidate', 'Candidate time constant (s, optional)', 2.5, 0.001, 10000],
     ],
-    calculate({ step, band, tau, time }) {
-      const required = Math.max(0, tau * Math.log(step / band));
-      const residual = step * Math.exp(-time / tau);
-      const limit = band < step ? time / Math.log(step / band) : null;
+    optional: ['candidate'],
+    calculate({ step, band, tau, time, candidate }) {
+      const factor = Math.max(0, Math.log(step / band));
+      const limit = factor > 0 ? time / factor : null;
       const target = limit === null ? 'The initial step is already within the band.'
         : time === 0 ? 'A positive dwell is required.'
         : `Target time constant ≤ approximately ${format(limit)} s.`;
+      function response(label, seconds) {
+        const required = seconds * factor;
+        const residual = step * Math.exp(-time / seconds);
+        const within = required <= time;
+        const lag = residual < 0.0001 ? '< 0.0001' : '≈ ' + format(residual);
+        return {required, residual, within,
+          text: `${label} · time to band ≈ ${format(required)} s. Lag ${lag} °C (${within ? 'within band' : 'outside band'}).`};
+      }
+      const original = response('Original', tau);
+      const other = candidate === undefined ? null : response('Candidate', candidate);
       return {
-        required, residual, limit,
-        message: `Time to band ≈ ${format(required)} s. Remaining error at dwell ≈ ${format(residual)} °C. ${target}`,
-        note: 'First-order step response with no delay. Use a time constant measured in the same medium, flow and mounting.',
+        required: original.required, residual: original.residual, within: original.within, limit, candidate: other,
+        message: [original.text, other?.text, target].filter(Boolean).join(' '),
+        note: 'First-order step with no delay. Use the same medium, flow and mounting. Verify the measured trace, controller delay and static error budget separately.',
       };
     },
   },
@@ -929,13 +940,17 @@ export const coreChecks = {
   },
   miElbow: {
     product: 'mineral-insulated',
-    title: 'MI sheath with one 90° bend',
-    button: 'Estimate centerline length',
+    title: 'MI sheath length and 90° bend limits',
+    button: 'Check both straight sections',
     fields: [
-      ['first', 'Tip to virtual corner (mm)', 150, 0.001, 100000],
-      ['second', 'Virtual corner to transition (mm)', 80, 0.001, 100000],
-      ['radius', 'Centerline bend radius (mm)', 30, 0.001, 10000],
+      ['first', 'Tip to virtual corner A (mm)', 150, 0.001, 100000],
+      ['second', 'Virtual corner to transition B (mm)', 80, 0.001, 100000],
+      ['radius', 'Centerline bend radius R (mm)', 30, 0.001, 10000],
+      ['minRadius', 'Minimum approved radius (mm, optional)', 20, 0.001, 10000],
+      ['tipMin', 'Required straight at tip (mm, optional)', 20, 0.001, 100000],
+      ['tailMin', 'Required straight at transition (mm, optional)', 25, 0.001, 100000],
     ],
+    optional: ['minRadius', 'tipMin', 'tailMin'],
     calculate: miElbow,
   },
   junctionPitch: {
@@ -1434,16 +1449,29 @@ function ductFace({ width, height, normal, low }) {
   };
 }
 
-function miElbow({ first, second, radius }) {
+function miElbow({ first, second, radius, minRadius, tipMin, tailMin }) {
   if (radius >= Math.min(first, second)) throw new RangeError('Allow a straight section on each end of the bend.');
-  const tip = (micrometres(first) - micrometres(radius)) / 1000;
-  const tail = (micrometres(second) - micrometres(radius)) / 1000;
+  const r = micrometres(radius);
+  const tip = (micrometres(first) - r) / 1000;
+  const tail = (micrometres(second) - r) / 1000;
   const arc = Math.PI * radius / 2;
   const total = tip + arc + tail;
+  const checks = [];
+  const margin = (value, min) => min === undefined ? null : (micrometres(value) - micrometres(min)) / 1000;
+  const tipMargin = margin(tip, tipMin), tailMargin = margin(tail, tailMin), bendMargin = margin(radius, minRadius);
+  const maxRadius = tipMargin === null || tailMargin === null ? null :
+    (r + Math.min(micrometres(tipMargin), micrometres(tailMargin))) / 1000;
+  for (const [label, delta] of [['Tip straight', tipMargin], ['Transition straight', tailMargin], ['Radius', bendMargin]]) {
+    if (delta === 0) checks.push(label + ' at minimum. Check tolerance.');
+    else if (delta < 0) checks.push(`${label} short by ${-delta} mm.`);
+  }
+  if (maxRadius === null || minRadius === undefined) checks.push('Limits incomplete. Confirm all three drawing limits.');
+  else if (maxRadius < minRadius) checks.push('No radius meets all three limits. Revise the route.');
+  else checks.push(`Nominal radius range = ${minRadius} to ${maxRadius} mm.`);
   return {
-    tip, tail, arc, total,
-    message: `Tip straight = ${tip} mm. Arc ≈ ${format(arc)} mm. Transition straight = ${tail} mm. Total ≈ ${format(total)} mm.`,
-    note: 'One right angle measured to the virtual corner. Verify the approved radius and both no-bend lengths.',
+    tip, tail, arc, total, maxRadius, tipMargin, tailMargin, bendMargin,
+    message: `Tip straight = ${tip} mm. Arc ≈ ${Number(arc.toFixed(3))} mm. Transition straight = ${tail} mm. Total ≈ ${Number(total.toFixed(3))} mm. ${checks.join(' ')}`,
+    note: 'One right angle measured to the virtual corner. Confirm the forming allowance, actual limits and fitting position on the approved drawing.',
   };
 }
 

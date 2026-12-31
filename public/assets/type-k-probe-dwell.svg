@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Type K probe   /   Remaining lag after a 100 °C step</title>
+  <desc id="desc">The original probe enters the band at 15.65 s. The candidate enters at 9.78 s. Both are ideal first-order examples.</desc>
+  <defs>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 1 11 6 0 11Z" fill="#17445c"/></marker>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fbe2ce"/><path d="M-3 7L7 -3M2 12L12 2" stroke="#c2632f" stroke-width="2"/></pattern>
+    <style>
+      text {font: 22px Arial, sans-serif; fill: #153f54}
+      .title {font-weight: bold; font-size: 27px}
+      .bold {font-weight: bold}
+      .green {fill: #00695e; font-weight: bold}
+      .rust {fill: #a43a13; font-weight: bold}
+      .edge, .dim, .ref, .axis {stroke: #17445c; stroke-width: 2; fill: none}
+      .dim {marker-start: url(#tip); marker-end: url(#tip)}
+      .ref {stroke-dasharray: 6 6}
+      .axis {stroke: #bdd0d9; stroke-width: 1.5}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#f6fafb"/>
+  <text x="30" y="42" class="title" text-anchor="start">Type K probe   /   Remaining lag after a 100 °C step</text>
+<text x="37" y="90" class="" text-anchor="start">Lag (°C)</text>
+<path class="edge" d="M263 82L311 82"/>
+<text x="323" y="90" class="bold" text-anchor="start">Original · 4 s</text>
+<path class="ref" d="M550 82L598 82"/>
+<text x="609" y="90" class="green" text-anchor="start">Candidate · 2.5 s</text>
+<rect x="94" y="253.52" width="648" height="179.48" fill="#cbece4"/>
+<path class="axis" d="M94 121.0L742 121.0"/>
+<text x="74" y="128.0" class="" text-anchor="end">100</text>
+<path class="axis" d="M94 199.0L742 199.0"/>
+<text x="74" y="206.0" class="" text-anchor="end">10</text>
+<path class="edge" d="M94 253.52L742 253.52"/>
+<text x="74" y="260.52" class="green" text-anchor="end">2</text>
+<path class="axis" d="M94 277.0L742 277.0"/>
+<text x="74" y="284.0" class="" text-anchor="end">1</text>
+<path class="axis" d="M94 355.0L742 355.0"/>
+<text x="74" y="362.0" class="" text-anchor="end">0.1</text>
+<path class="axis" d="M94 433.0L742 433.0"/>
+<text x="74" y="440.0" class="" text-anchor="end">0.01</text>
+<path class="axis" d="M94 121L94 433"/>
+<text x="94" y="461" class="" text-anchor="middle">0</text>
+<path class="axis" d="M274 121L274 433"/>
+<text x="274" y="461" class="" text-anchor="middle">5</text>
+<path class="ref" d="M454 121L454 433"/>
+<text x="454" y="461" class="bold" text-anchor="middle">10</text>
+<path class="axis" d="M634 121L634 433"/>
+<text x="634" y="461" class="" text-anchor="middle">15</text>
+<path class="axis" d="M742 121L742 433"/>
+<text x="742" y="461" class="" text-anchor="middle">18</text>
+<text x="800" y="461" class="" text-anchor="middle">s</text>
+<text x="454" y="154" class="bold" text-anchor="middle">Sample at 10 s</text>
+<path d="M94 121 L742 273.437" fill="none" stroke="#17445c" stroke-width="5" />
+<circle cx="454" cy="205.687" r="8" fill="#17445c" stroke="white" stroke-width="2"/>
+<path d="M94 121 L742 364.900" fill="none" stroke="#007369" stroke-width="5" stroke-dasharray="11 6"/>
+<circle cx="454" cy="256.5" r="8" fill="#007369" stroke="white" stroke-width="2"/>
+<text x="506" y="192" class="bold" text-anchor="start">8.208 °C</text>
+<text x="337" y="297" class="green" text-anchor="middle">1.832 °C</text>
+<text x="118" y="384" class="green" text-anchor="start">Inside the 2 °C band</text>
+<text x="118" y="413" class="" text-anchor="start">Logarithmic lag scale</text>
+</svg>

@@ -224,6 +224,37 @@ export const sensorChecks = {
         note: 'Full circular sweep at the obstruction. Check tool access, axial travel and the installed seal separately.' };
     },
   },
+  furnaceCycle: {
+    product: 'high-temperature',
+    title: 'Furnace thermocouple peak hold and continuous duty',
+    button: 'Check the quoted duty',
+    fields: [
+      ['normal', 'Process continuous temperature (°C)', 1150, 0, 3000],
+      ['peak', 'Process peak (°C)', 1250, 0, 3000],
+      ['hold', 'Required peak hold (min)', 15, 0.001, 100000],
+      ['continuous', 'Assembly continuous rating (°C)', 1200, 0, 3000],
+      ['ratedPeak', 'Quoted peak temperature (°C)', 1250, 0, 3000],
+      ['allowed', 'Allowed hold at quoted peak (min, blank if unknown)', 10, 0.001, 100000],
+    ],
+    optional: ['allowed'],
+    calculate({normal, peak, hold, continuous, ratedPeak, allowed}) {
+      if (normal > peak || continuous > ratedPeak) {
+        throw new RangeError('Each peak must be at least the corresponding continuous temperature.');
+      }
+      const dutyMargin = (milli(continuous) - milli(normal)) / 1000;
+      const peakMargin = (milli(ratedPeak) - milli(peak)) / 1000;
+      // A second temperature point does not define a time-temperature curve.
+      const timeMargin = peakMargin === 0 && allowed !== undefined ? (milli(allowed) - milli(hold)) / 1000 : null;
+      const checks = [`Continuous margin = ${dutyMargin} °C. Peak margin = ${peakMargin} °C.`];
+      if (dutyMargin < 0 || peakMargin < 0) checks.push('Temperature limit exceeded.');
+      if (timeMargin === null) checks.push(`Hold unverified. Request a duration at ${peak} °C.`);
+      else if (timeMargin < 0) checks.push(`Peak hold is short by ${-timeMargin} min.`);
+      else if (timeMargin === 0) checks.push('At the hold limit with no time reserve.');
+      else checks.push(`Time margin = ${timeMargin} min.`);
+      return {dutyMargin, peakMargin, timeMargin, message: checks.join(' '),
+        note: 'Use ratings for the same assembly and atmosphere. Verify ramps, recovery, cycle count, support and temperature uncertainty separately.'};
+    },
+  },
   furnaceShift: {
     product: 'high-temperature', title: 'Change in furnace probe error at one test point',
     button: 'Compare the two checks',

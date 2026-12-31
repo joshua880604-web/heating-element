@@ -32,8 +32,9 @@ test('each instrument case has one directory link, matching destination and boun
     ['remote-reading-digital-thermometers', 'remote-digital-thermometer-length-codes'],
     ['gas-actuated-thermometers', 'wika-f73-capillary-bend'],
   ].map(([id, anchor]) => [id, productReferences.get(id).find(s => s[2].anchor === anchor)]);
-  const reference = products.find(p => p.id === 'reference-thermometers');
-  references.push([reference.id, reference.entrySelection]);
+  for (const id of ['reference-thermometers', 'high-temperature']) {
+    references.push([id, products.find(p => p.id === id).entrySelection]);
+  }
   const sections = [...sensorCases, ...references];
   assert.deepEqual(sections.map(([, section]) => section[2].sizingTool).sort(), Object.keys(sensorChecks).sort());
   for (const [id, section] of sections) {
@@ -46,6 +47,10 @@ test('each instrument case has one directory link, matching destination and boun
     assert.equal(sizingGroups[key], 'sensorChecks');
     for (const [name,,, min, max] of tool.fields) {
       for (const invalid of ['', 'NaN', '2e1', '2.0001', min - 1, max + 1]) {
+        if (invalid === '' && tool.optional?.includes(name)) {
+          assert.equal(run(key, {[name]:invalid}).timeMargin, null);
+          continue;
+        }
         assert.throws(() => run(key, {[name]:invalid}), RangeError);
       }
     }

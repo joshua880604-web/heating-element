@@ -27,6 +27,15 @@ Before release, check the arithmetic at a boundary and at a second operating poi
 - The installation guide owns industrial thermocouple mounting and junction depth tolerances. Keep pipe clamps and surface probe orders on their existing product URLs.
 - The fitting guide compares probe OD, ferrule size and thread. Keep compression fitting thermocouple purchase queries on the adjustable probe page.
 
+### December 31 thermocouple probe review
+
+Keep the established title, H1 and URL for each product. The US results for high temperature thermocouple and muffle furnace thermocouple had no shared URLs in the first 10 and 7 organic listings. The two Type K probe word orders shared six of ten. Search Console reports queries and landing pages separately, so use query filters to check actual URL overlap after deployment.
+
+- High temperature thermocouples cover assembly duty, hold duration, gas exposure and supports. Route high temperature wire and kiln-specific requests to their existing pages.
+- Muffle furnace thermocouples cover replacement dimensions relative to the chamber seat, junction setback and guard. Keep residential pilot-light repair outside both furnace pages.
+- Mineral insulated thermocouples cover finished probes, MIMS bends and straight sections. Route cable by length and Inconel-specific service to their respective owners.
+- Type K thermocouple probe and K type thermocouple probe share the Type K page for response, mounting and loop fit. Route charts, accuracy, KX cable and surface probes to their existing guides or products.
+
 ### December 31 barrel replacements
 
 - Mica band heater and mica band heaters share the winding layout and replacement watt density check. Six URLs overlap in the US top ten. Leave general cutout placement on the band family page.

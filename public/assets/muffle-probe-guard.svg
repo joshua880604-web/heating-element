@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Muffle furnace   /   Restore the junction position</title>
+  <desc id="desc">The hot face moves by 15 mm. A 195 mm reach exceeds the 190 mm limit by 5 mm.</desc>
+  <defs>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 1 11 6 0 11Z" fill="#17445c"/></marker>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fbe2ce"/><path d="M-3 7L7 -3M2 12L12 2" stroke="#c2632f" stroke-width="2"/></pattern>
+    <style>
+      text {font: 22px Arial, sans-serif; fill: #153f54}
+      .title {font-weight: bold; font-size: 27px}
+      .bold {font-weight: bold}
+      .green {fill: #00695e; font-weight: bold}
+      .rust {fill: #a43a13; font-weight: bold}
+      .edge, .dim, .ref, .axis {stroke: #17445c; stroke-width: 2; fill: none}
+      .dim {marker-start: url(#tip); marker-end: url(#tip)}
+      .ref {stroke-dasharray: 6 6}
+      .axis {stroke: #bdd0d9; stroke-width: 1.5}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#f6fafb"/>
+  <text x="30" y="42" class="title" text-anchor="start">Muffle furnace   /   Restore the junction position</text>
+<text x="70" y="94" class="bold" text-anchor="middle">Seat</text>
+<text x="777" y="94" class="rust" text-anchor="middle">Limit</text>
+<path class="edge" d="M70 106L70 386"/>
+<path class="ref" d="M716 101L716 390"/>
+<text x="777" y="123" class="rust" text-anchor="middle">190 mm</text>
+<rect x="71" y="126" width="441" height="108" fill="#d8e6eb"/>
+<rect x="512" y="126" width="204" height="108" fill="#fcead8"/>
+<path class="edge" d="M512 122L512 237"/>
+<rect x="70" y="168" width="612" height="24" fill="#17445c"/>
+<rect x="51" y="151" width="19" height="58" fill="#17445c"/>
+<circle cx="654.8" cy="180" r="9" fill="#007369" stroke="white" stroke-width="2"/>
+<text x="101" y="158" class="bold" text-anchor="start">Original  ·  180 mm</text>
+<text x="498" y="223" class="" text-anchor="end">Hot face</text>
+<path class="dim" d="M512 150L654.8 150"/>
+<text x="583.4" y="137" class="bold" text-anchor="middle">42 mm</text>
+<text x="107" y="222" class="" text-anchor="start">Seat to hot face   130 mm</text>
+<rect x="71" y="270" width="492" height="108" fill="#d8e6eb"/>
+<rect x="563" y="270" width="153" height="108" fill="#fcead8"/>
+<path class="edge" d="M563 266L563 381"/>
+<rect x="70" y="312" width="663" height="24" fill="#17445c"/>
+<rect x="51" y="295" width="19" height="58" fill="#17445c"/>
+<circle cx="705.8" cy="324" r="9" fill="#007369" stroke="white" stroke-width="2"/>
+<text x="101" y="302" class="bold" text-anchor="start">Required  ·  195 mm</text>
+<text x="549" y="367" class="" text-anchor="end">Hot face</text>
+<path class="dim" d="M563 294L705.8 294"/>
+<text x="634.4" y="281" class="bold" text-anchor="middle">42 mm</text>
+<text x="107" y="366" class="" text-anchor="start">Seat to hot face   145 mm</text>
+<rect x="716" y="312" width="17" height="24" fill="url(#hatch)"/>
+<path class="edge" d="M725 339L757 373"/>
+<text x="769" y="399" class="rust" text-anchor="middle">+5 mm</text>
+<circle cx="56" cy="434" r="9" fill="#007369" stroke="white" stroke-width="2"/>
+<text x="75" y="442" class="green" text-anchor="start">Junction · 8 mm behind tip</text>
+<text x="580" y="442" class="" text-anchor="middle">Guard clearance already deducted</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Furnace cycle   /   Does the quoted hold cover the peak?</title>
+  <desc id="desc">The process remains at 1,250 °C for 15 minutes. The shaded last five minutes are beyond the quoted duration.</desc>
+  <defs>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto-start-reverse"><path d="M0 1 11 6 0 11Z" fill="#17445c"/></marker>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fbe2ce"/><path d="M-3 7L7 -3M2 12L12 2" stroke="#c2632f" stroke-width="2"/></pattern>
+    <style>
+      text {font: 22px Arial, sans-serif; fill: #153f54}
+      .title {font-weight: bold; font-size: 27px}
+      .bold {font-weight: bold}
+      .green {fill: #00695e; font-weight: bold}
+      .rust {fill: #a43a13; font-weight: bold}
+      .edge, .dim, .ref, .axis {stroke: #17445c; stroke-width: 2; fill: none}
+      .dim {marker-start: url(#tip); marker-end: url(#tip)}
+      .ref {stroke-dasharray: 6 6}
+      .axis {stroke: #bdd0d9; stroke-width: 1.5}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#f6fafb"/>
+  <text x="30" y="42" class="title" text-anchor="start">Furnace cycle   /   Does the quoted hold cover the peak?</text>
+<rect x="210" y="120" width="280" height="245" fill="#cbece4"/>
+<rect x="490" y="120" width="140" height="245" fill="url(#hatch)"/>
+<path class="dim" d="M210 95L630 95"/>
+<text x="420" y="84" class="bold" text-anchor="middle">Required hold · 15 min</text>
+<path class="ref" d="M210 100L210 370"/>
+<path class="ref" d="M490 100L490 370"/>
+<path class="ref" d="M630 100L630 370"/>
+<path d="M37 310H110L210 120H630L730 310H804" stroke="#17445c" fill="none" stroke-width="6"/>
+<text x="71" y="342" class="" text-anchor="middle">1,150 °C</text>
+<text x="770" y="342" class="" text-anchor="middle">1,150 °C</text>
+<text x="350" y="167" class="bold" text-anchor="middle">1,250 °C</text>
+<text x="350" y="238" class="green" text-anchor="middle">Quoted hold</text>
+<text x="350" y="273" class="green" text-anchor="middle">10 min</text>
+<rect x="494" y="207" width="132" height="81" fill="#ffefe0"/>
+<text x="560" y="238" class="rust" text-anchor="middle">Short by</text>
+<text x="560" y="273" class="rust" text-anchor="middle">5 min</text>
+<path class="edge" d="M37 366L804 366"/>
+<text x="210" y="398" class="" text-anchor="middle">0</text>
+<text x="490" y="398" class="" text-anchor="middle">10</text>
+<text x="630" y="398" class="" text-anchor="middle">15</text>
+<text x="420" y="445" class="" text-anchor="middle">Elapsed minutes from the start of the peak hold</text>
+</svg>

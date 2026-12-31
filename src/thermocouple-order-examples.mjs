@@ -29,8 +29,8 @@ export const thermocoupleOrderExamples = new Map([
     source: ['DwyerOmega thermocouple response time', 'https://www.dwyeromega.com/en-us/resources/thermocouples-response-time'],
     tool: 'kResponse',
     presets: [
-      ['5 s response constant', {step:80, band:2, tau:5, time:12}],
-      ['3 s response constant', {step:80, band:2, tau:3, time:12}],
+      ['5 s response constant', {step:80, band:2, tau:5, time:12, candidate:3}],
+      ['3 s response constant', {step:80, band:2, tau:3, time:12, candidate:5}],
     ],
   }],
   ['type-j', {

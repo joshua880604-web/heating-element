@@ -64,7 +64,7 @@ export const installationExamples = new Map([
   }],
   ['mineral-insulated', {
     title: "Can a gentler 90° bend leave too little straight sheath at the transition?",
-    intro: "Yes. For a mineral-insulated probe with 120 mm and 60 mm legs measured to the virtual corner, suppose the transition needs 25 mm of straight sheath. Compare two proposed centerline radii before releasing the formed drawing.",
+    intro: "Yes. For a mineral-insulated probe with 120 mm and 60 mm legs measured to the virtual corner, suppose the tip needs 20 mm straight, the transition needs 25 mm and the minimum approved radius is 20 mm. Compare two proposed centerline radii before releasing the formed drawing.",
     table: [
       ["Radius", "Transition straight", "Developed length"],
       ["20 mm", "40 mm", "171.4 mm"],
@@ -75,8 +75,8 @@ export const installationExamples = new Map([
     source: mi,
     tool: 'miElbow',
     presets: [
-      ["20 mm radius", {first: 120, second: 60, radius: 20}],
-      ["40 mm radius", {first: 120, second: 60, radius: 40}],
+      ["20 mm radius", {first: 120, second: 60, minRadius: 20, tipMin: 20, tailMin: 25, radius: 20}],
+      ["40 mm radius", {first: 120, second: 60, minRadius: 20, tipMin: 20, tailMin: 25, radius: 40}],
     ],
   }],
   ['armored-thermocouples', {
@@ -326,8 +326,8 @@ export const installationExamples = new Map([
     source: tube,
     tool: 'furnaceLining',
     presets: [
-      ["200 mm face", {reach: 240, setback: 12, oldFace: 180, newFace: 200, limit: 250}],
-      ["190 mm face", {reach: 240, setback: 12, oldFace: 180, newFace: 190, limit: 250}],
+      ["200 mm face", {reach: 240, setback: 12, newSetback: 12, oldFace: 180, newFace: 200, limit: 250}],
+      ["190 mm face", {reach: 240, setback: 12, newSetback: 12, oldFace: 180, newFace: 190, limit: 250}],
     ],
   }],
   ['thermocouple-extension-wire', {

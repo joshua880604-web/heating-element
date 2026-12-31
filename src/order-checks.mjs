@@ -199,7 +199,7 @@ export const orderChecks = new Map([
   ['type-k', {
     anchor: 'type-k-dwell',
     check: 'Specify the time allowed to enter the control band. A response test in stirred water may overstate performance in still air.',
-    record: 'Step size, medium, flow and allowed settling band at the cycle deadline',
+    record: 'Step size, medium, flow, dwell, lag allowance and response curves for both probes',
   }],
   ['waterproof-thermocouples', {
     anchor: 'waterproof-probe-m12-and-wet-boundary',
@@ -304,7 +304,7 @@ export const orderChecks = new Map([
   ['mineral-insulated', {
     anchor: 'mi-sheath-right-angle-length',
     check: 'Compare developed centerline lengths using the specified bend radius. Outside leg dimensions can shift the transition after forming.',
-    record: 'Tangent-to-transition distance and required straight tail after forming',
+    record: 'Centerline leg dimensions, minimum radius and required straight sections at both ends',
   }],
   ['dual-element-thermocouples', {
     anchor: 'dual-junction-disagreement',
@@ -342,9 +342,9 @@ export const orderChecks = new Map([
     record: 'Atmosphere sequence, vent temperature and protection arrangement',
   }],
   ['high-temperature', {
-    anchor: 'furnace-lining-probe-reach',
-    check: 'Use the finished lining thickness when setting reach. Reusing the old length can leave the junction in refractory.',
-    record: 'As-built refractory section and required penetration beyond the hot face',
+    anchor: 'furnace-cycle-review',
+    check: 'Check the duration allowed at the actual peak, the gas composition and the support span for the offered tube.',
+    record: 'Furnace cycle trace, peak hold allowance and tube support drawing',
   }],
   ['kiln-thermocouples', {
     anchor: 'kiln-thermocouple-length-reference-and-projection',
@@ -1014,7 +1014,7 @@ export const orderChecks = new Map([
   ['muffle-furnace-thermocouples', {
     anchor: 'lining-junction-projection',
     check: 'Re-establish the measurement point from the new chamber wall. A thicker lining can move the junction out of the mapped region.',
-    record: 'Before-and-after lining sections and mapped measurement position',
+    record: 'Old and new junction setbacks, seat-to-hot-face distances and tip reach limit',
   }],
   ['hot-tub-heating-elements', {
     anchor: 'spa-heat-window',

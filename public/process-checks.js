@@ -30,21 +30,26 @@ export const processChecks = {
     button: 'Compare projections',
     fields: [
       mm('reach', 'Seat to probe tip', 180, 0.001),
-      mm('setback', 'Junction setback from tip', 8),
+      mm('setback', 'Original junction setback from tip', 8),
       mm('oldFace', 'Seat to original hot face', 130),
       mm('newFace', 'Seat to replacement hot face', 145),
+      mm('newSetback', 'Replacement junction setback from tip', 8),
       mm('limit', 'Maximum permitted tip reach from seat', 190, 0.001),
     ],
-    calculate({ reach, setback, oldFace, newFace, limit }) {
-      if (setback > reach) throw new RangeError('Junction setback exceeds the seat-to-tip length.');
-      const active = ticks(reach) - ticks(setback);
-      const before = (active - ticks(oldFace)) / 1000, after = (active - ticks(newFace)) / 1000;
-      const proposed = ticks(reach) + ticks(newFace) - ticks(oldFace);
+    calculate({ reach, setback, oldFace, newFace, newSetback, limit }) {
+      if (setback > reach || newSetback > reach) throw new RangeError('Setback exceeds the tip reach used for comparison.');
+      const original = ticks(reach) - ticks(setback) - ticks(oldFace);
+      if (original < 0) throw new RangeError('Original junction behind the hot face. Verify the intended sensing position and seat datum.');
+      if (limit < newFace) throw new RangeError('The tip limit is behind the new hot face. Check the seat datum and guard clearance.');
+      const before = original / 1000;
+      const after = (ticks(reach) - ticks(newSetback) - ticks(newFace)) / 1000;
+      const proposed = original + ticks(newFace) + ticks(newSetback);
       const reserve = (ticks(limit) - proposed) / 1000;
-      if (proposed <= ticks(setback)) throw new RangeError('The original projection cannot be restored with a junction beyond the seat.');
+      const status = reserve < 0 ? `Exceeds reach limit by ${-reserve} mm. Review the mount before ordering.`
+        : reserve === 0 ? 'At the reach limit with no reserve for variation.' : `Remaining reach allowance = ${reserve} mm.`;
       return { before, after, required: proposed / 1000, reserve,
-        message: `Junction projection changes from ${before} to ${after} mm. Matching the original projection requires ${proposed / 1000} mm tip reach. ${reserve < 0 ? 'Exceeds reach limit by ' + -reserve + ' mm.' : 'Remaining reach allowance = ' + reserve + ' mm.'}${after <= 0 ? ' Junction at or behind the new hot face.' : ''}`,
-        note: 'Same mounting seat and junction setback. Verify hot dimensions, supports and load clearance. Matching position alone cannot establish temperature accuracy.' };
+        message: `At the original length, junction projection changes from ${before} to ${after} mm. Matching the original projection requires ${proposed / 1000} mm tip reach. ${status}${after <= 0 ? ' At the original length the new junction is at or behind the hot face.' : ''}`,
+        note: 'Use one seat datum and a limit that already includes guard clearance. Confirm both setbacks, thermal expansion, support and actual temperature under load.' };
     },
   },
   radiatorGrowth: {
