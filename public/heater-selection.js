@@ -29,7 +29,7 @@ export const heaterSelectionTools = {
   bandLayout: {
     product: 'band-heaters',
     title: 'Band clamp and cutout spacing',
-    button: 'Check arc clearance',
+    button: 'Check gap and minimum angle',
     fields: [
       ['diameter', 'Barrel diameter (mm)', 100, 0.001, 10000],
       ['clamp', 'Clamp center angle (degrees)', 350, 0, 360],
@@ -44,12 +44,21 @@ export const heaterSelectionTools = {
       const delta = Math.abs(milli(clamp) - milli(hole));
       const degrees = Math.min(delta, 360000 - delta) / 1000;
       const arc = circumference * degrees / 360;
-      const gap = arc - (clampWidth + holeWidth) / 2;
+      const halfWidths = (milli(clampWidth) + milli(holeWidth)) / 2000;
+      const gap = arc - halfWidths;
       const margin = gap - required;
+      // Round the required separation up to the next input step. Do not round the gap before comparing.
+      const minimumAngle = (halfWidths + required) * 360 / circumference;
+      const minTicks = Math.ceil(minimumAngle * 1000);
+      const feasible = minTicks <= 180000;
+      const move = feasible ? Math.max(0, minTicks - milli(degrees)) / 1000 : null;
+      const action = !feasible ? 'Even 180° cannot clear this opening. Review the footprints or axial layout.'
+        : `Minimum center separation at 0.001° steps = ${minTicks / 1000}°.` +
+          (move ? ` Increase separation by at least ${move}° with the port fixed.` : ' The requested arc gap is available.');
       return {
-        degrees, arc, gap, margin,
-        message: `Shorter angle = ${degrees}°. Center arc ≈ ${fmt(arc)} mm. Signed edge gap ≈ ${fmt(gap)} mm. ${margin < 0 ? 'Shortfall' : 'Reserve'} ≈ ${fmt(Math.abs(margin))} mm.`,
-        note: 'Symmetric footprints on one developed barrel surface with overlapping axial positions. Verify tooling and clamp movement.',
+        degrees, arc, gap, margin, minimumAngle, feasible, move,
+        message: `Shorter angle = ${degrees}°. Center arc ≈ ${fmt(arc)} mm. Signed edge gap ≈ ${fmt(gap)} mm. ${margin < 0 ? 'Shortfall' : 'Reserve'} ≈ ${fmt(Math.abs(margin))} mm. ${action}`,
+        note: 'Symmetric arc widths at overlapping axial positions. Send the marked viewing end, fixed port, tool envelope and lead exit. Confirm winding clearance separately.',
       };
     },
   },

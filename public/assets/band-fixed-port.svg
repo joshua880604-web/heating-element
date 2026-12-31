@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Band clamp clearance around a fixed sensor port</title>
+  <desc id="desc">A port at 20 degrees remains fixed. Moving the clamp from 350 to 347 degrees increases the gap from 6.18 to 8.80 mm.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 24px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 22px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Fixed port  /  Ø100 mm barrel  /  Nozzle end view</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <circle cx="198" cy="247" r="113" fill="#fff" stroke="#b3cbd6" stroke-width="20"/>
+  <circle cx="198" cy="247" r="113" fill="none" stroke="#c14d22" stroke-width="22" stroke-dasharray="54.24 710" transform="rotate(-113.75 198 247)"/>
+  <circle cx="198" cy="247" r="113" fill="none" stroke="#007468" stroke-width="22" stroke-dasharray="36.16 710" transform="rotate(-79.17 198 247)"/>
+  <path class="ref" d="M198 247V103M198 247L245 118M198 247L174 112"/>
+  <circle cx="198" cy="247" r="5" fill="#164861"/>
+  <path d="M252 168A96 96 0 0 1 294 248" fill="none" stroke="#164861" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="185" y="99" class="bold">0°</text>
+  <text x="49" y="123" class="rust">350°</text>
+  <path d="M110 119L157 137" fill="none" stroke="#a33913" stroke-width="2"/>
+  <text x="266" y="122" class="green">20°</text>
+  <path d="M261 119L243 137" fill="none" stroke="#006859" stroke-width="2"/>
+  <text x="198" y="289" text-anchor="middle" class="bold">Clockwise</text>
+  <text x="198" y="398" text-anchor="middle" class="muted">Fixed zero at top</text>
+  <path d="M370 89V395" stroke="#c3d4dc" stroke-width="2"/>
+  <text x="405" y="109" class="bold">Developed surface</text>
+  <path class="ref" d="M654 130V203M654 244V325M750 130V203M750 244V325"/>
+  <rect x="473" y="143" width="144" height="47" fill="#f6d6c7" stroke="#a33913" stroke-width="2"/>
+  <rect x="654" y="143" width="96" height="47" fill="#d4ede7" stroke="#006859" stroke-width="2"/>
+  <text x="545" y="175" class="rust" text-anchor="middle">350°</text>
+  <text x="702" y="175" class="green" text-anchor="middle">Port</text>
+  <path class="dim" d="M617 167H654"/>
+  <text x="405" y="230" class="rust">6.18 mm  ·  below 8 mm</text>
+  <rect x="457" y="259" width="144" height="47" fill="#f6d6c7" stroke="#a33913" stroke-width="2"/>
+  <rect x="654" y="259" width="96" height="47" fill="#d4ede7" stroke="#006859" stroke-width="2"/>
+  <text x="529" y="291" class="rust" text-anchor="middle">347°</text>
+  <text x="702" y="291" class="green" text-anchor="middle">Port</text>
+  <path class="dim" d="M601 282H654"/>
+  <text x="405" y="357" class="green">8.80 mm  ·  0.80 mm spare</text>
+  <text x="28" y="455" class="muted">Arc widths in mm   /   Clamp 24   ·   Port 16   ·   Required edge gap 8</text>
+</svg>

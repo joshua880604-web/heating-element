@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Band junction and barrel reference</title>
+  <desc id="desc">Two independent sensors in section. Band minus barrel is 30 K on warm-up, 7 K in production and 35 K at restart.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 24px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 22px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Two sensing points  /  Three paired readings</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <rect x="47" y="213" width="341" height="57" rx="3" fill="#f6d5c2" stroke="#a33913" stroke-width="2"/>
+  <path d="M47 272H388V373H47Z" fill="#cee1ec" stroke="#164861" stroke-width="2"/>
+  <path d="M118 157V241" stroke="#a33913" stroke-width="9"/>
+  <path d="M292 213V269" stroke="#eff5f7" stroke-width="35"/>
+  <path d="M292 270V331" stroke="#164861" stroke-width="26" stroke-linecap="round"/>
+  <path d="M292 157V331" stroke="#fff" stroke-width="21" stroke-linecap="round"/>
+  <path d="M292 157V331" stroke="#006859" stroke-width="7"/>
+  <circle cx="118" cy="241" r="11" fill="#aa3812"/>
+  <circle cx="292" cy="331" r="10" fill="#006859"/>
+  <text x="118" y="112" text-anchor="middle" class="rust">Band</text>
+  <text x="118" y="140" text-anchor="middle" class="rust">junction</text>
+  <text x="292" y="112" text-anchor="middle" class="green">Barrel</text>
+  <text x="292" y="140" text-anchor="middle" class="green">reference</text>
+  <text x="159" y="250" class="bold">Heater</text>
+  <text x="63" y="335" class="bold">Barrel wall</text>
+  <path d="M414 90V390" stroke="#c3d4dc" stroke-width="2"/>
+  <text x="442" y="113" class="bold">Band minus barrel</text>
+  <text x="442" y="161">Warm-up</text>
+  <rect x="442" y="175" width="216" height="22" rx="4" fill="#216681"/>
+  <text x="672" y="195" class="bold">30 K</text>
+  <text x="442" y="245">Production</text>
+  <rect x="442" y="259" width="50.4" height="22" rx="4" fill="#216681"/>
+  <text x="509" y="279" class="bold">7 K</text>
+  <text x="442" y="329">Restart</text>
+  <rect x="442" y="343" width="252" height="22" rx="4" fill="#216681"/>
+  <text x="708" y="363" class="bold">35 K</text>
+  <text x="28" y="455" class="muted">One offset   /   At least one error reaches (35 − 7) ÷ 2 = 14 K or more</text>
+</svg>

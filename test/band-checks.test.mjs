@@ -27,7 +27,8 @@ test('each band check is published once with sources and its own inquiry product
     assert.equal(sizingGroups[key], 'bandChecks');
     assert.equal(sizingTools[key], tool);
     for (const [name,,, min, max] of tool.fields) {
-      for (const invalid of ['', '1e3', 'NaN', '0.0001', min - 1, max + 1]) {
+      if (!tool.optional?.includes(name)) assert.throws(() => run(key, { [name]: '' }), RangeError);
+      for (const invalid of ['1e3', 'NaN', '0.0001', min - 1, max + 1]) {
         assert.throws(() => run(key, { [name]: invalid }), RangeError);
       }
     }
@@ -89,4 +90,57 @@ test('common offset is possible exactly when the two permitted subtraction inter
   assert.deepEqual([reversed.a, reversed.b, reversed.best], [-30, -7, 11.5]);
   assert.equal(run('bandOffset', { barrelA: 173.001 }).best, 0.0005);
   assert.ok(run('bandOffset', { barrelA: 173, limit: 0 }).possible);
+});
+
+test('fixed port requires rounding clamp separation up, even across zero degrees', () => {
+  const initial = run('bandLayout');
+  close(initial.minimumAngle, 28 * 360 / (100 * Math.PI));
+  assert.equal(initial.move, 2.086);
+  assert.ok(run('bandLayout', { clamp: 347.915 }).margin < 0);
+  assert.ok(run('bandLayout', { clamp: 347.914 }).margin > 0);
+  const moved = run('bandLayout', { clamp: 347 });
+  close(moved.gap, 100 * Math.PI * 33 / 360 - 20);
+  assert.equal(moved.move, 0);
+  const impossible = run('bandLayout', { required: 138 });
+  assert.equal(impossible.feasible, false);
+  assert.equal(impossible.move, null);
+  assert.match(impossible.message, /Even 180°/);
+  close(run('bandNetArea', { extra: 1435 }).density, 90000 / (5000 * Math.PI - 750 - 1435));
+});
+
+test('restart is an optional complete pair and both extremes determine feasibility', () => {
+  const restart = { bandC: 190, barrelC: 155 };
+  assert.equal(run('bandOffset').c, null);
+  assert.throws(() => run('bandOffset', { bandC: 0 }), /both restart readings/);
+  assert.throws(() => run('bandOffset', { barrelC: 0 }), /both restart readings/);
+  assert.equal(run('bandOffset', restart).best, 14);
+  assert.ok(run('bandOffset', { ...restart, limit: 14 }).possible);
+  assert.ok(!run('bandOffset', { ...restart, limit: 13.999 }).possible);
+  assert.equal(run('bandOffset', { bandC: 0, barrelC: 1.001 }).best, 15.5005);
+  assert.equal(run('bandOffset', { bandC: 12, barrelC: 0 }).best, 11.5);
+});
+
+test('fitted coil OD and minimum pocket are inverse checks at the same offset', () => {
+  const { maxOD, minimumPocket } = run('coilClearance');
+  assert.equal(maxOD, 26.7);
+  assert.equal(minimumPocket, 28.1);
+  assert.equal(run('coilClearance', { coil: maxOD }).margin, 0);
+  assert.equal(run('coilClearance', { coil: 26.75 }).gap, 0.375);
+  assert.equal(run('coilClearance', { coil: 26.701 }).margin, -0.0005);
+  assert.equal(run('coilClearance', { pocket: minimumPocket }).maxOD, 26.8);
+  assert.match(run('coilClearance', { offset: 14 }).message, /No positive coil OD/);
+  const pitch = run('coilPitchPower');
+  close(pitch.gateRate * 12 + pitch.bodyRate * 24, 360);
+});
+
+test('nozzle straight land reserves both shifts, including the single-position limit', () => {
+  const { maxWidth, minLand } = run('nozzleSeat');
+  assert.equal(maxWidth, 25.2);
+  assert.equal(minLand, 27.3);
+  assert.equal(run('nozzleSeat', { width: 25.4 }).margin, -0.2);
+  const exact = run('nozzleSeat', { width: maxWidth });
+  assert.deepEqual([exact.first, exact.last, exact.margin], [0.8, 0.8, 0]);
+  assert.equal(run('nozzleSeat', { width: 25.201 }).margin, -0.001);
+  assert.equal(run('nozzleSeat', { width: 25 }).last, 1);
+  assert.match(run('nozzleSeat', { shift: 12.8 }).message, /No positive band width/);
 });

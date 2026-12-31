@@ -27,6 +27,15 @@ Before release, check the arithmetic at a boundary and at a second operating poi
 - The installation guide owns industrial thermocouple mounting and junction depth tolerances. Keep pipe clamps and surface probe orders on their existing product URLs.
 - The fitting guide compares probe OD, ferrule size and thread. Keep compression fitting thermocouple purchase queries on the adjustable probe page.
 
+### December 31 band and nozzle heater review
+
+- Custom band heater and custom band heaters share the barrel layout page. Eight of nine US organic URLs overlapped. Keep the fixed port, terminal drawing and clamp envelope here. Link construction limits to mica and ceramic pages.
+- Band heater with thermocouple and heater band with thermocouple share the junction and barrel feedback page. Six of eight results overlapped. Send controller selection to PID controls.
+- Hot runner coil heater and nozzle coil heater belong to the installed sleeve, mold pocket and pitch review. Exclude unrelated HVAC, induction and domestic searches for coil heater.
+- Nozzle band heater owns the clamped cylindrical land and lead exit. None of its eight results overlapped with the eight for nozzle coil heater. For a nozzle heater with thermocouple, identify the mechanical construction before specifying the sensor.
+
+The December 31 Semrush US SERPs inform routing. December 1–28 GSC page impressions across countries were 154, 27, 78 and 3 respectively. Query totals alone cannot assign a ranking phrase to a particular page.
+
 ### December 31 tubular and strip heater review
 
 - Finned tubular heaters cover round electric elements, withdrawal clearance and airflow. Keep heat exchangers outside this group and link complete assemblies to duct heaters.

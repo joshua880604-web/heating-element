@@ -755,7 +755,8 @@ function sizingForm(key) {
       <div class="logger-channels" role="group" aria-label="Recalculate with another channel count">
         <span>Change channels only</span>${tool.channelOptions.map(n => `<button type="button" class="button button-secondary" data-logger-channels="${n}" aria-label="Check storage for ${n} channels">${n} ch</button>`).join('')}
       </div>` : ''}
-      <div class="form-grid">
+      <div class="form-grid">${tool.conditions ? `
+        <label>Drawing condition (separate dimensions for each)<select name="condition">${tool.conditions.map(label => `<option>${escape(label)}</option>`).join('')}</select></label>` : ''}
         ${tool.fields.map(([name, label, value, min, max]) => `<label>${escape(label)}<input name="${name}" type="number" inputmode="${min < 0 ? 'text' : 'decimal'}" min="${min}" max="${max}" step="0.001" value="${value}"${tool.optional?.includes(name) ? '' : ' required'}></label>`).join('')}
         <div class="form-actions${comparison ? ' sizing-actions' : ''}"><button class="button button-primary" type="submit">${escape(tool.button)}</button>${comparison ? `
           <button class="restore-example" type="reset">Restore example inputs</button>` : ''}</div>

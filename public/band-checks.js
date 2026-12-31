@@ -49,8 +49,8 @@ export const bandChecks = {
     },
   },
   nozzleSeat: {
-    product: 'nozzle-band-heaters', title: 'Nozzle band seating window from the rear shoulder',
-    button: 'Check the axial placement tolerance',
+    product: 'nozzle-band-heaters', title: 'Nozzle band width and seating window',
+    button: 'Find width limit and installation position',
     fields: [
       ['land', 'Minimum straight cylindrical land (mm)', 27, 0.001, 10000],
       ['rear', 'Required clearance at rear (mm)', 0.6, 0, 10000],
@@ -64,32 +64,44 @@ export const bandChecks = {
       const usable = usableTicks / 1000;
       const first = (milli(rear) + milli(shift)) / 1000;
       const last = (milli(land) - milli(front) - milli(width) - milli(shift)) / 1000;
-      const margin = (usableTicks - milli(width) - 2 * milli(shift)) / 1000;
+      const placementTicks = 2 * milli(shift);
+      const maxWidth = (usableTicks - placementTicks) / 1000;
+      const minLand = (milli(width) + milli(rear) + milli(front) + placementTicks) / 1000;
+      const margin = (usableTicks - placementTicks - milli(width)) / 1000;
+      const widthCheck = maxWidth > 0 ? `Maximum actual band width = ${maxWidth} mm.` : 'No positive band width fits this placement tolerance.';
       const result = margin < 0 ? `No feasible nominal position. Shortfall ${-margin} mm.`
         : margin === 0 ? `One nominal rear-edge position at ${first} mm with no spare travel.`
         : `Nominal rear-edge position ${first} to ${last} mm from the rear datum.`;
-      return { usable, first, last, margin, message: `Usable seat ${usable} mm. ${result}`,
-        note: 'Position from the start of the straight land. Check circumferential contact, hot movement, clamp access and lead space separately.' };
+      return { usable, first, last, margin, maxWidth, minLand,
+        message: `Usable seat ${usable} mm. ${widthCheck} Minimum straight land for this band = ${minLand} mm. ${result}`,
+        note: 'Measure the rear edge from the start of the straight land. Send the side view and maximum actual width. Confirm hot movement, full contact, clamp access and lead space.' };
     },
   },
   bandOffset: {
-    product: 'band-heaters-with-thermocouples', title: 'Band and barrel temperature difference at two stages',
-    button: 'Check for a common offset',
+    product: 'band-heaters-with-thermocouples', title: 'Band and barrel offset across operating stages',
+    button: 'Check one offset across all pairs',
+    optional: ['bandC', 'barrelC'],
     fields: [
-      reading('bandA', 'Stage A band', 180), reading('barrelA', 'Stage A barrel reference', 150),
-      reading('bandB', 'Stage B band', 180), reading('barrelB', 'Stage B barrel reference', 173),
+      reading('bandA', 'Warm-up · band', 180), reading('barrelA', 'Warm-up · barrel', 150),
+      reading('bandB', 'Production · band', 180), reading('barrelB', 'Production · barrel', 173),
+      reading('bandC', 'Restart · band, optional', ''), reading('barrelC', 'Restart · barrel, optional', ''),
       ['limit', 'Allowed absolute residual at each stage (K)', 5, 0, 1000],
     ],
-    calculate({ bandA, barrelA, bandB, barrelB, limit }) {
+    calculate({ bandA, barrelA, bandB, barrelB, bandC, barrelC, limit }) {
+      if ((bandC == null) !== (barrelC == null)) throw new RangeError('Enter both restart readings or leave both blank.');
       const a = milli(bandA) - milli(barrelA);
       const b = milli(bandB) - milli(barrelB);
-      const gap = Math.abs(a - b);
+      const c = bandC == null ? null : milli(bandC) - milli(barrelC);
+      const values = c == null ? [a, b] : [a, b, c];
+      // A common subtraction is within the limit iff the extreme observations are at most 2 limits apart.
+      const gap = Math.max(...values) - Math.min(...values);
       const best = gap / 2000;
       const possible = gap <= 2 * milli(limit);
-      const status = possible ? 'A common offset fits these two observations only.' : 'No single offset meets both limits.';
-      return { a: a / 1000, b: b / 1000, best, possible,
-        message: `Band minus barrel at A and B = ${a / 1000} K and ${b / 1000} K. Smallest possible worst residual = ${best} K. ${status}`,
-        note: 'Two synchronized pairs only. Review the full cycle, sensor uncertainty and location before any control decision. This is not a calibration or setpoint.' };
+      const status = possible ? 'One offset fits the observed pairs only.' : 'No single offset meets the limit at every stage.';
+      const restart = c == null ? '' : `, restart ${c / 1000} K`;
+      return { a: a / 1000, b: b / 1000, c: c == null ? null : c / 1000, best, possible,
+        message: `Band minus barrel at warm-up ${a / 1000} K, production ${b / 1000} K${restart}. Smallest possible worst residual = ${best} K. ${status}`,
+        note: 'Compare simultaneous pairs only. Send the junction drawing, contact depth and full cycle log. Check lag and uncertainty separately. This result is neither a calibration nor a controller setting.' };
     },
   },
 };

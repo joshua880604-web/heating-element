@@ -41,20 +41,30 @@ export const bandCases = [
     },
   ]],
   ['nozzle-band-heaters', [
-    'Will a nozzle band stay on the straight seat after installation tolerances?',
-    ['The ', ['Big Chief nozzle band selection guide', nozzle], ' identifies the cylindrical contact surface, width and termination style. The ', ['Tempco Duraband W2 and W4 drawings, pages 1-37 and 1-38', duraband], ', show how the lead position changes the minimum available width. Use the proposed part’s maximum actual width for the fit check below.'],
+    'Will a 25.5 mm nozzle band heater fit a 27 mm straight seat?',
+    ['The ', ['Big Chief nozzle band guide', nozzle], ' covers the cylindrical contact surface and termination style. Compare the actual seat with the one-piece lead options in ', ['Tempco Duraband, pages 1-37 and 1-38', duraband], '. Ask for the widest finished band the supplier may ship.'],
     {
-      anchor: 'nozzle-seat-window', sizingTool: 'nozzleSeat',
-      answer: 'Measure only the straight cylindrical land between the end of the rear radius and the start of the tip taper. Subtract the required clearance at each end. To guarantee a seating position, the remaining length must cover the widest band plus the full range of axial placement error.',
+      anchor: 'nozzle-seat-window', sizingTool: 'nozzleSeat', sizingAfter: true, quickAnswer: true,
+      answer: 'No, with the allowances in this example. Reserve 0.6 mm at the rear, 0.8 mm at the tip and ±0.2 mm for placement. Maximum actual width is 27 − 0.6 − 0.8 − 2 × 0.2 = 25.2 mm. A 25.5 mm band needs at least 27.3 mm of straight land.',
+      drawing: {
+        src: '/assets/nozzle-straight-land.svg', width: 840, height: 480,
+        alt: 'Nozzle side view measuring straight land from the end of the rear radius to the start of the tip taper, with rear and front clearances and placement tolerance',
+        caption: 'Example side view. Exclude the shoulder radius and taper once. A 25.2 mm band has only one nominal rear-edge position, 0.8 mm from the start of the straight land. Its actual position may vary by ±0.2 mm.',
+      },
       table: [
         ['Example drawing dimensions', 'Where the available space goes'],
         ['27 mm minimum straight land', 'Reserve 0.6 mm at the rear and 0.8 mm at the tip. The usable seat is 25.6 mm. Exclude chamfers from the land measurement only once.'],
         ['25.5 mm maximum body width', 'Without placement error the rear edge can lie between 0.6 and 0.7 mm from the rear datum. That leaves only 0.1 mm of travel.'],
         ['Assembly can shift ±0.2 mm', 'The required position range is 0.4 mm wide, leaving a 0.3 mm shortfall. With a 28 mm land instead, the nominal rear edge can be set between 0.8 and 1.5 mm.'],
       ],
-      selectionCase: 'If the tip end discolors, inspect the contact print after isolation and cooldown. A band riding on a shoulder or spanning a taper may lose contact at one edge. Check for resin leakage around the leads and confirm that the clamp can be reached without loading the cable. Request a revised drawing if the placement window is empty.',
-      tableNote: 'Earliest nominal rear edge = rear clearance + placement tolerance. Latest = minimum land − tip clearance − maximum band width − placement tolerance. Dimensions refer to the same temperature and axial datum. Include any required allowance for thermal motion once.',
-      links: [['Compare minimum widths by lead exit', '#nozzle-band-lead-exit-and-width'], ['Review circumferential fit and clamp access', '#selection-checklist']],
+      selectionCase: 'A buyer proposes the narrower one-piece W4 lead exit. Its catalog minimum of 1 in (25.4 mm) still exceeds this 25.2 mm limit by 0.2 mm. The W2 minimum is 1⅛ in (28.575 mm). Request a revised drawing. A hypothetical 25.0 mm maximum body would allow a nominal rear edge from 0.8 to 1.0 mm, subject to clamp and cable clearance.',
+      tableNote: 'Earliest nominal rear edge = rear clearance + placement tolerance. Latest = minimum land − tip clearance − maximum width − placement tolerance. Check full contact and hot movement. Mark wrench flats, screw access, cable bend space and any resin leak path on an end view.',
+      links: [
+        ['Compare one-piece mica nozzle heater lead exits', '#nozzle-band-lead-exit-and-width'],
+        ['Review circumferential fit and clamp access', '#selection-checklist'],
+        ['Check the sensing point on a band with a thermocouple', '/heating-elements/band-heaters/with-thermocouple/'],
+        ['Check a helical nozzle coil and its sleeve', '/heating-elements/coil-heaters/'],
+      ],
     },
   ]],
 ];

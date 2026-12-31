@@ -75,9 +75,10 @@ export function evaluateSizing(tool, values) {
 // must be checked again, so a previous RFQ cannot contain a stale result.
 function transferButton(form) {
   const key = form.dataset.sizing;
-  if (key !== 'stripGrowth' && key !== 'uBend') return;
+  const targets = { stripGrowth: 'stripTravel', uBend: 'sheathLength', bandLayout: 'bandNetArea' };
+  if (!Object.hasOwn(targets, key)) return;
   const slot = key === 'stripGrowth';
-  const target = document.querySelector(slot ? '[data-sizing="stripTravel"]' : '[data-sizing="sheathLength"]');
+  const target = document.querySelector(`[data-sizing="${targets[key]}"]`);
   if (!target) return;
   const button = document.createElement('button');
   button.type = 'button';
@@ -87,6 +88,18 @@ function transferButton(form) {
   return {
     clear() { button.hidden = true; },
     prepare(result, values) {
+      if (key === 'bandLayout') {
+        // The opening width does not define the area that the winding must avoid.
+        button.textContent = `Use Ø${values.diameter} mm in the active area check`;
+        button.hidden = false;
+        button.onclick = () => {
+          target.elements.namedItem('diameter').value = values.diameter;
+          target.dispatchEvent(new Event('input', { bubbles: true }));
+          target.elements.namedItem('extra').focus({ preventScroll: true });
+          target.scrollIntoView({ block: 'center' });
+        };
+        return;
+      }
       const direction = result.relative > 0 ? 'away' : 'toward';
       const length = slot ? null : Math.floor((result.newActive ?? result.active) * 1000) / 1000;
       if (slot ? !result.relative || result.travel > 10000 : !length) return;
@@ -115,6 +128,23 @@ function enableSizing(form) {
   const examples = document.querySelector(`[data-order-tool="${form.dataset.sizing}"]`);
   const presets = [];
   const transfer = transferButton(form);
+  const condition = tool.conditions && form.elements.namedItem('condition');
+  if (condition) {
+    const dimensions = new Map();
+    let active = condition.value;
+    condition.addEventListener('change', () => {
+      clear();
+      const fields = tool.fields.map(([name]) => form.elements.namedItem(name));
+      dimensions.set(active, fields.map(field => field.value));
+      active = condition.value;
+      const saved = dimensions.get(active);
+      fields.forEach((field, i) => { field.value = saved?.[i] ?? ''; });
+    });
+    form.addEventListener('reset', () => {
+      dimensions.clear();
+      active = tool.conditions[0];
+    });
+  }
   if (tool.channelOptions) {
     const defaults = Object.fromEntries(tool.fields.map(([name,,value]) => [name, value]));
     for (const button of form.querySelectorAll('[data-logger-channels]')) {
@@ -172,6 +202,7 @@ function enableSizing(form) {
       const { message, note } = result;
       if (transfer) transfer.prepare(result, values);
       const inputs = tool.fields.map(([name, label]) => `${label} = ${values[name] === '' || values[name] == null ? 'unconfirmed' : Number(values[name])}`);
+      if (tool.conditions?.includes(values.condition)) inputs.unshift(`Drawing condition = ${values.condition}`);
       const unchanged = tool.fields.every(([name, , initial]) => initial === '' ? values[name] === '' : values[name] !== '' && Number(values[name]) === Number(initial));
       const isExample = unchanged || presets.some(preset =>
         tool.fields.every(([name]) => Number(values[name]) === preset[name]));

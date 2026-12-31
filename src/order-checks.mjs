@@ -159,12 +159,12 @@ export const orderChecks = new Map([
   ['band-heaters', {
     anchor: 'custom-band-heater-cutout-layout',
     check: 'Use one viewing direction for exits and cutouts. A mirrored clock position can put a terminal against a machine guard.',
-    record: 'End view with a fixed zero mark and direction of rotation',
+    record: 'End view with viewing direction, zero mark, fixed port and clamp arcs, plus a side view showing guard and wrench clearance',
   }],
   ['band-heaters-with-thermocouples', {
     anchor: 'band-barrel-temperature-offset',
-    check: 'Compare barrel and embedded readings during ramp and hold. A fixed offset can mask excessive barrel temperature during a load change.',
-    record: 'Paired band and barrel traces over a full cycle',
+    check: 'Mark the junction on the section drawing. If the controller needs barrel feedback, confirm the installed contact depth before accepting an embedded sensor.',
+    record: 'Section through the junction and paired band and barrel readings at warm-up, steady production and restart, if available',
   }],
   ['extruder-barrel-heaters', {
     anchor: 'extruder-band-clamp-style-and-zone-width',
@@ -174,7 +174,7 @@ export const orderChecks = new Map([
   ['nozzle-band-heaters', {
     anchor: 'nozzle-seat-window',
     check: 'Keep the entire band on the cylindrical seat through the tolerance range. Overhang at a taper can leave a hot edge.',
-    record: 'Straight land limits, taper start and installed band position',
+    record: 'Minimum straight land, end clearances, maximum finished width, placement tolerance and lead exit near the clamp',
   }],
   ['cast-in-aluminum-heaters', {
     anchor: 'cast-in-heater-tooling-mass',
@@ -603,8 +603,8 @@ export const orderChecks = new Map([
   }],
   ['coil-heaters', {
     anchor: 'coil-heater-pocket-clearance',
-    check: 'Include nozzle eccentricity in the radial clearance check. The coil exit can foul the pocket on one side.',
-    record: 'Maximum center offset and pocket section through the lead exit',
+    check: 'Ask for the largest fitted diameter including the sleeve. Confirm the minimum radial gap at each pocket step and the separate relief at the lead exit.',
+    record: 'Pocket ID, axis offset, required gap and maximum sleeved OD by condition, with gate end and withdrawal path marked',
   }],
   ['silicon-carbide-heating-elements', {
     anchor: 'sic-hot-resistance',

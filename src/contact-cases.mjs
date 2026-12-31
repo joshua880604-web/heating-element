@@ -43,7 +43,7 @@ export const contactCases = [
   ]],
   ['band-heaters', [
     'Does adding a thermocouple opening change band heater watt density?',
-    ['The ', ['Tempco Mi-Plus catalog, page 1-5', miPlus], ', assigns unheated areas to different band constructions and adds an allowance for each opening. A winding may have to stay clear of a slot over the full width of the band. Ask for the developed winding layout before subtracting just the hole area.'],
+    ['The ', ['Tempco Mi-Plus catalog, page 1-5', miPlus], ', assigns unheated areas to different band constructions and adds an allowance for each opening. For the cited construction, the added cold area per opening is (hole size + ½ in) × band width. For example, a 16 mm hole in a 50 mm band gives (16 + 12.7) × 50 = 1,435 mm². The calculator starts with a separate assumed flat pattern below. Use the allowance for the quoted winding.'],
     {
       anchor: 'band-active-area', sizingTool: 'bandNetArea',
       answer: 'Yes, when the opening displaces active winding and power stays the same. A 900 W band on a 100 mm barrel with 50 mm width rises from about 6.02 to 6.45 W/cm² if an extra 1,000 mm² becomes unheated in this example.',

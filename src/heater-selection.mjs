@@ -16,9 +16,9 @@ export const heaterSelectionCases = [
     {
       anchor: 'band-clamp-arc-spacing', sizingTool: 'bandLayout',
       answer: 'Where the two footprints share an axial position, measure the shorter arc around the barrel. Subtract half of each developed width. A straight chord gives a different distance.',
-      selectionCase: 'If a design change permits the opening at 25°, the separation becomes 35°. The resulting 10.54 mm edge gap leaves 2.54 mm for variation beyond the requested clearance. Keep a fixed machine port on its actual centerline and review clamp relocation instead.',
-      tableNote: 'Mark the viewing end, zero line and direction of increasing angle on the drawing. Include the tightening tool envelope.',
-      links: [['Specify the cutout layout', '#custom-band-heater-cutout-layout'], ['Check ceramic band clearance under a guard', '/heating-elements/band-heaters/ceramic/#ceramic-guard-gap']],
+      selectionCase: 'The port must stay at 20°. The required center arc is (24 + 16) ÷ 2 + 8 = 28 mm. That takes 32.086° of separation rounded up to 0.001°. A clamp at 347° gives 33° and about 0.80 mm of reserve. If the wrench needs more room, request a different clamp layout before ordering.',
+      tableNote: 'Minimum angle in degrees = 360 × required center arc ÷ (π × barrel diameter). The 8 mm clearance is an example drawing requirement. A negative edge gap means the footprints overlap. Transfer only the diameter to the area check and enter the extra unheated area from the supplier’s flat pattern.',
+      links: [['Specify the cutout layout', '#custom-band-heater-cutout-layout'], ['Check the active winding area', '#band-active-area'], ['Check ceramic band clearance under a guard', '/heating-elements/band-heaters/ceramic/#ceramic-guard-gap']],
     },
   ]],
   ['ceramic-band-heaters', [

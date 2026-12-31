@@ -1207,8 +1207,9 @@ export const coreChecks = {
   },
   coilClearance: {
     product: 'coil-heaters',
-    title: 'Nozzle heater clearance in a round pocket',
-    button: 'Check radial gap',
+    title: 'Hot runner coil diameter and pocket clearance',
+    conditions: ['Cold assembly', 'Hot operation', 'Withdrawal'],
+    button: 'Check gap and maximum fitted OD',
     fields: [
       ['pocket', 'Minimum pocket inside diameter (mm)', 28, 0.001, 10000],
       ['coil', 'Maximum installed coil outside diameter (mm)', 26.8, 0.001, 10000],
@@ -1761,11 +1762,14 @@ function coilClearance({ pocket, coil, offset, required }) {
   const status = gap < 0 ? `Potential interference of ${-gap} mm.`
     : gap === 0 ? 'Potential contact at the closest point.'
     : `Minimum radial gap is ${gap} mm.`;
-  const minimumPocket = (micrometres(coil) + 2 * (micrometres(offset) + micrometres(required))) / 1000;
+  const allowance = 2 * (micrometres(offset) + micrometres(required));
+  const minimumPocket = (micrometres(coil) + allowance) / 1000;
+  const maxOD = (micrometres(pocket) - allowance) / 1000;
+  const envelope = maxOD > 0 ? `Maximum fitted OD including sleeve = ${maxOD} mm.` : 'No positive coil OD can meet this gap and offset.';
   return {
-    gap, margin, minimumPocket,
-    message: `${status} ${gapComparison(margin)} Required pocket ID at this offset ≥ ${minimumPocket} mm.`,
-    note: 'Round envelopes at the same temperature condition. Check the lead outlet and installation path separately.',
+    gap, margin, minimumPocket, maxOD,
+    message: `${status} ${gapComparison(margin)} ${envelope} Required pocket ID at this offset ≥ ${minimumPocket} mm.`,
+    note: 'Round sections with parallel axes at one temperature condition. Send the pocket section and sleeve tolerance. Check lead relief, each step and the withdrawal path separately.',
   };
 }
 function tankDepth({ surface, obstruction, cover, height, gap }) {
