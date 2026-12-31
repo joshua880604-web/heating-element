@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Heating tape on a developed pipe surface</title>
+  <desc id="desc">Adjacent turns advance 50 mm axially. The perpendicular distance between their centerlines is 47.64 mm. Subtract 25 mm tape width for 22.64 mm of clear space.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 24px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 22px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Heating tape  /  Two adjacent turns</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <defs><clipPath id="unwrap"><rect x="100" y="79" width="384.845" height="318"/></clipPath></defs>
+  <rect x="100" y="79" width="384.845" height="318" fill="#fff"/>
+  <g clip-path="url(#unwrap)">
+    <path d="M70 106.451L515 248.099M70 228.951L515 370.599" stroke-width="61.25" stroke="#f5b082"/>
+    <path d="M70 106.451L515 248.099M70 228.951L515 370.599" stroke-width="2" stroke="#ab441b" stroke-dasharray="10 6"/>
+    <g transform="translate(100 116) rotate(17.657)">
+      <path class="dim" d="M195 31V86"/>
+      <text x="218" y="67" class="green">22.64 gap</text>
+      <path class="dim" d="M77 -30V30"/>
+      <rect x="90" y="-17" width="99" height="34" fill="#f5b082"/>
+    <text x="94" y="9" class="bold">25 wide</text>
+    </g>
+  </g>
+  <path class="ref" d="M50 116H100M50 238.5H100M100 80V397M484.845 80V397"/>
+  <path class="dim" d="M68 116V238.5"/>
+  <text x="49" y="272" class="bold">50</text>
+  <text x="292" y="388" text-anchor="middle" class="muted">Circumference  ·  157.08 mm</text>
+  <g transform="translate(519 118)">
+    <text class="bold">50 mm diameter</text>
+    <text y="41">500 mm axial run</text>
+    <text y="82">10 turns</text>
+    <path d="M0 105H263" stroke="#afc6ce" stroke-width="2"/>
+    <text y="146">Need 1,648.45 mm</text>
+    <text y="185">Have 1,600 mm</text>
+    <text y="245" class="rust">48.45 mm short</text>
+  </g>
+  <text x="28" y="455" class="muted">Unrolled surface in mm. Measure the gap at right angles to the tape.</text>
+</svg>

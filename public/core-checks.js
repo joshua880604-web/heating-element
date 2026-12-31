@@ -948,10 +948,11 @@ export const coreChecks = {
     title: 'Helical heating tape on a straight pipe',
     button: 'Check tape length and gap',
     fields: [
-      ['diameter', 'Wrap diameter (mm)', 50, 0.001, 10000],
+      ['diameter', 'Wrap diameter at tape centerline (mm)', 50, 0.001, 10000],
       ['run', 'Axial distance between ends (mm)', 500, 0.001, 100000],
       ['turns', 'Complete turns (at least two)', 10, 2, 10000],
       ['width', 'Tape width (mm)', 25, 0.001, 1000],
+      ['available', 'Available heated length (mm, 0 if unknown)', 1600, 0, 1000000],
     ],
     calculate: tapeWrap,
   },
@@ -1091,6 +1092,29 @@ export const coreChecks = {
     ],
     calculate: foilCycle,
   },
+  filmRatings: {
+    product: 'polyimide-heaters',
+    title: 'Original and proposed film heater ratings',
+    button: 'Compare both nameplates',
+    fields: [
+      ['oldVolts', 'Original rated voltage (V)', 120, 0.001, 1000],
+      ['oldWatts', 'Original rated power (W)', 40, 0.001, 100000],
+      ['volts', 'Proposed rated voltage (V)', 240, 0.001, 1000],
+      ['watts', 'Proposed rated power (W)', 40, 0.001, 100000],
+    ],
+    calculate({ oldVolts, oldWatts, volts, watts }) {
+      const original = oldVolts ** 2 / oldWatts;
+      const proposed = volts ** 2 / watts;
+      const rating = oldVolts !== volts ? 'Voltage mismatch. Hold for review.'
+        : oldWatts !== watts ? 'Power mismatch. Hold for review.'
+          : 'Ratings match. Verify the active pattern, adhesive and lead tab.';
+      return {
+        original, proposed,
+        message: `${rating} Nominal V²/P ≈ ${format(original)} Ω original and ${format(proposed)} Ω proposed.`,
+        note: 'Compare one resistive circuit at a time. Confirm actual supply and cold resistance limits separately. Do not power a mismatched heater.',
+      };
+    },
+  },
   filmFit: {
     product: 'polyimide-heaters',
     title: 'Rectangular film heater edge clearance',
@@ -1221,12 +1245,13 @@ export const coreChecks = {
   },
   pad: {
     product: 'flexible-heaters',
-    title: 'Flexible heater active area',
-    button: 'Calculate density',
+    title: 'Flexible heater active area and border revision',
+    button: 'Compare surface loads',
     fields: [
       ['length', 'Pad length (mm)', 120, 0.001, 50000],
       ['width', 'Pad width (mm)', 80, 0.001, 50000],
-      ['border', 'Unheated border on each edge (mm)', 5, 0, 50000],
+      ['border', 'Original unheated border per edge (mm)', 5, 0, 50000],
+      ['revised', 'Proposed unheated border per edge (mm)', 10, 0, 50000],
       ['excluded', 'Internal unheated area (mm²)', 600, 0, 2500000000],
       ['power', 'Power for this zone (W)', 18, 0.001, 1000000],
     ],
@@ -1427,7 +1452,7 @@ function curingRecovery({ mass, rise, minutes, holding, available }) {
   };
 }
 
-function tapeWrap({ diameter, run, turns, width }) {
+function tapeWrap({ diameter, run, turns, width, available = 0 }) {
   if (!Number.isInteger(turns)) throw new RangeError('Enter a whole number of turns.');
   const circumference = Math.PI * diameter;
   const pitch = run / turns;
@@ -1435,11 +1460,15 @@ function tapeWrap({ diameter, run, turns, width }) {
   const length = perTurn * turns;
   // On the unrolled cylinder, project the axial pitch normal to the tape.
   const gap = circumference * pitch / perTurn - width;
-  const spacing = gap > 0 ? 'edge gap' : 'overlap';
+  const balance = available ? available - length : null;
+  const fit = balance === null ? '' : balance < 0 ? ` ${format(-balance)} mm short.`
+    : balance > 0 ? ` ${format(balance)} mm excess. Do not trim or overlap.` : ' Length matches the path.';
+  const spacing = gap === 0 ? 'Edges meet.' : gap < 0
+    ? `${format(-gap)} mm overlap. Revise the layout.` : `${format(gap)} mm edge gap.`;
   return {
-    length, pitch, gap,
-    message: `Centerline ≈ ${format(length)} mm. Pitch ≈ ${format(pitch)} mm. ${gap === 0 ? 'Edges meet.' : `Adjacent turns would have ≈ ${format(Math.abs(gap))} mm of ${spacing}.`}${gap < 0 ? ' Revise the layout to avoid overlap.' : ''}`,
-    note: 'Uniform helical path only. Check permitted spacing, bends and end positions with the tape drawing.',
+    length, pitch, gap, balance,
+    message: `Centerline ≈ ${formatLength(length)} mm (${format(length / 25.4)} in).${fit} Pitch ≈ ${format(pitch)} mm. ${spacing}`,
+    note: 'Uniform helix only. Exclude cold leads. Check permitted spacing, bends and sensor position against the drawing.',
   };
 }
 
@@ -1608,11 +1637,14 @@ function filmFit({ landWidth, landLength, width, length, offset, edge }) {
     (micrometres(land) - micrometres(film) - 2 * micrometres(offset)) / 2000;
   const across = nearest(landWidth, width);
   const along = nearest(landLength, length);
+  const bothEdges = 2 * (micrometres(offset) + micrometres(edge));
+  const minWidth = (micrometres(width) + bothEdges) / 1000;
+  const minLength = (micrometres(length) + bothEdges) / 1000;
   const describe = gap => gap < 0 ? `${-gap} mm overhang` :
     `${gap} mm gap (${gap < edge ? 'below' : gap === edge ? 'at' : 'above'} requirement)`;
   return {
-    across, along,
-    message: `Width direction, ${describe(across)}. Length direction, ${describe(along)}.`,
+    across, along, minWidth, minLength,
+    message: `Width direction, ${describe(across)}. Length direction, ${describe(along)}. Minimum flat area dimensions: ${minWidth} × ${minLength} mm.`,
     note: 'Aligned rectangles only. Verify cutouts, lead tab and thermal contact separately.',
   };
 }
@@ -1807,21 +1839,30 @@ function cableLength({ temperature, error, rate, contacts, length }) {
   };
 }
 
-function padDensity({ length, width, border, excluded, power }) {
+function padArea(length, width, border, excluded) {
   // Subtract in square micrometers to handle exact cutout boundaries.
   const innerLength = Math.round(length * 1000) - 2 * Math.round(border * 1000);
   const innerWidth = Math.round(width * 1000) - 2 * Math.round(border * 1000);
   if (innerLength <= 0 || innerWidth <= 0) throw new RangeError('The two borders must leave a positive length and width.');
   const heated = innerLength * innerWidth - Math.round(excluded * 1000) * 1000;
   if (heated <= 0) throw new RangeError('The internal exclusions must leave some active area inside the border.');
-  const area = heated / 1e8;
+  return heated / 1e8;
+}
+
+function padDensity({ length, width, border, excluded, power, revised = border }) {
+  const area = padArea(length, width, border, excluded);
+  const revisedArea = padArea(length, width, revised, excluded);
   const density = power / area;
+  const revisedDensity = power / revisedArea;
   const activePercent = area * 10000 / (length * width);
+  const change = 100 * (area - revisedArea) / revisedArea;
+  const equalLoadWatts = density * revisedArea;
   return {
-    area, density, activePercent,
-    message: `Active area is ${format(area)} cm² (${format(activePercent)}% of the outer rectangle). Average load is approximately ${format(density)} W/cm² (${format(density * 6.4516)} W/in²).`,
-    note: 'Review the heater pattern, attachment and thermal limits separately.',
+    area, density, activePercent, revisedArea, revisedDensity, change, equalLoadWatts,
+    message: `Original ${format(area)} cm² (${format(activePercent)}% active), ${format(density)} W/cm² (${format(density * 6.4516)} W/in²). Revised ${format(revisedArea)} cm², ${format(revisedDensity)} W/cm² (${format(revisedDensity * 6.4516)} W/in²). Change at fixed watts: ${change > 0 ? '+' : ''}${format(change)}%. Original average load on revised area: ${format(equalLoadWatts)} W.`,
+    note: 'Use identical internal exclusions within both borders. Average load alone cannot establish safe power or heat-up time.',
   };
 }
 
+const formatLength = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 }).format;
 const format = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 4 }).format;

@@ -779,9 +779,11 @@ test('bond layer converts square centimetres and millimetres independently', () 
 test('silicone pad uses measured peak plus one allowance', () => {
   assert.equal(check('siliconePeak').rise, 11);
   assert.equal(check('siliconePeak').margin, -3);
-  assert.equal(check('siliconePeak', { off: 82, peak: 92 }).margin, 1);
-  assert.equal(check('siliconePeak', { off: 93, peak: 93 }).margin, 0);
-  assert.throws(() => check('siliconePeak', { peak: 84 }), RangeError);
+  const second = { off: 85, peak: 96, allowance: 2, limit: 95 };
+  assert.equal(check('siliconePeak', second).margin, -3);
+  assert.equal(check('siliconePeak', { ...second, off: 82, peak: 92 }).margin, 1);
+  assert.equal(check('siliconePeak', { ...second, off: 93, peak: 93 }).margin, 0);
+  assert.throws(() => check('siliconePeak', { ...second, peak: 84 }), RangeError);
 });
 
 test('strip travel accounts for cold position and reverse movement separately', () => {

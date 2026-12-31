@@ -623,21 +623,26 @@ const thinFilmRtd0805Reference = [
 ];
 
 const polyimideHeaterCatalogReference = [
-  'Same-Size Polyimide Film Heaters With Different Voltage Ratings',
+  'Can I replace a polyimide film heater with one of the same size and wattage?',
   [
     'Page 9-8 of the ',
     ['Tempco flexible heater catalog', 'https://www.tempco.com/Tempco/Resources/09-Flexible-Resources/SiliRubberCatalogPages.pdf'],
-    ' lists these Kapton® film heater examples in its standard non-stock table. The resistance values below are derived from the rated voltage and watts.',
+    ' lists these Kapton® film heater examples in its standard non-stock table. For each resistive circuit, divide the square of its rated RMS or DC voltage by its rated power. If the drawing calls for Kapton®, confirm the grade and whether an equivalent polyimide construction can be reviewed.',
   ],
   {
-    anchor: 'polyimide-heater-catalog-same-size-ratings',
+    anchor: 'polyimide-heater-catalog-same-size-ratings', quickAnswer: true, sizingTool: 'filmRatings', sizingAfter: true,
+    answer: 'Only after checking the rated voltage, active pattern, adhesive and lead tab. Two 2 × 4 inch, 40 W film heaters can be rated for 120 V and 240 V respectively. Their nominal resistances differ by a factor of four. Check both nameplates before comparing the mounting drawings.',
+    selectionCase: 'For a 120 V machine with a 40 W original, hold the 240 V part for review. At a fixed 1,440 Ω, the 120 V supply would deliver only 10 W. Never energize a mismatched heater for a fit test. Once ratings match, compare the foil pattern and mounting tolerances.',
     table: [
       ['Tempco catalog part', 'Listed outline', 'Rated voltage and power', 'Nominal resistance from V²/P'],
       ['SHK00004', '2 × 4 in', '120 V, 40 W', '360 Ω'],
       ['SHK00024', '2 × 4 in', '240 V, 40 W', '1,440 Ω'],
     ],
     tableNote: 'Page 9-4 lists 0.008 in (0.20 mm) nominal thickness for the SHK heater construction. Confirm the installed thickness at the bond and lead termination from the selected part drawing. Use the nameplate and manufacturer’s resistance specification when verifying a replacement.',
-    links: [['Check heater voltage, wattage and resistance', '/guides/heating-element-resistance/']],
+    links: [
+      ['Check the bonding area at maximum placement shift', '#polyimide-film-edge-clearance'],
+      ['Check heater voltage, wattage and resistance', '/guides/heating-element-resistance/'],
+    ],
   },
 ];
 

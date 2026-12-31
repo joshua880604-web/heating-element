@@ -5886,10 +5886,11 @@ export const products = [
   },
   {
     id: 'flexible-heaters', path: flexible, group: 'specialty', name: 'Flexible Heaters', image: 'flexible-heaters',
+    quickCheck: ['Compare two active areas', 'flexible-heater-active-area'],
+    inquiryReview: 'Send a dimensioned drawing with the cutouts, no-heat areas and maximum installed height. Include the plate material, target temperature, heat-up time, available voltage and prototype quantity. Mark where you need temperature uniformity.',
     imageAlt: 'Rectangular orange flexible heater pad with a reinforced tab and two leads',
     title: 'Custom Flexible Heaters for Industrial Equipment',
     description: 'Compare silicone rubber and polyimide flexible heaters. Calculate active watt density around cutouts and estimate the temperature drop across an adhesive layer.',
-    quickCheck: ['Calculate active area and watt density', 'flexible-heater-active-area'],
     text: 'Low-profile heating pads shaped to fit equipment surfaces and enclosures.',
     intro: [
       'Choose a flexible heater by mapping the usable contact area around cutouts and unheated edges. Compare the available thickness for a ',
@@ -5899,12 +5900,35 @@ export const products = [
       '. Mark the required power and working temperature on the surface drawing.',
     ],
     options: ['Silicone rubber pads', 'Polyimide insulation and etched-foil element options', 'Custom outlines and cutouts'],
-    specs: ['Surface outline, thickness, curvature, holes and cutouts', 'Surface material, finish and adhesive or mechanical retention requirement', 'Voltage, power, heated zones, lead exit and temperature sensor location if required', 'Operating temperature, moisture exposure and any flexing during use'],
+    specs: ['Surface outline, thickness, curvature, holes and cutouts', 'Surface material, finish and adhesive or mechanical retention requirement', 'Voltage, power, heated zones, lead exit and temperature sensor location if required', 'Operating temperature, moisture exposure and any flexing during use', 'Prototype quantity, warm-up time and temperature uniformity at marked points'],
     entrySelection: [
-      'How do cutouts and unheated edges change flexible heater watt density?',
-      'A 120 × 80 mm pad with a 20 × 30 mm internal cutout has 90 cm² left. At 18 W, heating all of it would average 0.20 W/cm². A 5 mm unheated border on all four outside edges reduces the active rectangle to 110 × 70 mm. After the same cutout, 71 cm² remains and the average rises to about 0.254 W/cm².',
+      'Which flexible heating element fits a plate with cutouts?',
+      [
+        'For a narrow spiral path, check ', ['heater tape with a controller', flexible + 'heating-tapes-with-controller/'],
+        '. For an element formed into a groove, review ', ['flexible tubular heaters', '/heating-elements/tubular-heaters/flexible/'], '.',
+      ],
       {
-        anchor: 'flexible-heater-active-area', sizingTool: 'pad',
+        anchor: 'flexible-heater-material-selection', quickAnswer: true,
+        answer: 'Start with the usable contact area and the installed height at the lead exit. Compare a polyimide film for a shallow recess, a silicone rubber pad for a fixed contour, and a foil heater for broad panel coverage. Mark holes and unheated margins before comparing watts per active area.',
+        table: [
+          ['Heater construction', 'Where to consider it', 'When to revise the drawing'],
+          [['Silicone rubber pad', flexible + 'silicone-rubber/#silicone-rubber-heater-mounting'], 'Contact heating on a machine housing, tool surface or fixed contour.', 'A step lifts the pad or the cover bears on the raised lead exit. Show relief for the connection and specify how to maintain contact through a full cycle.'],
+          [['Polyimide film heater', flexible + 'polyimide/#polyimide-heater-replacement-fit'], 'An instrument or compact assembly with limited space for the heating layer.', 'An active track can overhang a slot after placement shift. Overlay the worst-case outline and check the thickness at the reinforced tab.'],
+          [['Aluminum foil heater', flexible + 'aluminum-foil/#foil-heater-footprint-and-mounting'], 'Broad surface warming, condensation control or defrost on a panel.', 'The contact area ends at a seam or condensate can reach an unprotected edge. Mark the wet area and confirm edge protection.'],
+        ],
+      },
+    ],
+    comparisonBeforeSpecs: true,
+    comparison: [
+      'How do cutouts and unheated edges change flexible heater watt density?',
+      'A revised clamp needs a wider unheated edge. Keep the original plate dimensions and cutout, then calculate each layout separately. Subtract twice the border from both outside dimensions, multiply the remaining lengths and subtract the internal exclusions. Divide watts by that net area.',
+      {
+        anchor: 'flexible-heater-active-area', sizingTool: 'pad', sizingAfter: true,
+        drawing: {
+          src: '/assets/flex-pad-area.svg', width: 840, height: 480,
+          alt: 'A 120 by 80 mm plate with the same central 20 by 30 mm opening and two different unheated borders. Active area falls from 71 to 54 square centimetres.',
+          caption: 'At 18 W, widening the border from 5 to 10 mm raises average surface load by 31.48%. Matching the first average on the smaller area would take about 13.69 W. Recheck the required heat-up time before changing power.',
+        },
         answer: 'At the same wattage, a smaller heated area raises the average load on that area. Use the active footprint of each heating zone and count each unheated region once.',
         table: [
           ['Pattern on the same 120 × 80 mm outline', 'Active area', 'Average at 18 W'],
@@ -5913,24 +5937,13 @@ export const products = [
           ['Original cutout plus a separate 10 × 40 mm unheated tab inside the active rectangle', '77 − 6 − 4 = 67 cm²', '0.269 W/cm²'],
         ],
         selectionCase: 'For the clearance example, enter 816 mm² as the total exclusion. The 24 × 34 mm rectangle already includes the hole. If the clearance enters the outer border, subtract only the portion inside the active rectangle. Send a dimensioned pattern for each separately powered zone.',
-        tableNote: 'Use one rectangular zone with a uniform outer border. Subtract only the combined unheated area inside that border, including any clearance around holes or lead tabs. Count overlapping exclusions once. For an irregular outline, obtain the active area from the pattern drawing. This average cannot predict local hot spots or establish a safe operating limit.',
+        tableNote: 'Compare one rectangular zone at the same watts. Keep the entire entered exclusion inside both active rectangles. If a new border clips the hole or tab, recalculate each layout separately using its own net exclusion. Count overlapping exclusions once. For an irregular outline, obtain the active area from the pattern drawing. This average cannot predict local hot spots or establish a safe operating limit.',
         links: [
-          ['Estimate the temperature drop across the bond', '#flexible-bond-drop'],
+          ['Tempco on watt density and heated area', 'https://www.tempco.com/wp-content/uploads/Resources/10-Tubular-Resources/TubularWattDnsty.pdf'],
+          ['Compare individual circuits when the plate has two zones', '#flexible-zone-loads'],
+          ['Estimate bond temperature drop when thickness, conductivity and heat flow are known', '#flexible-bond-drop'],
           ['Compare silicone rubber, polyimide and aluminum foil constructions', '#flexible-heater-material-selection'],
           ['Mark the active outline, mounting surface and lead exit', '#flexible-heater-drawing'],
-        ],
-      },
-    ],
-    comparison: [
-      'Silicone Rubber, Polyimide and Aluminum Foil Heater Selection',
-      'Compare the installed heater and attachment together. Measure the space for the heater body, bonding layer and lead reinforcement, then review temperature and exposure at the mounting interface.',
-      {
-        anchor: 'flexible-heater-material-selection',
-        table: [
-          ['Heater construction', 'Application to evaluate', 'Installation check'],
-          [['Silicone rubber pad', flexible + 'silicone-rubber/#silicone-rubber-heater-mounting'], 'Contact heating on a machine housing, tool surface or fixed contour.', 'Check the surface finish, contour and retention method. Verify that the pad maintains contact through the temperature cycle.'],
-          [['Polyimide film heater', flexible + 'polyimide/#polyimide-heater-replacement-fit'], 'An instrument or compact assembly with limited space for the heating layer.', 'Give the maximum assembled thickness and clearance for the reinforced lead tab. Mark cutouts and unheated margins on the drawing.'],
-          [['Aluminum foil heater', flexible + 'aluminum-foil/#foil-heater-footprint-and-mounting'], 'Broad surface warming, condensation control or defrost on a panel.', 'Check contact with the panel and verify electrical insulation and moisture exposure at the edges and lead exit.'],
         ],
       },
     ],
@@ -5939,9 +5952,8 @@ export const products = [
       'Mark the areas that can receive heat, the openings to leave clear and the positions of leads and sensors. Share the surface material and the method used to retain the heater against it.',
       { anchor: 'flexible-heater-drawing', table: [
         ['Design detail', 'What to include'],
-        [['Silicone rubber heater pads', flexible + 'silicone-rubber/#silicone-rubber-heater-mounting'], 'Specify the mating surface, any curvature, the required attachment and exposure to moisture or cleaning.'],
-        [['Polyimide film heaters', flexible + 'polyimide/'], 'Give the available thickness, the active pattern, the position of cutouts and the envelope for the reinforced lead tab.'],
-        [['Aluminum foil heaters', flexible + 'aluminum-foil/'], 'Provide the contact outline, active area, lead exit, attachment and exposure to condensation.'],
+        ['Prototype drawing', 'Give the drawing revision, tolerances and prototype quantity. Mark the no-heat border, hole clearances, cable exit and the points where uniformity will be checked.'],
+        [['Material and construction', '#flexible-heater-material-selection'], 'Specify the plate material, surface finish and installed height including the bond and local reinforcement. Identify any cleaning agents or condensation.'],
         [['Electrically heated hoses', flexible + 'heated-hoses/#heated-hose-route-and-bend-radius'], 'For heated fluid transfer, give the medium, hose length, temperature, pressure and fittings. Include the installed bend and movement requirements.'],
         [['Flexible heating tape with controller', flexible + 'heating-tapes-with-controller/#heating-tape-duty-and-thermostat'], 'For a controlled tape assembly, give the contact path, active width, sensor position and temperature limits.'],
         [['Separate element construction from insulation and installed thickness', '#flexible-heater-construction-and-thickness'], 'Compare the cited SHS and SHK nominal thickness fields, then obtain the selected body, bond, lead-root and sensor sections.'],
@@ -5975,19 +5987,34 @@ export const products = [
   },
   {
     id: 'controlled-heating-tapes', path: flexible + 'heating-tapes-with-controller/', parent: 'flexible-heaters', group: 'specialty',
+    quickCheck: ['Check wrap length and spacing', 'heating-tape-wrap-length'],
+    inquiryReview: 'Send the pipe diameter, usable run and a photo of the fittings. Mark the point that must stay at temperature, the allowable range and the supply voltage. For a replacement, include the tape label and heated length.',
     name: 'Flexible Heating Tapes with Controllers', image: 'controlled-heating-tapes',
     imageAlt: 'Illustration of a woven flexible heater tape with an attached control module',
     title: 'Flexible Heater Tape with Controller for Industrial Equipment',
     description: 'Specify flexible heating tape with a controller by contact surface, heated length and width, voltage, sensor location and temperature limits.',
     text: 'Surface-contact heater tape with controller and sensing requirements reviewed as a package.',
-    intro: 'A flexible heating tape transfers heat along an equipment surface. A controller and compatible sensor can regulate the specified temperature point. Send the tape contact path, required coverage, mounting and temperature requirements so the heater and control package can be reviewed together.',
+    intro: [
+      'For industrial heater tape with a controller, mark the start and end of the heated section on the equipment. A dial marked in percent sets duty. To hold a temperature, specify a feedback sensor and its contact point. For long pipe runs or freeze protection, compare ',
+      ['heating cables', heatingCables], ', ', ['self-regulating cable', heatingCables + 'self-regulating/'], ' and ', ['heat trace controllers', '/temperature-controls/heat-trace-controllers/'], '.',
+    ],
     options: ['Flexible tape body and active area by equipment layout', 'Temperature sensor and matched controller by project requirements', 'Lead exit, attachment and electrical rating by installation'],
     entrySelection: [
-      'How much heating tape fits a 500 mm pipe run without overlapping?',
-      'Imagine unrolling the pipe surface into a rectangle. Each turn travels one circumference across and advances 50 mm along the pipe. The diagonal gives the length per turn. Measure the gap perpendicular to the tape edges. Subtracting the width directly from the axial pitch would overstate the gap.',
+      'How do I size heating tape with a controller for a pipe?',
+      [
+        'First choose ', ['time-percentage control or thermostat feedback', '#briskheat-heating-tape-control-reference'],
+        '. Then check the path. Suppose a maintenance team has 1,600 mm of heated tape for a 500 mm run. Ten turns on a 50 mm wrap diameter need 1,648.45 mm. The tape falls 48.45 mm short even with space between turns. Ask for a revised pitch or heated length and recheck the heat duty.',
+      ],
       {
         anchor: 'heating-tape-wrap-length', sizingTool: 'tapeWrap',
-        answer: 'For ten evenly spaced turns around a 50 mm diameter, the tape centerline is about 1,648 mm long. A 25 mm wide tape leaves about 22.64 mm between adjacent edges. Only use a spiral layout approved for the selected tape.',
+        quickAnswer: true, sizingAfter: true,
+        answer: 'Mark the surface that must stay at temperature and the position of the sensor. For a fixed-length tape, compare the heated section with the actual wrap path, excluding cold leads. If the tape would overlap or miss the target area, revise the layout or request another length. A percentage dial alone cannot hold a temperature setpoint.',
+        drawing: {
+          src: '/assets/flex-tape-wrap.svg', width: 840, height: 480,
+          alt: 'Two adjacent strips on an unrolled pipe. The 50 mm axial pitch gives 22.64 mm clear space measured perpendicular to the 25 mm tape.',
+          caption: 'Illustrative wrap, independent of the catalog models below. One turn advances one pitch over a circumference of π × diameter. Multiply the diagonal length by the number of turns. The edge gap equals pitch × circumference ÷ diagonal length per turn, less tape width.',
+        },
+        selectionCase: 'With 20 turns on the same pipe, the pitch equals the 25 mm tape width. The angled strips would still overlap by about 0.31 mm. Reject that layout. Never cross the heated sections.',
         tableNote: 'Use the diameter at the tape centerline. The run is the axial distance between the two centerline endpoints. Allow separately for end clearance, cold leads, fittings and the controller sensor. Check required spacing, minimum bend radius and heat loss. Never overlap the heating sections or trim a fixed-length heater to fit.',
         links: [
           ['Locate the thermostat and check the heating duty', '#heating-tape-duty-and-thermostat'],
@@ -5997,7 +6024,7 @@ export const products = [
     specs: ['Equipment surface material and shape, active length and width, attachment and available clearance', 'Target and maximum temperatures at the equipment and sensor positions, ambient conditions and heat duty', 'Required supply voltage, power if known, sensor input and controller interface', 'Routing, lead exit, exposure, control and limit requirements and quantity'],
     selection: [
       'Match Tape Coverage, Sensor Location and Controls',
-      'Show where the tape contacts the surface and where the controller will measure temperature. Include any zones with extra heat loss or limited clearance.',
+      'For heating tape with a temperature controller, check where the sensor touches the workpiece. If the control box sits on a cooler fitting, the heated wall can run hotter than the sensor indicates. Mark a separate high-limit sensing point for review.',
       { anchor: 'heating-tape-duty-and-thermostat', drawing: {
         src: '/assets/heatthermo-heating-tape-duty-and-thermostat.webp', width: 2304, height: 1776,
         alt: 'Two 288 watt BriskHeat heating tapes compared by time-percentage control and thermostat feedback at the surface',
@@ -6007,7 +6034,7 @@ export const products = [
         ['Contact path', 'Give the surface profile, usable length and width, attachment, bends and lead clearance. Mark the areas that need heat.'],
         ['Temperature and duty', 'Specify target and maximum temperatures, expected ambient, process cycle and conditions at the sensor.'],
         [['Controller package', '/temperature-controls/pid/'], 'Give voltage and load, sensor and output requirements, and any separate temperature limit specified for the equipment.'],
-        [['Locate the sensor relative to tape crossings and cold points', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Show the tape route, heated length and sensing position. Give the approved spacing and bend limits for the installation and mark fittings or gaps that change contact or heat loss.'],
+        [['Locate the sensor relative to adjacent turns and cold spots', '/guides/choose-a-heating-element/#mount-contact-heaters'], 'Show the tape route, heated length and sensing position. Give the approved spacing and bend limits for the installation and mark fittings or gaps that change contact or heat loss.'],
         [['Choose how the controller governs heating', '#briskheat-heating-tape-control-reference'], 'Specify whether the application calls for manual duty adjustment or feedback at a defined sensing point. Give the target and allowed surface temperature and the conditions under which it must be maintained.'],
       ] },
     ],
@@ -6118,6 +6145,8 @@ export const products = [
   },
   {
     id: 'polyimide-heaters', path: flexible + 'polyimide/', parent: 'flexible-heaters', group: 'specialty', name: 'Polyimide Film Heaters',
+    quickCheck: ['Compare replacement ratings', 'polyimide-heater-catalog-same-size-ratings'],
+    inquiryReview: 'Send the old label and the mounting drawing. Include supply voltage, watts, minimum bonding width, cutouts, lead-tab direction and maximum bond-line temperature. Flag any required film grade or approved adhesive.',
     image: 'polyimide-heaters',
     imageAlt: 'Illustration of an amber polyimide film heater with a visible etched foil pattern and two leads',
     title: 'Custom Polyimide Film Heaters for Compact Assemblies',
@@ -6129,10 +6158,16 @@ export const products = [
       'Will a polyimide film heater stay inside the bonding area after placement shift?',
       'A film up to 50.3 × 100.3 mm fits a flat area at least 51 × 102 mm when centered. A possible 0.20 mm shift along each axis leaves just 0.15 mm at the closest width edge and 0.65 mm at the closest length edge. A 0.25 mm edge requirement fails across the width.',
       {
-        anchor: 'polyimide-film-edge-clearance', sizingTool: 'filmFit',
+        anchor: 'polyimide-film-edge-clearance', sizingTool: 'filmFit', sizingAfter: true,
+        drawing: {
+          src: '/assets/flex-film-margin.svg', width: 840, height: 480,
+          alt: 'A centered 50.30 mm film has 0.35 mm on each side of a 51 mm flat. A 0.20 mm shift leaves 0.15 mm on one side.',
+          caption: 'Detail at the right edge, enlarged for clarity. At the worst shift, the film reaches 0.10 mm into the required 0.25 mm clear strip. The opposite side has 0.55 mm remaining.',
+        },
         answer: 'For each axis, subtract the largest film dimension from the smallest usable flat dimension. Divide by two and subtract the maximum placement shift from center. Check the smaller remaining edge gap against the drawing requirement.',
         tableNote: 'In this example, meeting the width requirement needs at least 50.3 + 2 × (0.20 + 0.25) = 51.2 mm of usable width. These are example dimensions. The check assumes parallel edges, no rotation and the same shift limit on both axes. Exclude chamfers from the usable area. Verify the lead tab, holes and bond pattern separately. Do not trim the finished circuit to gain clearance.',
         links: [
+          ['ASME Y14.5 drawing and datum conventions', 'https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing'],
           ['Check outline tolerances and lead-tab orientation', '#polyimide-film-heater-outline-tolerance-and-lead-exit'],
           ['Compare the film outline, heated pattern and cutouts', '#polyimide-heater-replacement-fit'],
         ],
@@ -6164,13 +6199,15 @@ export const products = [
       ['How should a polyimide film heater be mounted to a heated plate?', 'Specify the plate material and finish, heater outline and approved bonding or retention method. Keep the active area in uniform contact with the plate and provide enough clearance for the lead tab and strain relief. Show any edges or openings that interrupt contact.'],
       ['Can a polyimide film heater fit a curved surface?', 'Send the installed curvature and the assembly method. Distinguish a fixed contour from repeated movement during service, and identify the lead tab position relative to the bend.'],
       ['What should a drawing show around holes and cutouts?', 'Dimension the openings, required edge clearance and areas where heat is needed. Include the mounting orientation and lead tab location so the circuit can be laid out within the usable film.'],
-      ['Can I replace a polyimide film heater with one of the same size and wattage?', 'Match the supply voltage, wattage, lead position, cutouts and attachment shown in the equipment records. For example, the Tempco 2 × 4 in, 40 W outline is listed in distinct 120 V and 240 V versions with different rated resistance.'],
+      ['What if the old drawing specifies a Kapton® heater?', 'Kapton® identifies a brand of polyimide film. Copy the material designation, grade and thickness from the approved drawing. Confirm the adhesive, circuit pattern and lead attachment. Obtain approval for any proposed substitution before ordering.'],
     ],
     related: ['flexible-heaters', 'silicone-rubber-heaters', 'strip-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],
   },
   {
     id: 'silicone-rubber-heaters', path: flexible + 'silicone-rubber/', parent: 'flexible-heaters', group: 'specialty',
+    quickCheck: ['Check the local peak temperature', 'silicone-switch-off-peak'],
+    inquiryReview: 'Send the mounting photo, pad dimensions, voltage and watts. Mark the lead exit and sensor position. Include the plate load, sampling interval and any switch-off and peak readings. For a new design, give the allowed local temperature.',
     name: 'Silicone Rubber Heaters',
     image: 'silicone-rubber-heaters',
     imageAlt: 'Illustration of an orange rectangular silicone rubber heater pad with a molded lead exit',
@@ -6197,6 +6234,7 @@ export const products = [
         ],
         tableNote: 'For an illustrative 0.50 mm required gap, the minimum cover height would be 4.75 mm. The example is short by 0.05 mm. Use approved tolerance limits at the same operating condition. This dimensional check assumes no compression and does not establish a permissible clamp load.',
         links: [
+          ['Review bend space and strain relief with igus', 'https://www.igus.com/cable-carriers/resources/energy-chains-designing-filing-com'],
           ['Compare the nominal lead-exit section', '#silicone-rubber-heater-mounting'],
           ['Review clamp relief and contact at the reinforced exit', '#silicone-heater-clamping-pressure-and-lead-relief'],
         ],
@@ -6250,7 +6288,7 @@ export const products = [
       ['What limits the operating temperature of a silicone rubber heater?', 'Check the ratings of the complete pad, its adhesive or retention system and the lead exit. Specify the continuous and peak temperatures, wattage, mounting surface and expected exposure. A local gap can reduce heat transfer and raise the pad temperature.'],
       ['Can the pad have holes or areas that stay cool?', 'Mark each cutout and unheated area on the drawing. Include the position of mounting screws and the lead outlet so the available heating area can be reviewed.'],
       ['Where should I specify the temperature-sensing point?', 'Show the process point that the controller needs to measure. Include the target surface, expected temperature range and any separate temperature limit or control requirements.'],
-      ['What changes if I keep the same wattage and make the heated area smaller?', 'The average watt density increases. Give the revised heated area, contact material, mounting arrangement and operating temperatures so the revised heat load can be reviewed.'],
+      ['Can I substitute a 24 V, 60 W heater pad for a 12 V, 60 W pad?', 'No direct swap. Two resistive pads rated at 60 W draw 5 A at 12 V and 2.5 A at 24 V respectively. Verify the supply, switching device and heater rating first. Even at equal rated watts, a smaller active footprint raises average watt density and requires a fresh temperature check.'],
     ],
     related: ['flexible-heaters', 'polyimide-heaters', 'strip-heaters'],
     guides: ['choose-a-heating-element', 'heating-element-watt-density'],

@@ -542,14 +542,14 @@ export const orderChecks = new Map([
     record: 'Oil density and specific heat data over the proposed heating interval',
   }],
   ['flexible-heaters', {
-    anchor: 'flexible-heater-active-area',
-    check: 'Compare power over the actual winding footprint. Moving a cutout can crowd the track near an unsupported edge.',
-    record: 'Bonding surface drawing with cutouts, inactive margins and heat zones',
+    anchor: 'flexible-heater-material-selection',
+    check: 'Choose a construction that fits at the lead exit. Check the load on the remaining active area when a clamp or cutout moves.',
+    record: 'Dimensioned plate, no-heat areas, maximum installed height and prototype quantity',
   }],
   ['controlled-heating-tapes', {
     anchor: 'heating-tape-wrap-length',
-    check: 'Lay out the full heated tape on the usable run. A fixed length that is too long may force a prohibited overlap.',
-    record: 'Clear pipe length, circumference, fittings and allowed turn spacing',
+    check: 'Compare the fixed heated length to the path between fittings. Check the approved spacing and whether the sensor can reach the control point.',
+    record: 'Wrap diameter, clear run, heated length, sensor location and control mode',
   }],
   ['heated-hoses', {
     anchor: 'graco-power-lock-fts-bend-reference',
@@ -562,14 +562,14 @@ export const orderChecks = new Map([
     record: 'Energized intervals, termination logic and number of daily defrosts',
   }],
   ['polyimide-heaters', {
-    anchor: 'polyimide-film-edge-clearance',
-    check: 'Check the worst placement shift in both directions. An exposed edge can lose thermal contact even when the nominal outline fits.',
-    record: 'Bonding boundary, registration tolerance and excluded zones',
+    anchor: 'polyimide-heater-catalog-same-size-ratings',
+    check: 'Compare the old and proposed voltage and wattage first. Check that the bonding area still supports the film after placement shift.',
+    record: 'Both nameplates, minimum bonding area, placement tolerance and lead-tab orientation',
   }],
   ['silicone-rubber-heaters', {
-    anchor: 'silicone-heater-cover-gap',
-    check: 'Allow for the molded exit under the closed cover. Clamping the pad flat can still crush a raised splice.',
-    record: 'Cover pocket depth and lead exit section including strain relief',
+    anchor: 'silicone-switch-off-peak',
+    check: 'Check local peaks after power switches off. A loose corner can run hotter than the control sensor indicates.',
+    record: 'Mounting photo, sensor positions, local limit, switch-off readings and recorded peaks',
   }],
   ['silicone-drum-heaters', {
     anchor: 'briskheat-drum-band-material-reference',

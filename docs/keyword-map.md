@@ -27,6 +27,13 @@ Before release, check the arithmetic at a boundary and at a second operating poi
 - The installation guide owns industrial thermocouple mounting and junction depth tolerances. Keep pipe clamps and surface probe orders on their existing product URLs.
 - The fitting guide compares probe OD, ferrule size and thread. Keep compression fitting thermocouple purchase queries on the adjustable probe page.
 
+### December 31 flexible heater review
+
+- The flexible heater family compares constructions for a custom flexible heating element on a plate. Keep the cutout, zone and bond calculations here. Direct spiral paths to heating tape and formed grooves to flexible tubular heaters.
+- Industrial heater tape with a controller owns heated length, wrap spacing and control feedback. Pipe freeze protection and standalone controllers stay with the cable and heat trace control pages.
+- Polyimide film heaters own rated replacement checks and film placement. Use Kapton® for documented grades or attributed catalog examples. Keep general resistance testing in the existing guide.
+- Silicone rubber heaters own contact and local peak acceptance for silicone heater pads. Route local switching, drum heating and composite repair to the existing dedicated pages.
+
 ## Editorial boundaries
 
 | Search task | Destination and scope |

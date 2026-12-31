@@ -561,6 +561,8 @@ export const decisions = new Map([
 // These pages already have a complete worked answer. Pick the question by
 // its permanent link so adding another reference cannot change the lead.
 export const leadAnchors = new Map([
+  ['polyimide-heaters', 'polyimide-heater-catalog-same-size-ratings'],
+  ['silicone-rubber-heaters', 'silicone-switch-off-peak'],
   ['3d-printer-cartridge-heaters', 'hotend-harness-loss'],
   ['air-fryer-heating-elements', 'fan-sweep-clearance'],
   ['air-handler-heating-elements', 'ahu-mixed-air-duty'],

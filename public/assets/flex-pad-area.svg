@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Revising a clamp border</title>
+  <desc id="desc">A central 20 by 30 mm opening stays inside both layouts. A 10 mm border leaves 54 square centimetres heated compared with 71 for the original 5 mm border.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 24px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 22px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Same 120 × 80 mm plate  /  18 W in both layouts</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <g transform="translate(78 117)" text-anchor="middle">
+    <text x="150" y="-12" class="bold">5 mm border</text>
+    <rect width="300" height="200" fill="#d0dee3" stroke="#164861" stroke-width="3"/>
+    <rect x="12.5" y="12.5" width="275" height="175" fill="#f6ba8c" stroke="#b54c1a" stroke-width="2"/>
+    <rect x="125" y="62.5" width="50" height="75" fill="white" stroke="#164861" stroke-width="2"/>
+    <text x="150" y="237" class="bold">71 cm² active</text>
+    <text x="150" y="273" class="rust">0.254 W/cm²</text>
+  </g>
+  <g transform="translate(462 117)" text-anchor="middle">
+    <text x="150" y="-12" class="bold">10 mm border</text>
+    <rect width="300" height="200" fill="#d0dee3" stroke="#164861" stroke-width="3"/>
+    <rect x="25.0" y="25.0" width="250" height="150" fill="#f6ba8c" stroke="#b54c1a" stroke-width="2"/>
+    <rect x="125" y="62.5" width="50" height="75" fill="white" stroke="#164861" stroke-width="2"/>
+    <text x="150" y="237" class="bold">54 cm² active</text>
+    <text x="150" y="273" class="rust">0.333 W/cm²</text>
+  </g>
+  <path class="edge" d="M395 218H446M433 206L446 218 433 230"/>
+  <text x="28" y="455" class="muted">Orange = heated area. The white 20 × 30 mm cutout is deducted once.</text>
+</svg>

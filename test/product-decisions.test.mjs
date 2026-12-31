@@ -67,7 +67,7 @@ test('check example values against the stated dimensions, reference voltages and
 });
 
 test('promoted questions retain their original evidence, entry sections and unique anchors', () => {
-  assert.equal(leadAnchors.size, 73);
+  assert.equal(leadAnchors.size, 75);
   const questions = new Set();
   for (const [id, anchor] of leadAnchors) {
     const product = products.find(p => p.id === id);

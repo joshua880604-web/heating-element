@@ -101,19 +101,20 @@ export const heaterSelectionTools = {
     title: 'Silicone pad temperature after switch-off',
     button: 'Check peak temperature margin',
     fields: [
-      ['off', 'Local temperature at switch-off (°C)', 85, -273.15, 1000],
-      ['peak', 'Highest local reading including switch-off (°C)', 96, -273.15, 1000],
+      ['off', 'Local temperature at switch-off (°C)', 70, -273.15, 1000],
+      ['peak', 'Highest local reading including switch-off (°C)', 81, -273.15, 1000],
       ['allowance', 'One-sided measurement allowance (°C)', 2, 0, 100],
-      ['limit', 'Specified limit at this location (°C)', 95, -273.15, 1000],
+      ['limit', 'Specified limit at this location (°C)', 80, -273.15, 1000],
     ],
     calculate({ off, peak, allowance, limit }) {
       if (peak < off) throw new RangeError('Include the switch-off reading when identifying the maximum.');
       const rise = (milli(peak) - milli(off)) / 1000;
       const upper = milli(peak) + milli(allowance);
       const margin = (milli(limit) - upper) / 1000;
+      const maxReading = (milli(limit) - milli(allowance)) / 1000;
       return {
-        rise, upper: upper / 1000, margin,
-        message: `Post-switch rise = ${rise} °C. Peak with allowance = ${upper / 1000} °C. ${margin < 0 ? 'Above limit by' : 'Remaining margin ='} ${Math.abs(margin)} °C.`,
+        rise, upper: upper / 1000, margin, maxReading,
+        message: `Post-switch rise = ${rise} °C. Peak with allowance = ${upper / 1000} °C. ${margin < 0 ? 'Above limit by' : 'Remaining margin ='} ${Math.abs(margin)} °C. Maximum reading with this allowance = ${maxReading} °C.${margin === 0 ? ' At the limit.' : ''}`,
         note: 'Use a single measurement location over one recorded cycle. Verify other locations, operating loads and independent temperature protection.',
       };
     },

@@ -44,14 +44,24 @@ export const heaterSelectionCases = [
     },
   ]],
   ['silicone-rubber-heaters', [
-    'Does the silicone pad keep warming after power switches off?',
-    'At one monitored bond location, a reading of 85 °C at switch-off rises to 96 °C. With a 2 °C one-sided allowance, compare 98 °C with the example 95 °C local limit. The peak exceeds the limit by 3 °C including allowance.',
+    'How do I check a silicone rubber heater pad for hot spots after mounting?',
+    'During a first-article check, the same corner reads 70 °C at switch-off in both trials. Trial A peaks at 76 °C. Trial B reaches 81 °C. With a 2 °C allowance against an 80 °C local limit, A has 2 °C to spare and B exceeds the limit by 3 °C.',
     {
       anchor: 'silicone-switch-off-peak', sizingTool: 'siliconePeak',
-      answer: 'Log the same sensor through switch-off until its temperature falls. Stored heat and sensor lag can shift the recorded peak beyond the end of the powered interval.',
-      selectionCase: 'In a separate trial with revised control timing, suppose the same point reads 82 °C at switch-off and peaks at 92 °C. The same allowance leaves 1 °C. Measure each new peak independently because the previous rise may change with duty and load.',
+      quickAnswer: true, sizingAfter: true,
+      answer: 'Check the contact surface and clearance over the reinforced lead exit. Record the temperature at the same critical point through switch-off until it begins to fall. Compare the highest reading plus the agreed measurement allowance with the local limit. A normal controller reading can miss an overheated corner.',
+      drawing: {
+        src: '/assets/flex-pad-peak.svg', width: 840, height: 480,
+        alt: 'Two trials at the same corner of a bonded pad start at 70 °C at switch-off. Peaks of 76 and 81 °C fall on opposite sides of the 78 °C acceptance threshold.',
+        caption: 'First-article example for silicone heater pads. With an 80 °C local limit and a 2 °C allowance, the highest acceptable reading is 78 °C. The calculator starts with trial B. Change the peak to 76 °C for trial A.',
+      },
+      selectionCase: 'Hold trial B for review. Isolate the supply and let the assembly cool before inspecting for a lifted edge, trapped air or pressure from the cover. Correct the cause and retest under the same load.',
       tableNote: 'Document mounting, sensor position and sampling interval. Check the lowest applicable component limit at each location and repeat at the lightest permitted load. These readings do not establish a controller setpoint.',
-      links: [['Review loaded pad temperature', '#silicone-heater-pad-area-basis-and-loaded-temperature']],
+      links: [
+        ['Load both first-article trials', '#order-example'],
+        ['Check the gap above the lead exit', '#silicone-heater-cover-gap'],
+        ['Review loaded pad temperature', '#silicone-heater-pad-area-basis-and-loaded-temperature'],
+      ],
     },
   ]],
   ['strip-heaters', [

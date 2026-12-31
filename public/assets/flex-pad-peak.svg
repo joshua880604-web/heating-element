@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Local temperature at switch-off and peak</title>
+  <desc id="desc">Both trials start at 70 degrees Celsius. The 76 degree peak leaves 2 degrees of margin and the 81 degree peak exceeds the limit by 3 degrees after the allowance.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 24px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 22px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Bonded pad  /  Same corner, two trials</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <g transform="translate(110 110)">
+    <path d="M0 0V238H380" stroke="#164861" stroke-width="3" fill="none"/>
+    <path d="M0 204H380M0 68H380" class="ref"/>
+    <path d="M0 102H380" stroke="#b2461b" stroke-width="3" stroke-dasharray="10 7"/>
+    <g text-anchor="end">
+      <text x="-14" y="8" class="bold">°C</text>
+      <text x="-14" y="76">80</text>
+      <text x="-14" y="110" class="rust">78</text>
+      <text x="-14" y="212">72</text>
+      <text x="-14" y="246">70</text>
+    </g>
+    <g fill="none" stroke-width="6">
+      <path d="M0 238C39 176 83 136 152 136S287 170 380 206" stroke="#007363"/>
+      <path d="M0 238C60 146 104 51 213 51S313 78 380 114" stroke="#b2461b"/>
+    </g>
+    <circle r="8" cy="238" fill="#164861"/>
+    <circle r="8" cx="152" cy="136" fill="#007363"/>
+    <circle r="8" cx="213" cy="51" fill="#b2461b"/>
+    <text x="213" y="30" text-anchor="middle" class="rust">B  ·  81 °C</text>
+    <text x="152" y="173" text-anchor="middle" class="green">A  ·  76 °C</text>
+    <text x="0" y="279">Switch-off</text>
+    <text x="380" y="279" text-anchor="end">Time →</text>
+  </g>
+  <g transform="translate(530 120)">
+    <text class="bold">Local limit  80 °C</text>
+    <text y="43">Allowance  2 °C</text>
+    <text y="96" class="rust">Max reading  78 °C</text>
+    <path d="M0 126H250" stroke="#b1cad3" stroke-width="2"/>
+    <text y="172" class="bold">After allowance</text>
+    <text y="216" class="green">A  ·  2 °C spare</text>
+    <text y="257" class="rust">B  ·  3 °C over</text>
+  </g>
+  <text x="28" y="455" class="muted">Illustrative traces. Compare local peaks through the full cooling cycle.</text>
+</svg>
