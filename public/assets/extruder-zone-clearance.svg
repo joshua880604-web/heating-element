@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Extruder zone   /   Shoulder-to-shoulder clearance</title>
+  <desc id="desc">The proposed body extends 0.7 mm into the right allowance. Dimensions in mm. This side view assumes the band is free to slide.</desc>
+  <defs>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17445c"/></marker>
+    <pattern id="cold" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fbe2ce"/><path d="M-2 6L6 -2M2 10L10 2" stroke="#b74717" stroke-width="2"/></pattern>
+    <style>
+      text {font: 23px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: bold}
+      .title {font-size: 28px; font-weight: bold}
+      .small {font-size: 21px}
+      .green {fill: #00665b; font-weight: bold}
+      .rust {fill: #a23811; font-weight: bold}
+      .active {fill: #ccece5; stroke: #00766a; stroke-width: 2}
+      .edge {fill: none; stroke: #17445c; stroke-width: 2}
+      .dim {fill: none; stroke: #17445c; stroke-width: 2; marker-start: url(#tip); marker-end: url(#tip)}
+      .ref {fill: none; stroke: #45687a; stroke-width: 2; stroke-dasharray: 6 5}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="white"/>
+  <text class="title" x="26" y="42">Extruder zone   /   Shoulder-to-shoulder clearance</text>
+  <rect x="24" y="65" width="792" height="350" rx="12" fill="#eef5f7"/>
+  <text x="420" y="101" text-anchor="middle" class="bold">Minimum spacing Z = 50.8 mm</text>
+  <path d="M113 122H723" class="dim"/>
+  <path d="M113 116V178M723 116V178" class="ref"/>
+  <path d="M51 175H113V244H723V175H785V278H51Z" fill="#c5d9e1" stroke="#17445c" stroke-width="3"/>
+  <rect x="113" y="177" width="30" height="66" fill="url(#cold)"/>
+  <rect x="687" y="177" width="36" height="66" fill="url(#cold)"/>
+  <rect x="143" y="177" width="544" height="66" class="active"/>
+  <text x="416" y="219" class="green" text-anchor="middle">Maximum body width 45.3 mm</text>
+  <path d="M128 192V151H154M705 192V151H679" class="edge"/>
+  <text x="164" y="159" class="rust">L = 2.5</text>
+  <text x="668" y="159" class="rust" text-anchor="end">R = 3.0</text>
+  <path d="M143 243V369M687 243V377" class="ref"/>
+  <text x="417" y="270" text-anchor="middle" class="small">Barrel</text>
+  <rect x="143" y="304" width="552" height="49" rx="3" fill="#fff" stroke="#17445c" stroke-width="2"/>
+  <rect x="687" y="304" width="8" height="49" fill="#b33b13"/>
+  <text x="415" y="337" class="bold" text-anchor="middle">Proposed body W = 46 mm</text>
+  <path d="M696 331H732V388H660" class="edge"/>
+  <text x="647" y="396" text-anchor="end" class="rust">0.7 mm into the required space</text>
+  <text class="bold" x="420" y="456" text-anchor="middle">Width + side allowances = 51.5 mm · revise the clamp or body</text>
+</svg>

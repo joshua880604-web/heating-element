@@ -1,7 +1,7 @@
 const duraband = 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/DurabandsCatalogPages.pdf';
 const installation = 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/DurabandsInstall.pdf';
-const ceramic = 'https://www.tempco.com/wp-content/uploads/Resources/01-Band-Resources/CeramicBandsCatalogPages.pdf';
-const cooling = 'https://www.tempco.com/wp-content/uploads/Resources/Individual-Catalog-Pages/1-75.pdf';
+const ceramic = 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/CeramicBandsCatalogPages.pdf';
+const cooling = 'https://www.tempco.com/Products/Electric-Heaters-and-Elements/Band-Heaters/Ceramic-Band-Heaters.htm';
 const nozzle = 'https://gobigchief.com/products/heating-thermal-solutions/industrial-heaters/band-heaters/nozzle-band-heaters';
 
 export const bandCases = [
@@ -24,20 +24,29 @@ export const bandCases = [
     },
   ]],
   ['ceramic-band-heaters', [
-    'Should an extrusion zone use an insulated or an air-cooled ceramic band?',
-    ['The ', ['Tempco ceramic band catalog, page 1-61', ceramic], ', describes conduction at the barrel and radiation from the hot ceramic blocks. Its ', ['Type R design on page 1-75', cooling], ' uses an uninsulated, perforated shell with a blower and shroud for cooling. Obtain the airflow path and the guard drawing with any proposed change.'],
+    'Should my extruder use insulated or air-cooled ceramic heater bands?',
+    ['The ', ['Tempco ceramic band catalog, page 1-61', ceramic], ' describes heat transfer from ceramic blocks. Its ', ['Type R air-cooled design', cooling], ' uses a perforated shell, shroud and blower. Check the proposed construction against the actual inlet and outlet locations on your machine.'],
     {
-      anchor: 'ceramic-energy-per-kg', sizingTool: 'ceramicEnergy',
-      answer: 'If a zone keeps calling for heat during a stable run, assess insulation and heat loss. If the barrel keeps warming with heater current off as screw speed increases, review shear heating and cooling capacity. Compare the time spent outside the temperature band as well as energy per kilogram of accepted product.',
+      anchor: 'ceramic-energy-per-kg', quickAnswer: true, sizingTool: 'ceramicEnergy', sizingAfter: true,
+      answer: 'Consider insulation if the zone needs frequent heat during steady production. If temperature keeps rising at higher screw speed with heater current confirmed off, check sensor contact and residual heat first. Investigate shear heating and the cooling path if the rise persists. Compare time outside the temperature limits and energy per kg of accepted output.',
+      drawing: {
+        src: '/assets/ceramic-air-path.svg', width: 840, height: 480,
+        alt: 'Ceramic heater section showing the barrel, perforated shell, blower path and clearance between the terminal cover and the guard.',
+        caption: 'Trace the air from the blower to the outlet. Measure clearance to the highest assembled point, including the terminal cover and cable bend. A blocked exit can limit cooling even with the blower running.',
+      },
       table: [
-        ['Illustrative meter records over equal production intervals', 'Heater plus blower energy per kg'],
-        ['Run A, 18 kWh heat and 0.6 kWh blower', 'At 300 kg accepted output, 18.6 ÷ 300 = 0.062 kWh/kg. Record rejects, resin grade, screw speed, setpoint and inlet temperature.'],
-        ['Run B, 15 kWh heat and 1.8 kWh blower', 'At 240 kg accepted output, 16.8 ÷ 240 = 0.070 kWh/kg. The heater meter fell by 3 kWh but combined energy per good kg rose by about 12.9%.'],
-        ['Before attributing the difference to insulation', 'Repeat at comparable throughput and melt conditions. Check whether heating and cooling commands overlap, whether the fan runs continuously and whether the outlet is obstructed.'],
+        ['Observed trend', 'What to verify before changing the band'],
+        ['Overshoot only during startup', 'Separate the warm-up trace. Check sensor lag, heater current after cutoff and controller settings before specifying forced air.'],
+        ['Frequent heat demand at constant throughput', 'Check drafts, insulation and any overlap between heating and cooling commands. Confirm the zone can still shed process heat at peak output.'],
+        ['Sustained rise after a speed increase', 'Compare actual current, barrel and melt temperatures, fan command and measured flow across the shroud. Record recovery time and rejects at the new speed.'],
       ],
-      selectionCase: 'For a zone that overshoots after a line speed increase, request a synchronized trend of barrel temperature, heater current, fan command and actual airflow. Establish whether the excursion starts with residual heater power or process heat. Check recovery time and product quality before changing the insulation package.',
-      tableNote: 'Use the change in each energy meter over the same interval as its production record. Count shared blower energy once using a documented allocation. Keep startup separate. The comparison excludes screw drive and other line loads and cannot establish a guaranteed saving.',
-      links: [['Check guard clearance over the terminal housing', '#ceramic-guard-gap'], ['Review circuit current for the termination', '#ceramic-band-heater-terminal-current-per-circuit']],
+      selectionCase: 'In a trial with two equal production intervals, Run A uses 18 kWh for heat and 0.6 kWh for the blower, or 18.6 ÷ 300 = 0.062 kWh/kg. Run B uses 15 + 1.8 = 16.8 kWh for 240 kg, or 0.070 kWh/kg. Energy per accepted kg rises 12.90%. At a fixed 16.8 kWh, B would need about 270.97 kg to match A. At 300 kg it would use 0.056 kWh/kg. Confirm actual energy at that output in a repeat trial.',
+      tableNote: 'Compare runs at the same resin grade, inlet temperature, setpoint and target quality. Match each meter interval to the production record. Count shared blower energy once using a documented allocation. Keep startup separate. The comparison excludes screw drive and other line loads and cannot establish a guaranteed saving.',
+      links: [
+        ['Check guard clearance over the terminal housing', '#ceramic-guard-gap'],
+        ['Review circuit current for the termination', '#ceramic-band-heater-terminal-current-per-circuit'],
+        ['Measure space between zone shoulders', '/heating-elements/band-heaters/extruder-barrel/#extruder-band-clamp-style-and-zone-width'],
+      ],
     },
   ]],
   ['nozzle-band-heaters', [

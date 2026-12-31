@@ -23,8 +23,9 @@ test('each buyer question and acceptance record belongs to a distinct product', 
     questions.add(question);
     records.add(record[0]);
   }
-  assert.equal(questions.size, 135);
-  assert.equal(records.size, 135);
+  assert.equal(purchaseReview.size, 137);
+  assert.equal(questions.size, purchaseReview.size);
+  assert.equal(records.size, purchaseReview.size);
 });
 
 test('each buyer example has one matching calculator and product destination', () => {

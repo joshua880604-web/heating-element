@@ -41,9 +41,9 @@ export const decisions = new Map([
   }],
   ['extruder-barrel-heaters', {
     anchor: 'extruder-band-clamp-style-and-zone-width',
-    question: 'Will a different clamp style fit the same extruder barrel zone?',
-    answer: 'The alternative flange needs more space along the barrel. A 2 in zone can accommodate the cited bracket minimum but falls short of the flange minimum even when the barrel diameter fits.',
-    example: 'With 50.8 mm between shoulders, the 63.5 mm minimum for Type F exceeds the space by 12.7 mm. Type B clears the minimum-width check. Still mark the clamp tool path and the thermocouple hole on a developed view of the barrel before choosing the split position.',
+    question: 'Will a replacement clamp fit between two extruder barrel zones?',
+    answer: 'Subtract the space needed on each side for fasteners, terminals and tool access from the minimum shoulder spacing. Compare the remaining span with the maximum finished band width. If a sensor port fixes the position, verify the clearance on each side independently.',
+    example: 'With 50.8 mm between shoulders, reserving 2.5 mm on the left and 3 mm on the right leaves 45.3 mm. A 46 mm band is 0.7 mm too wide. A 45 mm body leaves 0.3 mm of axial travel, subject to the remaining fit checks.',
   }],
   ['cast-iron-plate-heaters', {
     anchor: 'parameter-example',

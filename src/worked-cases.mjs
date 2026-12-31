@@ -121,8 +121,8 @@ export const workedCases = new Map([
     sources: [nist('K')],
   }],
   ['cast-barrel-extrusion-heaters', {
-    anchor: 'extruder-barrel-zone-sensor-pocket', title: 'Convert the offset to a zone decision',
-    text: 'If the permitted sensing band is 58 to 62 mm from the shoulder, the wider casting’s centered pocket at 65 mm misses the far edge by 3 mm. Request the pocket 40 mm from the upstream casting edge and verify the remaining wall around the bore.',
+    anchor: 'extruder-barrel-zone-sensor-pocket', title: 'A 5 mm shift puts the pocket 3 mm beyond the limit',
+    text: 'The new center is 65 mm, so it misses the 60 mm target by 5 mm and exceeds the 62 mm upper limit by 3 mm. Ask for a revised drawing with a 40 mm offset from the upstream edge. Have the manufacturer check wall thickness, depth and separation from the embedded heater and cooling passages. Do not drill an existing casting.',
   }],
   ['thermostatic-silicone-pad-heaters', {
     anchor: 'thermostat-pad-cycle-range', title: 'Check the width of the control band',

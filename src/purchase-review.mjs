@@ -346,6 +346,16 @@ export const purchaseReview = new Map([
     answer: 'Ask for the required flow through the actual shroud and the available pressure at that flow. Check inlet restrictions, outlet direction and any openings hidden by insulation. A fan rating in free air cannot predict cooling through a populated guard. Compare the zone recovery time at representative screw speed.',
     record: ['Ceramic zone cooling trial', 'Record blower state, inlet air temperature, barrel temperature, output rate and recovery time after a load change. Match the test to the installed shell, insulation and shroud arrangement.'],
   }],
+  ['extruder-barrel-heaters', {
+    question: 'Can a technician remove this zone without moving the next heater?',
+    answer: 'Check the removal sequence on an end view with the machine isolated and cool. Mark the space to withdraw each screw, open the split and lift the band clear. Ask for a split arrangement if a fixed flange blocks axial removal. Verify access with the guard and adjacent wiring shown.',
+    record: ['Extruder zone service clearance', 'Identify both shoulders, the maximum body width, side allowances and tool path. Mark which components must come off first and match the zone number to its cable and sensor.'],
+  }],
+  ['cast-barrel-extrusion-heaters', {
+    question: 'What if the pocket lines up axially but the probe still misses the port?',
+    answer: 'Compare both end views from the feed end. Mark the split, direction of rotation used for dimensioning and the angle to the pocket centerline. A mirrored view can reverse the hole location. Confirm bore diameter, insertion depth and the available probe withdrawal space.',
+    record: ['Casting pair and probe alignment', 'Match both half IDs and nameplates to the drawing revision. Record pocket center, angle and depth from the stated datums, plus the installed split and cooling connections.'],
+  }],
   ['nozzle-band-heaters', {
     question: 'What should I photograph if the nozzle lead fails at the same point?',
     answer: 'With the machine isolated and cool, show the lead exit relative to the clamp and shoulder, the first cable support and any resin trail. Add an end view from the tip and mark the direction of travel. Provide the motion envelope from the machine drawing so strain relief and bend space can be reviewed.',

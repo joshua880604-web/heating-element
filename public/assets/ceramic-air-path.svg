@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Air-cooled ceramic band   /   Section at the barrel</title>
+  <desc id="desc">Air runs under the guard through a perforated shell. The terminal cover projects beyond the shell toward the guard. Schematic only.</desc>
+  <defs>
+    <marker id="tip" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17445c"/></marker>
+    <pattern id="cold" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fbe2ce"/><path d="M-2 6L6 -2M2 10L10 2" stroke="#b74717" stroke-width="2"/></pattern>
+    <style>
+      text {font: 23px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: bold}
+      .title {font-size: 28px; font-weight: bold}
+      .small {font-size: 21px}
+      .green {fill: #00665b; font-weight: bold}
+      .rust {fill: #a23811; font-weight: bold}
+      .active {fill: #ccece5; stroke: #00766a; stroke-width: 2}
+      .edge {fill: none; stroke: #17445c; stroke-width: 2}
+      .dim {fill: none; stroke: #17445c; stroke-width: 2; marker-start: url(#tip); marker-end: url(#tip)}
+      .ref {fill: none; stroke: #45687a; stroke-width: 2; stroke-dasharray: 6 5}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="white"/>
+  <text class="title" x="26" y="42">Air-cooled ceramic band   /   Section at the barrel</text>
+  <rect x="24" y="65" width="792" height="350" rx="12" fill="#eef5f7"/>
+  <text x="58" y="105" class="bold">Blower inlet</text>
+  <text x="294" y="105">Inner surface of guard</text>
+  <text x="664" y="105" class="bold">Outlet</text>
+  <path d="M177 147H620" stroke="#496779" stroke-width="14"/>
+  <path d="M403 113V139" class="edge"/>
+  <path d="M177 140V120M620 140V120" stroke="#496779" stroke-width="12"/>
+  <path d="M107 121V200H263M306 200H477M520 200H707V122" fill="none" stroke="#00766a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M263 187L291 200 263 213ZM477 187L505 200 477 213ZM693 142L707 116 721 142Z" fill="#00766a"/>
+  <text x="240" y="180" class="green small">Air along shroud</text>
+  <path d="M70 266H155M185 266H242M272 266H448M478 266H544M574 266H766" stroke="#17445c" stroke-width="11"/>
+  <path d="M170 223V297M257 297V223M463 223V297M559 297V223" stroke="#00766a" fill="none" stroke-width="4"/>
+  <path d="M161 284L170 300 179 284ZM248 233L257 218 266 233ZM454 284L463 300 472 284ZM550 233L559 218 568 233Z" fill="#00766a"/>
+  <text x="292" y="249" class="small">Vented shell</text>
+  <rect x="592" y="226" width="88" height="34" rx="4" fill="url(#cold)" stroke="#a23811" stroke-width="2"/>
+  <path d="M598 156V224" class="dim"/>
+  <path d="M614 155H634M614 225H634" class="edge"/>
+  <text x="630" y="179" class="small rust">Gap</text>
+  <rect x="70" y="302" width="696" height="52" fill="#fae1cc" stroke="#a23811" stroke-width="2"/>
+  <path class="edge" d="M154 302V354M238 302V354M536 302V354M620 302V354M704 302V354"/>
+  <path d="M88 328H220M553 328H748" stroke="#bb4716" stroke-width="9" stroke-dasharray="14 7"/>
+  <text x="387" y="336" text-anchor="middle">Ceramic and winding</text>
+  <rect x="70" y="354" width="696" height="45" fill="#d0e0ea"/>
+  <text x="418" y="385" text-anchor="middle" class="bold">Barrel wall</text>
+  <path d="M636 246H744V190" class="edge"/>
+  <text transform="translate(776 252) rotate(-90)" class="small">Cover</text>
+  <text class="bold" x="420" y="456" text-anchor="middle">Check airflow under load and clearance above the terminal cover</text>
+</svg>

@@ -27,6 +27,15 @@ Before release, check the arithmetic at a boundary and at a second operating poi
 - The installation guide owns industrial thermocouple mounting and junction depth tolerances. Keep pipe clamps and surface probe orders on their existing product URLs.
 - The fitting guide compares probe OD, ferrule size and thread. Keep compression fitting thermocouple purchase queries on the adjustable probe page.
 
+### December 31 barrel replacements
+
+- Mica band heater and mica band heaters share the winding layout and replacement watt density check. Six URLs overlap in the US top ten. Leave general cutout placement on the band family page.
+- Ceramic heater bands and ceramic band heater share the insulation and cooling trial. Use ceramic knuckle terminology to identify a spare from its drawing. Do not infer its ratings or claim a new product.
+- Extrusion heater bands and extruder heater bands share the clamp-on zone page. The US top ten have no shared organic URL, but both AI summaries cite two common sources. Keep the industrial task focused on axial clearance and tool access.
+- Cast barrel extrusion heaters and cast barrel heaters share the matched casting and pocket datum check. Route general cast aluminum heater inquiries to the cast-in family.
+
+The December 31 US Semrush sample included 20 overview terms, 15 SERPs and six broad-match exports. Cast aluminum barrel heater returned no broad-match data. December 1–28 GSC page impressions were 12 for mica, 1 for ceramic and 11 for cast. The clamp-on URL was absent from the page export. Check query-by-page performance before interpreting this as an indexing or overlap problem.
+
 ### December 31 band and nozzle heater review
 
 - Custom band heater and custom band heaters share the barrel layout page. Eight of nine US organic URLs overlapped. Keep the fixed port, terminal drawing and clamp envelope here. Link construction limits to mica and ceramic pages.

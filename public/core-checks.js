@@ -198,23 +198,30 @@ export const coreChecks = {
   },
   bandArc: {
     product: 'mica-band-heaters',
-    title: 'Single mica band heated arc',
-    button: 'Estimate curved face load',
+    title: 'Mica band replacement at the same power',
+    button: 'Compare active area and watt density',
     fields: [
       ['diameter', 'Installed barrel OD (mm)', 100, 0.001, 10000],
       ['width', 'Active axial width (mm)', 40, 0.001, 1000],
-      ['gap', 'Total inactive arc including gap (mm)', 14, 0, 40000],
-      ['power', 'Band input (W)', 500, 0.001, 100000],
+      ['power', 'Input for each design (W)', 500, 0.001, 100000],
+      ['gap', 'Original inactive arc including gap (mm)', 14, 0, 40000],
+      ['replacement', 'Replacement inactive arc including gap (mm)', 34, 0, 40000],
     ],
-    calculate({ diameter, width, gap, power }) {
+    calculate({ diameter, width, gap, replacement, power }) {
       const arc = Math.PI * diameter - gap;
-      if (arc <= 0) throw new RangeError('The inactive arc must be smaller than the circumference.');
+      const revisedArc = Math.PI * diameter - replacement;
+      if (arc <= 0 || revisedArc <= 0) throw new RangeError('Both inactive arcs must be smaller than the installed circumference.');
       const area = arc * width / 100;
+      const revisedArea = revisedArc * width / 100;
       const load = power / area;
+      const revisedLoad = power / revisedArea;
+      const change = 100 * (replacement - gap) / revisedArc;
+      const equalLoadWatts = power * (revisedArc / arc);
+      const show = n => Number(n.toPrecision(6));
       return {
-        arc, area, load,
-        message: `Active arc ≈ ${format(arc)} mm. Heated footprint ≈ ${format(area)} cm². Average ≈ ${format(load)} W/cm².`,
-        note: 'One cylindrical band with full-width inactive sections. Use the approved developed drawing for manufacture.',
+        arc, area, load, revisedArc, revisedArea, revisedLoad, change, equalLoadWatts,
+        message: `Original ≈ ${show(arc)} mm active, ${show(area)} cm² at ${show(load)} W/cm². Replacement ≈ ${show(revisedArc)} mm active, ${show(revisedArea)} cm² at ${show(revisedLoad)} W/cm². Load change ≈ ${show(change)}%. Matching the original average would take ≈ ${show(equalLoadWatts)} W.`,
+        note: 'Area comparison only. No safe wattage is inferred. Use one complete band with full-width inactive sections and check the actual winding layout, temperature and contact.',
       };
     },
   },

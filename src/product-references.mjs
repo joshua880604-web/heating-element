@@ -4799,19 +4799,18 @@ const handheldShaftTipDimensionsReference = [
   },
 ];
 const extruderBandClampWidthReference = [
-  'Extruder Band Replacement: Check Axial Width When Changing the Clamp Style',
+  'Check the finished width and the clamp style',
   [
-    'Page 1-67, Rev. 1 (10-2020), of the ',
-    ['Tempco Ceramic Band Heaters catalog', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/CeramicBandsCatalogPages.pdf'],
-    ' lists different minimum widths for two-piece Type B built-in-bracket and Type F bent-up-flange constructions. Both list a 4 in minimum inside diameter, but their minimum widths are 1 in and 2.5 in respectively. These are source option limits, not universal dimensions or HeatThermo manufacturing specifications.',
+    'In the ', ['Tempco ceramic band catalog, page 1-67', 'https://www.tempco.com/Tempco/Resources/01-Band-Resources/CeramicBandsCatalogPages.pdf'],
+    ', the two-piece Type B and Type F options share a minimum ID but require different widths. Use the table to rule out an unsuitable construction before asking for the finished dimensions. These minima apply only to the cited designs.',
   ],
   {
-    anchor: 'extruder-band-clamp-style-and-zone-width',
-    answer: 'Check the minimum axial width again when the clamp style changes. The cited Tempco two-piece ceramic Type B bracket and Type F flange options both have a 4 in minimum inside diameter, but their minimum widths are 1 in and 2.5 in respectively. The existing independent 2 in usable-zone example is 1 in above the Type B minimum and 0.5 in below the Type F minimum. These differences compare construction minima; the first is not spare installed clearance or proof that a selected band fits. Confirm its ordered width, diameter and tolerances, then show clamp and terminal projections, tool access, adjacent zones and the removal path.',
+    anchor: 'extruder-band-clamp-style-and-zone-width', quickAnswer: true, sizingTool: 'barrelZone', sizingAfter: true,
+    answer: 'Use the largest combined projection on each side. Count overlapping tool and hardware space once. Allow for hot movement and assembly variation. The total width check assumes the band can slide into position.',
     drawing: {
-      src: '/assets/heatthermo-extruder-band-clamp-style-and-zone-width.webp', width: 2304, height: 1776,
-      alt: 'Extruder barrel ceramic band reference comparing two-piece Type B bracket and Type F flange clamp minimum widths of 25.4 and 63.5 mm at a common 101.6 mm minimum inside diameter, with a 50.8 mm zone-width example',
-      caption: 'Source two-piece options: Type B has a minimum ID of 4 in (101.6 mm) and minimum width of 1 in (25.4 mm); Type F has the same minimum ID but a minimum width of 2.5 in (63.5 mm). The bars compare only axial minimum widths. No clamp projection, screw position, terminal envelope, gap or complete heater dimensions are inferred.',
+      src: '/assets/extruder-zone-clearance.svg', width: 840, height: 480,
+      alt: 'Extrusion band between two shoulders. Side allowances leave 45.3 mm for the body, 0.7 mm less than the proposed 46 mm width.',
+      caption: 'Maximum body width = Z − L − R. Minimum spacing for a proposed body = W + L + R. The example needs 51.5 mm. Mark the wrench swing and removal path on a separate end view.',
     },
     table: [
       ['Two-piece type', 'Min. ID', 'Min. axial width'],
@@ -4819,8 +4818,10 @@ const extruderBandClampWidthReference = [
       ['Type F — bent-up flange, ears', '4 in / 101.6 mm', '2.5 in / 63.5 mm'],
       ['Independent available-zone example', 'Confirm the actual barrel fit separately', '2 in / 50.8 mm usable axial width'],
     ],
-    tableNote: 'In the independent 2 in available-width example, Type F is short of its source minimum by 2.5 − 2 = 0.5 in, or 12.7 mm. Type B passes that minimum-width check only; it is not thereby a confirmed installation. Dimension the actual barrel outside diameter and tolerance, usable width between shoulders, adjacent zones and cooling hardware. Separately show the clamp’s radial and axial envelope, screw travel, wrench access, thermocouple openings, terminals and removal path. Check the complete selected construction rather than mixing limits from another clamp, insulation or termination option. Record voltage, watts and the approved connection for every heater section and zone. The dimensional comparison does not establish heat-transfer performance, energy savings or an interchangeable replacement.',
+    tableNote: 'Type F exceeds the entire 50.8 mm zone by 12.7 mm. Type B passes the catalog minimum only. Ask for its maximum finished width and both side allowances. The 46 mm trial body above is an independent example.',
     links: [
+      ['Review a split casting with an embedded element', '/heating-elements/cast-in-heaters/extruder-barrel/#extruder-barrel-zone-sensor-pocket'],
+      ['Lay out an opening around a fixed port', '/heating-elements/band-heaters/#custom-band-heater-cutout-layout'],
       ['Read the manufacturer’s ceramic-band construction options', 'https://www.tempco.com/Products/Electric-Heaters-and-Elements/Band-Heaters/Ceramic-Band-Heaters.htm'],
       ['Plan contact-heater mounting and service clearance', '/guides/choose-a-heating-element/#mount-contact-heaters'],
       ['Map the barrel zones, heater loads and sensors', '/guides/choose-a-heating-element/#pid-controller-setup'],

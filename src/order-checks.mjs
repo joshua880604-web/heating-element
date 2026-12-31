@@ -169,7 +169,7 @@ export const orderChecks = new Map([
   ['extruder-barrel-heaters', {
     anchor: 'extruder-band-clamp-style-and-zone-width',
     check: 'Check the clamp with its tool in place. A new buckle can fit the barrel but prevent tightening beside the adjacent zone.',
-    record: 'Wrench swing and nearest obstruction at each proposed buckle position',
+    record: 'Minimum shoulder span, maximum body width, side allowances and wrench swing by zone',
   }],
   ['nozzle-band-heaters', {
     anchor: 'nozzle-seat-window',
@@ -189,12 +189,12 @@ export const orderChecks = new Map([
   ['mica-band-heaters', {
     anchor: 'mica-band-developed-arc',
     check: 'Subtract unwound margins and the terminal gap before comparing loading. Equal band widths can conceal different heated areas.',
-    record: 'Unrolled winding layout showing margins, gaps and terminal patches',
+    record: 'Original and proposed winding layouts with inactive arc, active width and watts per section',
   }],
   ['ceramic-band-heaters', {
     anchor: 'ceramic-energy-per-kg',
     check: 'Match the cooling path to the zone’s heat rejection at production speed. An insulated replacement can trap shear heat.',
-    record: 'Zone temperature and cooling demand at maximum throughput',
+    record: 'Temperature trend, heater and fan energy, accepted kg and time outside limits for each run',
   }],
   ['type-k', {
     anchor: 'type-k-dwell',
@@ -1429,7 +1429,7 @@ export const orderChecks = new Map([
   ['cast-barrel-extrusion-heaters', {
     anchor: 'extruder-barrel-zone-sensor-pocket',
     check: 'Locate the pocket from a fixed barrel shoulder. Centering a wider casting can shift the bore away from the existing sensor.',
-    record: 'Barrel datum, casting width and pocket center and depth limits',
+    record: 'Shoulder datum, upstream edge, pocket offset, permitted window, angle and depth',
   }],
   ['thermostatic-silicone-pad-heaters', {
     anchor: 'thermostat-pad-cycle-range',

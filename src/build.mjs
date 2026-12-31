@@ -1059,7 +1059,7 @@ for (const product of products) {
   ${crumb(trail)}
   <div class="detail-grid${image ? '' : ' text-only'}"><div>
     <p class="eyebrow">${groups[product.group]}</p>
-    <h1>${escape(product.name)}</h1><p class="intro-copy">${Array.isArray(product.intro) ? product.intro.map(referenceText).join('') : escape(product.intro)}</p>
+    <h1>${escape(product.heading ?? product.name)}</h1><p class="intro-copy">${Array.isArray(product.intro) ? product.intro.map(referenceText).join('') : escape(product.intro)}</p>
     <div class="actions product-inquiries">
       ${btn('Quick inquiry', quoteLink(product.id) + '#quick-inquiry', 'primary', 'external')}
       ${btn('Engineering RFQ', quoteLink(product.id) + '#engineering-rfq', 'secondary', '')}
@@ -1136,7 +1136,7 @@ for (const product of products) {
   ${sectionHead('Product catalog', children.length ? 'Configurations & Related Products' : 'Related Products')}
   ${catalog(relatedProducts)}
 </div></section>
-${callout('Request this configuration', reviewFor(product), 'Engineering RFQ', quoteLink(product.id) + '#engineering-rfq')}
+${callout(product.inquiryHeading ?? 'Request this configuration', reviewFor(product), 'Engineering RFQ', quoteLink(product.id) + '#engineering-rfq')}
 `, { trail, ...listing, image, quoteProduct: product.id });
 }
 

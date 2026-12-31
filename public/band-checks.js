@@ -43,9 +43,65 @@ export const bandChecks = {
       const baseline = BigInt(a) * BigInt(milli(massB));
       const delta = BigInt(b) * BigInt(milli(massA)) - baseline;
       const change = 100 * Number(delta) / Number(baseline);
-      return { rateA, rateB, change,
-        message: `Run A ≈ ${fmt(rateA)} kWh/kg. Run B ≈ ${fmt(rateB)} kWh/kg. Change from A ≈ ${fmt(change)}%.`,
+      const breakEvenKg = b === 0 ? null : b / a * massA;
+      const parity = breakEvenKg === null ? 'Check the zero energy reading for B. There is no positive output at parity.'
+        : `At fixed B energy, ≈ ${fmt(breakEvenKg)} kg of accepted output would match A’s rate.`;
+      return { rateA, rateB, change, breakEvenKg,
+        message: `Run A ≈ ${fmt(rateA)} kWh/kg. Run B ≈ ${fmt(rateB)} kWh/kg. Change from A ≈ ${fmt(change)}%. ${parity}`,
         note: 'Heater and blower only, per kg of accepted product. Compare equivalent operating conditions and separate startup from production.' };
+    },
+  },
+  barrelZone: {
+    product: 'extruder-barrel-heaters', title: 'Extruder band axial clearance between shoulders',
+    button: 'Check the available band width',
+    fields: [
+      ['zone', 'Minimum shoulder spacing Z (mm)', 50.8, 0.001, 10000],
+      ['width', 'Maximum finished body width W (mm)', 46, 0.001, 10000],
+      ['left', 'Left space required L (mm)', 2.5, 0, 10000],
+      ['right', 'Right space required R (mm)', 3, 0, 10000],
+    ],
+    calculate({ zone, width, left, right }) {
+      // Compare drawing dimensions in integer micrometres, including exact contact.
+      const reserves = milli(left) + milli(right);
+      const available = milli(zone) - reserves;
+      if (available <= 0) throw new RangeError('The side allowances leave no room for a band body. Check both dimensions.');
+      const maxWidth = available / 1000;
+      const minZone = (milli(width) + reserves) / 1000;
+      const margin = (available - milli(width)) / 1000;
+      const status = margin < 0 ? `Axial shortfall ${-margin} mm. Review the body or clamp layout.`
+        : margin === 0 ? 'Exact axial limit with no spare travel.'
+        : `Spare axial travel ${margin} mm with a movable band.`;
+      return { maxWidth, minZone, margin,
+        message: `Maximum body width ${maxWidth} mm. Minimum shoulder spacing ${minZone} mm. ${status}`,
+        note: 'Axial screen only. For a fixed port, check each side separately. Verify hot movement, clamp rotation, wrench access and lead clearance on the installed drawing.' };
+    },
+  },
+  castPocket: {
+    product: 'cast-barrel-extrusion-heaters', title: 'Cast heater pocket location from a fixed shoulder',
+    button: 'Compare the pocket with the permitted window',
+    fields: [
+      ['edge', 'Shoulder to upstream edge E (mm)', 20, 0, 10000],
+      ['width', 'Casting width W (mm)', 90, 0.001, 10000],
+      ['offset', 'Upstream edge to pocket center O (mm)', 45, 0.001, 10000],
+      ['target', 'Shoulder to target center T (mm)', 60, 0, 20000],
+      ['tolerance', 'Allowed deviation each way ±t (mm)', 2, 0, 10000],
+    ],
+    calculate({ edge, width, offset, target, tolerance }) {
+      if (milli(offset) >= milli(width)) throw new RangeError('The pocket center must lie strictly inside the casting width. Use its actual offset from the upstream edge.');
+      const position = milli(edge) + milli(offset);
+      const deviation = position - milli(target);
+      const distance = Math.abs(deviation) - milli(tolerance);
+      const center = position / 1000;
+      const delta = deviation / 1000;
+      const excess = Math.max(0, distance) / 1000;
+      const low = (milli(target) - milli(tolerance)) / 1000;
+      const high = (milli(target) + milli(tolerance)) / 1000;
+      const status = distance > 0 ? `Outside by ${excess} mm.`
+        : distance === 0 ? 'On the limit, with no tolerance remaining.'
+        : `Inside by ${-distance / 1000} mm to the nearest limit.`;
+      return { center, delta, excess, low, high,
+        message: `Pocket center ${center} mm from shoulder. Shift from target ${delta > 0 ? '+' : ''}${delta} mm. Permitted window ${low} to ${high} mm. ${status}`,
+        note: 'Positive is downstream. Axial coordinates only. Confirm angular alignment, pocket depth, wall thickness, embedded elements and the tolerance stack before ordering.' };
     },
   },
   nozzleSeat: {

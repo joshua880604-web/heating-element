@@ -17,7 +17,7 @@ function close(a, b) {
 }
 
 test('each band check is published once with sources and its own inquiry product', () => {
-  assert.equal(new Set(Object.values(bandChecks).map(t => t.product)).size, 4);
+  assert.equal(new Set(Object.values(bandChecks).map(t => t.product)).size, 6);
   for (const [key, tool] of Object.entries(bandChecks)) {
     const p = products.find(p => p.id === tool.product);
     const hits = [p.entrySelection, ...productReferences.get(p.id)].filter(s => s?.[2]?.sizingTool === key);
@@ -143,4 +143,69 @@ test('nozzle straight land reserves both shifts, including the single-position l
   assert.equal(run('nozzleSeat', { width: 25.201 }).margin, -0.001);
   assert.equal(run('nozzleSeat', { width: 25 }).last, 1);
   assert.match(run('nozzleSeat', { shift: 12.8 }).message, /No positive band width/);
+});
+
+test('mica band compares the two full-width arcs without rounding at the circumference', () => {
+  const r = run('bandArc');
+  close(r.revisedArea, 112.06370614359173);
+  close(r.area - r.revisedArea, 8);
+  close(r.load, 4.164455821495453);
+  close(r.revisedLoad, 4.461747850453294);
+  close(r.change, 100 * (r.revisedLoad / r.load - 1));
+  close(r.equalLoadWatts, 466.6843534280364);
+  close(r.equalLoadWatts / r.revisedArea, r.load);
+  const reverse = run('bandArc', { gap: 34, replacement: 14 });
+  assert.ok(reverse.change < 0 && reverse.equalLoadWatts > 500);
+  assert.equal(run('bandArc', { gap: 0, replacement: 0 }).change, 0);
+  assert.throws(() => run('bandArc', { replacement: 314.16 }), RangeError);
+  assert.ok(run('bandArc', { replacement: 314.159 }).revisedArc > 0);
+});
+
+test('ceramic break-even output holds the second run energy fixed', () => {
+  const r = run('ceramicEnergy');
+  close(r.breakEvenKg, 8400 / 31);
+  close(16.8 / r.breakEvenKg, r.rateA);
+  const matched = run('ceramicEnergy', { massB: 300 });
+  close(matched.rateB, 0.056);
+  close(matched.change, -300 / 31);
+  assert.equal(run('ceramicEnergy', { heatB: 0, fanB: 0 }).breakEvenKg, null);
+});
+
+test('extruder zone reserves both sides and distinguishes 1 micrometre from exact fit', () => {
+  const r = run('barrelZone');
+  assert.equal(r.maxWidth, 45.3);
+  assert.equal(r.minZone, 51.5);
+  assert.equal(r.margin, -0.7);
+  for (const [width, margin] of [[45, 0.3], [45.299, 0.001], [45.3, 0], [45.301, -0.001]]) {
+    assert.equal(run('barrelZone', { width }).margin, margin);
+  }
+  assert.throws(() => run('barrelZone', { zone: 5.5 }), RangeError);
+  assert.throws(() => run('barrelZone', { left: 51 }), RangeError);
+});
+
+test('cast pocket uses the specified offset even for an asymmetric casting', () => {
+  const r = run('castPocket');
+  assert.deepEqual([r.center, r.low, r.high, r.delta, r.excess], [65, 58, 62, 5, 3]);
+  assert.equal(run('castPocket', { offset: 40, width: 95 }).delta, 0);
+  assert.equal(run('castPocket', { edge: 15 }).center, 60);
+  for (const [offset, excess] of [[37.999, 0.001], [38, 0], [42, 0], [42.001, 0.001]]) {
+    const result = run('castPocket', { offset });
+    assert.equal(result.excess, excess);
+    assert.equal(result.message.includes('On the limit'), excess === 0);
+  }
+  assert.equal(run('castPocket', { tolerance: 0, offset: 39.999 }).delta, -0.001);
+  for (const offset of [0, 90, 91]) assert.throws(() => run('castPocket', { offset }), RangeError);
+});
+
+test('each barrel replacement shortcut points to the illustrated answer and its own calculator', () => {
+  for (const key of ['bandArc', 'ceramicEnergy', 'barrelZone', 'castPocket']) {
+    const p = products.find(p => p.id === sizingTools[key].product);
+    const matches = [p.entrySelection, ...productReferences.get(p.id)]
+      .filter(section => section?.[2]?.anchor === p.quickCheck[1]);
+    assert.equal(matches.length, 1, key);
+    const options = matches[0][2];
+    assert.equal(options.quickAnswer, true, key);
+    assert.equal(options.sizingTool, key);
+    assert.ok(options.drawing.alt && options.drawing.caption && p.inquiryReview, key);
+  }
 });
