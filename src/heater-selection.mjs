@@ -71,7 +71,7 @@ export const heaterSelectionCases = [
       anchor: 'strip-slot-travel', sizingTool: 'stripTravel',
       answer: 'Check both sides of the fastener from the cold position. When the slot moves with the heater and the shank stays fixed, expansion away from the fixed end closes the gap at the edge nearest that end.',
       selectionCase: 'If the approved mounting layout allows 1 mm on each side when cold, the same movements leave minimum gaps of 0.40 and 0.75 mm respectively. Check positioning tolerances before accepting the layout.',
-      tableNote: 'Use relative motion between the strip and its support. Confirm that the approved fastening arrangement permits sliding while maintaining flat contact.',
+      tableNote: 'For a slot in the strip only. Measure near and far gaps from the shank toward and away from the fixed end. Check both movements after a transfer, including the direction you did not import. Confirm that the mounting permits sliding under the specified clamping force.',
       links: [['Estimate relative thermal expansion', '#strip-heater-relative-expansion']],
     },
   ]],

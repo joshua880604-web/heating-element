@@ -61,6 +61,7 @@ export function evaluateSizing(tool, values) {
   const inputs = {};
   for (const [name, label, , min, max] of tool.fields) {
     const raw = values[name];
+    if (tool.optional?.includes(name) && (raw === '' || raw == null)) continue;
     const number = Number(raw);
     if (!/^-?(?:\d+|\d*\.\d{1,3})$/.test(raw) || number < min || number > max) {
       throw new RangeError(`Check ${label}. Use up to three decimal places within the field limits.`);
@@ -68,6 +69,41 @@ export function evaluateSizing(tool, values) {
     inputs[name] = number;
   }
   return tool.calculate(inputs);
+}
+
+// Copy on request only. The destination keeps its independent inputs and
+// must be checked again, so a previous RFQ cannot contain a stale result.
+function transferButton(form) {
+  const key = form.dataset.sizing;
+  if (key !== 'stripGrowth' && key !== 'uBend') return;
+  const slot = key === 'stripGrowth';
+  const target = document.querySelector(slot ? '[data-sizing="stripTravel"]' : '[data-sizing="sheathLength"]');
+  if (!target) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'button button-secondary sizing-transfer';
+  button.hidden = true;
+  form.append(button);
+  return {
+    clear() { button.hidden = true; },
+    prepare(result, values) {
+      const direction = result.relative > 0 ? 'away' : 'toward';
+      const length = slot ? null : Math.floor((result.newActive ?? result.active) * 1000) / 1000;
+      if (slot ? !result.relative || result.travel > 10000 : !length) return;
+      button.hidden = false;
+      button.textContent = slot
+        ? `Use ${result.travel} mm ${direction} in slot check`
+        : `Check ${result.newActive ? 'replacement' : 'original'} length against limit`;
+      button.onclick = () => {
+        const copy = slot ? { [direction]: result.travel }
+          : { watts: values.watts, diameter: values.diameter, available: length, limit: '' };
+        for (const [name, value] of Object.entries(copy)) target.elements.namedItem(name).value = value;
+        target.dispatchEvent(new Event('input', { bubbles: true }));
+        target.elements.namedItem(slot ? direction : 'limit').focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'center' });
+      };
+    },
+  };
 }
 
 function enableSizing(form) {
@@ -78,6 +114,7 @@ function enableSizing(form) {
   const guidance = form.querySelector('.sizing-note');
   const examples = document.querySelector(`[data-order-tool="${form.dataset.sizing}"]`);
   const presets = [];
+  const transfer = transferButton(form);
   if (tool.channelOptions) {
     const defaults = Object.fromEntries(tool.fields.map(([name,,value]) => [name, value]));
     for (const button of form.querySelectorAll('[data-logger-channels]')) {
@@ -107,6 +144,7 @@ function enableSizing(form) {
   }
   function clear() {
     output.textContent = '';
+    transfer?.clear();
     if (guidance) {
       guidance.hidden = true;
       guidance.textContent = '';
@@ -130,9 +168,11 @@ function enableSizing(form) {
     clear();
     const values = Object.fromEntries(new FormData(form));
     try {
-      const { message, note } = evaluateSizing(tool, values);
-      const inputs = tool.fields.map(([name, label]) => `${label} = ${Number(values[name])}`);
-      const unchanged = tool.fields.every(([name, , initial]) => Number(values[name]) === Number(initial));
+      const result = evaluateSizing(tool, values);
+      const { message, note } = result;
+      if (transfer) transfer.prepare(result, values);
+      const inputs = tool.fields.map(([name, label]) => `${label} = ${values[name] === '' || values[name] == null ? 'unconfirmed' : Number(values[name])}`);
+      const unchanged = tool.fields.every(([name, , initial]) => initial === '' ? values[name] === '' : values[name] !== '' && Number(values[name]) === Number(initial));
       const isExample = unchanged || presets.some(preset =>
         tool.fields.every(([name]) => Number(values[name]) === preset[name]));
       const context = guidance && isExample ? 'Example inputs unchanged. Confirm these values before ordering. ' + note : note;

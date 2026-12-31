@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Strip heater sliding mount</title>
+  <desc id="desc">A plate bolt inside the slot has only 0.45 mm of travel on the side nearest the fixed end. The strip would move 0.60 mm to the right.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 24px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 22px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Cold assembly  /  Slot in the strip</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <rect x="68" y="182" width="700" height="127" rx="8" fill="#b2ded8" stroke="#006859" stroke-width="3"/>
+  <circle cx="136" cy="245" r="26" fill="#164861"/>
+  <text x="136" y="146" text-anchor="middle" class="bold">Fixed end</text>
+  <path class="ref" d="M136 156V222"/>
+  <rect x="388" y="208" width="332" height="74" rx="37" fill="#fff" stroke="#164861" stroke-width="3"/>
+  <circle cx="480" cy="245" r="35" fill="#164861"/>
+  <path class="ref" d="M388 150V245M445 150V245M515 150V245M720 150V245"/>
+  <path class="dim" d="M388 157H445M515 157H720"/>
+  <text x="400" y="131" text-anchor="middle" class="rust">Near 0.45</text>
+  <text x="619" y="131" text-anchor="middle" class="bold">Far 1.55</text>
+  <path class="dim" d="M388 246H445"/>
+  <path d="M480 278V334H521" fill="none" stroke="#164861" stroke-width="3"/>
+  <text x="531" y="343" class="bold">Bolt in plate</text>
+  <path d="M133 360H429L414 349M429 360L414 371" fill="none" stroke="#a33913" stroke-width="5"/>
+  <text x="280" y="344" class="rust" text-anchor="middle">Strip moves 0.60 mm</text>
+  <text x="531" y="386" class="rust">0.15 mm short</text>
+  <text x="28" y="455" class="muted">Illustrative travel in mm. The near edge closes against the stationary bolt.</text>
+</svg>

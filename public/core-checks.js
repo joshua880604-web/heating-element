@@ -613,22 +613,46 @@ export const coreChecks = {
   finBank: {
     product: 'finned-strip-heaters',
     title: 'Finned strip bank layout',
-    button: 'Find maximum count',
+    button: 'Check width and duty',
+    optional: ['area', 'limit'],
     fields: [
       ['width', 'Clear duct width (mm)', 300, 0.001, 100000],
       ['fin', 'Maximum fin width (mm)', 52, 0.001, 100000],
       ['gap', 'Required gap (mm)', 18, 0.001, 100000],
       ['edge', 'Required space at each wall (mm)', 15, 0, 100000],
+      ['units', 'Strips in the proposed row', 4, 1, 10000],
+      ['watts', 'Required power per strip (W)', 350, 0.001, 1e7],
+      ['area', 'Rated area per strip (in², if known)', '', 0.001, 100000],
+      ['limit', 'Supplier limit at operating conditions (W/in², if known)', '', 0.001, 10000],
     ],
-    calculate({ width, fin, gap, edge }) {
+    calculate({ width, fin, gap, edge, units, watts, area, limit }) {
+      if (!Number.isInteger(units)) throw new RangeError('Enter a whole number of strips.');
       const usable = micrometres(width) - 2 * micrometres(edge);
       const pitch = micrometres(fin) + micrometres(gap);
       const count = Math.max(0, Math.floor((usable + micrometres(gap)) / pitch));
       const short = ((count + 1) * pitch - micrometres(gap) - usable) / 1000;
+      const spare = (usable - units * pitch + micrometres(gap)) / 1000;
+      const required = (micrometres(width) - Math.round(spare * 1000)) / 1000;
+      const target = units * Math.round(watts * 1000) / 1000;
+      const layout = spare < 0 ? `${-spare} mm short.` : spare === 0 ? 'No spare width.' : `${spare} mm spare.`;
+      let message = `Width accommodates ${count} strips. Proposed row needs ${required} mm. ${layout} Target = ${formatLength(target)} W.`;
+      if (area != null) message += ` Load ≈ ${format(watts / area)} W/in².`;
+      let ceiling = null, margin = null;
+      if (area == null || limit == null) {
+        message += ' Thermal check pending. Confirm the rated area and hot-air limit for this model.';
+      } else {
+        // Compare per strip in microwatts before scaling to the row.
+        const cap = Math.round(area * 1000) * Math.round(limit * 1000);
+        const reserve = cap - Math.round(watts * 1000) * 1000;
+        ceiling = units * cap / 1e6;
+        margin = units * reserve / 1e6;
+        message += ` Rating calculation: ${formatWatts(cap / 1e6)} W per strip, ${formatWatts(ceiling)} W for ${units}.`;
+        message += reserve === 0 ? ' At the entered limit.' :
+          ` ${reserve < 0 ? 'Shortfall' : 'Margin'} ≈ ${format(Math.abs(margin))} W.`;
+      }
       return {
-        count, short,
-        message: `Width accommodates ${count} strips. One more would require ${short} mm of additional width.`,
-        note: 'Single row with equal gaps. Verify airflow, terminal space and mounting hardware.',
+        count, short, spare, required, ceiling, margin, message,
+        note: 'One row of identical strips. Send the duct section, hottest entering air, lowest local air speed and supply voltage. Verify terminal space, airflow interlock and independent overtemperature protection.',
       };
     },
   },
@@ -1144,12 +1168,14 @@ export const coreChecks = {
   uBend: {
     product: 'tubular-heaters',
     title: 'U-bend length and average watt density',
-    button: 'Check U-bend',
+    button: 'Compare heated lengths',
+    optional: ['proposed'],
     fields: [
       ['width', 'Outside width across both legs (mm)', 48, 0.001, 100000],
       ['reach', 'Sheath ends to outside of bend (mm)', 174, 0.001, 100000],
       ['diameter', 'Sheath outside diameter (mm)', 8, 0.001, 1000],
-      ['cold', 'Cold length from each sheath end (mm)', 25, 0, 100000],
+      ['cold', 'Original cold length per end (mm)', 25, 0, 100000],
+      ['proposed', 'Replacement cold length per end (mm, optional)', 40, 0, 100000],
       ['watts', 'Power per U-shaped element (W)', 240, 0.001, 10000000],
     ],
     calculate: uBend,
@@ -1668,20 +1694,30 @@ function siliconeExit({ cover, bond, exit, required }) {
   };
 }
 
-function uBend({ width, reach, diameter, cold, watts }) {
+function uBend({ width, reach, diameter, cold, proposed, watts }) {
   const w = micrometres(width);
   if (w <= 2 * micrometres(diameter)) throw new RangeError('Outside width must exceed twice the sheath diameter for separated legs.');
   const straight = (2 * micrometres(reach) - w) / 2000;
   if (straight <= 0) throw new RangeError('Reach must exceed half the outside width to leave straight legs.');
-  if (cold > straight) throw new RangeError('Each cold end must stay within its straight leg for this model.');
+  if (cold > straight || proposed > straight) throw new RangeError('Each cold end must stay within its straight leg. Clear the optional replacement field to check one drawing.');
   const radius = (w - micrometres(diameter)) / 2000;
-  const active = 2 * (straight - cold) + Math.PI * radius;
+  const arc = Math.PI * radius;
+  const length = end => (2 * (micrometres(reach) - micrometres(end)) - w) / 1000 + arc;
+  const active = length(cold);
   const density = watts * 100 / (Math.PI * diameter * active);
-  return {
+  const result = {
     straight, radius, active, density,
     message: `Straight length per leg is ${straight} mm. Centerline radius is ${radius} mm. Active length ≈ ${format(active)} mm. Average load ≈ ${format(density)} W/cm².`,
-    note: 'Equal straight legs and cold ends, fully heated semicircular bend. Verify bend feasibility and allowable watt density separately.',
+    note: 'Equal legs and cold ends with a heated semicircle. Send both drawings, medium, flow and watts per circuit. Verify bend radius, cold-end clearance and allowable surface load before specifying power.',
   };
+  if (proposed == null) return result;
+  const newActive = length(proposed);
+  const newDensity = watts * 100 / (Math.PI * diameter * newActive);
+  const change = 200 * (micrometres(proposed) - micrometres(cold)) / (1000 * newActive);
+  const equivalent = watts * newActive / active;
+  const comparison = change === 0 ? 'unchanged' : `${format(Math.abs(change))}% ${change > 0 ? 'higher' : 'lower'}`;
+  result.message += ` Replacement ≈ ${format(newActive)} mm at ${format(newDensity)} W/cm² (${comparison}). Matching the original average load would take ≈ ${equivalent < 0.001 ? format(equivalent) : formatLength(equivalent)} W. Verify process duty separately.`;
+  return { ...result, newActive, newDensity, change, equivalent };
 }
 
 function stripGrowth({ span, stripRate, stripRise, baseRate, baseRise }) {
@@ -1691,10 +1727,14 @@ function stripGrowth({ span, stripRate, stripRise, baseRate, baseRise }) {
   const base = strain(baseRate, baseRise);
   const growth = value => span * value / 1e12;
   const relative = growth(strip - base);
+  // The receiving form accepts thousandths of a millimetre. Round the
+  // excursion upward in exact integer units to avoid understating travel.
+  const scaled = BigInt(micrometres(span)) * BigInt(Math.abs(strip - base));
+  const travel = Number((scaled + 999999999999n) / 1000000000000n) / 1000;
   const movement = relative === 0 ? 'No differential movement in this model.'
     : `Strip moves ≈ ${format(Math.abs(relative))} mm ${relative > 0 ? 'away from' : 'toward'} the fixed end relative to the support.`;
   return {
-    relative,
+    relative, travel,
     message: `Strip growth ≈ ${format(growth(strip))} mm. Support growth ≈ ${format(growth(base))} mm. ${movement}`,
     note: 'Free expansion from a common datum. Compare with actual slot travel in the direction of motion.',
   };
@@ -1864,5 +1904,6 @@ function padDensity({ length, width, border, excluded, power, revised = border }
   };
 }
 
+const formatWatts = new Intl.NumberFormat('en-US', { maximumFractionDigits: 6 }).format;
 const formatLength = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 }).format;
 const format = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 4 }).format;

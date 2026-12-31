@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Finned tubular heater withdrawal clearance</title>
+  <desc id="desc">A pair of 36 mm fins on 48 mm centers passes a straight opening 86 mm wide. With a shift of 0.8 mm, the side gaps are 1.8 mm and 0.2 mm.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 24px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 22px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Round fins  /  View along the removal path</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <rect x="60" y="158" width="24" height="196" fill="#164861"/>
+  <rect x="539" y="158" width="24" height="196" fill="#164861"/>
+  <path class="dim" d="M84 124H539"/>
+  <path class="ref" d="M84 118V158M539 118V158"/>
+  <text x="312" y="111" text-anchor="middle" class="bold">86 mm opening</text>
+  <g stroke="#006859" stroke-width="3">
+    <circle cx="216" cy="251" r="94" fill="#b2ded8"/>
+    <circle cx="438" cy="251" r="94" fill="#b2ded8"/>
+    <circle cx="216" cy="251" r="22" fill="#fff"/>
+    <circle cx="438" cy="251" r="22" fill="#fff"/>
+  </g>
+  <path class="ref" d="M170 251h92M392 251h92M216 224V380M438 224V380"/>
+  <path class="dim" d="M216 375H438"/>
+  <text x="327" y="368" class="bold" text-anchor="middle">48 mm</text>
+  <text x="216" y="210" text-anchor="middle" class="green">Ø36</text>
+  <text x="438" y="210" text-anchor="middle" class="green">Ø36</text>
+  <path d="M535 251L580 192H604" fill="none" stroke="#a33913" stroke-width="3"/>
+  <circle cx="535" cy="251" r="5" fill="#a33913"/>
+  <text x="610" y="135" class="bold">Offset right</text>
+  <text x="610" y="168">0.8 mm</text>
+  <text x="610" y="201" class="rust">Gap 0.2 mm</text>
+  <text x="610" y="273">Need 0.5 mm</text>
+  <text x="610" y="309" class="rust">0.3 mm short</text>
+  <text x="610" y="369" class="muted">Left gap 1.8 mm</text>
+  <text x="28" y="455" class="muted">Illustrative dimensions in mm. Offset and gaps exaggerated for clarity.</text>
+</svg>

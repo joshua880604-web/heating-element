@@ -675,11 +675,14 @@ function finClearanceForm() {
         <label>Leg center spacing (mm)<input name="spacing" type="number" inputmode="decimal" min="0.001" step="0.001" value="48" required></label>
         <label>Fin outside diameter (mm)<input name="diameter" type="number" inputmode="decimal" min="0.001" step="0.001" value="36" required></label>
         <label>Clear opening width (mm)<input name="opening" type="number" inputmode="decimal" min="0.001" step="0.001" value="86" required></label>
-        <label>Sideways center offset (mm)<input name="offset" type="number" inputmode="decimal" min="0" step="0.001" value="0.8" required></label>
-        <div class="form-actions"><button class="button button-primary" type="submit">Check clearance</button></div>
+        <label>Maximum sideways offset (mm)<input name="offset" type="number" inputmode="decimal" min="0" step="0.001" value="0.8" required></label>
+        <label>Required gap at each side (mm)<input name="clearance" type="number" inputmode="decimal" min="0" step="0.001" value="0.5" required></label>
+        <div class="form-actions sizing-actions"><button class="button button-primary" type="submit">Check clearance</button>
+          <button class="restore-example" type="reset">Restore example inputs</button></div>
       </div>
     </fieldset>
     <output class="calculator-result" aria-live="polite" aria-atomic="true"></output>
+    <p class="sizing-note" hidden></p>
     <a class="button button-secondary calculator-quote" href="${quoteLink('finned-tubular-heaters')}" hidden>Use in RFQ ${icon('arrow')}</a>
   </form>
   <script type="module" src="/finned-clearance.js"></script>`;
@@ -753,7 +756,7 @@ function sizingForm(key) {
         <span>Change channels only</span>${tool.channelOptions.map(n => `<button type="button" class="button button-secondary" data-logger-channels="${n}" aria-label="Check storage for ${n} channels">${n} ch</button>`).join('')}
       </div>` : ''}
       <div class="form-grid">
-        ${tool.fields.map(([name, label, value, min, max]) => `<label>${escape(label)}<input name="${name}" type="number" inputmode="${min < 0 ? 'text' : 'decimal'}" min="${min}" max="${max}" step="0.001" value="${value}" required></label>`).join('')}
+        ${tool.fields.map(([name, label, value, min, max]) => `<label>${escape(label)}<input name="${name}" type="number" inputmode="${min < 0 ? 'text' : 'decimal'}" min="${min}" max="${max}" step="0.001" value="${value}"${tool.optional?.includes(name) ? '' : ' required'}></label>`).join('')}
         <div class="form-actions${comparison ? ' sizing-actions' : ''}"><button class="button button-primary" type="submit">${escape(tool.button)}</button>${comparison ? `
           <button class="restore-example" type="reset">Restore example inputs</button>` : ''}</div>
       </div>

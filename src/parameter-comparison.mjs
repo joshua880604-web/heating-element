@@ -136,7 +136,7 @@ export const alternatives = {
   stripTravel: ['near', 0.8],
   micaFace: ['voids', 1200],
   stripSlot: ['offset', 0.75],
-  finBank: ['width', 350],
+  finBank: ['fin', 55],
   coilClearance: ['offset', 0.1],
   coilPitchPower: ['gatePitch', 6],
   sicAging: ['aged', 7.5],
@@ -270,6 +270,6 @@ export function comparisonTable(key) {
   const rows = results.map(({message}, i) => [String(values[i]), message]);
   if (rows[0][1] === rows[1][1]) throw new Error('Indistinguishable examples for ' + key);
   const fixed = tool.fields.filter(([name]) => name !== field)
-    .map(([,label,value]) => label.replaceAll(' · ', ' — ') + ' = ' + value);
+    .map(([,label,value]) => label.replaceAll(' · ', ' — ') + ' = ' + (value === '' ? 'unconfirmed' : value));
   return { notes: [...new Set(results.map(result => result.note))], fixed: fixed.join(' · '), table: [[label, 'Calculated result'], ...rows] };
 }

@@ -2059,7 +2059,8 @@ html:has([data-glossary]) {
   border-radius: 5px;
   background: #f0f3f5;
 }
-.calculator-quote {
+.calculator-quote,
+.sizing-transfer {
   margin-top: 10px;
 }
 .quote-aside h3 {

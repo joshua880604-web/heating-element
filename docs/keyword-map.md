@@ -27,6 +27,13 @@ Before release, check the arithmetic at a boundary and at a second operating poi
 - The installation guide owns industrial thermocouple mounting and junction depth tolerances. Keep pipe clamps and surface probe orders on their existing product URLs.
 - The fitting guide compares probe OD, ferrule size and thread. Keep compression fitting thermocouple purchase queries on the adjustable probe page.
 
+### December 31 tubular and strip heater review
+
+- Finned tubular heaters cover round electric elements, withdrawal clearance and airflow. Keep heat exchangers outside this group and link complete assemblies to duct heaters.
+- Strip heaters cover contact plates and channel strip heaters, including tab slots and differential movement. A channel body can also carry fins. Link those air applications to finned strips.
+- Tubular heaters cover custom tubular heating elements and the effect of cold ends on active length. Route water-specific load limits and particular sheath materials to their existing pages.
+- Finned strip heaters cover the flat-body air bank, including finned channel strip heaters, row spacing and hot inlet ratings. Keep ceramic construction on its existing child page.
+
 ### December 31 flexible heater review
 
 - The flexible heater family compares constructions for a custom flexible heating element on a plate. Keep the cutout, zone and bond calculations here. Direct spiral paths to heating tape and formed grooves to flexible tubular heaters.

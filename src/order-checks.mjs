@@ -9,12 +9,12 @@ export const orderChecks = new Map([
   ['tubular-heaters', {
     anchor: 'tubular-heater-u-bend-length',
     check: 'Compare heated centerlines after deducting both cold ends. A matching outside span can hide a shorter active zone.',
-    record: 'Marked side view distinguishing tangent lengths from outside leg dimensions',
+    record: 'Old and proposed cold lengths, outside reach and wall section with the winding start marked',
   }],
   ['finned-tubular-heaters', {
     anchor: 'finned-heater-fit-check',
     check: 'Check the fin envelope against the entire withdrawal path. Aligned studs can still leave the last fin trapped behind a baffle.',
-    record: 'Smallest access opening and fin clearance at each baffle',
+    record: 'Minimum opening, maximum fin OD, mounting offset and required clearance at each baffle',
   }],
   ['industrial-oven-heating-elements', {
     anchor: 'oven-element-heated-length',
@@ -584,7 +584,7 @@ export const orderChecks = new Map([
   ['strip-heaters', {
     anchor: 'strip-heater-relative-expansion',
     check: 'Allow for relative growth between strip and plate. A slot already near its end at assembly can bind during warm-up.',
-    record: 'Fixed point, available slot travel and temperature of each material',
+    record: 'Fixed datum, slotted part, both cold gaps and simultaneous strip and plate temperatures',
   }],
   ['mica-strip-heaters', {
     anchor: 'mica-strip-cutouts',
@@ -599,7 +599,7 @@ export const orderChecks = new Map([
   ['finned-strip-heaters', {
     anchor: 'finned-strip-heater-bank-width',
     check: 'Reserve side clearances and space between fin tips. A count based on bare strip width can obstruct airflow.',
-    record: 'Usable duct width, maximum fin span and required row spacing',
+    record: 'Duct section, maximum fin width, clear gaps, hottest entering air, minimum local velocity and rating sheet',
   }],
   ['coil-heaters', {
     anchor: 'coil-heater-pocket-clearance',

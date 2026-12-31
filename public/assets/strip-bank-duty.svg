@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="480" viewBox="0 0 840 480" role="img" aria-labelledby="title desc">
+  <title id="title">Four finned strip heaters across one duct</title>
+  <desc id="desc">Four strips 52 mm wide with 18 mm between adjacent fins and 15 mm minimum clearance at each wall require 292 mm. The duct is 300 mm wide.</desc>
+  <defs>
+    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="10" refX="10" refY="5" orient="auto-start-reverse"><path d="M0 0 11 5 0 10Z" fill="#164861"/></marker>
+    <style>
+      text {font: 24px Arial, sans-serif; fill: #163d52}
+      .bold {font-weight: 700}
+      .title {font-size: 28px; font-weight: 700}
+      .muted {font-size: 22px; fill: #456478}
+      .rust {fill: #a33913; font-weight: 700}
+      .green {fill: #006859; font-weight: 700}
+      .edge {stroke: #164861; stroke-width: 5; fill: none; stroke-linejoin: round}
+      .dim {stroke: #164861; stroke-width: 2; marker-start: url(#arrow); marker-end: url(#arrow)}
+      .ref {stroke: #617d8b; stroke-width: 2; stroke-dasharray: 6 5; fill: none}
+      .heat {stroke: #c7501f; stroke-width: 12; stroke-linecap: round; fill: none}
+    </style>
+  </defs>
+  <rect width="840" height="480" fill="#fff"/>
+  <text class="title" x="28" y="43">Finned strips  /  One row seen from the inlet</text>
+  <rect x="24" y="66" width="792" height="348" rx="12" fill="#eff5f7"/>
+  <defs>
+    <g id="strip">
+      <rect width="120" height="144" rx="5" fill="#b2ded8"/>
+      <path d="M0 6h120M0 22h120M0 38h120M0 54h120M0 70h120M0 86h120M0 102h120M0 118h120M0 134h120" stroke="#006859" stroke-width="4"/>
+      <rect x="48" y="-6" width="24" height="156" rx="4" fill="#164861"/>
+    </g>
+  </defs>
+  <rect x="72" y="147" width="696" height="193" class="edge"/>
+  <path class="dim" d="M72 122H768"/>
+  <text x="420" y="108" text-anchor="middle" class="bold">300 mm clear width</text>
+  <use href="#strip" x="117" y="172"/><use href="#strip" x="279" y="172"/>
+  <use href="#strip" x="441" y="172"/><use href="#strip" x="603" y="172"/>
+  <path class="ref" d="M117 315V366M237 315V366M279 315V366M723 315V366M768 340V366"/>
+  <path class="dim" d="M117 360H237M237 360H279M723 360H768"/>
+  <text x="176" y="396" text-anchor="middle" class="bold">52</text>
+  <text x="258" y="396" text-anchor="middle" class="bold">18</text>
+  <text x="775" y="396" text-anchor="end" class="green">15 min at each wall</text>
+  <text x="28" y="455" class="muted">Required width 292 mm. Spare width 8 mm. Check hot-air ratings separately.</text>
+</svg>

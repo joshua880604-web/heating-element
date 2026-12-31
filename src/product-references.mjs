@@ -432,7 +432,7 @@ const finnedStripReplacementReference = [
 ];
 
 const stripSlotReference = [
-  'Channel Strip Heater Mounting Slot Dimensions',
+  'Which mounting dimensions matter for channel strip heaters?',
   [
     'Page 8-3 of the ',
     ['Tempco channel strip heater catalog', 'https://www.tempco.com/Tempco/Resources/08-Strip-Resources/ChannelStripCatalogPages.pdf'],
